@@ -1,37 +1,337 @@
 % !TeX root = ../../Book4.tex
-% 纲要标题：### 33.3 从模型到不同镜像问题
+% 纲要标题：### 33.3 镜像对称中的周期、枚举与范畴
 % 纲要位置：几何学计划纲要.md，第 4871 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
 % * 周期方程与特殊函数
 % * Gromov–Witten 势与枚举
-% * 导出范畴和 Fukaya 范畴的额外构造
-% * 定理、猜想和例证逐项标明
+% * 导出范畴与 Fukaya 范畴
+% * 环面镜像与高维猜想
 % 
 % ---
 % 
 % 纲要内容结束
 
-\section{从模型到不同镜像问题}
+\section{镜像对称中的周期、枚举与范畴}
 \label{g4:sec:3303}
 
-待撰写
+上一节把一个三角形乘积化成了 theta 函数恒等式。这个等式同时包含面积、全纯截面和复合运算，却还没有告诉我们所有带“镜像”名称的问题都在比较什么。周期研究闭形式随复参数的积分，枚举研究指定拓扑类型的全纯映射，范畴则同时保存对象、态射及其复合。本节各取一个可以算清的结果，再说明三类比较中需要指定的数据。
 
 \subsection{周期方程与特殊函数}
 \label{g4:subsec:3303:01}
-待撰写
+
+先让镜像一侧的椭圆曲线在一个具体代数族中变化。对 \(\lambda\in\mathbb C\setminus\{0,1\}\)，考虑仿射方程
+\[
+	E_\lambda:\quad y^2=x(1-x)(1-\lambda x)
+\]
+的光滑射影完备化。映射 \((x,y)\mapsto x\) 是在 \(0,1,\lambda^{-1},\infty\) 四点分歧的双覆盖。由\cref{g4:thm:0203:riemann-hurwitz}，\(2g-2=2(-2)+4=0\)，所以纤维为亏格一。代换 \(u=\lambda x,v=\lambda y\) 把方程写成 \(v^2=u(u-1)(u-\lambda)\)。形式
+\(\eta_\lambda=\mathrm dx/y\) 在有限分歧点及无穷远都全纯；这可用\secref{g4:sec:0204}的双覆盖局部坐标直接检查。
+
+\ProseParagraphBreak
+
+当 \(0<\lambda<1\) 时，在区间 \(0<x<1\) 取 \(y>0\)。沿这个区间去、沿另一张覆盖返回，得到闭圈 \(\alpha_\lambda\)，其周期为
+\[
+	\int_{\alpha_\lambda}\eta_\lambda
+	=2\int_0^1\frac{\mathrm dx}
+	{\sqrt{x(1-x)(1-\lambda x)}}.
+\]
+以下取归一化周期
+\begin{equation}\label{g4:eq:3303:normalized-period}
+	P(\lambda)\coloneqq\frac1\pi\int_0^1
+	\frac{\mathrm dx}{\sqrt{x(1-x)(1-\lambda x)}}.
+\end{equation}
+\symidx{\(P(\lambda)\)：Legendre 族的归一化椭圆周期}
+因而真正的闭圈积分是 \(2\pi P(\lambda)\)。对 \(|\lambda|<1\)，规定 \((1-\lambda x)^{-1/2}\) 为在 \(\lambda=0\) 取值 \(1\) 的全纯分支；式\eqref{g4:eq:3303:normalized-period}便定义圆盘上的全纯函数，并给出上述实周期的解析延拓。
+
+\begin{proposition}\label{g4:prop:3303:hypergeometric-period}
+	式\eqref{g4:eq:3303:normalized-period}在 \(|\lambda|<1\) 中满足
+	\begin{equation}\label{g4:eq:3303:period-series}
+		P(\lambda)=\sum_{n=0}^{\infty}
+		\frac{\binom{2n}{n}^2}{16^n}\lambda^n
+		=1+\frac{\lambda}{4}+\frac{9\lambda^2}{64}+\cdots,
+	\end{equation}
+	且为下列方程在 \(0\) 附近取值 \(P(0)=1\) 的唯一全纯解：
+	\begin{equation}\label{g4:eq:3303:period-equation}
+		\lambda(1-\lambda)P''+(1-2\lambda)P'-\frac14P=0.
+	\end{equation}
+\end{proposition}
+\begin{proof}
+	记 \(c_n=\binom{2n}{n}/4^n\)。二项级数为
+	\[
+		(1-\lambda x)^{-1/2}
+		=\sum_{n\ge0}c_n\lambda^nx^n.
+	\]
+	在 \(|\lambda|\le r<1\)、\(0\le x\le1\) 上，它绝对一致收敛，且由一个常数乘以可积函数 \(x^{-1/2}(1-x)^{-1/2}\) 控制，故可逐项积分。令 \(x=\sin^2\theta\)，得
+	\[
+		\int_0^1x^{n-1/2}(1-x)^{-1/2}\,\mathrm dx
+		=2\int_0^{\pi/2}\sin^{2n}\theta\,\mathrm d\theta.
+	\]
+	分部积分给出右侧积分的递推比 \((2n-1)/(2n)\)，而 \(n=0\) 时值为 \(\pi\)。因此它等于 \(\pi c_n\)，代入即得系数 \(a_n=c_n^2\)。
+
+	由二项系数的比值，
+	\[
+		\frac{a_{n+1}}{a_n}
+		=\frac{(n+1/2)^2}{(n+1)^2}.
+	\]
+	幂级数及其导数在紧子盘上一致收敛。将它们代入式\eqref{g4:eq:3303:period-equation}，\(\lambda^n\) 的系数恰为
+	\[
+		(n+1)^2a_{n+1}-(n+1/2)^2a_n=0.
+	\]
+	反过来，任何在 \(0\) 全纯的解都满足这个递推，常数项确定全部系数，所以 \(P(0)=1\) 给出唯一解。
+\end{proof}
+
+对复数 \(a,b,c\)，其中 \(c\notin\{0,-1,-2,\ldots\}\)，以
+\[
+	(a)_0=1,\qquad (a)_n=a(a+1)\cdots(a+n-1)
+\]
+记上升阶乘，则\term[chaojihehanshu]{超几何函数}[hypergeometric function]的相应幂级数为
+\[
+	{}_2F_1(a,b;c;\lambda)
+	=\sum_{n\ge0}\frac{(a)_n(b)_n}{(c)_n\,n!}\lambda^n.
+\]
+因此本例写成 \(P={}_2F_1(1/2,1/2;1;\lambda)\)。这个名称记录了系数递推的类型；周期积分及其微分方程已经由上面的计算确定。
+
+\ProseParagraphBreak
+
+另一条周期揭示了参数接近奇异纤维时的对数。在 \(0<\lambda<1\) 上，跨越相邻分歧点 \(1,\lambda^{-1}\) 的圈与 \(\alpha_\lambda\) 相交一次；选择方向使它们的交数为 \(1\)。对第二个实积分作
+\(x=(1-(1-\lambda)t)^{-1}\) 的代换，得到
+\[
+	\int_1^{1/\lambda}\frac{\mathrm dx}
+	{\sqrt{x(x-1)(1-\lambda x)}}=\pi P(1-\lambda).
+\]
+结合两张覆盖上的平方根及所选方向，两个周期可以取为
+\(2\pi P(\lambda)\) 和 \(2\pi\mathrm iP(1-\lambda)\)。所以其周期比为
+\begin{equation}\label{g4:eq:3303:period-coordinate}
+	\tau(\lambda)=\mathrm i\frac{P(1-\lambda)}{P(\lambda)},
+	\qquad q_{\mathrm{per}}(\lambda)=e^{2\pi\mathrm i\tau(\lambda)}.
+\end{equation}
+分子分母在这个实区间均正，因此 \(\operatorname{Im}\tau>0\)。在选定标记的单连通参数域中，周期比按第32章作全纯延拓。
+
+\ProseParagraphBreak
+
+方程本身也能检测对数。将式\eqref{g4:eq:3303:period-equation}除以 \(\lambda(1-\lambda)\)，用已知非零解 \(P\) 降阶，另一解可写成
+\[
+	P(\lambda)\int^\lambda
+	\frac{\mathrm ds}{s(1-s)P(s)^2}.
+\]
+因为 \(P(0)=1\)，被积函数为 \(s^{-1}+O(1)\)，所以这个解含 \(P(\lambda)\log\lambda\)。积分常数及两条圈的选择共同决定第二周期的归一化；绕奇异点后更换周期标记，正是第32章的单值现象。式\eqref{g4:eq:3303:period-coordinate}给出由复结构参数 \(\lambda\) 到周期坐标的实际变换，而 \(q_{\mathrm{per}}\) 还不是某个曲线计数的生成函数。
 
 \subsection{Gromov–Witten 势与枚举}
 \label{g4:subsec:3303:02}
-待撰写
 
-\subsection{导出范畴和 Fukaya 范畴的额外构造}
+闭曲线计数必须先固定目标、定义域亏格、曲线类和标记条件。设 \(X\) 为光滑复射影 \(n\) 维流形，\(\overline{\mathcal M}_{g,k}(X,\beta)\) 表示亏格 \(g\)、带 \(k\) 个有序标记、代表类 \(\beta\) 的连通稳定映射模空间，商去的是定义域同构，目标保持固定。其复虚维数为
+\[
+	(1-g)(n-3)+\langle c_1(\mathrm TX),\beta\rangle+k.
+\]
+这与第23章的指标计算相同：固定源的复指标为 \(n(1-g)+c_1(\beta)\)，再加定义域的变形维数减去无穷小自同构维数所得的 \(3g-3+k\)。例如无标记亏格一曲线有一维复结构变形，也有一维平移自同构，两者在此相消。
+
+\ProseParagraphBreak
+
+在模空间光滑、维数符合预期且具有有限稳定子时，可以对其基本类作积分；零维情形中，每个对象按自同构群阶数的倒数计数。一般模空间可能有障碍、不同维数的分支及结点，此时 Gromov--Witten 理论另外构造虚基本类。指定插入类 \(\gamma_i\) 后，不变量写作
+\[
+	\left\langle\gamma_1,\ldots,\gamma_k\right\rangle_{g,\beta}
+	=\int_{[\overline{\mathcal M}_{g,k}(X,\beta)]^{\mathrm{vir}}}
+	\prod_{i=1}^k\operatorname{ev}_i^*\gamma_i,
+\]
+其中 \(\operatorname{ev}_i\) 把稳定映射送到第 \(i\) 个标记的像，插入的总复余维须等于虚维数。把这些不变量按曲线类和插入次数组成生成级数，称为\term[gromovwittenshi]{Gromov--Witten 势}[Gromov--Witten potential]。本章接下来选取一个没有虚修正困难的正次数、亏格一模型；它与第28章的球面三点计算具有不同的定义域。
+
+\begin{proposition}\label{g4:prop:3303:elliptic-cover-count}
+	固定光滑紧连通椭圆曲线 \(E=\mathbb C/\Lambda\)，其中 \(\Lambda\) 是秩二格，且取整数 \(d\ge1\)。无标记、连通、亏格一、次数 \(d\) 的稳定全纯映射到 \(E\)，全部为光滑椭圆曲线的非分歧覆盖。其模空间为正则零维空间，保留有限自同构群后，计数为
+	\begin{equation}\label{g4:eq:3303:elliptic-gw}
+		N_{1,d}(E)=\frac{\sigma_1(d)}d,\qquad
+		\sigma_1(d)=\sum_{a\mid d}a.
+	\end{equation}
+\end{proposition}
+\begin{proof}
+	先排除结点及恒定分支。由 Riemann--Hurwitz，非恒定映射 \(C\to E\) 满足
+	\(2g(C)-2=\deg R\ge0\)，所以有理曲线不能非恒定映到 \(E\)，而亏格一的非恒定映射没有分歧。稳定定义域的算术亏格是归一化各分支亏格之和加连接图的第一 Betti 数。总亏格为一、次数为正，迫使恰有一个非恒定的亏格一分支，其余分支全是恒定有理曲线，连接图是一棵树。若有这样的有理分支，有限树在除去亏格一顶点后必有一个有理叶端；该分支只有一个结点且没有标记，不满足稳定性要求的至少三个特殊点。因此不存在额外分支，定义域光滑。
+
+	连通覆盖由基本群 \(\Lambda\simeq\mathbb Z^2\) 的指数 \(d\) 子群 \(\Lambda'\) 分类。对应覆盖为
+	\(\mathbb C/\Lambda'\to\mathbb C/\Lambda\)，复结构由目标局部拉回。由于基本群交换，不需要再把不同子群按共轭合并。覆盖的自同构群恰为
+	\(\Lambda/\Lambda'\)，阶数为 \(d\)。目标上的平移也不会增加新的映射同构类：它可沿这个满射覆盖提升为源上的平移，预合成便给出同构。
+
+	为数清子格，固定 \(\Lambda\) 的有序基，并把它识别为 \(\mathbb Z^2\)。任一有限指数子格有唯一基
+	\[
+		(a,0),\quad(c,b),\qquad
+		a,b>0,\quad 0\le c<a.
+	\]
+	其中 \(a\) 由子格与第一坐标轴的交决定，\(b\) 为第二坐标投影的正生成元，\(c\) 由模 \(a\) 的剩余类决定。行列式给出指数 \(ab=d\)。对每个因子分解 \(ab=d\)，恰有 \(a\) 种 \(c\)，故子格总数为 \(\sum_{a\mid d}a=\sigma_1(d)\)。
+
+	还需说明这里没有隐藏的变形或障碍。对非分歧覆盖 \(f:C\to E\)，微分是全纯线丛同构
+	\[
+		\mathrm df:\mathrm TC\xrightarrow{\;\sim\;}f^*\mathrm TE.
+	\]
+	允许源复结构随映射变化时，源坐标的无穷小改变 \(v\) 使映射改变 \(\mathrm df(v)\)，所以相应变形复形是
+	\([\mathrm TC\xrightarrow{\mathrm df}f^*\mathrm TE]\)。这个复形逐层为同构，故其全部上同调层为零，切空间和障碍空间均为零。也可直接看局部覆盖：用 \(f\) 的局部逆作为源坐标以后，映射及重叠关系都由固定目标的覆盖数据决定，没有连续参数，任意小参数延拓都由同一覆盖给出。因此所列有限个点均正则；其有限稳定子就是上述覆盖变换群。复取向使每点贡献为正，每点权为 \(1/d\)，于是得到式\eqref{g4:eq:3303:elliptic-gw}。
+\end{proof}
+
+\begin{corollary}\label{g4:cor:3303:genus-one-potential}
+	固定上述椭圆曲线，正次数、无插入、连通亏格一势为
+	\begin{equation}\label{g4:eq:3303:cover-potential}
+		F_{1,E}^{+}(q)
+		\coloneqq\sum_{d\ge1}N_{1,d}(E)q^d
+		=-\sum_{m\ge1}\log(1-q^m),
+		\qquad |q|<1,
+	\end{equation}
+	\symidx{\(F_{1,E}^{+}(q)\)：椭圆曲线的正次数连通亏格一势}
+	其中每个对数在 \(q=0\) 取零值。并且
+	\begin{equation}\label{g4:eq:3303:potential-derivative}
+		q\frac{\mathrm dF_{1,E}^{+}}{\mathrm dq}
+		=\sum_{d\ge1}\sigma_1(d)q^d
+		=\sum_{m\ge1}\frac{mq^m}{1-q^m}.
+	\end{equation}
+\end{corollary}
+\begin{proof}
+	因为 \(\sigma_1(d)\le d^2\)，定义势及其导数的级数在 \(|q|\le r<1\) 上绝对一致收敛。另一方面，
+	\[
+		-\sum_{m\ge1}\log(1-q^m)
+		=\sum_{m,k\ge1}\frac{q^{mk}}k.
+	\]
+	绝对值级数被 \(\sum_{m\ge1}r^m/(1-r^m)\) 控制，故可换序。\(q^d\) 的系数为
+	\(\sum_{m\mid d}1/(d/m)=\sigma_1(d)/d\)，得到第一式。逐项求导并再次按 \(d=mk\) 分组，便得到第二式。
+\end{proof}
+
+例如
+\[
+	F_{1,E}^{+}(q)=q+\frac32q^2+\frac43q^3+\frac74q^4+\cdots.
+\]
+系数可以是分数，因为我们保留了覆盖的有限自同构；它们不是曲线像的数目，所有这些映射的像都是同一条 \(E\)。若记
+\(E_2(q)=1-24\sum_{d\ge1}\sigma_1(d)q^d\)，则式\eqref{g4:eq:3303:potential-derivative}也写成
+\(q\,\mathrm dF_{1,E}^{+}/\mathrm dq=(1-E_2(q))/24\)。这里定义的是具体幂级数；其在模变换下的性质需要另外研究。
+
+\ProseParagraphBreak
+
+若目标环面总辛面积为 \(A\)、\(B\) 场积分为 \(b\)，次数 \(d\) 的闭映射权为
+\(\exp(2\pi\mathrm i d(b+\mathrm iA))=q^d\)。因此可在式\eqref{g4:eq:3303:cover-potential}中取 \(q=e^{2\pi\mathrm i\rho}\)。镜像参数对应把同一个 \(\rho\) 解释为镜像椭圆曲线的复参数；进一步把它写成代数族参数的函数时，才使用式\eqref{g4:eq:3303:period-coordinate}这样的周期变换。
+
+\ProseParagraphBreak
+
+正次数球面映到椭圆曲线的情形则完全不同：Riemann--Hurwitz 已经排除所有非恒定球面，稳定的亏格零定义域各分支也都是球面，故正次数亏格零计数全部为零。闭球面计数为零，并不妨碍带直线边界的三角形计数非零。上一节的 theta 系数计算的是带边界映射的复合，式\eqref{g4:eq:3303:cover-potential}计算的是闭亏格一映射；定义域及约束不同，所得级数承担不同职责。
+
+\subsection{导出范畴与 Fukaya 范畴}
 \label{g4:subsec:3303:03}
-待撰写
 
-\subsection{定理、猜想和例证逐项标明}
+一组截面的乘法需要同时记住“截面属于哪一个线丛”。范畴把这种来源和复合关系保留下来。复几何一侧的对象还应包括复形，因为短正合列、核、余核以及上同调次数不能都由单个线丛描述。
+
+\begin{definition}\label{g4:def:3303:derived-category}
+	设 \(E\) 为光滑复射影椭圆曲线。由凝聚层的有界上链复形
+	\[
+		\cdots\longrightarrow\mathcal F^{j-1}
+		\xrightarrow{d^{j-1}}\mathcal F^j
+		\xrightarrow{d^j}\mathcal F^{j+1}\longrightarrow\cdots,
+		\qquad d^jd^{j-1}=0,
+	\]
+	先把链同伦的映射识别，再把所有诱导上同调层同构的链映射变成可逆映射，所得范畴记为
+	\(D^b\operatorname{Coh}(E)\)，称为\term[youjiedaochufanchou]{凝聚层的有界导出范畴}[bounded derived category of coherent sheaves]。这样的链映射称为拟同构。移位约定是
+	\(\mathcal F[1]^j=\mathcal F^{j+1}\)，微分取负号。
+\end{definition}
+\symidx{\(D^b\operatorname{Coh}(E)\)：椭圆曲线的凝聚层有界导出范畴}
+
+倒转拟同构的意义是：两个复形若通过拟同构联系，即使每一项不同，也在导出范畴中成为同构对象。为容纳一个链映射 \(f:\mathcal F^\bullet\to\mathcal G^\bullet\)，还可构造其\term[yingshezhui]{映射锥}[mapping cone]
+\[
+	\operatorname{Cone}(f)^j=\mathcal G^j\oplus\mathcal F^{j+1},
+	\qquad
+	d_{\operatorname{Cone}}=
+	\begin{pmatrix}d_{\mathcal G}&f\\0&-d_{\mathcal F}\end{pmatrix}.
+\]
+链映射条件 \(d_{\mathcal G}f=fd_{\mathcal F}\) 保证这个矩阵平方为零；它把 \(f\) 的信息组成新的对象。以 \(\mathcal O_E(-p)\hookrightarrow\mathcal O_E\) 为例，锥仅有零次上同调，等于点 \(p\) 的摩天楼层 \(\mathcal O_p\)。因此点支撑对象可以由线丛之间的映射及锥产生。
+
+\ProseParagraphBreak
+
+把线丛视为集中在零次的复形，导出态射满足
+\[
+	\operatorname{Hom}_{D^b\operatorname{Coh}(E)}
+	(L_0,L_1[j])
+	=\operatorname{Ext}^j_E(L_0,L_1)
+	=H^j(E,L_0^*\otimes L_1).
+\]
+最后一个等式来自 \(L_0\) 局部自由：对 \(L_1\) 作消解后，层 Hom 就是与 \(L_0^*\) 张量，不产生额外的局部高次 Ext。曲线上 \(j\) 只需考虑 \(0,1\)。
+
+\begin{proposition}\label{g4:prop:3303:ext-dimensions}
+	设 \(L_0,L_1\) 为光滑复椭圆曲线上的全纯线丛，令 \(d=\deg L_1-\deg L_0\)。则
+	\[
+		\begin{array}{c|cc}
+			&\dim\operatorname{Ext}^0(L_0,L_1)
+			&\dim\operatorname{Ext}^1(L_0,L_1)\\
+			\hline
+			d>0&d&0\\
+			d<0&0&-d\\
+			d=0,\ L_0\simeq L_1&1&1\\
+			d=0,\ L_0\not\simeq L_1&0&0
+		\end{array}
+	\]
+\end{proposition}
+\begin{proof}
+	置 \(L=L_0^*\otimes L_1\)。椭圆曲线的典范丛由无零全纯一形式平凡化，故由\cref{g4:thm:0303:serre-duality,g4:thm:0304:riemann-roch}，
+	\[
+		h^1(L)=h^0(L^{-1}),\qquad h^0(L)-h^1(L)=d.
+	\]
+	负次数线丛不能有非零全纯截面，因为这样的截面的零除子有效，其次数应非负。因此 \(d>0\) 时 \(h^1(L)=0,h^0(L)=d\)，\(d<0\) 时同理。若 \(d=0\)，任一非零全纯截面的零除子次数为零，遂处处非零并平凡化 \(L\)。所以非平凡度零丛没有截面，且其对偶也没有截面；平凡丛的零次及一次上同调均为一维。
+\end{proof}
+
+在本章的边界方向约定中，秩一、次数 \(d\) 对应斜率 \(-d\) 的直线；两个不同次数的线丛给出的态射总维数为 \(|d_1-d_0|\)，恰等于相应两条圆的交点数。次数正负还决定态射在零次还是一次，不能只比较总维数。次数相等时，平移与平直局部系统控制是否为同一对象；重合圆需用扰动后的 Floer 复形处理，其自身上同调具有零次、一次各一维，与上表的同一线丛情形相符。
+
+\ProseParagraphBreak
+
+辛一侧，Fukaya 范畴的态射空间在取上同调之前是 Floer 上链复形。几何对象包含 Lagrange 子流形、分次、相对自旋结构与平直局部系统；需要时还加入第28章的界限上链。以下取已经选定无障碍对象、经所需界限上链变形后满足 \(m_0=0\) 的版本。运算 \(m_k\) 在未移位的上链次数中为 \(2-k\)，来源分别是条带、三角形及更多边的圆盘。采用第28.4节的移位符号约定，令 \(a,b,c\) 是未移位次数为零的闭态射，三输入关系给出
+\[
+	m_2(m_2(a,b),c)-m_2(a,m_2(b,c))
+	=-m_1m_3(a,b,c).
+\]
+因此 \(m_2\) 在上同调上结合；\(m_3\) 记录链上两种结合次序的差如何成为恰当项。更多输入的关系规定这些同伦之间的相容性。即使某个最小模型已有 \(m_1=0\)，也不能据此删除所有 \(m_k\)（\(k\ge3\)）：它们包含不由结合乘法单独确定的信息。
+
+\ProseParagraphBreak
+
+为与导出对象比较，还需要容纳移位、有限直和、锥与直和因子。在 \(A_\infty\) 语言中，\term[niufuxing]{扭复形}[twisted complex]由有限个移位对象的直和及严格上三角的次数一矩阵 \(\delta\) 给出，并要求
+\[
+	\sum_{k\ge1}m_k(\delta,\ldots,\delta)=0.
+\]
+严格上三角使这里的和有限，它是普通条件 \(d^2=0\) 的高阶版本。先加入这些对象，再取态射上同调，并令幂等态射对应的直和因子也成为对象，常记所得范畴为 \(D^\pi\operatorname{Fuk}\)。这个记号须连同系数、分次、允许的对象和收敛条件一起使用；只写两组交点基还没有构造这些对象。
+
+\ProseParagraphBreak
+
+对椭圆曲线，可以准确引用一个已建立的范畴等价版本。令
+\(\mathcal F^0_{\mathrm{PZ}}(T^2,\rho)\) 表示\cite[第3.1--3.3节，第450--454页]{PolishchukZaslow1998Mirror}使用的范畴：对象为带角度提升分次的有理斜率闭测地线及其有限直和，线上带有限秩复平直丛，单值的全部特征值具有模 \(1\)，允许非平凡 Jordan 块；态射取文中 Floer 空间的 \(H^0\)，复合由三角形计数给出。原文采用的直线方向和边界参数约定转为本章的负斜率约定，按上一节说明进行。于是有下面的结果。
+
+\begin{theorem}[椭圆曲线的范畴等价]\label{g4:thm:3303:elliptic-hms}
+	设 \(\rho=b+\mathrm iA\)、\(A>0\)，且
+	\(E_\rho=\mathbb C/(\mathbb Z+\rho\mathbb Z)\)。在上述范畴版本及系数 \(\mathbb C\) 下，存在范畴等价
+	\[
+		D^b\operatorname{Coh}(E_\rho)
+		\simeq\mathcal F^0_{\mathrm{PZ}}(T^2,\rho).
+	\]
+\end{theorem}
+
+这是\cite[第5节主定理，第458页；移位说明，第459页]{PolishchukZaslow1998Mirror}。其证明先处理线丛与幺幂平直丛的张量，再用同源映射处理一般秩，最后加入点支撑的凝聚层。非酉 Jordan 块记录不可分解丛的扩张；若只保留酉秩一局部系统，就遗漏了这些对象。原文的等价在取 \(H^0\) 后比较对象及二元复合，本章的 theta 算例核验了其中的一部分。要将等价提升为选定增强版本之间的 \(A_\infty\) 准等价，还须比较高阶运算及其相容映射；这个更强断言不包含在以上引用的陈述中。
+
+\subsection{环面镜像与高维猜想}
 \label{g4:subsec:3303:04}
-待撰写
+
+现在可以把本章得到的几个结论按其数学内容对齐。参数对应把辛侧的 \(\rho=b+\mathrm iA\) 送到 \(E_\rho\) 的复结构，三角形模型比较两个具体态射的乘法，覆盖模型给出正次数亏格一势，而周期方程解释一个代数族如何获得周期参数。这些结论各自都有确定的对象和证明。
+
+\begin{center}
+	\begin{tabularx}{\textwidth}{@{}p{0.22\textwidth}XX@{}}
+		\toprule
+		问题 & 本章实际结果 & 所用依据\\
+		\midrule
+		参数与格 & \(\rho\) 与镜像复参数对应，格换基和基本变换明确 & 第33.1节的直接计算\\
+		态射与乘法 & 所选直线的交点、三角形面积和 theta 乘法相同 & 第33.2节的完整模型计算\\
+		周期 & \(P={}_2F_1(1/2,1/2;1;\lambda)\) 及二阶周期方程 & \cref{g4:prop:3303:hypergeometric-period}\\
+		闭曲线枚举 & \(N_{1,d}=\sigma_1(d)/d\)，给出 \(F_{1,E}^{+}\) & \cref{g4:prop:3303:elliptic-cover-count,g4:cor:3303:genus-one-potential}\\
+		范畴等价 & \(D^b\operatorname{Coh}(E_\rho)\simeq\mathcal F^0_{\mathrm{PZ}}\) & \cref{g4:thm:3303:elliptic-hms}的准确外引\\
+		\bottomrule
+	\end{tabularx}
+\end{center}
+
+高维问题需要重新给定待比较的资料。例如，若 \(X\) 是闭辛 Calabi--Yau 流形，已选 \(B\) 场、分次、系数域 \(\mathbb K\) 及无障碍对象，\(Y/\mathbb K\) 是某个明确指定的光滑射影 Calabi--Yau 镜像候选，则\term[tongdiaojingxiangduicheng]{同调镜像对称}[homological mirror symmetry]所要求的是相应完成后的 Fukaya 范畴与 \(Y\) 的凝聚层导出范畴之间的 \(\mathbb K\) 线性等价；增强表述还要求相容的高阶态射。对一个只给出 Hodge 数对应、尚未构造这样的函子的候选对，这一等价仍是待证命题。任意两张 Calabi--Yau 流形并不因此被指定为镜像。
+
+\ProseParagraphBreak
+
+枚举镜像命题则要指定亏格、插入类、势函数的归一化、周期解的基及坐标变换，随后证明得到的函数恒等式。在椭圆曲线中，本章已分别算出周期坐标和覆盖势，但这不把每个周期积分直接等同于 \(F_{1,E}^{+}\)。范畴侧若希望恢复闭曲线不变量，还要构造把对象和开弦运算联系到闭弦理论的映射，并核对相应配对及计数。这样的联系有自己的构造和相容条件。
+
+\ProseParagraphBreak
+
+由此再读一个镜像结论时，首先可以问清三个具体问题：两侧各是什么对象，比较保留什么运算，坐标和系数如何识别。二维环面提供了可逐项回答的实例：面积进入指数权，平移和局部系统进入 theta 参数，有限交点成为态射基，三角形的无穷求和成为全纯乘法。把这些计算推广到新对象时，待完成的工作也就能够具体表述，而不必仅靠“镜像”二字指代全部联系。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

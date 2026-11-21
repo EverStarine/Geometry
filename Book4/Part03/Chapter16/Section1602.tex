@@ -1,7 +1,7 @@
 % !TeX root = ../../Book4.tex
 % 纲要标题：### 16.2 Dolbeault 消解与上同调
 % 纲要位置：几何学计划纲要.md，第 4107 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
@@ -15,21 +15,248 @@
 \section{Dolbeault 消解与上同调}
 \label{g4:sec:1602}
 
-待撰写
+给定一个全纯丛，上一节把全纯截面识别为 \(\bar\partial_E\) 的核。若一个丛值形式已经被 \(\bar\partial_E\) 消去，它能否写成另一个形式的 \(\bar\partial_E\)？局部答案由逐变量的 Cauchy 积分给出；整体答案则可能受到粘合障碍。把局部求解、光滑单位分解和上同调连接起来，就得到任意复维数的 Dolbeault 比较。最后，紧性与椭圆性将把这些整体障碍压缩为有限维空间。
 
 \subsection{\texorpdfstring{局部 \(\bar{\partial}\) 引理}{局部 \={∂} 引理}}
 \label{g4:subsec:1602:01}
-待撰写
+先固定复维数 \(n\) 的复流形 \(X\) 和秩 \(r\) 的全纯向量丛 \(E\)。记 \(A^{p,q}(U,E)\) 为开集 \(U\) 上的光滑 \(E\) 值 \((p,q)\) 形式。局部全纯标架 \(e_a\) 中，\(\bar\partial_E\) 对形式系数逐项作用，并遵守总外次数的 Leibniz 法则。特别地，若把全纯微分放在前面，则
+\begin{equation}\label{g4:eq:1602:coefficient-sign}
+	\bar\partial_E\!\left(\sum_{I,a}\mathrm dz_I\wedge\alpha_{I,a}\otimes e_a\right)
+	=(-1)^p\sum_{I,a}\mathrm dz_I\wedge\bar\partial\alpha_{I,a}\otimes e_a,
+	\qquad |I|=p.
+\end{equation}
+这个符号来自把 \(\bar\partial\) 越过 \(p\) 个全纯一形式；以下先解 \(p=0\) 的系数方程。
+
+\begin{lemma}\label{g4:lem:1602:parameter-cauchy}
+	设 \(D_R\subset\mathbb C\) 为圆盘，\(V\subset\mathbb R^m\) 开，\(a\in C^\infty(D_R\times V)\)。取 \(0<r<R\) 及 \(\chi\in C_c^\infty(D_R)\)，使 \(\chi=1\) 于 \(D_r\) 的邻域。以 \(\mathrm dA\) 表示平面面积元，定义
+	\[
+		(Ta)(z,t)=\frac1\pi\int_{\mathbb C}
+		\frac{\chi(\zeta)a(\zeta,t)}{z-\zeta}\,\mathrm dA(\zeta),
+	\]
+	其中分子在 \(D_R\) 外补零。则 \(Ta\) 光滑，并在 \(D_r\times V\) 上满足 \(\partial Ta/\partial\bar z=a\)。\(T\) 与参数 \(t\) 的任意阶偏导交换。参数中若有复变量，而 \(a\) 对这些变量全纯，\(Ta\) 也对它们全纯。
+\end{lemma}
+\begin{proof}
+	\cref{g4:thm:0302:local-dbar}已证明平面分布核 \(K(w)=1/(\pi w)\) 满足 \(\partial K/\partial\bar w=\delta_0\)。本式就是 \(K*(\chi a)\)。在一个固定的 \((z,t)\) 紧集上，改写成
+	\[
+		(Ta)(z,t)=\int_{\mathbb C}K(w)(\chi a)(z-w,t)\,\mathrm dA(w).
+	\]
+	积分只涉及一个固定有界的 \(w\) 区域，\(K\) 在该区域局部可积；全部导数可以移到光滑紧支函数 \(\chi a\) 上。控制收敛遂给出光滑性、参数微分的交换性以及分布核恒等式的逐参数应用。在 \(D_r\) 上 \(\chi a=a\)，所以得到所需方程。若某个复参数满足 \(\partial a/\partial\bar t_j=0\)，相应的 \(Ta\) 导数也为零；多变量全纯性由第十四章的 Cauchy--Riemann 判据得到。
+\end{proof}
+
+\begin{theorem}[局部 Dolbeault 引理]\label{g4:thm:1602:local-dolbeault}
+	设 \(E\to X\) 为复 \(n\) 维流形上的全纯向量丛，\(0\le p\le n\)、\(1\le q\le n\)。若 \(\alpha\in A^{p,q}(U,E)\) 满足 \(\bar\partial_E\alpha=0\)，则每个 \(x\in U\) 都有邻域 \(W\subset U\) 及 \(\beta\in A^{p,q-1}(W,E)\)，使 \(\bar\partial_E\beta=\alpha|_W\)。若在全纯平凡化的多圆盘上给定 \(\alpha\)，则可在任意较小的同心多圆盘上选取 \(\beta\)。
+\end{theorem}
+\begin{proof}
+	在 \(x\) 附近取坐标多圆盘 \(P=\prod_{j=1}^nD_{R_j}\) 和全纯标架，指定较小多圆盘 \(P'=\prod_jD_{r_j}\)。先对一个标量 \((0,q)\) 形式 \(u\) 证明。思路是从 \(\mathrm d\bar z_1\) 开始逐次消去含该微分的项，同时保证已经消去的项不会回来。
+
+	假设已经得到闭形式 \(u_{j-1}\)，其中不含 \(\mathrm d\bar z_1,\ldots,\mathrm d\bar z_{j-1}\)。将它唯一写成
+	\[
+		u_{j-1}=\mathrm d\bar z_j\wedge a_j+b_j,
+	\]
+	其中 \(a_j,b_j\) 均不含前 \(j\) 个反全纯微分。闭性还说明 \(u_{j-1}\) 的每个系数都对 \(z_1,\ldots,z_{j-1}\) 全纯：在 \(\bar\partial u_{j-1}\) 中，含 \(\mathrm d\bar z_k\)、\(k<j\) 的项只能来自系数对 \(\bar z_k\) 的偏导，故这些偏导逐项为零。
+
+	令 \(T_j\) 为前一引理在第 \(j\) 个变量中的算子，对 \(a_j\) 的系数逐项作用；其截断函数只依赖 \(z_j\)。在第 \(j\) 个圆盘缩小后，置
+	\[
+		v_j=T_ja_j,\qquad u_j=u_{j-1}-\bar\partial v_j.
+	\]
+	\(\bar\partial v_j\) 中含 \(\mathrm d\bar z_j\) 的部分恰为 \(\mathrm d\bar z_j\wedge a_j\)。参数全纯性保证它也不产生任何 \(\mathrm d\bar z_k\)、\(k<j\) 的项。因此 \(u_j\) 不含前 \(j\) 个反全纯微分。它仍闭，因为 \(\bar\partial^2=0\)。这一操作发生在
+	\[
+		D_{r_1}\times\cdots\times D_{r_{j-1}}
+		\times D_{R_j}\times\cdots\times D_{R_n}
+	\]
+	上，并只把第 \(j\) 个半径缩到 \(r_j\)；所有积分系数在积分变量的紧支集上光滑，故参数引理适用。
+
+	从 \(u_0=u\) 重复到 \(j=n\)，得到 \(u_n\) 不含任何反全纯微分。由于其次数 \(q>0\)，只能有 \(u_n=0\)。把各 \(v_j\) 限制到 \(P'\) 后求和，便得
+	\[
+		u=\bar\partial(v_1+\cdots+v_n)\quad\text{于}\;P'.
+	\]
+	这也说明缩邻域用于安放截断函数，与整体粘合障碍是两回事。
+
+	一般情形写成式\eqref{g4:eq:1602:coefficient-sign}中的形式。不同的 \(\mathrm dz_I\otimes e_a\) 独立，故每个 \(\alpha_{I,a}\) 都闭。取 \(\bar\partial v_{I,a}=\alpha_{I,a}\)，则
+	\[
+		\beta=(-1)^p\sum_{I,a}\mathrm dz_I\wedge v_{I,a}\otimes e_a
+	\]
+	满足 \(\bar\partial_E\beta=\alpha\)。所有步骤逐有限个系数进行，所得 \(\beta\) 光滑。
+\end{proof}
+
+次数 \(q=0\) 时，闭性表示全纯性，不能再向负次数求原像。例如常数函数 \(1\) 被 \(\bar\partial\) 消去，却不是任何负次数形式的微分。局部引理恰在正反全纯次数消去上同调，其零次核将保留为全纯截面层。逐变量证明也可参照\parencite[第0章第2节，第25--26页]{GriffithsHarris1994}；这里明确保留了截断函数、参数及换序符号。
 
 \subsection{丛值形式的细层消解}
 \label{g4:subsec:1602:02}
-待撰写
+令 \(\mathcal A^{p,q}(E)\) 为光滑 \(E\) 值形式层，令
+\[
+	\Omega_X^p(E)\coloneqq
+	\mathcal O\bigl(\Lambda^p(\mathrm T^{1,0}X)^*\otimes E\bigr)
+	=\Omega_X^p\otimes_{\mathcal O_X}\mathcal O(E)
+\]
+为全纯 \(E\) 值 \(p\) 形式层。这里 \(\Omega_X^0(E)=\mathcal O(E)\)。局部全纯坐标与标架把该层写成有限个 \(\mathcal O_X\) 的直和，秩为 \(r\binom np\)。
+
+\begin{proposition}\label{g4:prop:1602:fine-resolution}
+	对复流形 \(X\) 上的有限秩全纯向量丛 \(E\) 和 \(0\le p\le n\)，层复形
+	\begin{equation}\label{g4:eq:1602:dolbeault-resolution}
+		0\longrightarrow\Omega_X^p(E)\longrightarrow
+		\mathcal A^{p,0}(E)\xrightarrow{\bar\partial_E}
+		\mathcal A^{p,1}(E)\xrightarrow{\bar\partial_E}\cdots
+		\xrightarrow{\bar\partial_E}\mathcal A^{p,n}(E)
+		\longrightarrow0
+	\end{equation}
+	在每个茎上正合，且各 \(\mathcal A^{p,q}(E)\) 都是细层，并在 \(X\) 及每个开子集上无正次数层上同调。
+\end{proposition}
+\begin{proof}
+	零次核由全纯标架中的 Cauchy--Riemann 方程识别为 \(\Omega_X^p(E)\)。在正次数，一个闭形式芽可由邻域上的闭形式表示；若原代表的微分只在芽上为零，先缩小邻域使其真正为零。\cref{g4:thm:1602:local-dolbeault}随后给出一个更小邻域上的原像，故在茎上正合。末项的所有形式自动闭，因为 \((p,n+1)\) 形式为零，所以同一引理也证明末端满射。
+
+	复流形按约定 Hausdorff、第二可数，其底空间是有限维光滑流形。对局部有限开覆盖取从属光滑单位分解 \(\{\rho_i\}\)，乘法 \(\alpha\mapsto\rho_i\alpha\) 是 \(\mathcal A^{p,q}(E)\) 的层端同态，支集包含在相应开集内，局部有限和为恒等。因此各项是细层。第二卷第7.1节推论7.1.11证明：这种光滑函数层的模层在流形及任意开子集上均无上同调；其假设在这里全部满足。
+\end{proof}
+
+式\eqref{g4:eq:1602:dolbeault-resolution}是第三章线丛 Dolbeault 消解的高维丛值版本。细性属于每一个光滑形式层，并不要求单位分解与微分交换。事实上
+\[
+	\bar\partial_E(\rho_i\alpha)
+	=\bar\partial\rho_i\wedge\alpha+\rho_i\bar\partial_E\alpha.
+\]
+第一项正记录了把局部原像相加时产生的误差；全纯截面层也因此通常不细。
+
+\ProseParagraphBreak
+
+这里的有限秩丛对应有限秩局部自由层。一般凝聚层可以有支撑和秩的变化，不能直接当作一个处处同秩的光滑丛来使用式\eqref{g4:eq:1602:dolbeault-resolution}。例如圆盘上的 \(\mathcal O/(z)\) 在非零点的茎为零，在原点的茎非零；它无法成为某个固定秩向量丛的全纯截面层。处理一般凝聚层需要额外的局部自由消解或其他适当消解，不能省掉这一构造。
 
 \subsection{与层上同调的比较}
 \label{g4:subsec:1602:03}
-待撰写
+\begin{definition}\label{g4:def:1602:dolbeault-cohomology}
+	设 \(E\) 为复 \(n\) 维流形 \(X\) 上的全纯向量丛。其丛值\term[dolbeaultshangtongdiao]{Dolbeault 上同调}[Dolbeault cohomology]定义为
+	\[
+		H_{\bar\partial}^{p,q}(X,E)\coloneqq
+		\frac{\ker(\bar\partial_E:A^{p,q}(X,E)\to A^{p,q+1}(X,E))}
+		{\bar\partial_E A^{p,q-1}(X,E)}.
+	\]
+	超出 \(0\le p,q\le n\) 的形式空间取零；特别地，\(q=0\) 时分母为零。平凡线丛系数省略为 \(H_{\bar\partial}^{p,q}(X)\)。
+\end{definition}
+\symidx{\(H_{\bar\partial}^{p,q}(X,E)\)：丛值 Dolbeault 上同调}
+
+\begin{theorem}[Dolbeault 同构]\label{g4:thm:1602:dolbeault}
+	设 \(X\) 为复 \(n\) 维流形，\(E\to X\) 为有限秩全纯向量丛。对 \(0\le p\le n\) 和所有 \(q\ge0\)，有自然复线性同构
+	\begin{equation}\label{g4:eq:1602:dolbeault-isomorphism}
+		H^q\bigl(X,\Omega_X^p(E)\bigr)
+		\cong H_{\bar\partial}^{p,q}(X,E).
+	\end{equation}
+	特别地，\(q>n\) 时左侧为零。上述同构与全纯丛同态相容；当 \(p=0\) 时，可将 \(H^q(X,\mathcal O(E))\) 简记为 \(H^q(X,E)\)。
+\end{theorem}
+\begin{proof}
+	\cref{g4:prop:1602:fine-resolution}同时给出局部正合性与各项无上同调。第二卷第7.2节定理7.2.3的无上同调消解比较定理因此适用：取消解的整体截面，再取复形上同调，得到的就是被消解层的层上同调。右侧恰按定义为 \(H_{\bar\partial}^{p,q}(X,E)\)。
+
+	也可用短正合列直接看出这个比较如何计算。置
+	\[
+		\mathcal K^q=\ker\bigl(\bar\partial_E:
+		\mathcal A^{p,q}(E)\to\mathcal A^{p,q+1}(E)\bigr),
+		\qquad \mathcal K^0=\Omega_X^p(E).
+	\]
+	局部正合性给出 \(0\to\mathcal K^j\to\mathcal A^{p,j}(E)\to\mathcal K^{j+1}\to0\)。长正合列及中间层的无上同调性逐次给出
+	\[
+		H^q(X,\mathcal K^0)\cong H^1(X,\mathcal K^{q-1})
+		\cong\frac{\Gamma(X,\mathcal K^q)}
+		{\bar\partial_E\Gamma(X,\mathcal A^{p,q-1}(E))}
+		\quad(1\le q\le n).
+	\]
+	这正是闭形式模去整体正合形式。次数大于 \(n\) 时，移位最终落在 \(\mathcal K^n=\mathcal A^{p,n}(E)\) 的正次数上同调，故为零。零次是全纯截面与 \(\bar\partial_E\) 核的直接识别。全纯丛同态在全纯标架中与 \(\bar\partial\) 交换，因而给出消解的复形态射；比较定理的自然性证明最后的相容性。
+\end{proof}
+
+局部引理没有紧性要求，比较定理也没有。因此 \(H^q(X,E)\) 的形式模型适用于非紧复流形；有限维性则是下面另一个结论。标量的层论比较也见\parencite[第0章第3节，第44--45页]{GriffithsHarris1994}。
+
+\ProseParagraphBreak
+
+一个具体用途是把短正合列的连接同态写成微分。设 \(0\to S\xrightarrow{\iota}E\xrightarrow{\pi}Q\to0\) 为全纯向量丛短正合列，\(\alpha\in A^{0,q}(X,Q)\) 为闭形式。取光滑丛分裂，将它提升为 \(\widetilde\alpha\in A^{0,q}(X,E)\)。由于 \(\pi\bar\partial_E\widetilde\alpha=\bar\partial_Q\alpha=0\)，唯一存在 \(\gamma\in A^{0,q+1}(X,S)\) 满足
+\begin{equation}\label{g4:eq:1602:connecting-form}
+	\iota\gamma=\bar\partial_E\widetilde\alpha,
+	\qquad \delta[\alpha]=[\gamma].
+\end{equation}
+再作用一次微分可知 \(\gamma\) 闭。换一个提升只增加 \(\iota\eta\)，使 \(\gamma\) 增加 \(\bar\partial_S\eta\)；若 \(\alpha\) 改变一个正合项，先提升该项的原像即可得到同一类。因此公式良定义，并且按复形短正合列的定义正是连接同态。对 \(q=0\)，它回答了一个全纯商丛截面能否提升为全纯中间丛截面。
 
 \subsection{紧复流形上的有限维性}
 \label{g4:subsec:1602:04}
-待撰写
+现在假设 \(X\) 紧且无边界。给 \(X\) 选任意光滑 Hermitian 度量，其相应实黎曼度量为 \(g\)；给 \(E\) 选光滑 Hermitian 度量 \(h\)。它们可以通过光滑单位分解构造。形式丛取由 \(g\) 复化诱导的 Hermitian 度量，再与 \(h\) 作张量积；内积沿用本卷第一变量线性的约定。对光滑形式定义
+\[
+	(\alpha,\beta)_{L^2}=\int_X
+	\langle\alpha,\beta\rangle_{g,h}\,\mathrm dV_g,
+	\qquad
+	(\bar\partial_E\alpha,\beta)_{L^2}
+	=(\alpha,\bar\partial_E^*\beta)_{L^2}.
+\]
+局部分部积分产生一阶形式伴随 \(\bar\partial_E^*\)；没有边界，故不出现边界项。固定 \(p\)，在反全纯次数 \(q\) 上定义
+\begin{equation}\label{g4:eq:1602:dolbeault-laplacian}
+	\Delta_{\bar\partial,E,p,q}\coloneqq
+	\bar\partial_E\bar\partial_E^*
+	+\bar\partial_E^*\bar\partial_E.
+\end{equation}
+首尾两端的不存在算子按零处理。该算子称为丛值 Dolbeault Laplace 算子；其能量恒等式为
+\[
+	(\Delta_{\bar\partial,E,p,q}\alpha,\alpha)_{L^2}
+	=\|\bar\partial_E\alpha\|_{L^2}^2
+	+\|\bar\partial_E^*\alpha\|_{L^2}^2.
+\]
+
+\begin{proposition}\label{g4:prop:1602:elliptic-symbol}
+	在上述度量约定下，固定 \(p\) 的丛值 Dolbeault 复形是一阶椭圆复形。采用以 \(\partial/\partial x_j\) 的符号为 \(\mathrm i\xi_j\) 的约定，对非零实余切向量 \(\xi\) 有
+	\begin{equation}\label{g4:eq:1602:elliptic-symbol}
+		\sigma_1(\bar\partial_E)(\xi)=
+		\mathrm i\,\varepsilon_{\xi^{0,1}}\otimes I_E,
+		\qquad
+		\sigma_2(\Delta_{\bar\partial,E,p,q})(\xi)
+		=\frac12|\xi|_g^2 I.
+	\end{equation}
+	其中 \(\varepsilon_\eta\) 表示在整个形式上左外乘 \(\eta\)。
+\end{proposition}
+\begin{proof}
+	全纯标架中 \(\bar\partial_E\) 对系数求导，故符号就是把 \(\bar\partial\) 中的导数换成 \(\mathrm i\xi^{0,1}\) 并作外乘。即使使用光滑标架，新增的联络矩阵也是零阶项，不改变主符号。由于 \(\xi\) 为实，\(\xi^{1,0}\) 与 \(\xi^{0,1}\) 互为共轭；它们在诱导形式度量下正交且等长，故
+	\[
+		|\xi^{0,1}|^2=|\xi^{1,0}|^2=\tfrac12|\xi|_g^2>0.
+	\]
+	令 \(\eta=\xi^{0,1}\)。在以 \(\eta/|\eta|\) 为首个向量的正交余标架中，形式唯一分成含这个因子与不含这个因子的两部分。外乘及其伴随分别添加、删除此因子，因而
+	\[
+		\varepsilon_\eta\varepsilon_\eta^*
+		+\varepsilon_\eta^*\varepsilon_\eta
+		=|\eta|^2I.
+	\]
+	若 \(\varepsilon_\eta u=0\)，便有 \(u=\varepsilon_\eta(|\eta|^{-2}\varepsilon_\eta^*u)\)。这同时证明中间各项以及两端的符号序列正合。固定的全纯外代数与 \(E_x\) 只作为有限维系数，不改变该计算。
+
+	伴随符号为 \(-\mathrm i\varepsilon_\eta^*\otimes I_E\)，故 Laplace 符号是上述两个乘积之和，即 \(|\eta|^2I=|\xi|_g^2I/2\)。将全纯因子写在前面时出现的 \((-1)^p\) 在两个符号相乘时抵消，结果相同。
+\end{proof}
+
+\begin{theorem}\label{g4:thm:1602:hermitian-hodge}
+	设 \(X\) 为紧复 \(n\) 维流形，\(E\to X\) 为有限秩全纯向量丛，并选定上述光滑 Hermitian 度量。则
+	\[
+		\mathcal H_{\bar\partial}^{p,q}(X,E)
+		\coloneqq\ker\Delta_{\bar\partial,E,p,q}
+		=\ker\bar\partial_E\cap\ker\bar\partial_E^*
+	\]
+	是有限维的光滑形式空间。每个 Dolbeault 类具有唯一的调和代表，且有 \(L^2\) 正交直和
+	\begin{equation}\label{g4:eq:1602:hodge-decomposition}
+		A^{p,q}(X,E)=\mathcal H_{\bar\partial}^{p,q}(X,E)
+		\oplus\bar\partial_E A^{p,q-1}(X,E)
+		\oplus\bar\partial_E^* A^{p,q+1}(X,E).
+	\end{equation}
+	因此 \(H^q(X,\Omega_X^p(E))\) 有限维。若 \(\alpha\) 闭，\(\bar\partial_Eu=\alpha\) 可解当且仅当 \(\alpha\) 与全部调和 \((p,q)\) 形式正交。
+\end{theorem}
+\begin{proof}
+	当 \(n\ge1\) 时，\cref{g4:prop:1602:elliptic-symbol}把本题放入第三卷第13.4节的一阶椭圆复形范围：底流形紧致无边界，各项为有限秩复向量丛，系数光滑，度量正定，积分密度光滑且为正。该节定理13.4.7与定理13.4.9已证明一般的正交分解和有限维调和代表；它们允许复丛系数，并不局限于实微分形式。将其用于 \(D_q=\bar\partial_E\) 便得到所述分解和光滑有限维性。\(n=0\) 时，紧复流形是有限离散点集，全部结论直接归结为有限维线性代数。
+
+	为看清可解性，再写出该理论给出的算子。令 \(\Pi_q\) 为调和正交投影，\(G_q\) 为 \(\Delta_{\bar\partial,E,p,q}\) 在调和空间正交补上的逆，并在调和空间上取零。第三卷同一分解定理及其证明给出
+	\[
+		\alpha=\Pi_q\alpha+
+		\bar\partial_E\bar\partial_E^*G_q\alpha+
+		\bar\partial_E^*\bar\partial_EG_q\alpha,
+		\qquad
+		\bar\partial_EG_q=G_{q+1}\bar\partial_E.
+	\]
+	若 \(\alpha\) 闭，最后一项为零。因此
+	\[
+		\alpha=\Pi_q\alpha+
+		\bar\partial_E(\bar\partial_E^*G_q\alpha).
+	\]
+	它与 \(\Pi_q\alpha\) 代表同一类。当调和形式同时正合时，与自身配对得到其范数为零，所以代表唯一。又因正合像与调和空间正交，可解性等价于 \(\Pi_q\alpha=0\)，此时可取 \(u=\bar\partial_E^*G_q\alpha\)。最后结合\cref{g4:thm:1602:dolbeault}即得层上同调的有限维性。
+\end{proof}
+
+这一结论只要求 Hermitian 度量。伴随、调和代表和 Green 算子会随度量改变，上同调空间本身则由全纯结构确定。Dolbeault 调和理论的这一出发点也见\parencite[第0章第6节，第80--83页]{GriffithsHarris1994}。把 \(\bar\partial\) 调和形式进一步与 \(\mathrm d\) 调和形式联系起来，需要第十七章将证明的 Kähler 恒等式。
+
+\begin{example}\label{g4:exm:1602:noncompact-infinite}
+	在 \(X=\mathbb C\) 上取平凡线丛，\(H_{\bar\partial}^{0,0}(X)=\mathcal O(\mathbb C)\) 含线性无关的 \(1,z,z^2,\ldots\)，故无限维。局部 Dolbeault 引理和层上同调比较在这里仍成立；缺少的是使整体椭圆核有限维的紧性。
+\end{example}
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

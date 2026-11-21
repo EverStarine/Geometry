@@ -1,11 +1,11 @@
 % !TeX root = ../../Book5.tex
 % 纲要标题：### 22.2 闭嵌入与典范层
 % 纲要位置：几何学计划纲要.md，第 5920 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
-% * 局部 Koszul 和 Ext
+% * Koszul 消解与局部 Ext
 % * 光滑闭嵌入的余法行列式
 % * 伴随公式
 % * 由环境对偶传递到子簇
@@ -15,21 +15,144 @@
 \section{闭嵌入与典范层}
 \label{g5:sec:2202}
 
-待撰写
+设 \(i:X\hookrightarrow P=\mathbb P^N_k\) 是一个闭浸入，\(\mathcal F\) 是 \(X\) 上的凝聚层。把 \(\mathcal F\) 沿 \(i\) 作直像不会改变上同调，见\cref{g5:lem:closed-immersion-cohomology}。可是上一节在 \(P\) 上与 \(H^a(X,\mathcal F)\) 配对的是次数 \(N-a\) 的 Ext，预期在 \(n\) 维的 \(X\) 上应当只需次数 \(n-a\)。中间相差的 \(N-n\) 从哪里来？先看一个局部方程 \(f\)。若 \(f\) 是非零因子，则 \(A/(f)\) 到 \(A\) 的每个 \(A\) 线性映射都为零，而用两项消解计算却有 \(\operatorname{Ext}^1_A(A/(f),A)\simeq A/(f)\)。以下把这个次数的变化推广到多个局部方程，并跟踪更换方程时同构怎样变化。
 
-\subsection{局部 Koszul 和 Ext}
+\subsection{Koszul 消解与局部 Ext}
 \label{g5:subsec:2202:01}
-待撰写
+
+设 \(A\) 是 Noether 环，\(I=(f_1,\ldots,f_c)\) 由这个次序的正则序列生成，置 \(B=A/I\)。回顾\cref{g5:thm:regular-koszul-acyclic}，取 \(E=Ae_1\oplus\cdots\oplus Ae_c\)，以 \(e_j\mapsto f_j\) 确定 Koszul 微分。复形放在同调次数 \(0,\ldots,c\)，第 \(q\) 项是 \(\bigwedge^q E\)，增广到 \(B\) 后正合。因此可从这一个长度为 \(c\) 的自由消解计算 \(\operatorname{Ext}_A^q(B,L)\)。
+
+\begin{lemma}\label{g5:lem:koszul-dual-determinant}
+	设 \(A\) 是 Noether 环，理想 \(I\) 在 \(V(I)\) 的每点附近由长度 \(c\) 的正则序列生成，\(B=A/I\)，\(L\) 是可逆 \(A\) 模。则 \(\operatorname{Ext}^q_A(B,L)=0\) 对 \(q\ne c\) 成立，且有自然的 \(B\) 模同构
+	\[
+		\operatorname{Ext}^c_A(B,L)
+		\simeq \operatorname{Hom}_B\bigl(\det(I/I^2),L\otimes_A B\bigr).
+	\]
+	在沿 \(V(I)\) 取的局部图上，\(\det(I/I^2)=\bigwedge_B^c(I/I^2)\)。余维为零时，空楔积取为 \(1\)。
+\end{lemma}
+\begin{proof}
+	先在一张具有有序方程 \(f_1,\ldots,f_c\) 的图上计算。楔积 \(\bigwedge^qE\otimes\bigwedge^{c-q}E\to\det E\) 为完美配对。因此对 Koszul 消解施以 \(\operatorname{Hom}_A(-,L)\)，第 \(q\) 项可写成 \(\bigwedge^{c-q}E\otimes(\det E)^\vee\otimes L\)。为看清其微分，设 \(u\in\bigwedge^{q+1}E\)、\(v\in\bigwedge^{c-q}E\)。楔积 \(u\wedge v\) 因次数过大而为零，故
+	\[
+		\mathrm d u\wedge v=(-1)^q u\wedge\mathrm d v.
+	\]
+	这说明对偶微分与反向编号的 Koszul 微分逐项只差符号，因而其核与像由同一个正合性计算给出。只有 \(q=c\) 可能非零。在该次，一个上链 \(\phi:\det E\to L\) 由 \(\phi(e_1\wedge\cdots\wedge e_c)\) 唯一决定。前一项的像正是取值落在 \(IL\) 中的这些上链，因为顶次 Koszul 微分的坐标是带交替号的 \(f_1,\ldots,f_c\)。
+
+	由\cref{g5:prop:regular-conormal-sheaf}，\(\bar f_j=f_j\bmod I^2\) 构成 \(I/I^2\) 的基。把 \([\phi]\) 送到如下线性映射便得到题中的局部同构：
+	\[
+		\bar f_1\wedge\cdots\wedge\bar f_c
+		\longmapsto \phi(e_1\wedge\cdots\wedge e_c)\bmod IL .
+	\]
+	若另一组方程为 \(g_a=\sum_b u_{ab}f_b\)，则从 \(g\) 的 Koszul 复形到 \(f\) 的复形有提升 \(B\) 上恒等的链映射，次数一把第 \(a\) 个基送到 \(\sum_bu_{ab}e_b\)。顶次取值和余法基的楔积同时乘以 \(\det(\bar u_{ab})\)，所以确定同一个行列式线上的映射。两个消解之间任何提升恒等的比较都链同伦，不能改变所得 Ext 类。这些计算与局部化相容（各图采用有限秩自由消解），在 \(V(I)\) 之外 \(B\) 为零。由于 \(A\) 为 Noether 环，有限模 \(B\) 有逐项有限自由消解，故其 Ext 与任意主开局部化交换；于是局部同构给出所述整体同构。
+\end{proof}
+
+例如 \(A=k[u,v]\)、\(I=(u,v)\) 时，顶次 Ext 是一维的。若用 \(f=(u,v)\) 来记录顶项的取值为 \(1\)，改用 \(g=(v,u)\) 记录同一个类，取值就是 \(-1\)。写作从 \(\det(I/I^2)\) 出发的映射恰好保留了这个换序规律。
 
 \subsection{光滑闭嵌入的余法行列式}
 \label{g5:subsec:2202:02}
-待撰写
+
+现在让 \(k\) 为任意域，\(X\) 为 \(k\) 上光滑纯 \(n\) 维概形，给定闭浸入 \(i:X\hookrightarrow P=\mathbb P^N_k\)。按\cref{g5:def:conormal-normal-sheaves}，以 \(\mathcal I\) 表示定义理想层，在 \(X\) 上记余法层为 \(\mathcal C_{X/P}=i^*\mathcal I\)，其直像为 \(\mathcal I/\mathcal I^2\)。以下所用的光滑性是 \(X\) 对 \(k\) 的光滑性。
+
+\begin{proposition}\label{g5:prop:smooth-conormal-sequence}
+	对域 \(k\) 上光滑纯 \(n\) 维概形到 \(P=\mathbb P^N_k\) 的闭浸入 \(i:X\hookrightarrow P\)，定义理想在 \(X\) 的每一点附近由长度 \(c=N-n\) 的正则序列生成，并有局部分裂的短正合列
+	\[
+		0\longrightarrow\mathcal C_{X/P}
+		\xrightarrow{\ \mathrm d\ }i^*\Omega^1_{P/k}
+		\longrightarrow\Omega^1_{X/k}\longrightarrow0 .
+	\]
+\end{proposition}
+\begin{proof}
+	在环境的标准仿射图及其主开集上写 \(X\) 的方程为 \(B=A/I\)。由\cref{g5:thm:conormal-sequence}，只需证明左端单射。把开集缩小到 \(B\) 的光滑呈示图，形式光滑性给出平方零商 \(A/I^2\to B\) 的一个 \(k\) 代数截面 \(s\)，见\cref{g5:thm:formal-smooth-presentation}。对 \(a\in A\)，置
+	\[
+		D(a)=(a\bmod I^2)-s(a\bmod I)\in I/I^2 .
+	\]
+	由于 \((I/I^2)^2=0\)，展开 \(D(ab)\) 得到 Leibniz 公式。因此 \(D\) 诱导 \(B\otimes_A\Omega^1_{A/k}\to I/I^2\)，它把每个 \(\mathrm df\)（\(f\in I\)）送回 \(f\bmod I^2\)，是左逆。中项和右项的秩分别是 \(N,n\)。这是因为标准光滑图上的微分层局部自由，其秩等于该图的相对维数，见\cref{g5:prop:standard-smooth-differentials}。于是余法层也局部自由，且秩为 \(c\)。
+
+	固定 \(x\in X\)，从 \(I\) 中取 \(f_1,\ldots,f_c\) 提升余法层的一组局部基。在环境局部环 \(R=\mathcal O_{P,x}\) 中，\(IR=(f_1,\ldots,f_c)+(IR)^2\)，且 \(IR\) 包含于极大理想 \(\mathfrak m\)。对 \(IR/(f_1,\ldots,f_c)\) 用 Nakayama 引理，便知 \(IR=(f_1,\ldots,f_c)\)。余法列局部分裂又表明，\(\mathrm df_j\) 在 \(\Omega^1_{P/k}\otimes\kappa(x)\) 中线性无关。由于 \(\mathrm d(\mathfrak m^2)\) 在这一个纤维中为零，\(f_j\) 在 \(\mathfrak m/\mathfrak m^2\) 中也线性无关。
+
+	环境在 \(k\) 上光滑，\(R\) 为正则局部环，见\cref{g5:thm:smooth-geometric-fibers}。把 \(f_j\bmod\mathfrak m^2\) 补成一组基并提升到 \(R\)，便得一组正则参数。由\cref{g5:thm:regular-parameters}，其前 \(c\) 项构成正则序列。生成元商模及逐步乘以 \(f_j\) 的核都是有限模，在 \(x\) 处消失就能在某个邻域上消失。取有限个这种邻域的交，便得所需的一张正则方程图。
+\end{proof}
+
+在余法列中先取一组余法基，再将 \(\Omega^1_{X/k}\) 的一组基提升到中项。按此顺序作楔积给出
+\[
+	\det(\mathcal C_{X/P})\otimes\det(\Omega^1_{X/k})
+	\xrightarrow{\ \sim\ } i^*\det(\Omega^1_{P/k}).
+\]
+更换提升只会加上余法项，与已有的全部余法基再作楔积时为零。两组基分别换基时，则两边都乘以相同的两个行列式的积。由此可见该同构在各图上粘合，也可看清楔积中两组基的先后次序。
 
 \subsection{伴随公式}
 \label{g5:subsec:2202:03}
-待撰写
+
+\begin{definition}\label{g5:def:smooth-canonical-sheaf}
+	设 \(Y\) 是域 \(k\) 上的光滑纯 \(d\) 维概形。其\term[dianfanceng]{典范层}[canonical sheaf]取为 \(\omega_{Y/k}=\bigwedge^d\Omega^1_{Y/k}\)。微分层局部自由且秩为 \(d\)，所以典范层可逆。固定基域时简记为 \(\omega_Y\)。
+\end{definition}
+
+\symidx{\(\omega_{X/k}\)：光滑纯维概形的典范层}
+\begin{corollary}[伴随公式]\label{g5:cor:smooth-adjunction-formula}
+	设 \(i:X\hookrightarrow P=\mathbb P^N_k\) 是域 \(k\) 上光滑纯 \(n\) 维概形的闭浸入，置 \(c=N-n\)，\(\mathcal N_{X/P}=\mathcal C_{X/P}^{\vee}\)。则有自然同构
+	\[
+		\omega_X\simeq i^*\omega_P\otimes\det(\mathcal N_{X/P}).
+	\]
+	作为 \(P\) 上的层，\(\mathcal E\!xt_P^c(i_*\mathcal O_X,\omega_P)\simeq i_*\omega_X\)，其他次数的内部 Ext 为零。
+\end{corollary}
+\begin{proof}
+	余法短正合列的行列式同构把 \(\omega_X\) 识别为 \(\mathcal H\!om_X(\det\mathcal C_{X/P},i^*\omega_P)\)，这就是第一式。对环境的每张正则方程图应用\cref{g5:lem:koszul-dual-determinant}，取 \(L\) 为环境典范层在该图上的可逆模。有限局部自由消解计算内部 Ext，见\cref{g5:prop:sheaf-ext-local-calculation}。上引理中的换基公式保证所得局部同构拼成第二个同构。
+\end{proof}
+
+\Cref{g5:cor:smooth-adjunction-formula}的第一式称为\term[bansuigongshi]{伴随公式}[adjunction formula]。例如令 \(X=\mathbb P^n_k\) 线性嵌入 \(\mathbb P^N_k\)。\(c\) 个独立线性方程给出 \(\mathcal C_{X/P}\simeq\mathcal O_X(-1)^{\oplus c}\)，其法层行列式为 \(\mathcal O_X(c)\)。所以伴随公式给出 \(\omega_X\simeq\mathcal O_X(-N-1+c)=\mathcal O_X(-n-1)\)。加回法向行列式，恰好消去了环境维数中多出的 \(c\)。余法短正合列的行列式以及局部完全交的内部 Ext 计算，分别见\cite[第II章第8节，命题8.20，第182页；第III章第7节，定理7.11及证明，第245--246页]{Hartshorne1977}。
 
 \subsection{由环境对偶传递到子簇}
 \label{g5:subsec:2202:04}
-待撰写
+
+局部 Koszul 消解处理的是 \(i_*\mathcal O_X\)。例如在 \(X\) 上取一个非局部自由的模层 \(\mathcal F\)，单凭定义 \(X\) 的方程还不能写出 \(\mathcal F\) 的关系。下面先在环境上消解第二变元，再从消解中取出被 \(\mathcal I\) 消去的部分。这样会得到一个可用于所有 \(\mathcal F\) 的复形。
+
+\begin{theorem}\label{g5:thm:embedding-ext-comparison}
+	设 \(k\) 为域，\(i:X\hookrightarrow P=\mathbb P^N_k\) 为闭浸入，其中 \(X\) 在 \(k\) 上光滑、纯 \(n\) 维。置 \(c=N-n\)。对 \(X\) 上的凝聚层 \(\mathcal F\) 和每个 \(j\ge0\)，有关于 \(\mathcal F\) 自然的整体 Ext 同构
+	\[
+		\operatorname{Ext}^{c+j}_{P}(i_*\mathcal F,\omega_P)
+		\simeq \operatorname{Ext}^j_X(\mathcal F,\omega_X).
+	\]
+	对 \(0\le r<c\)，有 \(\operatorname{Ext}^{r}_{P}(i_*\mathcal F,\omega_P)=0\)。
+\end{theorem}
+\begin{proof}
+	若 \(\mathcal J\) 为 \(P\) 上的模层，其被 \(\mathcal I\) 消去的子层支撑在闭集 \(X\) 上，来自 \(X\) 上的一个模层，记为 \(i^\flat\mathcal J\)。具体地，\(i_*i^\flat\mathcal J=\mathcal H\!om_P(i_*\mathcal O_X,\mathcal J)\)，同构把局部同态送到它在 \(1\) 上的值。任一 \(\mathcal O_P\) 线性映射 \(i_*\mathcal F\to\mathcal J\) 的像都被 \(\mathcal I\) 消去，因而恰有自然伴随
+	\[
+		\operatorname{Hom}_P(i_*\mathcal F,\mathcal J)
+		=\operatorname{Hom}_X(\mathcal F,i^\flat\mathcal J).
+	\]
+	这里两边都是整体 Hom。闭浸入的直像正合，这可以在 \(X\) 上和补集上分别取茎验证。因此当 \(\mathcal J\) 内射时，右边作为 \(\mathcal F\) 的反变函子正合，故 \(i^\flat\mathcal J\) 在 \(X\) 上内射。
+
+	在 \(P\) 上取内射消解 \(\omega_P\to\mathcal J^\bullet\)，置 \(\mathcal B^\bullet=i^\flat\mathcal J^\bullet\)。各 \(\mathcal B^q\) 内射。由内部 Ext 的定义，\(i_*\mathcal H^q(\mathcal B^\bullet)=\mathcal E\!xt_P^q(i_*\mathcal O_X,\omega_P)\)，故\cref{g5:cor:smooth-adjunction-formula}表明它只在次数 \(c\) 有上同调层 \(\omega_X\)。
+
+	为从这个计算得到一份普通内射消解，记 \(\mathcal D^q=\operatorname{im}(\mathcal B^{q-1}\to\mathcal B^q)\)。从 \(\mathcal D^0=0\) 开始，对 \(q<c\) 有短正合列
+	\[
+		0\longrightarrow\mathcal D^q\longrightarrow\mathcal B^q
+		\longrightarrow\mathcal D^{q+1}\longrightarrow0 .
+	\]
+	一旦 \(\mathcal D^q\) 内射，此列即分裂，\(\mathcal D^{q+1}\) 也就成为内射层的直和项。归纳可知 \(\mathcal D^c\) 内射。因此 \(\mathcal B^c/\mathcal D^c\) 内射，并有内射消解
+	\[
+		0\longrightarrow\omega_X\longrightarrow\mathcal B^c/\mathcal D^c
+		\longrightarrow\mathcal B^{c+1}\longrightarrow\mathcal B^{c+2}
+		\longrightarrow\cdots .
+	\]
+	在原来的复形中，把 \(c\) 次以前的项商掉，并在 \(c\) 次模去 \(\mathcal D^c\)，得到的恰是这个消解从次数 \(c\) 开始排列的复形。投影的核由刚才逐项分裂的正合列组成，故施以 \(\operatorname{Hom}_X(\mathcal F,-)\) 后仍正合。而逐项伴随已经把 \(\operatorname{Hom}_X(\mathcal F,\mathcal B^\bullet)\) 与计算环境整体 Ext 的复形等同。取上同调，得到次数低于 \(c\) 的消失和其余各次的同构。投影本身无需选择分裂，且消解之间的比较唯一到同伦，故同构关于 \(\mathcal F\) 自然。
+\end{proof}
+
+把同构反向看，可以直接跟踪配对中的复合。在上链平移的约定 \((C[r])^a=C^{a+r}\)、\(\mathrm d_{C[r]}=(-1)^r\mathrm d_C\) 下，\(\operatorname{Ext}^j_X(\mathcal F,\omega_X)\) 中的类写作 \(b:\mathcal F\to\omega_X[j]\)。上述伴随在消解上逐项成立，伴随的求值即包含 \(i_*\mathcal B^\bullet\to\mathcal J^\bullet\)。用 \(\mathcal B^\bullet\simeq\omega_X[-c]\) 改写它，得到基本类
+\[
+	\epsilon_i:i_*\omega_X\longrightarrow\omega_P[c].
+\]
+在\cref{g5:thm:embedding-ext-comparison}中取 \(\mathcal F=\omega_X\)、\(j=0\)，\(\epsilon_i\) 就对应 \(\omega_X\) 的恒等同态。局部平凡化 \(\omega_X\) 后，它由\cref{g5:lem:koszul-dual-determinant}中的有序顶项取值给出。这个局部描述也唯一确定整体类：对 \(i_*\omega_X\) 作同一内部 Ext 计算，只有次数 \(c\) 留下 \(i_*\mathcal O_X\)，因此\cref{g5:thm:local-global-ext}在总次数 \(c\) 只留下该层的整体截面。一个类 \(b\) 的环境对应类由下列复合给出：
+\[
+	i_*\mathcal F\xrightarrow{\ i_*b\ }i_*\omega_X[j]
+	\xrightarrow{\ \epsilon_i[j]\ }\omega_P[c+j].
+\]
+这是同一个伴随的逆向描述。因 \(i_*\) 正合，对 \(X\) 上的另一扩张先作 Yoneda 复合再直像，等于先把各箭头直像再复合。这也说明为什么这里对所有 \(\mathcal F\) 都要使用同一个基本类。
+
+\ProseParagraphBreak
+
+在一点附近还可以检查两个闭浸入相继出现时的次序。设先用 \(f_1,\ldots,f_c\) 截出 \(X\)，又在 \(X\) 上用正则序列 \(t_1,\ldots,t_r\) 截出更小的闭子概形。把 \(t_j\) 提升到环境，此复合用 \((f_1,\ldots,f_c,t_1,\ldots,t_r)\) 的 Koszul 复形计算。在张量积 \(K(f)\otimes K(t)\) 上，若 \(u\) 的同调次数为 \(a\)，则
+\[
+	\mathrm d(u\otimes v)=\mathrm d u\otimes v+(-1)^a u\otimes\mathrm d v .
+\]
+这正给出按上述次序排成的外代数的微分。按上链平移写复合时，先作用在第二块的 \(r\) 次顶项映射越过第一块次数 \(a\) 的向量，要乘以 \((-1)^{ar}\)。在两块都是顶次时，此因子为 \((-1)^{cr}\)。因此比较两次取顶项与一次取全部顶项，符号只由这两块的长度和次序决定。特别在 \(k\) 有理光滑点取 \(t_1,\ldots,t_n\) 为局部参数时，余切基也依次排列为 \(\mathrm df_1,\ldots,\mathrm df_c,\mathrm dt_1,\ldots,\mathrm dt_n\)。若采用另一组同序的局部方程和参数，顶项系数与行列式线仍按同一行列式变换。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

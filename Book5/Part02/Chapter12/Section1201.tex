@@ -1,13 +1,13 @@
 % !TeX root = ../../Book5.tex
 % 纲要标题：### 12.1 对角和分离性
 % 纲要位置：几何学计划纲要.md，第 5472 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
 % * 对角态射及分离判据
 % * 仿射和开覆盖计算
-% * 双原点的失效
+% * 双原点直线的非分离性
 % * 基变换和复合的稳定性
 % 
 % 纲要内容结束
@@ -15,21 +15,143 @@
 \section{对角和分离性}
 \label{g5:sec:1201}
 
-待撰写
+两点在仿射直线上重合，意味着它们的坐标满足方程 \(t_1-t_2=0\)。在概形 \(X\) 上不一定能给所有点选同一组坐标，但对任意两个 \(S\) 态射 \(a,b:T\to X\)，仍然可以问它们在 \(T\) 的哪一个子概形上相等。把 \(a,b\) 合为 \(T\to X\times_S X\)，这个问题就归结为寻找乘积中由两份相同态射给出的部分。在每张仿射图上，这个部分由两边坐标函数相等的一组方程截出。分离性所要求的是，这些局部方程在整个乘积中确定一个闭子概形。
 
 \subsection{对角态射及分离判据}
 \label{g5:subsec:1201:01}
-待撰写
+
+\begin{definition}\label{g5:def:separated-morphism}
+	设 \(f:X\to S\) 为概形态射。由纤维积的泛性质，两个恒等态射 \(\operatorname{id}_X,\operatorname{id}_X\) 唯一确定一个 \(S\) 态射
+	\[
+		\Delta_{X/S}=(\operatorname{id}_X,\operatorname{id}_X):
+		X\longrightarrow X\times_S X,
+	\]
+	称为 \(f\) 的\term[duijiaotaishe]{对角态射}[diagonal morphism]。若 \(\Delta_{X/S}\) 是闭浸入，则称 \(f\) 为\term[fenlitaishe]{分离态射}[separated morphism]，也称 \(X\) 在 \(S\) 上分离。不指明基底而称 \(X\) 分离时，基底取 \(\operatorname{Spec}\mathbb Z\)。
+\end{definition}
+\symidx{\(\Delta_{X/S}\)：概形态射 \(X\to S\) 的对角态射}
+
+设 \(p_1,p_2\) 是两个投影。给定 \(h:T\to X\times_S X\)，当且仅当 \(p_1h=p_2h\) 时，\(h\) 能经 \(\Delta_{X/S}\) 分解。事实上，分解中的 \(T\to X\) 只能是 \(p_1h\)，而两个分量相等就保证 \(\Delta_{X/S}p_1h=h\)。这里要比较的是态射，包括它们对函数的拉回。例如在\cref{g5:exm:complex-fiber-product-two-points}中，\(\operatorname{Spec}\mathbb C\) 在 \(\operatorname{Spec}\mathbb R\) 上与自身的乘积有两个点。两个点向两边投影的底层点完全相同，对角却只选出由乘法 \(\mathbb C\otimes_{\mathbb R}\mathbb C\to\mathbb C\) 确定的那一点。
+
+\begin{definition}\label{g5:def:scheme-immersion}
+	若概形态射 \(i:Z\to Y\) 可以分解为到某个开子概形 \(W\subseteq Y\) 的闭浸入 \(Z\hookrightarrow W\) 与开浸入 \(W\hookrightarrow Y\) 的复合，则称 \(i\) 为\term[jinru]{浸入}[immersion]。
+\end{definition}
+
+闭浸入可以在靶的开覆盖上检验。事实上，设 \(Y=\bigcup_\lambda V_\lambda\)，且 \(i^{-1}(V_\lambda)\to V_\lambda\) 都是闭浸入。像 \(i(Z)\) 与每个 \(V_\lambda\) 相交所得是闭集，故 \(i(Z)\) 在 \(Y\) 中闭。对每个 \(y\in i(Z)\)，取一个包含 \(y\) 的 \(V_\lambda\)，便知 \(y\) 有唯一原像。各局部同胚的逆在公共部分一致，因而给出从 \(i(Z)\) 到 \(Z\) 的连续逆。最后，\(\mathcal O_Y\to i_*\mathcal O_Z\) 的茎满性在同一覆盖上已经成立。反过来，闭浸入的定义在限制到任何靶开集时都保持。
+
+\begin{theorem}\label{g5:thm:diagonal-immersion}
+	任意概形态射 \(f:X\to S\) 的对角都是浸入。\(f\) 分离，当且仅当 \(\Delta_{X/S}(X)\) 是 \(X\times_S X\) 的闭子集。
+\end{theorem}
+\begin{proof}
+	在 \(S\) 中取仿射开集 \(W=\operatorname{Spec}R\)，在 \(f^{-1}(W)\) 中取仿射开集 \(U=\operatorname{Spec}A\)。由\cref{g5:lem:fiber-product-open-restriction,g5:prop:affine-fiber-product}，乘积中有仿射开集 \(U\times_W U=\operatorname{Spec}(A\otimes_R A)\)，对角在其上的逆像正是 \(U\)。这段对角对应于乘法同态
+	\[
+		\mu:A\otimes_R A\longrightarrow A,\qquad a\otimes b\longmapsto ab.
+	\]
+	它把两个投影诱导的 \(A\to A\otimes_R A\) 都复合成恒等，所以确实给出对角。每个 \(a\) 都是 \(a\otimes1\) 的像，故 \(\mu\) 满射。它的核由所有 \(a\otimes1-1\otimes a\) 生成。若记这些差生成的理想为 \(J\)，则模 \(J\) 后有 \(a\otimes b=ab\otimes1\)。因此 \(a\mapsto [a\otimes1]\) 给出了 \((A\otimes_R A)/J\to A\) 的逆。由\cref{g5:prop:quotient-closed-immersion}，\(U\to U\times_W U\) 是闭浸入。
+
+	先让 \(W\) 遍历 \(S\) 的一个仿射开覆盖，再用这样的 \(U\) 覆盖各 \(f^{-1}(W)\)。各 \(U\times_W U\) 的并是乘积的一个开子概形 \(P_0\)，其中包含全部对角像。对角 \(X\to P_0\) 在这个开覆盖上是闭浸入，故为闭浸入。这就得到到整个乘积的浸入。若对角像在整个乘积中也闭，则 \(P_0\) 与对角像的开补集覆盖乘积，在后一开集上的逆像为空，空概形到它是闭浸入。再用靶开覆盖检验，对角本身就是闭浸入。反向直接来自闭浸入像闭。
+\end{proof}
+
+特别地，\(\operatorname{Spec}A\to\operatorname{Spec}R\) 总是分离，不需要 \(A\) 在 \(R\) 上有限生成。仿射对角的计算以及由对角像判分离的结论见\cite[第II章第4节，命题4.1及推论4.2，第96--97页]{Hartshorne1977}。
 
 \subsection{仿射和开覆盖计算}
 \label{g5:subsec:1201:02}
-待撰写
 
-\subsection{双原点的失效}
+前一证明只用同一仿射图 \(U\) 的两份乘积，得到了对角像的一个开邻域。要知道它在整个乘积中是否闭，还须比较来自两张不同图的坐标。先把闭浸入在仿射靶上的形式说清楚。
+
+\begin{proposition}\label{g5:prop:closed-immersion-affine-criterion}
+	概形态射 \(i:Z\to Y\) 是闭浸入，当且仅当在 \(Y\) 的一个仿射开覆盖上，每个成员 \(V=\operatorname{Spec}A\) 的逆像都是仿射概形，且 \(A\to\Gamma(i^{-1}(V),\mathcal O_Z)\) 满射。若 \(i\) 是闭浸入，则此条件对 \(Y\) 的每个仿射开集都成立。闭浸入的复合和任意基变换仍是闭浸入。
+\end{proposition}
+\begin{proof}
+	给定覆盖上的商环描述，由\cref{g5:prop:quotient-closed-immersion}和闭浸入在靶上的局部性，即得 \(i\) 是闭浸入。现在设 \(i\) 是闭浸入，限制到任意仿射靶开集后可写 \(Y=\operatorname{Spec}A\)。
+
+	先证 \(Z\) 仿射。若 \(y=i(z)\)，选 \(Z\) 中 \(z\) 的一个仿射开邻域 \(U\)。因为 \(Z\) 同胚于 \(Y\) 的子空间 \(i(Z)\)，可取 \(Y\) 中的开集 \(V\) 使 \(i^{-1}(V)=U\)。在 \(V\) 内选主开邻域 \(D(h)\ni y\)。它在 \(Z\) 中的逆像包含于 \(U\)，正是 \(U\) 中由 \(h\) 的拉回确定的主开集，因而仿射。若 \(y\) 在闭像外，选与像不交的主开邻域，逆像是 \(\operatorname{Spec}0\)。如此得到的主开集覆盖 \(Y\)。由仿射态射的靶局部性\cref{g5:prop:finite-morphism-local-target}，\(Z=\operatorname{Spec}B\) 仿射。
+
+	令 \(\alpha:A\to B\) 为 \(i\) 对应的同态。对 \(\mathfrak p\in\operatorname{Spec}A\)，直接像层在 \(\mathfrak p\) 的茎是 \((A\setminus\mathfrak p)^{-1}B\)。事实上，主开邻域 \(D(h)\) 上的直接像截面为 \(B_{\alpha(h)}\)，对所有 \(h\notin\mathfrak p\) 取芽，正允许所有这样的 \(\alpha(h)\) 作分母。于是 \(\alpha\) 在每个 \(\mathfrak p\) 处局部化都是满射。其 \(A\) 模余核 \(C\) 满足 \(C_{\mathfrak p}=0\) 对所有 \(\mathfrak p\) 成立。若有 \(0\ne c\in C\)，取包含 \(\operatorname{Ann}_A(c)\) 的极大理想 \(\mathfrak m\)，则 \(c/1\ne0\) 于 \(C_{\mathfrak m}\)，矛盾。故 \(\alpha\) 满射，\(B=A/\ker\alpha\)。
+
+	最后，基变换时，可在新靶选取落入原靶某个仿射开集 \(\operatorname{Spec}A\) 的仿射图 \(\operatorname{Spec}A'\)。若原闭浸入在此由 \(A\to A/I\) 给出，则换底后的环同态为
+	\[
+		A'\longrightarrow (A/I)\otimes_A A'\cong A'/IA'.
+	\]
+	这仍是商同态。复合时，在最外的仿射靶上先取一次商，再取商，所得复合仍满。由已证判据，两种运算都保持闭浸入。
+\end{proof}
+
+\begin{theorem}\label{g5:thm:separated-affine-cover}
+	设 \(f:X\to S\) 为概形态射。选 \(S\) 的仿射开覆盖 \(\{W_\lambda=\operatorname{Spec}R_\lambda\}\)，并为每个 \(f^{-1}(W_\lambda)\) 选仿射开覆盖 \(\{U_{\lambda i}=\operatorname{Spec}A_{\lambda i}\}\)。则 \(f\) 分离当且仅当对每个 \(\lambda\) 和每对 \(i,j\)，交 \(H=U_{\lambda i}\cap U_{\lambda j}\) 仿射，并且限制函数给出的同态
+	\[
+		A_{\lambda i}\otimes_{R_\lambda}A_{\lambda j}
+		\longrightarrow\Gamma(H,\mathcal O_X),
+		\qquad a\otimes b\longmapsto a|_H\,b|_H
+	\]
+	满射。若 \(f\) 分离，这两项对同一仿射靶开集上方任意两张仿射源图都成立。
+\end{theorem}
+\begin{proof}
+	乘积 \(P=X\times_S X\) 由仿射开集 \(U_{\lambda i}\times_{W_\lambda}U_{\lambda j}\) 覆盖。事实上，任一点的两个投影在 \(S\) 有相同的像，先用 \(W_\lambda\) 包含此像，再分别用 \(U_{\lambda i},U_{\lambda j}\) 包含这两个投影。因 \(p_1\Delta=p_2\Delta=\operatorname{id}_X\)，上述乘积图的逆像就是 \(U_{\lambda i}\cap U_{\lambda j}\)。两个投影分别拉回两张源图上的函数，故对角在这张图上诱导的环同态正是题中的同态。对 \(\Delta\) 应用\cref{g5:prop:closed-immersion-affine-criterion}得到等价性。若 \(\Delta\) 已知是闭浸入，同一命题适用于任意这样的仿射乘积图。
+\end{proof}
+
+取交集为空时，右端是零环，判据仍然适用。若 \(f\) 是仿射态射，则每个 \(f^{-1}(W_\lambda)\) 自身就是一张仿射图，待检验的同态都成为乘法同态。所以每个仿射态射都分离，特别地，每个有限态射都分离。仿射交上须同时检验的两个条件以及相应的粘合例见\cite[第2章第4节，命题2.4.2、例2.4.4，第82--83页]{MumfordOda2015}。
+
+\subsection{双原点直线的非分离性}
 \label{g5:subsec:1201:03}
-待撰写
+
+\begin{example}\label{g5:exm:doubled-origin-not-separated}
+	设 \(k\) 为域，令 \(X\) 为\cref{g5:exm:line-double-origin}的双原点直线。两张图 \(X_+=\operatorname{Spec}k[t_+]\)、\(X_-=\operatorname{Spec}k[t_-]\) 在去掉各自原点后按 \(t_+=t_-=t\) 粘合。两张不同图的交已是仿射的，其坐标环是 \(k[t,t^{-1}]\)。在 \(X_+\times_k X_-\) 上，对角给出的截面映射是
+	\[
+		k[t_+,t_-]\longrightarrow k[t,t^{-1}],
+		\qquad t_+\longmapsto t,\quad t_-\longmapsto t.
+	\]
+	它的像是 \(k[t]\)，遗漏了 \(t^{-1}\)。由\cref{g5:thm:separated-affine-cover}，\(X\to\operatorname{Spec}k\) 不分离。
+
+	在这张乘积图上还可以看见漏掉的极限位置。上述同态先除以 \(t_+-t_-\)，再对 \(t\) 局部化，所以对角像恰为直线 \(V(t_+-t_-)\) 去掉其原点。这个开集含直线的泛点，其闭包是整条直线。闭包中新出现的原点对应于 \(X\) 中不同的两个原点 \(0_+,0_-\)。交换两张图又得到相反次序的一点。这个论证在有限域上同样成立。
+
+	取 \(D=k[t]_{(t)}\)、\(K=k(t)\)。分别通过 \(t_+\mapsto t\) 与 \(t_-\mapsto t\)，可由两张图构造 \(\operatorname{Spec}D\to X\) 的两个 \(k\) 态射。限制到 \(\operatorname{Spec}K\) 时 \(t\) 可逆，它们经同一重叠开集给出相同的态射。在闭点处，一个态射取值 \(0_+\)，另一个取值 \(0_-\)。这就是双原点在一个离散赋值环上造成的两种延拓。
+\end{example}
+
+若改用 \(t_+=t_-^{-1}\) 粘合同样两张仿射直线，在交集上写 \(t=t_+\)，则两边的坐标分别限制为 \(t,t^{-1}\)，它们共同生成全部 \(k[t,t^{-1}]\)。混合乘积图中的对角由闭方程 \(t_+t_--1=0\) 给出。同一张图与自身的乘积中，对角仍由两份坐标之差给出。故这次粘合所得概形在 \(k\) 上分离。两种粘合使用相同的仿射图和同构的交集，分离性由交集上的函数如何从两边限制下来决定。
 
 \subsection{基变换和复合的稳定性}
 \label{g5:subsec:1201:04}
-待撰写
+
+\begin{proposition}\label{g5:prop:separated-stability}
+	分离性可以在靶的任一开覆盖上检验。分离态射经任意基变换仍分离，两个分离态射的复合分离。
+\end{proposition}
+\begin{proof}
+	若 \(S=\bigcup_\lambda W_\lambda\)，则 \(X\times_S X\) 由 \(X_\lambda\times_{W_\lambda}X_\lambda\) 覆盖，其中 \(X_\lambda=f^{-1}(W_\lambda)\)。在这些开集上，对角的限制正是 \(\Delta_{X_\lambda/W_\lambda}\)。闭浸入在靶上的局部性给出第一项。
+
+	对任意 \(S'\to S\)，记 \(X'=X\times_S S'\)。由纤维积的泛性质，下面是笛卡尔方块
+	\[
+		\begin{tikzcd}[row sep=large,column sep=large]
+			X' \arrow[r] \arrow[d,"\Delta_{X'/S'}"'] & X \arrow[d,"\Delta_{X/S}"]\\
+			X'\times_{S'}X' \arrow[r] & X\times_S X .
+		\end{tikzcd}
+	\]
+	一个到左下角的测试态射给出两份到 \(X\) 的态射和一份共同的到 \(S'\) 的态射。当它在右下角经 \(\Delta_{X/S}\) 分解时，两份到 \(X\) 的态射相等，故恰好给出到 \(X'\) 的一个测试态射。由\cref{g5:prop:closed-immersion-affine-criterion}，右边为闭浸入时左边也是。
+
+	对 \(X\xrightarrow{f}Y\xrightarrow{g}S\)，复合的对角分解为
+	\[
+		X\xrightarrow{\Delta_{X/Y}}X\times_Y X
+		\xrightarrow{\,j\,}X\times_S X .
+	\]
+	中间态射 \(j\) 是 \(\Delta_{Y/S}\) 沿 \(f\times_S f:X\times_S X\to Y\times_S Y\) 的基变换。确实，一对到 \(X\) 的态射在 \(Y\) 中的像相等，正是这对态射能经 \(X\times_Y X\) 分解的条件。若 \(g\) 分离，则 \(j\) 是闭浸入。若 \(f\) 也分离，所示复合是两个闭浸入的复合，故为闭浸入。
+\end{proof}
+
+\begin{proposition}\label{g5:prop:graph-closed-immersion}
+	设 \(X,Y\) 是 \(S\) 概形，\(Y\to S\) 分离。则每个 \(S\) 态射 \(a:X\to Y\) 的\term[tutaishe]{图态射}[graph morphism]
+	\[
+		\Gamma_a=(\operatorname{id}_X,a):X\longrightarrow X\times_S Y
+	\]
+	是闭浸入。
+\end{proposition}
+\symidx{\(\Gamma_a\)：态射 \(a:X\to Y\) 在 \(X\times_S Y\) 中的图态射}
+\begin{proof}
+	写 \(p_1,p_2\) 为 \(X\times_S Y\) 的投影。下面的方块是笛卡尔的
+	\[
+		\begin{tikzcd}[row sep=large,column sep=large]
+			X \arrow[r,"a"] \arrow[d,"\Gamma_a"'] & Y \arrow[d,"\Delta_{Y/S}"]\\
+			X\times_S Y \arrow[r,"{(a p_1,\,p_2)}"'] & Y\times_S Y .
+		\end{tikzcd}
+	\]
+	一个到左下角的测试态射由 \(u:T\to X\)、\(v:T\to Y\) 组成，它在右下角经对角分解的条件是 \(au=v\)。此时唯一所需的 \(T\to X\) 就是 \(u\)。由此图态射是闭浸入 \(\Delta_{Y/S}\) 的基变换，结论随之成立。此图的绝对情形见\cite[第2章第4节，命题2.4.5--2.4.6，第84页]{MumfordOda2015}。
+\end{proof}
+
+类似地，对任意 \(S\) 态射 \(b,c:T\to Y\)，沿 \((b,c):T\to Y\times_S Y\) 拉回 \(\Delta_{Y/S}\)，得到一个闭子概形 \(E\hookrightarrow T\)。一个态射 \(H\to T\) 通过 \(E\) 分解，当且仅当 \(H\to T\) 与 \(b,c\) 的两个复合相等。因此 \(E\) 连同其结构层描述了两态射相等的位置。在 \(Y=\mathbb A^1_S\) 的仿射图上，这正是令两份坐标之差为零所得到的闭子概形。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

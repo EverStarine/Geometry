@@ -1,12 +1,12 @@
 % !TeX root = ../../Book4.tex
 % 纲要标题：### 16.3 陈联络的构造
 % 纲要位置：几何学计划纲要.md，第 4114 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
 % * Hermitian 度量与联络相容性
-% * (0,1) 部分固定的条件
+% * 联络与全纯结构的相容性
 % * 存在唯一性和局部矩阵公式
 % * 曲率型及 Bianchi 恒等式
 % 
@@ -15,21 +15,202 @@
 \section{陈联络的构造}
 \label{g4:sec:1603}
 
-待撰写
+全纯结构规定截面沿反全纯方向怎样微分，Hermitian 度量规定纤维中的长度和夹角。两者合起来是否足以确定所有方向的微分？答案是肯定的。关键在于联络的两个型分量互为度量伴随：固定其中一个，另一个便由度量的变化决定。本节先把这一关系写成不依赖标架的条件，再求出局部矩阵。有关构造可对照\cite[第0章第5节，第71--77页]{GriffithsHarris1994}；该书的矩阵指标次序与本节不同，下文从本书的行标架、列分量约定直接推导。
 
 \subsection{Hermitian 度量与联络相容性}
 \label{g4:subsec:1603:01}
-待撰写
+设 \(E\to X\) 是秩 \(r\) 的光滑复向量丛。沿用\subsecref{g4:subsec:0703:02}及第三章的约定，Hermitian 内积对第一变量线性，对第二变量共轭线性。对截面 \(s,t\) 和光滑复函数 \(a,b\)，有
+\[
+	h(as,bt)=a\overline b\,h(s,t),\qquad
+	h(t,s)=\overline{h(s,t)},\qquad h(s,s)>0\quad(s\ne0).
+\]
+局部标准度量乘以光滑单位分解再求和，给出任意光滑复丛上的光滑 Hermitian 度量：每个纤维中至少一项权重为正，所以正定性保持。
 
-\subsection{(0,1) 部分固定的条件}
+\begin{definition}\label{g4:def:1603:metric-connection}
+	复向量丛 \(E\) 上的\term[fulianluo]{复联络}[complex connection]是满足
+	\[
+		\nabla:\mathcal A^0(E)\longrightarrow\mathcal A^1(E),\qquad
+		\nabla(fs)=\mathrm df\otimes s+f\nabla s
+	\]
+	的复线性一阶微分算子。若对每个实向量场 \(V\) 都有
+	\[
+		Vh(s,t)=h(\nabla_Vs,t)+h(s,\nabla_Vt),
+	\]
+	则称 \(\nabla\) 与 \(h\) 相容，也称其为\term[youlianluo]{酉联络}[unitary connection]。
+\end{definition}
+
+在光滑行标架 \(e=(e_1,\ldots,e_r)\) 中，截面写作 \(s=e u\)，其中 \(u\) 是列向量。为保持列矩阵作用的通常次序，定义
+\begin{equation}\label{g4:eq:1603:metric-matrix}
+	H_{ij}=h(e_j,e_i),\qquad
+	h(eu,ev)=\overline v^{\mathsf T}H u=v^*Hu.
+\end{equation}
+因此 \(H=H^*>0\)。这里 \(^{*}\) 表示共轭转置；对矩阵值一形式，它还共轭形式的系数，故会交换 \((1,0)\) 与 \((0,1)\) 型。令 \(\nabla e=e\theta\)，即 \(\nabla e_j=\sum_i\theta_{ij}\otimes e_i\)，则
+\[
+	\nabla(eu)=e(\mathrm du+\theta u).
+\]
+对实向量场代入度量相容条件并消去 \(u,v\) 的导数，得到
+\begin{equation}\label{g4:eq:1603:metric-compatibility}
+	\mathrm dH=\theta^*H+H\theta.
+\end{equation}
+特别地，在酉标架中 \(H=I\)，故 \(\theta^*=-\theta\)。光滑酉标架可以由 Gram--Schmidt 正交化获得，但一般不再全纯。
+
+\begin{proposition}\label{g4:prop:1603:frame-change}
+	若光滑标架变换为 \(e'=e g\)，其中 \(g:U\to\operatorname{GL}(r,\mathbb C)\)，则
+	\begin{equation}\label{g4:eq:1603:frame-change}
+		H'=g^*Hg,\qquad
+		\theta'=g^{-1}\theta g+g^{-1}\mathrm dg.
+	\end{equation}
+	两条式子保持度量相容条件。两个复联络之差是一个 \(\operatorname{End}E\) 值一形式；若二者均酉，则其差在酉标架中取反 Hermitian 矩阵值。
+\end{proposition}
+\begin{proof}
+	第一式由 \(h(e' u,e' v)=v^*g^*Hg u\) 得到。第二式由
+	\(\nabla(e g)=e(\theta g+\mathrm dg)=e'\theta'\) 得到。将两式代入\eqref{g4:eq:1603:metric-compatibility}，展开 \(\mathrm d(g^*Hg)\) 即得相容性。两联络相减时 Leibniz 公式中的 \(\mathrm df\otimes s\) 抵消，差因而对光滑函数线性，且变换律中 \(g^{-1}\mathrm dg\) 也抵消。最后在酉标架中相减 \(\theta^*+\theta=0\) 即可。
+\end{proof}
+
+酉联络的名称也有直接几何含义。沿光滑道路 \(\gamma\) 的平行截面满足 \(u'+\theta(\dot\gamma)u=0\)。若 \(s,t\) 都平行，度量相容式给出 \(\dfrac{\mathrm d}{\mathrm dt}h(s,t)=0\)，所以平行移动保持 Hermitian 内积。反过来，若沿每条道路的平行移动保持内积，沿道路取平行标架再对一般截面求导，便恢复度量相容条件。
+
+\subsection{联络与全纯结构的相容性}
 \label{g4:subsec:1603:02}
-待撰写
+现在设 \(X\) 为复流形，\(E\) 已带全纯结构 \(\bar\partial_E\)。复联络按输出形式的型分解为
+\[
+	\nabla=\nabla^{1,0}+\nabla^{0,1}.
+\]
+要求
+\begin{equation}\label{g4:eq:1603:fixed-dbar}
+	\nabla^{0,1}=\bar\partial_E
+\end{equation}
+就把全纯截面的判据嵌入联络：\(s\) 全纯当且仅当 \(\nabla^{0,1}s=0\)。在一个全纯标架中，\(\bar\partial_E(eu)=e\bar\partial u\)，所以\eqref{g4:eq:1603:fixed-dbar}等价于 \(\theta^{0,1}=0\)。这个零矩阵结论依赖标架全纯；在任意光滑标架中，若 \(\bar\partial_E=\bar\partial+A\)，条件应写为 \(\theta^{0,1}=A\)。
+
+\begin{proposition}\label{g4:prop:1603:prescribed-part}
+	给定光滑复丛 \(E\) 上的 Hermitian 度量及一个光滑 \((0,1)\) 联络 \(\bar\partial+A\)，存在唯一酉联络以它为 \((0,1)\) 部分。在光滑标架中，其另外一个分量必须为
+	\begin{equation}\label{g4:eq:1603:general-frame}
+		\theta^{1,0}=H^{-1}\partial H-H^{-1}A^*H.
+	\end{equation}
+	此结论本身不要求 \((\bar\partial+A)^2=0\)。
+\end{proposition}
+\begin{proof}
+	度量相容式的 \((1,0)\) 部分是
+	\(\partial H=A^*H+H\theta^{1,0}\)，解出便得到所列公式。其共轭转置正是相容式的 \((0,1)\) 部分，故所构造的联络确实酉。唯一性逐点成立。相容性和指定 \((0,1)\) 部分都是内在条件，局部构造在交叠处由唯一性相合，因而粘成全局联络。
+\end{proof}
+
+这里有两种不同的“唯一”。只指定度量，仍可加上任意反 Hermitian 矩阵值一形式；只指定 \((0,1)\) 部分，仍可加上任意 \(\operatorname{End}E\) 值 \((1,0)\) 形式。两项同时指定才得到唯一联络。可积性随后保证这个联络的曲率具有纯 \((1,1)\) 型。
 
 \subsection{存在唯一性和局部矩阵公式}
 \label{g4:subsec:1603:03}
-待撰写
+在全纯标架中，上式的 \(A\) 等于零，构造因而特别简单。
+
+\begin{theorem}[陈联络]\label{g4:thm:1603:chern-connection}
+	设 \(E\to X\) 是复流形上的全纯向量丛，\(h\) 是光滑 Hermitian 度量。存在唯一与 \(h\) 相容且满足 \(\nabla^{0,1}=\bar\partial_E\) 的复联络，称为 \((E,h)\) 的\term[chenlianluo]{陈联络}[Chern connection]。在全纯标架及\eqref{g4:eq:1603:metric-matrix}的约定下，其矩阵为
+	\begin{equation}\label{g4:eq:1603:chern-matrix}
+		\theta=H^{-1}\partial H.
+	\end{equation}
+\end{theorem}
+\begin{proof}
+	\cref{g4:prop:1603:prescribed-part}已给出存在唯一性。再直接验证公式的粘合，以说明全纯性具体用在何处。全纯标架间的 \(g\) 满足 \(\bar\partial g=0\) 及 \(\partial g^*=0\)，于是
+	\[
+		\begin{aligned}
+		(H')^{-1}\partial H'
+		&=g^{-1}H^{-1}(g^*)^{-1}\partial(g^*Hg)\\
+		&=g^{-1}H^{-1}(\partial H)g+g^{-1}\partial g\\
+		&=g^{-1}\theta g+g^{-1}\mathrm dg.
+		\end{aligned}
+	\]
+	这正是联络变换律。又因 \(H^*=H\)，有 \((H^{-1}\partial H)^*H=\bar\partial H\)，故两型相加得到 \(\mathrm dH\)。
+\end{proof}
+
+\begin{example}\label{g4:exm:1603:line-metric}
+	在全纯线丛的局部全纯标架 \(e\) 中，令 \(|e|_h^2=e^{-\varphi}\)，其中 \(\varphi\) 为实光滑函数。则
+	\[
+		\theta=-\partial\varphi.
+	\]
+	若改用酉标架 \(u=e^{\varphi/2}e\)，则
+	\[
+		\theta_u=\frac12(\bar\partial\varphi-\partial\varphi).
+	\]
+	前者为 \((1,0)\) 型，后者为纯虚的一形式；它们表示同一个联络。全纯标架下 \(\theta\) 不必反 Hermitian，因为此时度量矩阵随点变化。
+\end{example}
+
+后续局部计算常希望把联络在某一点化为零。这可在保持标架全纯的条件下做到，但不能一般地让度量在整个邻域恒为单位矩阵。
+
+\begin{proposition}\label{g4:prop:1603:normal-holomorphic-frame}
+	对全纯 Hermitian 丛 \((E,h)\) 的每个点 \(x\)，存在邻域中的全纯标架，使
+	\[
+		H(x)=I,\qquad \partial H(x)=0,\qquad \theta(x)=0.
+	\]
+\end{proposition}
+\begin{proof}
+	先作常数可逆换基使 \(H(x)=I\)，并取中心在 \(x\) 的全纯坐标 \(z\)。令 \(C_j=\partial H/\partial z_j(x)\)，取全纯矩阵
+	\[
+		g(z)=I-\sum_j C_jz_j.
+	\]
+	它在充分小的邻域可逆。因为 \(g(x)=I\)、\(\partial g(x)=-\partial H(x)\)，而 \(\partial g^*=0\)，所以 \(H'=g^*Hg\) 在 \(x\) 满足所列两条件。共轭转置还给出 \(\bar\partial H'(x)=0\)。最后由陈联络公式得到 \(\theta'(x)=0\)。
+\end{proof}
+
+在这里，改变的是丛标架，不是底流形的坐标。即使 \(E=\mathrm T^{1,0}X\)，所得全纯标架也未必能写成一组坐标向量场。这一区别将在第十七章讨论 Kähler 度量的正规坐标时起作用。
 
 \subsection{曲率型及 Bianchi 恒等式}
 \label{g4:subsec:1603:04}
-待撰写
+把联络延拓到丛值形式时，采用总外次数的 Leibniz 法则：若标量形式 \(\alpha\) 的次数为 \(k\)，则
+\[
+	\mathrm d_\nabla(\alpha\otimes s)
+	=\mathrm d\alpha\otimes s+(-1)^k\alpha\wedge\nabla s.
+\]
+在上述局部列分量记号中，这个算子是 \(\mathrm d+\theta\wedge\)。其平方不再有截面的导数项，而是由一个丛值二形式作用。
+
+\begin{proposition}\label{g4:prop:1603:curvature}
+	复联络的\term[qulv]{曲率}[curvature] \(F_\nabla\in\mathcal A^2(\operatorname{End}E)\) 满足
+	\begin{equation}\label{g4:eq:1603:curvature-matrix}
+		\mathrm d_\nabla^2s=F_\nabla s,\qquad
+		F=\mathrm d\theta+\theta\wedge\theta,\qquad
+		F'=g^{-1}Fg.
+	\end{equation}
+	陈联络的曲率为 \((1,1)\) 型，且在全纯标架中
+	\begin{equation}\label{g4:eq:1603:chern-curvature}
+		F=\bar\partial(H^{-1}\partial H).
+	\end{equation}
+	对实向量 \(V,W\)，酉联络还满足
+	\[
+		h(F(V,W)s,t)+h(s,F(V,W)t)=0.
+	\]
+\end{proposition}
+\begin{proof}
+	对局部截面计算 \((\mathrm d+\theta\wedge)^2u\)，\(-\theta\wedge\mathrm du\) 与 \(\theta\wedge\mathrm du\) 相消，留下 \((\mathrm d\theta+\theta\wedge\theta)u\)。由此也见其对 \(u\) 为零阶。变换律既可直接展开，也可由 \(\nabla^2(e g u)=eFgu=e'g^{-1}Fgu\) 得出。
+
+	在全纯标架中 \(\theta=H^{-1}\partial H\) 只有 \((1,0)\) 型，故 \(F^{0,2}=0\)。由 \(\partial H^{-1}=-H^{-1}(\partial H)H^{-1}\) 可得
+	\[
+		\partial\theta=-H^{-1}(\partial H)\wedge H^{-1}(\partial H)
+		=-\theta\wedge\theta.
+	\]
+	因此 \((2,0)\) 部分也消失，剩下\eqref{g4:eq:1603:chern-curvature}。最后对度量相容式依次沿 \(V,W\) 微分，相减并减去沿 \([V,W]\) 的等式，便得到曲率的反 Hermitian 性；也可在酉标架中用 \(\theta(V)^*=-\theta(V)\) 直接检验。
+\end{proof}
+
+反 Hermitian 性针对实切向量。复线性延拓后，若 \(\xi\in\mathrm T^{1,0}X\)，则 \(F(\xi,\bar\xi)\) 是 Hermitian 自同态。这是因为对一般复向量 \(Z,W\)，有 \(F(Z,W)^{*h}=-F(\bar Z,\bar W)\)，再用二形式的反对称性即可。下一节的曲率正负比较采用这一评价。
+
+\begin{proposition}[Bianchi 恒等式]\label{g4:prop:1603:bianchi}
+	任意复联络的曲率满足
+	\begin{equation}\label{g4:eq:1603:bianchi}
+		\mathrm d_\nabla F=\mathrm dF+\theta\wedge F-F\wedge\theta=0.
+	\end{equation}
+	对陈联络，按型分别得到 \(\bar\partial_{\operatorname{End}E}F=0\) 和 \(\partial_\nabla F=0\)。
+\end{proposition}
+这条恒等式表达曲率自身满足的微分相容关系\footnote{比安基（Luigi Bianchi，1856--1928），意大利数学家，研究微分几何、曲面变换及连续变换群。}。
+\begin{proof}
+	在局部矩阵中，\(\mathrm dF=\mathrm d\theta\wedge\theta-\theta\wedge\mathrm d\theta\)。代入 \(F=\mathrm d\theta+\theta\wedge\theta\)，\(\theta\wedge F-F\wedge\theta\) 中的两项三次乘积相消，其余两项恰与 \(\mathrm dF\) 抵消。陈联络的 \(F\) 为 \((1,1)\) 型，两种输出型 \((1,2)\)、\((2,1)\) 不能互相抵消，故分别为零。
+\end{proof}
+
+对偶、张量积及行列式丛上的联络也由这一构造统一控制。
+
+\begin{proposition}\label{g4:prop:1603:bundle-operations}
+	全纯 Hermitian 丛的自然诱导联络仍为相应的陈联络。对偶、张量积及行列式的曲率分别为
+	\[
+		F_{E^*}=-F_E^{\mathsf T},\qquad
+		F_{E\otimes G}=F_E\otimes I+I\otimes F_G,\qquad
+		F_{\det E}=\operatorname{tr}F_E.
+	\]
+\end{proposition}
+\begin{proof}
+	对偶联络由双线性求值 \(\ell(s)\) 的乘积法则决定，矩阵为 \(-\theta^{\mathsf T}\)。张量积联络在简单张量上定义为 \(\nabla(s\otimes t)=\nabla s\otimes t+s\otimes\nabla t\)，行列式联络则逐项作用于顶次楔积，矩阵为 \(\operatorname{tr}\theta\)。它们均保持诱导度量，\((0,1)\) 部分也分别是相应全纯结构，故由唯一性是陈联络。求平方时张量积的两个交叉项按外次数相消，得到第二个公式。对偶曲率由求值恒等式求平方得到负转置；行列式中 \(\operatorname{tr}(\theta\wedge\theta)=0\)，得到最后一式。
+\end{proof}
+
+例如\cref{g4:exm:1603:line-metric}给出 \(F=\partial\bar\partial\varphi\)。取 \(\varphi=|z|^2\)，有 \(F=\mathrm dz\wedge\mathrm d\bar z\ne0\)，尽管底层全纯线丛平凡且 \(\bar\partial_E^2=0\)。全纯结构的可积性控制曲率的型；整个陈曲率的消失则是更强的平坦条件。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

@@ -1,12 +1,12 @@
 % !TeX root = ../../Book5.tex
 % 纲要标题：### 9.4 Serre 正规性判据
 % 纲要位置：几何学计划纲要.md，第 5369 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
-% * R₁ 与 S₂ 分别控制什么
-% * 非零因子和深度的关键引理
+% * R₁ 与 S₂ 条件
+% * 非零因子与深度
 % * R₁+S₂ 与正规性的等价
 % * 高度一局部化的交表示
 % * 一般约化与整环情形的区别
@@ -16,25 +16,295 @@
 \section{Serre 正规性判据}
 \label{g5:sec:0904}
 
-待撰写
+第四章证明，一维 Noether 整闭局部整环是 DVR，所以正规曲线的局部结构由一个消失阶控制。维数增加后，一维局部环仍记录余维一的行为，但还需要排除高余维处的缺失。Serre 判据把这两项要求分别写为 \(R_1\) 与 \(S_2\)：前者要求高度一处正则，后者要求深度足以控制主理想商的关联素理想。
 
-\subsection{\texorpdfstring{\(R_1\) 与 \(S_2\) 分别控制什么}{R₁ 与 S₂ 分别控制什么}}
+\ProseParagraphBreak
+
+证明的核心问题是：对一个分式 \(b/a\)，若它在所有高度一素点处都属于局部环，能否断言它属于原环？\(S_2\) 将保证，只要 \(b\notin aA\)，这个失败必定能在某个高度一素点处检测到。这个分母检验既证明正规性判据，也给出正规整环的交表示。
+
+\subsection{\texorpdfstring{\(R_1\) 与 \(S_2\) 条件}{R₁ 与 S₂ 条件}}
 \label{g5:subsec:0904:01}
-待撰写
 
-\subsection{非零因子和深度的关键引理}
+\begin{definition}\label{g5:def:serre-regularity-condition}
+	设 \(A\) 为 Noether 环，\(r\geq0\) 为整数。如果对每个满足 \(\operatorname{ht}_A\mathfrak p\leq r\) 的素理想 \(\mathfrak p\)，局部环 \(A_{\mathfrak p}\) 都正则，则称 \(A\) 满足 \term[SerreRr]{Serre \(R_r\) 条件}[Serre's condition \(R_r\)]。
+\end{definition}
+
+特别地，\(R_0\) 要求极小素理想处的零维局部环正则，亦即这些局部环都是域。\(R_1\) 还要求每个高度一局部环正则；由正则局部环的整环性及\cref{g5:thm:dvr-characterizations}，这些一维局部环恰为 DVR。
+
+\ProseParagraphBreak
+
+第八章已经定义环的 \(S_r\) 条件。对 \(S_2\)，其具体要求是
+\[
+	\operatorname{depth}A_{\mathfrak p}
+	\geq\min\{2,\operatorname{ht}_A\mathfrak p\}
+	\qquad(\mathfrak p\in\operatorname{Spec}A).
+\]
+它在零维点不加限制，在正维点要求非零因子，在维数至少二的局部环中还要求长度二的正则序列。两类条件及其相互作用可对照\cite[第23节，定理23.8前的定义与说明，第183页]{Matsumura1989}。
+
+\ProseParagraphBreak
+
+\(R_1\) 所涉及的点由高度指定，\(S_2\) 则在全部素点处检测深度。尤其 \(S_2\) 本身不排除幂零元素：任何零维 Noether 环都满足 \(S_2\)。下面先说明，泛点处的约化性与 \(S_1\) 合起来，正好排除整个环中的幂零结构。
+
+\begin{lemma}\label{g5:lem:reduced-r0-s1}
+	设 \(A\) 为 Noether 环。则 \(A\) 约化，当且仅当 \(A\) 同时满足 \(R_0\) 与 \(S_1\)。
+\end{lemma}
+\begin{proof}
+	设 \(A\) 约化。对极小素理想 \(\mathfrak p\)，\(A_{\mathfrak p}\) 是约化的零维局部环。其唯一素理想 \(\mathfrak pA_{\mathfrak p}\) 同时是幂零根，故等于零，于是 \(A_{\mathfrak p}\) 是域。这给出 \(R_0\)。
+
+	由\cref{g5:prop:total-quotient-components}证明中的非零因子判别，约化 Noether 环的零因子恰为极小素理想的并。若 \(\mathfrak q\in\operatorname{Ass}_A A\)，其每个元素都是零因子。有限素理想避开于是使 \(\mathfrak q\) 包含于某个极小素理想；因 \(\mathfrak q\) 本身为素理想，它就等于这个极小素理想。\cref{g5:prop:serre-s1-associated}给出 \(S_1\)。
+
+	反过来，设 \(R_0\) 与 \(S_1\) 成立。若幂零根 \(N=\sqrt{(0)}\) 非零，由关联素理想的存在性及子模的关联素理想包含关系，可选
+	\[
+		\mathfrak p\in\operatorname{Ass}_A N
+		\subseteq\operatorname{Ass}_A A.
+	\]
+	\(S_1\) 使 \(\mathfrak p\) 为极小素理想，而 \(R_0\) 使 \(A_{\mathfrak p}\) 为域。但 \(N_{\mathfrak p}\ne0\)，因为它包含局部化后的子模
+	\((A/\mathfrak p)_{\mathfrak p}\)；另一方面，它的元素都是这个域中的幂零元素，所以 \(N_{\mathfrak p}=0\)，矛盾。故 \(N=0\)。
+\end{proof}
+
+\subsection{非零因子与深度}
 \label{g5:subsec:0904:02}
-待撰写
+
+设 \(a\) 为非零因子。商模 \(A/aA\) 中的一个非零元素若被某个素理想零化，就会在该素理想处产生深度零。正则取商使深度下降一，因此 \(S_2\) 会把这种现象限制在高度一处。
+
+\begin{lemma}\label{g5:lem:s2-principal-associated}
+	设 \(A\) 为满足 \(S_2\) 的 Noether 环，\(a\in A\) 为非零因子。则
+	\[
+		\operatorname{Ass}_A(A/aA)
+		\subseteq\{\mathfrak p\in\operatorname{Spec}A:
+		\operatorname{ht}_A\mathfrak p=1\}.
+	\]
+	若 \(a\) 为单位，左侧为空。
+\end{lemma}
+\begin{proof}
+	取 \(\mathfrak p\in\operatorname{Ass}_A(A/aA)\)。则 \(a\in\mathfrak p\)，且由关联素理想局部化公式，
+	\[
+		\operatorname{depth}_{A_{\mathfrak p}}
+		(A_{\mathfrak p}/aA_{\mathfrak p})=0.
+	\]
+	乘以 \(a/1\) 在 \(A_{\mathfrak p}\) 上仍单射，而且 \(a/1\) 属于其极大理想。由\cref{g5:cor:regular-depth-drop}，\(\operatorname{depth}A_{\mathfrak p}=1\)。深度不超过维数给出 \(\dim A_{\mathfrak p}\geq1\)；\(S_2\) 又排除 \(\dim A_{\mathfrak p}\geq2\)。因此 \(\operatorname{ht}_A\mathfrak p=1\)。
+\end{proof}
+
+\begin{lemma}\label{g5:lem:s2-denominator-detection}
+	设 \(A\) 为满足 \(S_2\) 的 Noether 环，\(a\in A\) 为非零因子，\(b\in A\)。则
+	\[
+		b\in aA
+		\quad\Longleftrightarrow\quad
+		b/1\in aA_{\mathfrak p}
+		\;\text{对每个高度一素理想}\;\mathfrak p.
+	\]
+\end{lemma}
+\begin{proof}
+	正向由局部化得到。若 \(b\notin aA\)，则 \(A/aA\) 中由 \(\overline b\) 生成的循环子模 \(L=A\overline b\) 非零。取
+	\[
+		\mathfrak p\in\operatorname{Ass}_A L
+		\subseteq\operatorname{Ass}_A(A/aA).
+	\]
+	前一引理给出 \(\operatorname{ht}\mathfrak p=1\)。又 \(L_{\mathfrak p}\ne0\)，而 \(L_{\mathfrak p}\) 仍由 \(\overline b/1\) 生成，所以 \(\overline b/1\ne0\) 于 \(A_{\mathfrak p}/aA_{\mathfrak p}\)。这正是 \(b/1\notin aA_{\mathfrak p}\)。
+\end{proof}
+
+这两个引理不需要原环为整环。选非零因子作分母，才使正则取商的深度公式适用。对于约化环，它也保证分式仍保留全部不可约分量。
+
+\ProseParagraphBreak
+
+另一个方向需要说明整闭性本身为何保证 \(S_2\)。第四章从一维整闭性推出主极大理想时使用的行列式技巧，仍适合这里：深度若只有一，就能构造一个使极大理想稳定的分式；整闭性迫使这个分式原本就在环中。
+
+\begin{lemma}\label{g5:lem:normal-local-depth-two}
+	设 \((R,\mathfrak m)\) 为 Noether 整闭局部整环，且 \(\dim R\geq2\)。则 \(\operatorname{depth}R\geq2\)。
+\end{lemma}
+\begin{proof}
+	取 \(0\ne a\in\mathfrak m\)。整环性使 \(a\) 正则，所以 \(\operatorname{depth}R\geq1\)。假设深度恰为一，则
+	\(\operatorname{depth}(R/aR)=0\)。由\cref{g5:lem:depth-zero}，存在 \(b\in R\setminus aR\) 使
+	\[
+		\mathfrak m b\subseteq aR.
+	\]
+	令 \(z=b/a\in\operatorname{Frac}R\)，则 \(z\notin R\)，但 \(z\mathfrak m\subseteq R\)。
+
+	若 \(z\mathfrak m\subseteq\mathfrak m\)，乘以 \(z\) 就是有限生成 \(R\) 模 \(\mathfrak m\) 上的线性算子。由\cref{g5:lem:determinant-trick}，存在首一多项式 \(F(T)\in R[T]\)，使 \(F(z)\mathfrak m=0\)。\(\mathfrak m\) 含非零元素，而这些等式位于分式域中，所以 \(F(z)=0\)。于是 \(z\) 整于 \(R\)，与整闭性和 \(z\notin R\) 矛盾。
+
+	因此 \(z\mathfrak m\) 是 \(R\) 中不包含于 \(\mathfrak m\) 的理想，必等于 \(R\)。选 \(u\in\mathfrak m\) 使 \(zu=1\)。每个 \(v\in\mathfrak m\) 都满足
+	\[
+		v=u(zv)\in uR,
+	\]
+	故 \(\mathfrak m=uR\)。主理想定理于是给出 \(\dim R=\operatorname{ht}\mathfrak m\leq1\)，再次矛盾。
+\end{proof}
+
+这一分式与行列式技巧也出现在\cite[第11节，定理11.5，第81--82页]{Matsumura1989}中。它把“缺少一个整分式”与“主理想商在高余维处有嵌入部分”联系起来，而深度正好检测后一个现象。
 
 \subsection{\texorpdfstring{\(R_1+S_2\) 与正规性的等价}{R₁+S₂ 与正规性的等价}}
 \label{g5:subsec:0904:03}
-待撰写
+
+沿用第四章的约定，一个环正规，是指每个素理想处的局部环都是整闭整环。因而“局部环为整环”本身就是条件的一部分；对于一般可约环，单独讨论各个分量的整闭性还不够。
+
+\begin{theorem}[Serre 正规性判据]\label{g5:thm:serre-normality}
+	设 \(A\) 为 Noether 环。则
+	\[
+		A\;\text{正规}
+		\quad\Longleftrightarrow\quad
+		A\;\text{满足}\;R_1\;\text{与}\;S_2.
+	\]
+\end{theorem}
+\begin{proof}
+	零环的素谱为空，两边条件都成立。以下设 \(A\ne0\)。
+
+	先设 \(A\) 正规。对每个 \(\mathfrak p\)，\(A_{\mathfrak p}\) 为整闭局部整环。维数为零时它是域；维数为一时，由\cref{g5:thm:dvr-characterizations}它是 DVR，因而正则。这证明 \(R_1\)。维数为一的 DVR 深度为一；维数至少二时，由\cref{g5:lem:normal-local-depth-two}，深度至少为二；零维点处 \(S_2\) 自动成立。因此 \(A\) 满足 \(S_2\)。
+
+	反过来，设 \(R_1\) 与 \(S_2\) 成立。它们分别蕴含 \(R_0\) 与 \(S_1\)，所以\cref{g5:lem:reduced-r0-s1}保证 \(A\) 约化。现在可在总分式环 \(Q(A)\) 中考察正规化 \(A^\nu\)。取任意
+	\[
+		z=b/a\in A^\nu,\qquad a,b\in A,\quad a\;\text{为非零因子}.
+	\]
+	对每个高度一素理想 \(\mathfrak p\)，局部化给出自然映射
+	\(Q(A)\to Q(A_{\mathfrak p})\)，因为非零因子的乘法单射在局部化后仍单射。\(R_1\) 使 \(A_{\mathfrak p}\) 为一维正则局部环，由\cref{g5:prop:regular-local-domain,g5:thm:dvr-characterizations}，它是 DVR，特别是整闭整环。\(z\) 的像仍满足原首一方程，故属于 \(A_{\mathfrak p}\)。这等价于
+	\[
+		b/1\in aA_{\mathfrak p}.
+	\]
+	由\cref{g5:lem:s2-denominator-detection}，\(b\in aA\)，于是 \(z\in A\)。
+
+	所以 \(A^\nu=A\)。第四章的\cref{g5:prop:normalization-localization}已经证明，对约化 Noether 环，这与每个素局部环都是整闭整环等价。故 \(A\) 正规。
+\end{proof}
+
+原判据见\cite[第23节，定理23.8，第183--184页]{Matsumura1989}。上述证明中，\(R_1\) 使整分式在高度一处属于局部环；\(S_2\) 则保证这些局部检验足以恢复原环。前一个条件控制一维局部结构，后一个条件排除需要在更高余维处才能检测到的分母障碍。
+
+\begin{corollary}\label{g5:cor:normal-domain-serre}
+	设 \(A\) 为 Noether 整环。则 \(A\) 整闭，当且仅当 \(A\) 满足 \(S_2\)，并且每个高度一素理想 \(\mathfrak p\) 处的 \(A_{\mathfrak p}\) 都为 DVR。
+\end{corollary}
+\begin{proof}
+	整环在唯一极小素理想 \((0)\) 处的局部环是分式域，故 \(R_0\) 自动成立。于是高度一 DVR 条件恰为 \(R_1\)。再使用上一定理，以及整闭整环的局部化仍整闭、整闭性可以在局部环中检测的结论，即得等价。
+\end{proof}
+
+尤其，一维 Noether 局部整环的 \(S_2\) 条件自动成立：它本身深度为一，泛点局部环为域。因此该维数下的正规性完全由 \(R_1\) 决定，也就是闭点局部环必须为 DVR。尖点的一维 CM 性并不能补偿这个条件的失败。
 
 \subsection{高度一局部化的交表示}
 \label{g5:subsec:0904:04}
-待撰写
+
+第四章已经证明任意整环都是其极大理想局部化的交。正规性允许只保留高度一局部化，而不必检查全部极大理想。所有环都放在同一个分式域中，交的含义因此明确。
+
+\begin{theorem}\label{g5:thm:normal-domain-height-one-intersection}
+	设 \(A\) 为 Noether 整闭整环，\(K=\operatorname{Frac}A\)。则在 \(K\) 中有
+	\[
+		A=\bigcap_{\operatorname{ht}_A\mathfrak p=1}A_{\mathfrak p}.
+	\]
+	其中各 \(A_{\mathfrak p}\) 均为 DVR。若 \(A\) 是域，高度一素理想集合为空，约定在环境 \(K\) 中的空交为 \(K=A\)。
+\end{theorem}
+\begin{proof}
+	各个 \(A_{\mathfrak p}\) 包含 \(A\)，故一向包含成立。对另一向，写 \(z=b/a\in K\)，其中 \(a\ne0\)。由 Serre 判据，\(A\) 满足 \(S_2\)。若 \(z\in A_{\mathfrak p}\) 对所有高度一素理想成立，则
+	\(b\in aA_{\mathfrak p}\) 对所有这些素理想成立。分母检测引理给出 \(b\in aA\)，于是 \(z\in A\)。各局部环为 DVR 已由前一推论得到；域的情形符合所述空交约定。
+\end{proof}
+
+实际上，同一证明表明：任意满足 \(S_2\) 的 Noether 整环都有上述交等式。整闭性进一步保证交中的一维局部环都是 DVR。由此也可以反过来恢复整闭性：一个分式若整于 \(A\)，它整于每个整闭的 \(A_{\mathfrak p}\)，故属于每个局部环，再由交等式回到 \(A\)。相应交表示及正规性刻画见\cite[第11节，定理11.5及推论，第81--82页]{Matsumura1989}。
+
+\begin{corollary}\label{g5:cor:normal-domain-order-test}
+	设 \(A\) 为 Noether 整闭整环，\(K=\operatorname{Frac}A\)。对每个高度一素理想 \(\mathfrak p\)，记 DVR \(A_{\mathfrak p}\) 的规范化赋值为 \(v_{\mathfrak p}\)。则对 \(f\in K^\times\)，有
+	\[
+		f\in A
+		\quad\Longleftrightarrow\quad
+		v_{\mathfrak p}(f)\geq0
+		\;\text{对全部高度一素理想}\;\mathfrak p.
+	\]
+	并且只有有限多个 \(\mathfrak p\) 满足 \(v_{\mathfrak p}(f)\ne0\)。
+\end{corollary}
+\begin{proof}
+	第一项由交公式和 DVR 中的成员判别得到。对第二项，写 \(f=b/a\)，其中 \(a,b\ne0\)。若 \(\mathfrak p\) 既不含 \(a\) 也不含 \(b\)，则两者在 \(A_{\mathfrak p}\) 中都为单位，故 \(v_{\mathfrak p}(f)=0\)。
+
+	一个高度一素理想若含非零元素 \(a\)，就必须是 \((a)\) 上方的极小素理想：取 \((a)\) 上方包含于它的极小素理想 \(\mathfrak q\)，则 \(\mathfrak q\ne(0)\)；若 \(\mathfrak q\subsetneq\mathfrak p\)，素链
+	\((0)\subsetneq\mathfrak q\subsetneq\mathfrak p\) 会与高度一矛盾。Noether 性保证 \((a)\) 上方的极小素理想只有有限多个，\((b)\) 同样如此。故非零阶只出现于有限多个点。
+\end{proof}
+
+这里的“点”是谱中的高度一素点；在高维代数簇上，它们对应余维一的不可约子集。交公式说明，正规整环中的有理函数是否正则，可以用这些余维一位置上的非负阶同时检测。
 
 \subsection{一般约化与整环情形的区别}
 \label{g5:subsec:0904:05}
-待撰写
+
+一般约化 Noether 环 \(A\) 的总分式环为
+\[
+	Q(A)\cong\prod_{i=1}^s K_i,\qquad
+	K_i=\operatorname{Frac}(A/\mathfrak p_i),
+\]
+其中 \(\mathfrak p_i\) 为极小素理想。在 \(\mathfrak p\) 处局部化时，不经过该点的分量会被删去。因此 \(A_{\mathfrak p}\) 一般不能自然地作为 \(Q(A)\) 的子环；把整环的交公式直接照写过来，会掩盖这个变化。
+
+\begin{proposition}\label{g5:prop:reduced-s2-total-quotient-test}
+	设 \(A\ne0\) 为满足 \(S_2\) 的约化 Noether 环。对 \(\mathfrak p\in\operatorname{Spec}A\)，记自然映射为
+	\[
+		\rho_{\mathfrak p}:Q(A)\longrightarrow Q(A_{\mathfrak p}).
+	\]
+	则在 \(Q(A)\) 中有
+	\[
+		A=\bigcap_{\operatorname{ht}_A\mathfrak p=1}
+		\rho_{\mathfrak p}^{-1}(A_{\mathfrak p}).
+	\]
+	空交仍取为环境 \(Q(A)\)。
+\end{proposition}
+\begin{proof}
+	映射 \(\rho_{\mathfrak p}\) 的存在性已在 Serre 判据的证明中说明；在总分式环的乘积表示中，它恰好删去不包含于 \(\mathfrak p\) 的极小素理想所对应的分量。取 \(z=b/a\in Q(A)\)，其中 \(a\) 为非零因子。因为 \(a/1\) 在 \(A_{\mathfrak p}\) 中仍为非零因子，
+	\[
+		\rho_{\mathfrak p}(z)\in A_{\mathfrak p}
+		\quad\Longleftrightarrow\quad
+		b/1\in aA_{\mathfrak p}.
+	\]
+	对全部高度一素理想使用分母检测引理，便得到 \(z\in A\) 的充要条件。这个证明也涵盖不存在高度一素理想的情形。
+\end{proof}
+
+\begin{proposition}\label{g5:prop:noether-normal-product}
+	设 \(A\ne0\) 为 Noether 环。则 \(A\) 正规，当且仅当 \(A\) 同构于有限个 Noether 整闭整环的乘积。正规时，这些因子可取为 \(A/\mathfrak p_i\)，其中 \(\mathfrak p_i\) 为全部极小素理想。
+\end{proposition}
+\begin{proof}
+	正规环约化：幂零元素在每个素局部整环中都为零，再由局部消失检测可知原元素为零。于是可以使用第四章的总分式环和正规化分解。若 \(A\) 正规，则
+	\[
+		A=A^\nu
+		=\prod_{i=1}^s(A/\mathfrak p_i)^\nu.
+	\]
+	也可以直接看这个分解怎样落回 \(A\)：\(Q(A)\) 中的各坐标幂等元 \(e_i\) 满足 \(e_i^2-e_i=0\)，故整于 \(A\)，从而属于 \(A\)。它们两两正交且和为一，给出
+	\[
+		A\cong\prod_i e_iA.
+	\]
+	第 \(i\) 个分量投影在 \(A\) 上的像原本是 \(A/\mathfrak p_i\)，而上式同时说明它等于其整闭包。因此每个 \(A/\mathfrak p_i\) 都整闭。
+
+	反过来，有限乘积中的一个素理想只来自其中一个因子，且对应素局部环等于该因子的素局部环。整闭整环的局部化仍为整闭整环，所以这样的有限乘积正规。
+\end{proof}
+
+因此 Noether 正规环的不同不可约分量互不相交，并分别为开闭子集；在上述分解中，第 \(i\) 个分量就是 \(D(e_i)\)。特别地，若正规谱非空且连通，其环就是整闭整环。约化只排除了幂零元，仍允许不同正规分量在一点处粘合。
+
+\begin{example}\label{g5:exm:node-s2-not-r1}
+	设 \(k\) 为域，令
+	\[
+		A=\bigl(k[x,y]/(xy)\bigr)_{(x,y)}.
+	\]
+	它是二维正则局部环 \(k[x,y]_{(x,y)}\) 中的单个非零方程商，故为一维完全交 CM 环。由 CM 局部化，它满足 \(S_2\)。但极大理想模平方由 \(\overline x,\overline y\) 的两个独立类生成，所以闭点不正则；该点高度为一，故 \(R_1\) 失败。
+
+	两个分量分别是 \(k[x]_{(x)}\) 与 \(k[y]_{(y)}\)，都为 DVR。它们的正规性并不能使交点的局部环成为整环。在
+	\(Q(A)=k(x)\times k(y)\) 中，取
+	\[
+		e=\frac{x}{x+y}=(1,0).
+	\]
+	分母 \(x+y\) 在两分量上均非零，所以为非零因子；且 \(e^2-e=0\)。但是 \(e\notin A\)，因为局部环中的幂等元只能为 \(0\) 或 \(1\)：由 \(e(1-e)=0\)，两者至少一个为单位，便迫使另一个为零。这个缺失的幂等元记录了两个分量尚未分开。
+\end{example}
+
+另一个模型说明，仅要求 \(R_1\) 也不够。两个二维分量可以只在闭点相遇，使所有高度一局部环都正则，而闭点深度仍不足二。
+
+\begin{example}\label{g5:exm:r1-not-s2-planes}
+	设 \(k\) 为域，
+	\[
+		S=k[x,y,z,w]_{(x,y,z,w)},\qquad
+		P=(x,y)S,\quad Q=(z,w)S,\qquad A=S/(P\cap Q).
+	\]
+	记 \(A\) 的极大理想为 \(\mathfrak m\)。因为 \(P,Q\) 为素理想，\(P\cap Q\) 为根理想，所以 \(A\) 约化。它有两个二维分量，因而 \(\dim A=2\)。任意非极大素理想的原像不可能同时包含 \(P,Q\)，因为 \(P+Q\) 是 \(S\) 的极大理想。局部化到这样的素点时，另一个分量的理想成为单位理想，只留下 \(S/P\) 或 \(S/Q\) 的一个局部化。二者都是二维正则局部环，由\cref{g5:thm:regular-localizations}，这些局部化正则。因此 \(A\) 满足 \(R_1\)。
+
+	下面计算闭点深度。差映射给出有限 \(A\) 模的短正合列
+	\[
+		0\longrightarrow A
+		\longrightarrow S/P\oplus S/Q
+		\xrightarrow{\;(\overline a,\overline b)\mapsto
+		\overline{a-b}\;}k
+		\longrightarrow0.
+	\]
+	中间核由两个剩余值相同的元素对组成。若 \(a-b=p+q\)、\(p\in P,q\in Q\)，则 \(a-p=b+q\) 同时提升这个元素对，故核确为 \(A\) 的像；单射的核是 \(P\cap Q\)，满射则可用 \((1,0)\) 检验。
+
+	\(x+z,y+w\) 在 \(S/P\) 上变为 \(z,w\)，在 \(S/Q\) 上变为 \(x,y\)，因此在二者直和上构成正则序列。中间模的支集维数为二，故深度恰为二，而 \(k\) 的深度为零。由\cref{g5:cor:depth-lemma-equalities}，
+	\[
+		\operatorname{depth}A=1.
+	\]
+	所以 \(A\) 在二维闭点处不满足 \(S_2\)，也不正规。这次失败只在余维二的交点处出现，\(R_1\) 无法单独检测。
+\end{example}
+
+Serre 判据因此同时处理两类缺陷：高度一处缺少 DVR 结构，以及高余维处深度不足。通过总分式环与幂等元，它也区分了“各分量各自正规”和“整个环正规”；后者还要求不同分量在局部结构中已经分开。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

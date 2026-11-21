@@ -1,35 +1,402 @@
 % !TeX root = ../../Book5.tex
-% 纲要标题：### 18.4 局部到整体与高阶直像
+% 纲要标题：### 18.4 高阶直像与局部到整体谱序列
 % 纲要位置：几何学计划纲要.md，第 5751 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
 % * Rᵠf_* 的构造
 % * Leray 谱序列及低阶序列
 % * 局部到整体 Ext
-% * 支集上同调的最低入口
+% * 支集上同调
 % 
 % 纲要内容结束
 
-\section{局部到整体与高阶直像}
+\section{高阶直像与局部到整体谱序列}
 \label{g5:sec:1804}
 
-待撰写
+一个态射 \(f:X\to Y\) 把 \(X\) 的截面送到 \(Y\) 上：在开集 \(V\subseteq Y\) 上，\(f_*\mathcal F\) 记录 \(f^{-1}(V)\) 上的截面。如果还要记录这些逆像开集上的上同调，就得到高阶直像。它们是 \(Y\) 上的层；再对这些层取整体上同调，才能与 \(X\) 的整体上同调比较。这个比较通常需要谱序列，因为两个方向的正合性障碍会互相影响。
+
+\ProseParagraphBreak
+
+本节在环化空间的模层范畴中构造这些对象；只讨论交换群层时，可取常值环层 \(\mathbb Z\)。内射层及其开限制由\cref{g5:thm:enough-injective-sheaves,g5:prop:injective-open-restriction}提供，双复形的两种滤过由\cref{g5:lem:first-quadrant-double-complex}提供。除了直像，还会把同一构造用于内 Hom 和支集条件，从而分清局部扩张、整体扩张，以及一个类在删去闭集后为何消失。
 
 \subsection{\texorpdfstring{\(R^q f_*\) 的构造}{Rᵠf\_* 的构造}}
 \label{g5:subsec:1804:01}
-待撰写
+设 \(f:(X,\mathcal O_X)\to(Y,\mathcal O_Y)\) 为环化空间态射。直像函子左正合：在每个 \(V\subseteq Y\) 上，它取的是 \(f^{-1}(V)\) 上的截面，而截面函子保持核。若一列层在末端满射，各逆像开集上的截面却未必满射，这正是要取导出函子的原因。
+
+\begin{definition}\label{g5:def:higher-direct-image}
+	设 \(f:(X,\mathcal O_X)\to(Y,\mathcal O_Y)\) 为环化空间态射，\(\mathcal F\) 为 \(\mathcal O_X\) 模层。取内射消解 \(0\to\mathcal F\to\mathcal I^\bullet\)，定义第 \(q\) 个\term[gaojiezhixiang]{高阶直像}[higher direct image]为
+	\[
+		R^qf_*\mathcal F\coloneqq
+		\mathcal H^q(f_*\mathcal I^\bullet),\qquad q\ge0.
+	\]\symidx{\(R^q f_*\mathcal F\)：高阶直像}
+	右边的 \(\mathcal H^q\) 表示复形的上同调层，即层的核模去层的像。
+\end{definition}
+
+由\cref{g5:thm:injective-resolution-comparison}，两个内射消解之间有提升恒等映射的比较同态，且比较同态在同伦意义下唯一。加性函子 \(f_*\) 保持同伦，因此定义不依赖消解，并且对 \(\mathcal F\) 函子性。左正合性给出 \(R^0f_*\mathcal F=f_*\mathcal F\)。对模层短正合列使用\cref{g5:lem:injective-horseshoe}，得到逐次分裂的消解短正合列；施以 \(f_*\) 后仍逐次正合，故得到高阶直像的层长正合列。
+
+\begin{proposition}\label{g5:prop:higher-direct-image-local}
+	设 \(f:(X,\mathcal O_X)\to(Y,\mathcal O_Y)\) 为环化空间态射，\(\mathcal F\) 为模层。则 \(R^qf_*\mathcal F\) 是预层
+	\[
+		V\longmapsto H^q\bigl(f^{-1}(V),\mathcal F|_{f^{-1}(V)}\bigr)
+	\]
+	的层化。因此对 \(y\in Y\)，有自然同构
+	\[
+		(R^qf_*\mathcal F)_y
+		\cong\varinjlim_{y\in V}H^q(f^{-1}(V),\mathcal F).
+	\]
+	若 \(V\subseteq Y\) 为开集，\(f_V:f^{-1}(V)\to V\) 为限制，则
+	\[
+		(R^qf_*\mathcal F)|_V
+		\cong R^q(f_V)_*(\mathcal F|_{f^{-1}(V)}).
+	\]
+\end{proposition}
+\begin{proof}
+	取 \(\mathcal F\to\mathcal I^\bullet\) 为内射消解。\(\mathcal I^n\) 在任何开集上的限制仍内射，所以预层中的群等于
+	\[
+		H^q\bigl(\Gamma(V,f_*\mathcal I^\bullet)\bigr).
+	\]
+	任意层复形的上同调层，都是其截面复形的上同调预层的层化。可在茎上验证这一点：滤过直极限保持正合，因而与核、像及商交换。应用于 \(f_*\mathcal I^\bullet\)，就得到前两个结论。把同一消解限制到 \(f^{-1}(V)\)，其直像复形恰为 \((f_*\mathcal I^\bullet)|_V\)，得到最后的同构。
+\end{proof}
+
+\begin{corollary}\label{g5:cor:higher-direct-image-acyclic}
+	对环化空间态射 \(f:X\to Y\)，若 \(\mathcal F\) 为松弛层，则 \(R^qf_*\mathcal F=0\) 对一切 \(q>0\) 成立。若 \(f\) 是概形的仿射态射且 \(\mathcal F\) 拟凝聚，同一结论也成立。
+\end{corollary}
+\begin{proof}
+	松弛层限制到开集仍松弛，故由\cref{g5:thm:flasque-acyclic}，上一命题的预层在正次数为零。仿射态射的情形，只须在靶的仿射开基上检查：逆像仍仿射，\cref{g5:thm:affine-quasicoherent-acyclic}使相应正次上同调为零。
+\end{proof}
+
+由\cref{g5:thm:acyclic-resolution-computes}，任何各项对 \(f_*\) 无上同调的消解也能计算高阶直像；特别可以使用松弛消解。这些构造与开限制的性质可对照\cite[第III章第8节，命题8.1、推论8.2--8.3及命题8.4，第250--251页]{Hartshorne1977}。上述茎公式中的直极限沿着靶点的开邻域取，并没有把 \(f^{-1}(V)\) 换成单根纤维。这个区别在零次也已存在。例如令
+\[
+	j:\operatorname{Spec}k[t,t^{-1}]\longrightarrow\operatorname{Spec}k[t]
+\]
+为主开浸入。在点 \((t)\) 处，\(j_*\mathcal O\) 的茎为 \(k[t]_{(t)}[1/t]=k(t)\)，而该点上的纤维为空，其截面环为零环。因此，高阶直像的茎与纤维上同调的比较需要另加条件和比较映射。
 
 \subsection{Leray 谱序列及低阶序列}
 \label{g5:subsec:1804:02}
-待撰写
+要比较先取直像再取截面与直接取截面，须同时处理一个复形的微分和取上同调所用消解的微分。逐项任意选择消解未必能使两组箭头交换；下面给出一个函子性的选择。
+
+\begin{lemma}\label{g5:lem:exact-godement-resolution}
+	在任意环化空间 \((Y,\mathcal O_Y)\) 上，存在加性函子 \(\mathcal C^p\)，\(p\ge0\)，以及函子性正合列
+	\[
+		0\longrightarrow\mathcal A\longrightarrow\mathcal C^0(\mathcal A)
+		\longrightarrow\mathcal C^1(\mathcal A)\longrightarrow\cdots,
+	\]
+	其中每个 \(\mathcal C^p(\mathcal A)\) 都是松弛层；\(\mathcal C^p\) 以及 \(\Gamma(Y,\mathcal C^p(-))\) 都是正合函子。
+\end{lemma}
+\begin{proof}
+	先把一个截面送到它在各点的芽，定义
+	\[
+		\mathcal C^0(\mathcal A)(V)=\prod_{y\in V}\mathcal A_y.
+	\]
+	这里允许任意芽族，不要求它们局部来自同一截面。限制映射只是删去部分分量，所以这是松弛层；\(\mathcal O_Y(V)\) 通过各点的芽逐项作用。映射 \(\mathcal A\to\mathcal C^0(\mathcal A)\) 为单射，因为一个截面的全部芽为零就意味着截面为零。
+
+	茎函子正合，交换群的乘积也保持短正合列，因此 \(\mathcal C^0\) 正合，而且对每个开集 \(V\)，函子 \(\Gamma(V,\mathcal C^0(-))\) 正合。令 \(\mathcal Q(\mathcal A)\) 为 \(\mathcal A\to\mathcal C^0(\mathcal A)\) 的余核。对一个短正合列，把它与施以 \(\mathcal C^0\) 所得的短正合列排成交换图；各竖映射均单射，蛇引理说明三个余核仍成短正合列。因此 \(\mathcal Q\) 也是正合函子。
+
+	令 \(\mathcal Q^0\) 为恒等函子，并置 \(\mathcal C^p=\mathcal C^0\mathcal Q^p\)。用短正合列
+	\[
+		0\longrightarrow\mathcal Q^p(\mathcal A)
+		\longrightarrow\mathcal C^0\mathcal Q^p(\mathcal A)
+		\longrightarrow\mathcal Q^{p+1}(\mathcal A)\longrightarrow0
+	\]
+	逐次拼接，就得到所求消解；微分是前一列的商映射接后一列的单射。全部构造函子性，且各项及取截面后的正合性由两个正合函子的复合得出。
+\end{proof}
+
+这个构造称为\term[Godementxiaojie]{Godement 消解}[Godement resolution]\footnote{罗歇·戈德芒（Roger Godement，1921--2016），法国数学家，研究调和分析与群表示；其层论著作系统使用了由任意芽族构成的典范松弛消解。}。与内射消解相比，它的各项不必内射，却能使所有层同态同时提升为消解同态。松弛层无上同调使它仍可计算层上同调；关于这一典范消解与导出函子定义的关系，见\cite[第III章第2节末历史说明，第211页]{Hartshorne1977}。
+
+\begin{proposition}\label{g5:prop:hypercohomology-two-spectral-sequences}
+	设 \((Y,\mathcal O_Y)\) 为环化空间，\(\mathcal K^\bullet\) 为有界下模层复形。由 Godement 消解定义
+	\[
+		\mathbb H^n(Y,\mathcal K^\bullet)
+		\coloneqq H^n\!\left(\operatorname{Tot}
+		\Gamma(Y,\mathcal C^p(\mathcal K^q))\right).
+	\]
+	这些群称为 \(\mathcal K^\bullet\) 的\term[chaoshangtongdiao]{超上同调}[hypercohomology]。存在两个收敛谱序列：一个从各项的层上同调开始，另一个从上同调层开始，分别为
+	\[
+		{}'E_1^{q,p}=H^p(Y,\mathcal K^q)
+		\ \Longrightarrow\ \mathbb H^{p+q}(Y,\mathcal K^\bullet),
+	\]
+	\[
+		{}''E_2^{p,q}=H^p(Y,\mathcal H^q(\mathcal K^\bullet))
+		\ \Longrightarrow\ \mathbb H^{p+q}(Y,\mathcal K^\bullet).
+	\]
+	拟同构诱导超上同调同构。若每个 \(\mathcal K^q\) 对 \(\Gamma(Y,-)\) 无高阶上同调，则还有自然同构
+	\[
+		\mathbb H^n(Y,\mathcal K^\bullet)
+		\cong H^n(\Gamma(Y,\mathcal K^\bullet)).
+	\]
+\end{proposition}
+\begin{proof}
+	平移次数后可设 \(\mathcal K^q=0\) 对 \(q<0\) 成立。记
+	\[
+		B^{p,q}=\Gamma(Y,\mathcal C^p(\mathcal K^q)),
+		\qquad \mathrm{D}=\mathrm{d}_{\mathcal C}+(-1)^p\mathrm{d}_{\mathcal K}.
+	\]
+	消解函子性说明两组微分交换，故 \(\mathrm{D}^2=0\)。每条总次数对角线只有有限项，\cref{g5:lem:first-quadrant-double-complex}的两种滤过均收敛。先沿 \(p\) 方向取上同调，松弛消解计算出 \(H^p(Y,\mathcal K^q)\)，得到第一个谱序列。
+
+	反过来，固定 \(p\) 先沿 \(q\) 方向取上同调。函子 \(\Gamma(Y,\mathcal C^p(-))\) 正合，所以它与复形的核、像及商交换，得到
+	\[
+		H^q(B^{p,\bullet})
+		=\Gamma(Y,\mathcal C^p(\mathcal H^q(\mathcal K^\bullet))).
+	\]
+	再沿 \(p\) 方向取上同调，正得到第二个谱序列。若 \(\mathcal K\to\mathcal L\) 是拟同构，第二个谱序列从第二页起同构；每个总次数的滤过有限，逐个比较其相邻商便得到极限群同构。
+
+	最后，若各项无上同调，第一个谱序列只剩 \(p=0\) 一行，其微分就是 \(\Gamma(Y,\mathcal K^\bullet)\) 的微分。函子性增广 \(\mathcal K^q\to\mathcal C^0(\mathcal K^q)\) 给出从截面复形到总复形的映射，此映射正实现所述同构。一般有界下情形将平移的次数还原即可。
+\end{proof}
+
+第二个谱序列比较的是“先在层上取上同调”和“先取整体截面”两种次序。把 \(\mathcal K^\bullet\) 取为直像后的消解，便得到\term[Leraypuxulie]{Leray 谱序列}[Leray spectral sequence]\footnote{让·勒雷（Jean Leray，1906--1998），法国数学家，研究偏微分方程与代数拓扑。他在研究连续映射的拓扑时引入层及谱序列方法；这里的谱序列把映射源空间的上同调与靶上的高阶直像联系起来。}。
+
+\begin{theorem}[Leray 谱序列]\label{g5:thm:leray-spectral-sequence}
+	设 \(f:(X,\mathcal O_X)\to(Y,\mathcal O_Y)\) 为环化空间态射，\(\mathcal F\) 为 \(\mathcal O_X\) 模层。有自然的第一象限谱序列
+	\[
+		E_2^{p,q}=H^p(Y,R^qf_*\mathcal F)
+		\ \Longrightarrow\ H^{p+q}(X,\mathcal F),
+		\qquad
+		\mathrm{d}_r:E_r^{p,q}\longrightarrow E_r^{p+r,q-r+1}.
+	\]
+	特别有五项正合列
+	\[
+	\begin{aligned}
+		0&\longrightarrow H^1(Y,f_*\mathcal F)
+		\longrightarrow H^1(X,\mathcal F)
+		\longrightarrow H^0(Y,R^1f_*\mathcal F)\\
+		&\xrightarrow{\mathrm{d}_2}H^2(Y,f_*\mathcal F)
+		\longrightarrow H^2(X,\mathcal F).
+	\end{aligned}
+	\]
+\end{theorem}
+\begin{proof}
+	取内射消解 \(\mathcal F\to\mathcal I^\bullet\)，置 \(\mathcal K^\bullet=f_*\mathcal I^\bullet\)。各 \(\mathcal I^q\) 松弛，而松弛层的直像仍松弛：对 \(V\subseteq W\subseteq Y\)，限制就是从 \(f^{-1}(W)\) 向 \(f^{-1}(V)\) 限制。因此 \(\mathcal K^q\) 对 \(\Gamma(Y,-)\) 无上同调。上一命题给出
+	\[
+		\mathbb H^n(Y,f_*\mathcal I^\bullet)
+		\cong H^n(\Gamma(Y,f_*\mathcal I^\bullet))
+		=H^n(\Gamma(X,\mathcal I^\bullet))
+		=H^n(X,\mathcal F).
+	\]
+	另一方面，\(\mathcal H^q(f_*\mathcal I^\bullet)=R^qf_*\mathcal F\)，故第二个谱序列就是所求谱序列。比较消解同态及其同伦保证它对系数层自然。
+
+	五项列由\cref{g5:cor:first-quadrant-five-term}得到。具体说，总次数一的滤过给出
+	\[
+		0\longrightarrow E_2^{1,0}\longrightarrow H^1
+		\longrightarrow\ker(\mathrm{d}_2:E_2^{0,1}\to E_2^{2,0})
+		\longrightarrow0.
+	\]
+	而 \(E_\infty^{2,0}=E_2^{2,0}/\operatorname{im}\mathrm{d}_2\) 是 \(H^2\) 的滤过子群。把这两个事实接起来，就得到所写五项正合列，最后一个箭头一般并不满射。
+\end{proof}
+
+特别地，若 \(R^qf_*\mathcal F=0\) 对 \(q>0\) 成立，谱序列仅剩第零行，得到
+\[
+	H^n(Y,f_*\mathcal F)\cong H^n(X,\mathcal F).
+\]
+例如仿射态射与拟凝聚系数满足这个条件。这一退化陈述及 Noether 仿射情形可对照\cite[第III章第8节，习题8.1--8.2，第252页]{Hartshorne1977}。一般情况下，\(H^0(Y,R^1f_*\mathcal F)\) 中的一个类还须在 \(\mathrm{d}_2\) 下映为零，才能来自 \(X\) 的整体一阶上同调类；五项列准确记录了这个障碍。
 
 \subsection{局部到整体 Ext}
 \label{g5:subsec:1804:03}
-待撰写
+内 Hom 的截面是开集上的层同态，整体 Hom 则是整个空间上的层同态。它们满足
+\[
+	\operatorname{Hom}_{\mathcal O_X}(\mathcal F,\mathcal G)
+	=\Gamma\bigl(X,\mathcal H\!om_{\mathcal O_X}(\mathcal F,\mathcal G)\bigr).
+\]
+对第二变元取内射消解，可以分别导出这两个函子。所得对象一个是群，一个是层。
 
-\subsection{支集上同调的最低入口}
+\begin{definition}\label{g5:def:sheaf-global-ext}
+	设 \((X,\mathcal O_X)\) 为环化空间，\(\mathcal F,\mathcal G\) 为模层，\(\mathcal G\to\mathcal I^\bullet\) 为内射消解。定义
+	\[
+	\begin{aligned}
+		\operatorname{Ext}^n_{\mathcal O_X}(\mathcal F,\mathcal G)
+		&\coloneqq H^n\bigl(\operatorname{Hom}_{\mathcal O_X}(\mathcal F,\mathcal I^\bullet)\bigr),\\
+		\mathcal E\!xt^q_{\mathcal O_X}(\mathcal F,\mathcal G)
+		&\coloneqq\mathcal H^q\bigl(\mathcal H\!om_{\mathcal O_X}(\mathcal F,\mathcal I^\bullet)\bigr).
+	\end{aligned}
+	\]
+	第二个对象称为\term[neibuExtceng]{内部 Ext 层}[sheaf Ext]。未加花体的 \(\operatorname{Ext}\) 始终表示整体群。
+\end{definition}
+
+消解比较保证两种定义均与选择无关。这里使用全部模层范畴的内射消解，并不要求消解项拟凝聚。要把上一小节的方法用于内 Hom，关键不是内射层的茎是否内射，而是下面的开集延拓性质。
+
+\begin{lemma}\label{g5:lem:internal-hom-injective-flasque}
+	在任意环化空间 \((X,\mathcal O_X)\) 上，若 \(\mathcal I\) 内射，则对任意模层 \(\mathcal F\)，\(\mathcal H\!om(\mathcal F,\mathcal I)\) 为松弛层。函子 \(\mathcal H\!om(-,\mathcal I)\) 还把短正合列变成方向反转的短正合列。
+\end{lemma}
+\begin{proof}
+	取开集 \(V\subseteq U\)，记 \(j:V\hookrightarrow U\)。\cref{g5:prop:injective-open-restriction}已经证明延零函子 \(j_!\) 正合、与限制互为伴随，且 \(\mathcal I|_U\) 内射。一个同态 \(\mathcal F|_V\to\mathcal I|_V\) 因而对应同态
+	\[
+		j_!(\mathcal F|_V)\longrightarrow\mathcal I|_U.
+	\]
+	自然映射 \(j_!(\mathcal F|_V)\to\mathcal F|_U\) 为单射：在 \(V\) 的点上是恒等映射，在其余点上源茎为零。内射性把上述同态延拓到 \(\mathcal F|_U\)，所以内 Hom 的限制映射满射。
+
+	对模层短正合列，在任意开集 \(U\) 上限制仍正合，\(\mathcal I|_U\) 仍内射。故取到它的 Hom 后在每个开集上都得到反向短正合列，从而得到所述层的短正合列。
+\end{proof}
+
+\begin{theorem}\label{g5:thm:local-global-ext}
+	设 \((X,\mathcal O_X)\) 为环化空间，\(\mathcal F,\mathcal G\) 为任意模层。有自然谱序列
+	\[
+		E_2^{p,q}=H^p\bigl(X,\mathcal E\!xt^q(\mathcal F,\mathcal G)\bigr)
+		\ \Longrightarrow\operatorname{Ext}^{p+q}_{\mathcal O_X}(\mathcal F,\mathcal G).
+	\]
+	其五项正合列为
+	\[
+	\begin{aligned}
+		0&\longrightarrow H^1(X,\mathcal H\!om(\mathcal F,\mathcal G))
+		\longrightarrow\operatorname{Ext}^1(\mathcal F,\mathcal G)\\
+		&\longrightarrow H^0(X,\mathcal E\!xt^1(\mathcal F,\mathcal G))
+		\xrightarrow{\mathrm{d}_2}H^2(X,\mathcal H\!om(\mathcal F,\mathcal G))
+		\longrightarrow\operatorname{Ext}^2(\mathcal F,\mathcal G).
+	\end{aligned}
+	\]
+\end{theorem}
+\begin{proof}
+	取 \(\mathcal G\to\mathcal I^\bullet\)，将\cref{g5:prop:hypercohomology-two-spectral-sequences}用于
+	\[
+		\mathcal K^\bullet=\mathcal H\!om(\mathcal F,\mathcal I^\bullet).
+	\]
+	上一引理使各项松弛，故超上同调等于其截面复形的上同调，也就是整体 Ext。上同调层则正是内部 Ext，第二个谱序列及其五项列给出结论。
+\end{proof}
+
+这些定义、开限制及局部自由消解的用法见\cite[第III章第6节，定义及命题6.2--6.5，第233--234页]{Hartshorne1977}；局部到整体谱序列见同书\cite[第III章第6节，说明6.9.1，第236页]{Hartshorne1977}。为说明其中“局部”究竟指什么，再给出可用于计算的性质。
+
+\begin{proposition}\label{g5:prop:sheaf-ext-local-calculation}
+	设 \((X,\mathcal O_X)\) 为环化空间，\(\mathcal F,\mathcal G\) 为模层。内部 Ext 与开限制交换，其茎有描述
+	\[
+		\mathcal E\!xt^q(\mathcal F,\mathcal G)_x
+		\cong\varinjlim_{x\in U}
+		\operatorname{Ext}^q_{\mathcal O_U}(\mathcal F|_U,\mathcal G|_U).
+	\]
+	若在某开集上有由有限秩局部自由层组成的消解
+	\[
+		\cdots\longrightarrow\mathcal P_1\longrightarrow\mathcal P_0
+		\longrightarrow\mathcal F\longrightarrow0,
+	\]
+	则该开集上
+	\[
+		\mathcal E\!xt^q(\mathcal F,\mathcal G)
+		\cong\mathcal H^q\bigl(\mathcal H\!om(\mathcal P_\bullet,\mathcal G)\bigr).
+	\]
+	特别地，若 \(X\) 为局部 Noether 概形、\(\mathcal F\) 凝聚，\(\mathcal G\) 为任意模层，则
+	\[
+		\mathcal E\!xt^q(\mathcal F,\mathcal G)_x
+		\cong\operatorname{Ext}^q_{\mathcal O_{X,x}}(\mathcal F_x,\mathcal G_x).
+	\]
+\end{proposition}
+\begin{proof}
+	内 Hom 的开限制与两个变元的开限制交换，而内射消解限制后仍内射，故内部 Ext 与开限制交换。其茎公式由截面复形的上同调预层层化得到，证明与\cref{g5:prop:higher-direct-image-local}相同。
+
+	为证明消解计算，取 \(\mathcal G\to\mathcal I^\bullet\)，考察第一象限双复形 \(\mathcal H\!om(\mathcal P_p,\mathcal I^q)\)。固定 \(q\)，上一引理使第一变元的消解经内 Hom 后仍正合，故沿 \(p\) 方向的上同调只在零次留下 \(\mathcal H\!om(\mathcal F,\mathcal I^q)\)。固定 \(p\)，有限秩局部自由性使 \(\mathcal H\!om(\mathcal P_p,-)\) 正合，故沿 \(q\) 方向只在零次留下 \(\mathcal H\!om(\mathcal P_p,\mathcal G)\)。在每个茎上应用双复形比较，两次退化就给出这两个复形的上同调层同构。
+
+	最后，在 Noether 仿射邻域中，凝聚层对应有限模。依次为有限模及其有限生成的核选择有限自由模，就得到所需的局部消解。取茎后这是 \(\mathcal F_x\) 的自由消解；对有限秩局部自由 \(\mathcal P_p\)，有
+	\[
+		\mathcal H\!om(\mathcal P_p,\mathcal G)_x
+		=\operatorname{Hom}_{\mathcal O_{X,x}}((\mathcal P_p)_x,\mathcal G_x).
+	\]
+	茎函子正合，再取上同调，得到局部环上的 Ext 公式。
+\end{proof}
+
+最后这个公式的有限性假设有明确职责：它保证内 Hom 的茎由茎之间的 Hom 计算；对任意模层不能直接这样替换。此版本及其限制见\cite[第III章第6节，命题6.8，第235--236页]{Hartshorne1977}。另一种简单情形是 \(\mathcal F\) 本身有限秩局部自由：此时内部 Ext 的正次项全为零，因而
+\[
+	\operatorname{Ext}^n_{\mathcal O_X}(\mathcal F,\mathcal G)
+	\cong H^n(X,\mathcal F^\vee\otimes\mathcal G).
+\]
+
+\begin{example}\label{g5:exm:local-ext-versus-global-ext}
+	设 \(k\) 为域。在 \(X=\operatorname{Spec}k[t]\) 上，取 \(\mathcal F=\widetilde{k[t]/(t)}\)、\(\mathcal G=\mathcal O_X\)。由消解
+	\[
+		0\longrightarrow\mathcal O_X\xrightarrow{\,t\,}\mathcal O_X
+		\longrightarrow\mathcal F\longrightarrow0
+	\]
+	得到 \(\mathcal H\!om(\mathcal F,\mathcal O_X)=0\)、\(\mathcal E\!xt^1(\mathcal F,\mathcal O_X)=\mathcal F\)，更高内部 Ext 为零。仿射消失与局部到整体谱序列给出 \(\operatorname{Ext}^1(\mathcal F,\mathcal O_X)=k\)，其余整体 Ext 为零。这里非零扩张来自原点处的局部代数。
+
+\end{example}
+
+\subsection{支集上同调}
 \label{g5:subsec:1804:04}
-待撰写
+设 \(Z\subseteq X\) 为闭集，\(U=X\setminus Z\)。一个整体截面支撑在 \(Z\) 上，等价于它在 \(U\) 上的限制为零。因此定义
+\[
+	\Gamma_Z(X,\mathcal F)
+	\coloneqq\ker\bigl(\Gamma(X,\mathcal F)\to\Gamma(U,\mathcal F|_U)\bigr).
+\]
+这个函子左正合。零次只看到实际支撑在 \(Z\) 上的截面；它的导出函子还记录删去 \(Z\) 后出现而不能延拓回来的类。
+
+\begin{definition}\label{g5:def:cohomology-with-supports}
+	设 \((X,\mathcal O_X)\) 为环化空间，\(Z\subseteq X\) 为闭集，\(\mathcal F\) 为模层。取内射消解 \(\mathcal F\to\mathcal I^\bullet\)，定义\term[zhijishangtongdiao]{支集上同调}[cohomology with supports]为
+	\[
+		H_Z^q(X,\mathcal F)\coloneqq
+		H^q\bigl(\Gamma_Z(X,\mathcal I^\bullet)\bigr).
+	\]
+	其零次即 \(\Gamma_Z(X,\mathcal F)\)。
+\end{definition}
+
+比较消解和同伦再次保证定义良好。短正合列的逐次分裂内射消解经 \(\Gamma_Z\) 后仍逐次分裂，因此系数短正合列也诱导支集上同调长正合列。下面把支集与开补集直接联系起来。
+
+\begin{theorem}\label{g5:thm:support-cohomology-sequence}
+	设 \((X,\mathcal O_X)\) 为环化空间，\(Z\subseteq X\) 为闭集，\(U=X\setminus Z\)，\(\mathcal F\) 为模层。有自然长正合列
+	\[
+	\begin{aligned}
+		0&\longrightarrow H_Z^0(X,\mathcal F)
+		\longrightarrow H^0(X,\mathcal F)
+		\longrightarrow H^0(U,\mathcal F|_U)\\
+		&\longrightarrow H_Z^1(X,\mathcal F)
+		\longrightarrow H^1(X,\mathcal F)
+		\longrightarrow H^1(U,\mathcal F|_U)
+		\longrightarrow H_Z^2(X,\mathcal F)\longrightarrow\cdots.
+	\end{aligned}
+	\]
+	若 \(V\subseteq X\) 为包含 \(Z\) 的开集，则限制诱导切除同构
+	\[
+		H_Z^q(X,\mathcal F)\cong H_Z^q(V,\mathcal F|_V).
+	\]
+\end{theorem}
+\begin{proof}
+	取内射消解 \(\mathcal F\to\mathcal I^\bullet\)。内射层松弛，故每个次数都有短正合列
+	\[
+		0\longrightarrow\Gamma_Z(X,\mathcal I^n)
+		\longrightarrow\Gamma(X,\mathcal I^n)
+		\longrightarrow\Gamma(U,\mathcal I^n|_U)\longrightarrow0.
+	\]
+	这些列与微分相容，构成短正合复形列。其上同调长正合列就是所求，因为 \(\mathcal I^\bullet|_U\) 是 \(\mathcal F|_U\) 的内射消解。连接映射也由此明确：先将 \(U\) 上的闭上链延拓到 \(X\)，取微分后其限制为零，故得到一个支撑在 \(Z\) 上的闭上链；改变延拓只改变一个边界。
+
+	切除只需在复形各项验证。\(V\) 上支撑在 \(Z\) 的截面，在 \(V\setminus Z\) 为零，可与 \(X\setminus Z\) 上的零截面粘合，得到唯一的整体截面。因此 \(\Gamma_Z(X,\mathcal I^n)\cong\Gamma_Z(V,\mathcal I^n|_V)\)。再用内射层开限制的性质取上同调即可。
+\end{proof}
+
+这一定理也可按\cite[第III章第2节，习题2.3，第212页]{Hartshorne1977}逐项对照。闭集 \(Z\) 是支撑条件，并不是把系数简单限制到 \(Z\) 后再取 \(H^q(Z,-)\)；下面的计算会显示两者的差异。
+
+\begin{example}\label{g5:exm:principal-support-cohomology}
+	设 \(A\) 为任意交换环，\(M\) 为 \(A\) 模，\(f\in A\)，取 \(X=\operatorname{Spec}A\)、\(Z=V(f)\)。因为 \(X\) 与 \(D(f)\) 均仿射，上一正合列及仿射消失给出
+	\[
+	\begin{gathered}
+		H_Z^0(X,\widetilde M)=\ker(M\to M_f)
+		=\{m\in M:\ f^r m=0\;\text{对某个}\;r\ge0\},\\
+		H_Z^1(X,\widetilde M)=M_f/\operatorname{im}(M),
+		\qquad H_Z^q(X,\widetilde M)=0\quad(q\ge2).
+	\end{gathered}
+	\]
+	其中用像作分母，是因为 \(M\to M_f\) 未必单射。例如 \(A=k[t]\)、\(M=A\)、\(f=t\) 时，
+	\[
+		H_{\{0\}}^1(\mathbb A^1_k,\mathcal O)
+		= k[t,t^{-1}]/k[t]
+		=\bigoplus_{r\ge1}k\cdot[t^{-r}].
+	\]
+	它记录原点处所有有限阶的极部，是无限维 \(k\) 向量空间；原点自身的结构层上同调 \(H^1(\operatorname{Spec}k,k)\) 则为零。这里的上标一来自延拓障碍，而不是闭集本身的维数。
+\end{example}
+
+还可以把支集构造保留为层。记 \(j:U\hookrightarrow X\)，令
+\[
+	\underline\Gamma_Z(\mathcal F)
+	=\ker(\mathcal F\to j_*(\mathcal F|_U)),\qquad
+	\mathcal H_Z^q(\mathcal F)
+	=\mathcal H^q(\underline\Gamma_Z(\mathcal I^\bullet)).
+\]
+这些上同调层在 \(X\setminus Z\) 上为零。它们与前面的整体支集群之间，也有同一类局部到整体比较。
+
+\begin{proposition}\label{g5:prop:local-global-support}
+	对任意环化空间 \(X\)、闭集 \(Z\) 及模层 \(\mathcal F\)，有自然谱序列
+	\[
+		H^p(X,\mathcal H_Z^q(\mathcal F))
+		\ \Longrightarrow\ H_Z^{p+q}(X,\mathcal F).
+	\]
+\end{proposition}
+\begin{proof}
+	若 \(\mathcal I\) 松弛，则 \(\underline\Gamma_Z(\mathcal I)\) 也松弛。事实上，给定 \(V\subseteq W\) 上支撑在 \(Z\cap V\) 的截面，将它与 \(W\setminus Z\) 上的零截面粘合，得到 \(V\cup(W\setminus Z)\) 上的截面；再由 \(\mathcal I\) 松弛延拓到 \(W\)，所得延拓在 \(W\setminus Z\) 上仍为零。故 \(\underline\Gamma_Z(\mathcal I^\bullet)\) 各项无上同调，应用\cref{g5:prop:hypercohomology-two-spectral-sequences}即得结论，其截面复形正是 \(\Gamma_Z(X,\mathcal I^\bullet)\)。
+\end{proof}
+
+对照本节三次应用可以看清它们的共同条件：直像、内 Hom 与支集核作用于内射消解后，所得复形的各项都对整体截面无上同调。因此，一个方向计算其上同调层，另一个方向计算整体群，两种滤过才有共同的总复形可供比较。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

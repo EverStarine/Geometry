@@ -1,12 +1,12 @@
 % !TeX root = ../../Book5.tex
 % 纲要标题：### 9.2 正则性的同调刻画
 % 纲要位置：几何学计划纲要.md，第 5354 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
 % * 极小消解的剩余域模型
-% * 剩余域有限投射维数推出正则的关键归纳
+% * 剩余域的投射维数与正则性
 % * Auslander–Buchsbaum–Serre 判据
 % * 整体维数和有限模消解
 % 
@@ -15,21 +15,344 @@
 \section{正则性的同调刻画}
 \label{g5:sec:0902}
 
-待撰写
+正则参数系给出剩余域的 Koszul 自由消解，因此正则性已经意味着一个特殊模具有有限消解。反过来，如果剩余域的关系只需有限多层便能结束，能否迫使极大理想由正确数目的参数生成？关键是选出一个有非零一次项的非零因子，把有限消解传到维数更低的商环。本节完成这一归纳，再利用剩余域检测有限模的消解长度，最终将上界推广到任意模。
 
 \subsection{极小消解的剩余域模型}
 \label{g5:subsec:0902:01}
-待撰写
 
-\subsection{剩余域有限投射维数推出正则的关键归纳}
+对非零 Noether 局部环 \((A,\mathfrak m,k)\) 及有限生成 \(A\) 模 \(M\)，第八章已经构造各项有限自由的极小消解 \(F_\bullet\to M\)。极小性表示
+\(\mathrm{d}_i(F_i)\subseteq\mathfrak mF_{i-1}\)，故模去 \(\mathfrak m\) 后全部微分为零。由\cref{g5:thm:projective-dimension-detection}，
+\[
+	\operatorname{Tor}_i^A(M,k)\cong F_i/\mathfrak mF_i,
+	\qquad
+	\operatorname{pd}_A M\leq r
+	\quad\Longleftrightarrow\quad
+	\operatorname{Tor}_{r+1}^A(M,k)=0.
+\]
+这里有限生成性保证可以由剩余域上的消失判断自由项本身为零。消解非极小时，某些自由项可能由可逆微分相互抵消，便不能直接从其秩读出投射维数。
+
+\begin{proposition}\label{g5:prop:residue-pd-controls-finite-modules}
+	设 \((A,\mathfrak m,k)\) 为 Noether 局部环，且 \(\operatorname{pd}_A k=r<\infty\)。则每个非零有限生成 \(A\) 模 \(M\) 都满足
+	\[
+		\operatorname{pd}_A M\leq r,
+	\]
+	并具有长度不超过 \(r\)、各项有限自由的消解。
+\end{proposition}
+\begin{proof}
+	取 \(k\) 的长度为 \(r\) 的投射消解，与 \(M\) 张量，超过 \(r\) 次的项为零，故 \(\operatorname{Tor}_{r+1}^A(k,M)=0\)。由\cref{g5:prop:tor-balanced}，
+	\(\operatorname{Tor}_{r+1}^A(M,k)=0\)。极小消解检测于是使 \(M\) 的第 \(r+1\) 个自由项以及所有后续项都为零，得到所需有限自由消解。
+\end{proof}
+
+这个结论先把任意有限模的关系层数约束在剩余域的关系层数以内。对正则局部环，后一组关系有一个明确的模型。
+
+\begin{proposition}\label{g5:prop:regular-residue-resolution}
+	设 \((A,\mathfrak m,k)\) 为维数 \(d\) 的正则局部环，\(x_1,\ldots,x_d\) 为正则参数系。则 \(K_\bullet(x_1,\ldots,x_d;A)\) 是 \(k\) 的极小自由消解，并且
+	\[
+		\beta_i^A(k)=\binom di\quad(0\leq i\leq d),\qquad
+		\beta_i^A(k)=0\quad(i>d).
+	\]
+	特别地，\(\operatorname{pd}_A k=d\)。
+\end{proposition}
+\begin{proof}
+	由\cref{g5:thm:regular-parameters}，参数构成正则序列；由\cref{g5:thm:regular-koszul-acyclic}，其 Koszul 复形是商模 \(A/\mathfrak m=k\) 的自由消解。每个微分矩阵的元素都是某个 \(\pm x_j\)，全部属于 \(\mathfrak m\)，故消解极小。第 \(i\) 项为秩 \(\binom di\) 的自由模，最上端第 \(d\) 项为 \(A\ne0\)。极小消解检测给出全部结论。\(d=0\) 时 \(A=k\)，复形只有零次项。
+\end{proof}
+
+例如二维正则局部环的剩余域具有秩为 \(1,2,1\) 的极小消解；第八章双数环的剩余域则在每一阶都有秩一自由项。两者的区别是消解是否终止，而不仅是开始几阶的关系数。这些极小消解与剩余域检测见\cite[第19节，引理1，第153--154页]{Matsumura1989}。
+
+\subsection{剩余域的投射维数与正则性}
 \label{g5:subsec:0902:02}
-待撰写
+
+设 \(\operatorname{pd}_A k<\infty\)。如果 \(A\) 不是域，Auslander–Buchsbaum 公式先保证环内存在非零因子。为了让取商后的极大理想少一个极小生成元，还要使这个非零因子不属于 \(\mathfrak m^2\)。上一节已经准备了同时满足这两项要求的避开方法。
+
+\begin{lemma}\label{g5:lem:finite-residue-pd-regular-element}
+	设 \((A,\mathfrak m,k)\) 为非域 Noether 局部环，且 \(\operatorname{pd}_A k<\infty\)。则存在
+	\[
+		x\in\mathfrak m\setminus\mathfrak m^2
+	\]
+	使乘以 \(x\) 在 \(A\) 上单射。
+\end{lemma}
+\begin{proof}
+	若 \(k\) 投射，则其极小消解没有正次数项，而零次极小满射为 \(A\to k\)，核 \(\mathfrak m\) 必为零，违背 \(A\) 不是域。因此 \(p=\operatorname{pd}_A k\geq1\)。由于 \(\mathfrak m\) 杀死 \(k\)，有 \(\operatorname{depth}_A k=0\)。\cref{g5:thm:auslander-buchsbaum}给出
+	\[
+		\operatorname{depth}A=p>0.
+	\]
+	由\cref{g5:lem:depth-zero}，\(\mathfrak m\) 不属于 \(\operatorname{Ass}_A A\)。这些关联素理想有限且全部严格包含于 \(\mathfrak m\)，所以\cref{g5:lem:primitive-prime-avoidance}提供一个不属于它们的并、也不属于 \(\mathfrak m^2\) 的元素 \(x\)。由\cref{g5:thm:zero-divisors-associated}，它不是零因子。
+\end{proof}
+
+直接将 \(k\) 的消解模去 \(x\) 并不会保持正合，因为 \(xk=0\)。真正适合先取商的是第一次合冲模 \(\mathfrak m\)：它嵌入 \(A\)，所以 \(x\) 在其上仍是非零因子。
+
+\begin{lemma}\label{g5:lem:residue-pd-hyperplane}
+	设 \((A,\mathfrak m,k)\) 为非域 Noether 局部环，\(p=\operatorname{pd}_A k<\infty\)，且 \(x\in\mathfrak m\setminus\mathfrak m^2\) 是 \(A\) 非零因子。令
+	\[
+		B=A/(x),\qquad\mathfrak n=\mathfrak m/(x).
+	\]
+	则
+	\[
+		\operatorname{pd}_B k\leq p-1<\infty.
+	\]
+\end{lemma}
+\begin{proof}
+	\(k\) 的极小自由消解从 \(A\to k\) 开始，其核为 \(\mathfrak m\)。删去零次项及 \(k\)，便得到 \(\mathfrak m\) 的长度为 \(p-1\) 的有限自由消解 \(F_\bullet\)。因为 \(x\) 在 \(A\) 及其子模 \(\mathfrak m\) 上单射，\cref{g5:prop:principal-quotient-ext-tor,g5:prop:tor-balanced}给出
+	\[
+		\operatorname{Tor}_i^A(\mathfrak m,B)=0\qquad(i>0).
+	\]
+	所以 \(F_\bullet\otimes_A B\) 的正次数同调为零，零次同调为 \(\mathfrak m/x\mathfrak m\)。它因此是该 \(B\) 模的长度不超过 \(p-1\) 的有限自由消解。
+
+	下面证明其中能分出一个剩余域直和项。自然商映射给出正合列
+	\[
+		0\longrightarrow (x)/x\mathfrak m
+		\longrightarrow\mathfrak m/x\mathfrak m
+		\longrightarrow\mathfrak m/(x)\longrightarrow0.
+	\]
+	乘以 \(x\) 将 \(k=A/\mathfrak m\) 同构到左端：若 \(ax\in x\mathfrak m\)，消去非零因子 \(x\) 就得 \(a\in\mathfrak m\)。另一方面，\(x+\mathfrak m^2\ne0\)，可选 \(k\) 线性函数
+	\[
+		\lambda:\mathfrak m/\mathfrak m^2\longrightarrow k,\qquad
+		\lambda(x+\mathfrak m^2)=1.
+	\]
+	因 \(x\mathfrak m\subseteq\mathfrak m^2\)，它诱导 \(B\) 线性映射
+	\(\mathfrak m/x\mathfrak m\to k\)，并且在刚才嵌入的 \(k\) 上为恒等。因此这条短正合列分裂：
+	\[
+		\mathfrak m/x\mathfrak m\cong k\oplus\mathfrak n.
+	\]
+
+	最后，有限投射维数的上界传给直和项。确实，刚才的有限自由消解使
+	\(\operatorname{Ext}^{p}_B(\mathfrak m/x\mathfrak m,N)=0\)
+	对每个 \(B\) 模 \(N\) 成立；有限直和相容性使
+	\(\operatorname{Ext}^{p}_B(k,N)=0\)。由\cref{g5:prop:resolution-length-ext}，得到 \(\operatorname{pd}_B k\leq p-1\)。
+\end{proof}
+
+这一步的两个条件承担不同作用：\(x\) 是非零因子，保证消解模去 \(x\) 后仍正合；\(x\) 有非零一次项，保证剩余域能够从 \(\mathfrak m/x\mathfrak m\) 中分出。它们结合，便把有限投射维数送入一个少一维余切空间的局部环。该归纳的相关构造可对照\cite[第19节，定理19.2的证明，第156页]{Matsumura1989}。
+
+\begin{theorem}\label{g5:thm:finite-residue-pd-regular}
+	设 \((A,\mathfrak m,k)\) 为 Noether 局部环。若 \(\operatorname{pd}_A k<\infty\)，则 \(A\) 正则。
+\end{theorem}
+\begin{proof}
+	对 \(e=\dim_k\mathfrak m/\mathfrak m^2\) 归纳。若 \(e=0\)，Nakayama 引理给出 \(\mathfrak m=0\)，所以 \(A\) 是域，当然正则。
+
+	设 \(e>0\)。由\cref{g5:lem:finite-residue-pd-regular-element}选取非零因子 \(x\in\mathfrak m\setminus\mathfrak m^2\)，并令 \(B=A/(x)\)。上一引理说明 \(\operatorname{pd}_B k<\infty\)，而
+	\[
+		\operatorname{edim}B
+		=\dim_k\mathfrak m/(\mathfrak m^2+(x))
+		=e-1.
+	\]
+	归纳假设使 \(B\) 正则，故 \(\dim B=e-1\)。因为 \(x\) 是 \(A\) 正则元，\cref{g5:thm:depth-dimension}的正则取商维数公式给出
+	\[
+		\dim A=\dim B+1=e=\operatorname{edim}A.
+	\]
+	于是 \(A\) 正则。
+\end{proof}
 
 \subsection{Auslander–Buchsbaum–Serre 判据}
 \label{g5:subsec:0902:03}
-待撰写
+
+现在可以把正则性、剩余域的有限消解和任意有限模的有限消解合在一起。这个等价关系称为\term[AuslanderBuchsbaumSerrepanduan]{Auslander–Buchsbaum–Serre 判据}[Auslander--Buchsbaum--Serre criterion]。
+
+\begin{theorem}[Auslander–Buchsbaum–Serre 判据]\label{g5:thm:abs-criterion}
+	设 \((A,\mathfrak m,k)\) 为非零 Noether 局部环。以下条件等价：
+	\begin{equivalences}
+		\item \(A\) 是正则局部环；
+		\item \(\operatorname{pd}_A k<\infty\)；
+		\item 每个非零有限生成 \(A\) 模都具有有限投射维数。
+	\end{equivalences}
+	这些条件成立时，
+	\[
+		\operatorname{pd}_A k=\operatorname{depth}A=\dim A,
+	\]
+	且每个有限生成 \(A\) 模都具有长度不超过 \(\dim A\) 的有限自由消解。
+\end{theorem}
+\begin{proof}
+	第一条件由\cref{g5:prop:regular-residue-resolution}推出第二条件，第二条件由\cref{g5:thm:finite-residue-pd-regular}推出第一条件。第二条件又由\cref{g5:prop:residue-pd-controls-finite-modules}推出第三条件；第三条件取 \(M=k\) 即得第二条件。
+
+	正则时，剩余域的 Koszul 极小消解长度为 \(\dim A\)，而正则参数系的长度也等于环的深度。有限模的统一长度上界已由剩余域检测得到。零模可取全零消解。
+\end{proof}
+
+\begin{theorem}\label{g5:thm:regular-localizations}
+	设 \(A\) 为正则局部环，\(\mathfrak p\in\operatorname{Spec}A\)。则 \(A_{\mathfrak p}\) 是维数 \(\operatorname{ht}_A\mathfrak p\) 的正则局部环。
+\end{theorem}
+\begin{proof}
+	\(A/\mathfrak p\) 是有限生成 \(A\) 模，故上一判据给出一份有限自由消解。将它在 \(\mathfrak p\) 处局部化，局部化的正合性与自由性给出
+	\[
+		(A/\mathfrak p)_{\mathfrak p}
+		=A_{\mathfrak p}/\mathfrak pA_{\mathfrak p}
+		=\kappa(\mathfrak p)
+	\]
+	作为 \(A_{\mathfrak p}\) 模的有限自由消解。这个局部环 Noether 且非零，因此可再应用判据，得到其正则性。维数等于高度则由\cref{g5:prop:dimension-localization}给出。
+\end{proof}
+
+由此完成上一节留下的局部化比较。回顾\cref{g5:def:regular-local-ring}，一个 Noether 环 \(R\) 称为正则环，是指它在每个素理想处的局部化都正则。只检查极大理想也足够：对任意 \(\mathfrak p\)，选包含它的极大理想 \(\mathfrak m\)，再把正则局部环 \(R_{\mathfrak m}\) 局部化到对应素理想即可。此处定义允许零环，其素谱为空；下面涉及数值维数的断言另要求环非零。判据与局部化结论见\cite[第19节，定理19.2、19.3，第156--157页]{Matsumura1989}。
 
 \subsection{整体维数和有限模消解}
 \label{g5:subsec:0902:04}
-待撰写
+
+前面的剩余域检测针对有限生成模。环的整体维数则要同时约束所有模，包括不能由有限多个元素生成的模。为了完成这个量词扩张，先建立一种将模嵌入更大模的方法，使 \(\operatorname{Hom}\) 在第二变量上具有足够多的正合对象。
+
+\begin{definition}\label{g5:def:injective-module}
+	设 \(A\) 为交换含幺环。若对任意 \(A\) 模的包含 \(L\subseteq M\)，每个同态 \(L\to E\) 都能延拓为 \(M\to E\)，则称 \(E\) 为\term[neishemo]{内射模}[injective module]。
+\end{definition}
+
+即每个如下实箭头图都能补上虚箭头，使三角形交换；延拓一般不唯一：
+\[
+	\begin{tikzcd}
+		L \arrow[r, hook] \arrow[d, "f"'] & M \arrow[dl, dashed, "\widetilde f"] \\
+		E &
+	\end{tikzcd}
+\]
+这一定义等价于 \(\operatorname{Hom}_A(-,E)\) 把短正合列变成短正合列：原本的左正合性已经处理核，内射性补上末端的满射。特别地，
+\[
+	\operatorname{Ext}^i_A(M,E)=0\qquad(i>0).
+\]
+直接从自由消解也能看出这一点。一个上闭链 \(P_i\to E\) 在 \(\ker(\mathrm d_i)=\operatorname{im}(\mathrm d_{i+1})\) 上为零，因而给出 \(\operatorname{im}(\mathrm d_i)\to E\)；把它延拓到 \(P_{i-1}\)，就把原上闭链写成上边界。下面的\term[Baerpanduan]{Baer 判据}[Baer criterion]\footnote{贝尔（Reinhold Baer，1902--1979），德国数学家，研究群论、拓扑与几何。这里把内射性的所有扩张问题缩为从环的理想到模的扩张，联系其关于模与群扩张的研究。}把任意子模的延拓问题缩减为环自身的理想。
+
+\begin{lemma}[Baer 判据]\label{g5:lem:baer-criterion}
+	设 \(A\) 为交换含幺环，\(E\) 为 \(A\) 模。则 \(E\) 内射，当且仅当对每个理想 \(J\subseteq A\)，每个同态 \(J\to E\) 都能延拓为 \(A\to E\)。
+\end{lemma}
+\begin{proof}
+	必要性直接来自定义。证明充分性时，固定包含 \(L\subseteq M\) 及同态 \(f:L\to E\)。将所有延拓 \(f':L'\to E\)，其中 \(L\subseteq L'\subseteq M\)，按延拓关系排序。全序子集的定义域取并、映射取相容的并，仍是一份延拓；Zorn 引理因此给出极大延拓 \(f':L'\to E\)。
+
+	若 \(L'\ne M\)，选 \(m\in M\setminus L'\)，并令
+	\[
+		J=\{a\in A:am\in L'\},\qquad g(a)=f'(am).
+	\]
+	这是一个理想及一个 \(A\) 线性映射。假设给出延拓 \(\widetilde g:A\to E\)，记 \(e=\widetilde g(1)\)。在 \(L'+Am\) 上定义
+	\[
+		f''(l+am)=f'(l)+ae.
+	\]
+	若 \(l+am=l'+a'm\)，则 \(a-a'\in J\) 且
+	\(f'(l'-l)=g(a-a')=(a-a')e\)，故定义与表示无关。这严格延拓了 \(f'\)，矛盾。因此 \(L'=M\)，所需延拓存在。
+\end{proof}
+
+这个判据可参看\cite[附录B，定理B3，第277页]{Matsumura1989}。下面还需要证明，任何模都能嵌入一个内射模。
+
+\begin{lemma}\label{g5:lem:enough-injective-modules}
+	设 \(A\) 为交换含幺环。每个 \(A\) 模都可嵌入一个内射 \(A\) 模。
+\end{lemma}
+\begin{proof}
+	先看交换群，即 \(\mathbb Z\) 模。群 \(\mathbb Q/\mathbb Z\) 中，每个元素对每个正整数 \(n\) 都有一个 \(n\) 倍原像。因此从理想 \(n\mathbb Z\) 到 \(\mathbb Q/\mathbb Z\) 的同态，可以通过选择 \(1\) 的像延拓到 \(\mathbb Z\)；零理想的情形也成立。Baer 判据说明 \(\mathbb Q/\mathbb Z\) 是内射 \(\mathbb Z\) 模。
+
+	对任意交换群 \(N\) 及 \(0\ne z\in N\)，存在同态 \(\chi:N\to\mathbb Q/\mathbb Z\) 使 \(\chi(z)\ne0\)。事实上，若 \(z\) 的阶为有限数 \(r>1\)，先在循环子群上令 \(z\mapsto 1/r+\mathbb Z\)；若 \(z\) 为无限阶，令 \(z\mapsto1/2+\mathbb Z\)。再用内射性将这个同态延拓到 \(N\)。所以求值映射
+	\[
+		\iota:N\longrightarrow
+		D=(\mathbb Q/\mathbb Z)^{\operatorname{Hom}_{\mathbb Z}(N,\mathbb Q/\mathbb Z)},
+		\qquad z\longmapsto(\chi(z))_\chi
+	\]
+	是单射。逐坐标延拓同态说明 \(D\) 仍是内射 \(\mathbb Z\) 模。
+
+	现在令 \(N\) 为给定的 \(A\) 模，以上构造应用于其加法群。在
+	\[
+		E=\operatorname{Hom}_{\mathbb Z}(A,D)
+	\]
+	上规定 \(A\) 作用为 \((a\varphi)(b)=\varphi(ab)\)。对任意 \(A\) 模 \(M\)，有自然同构
+	\[
+		\operatorname{Hom}_A(M,E)
+		\cong\operatorname{Hom}_{\mathbb Z}(M,D).
+	\]
+	正向同构在 \(1\in A\) 处求值；逆向把加法群同态 \(h:M\to D\) 送到
+	\(m\mapsto(a\mapsto h(am))\)。因为 \(D\) 内射，右边把包含的限制映射变成满射，所以 \(E\) 是内射 \(A\) 模。最后，
+	\[
+		N\longrightarrow E,\qquad
+		z\longmapsto\bigl(a\longmapsto\iota(az)\bigr)
+	\]
+	是 \(A\) 线性单射：在 \(a=1\) 处求值就恢复了单射 \(\iota\)。
+\end{proof}
+
+\begin{lemma}\label{g5:lem:cyclic-global-dimension-bound}
+	设 \(A\) 为交换含幺环，\(d\geq0\) 为整数。若对每个真理想 \(J\subsetneq A\)，都有
+	\(\operatorname{pd}_A(A/J)\leq d\)，则每个非零 \(A\) 模 \(M\) 都满足
+	\(\operatorname{pd}_A M\leq d\)。
+\end{lemma}
+\begin{proof}
+	固定任意 \(A\) 模 \(N\)。令 \(C^0=N\)，连续使用上一引理，构造短正合列
+	\[
+		0\longrightarrow C^j\longrightarrow E^j
+		\longrightarrow C^{j+1}\longrightarrow0
+		\qquad(0\leq j<d),
+	\]
+	其中 \(E^j\) 内射。由第二变量的 \(\operatorname{Ext}\) 长正合列及内射模的正次数 \(\operatorname{Ext}\) 消失，反复得到
+	\[
+		\operatorname{Ext}^1_A(M,C^d)
+		\cong\operatorname{Ext}^{d+1}_A(M,N)
+		\qquad\text{对每个}\;M.
+	\]
+	\(d=0\) 时，这只是 \(C^0=N\) 给出的恒等式。
+
+	假设使得 \(\operatorname{Ext}^1_A(A/J,C^d)=0\) 对每个理想 \(J\) 成立；\(J=A\) 时同样显然成立。对短正合列
+	\(0\to J\to A\to A/J\to0\) 在第一变量取 \(\operatorname{Ext}_A(-,C^d)\)，便得到满射
+	\[
+		\operatorname{Hom}_A(A,C^d)\longrightarrow
+		\operatorname{Hom}_A(J,C^d).
+	\]
+	Baer 判据于是说明 \(C^d\) 内射。所以
+	\(\operatorname{Ext}^{d+1}_A(M,N)=0\) 对所有 \(M,N\) 成立。
+	由\cref{g5:prop:resolution-length-ext}，每个 \(M\) 的投射维数至多为 \(d\)。
+\end{proof}
+
+证明中的 \(A/J\) 都是循环模，因而已经是有限生成模。这就解释了为何有限生成模的统一上界能够约束任意模：所需延拓只要在理想上检验，便足以推出任意模的高次 \(\operatorname{Ext}\) 消失。以上推广也可对照\cite[第19节，引理2，第155页；附录B，第279--280页]{Matsumura1989}。
+
+\begin{definition}\label{g5:def:global-dimension}
+	非零交换含幺环 \(A\) 的\term[zhengtiweishu]{整体维数}[global dimension]定义为
+	\[
+		\operatorname{gldim}A
+		=\sup\{\operatorname{pd}_A M:
+		M\;\text{为非零}\;A\;\text{模}\},
+	\]
+	其中上确界允许为 \(\infty\)。\symidx{\(\operatorname{gldim}A\)：环的整体维数}
+\end{definition}
+
+\begin{theorem}\label{g5:thm:regular-global-dimension}
+	设 \((A,\mathfrak m,k)\) 为 Noether 局部环。则
+	\[
+		\operatorname{gldim}A=\operatorname{pd}_A k.
+	\]
+	特别地，\(A\) 正则当且仅当 \(\operatorname{gldim}A<\infty\)；正则时
+	\[
+		\operatorname{gldim}A=\dim A.
+	\]
+	此时每个 \(A\) 模都具有长度不超过 \(\dim A\) 的投射消解，而每个有限生成 \(A\) 模都具有这样的有限秩自由消解。
+\end{theorem}
+\begin{proof}
+	定义立即给出 \(\operatorname{gldim}A\geq\operatorname{pd}_A k\)。若后者为无穷，两者就都为无穷。若其为有限整数 \(r\)，\cref{g5:prop:residue-pd-controls-finite-modules}使每个非零有限生成模的投射维数至多为 \(r\)。尤其对每个真理想 \(J\)，都有 \(\operatorname{pd}_A(A/J)\leq r\)。上一引理把同一个上界推广到所有非零模，因此整体维数恰为 \(r\)。
+
+	其余结论由\cref{g5:thm:abs-criterion}得到。有限模的消解可选为有限秩自由模，是因为 Noether 性保证逐层核有限生成，局部性又保证最终有限投射合冲模自由。
+\end{proof}
+
+整体情形也有相应结论，不过有限模的最后一个合冲模通常只能保证投射。
+
+\begin{corollary}\label{g5:cor:regular-ring-global-dimension}
+	设 \(R\) 为非零 Noether 正则环，且 Krull 维数 \(D=\dim R\) 有限。则
+	\[
+		\operatorname{gldim}R=D.
+	\]
+	每个有限生成 \(R\) 模都具有长度不超过 \(D\) 的有限生成投射模消解。
+\end{corollary}
+\begin{proof}
+	给定有限生成模 \(M\)，取其前 \(D\) 层有限秩自由消解，记第 \(D\) 个合冲模为 \(K\)；若 \(D=0\)，令 \(K=M\)。Noether 性保证 \(K\) 有限呈示。对每个素理想 \(\mathfrak p\)，上一给定长度的消解局部化后，成为 \(M_{\mathfrak p}\) 的自由消解的一段。而
+	\[
+		\operatorname{pd}_{R_{\mathfrak p}}M_{\mathfrak p}
+		\leq \dim R_{\mathfrak p}\leq D
+	\]
+	对非零 \(M_{\mathfrak p}\) 由上一结论成立；零模也满足所需消失条件。
+	\cref{g5:prop:resolution-length-ext}于是使 \(K_{\mathfrak p}\) 投射，局部环上的有限投射模自由。由\cref{g5:thm:finite-projective-local}，\(K\) 是有限生成投射模。截断消解得到所需有限投射消解。再由\cref{g5:lem:cyclic-global-dimension-bound}，任意 \(R\) 模的投射维数都至多为 \(D\)。
+
+	反过来，对每个 \(\mathfrak p\)，任一投射消解在 \(\mathfrak p\) 处局部化后仍是投射消解，故
+	\[
+		\operatorname{pd}_R(R/\mathfrak p)
+		\geq\operatorname{pd}_{R_{\mathfrak p}}\kappa(\mathfrak p)
+		=\dim R_{\mathfrak p}
+		=\operatorname{ht}_R\mathfrak p.
+	\]
+	所有素理想高度的上确界为 \(D\)，于是整体维数至少为 \(D\)，与上界合并即得等式。
+\end{proof}
+
+\begin{example}\label{g5:exm:regular-resolution-lengths}
+	域上的每个模都是向量空间，所以其整体维数为零。一维正则局部环是 DVR，每个模的投射维数至多为一；对非零有限模，Auslander--Buchsbaum 公式进一步说明，无挠模自由，含有非零挠元的模投射维数为一。在
+	\(A=k[x,y]_{(x,y)}\) 中，剩余域则有极小自由消解
+	\[
+		0\longrightarrow A
+		\xrightarrow{\left(\begin{smallmatrix}-y\\x\end{smallmatrix}\right)}
+		A^2\xrightarrow{(x\ \ y)}A
+		\longrightarrow k\longrightarrow0.
+	\]
+	两份矩阵的各项都在极大理想中，张量 \(k\) 后微分为零，故最高次 \(\operatorname{Tor}_2^A(k,k)\cong k\) 不消失。这既给出整体维数二的上界达到处，也说明这些消解长度确实由环的局部维数决定。
+\end{example}
+
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

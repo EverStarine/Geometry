@@ -1,7 +1,7 @@
 % !TeX root = ../../Book5.tex
-% 纲要标题：### 20.2 有限复形模型的构造
+% 纲要标题：### 20.2 上同调的有限复形模型
 % 纲要位置：几何学计划纲要.md，第 5822 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
@@ -13,28 +13,303 @@
 % 
 % 纲要内容结束
 
-\section{有限复形模型的构造}
+\section{上同调的有限复形模型}
 \label{g5:sec:2002}
 
-待撰写
+在仿射覆盖上，层上同调已经可以由 Čech 复形计算。但是，即使 \(X\) 固有、\(\mathcal F\) 凝聚，各仿射图上的截面模通常仍不是底环上的有限模。例如 \(\mathbb P^1_A\) 的标准图会产生 \(A[t]\) 和 \(A[t,t^{-1}]\)。若要用有限矩阵研究纤维上同调，就必须把这个复形换成有限模组成的复形，同时保存张量任意底环模之后的上同调。
+
+本节把两个问题分开处理。凝聚直像的有限性允许我们逐次选择有限个生成元，构造一个向负次数延伸的自由复形；系数层对底的平坦性则保证这些替换在张量后仍然有效，并使负次数部分可以截去。最终得到的有限矩阵既计算原来的上同调，也计算所有纤维及任意基变换后的上同调。
 
 \subsection{仿射覆盖与有界平坦 Čech 复形}
 \label{g5:subsec:2002:01}
-待撰写
+
+按\cref{g5:def:base-flat-sheaf}，对态射 \(f:X\to S\)，层 \(\mathcal F\) 在基底上平坦，意指每个 \(x\in X\) 的茎 \(\mathcal F_x\) 都是 \(\mathcal O_{S,f(x)}\) 上的平坦模。这不同于要求 \(\mathcal F\) 在 \(X\) 上局部自由。例如，\(S=\operatorname{Spec}k\) 为域的谱时，每个 \(\mathcal F_x\) 都在 \(k\) 上平坦。
+
+当 \(S=\operatorname{Spec}A\) 时，对 \(A\) 模 \(N\)，记
+\[
+	\mathcal F\otimes_A N
+	\coloneqq\mathcal F\otimes_{\mathcal O_X}f^*\widetilde N.
+\]
+若 \(U=\operatorname{Spec}B\subseteq X\) 且 \(\mathcal F|_U=\widetilde M\)，则它在 \(U\) 上对应 \(B\) 模 \(M\otimes_A N\)。这里 \(N\) 不必有限生成。
+
+\begin{proposition}\label{g5:prop:flat-cech-cohomology-model}
+	设 \(A\) 为环，\(f:X\to\operatorname{Spec}A\) 为拟紧分离态射，\(\mathcal F\) 为拟凝聚层，且在基底上平坦。选有限仿射开覆盖
+	\(\mathfrak U=(U_0,\ldots,U_m)\)，并令
+	\[
+	C^p=\bigoplus_{0\le i_0<\cdots<i_p\le m}
+	\Gamma(U_{i_0}\cap\cdots\cap U_{i_p},\mathcal F)
+	\quad(0\le p\le m),
+	\]
+	其他次数取零，微分为交错限制之和。则 \(C^\bullet\) 是有界平坦 \(A\) 模复形。对任意 \(A\) 模 \(N\)，有关于 \(N\) 自然的同构
+	\[
+	H^q(C^\bullet\otimes_A N)
+	\cong H^q(X,\mathcal F\otimes_A N)
+	\quad(q\ge0).
+	\]
+\end{proposition}
+\begin{proof}
+	由\cref{g5:thm:separated-affine-cover}，任意有限交 \(U_J\) 都仿射。先说明 \(M_J=\Gamma(U_J,\mathcal F)\) 在 \(A\) 上平坦。任取 \(A\) 模单射 \(N'\hookrightarrow N\)。若 \(x\) 的像对应素理想 \(\mathfrak p\)，则 \(\mathcal F_x\) 在 \(A_{\mathfrak p}\) 上平坦，而 \(A_{\mathfrak p}\) 在 \(A\) 上平坦，所以 \(\mathcal F_x\) 在 \(A\) 上平坦。因此
+	\[
+	\mathcal F\otimes_A N'\longrightarrow\mathcal F\otimes_A N
+	\]
+	在每个茎上单射，从而是层的单射。在仿射 \(U_J\) 上，拟凝聚层与模的正合对应把它变成
+	\(M_J\otimes_A N'\hookrightarrow M_J\otimes_A N\)。这正是 \(M_J\) 平坦的定义。有限直和仍平坦，故每个 \(C^p\) 平坦。
+
+	仿射模层对应还给出与限制相容的同构
+	\[
+	\Gamma(U_J,\mathcal F\otimes_A N)
+	=M_J\otimes_A N.
+	\]
+	所以 \(C^\bullet\otimes_A N\) 就是 \(\mathcal F\otimes_A N\) 对同一覆盖的 Čech 复形。这个层拟凝聚，所有交集仿射；由\cref{g5:thm:acyclic-cover-comparison}及仿射拟凝聚层的高阶上同调消失，得到所述同构。整个构造由张量与限制组成，因而对 \(N\) 的同态自然。
+\end{proof}
+
+这一步不需要 \(A\) 为 Noether 环，也不需要 \(f\) 固有。两项条件将在下一步保证 \(H^q(C^\bullet)\) 有限生成时使用。若 \(X\) 为空，直接取零复形即可；以下构造同样允许所有上同调群为零。
 
 \subsection{凝聚直像和有限呈示替换}
 \label{g5:subsec:2002:02}
-待撰写
+
+先处理一个纯代数问题。复形同态若在每个次数的上同调上诱导同构，就称为拟同构。我们的目标不是直接给每个 \(C^p\) 选有限个生成元，而是先生成上同调，再补足这些生成元之间的关系。这样即使 \(C^p\) 很大，替换复形的每一项仍然可以有限。
+
+\begin{lemma}\label{g5:lem:finite-free-complex-replacement}
+	设 \(A\) 为 Noether 环，\(C^\bullet\) 为 \(A\) 模复形，并且 \(C^i=0\) 对所有 \(i>m\) 成立。若每个 \(H^i(C^\bullet)\) 都有限生成，则存在复形同态
+	\[
+	\varphi:P^\bullet\longrightarrow C^\bullet,
+	\]
+	其中每个 \(P^i\) 是有限自由 \(A\) 模，\(P^i=0\) 对 \(i>m\) 成立，且 \(\varphi\) 是拟同构。复形 \(P^\bullet\) 可以在负方向无穷延伸。
+\end{lemma}
+\begin{proof}
+	从高次数向低次数构造。已构造次数 \(i>n\) 的模、微分和 \(\varphi^i\) 时，要求它们满足：高于 \(n+1\) 次的上同调已与 \(C^\bullet\) 相同，并且
+	\[
+	Z^{n+1}(P^\bullet)\longrightarrow H^{n+1}(C^\bullet)
+	\]
+	满射。开始时取 \(P^i=0\)（\(i>m\)），这些条件对 \(n=m\) 成立。
+
+	选 \(H^n(C^\bullet)\) 的有限组生成元，并用余循环
+	\(z_1,\ldots,z_r\in C^n\) 代表。还要消去上一次数的多余上同调。为此令
+	\[
+	W=\{p\in Z^{n+1}(P^\bullet):
+								\varphi^{n+1}(p)\in\operatorname{im}\mathrm d_C^n\}.
+	\]
+	模 \(W\) 是有限模 \(P^{n+1}\) 的子模；\(A\) 的 Noether 性保证它有有限组生成元 \(p_1,\ldots,p_s\)。为每个 \(p_j\) 选 \(c_j\in C^n\)，使
+	\(\mathrm d_Cc_j=\varphi^{n+1}(p_j)\)。取
+	\[
+	P^n=\bigoplus_{i=1}^r Ae_i\oplus\bigoplus_{j=1}^s Ab_j,
+	\]
+	并定义
+	\[
+	\begin{aligned}
+	\mathrm d_Pe_i&=0,&\qquad \varphi^n(e_i)&=z_i,\\
+	\mathrm d_Pb_j&=p_j,& \varphi^n(b_j)&=c_j.
+	\end{aligned}
+	\]
+	因为 \(p_j\) 是余循环，\(\mathrm d_P^2=0\)；代表元的选择又保证
+	\(\mathrm d_C\varphi^n=\varphi^{n+1}\mathrm d_P\)。新添的边界恰好生成 \(W\)，所以
+	\[
+	H^{n+1}(P^\bullet)=Z^{n+1}(P^\bullet)/W
+	\longrightarrow H^{n+1}(C^\bullet)
+	\]
+	成为同构。另一方面，\(e_i\) 都是余循环，其像生成 \(H^n(C^\bullet)\)，故下一步要求的满射也成立。已经处理的更高次数不变。
+
+	对 \(n=m,m-1,m-2,\ldots\) 继续这个构造。每个固定次数的模和微分只在有限步内确定；上一段保证最终在所有次数上都诱导上同调同构。
+\end{proof}
+
+这里的 Noether 性有明确用途：它控制 \(W\) 这个关系模，不能仅由原来上同调有限生成就略去。所用替换及其几何应用可对照\cite[第III章第12节，命题12.2、引理12.3及证明，第282--284页]{Hartshorne1977}。该处用射影性保证上同调有限；本书的\cref{g5:thm:proper-cohomology-finite}已经提供固有情形所需的同一有限性输入。
+
+拟同构本身还不足以保证张量后仍是拟同构。下面把我们实际使用的条件单独证明。
+
+\begin{lemma}\label{g5:lem:bounded-above-flat-tensor}
+	设 \(A\) 为任意环。
+	\begin{enumerate}
+		\item 若 \(E^\bullet\) 是有界上、逐项平坦且上同调全为零的 \(A\) 模复形，则对任意 \(A\) 模 \(N\)，\(E^\bullet\otimes_A N\) 的上同调仍全为零。
+		\item 若 \(\varphi:P^\bullet\to C^\bullet\) 是两个有界上平坦复形之间的拟同构，则 \(\varphi\otimes_A N\) 对每个 \(A\) 模 \(N\) 都是拟同构。
+	\end{enumerate}
+\end{lemma}
+\begin{proof}
+	先回顾一个短正合列的事实。若
+	\[
+	0\longrightarrow U\longrightarrow V\longrightarrow W\longrightarrow0
+	\]
+	中 \(V,W\) 平坦，则 \(U\) 也平坦，而且该列张量任意 \(N\) 后仍正合。后一断言来自 \(\operatorname{Tor}_1^A(W,N)=0\)；前一断言来自长正合列中的
+	\[
+	0=\operatorname{Tor}_2^A(W,N)
+	\longrightarrow\operatorname{Tor}_1^A(U,N)
+	\longrightarrow\operatorname{Tor}_1^A(V,N)=0,
+	\]
+	再用\cref{g5:prop:flatness-tor}。张量任意模仍保持正合的短正合列称为\term[chunzhenghelie]{纯正合列}[pure exact sequence]；这里我们是由商模的平坦性得到这一性质。
+
+	对第一项，设 \(E^i=0\) 对 \(i>m\) 成立，并写
+	\(Z^i=\ker(\mathrm d_E^i)\)。无上同调给出
+	\[
+	0\longrightarrow Z^i\longrightarrow E^i
+	\longrightarrow Z^{i+1}\longrightarrow0.
+	\]
+	从 \(Z^{m+1}=0\) 开始向下归纳，刚才的事实说明每个 \(Z^i\) 平坦，且这些短列全都纯正合。张量后逐段连接，便得到 \(E^\bullet\otimes_A N\) 正合。虽然负方向可以无穷延伸，但要证明某个指定次数的结论，只需从 \(m+1\) 向下走有限步。
+
+	对第二项，采用上链复形的映射锥
+	\[
+	E^i=C^i\oplus P^{i+1},\qquad
+	\mathrm d_E(c,p)=(\mathrm d_Cc+\varphi(p),-\mathrm d_Pp).
+	\]
+	复形同态条件使 \(\mathrm d_E^2=0\)。逐项分裂短正合列
+	\(0\to C^\bullet\to E^\bullet\to P^\bullet[1]\to0\)
+	的长正合列说明：\(\varphi\) 为拟同构，当且仅当 \(E^\bullet\) 无上同调。这个锥仍有界上且逐项平坦，故第一项适用。又因为直和和微分都与张量相容，\(E^\bullet\otimes_A N\) 正是 \(\varphi\otimes_A N\) 的锥，于是张量后的同态仍是拟同构。
+\end{proof}
 
 \subsection{基底平坦的凝聚层的有限自由模型}
 \label{g5:subsec:2002:03}
-待撰写
+
+自由替换可能无限长，但几何 Čech 复形只出现在非负次数。由于这种消失在任意张量后都保留，可以把自由替换的负次数全部合并为一个平坦的零次模。
+
+\begin{lemma}\label{g5:lem:flat-complex-finite-truncation}
+	设 \(A\) 为 Noether 环，\(C^\bullet\) 是只在 \([0,m]\) 次非零的平坦复形，且各 \(H^i(C^\bullet)\) 有限生成。则存在只在 \([0,m]\) 次非零的有限投射模复形 \(K^\bullet\) 及同态
+	\(\psi:K^\bullet\to C^\bullet\)，使 \(\psi\otimes_A N\) 对每个 \(A\) 模 \(N\) 都是拟同构。除 \(K^0\) 外，其余各项可以取为有限自由模；\(K^0\) 在每个素理想的某个主开邻域上也自由。
+\end{lemma}
+\begin{proof}
+	取\cref{g5:lem:finite-free-complex-replacement}构造的
+	\(P^\bullet\xrightarrow{\varphi}C^\bullet\)。由\cref{g5:lem:bounded-above-flat-tensor}，对任意 \(N\)，有
+	\[
+	H^i(P^\bullet\otimes_A N)=0
+	\quad(i<0).
+	\]
+	令 \(Q=\operatorname{coker}(\mathrm d_P^{-1}:P^{-1}\to P^0)\)。它是两个有限自由模之间同态的余核，故有限呈示。原来的负次上同调消失说明
+	\[
+	\cdots\longrightarrow P^{-2}\longrightarrow P^{-1}
+	\longrightarrow P^0\longrightarrow Q\longrightarrow0
+	\]
+	是 \(Q\) 的自由消解。因此，任取 \(A\) 模 \(N\)，
+	\[
+	\operatorname{Tor}_1^A(Q,N)
+	=H^{-1}(P^\bullet\otimes_A N)=0.
+	\]
+	这里的一次 Tor 只涉及 \(P^{-2},P^{-1},P^0\)，所以不受 \(P^0\) 右侧微分的影响。由 Tor 平坦判据及\cref{g5:thm:finite-presented-flat}，\(Q\) 是有限生成投射模。
+
+	现在设
+	\[
+	K^\bullet:
+	0\longrightarrow Q\xrightarrow{\overline{\mathrm d}_P^0}P^1
+	\longrightarrow\cdots\longrightarrow P^m\longrightarrow0,
+	\]
+	其中 \(Q\) 放在零次。因为 \(C^{-1}=0\)，同态 \(\varphi^0\) 杀死 \(\operatorname{im}\mathrm d_P^{-1}\)，故诱导所需的 \(\psi:K^\bullet\to C^\bullet\)。
+
+	再核对截断与任意张量的关系。张量右正合给出
+	\[
+	Q\otimes_A N
+	=\operatorname{coker}(P^{-1}\otimes_A N\longrightarrow P^0\otimes_A N).
+	\]
+	因此自然同态 \(P^\bullet\otimes_A N\to K^\bullet\otimes_A N\) 在非负次数的上同调上是同构：零次把边界先取商，其余次数的余循环和余边界不变；在负次数，两边的上同调都为零。与 \(\varphi\otimes_A N\) 比较，得到 \(\psi\otimes_A N\) 是拟同构。
+
+	最后，有限呈示平坦模 \(Q\) 局部自由；由\cref{g5:lem:local-basis-extension}，在每个素理想附近可取一个主开集使 \(Q\) 自由。其余项原来已经自由，故整个复形在该主开集上由有限自由模组成。
+\end{proof}
+
+零次余核的投射性也可与\cite[第III章第12节，命题12.4及证明，第284--285页]{Hartshorne1977}比较；这里由任意张量后的负次消失直接证明它平坦，再用有限呈示得到投射性。
+
+\begin{theorem}\label{g5:thm:finite-free-cohomology-model}
+	设 \(S\) 为局部 Noether 概形，\(f:X\to S\) 为固有态射，\(\mathcal F\) 为 \(X\) 上凝聚层，并假设 \(\mathcal F\) 在 \(S\) 上平坦。对每个 \(s\in S\)，存在仿射开邻域 \(V=\operatorname{Spec}A\) 及有界有限自由 \(A\) 模复形
+	\[
+	K^\bullet:
+	0\longrightarrow K^0\longrightarrow K^1
+	\longrightarrow\cdots\longrightarrow K^m\longrightarrow0,
+	\]
+	使对任意 \(A\) 模 \(N\) 及 \(q\ge0\)，都有自然同构
+	\begin{equation}\label{g5:eq:universal-cohomology-model}
+	H^q(K^\bullet\otimes_A N)
+	\cong H^q(X_V,\mathcal F|_{X_V}\otimes_A N).
+	\end{equation}
+	其中 \(X_V=f^{-1}(V)\)。若 \(S\) 本身 Noether 仿射，可先在整个底上取有界有限投射模复形，再局部选成上述自由形式。
+\end{theorem}
+\begin{proof}
+	先在 \(s\) 的 Noether 仿射邻域上工作。固有态射拟紧且分离，故可选有限仿射覆盖并应用\cref{g5:prop:flat-cech-cohomology-model}，得到 \([0,m]\) 次的平坦复形 \(C^\bullet\)。由\cref{g5:thm:proper-cohomology-finite}，
+	\[
+	H^q(C^\bullet)=H^q(X_V,\mathcal F|_{X_V})
+	\]
+	是有限 \(A\) 模。上一引理于是给出有限投射复形 \(K^\bullet\)，且对所有 \(N\) 同时有
+	\[
+	H^q(K^\bullet\otimes_A N)
+	\cong H^q(C^\bullet\otimes_A N)
+	\cong H^q(X_V,\mathcal F|_{X_V}\otimes_A N).
+	\]
+	如需自由项，进一步把底缩小到含 \(s\) 的主开集，使 \(K^0\) 自由。限制后的覆盖、Čech 复形和同态就是原数据的局部化，因此同一论证仍对新底环的任意模成立。
+\end{proof}
+
+固有态射拟紧且分离，故只需有限张仿射图，图的交仍然仿射。固有性和凝聚性使 Čech 复形的上同调有限生成，系数层对底的平坦性则使复形各项平坦。底环的 Noether 性既用于固有有限性定理，也保证构造自由复形时各步的关系模有限生成。
 
 \subsection{任意基底模张量的计算}
 \label{g5:subsec:2002:04}
-待撰写
+
+模型中的量词是“对每个 \(N\)”，而不只是对剩余域成立。它因而还能计算增厚、非平坦换底和系数模之间的正合关系。
+
+\begin{corollary}\label{g5:cor:finite-model-arbitrary-base-change}
+	在\cref{g5:thm:finite-free-cohomology-model}的仿射邻域 \(V=\operatorname{Spec}A\) 上，令 \(B\) 为任意 \(A\) 代数，\(X_B=X_V\times_A\operatorname{Spec}B\)，\(\mathcal F_B\) 为 \(\mathcal F|_{X_V}\) 的拉回。则对每个 \(B\) 模 \(N\)，有自然同构
+	\[
+	H^q\bigl((K^\bullet\otimes_A B)\otimes_B N\bigr)
+	\cong H^q(X_B,\mathcal F_B\otimes_B N).
+	\]
+	不要求 \(B\) 平坦或 Noether。特别，对 \(t\in V\)，
+	\[
+	H^q(K^\bullet\otimes_A\kappa(t))
+	\cong H^q(X_t,\mathcal F_t).
+	\]
+\end{corollary}
+\begin{proof}
+	设原覆盖的交集 \(U_J=\operatorname{Spec}A_J\)，其截面模为 \(M_J\)。换底后的交集是
+	\(\operatorname{Spec}(A_J\otimes_A B)\)，拉回层对应
+	\(M_J\otimes_A B\)。再张量 \(B\) 模 \(N\)，截面模就是 \(M_J\otimes_A N\)。所以换底后用于计算的 Čech 复形恰为
+	\[
+	(C^\bullet\otimes_A B)\otimes_B N
+	=C^\bullet\otimes_A N.
+	\]
+	模型同态 \(\psi\otimes_A N\) 已经对任意 \(A\) 模都是拟同构，将 \(N\) 忘却为 \(A\) 模便得到结论。这里 \(\mathcal F_B\) 的拟凝聚性足以应用仿射覆盖比较，不需要对非 Noether 的 \(B\) 额外断言凝聚性。
+\end{proof}
+
+对任意 \(A\) 模短正合列，\(K^\bullet\) 和 \(C^\bullet\) 逐项平坦，使张量后的复形列仍逐项正合。自然同态 \(\psi\) 将它们的上同调长正合列联系起来。因此\eqref{g5:eq:universal-cohomology-model}不仅逐个识别上同调群，也与系数短正合列的连接同态相容。
+
+\begin{example}\label{g5:exm:finite-model-nonflat-obstruction}
+	有界性和有限上同调本身不能替代逐项平坦性。取
+	\(A=k[\varepsilon]/(\varepsilon^2)\)、\(X=\operatorname{Spec}A\)，并取只放在零次的复形 \(C^\bullet=k\)。它对应恒等固有态射上的凝聚层，但这层在底上不平坦。自由消解为
+	\[
+	\cdots\xrightarrow{\ \varepsilon\ }A
+	\xrightarrow{\ \varepsilon\ }A
+	\xrightarrow{\ \varepsilon\ }A\longrightarrow k\longrightarrow0.
+	\]
+	因为 \(\ker(\varepsilon:A\to A)=(\varepsilon)\)，这确为消解。张量 \(k\) 后各微分为零，所以所有负次数都产生非零上同调。它不再与零次的 \(C^\bullet\otimes_A k=k\) 拟同构。此时截断余核正是非平坦模 \(k\)，不能用有限呈示平坦模定理将其改成局部自由项。
+\end{example}
+
+即使已经得到有限自由模型，也没有断言
+\(H^q(K^\bullet)\otimes_A N\) 总等于 \(H^q(K^\bullet\otimes_A N)\)。前者先取上同调，后者先张量整个复形；两者的自然比较是否同构，正是下一节以后要研究的问题。
 
 \subsection{局部构造与相容性}
 \label{g5:subsec:2002:05}
-待撰写
-% 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。
+
+自由基和生成元的选择会改变矩阵，但不会改变它所计算的上同调。下面具体说明比较的含义。
+
+首先，若把底从 \(\operatorname{Spec}A\) 限制到 \(D(a)\)，覆盖中的截面模、微分及模型同态都局部化。因此
+\(K^\bullet\otimes_A A_a\) 是限制后的模型；它的同构与\cref{g5:prop:cohomology-localization}给出的限制同构一致。逐次局部化也相容，因为两次局部化与一次局部化的自然同构保持全部限制映射。
+
+其次，若选择了另一组有限仿射覆盖，两组覆盖的所有两两交集给出共同的有限仿射细化。\cref{g5:prop:cech-refinement}给出到细化复形的比较映射。对每个系数模 \(N\)，这些映射都诱导同一个层上同调的恒等映射，故都是拟同构。于是两个模型可经如下同态链比较：
+\[
+	K^\bullet\longrightarrow C^\bullet
+	\longrightarrow E^\bullet
+	\longleftarrow C'^\bullet
+	\longleftarrow K'^\bullet,
+\]
+其中 \(E^\bullet\) 来自共同细化。每支箭头张量任意 \(N\) 后仍诱导上同调同构，因而给出两个模型计算结果之间的自然同构。再取共同细化可比较三组覆盖；由于这些同构都通过同一个几何上同调群定义，它们满足复合相容性。
+
+最后，模型与自然基变换映射一致。对 \(A\) 代数 \(B\)，复形本身有比较映射
+\[
+	H^q(K^\bullet)\otimes_A B
+	\longrightarrow H^q(K^\bullet\otimes_A B),
+	\qquad [z]\otimes b\longmapsto[z\otimes b].
+\]
+取模型同态与 Čech 比较后，它组成交换图
+\[
+\begin{tikzcd}[column sep=large]
+	H^q(K^\bullet)\otimes_A B \arrow[r] \arrow[d,"\sim"'] &
+	H^q(K^\bullet\otimes_A B) \arrow[d,"\sim"]\\
+	H^q(X_V,\mathcal F|_{X_V})\otimes_A B \arrow[r] &
+	H^q(X_B,\mathcal F_B).
+\end{tikzcd}
+\]
+下边正是\cref{g5:def:cohomology-base-change-map}的自然基变换映射在仿射底上的表达式：在仿射交集上，它把截面与系数送到拉回后的张量截面，随后取上同调。图的交换来自 \(\psi\otimes_A B\) 与这一操作逐项交换。若继续作 \(B\to B'\)，张量积的结合律使两次比较与直接作 \(A\to B'\) 的比较相同。
+
+所以，有限自由模型既保留几何上同调，也保留限制、系数同态和基变换的自然映射。接下来可以用其微分矩阵的秩讨论上半连续性，再用相邻次数的核与余核分析基变换何时成为同构。
+% 纲要条目排为编号小节标题，并进入目录与 PDF 书签。

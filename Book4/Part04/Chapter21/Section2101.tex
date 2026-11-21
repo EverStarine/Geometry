@@ -1,35 +1,322 @@
 % !TeX root = ../../Book4.tex
-% 纲要标题：### 21.1 复环面与格结构
+% 纲要标题：### 21.1 复环面的结构
 % 纲要位置：几何学计划纲要.md，第 4336 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：完整初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
 % * 复向量空间模格
 % * 同态、同源与对偶环面
 % * 周期矩阵及换基
-% * 全纯函数和亚纯函数的区别
+% * 复环面上的全纯与亚纯函数
 % 
 % 纲要内容结束
 
-\section{复环面与格结构}
+\section{复环面的结构}
 \label{g4:sec:2101}
 
-待撰写
+一个复环面同时带有复向量空间的局部坐标和整数格的整体周期。改变复坐标不会改变整数格的秩，改变格基也不会改变商空间，但两种换基对周期矩阵的作用不同。本节先把这些资料分开，再用它们描述全纯映射与对偶环面。第4章的 Jacobi 簇是带有特殊周期数据的例子；这里的格暂不附加任何极化条件。一般复环面、周期矩阵与全纯映射的经典讨论见\cite[第2章第6节，第301--304、313--314、325--326页]{GriffithsHarris1994}。
 
 \subsection{复向量空间模格}
 \label{g4:subsec:2101:01}
-待撰写
+设 \(V\) 是复 \(g\) 维向量空间，将其看作实空间时记为 \(V_{\mathbf R}\)，复数乘法 \(\mathrm i\) 记为 \(J\)。一个满秩格是
+\[
+	\Lambda=\mathbb Z\lambda_1\oplus\cdots\oplus\mathbb Z\lambda_{2g},
+\]
+其中 \(\lambda_1,\ldots,\lambda_{2g}\) 是 \(V_{\mathbf R}\) 的一组实基。商 \(X=V/\Lambda\) 以 \([0]\) 为指定原点。这里不要求 \(J\Lambda=\Lambda\)；商的复坐标来自格平移的全纯性。
+
+\begin{proposition}\label{g4:prop:2101:lattice-cover}
+	设 \(V\) 是有限维复向量空间，\(\Lambda\) 是其中的实满格。则 \(X=V/\Lambda\) 是紧连通复流形，加法和取负全纯，投影 \(\pi:V\to X\) 是局部双全纯的万有覆盖。每个正定 Hermitian 型 \(H_0\) 都在 \(X\) 上给出平移不变的平坦 Kähler 度量，且
+	\[
+		g_0(v,w)=\operatorname{Re}H_0(v,w),
+		\qquad\omega_0(v,w)=-\operatorname{Im}H_0(v,w).
+	\]
+	这里 \(H_0\) 对第一变量复线性，\(\omega_0(v,Jv)=H_0(v,v)>0\) 对 \(v\ne0\) 成立。
+\end{proposition}
+
+\begin{proof}
+	\cref{g4:prop:0402:complex-torus,g4:prop:1504:complex-torus}已经给出商的复图册与平坦 Kähler 构造。为说明覆盖和周期的作用，恢复其关键步骤。将标准实基送到 \(\lambda_j\) 的实线性同构 \(L:\mathbb R^{2g}\to V_{\mathbf R}\) 满足 \(\|Lm\|\ge c\|m\|\)，其中 \(c>0\)。因此不同格点的距离至少为 \(c\)。半径小于 \(c/3\) 的球与非零格平移不交；它在商中的像的全部原像正是这些互不相交的平移球，所以投影是覆盖。换图是平移，故局部双全纯。空间 \(V\) 可缩且单连通，故这是万有覆盖。
+
+	由 \(L\) 诱导的 \(\mathbb R^{2g}/\mathbb Z^{2g}\to X\) 是微分同胚，商因而 Hausdorff、第二可数、紧且连通。紧性也可直接从闭基本平行多面体 \(\{\sum_jt_j\lambda_j:0\le t_j\le1\}\) 看出。加法与取负在局部提升后仍是向量空间的相应运算，故全纯。
+
+	常系数张量 \(H_0\)、\(g_0\)、\(\omega_0\) 在平移下不变，均下降到商上。第一变量线性给出
+	\[
+		\omega_0(v,w)=g_0(Jv,w),\qquad
+		H_0(v,w)=\omega_0(v,Jw)-\mathrm i\omega_0(v,w).
+	\]
+	二形式 \(\omega_0\) 系数为常数，因而闭；其正性给出 Kähler 条件。度量在局部线性坐标中为常系数，所以平坦。
+\end{proof}
+
+取 \(H_0(v,w)=\sum_jv_j\overline{w_j}\) 时，\(\omega_0=(\mathrm i/2)\sum_j\mathrm dz_j\wedge\mathrm d\bar z_j\)，与本卷的归一化相同。这一形式在格上的周期未必为整数；平坦 Kähler 度量的存在尚未给出正线丛。
+
+\begin{proposition}\label{g4:prop:2101:constant-functions}
+	复环面 \(X=V/\Lambda\) 上的每个全纯函数都是常数。
+\end{proposition}
+
+\begin{proof}
+	将函数拉回为 \(V\simeq\mathbb C^g\) 上的整函数 \(F\)。它以 \(\Lambda\) 为周期，在一个闭基本平行多面体上有界，因而在整个 \(V\) 上有界。限制到任意复直线 \(z+\mathbb Cv\)，一变量 Cauchy 估计给出导数的绝对值不超过 \(M/r\)；令 \(r\to\infty\)，得到这个限制函数为常数。因此 \(F\) 在每条复直线上为常数，遂在 \(V\) 上为常数。
+\end{proof}
+
+\begin{proposition}\label{g4:prop:2101:invariant-forms}
+	对复 \(g\) 维环面 \(X=V/\Lambda\)，平移不变向量给出 \(T_X\simeq X\times V\)，而全纯 \(p\) 形式恰为从 \(V\) 下降的常系数形式。因此
+	\[
+		H^0(X,\Omega_X^p)\simeq\bigwedge^pV^*,
+		\qquad\dim_{\mathbf C}H^0(X,\Omega_X^p)=\binom gp
+		\quad(0\le p\le g),
+	\]
+	且典范线丛 \(K_X\) 全纯平凡。
+\end{proposition}
+
+\begin{proof}
+	格平移的微分为恒等，故常向量场及常余向量都能下降，并在每一点给出切丛、余切丛的基。任一全纯 \(p\) 形式在此基下的系数是 \(X\) 上的全纯函数，由\cref{g4:prop:2101:constant-functions}为常数。反向构造直接由平移不变性成立。取 \(V\) 的复线性坐标 \(z_1,\ldots,z_g\)，处处非零的 \(\mathrm dz_1\wedge\cdots\wedge\mathrm dz_g\) 下降后给出 \(K_X\) 的全局基。
+\end{proof}
 
 \subsection{同态、同源与对偶环面}
 \label{g4:subsec:2101:02}
-待撰写
+向量空间上的非线性全纯映射很多，环面之间的全纯映射却受到周期的强烈限制。关键不是先猜测一个线性表达式，而是观察局部提升的微分：不同提升只差一个格向量，微分因而能在整个环面上拼合。
+
+\begin{theorem}\label{g4:thm:2101:affine-lift}
+	设 \(X=V/\Lambda\)、\(Y=W/\Gamma\) 是复环面，\(f:X\to Y\) 全纯。则存在唯一的复线性映射 \(A:V\to W\)，满足 \(A\Lambda\subset\Gamma\)，以及唯一的点 \(b\in Y\)，使
+	\begin{equation}\label{g4:eq:2101:affine-lift}
+		f([z])=[Az]+b.
+	\end{equation}
+	选定 \(b\) 的提升 \(\widetilde b\in W\) 后，\(z\mapsto Az+\widetilde b\) 是 \(f\circ\pi\) 的全纯提升。特别地，\(f(0)=0\) 当且仅当 \(f\) 是全纯群同态，并有
+	\[
+		\operatorname{Hom}(X,Y)
+		\simeq\{A\in\operatorname{Hom}_{\mathbf C}(V,W):A\Lambda\subset\Gamma\}.
+	\]
+\end{theorem}
+
+\begin{proof}
+	在 \(V\) 的足够小邻域上，\(f\circ\pi\) 落入 \(Y\) 的一张覆盖坐标图，故能全纯提升到 \(W\)。两份提升在每个连通交集上之差取值于离散集 \(\Gamma\)，因而是常向量。它们的微分相同，于是局部微分拼成整映射
+	\[
+		D:V\longrightarrow\operatorname{Hom}_{\mathbf C}(V,W).
+	\]
+	由于 \(f\circ\pi\) 的格周期性，\(D(z+\lambda)=D(z)\)。取线性坐标后，\(D\) 的每个矩阵系数都下降为 \(X\) 上的全纯函数，故为常数，记这个常矩阵为 \(A\)。
+
+	取 \(\widetilde b\in W\) 使 \([\widetilde b]=f(0)\)，并定义 \(F(z)=Az+\widetilde b\)。映射 \([F(z)]-f([z])\) 从连通空间 \(V\) 到群 \(Y\)，其微分为零，故局部常值。它在 \(0\) 处为零，所以处处为零。这同时构造了全局提升并证明\eqref{g4:eq:2101:affine-lift}。再将 \(z\) 换成 \(z+\lambda\)，便得 \([A\lambda]=0\)，即 \(A\Lambda\subset\Gamma\)。
+
+	线性部分由微分唯一确定，而 \(b=f(0)\)，也唯一。若 \(b=0\)，表达式保持加法；群同态则必将零点送到零点。反过来，任何满足格包含条件的复线性映射都能下降为全纯群同态，给出最后的对应。
+\end{proof}
+
+\begin{definition}\label{g4:def:2101:isogeny}
+	复环面之间满射且核有限的全纯群同态称为\term[tongyuan]{同源}[isogeny]。它的次数定义为任一纤维的点数。
+\end{definition}
+
+\begin{proposition}\label{g4:prop:2101:isogeny}
+	设复环面间的群同态 \(f:V/\Lambda\to W/\Gamma\) 由复线性映射 \(A\) 诱导。则 \(f\) 为同源当且仅当 \(A\) 为复线性同构。此时两环面维数相同，\(f\) 是有限层的无分歧覆盖，并有
+	\begin{equation}\label{g4:eq:2101:isogeny-degree}
+		\ker f=A^{-1}\Gamma/\Lambda\simeq\Gamma/A\Lambda,
+		\qquad\deg f=[\Gamma:A\Lambda].
+	\end{equation}
+	若在两格的整数基下 \(A\) 的矩阵为 \(M\in M_{2g}(\mathbb Z)\)，则 \(\deg f=|\det M|\)。
+\end{proposition}
+
+\begin{proof}
+	若 \(f\) 满射，则 \(W=A(V)+\Gamma\)。于是复向量空间 \(W/A(V)\) 被可数集合 \(\Gamma\) 的像覆盖。一个非零有限维复向量空间不可数，故这个商只能为零，\(A\) 满射。若 \(\ker A\ne0\)，它在 \(V\) 中的一小段复直线经 \(\pi\) 单射地映入 \(\ker f\)，所以 \(\ker f\) 不可能有限。同源因此使 \(A\) 同时满射、单射。
+
+	反之，若 \(A\) 可逆，则 \(f\) 满射，且核正是\eqref{g4:eq:2101:isogeny-degree}左侧的商。\(A\) 将这个商同构到 \(\Gamma/A\Lambda\)。\(A\Lambda\) 与 \(\Gamma\) 都是 \(W\) 中的满格，且前者包含于后者。每个商类都可用 \(A\Lambda\) 的一个有界基本平行多面体内的格点代表；这样的 \(\Gamma\) 格点只有有限个，故指数有限。
+
+	每个纤维是核的一个平移，所以点数相同。局部上 \(f\) 就是可逆线性映射 \(A\)，因此局部双全纯。为看到它确为覆盖，取某点的有限个原像及其两两不交的小坐标邻域。在这些邻域中选共同的像邻域，再缩小以避开其余紧集的像，就得到一个均匀覆盖邻域。覆盖层数等于核的阶。
+
+	最后，将两格的基作为实坐标，\(A\Lambda\subset\Gamma\) 对应 \(M\mathbb Z^{2g}\subset\mathbb Z^{2g}\)。一个基本域的体积比等于 \(|\det M|\)。若指数为 \(d\)，用 \(d\) 个商类代表平移 \(\mathbb Z^{2g}\) 的基本域，其并就是 \(M\mathbb Z^{2g}\) 的基本域，边界为零测集，故同一个体积比又等于 \(d\)。于是 \(d=|\det M|\)。
+\end{proof}
+
+例如，整数倍映射 \([m]:X\to X\)、\([z]\mapsto[mz]\) 对 \(m\ne0\) 是次数 \(|m|^{2g}\) 的同源，其核为
+\[
+	X[m]=m^{-1}\Lambda/\Lambda\simeq(\mathbb Z/m\mathbb Z)^{2g}.
+\]
+同源可以有非平凡核，所以它比同构宽。复环面同构则恰对应于 \(A\Lambda=\Gamma\) 的可逆复线性映射，再容许目标上的一次平移。
+
+\ProseParagraphBreak
+
+为了定义对偶，先只考察格的酉特征，即群同态 \(\chi:\Lambda\to U(1)\)。这样的特征由 \(2g\) 个单位复数决定，因而组成一个实环面；复结构要通过反线性泛函来赋予。
+
+\begin{definition}\label{g4:def:2101:dual-torus}
+	对复环面 \(X=V/\Lambda\)，令
+	\[
+		\widehat V=\overline V^{\,*}
+		=\{\alpha:V\to\mathbb C:\alpha\;\text{为反线性泛函}\},
+		\qquad
+		\widehat\Lambda=\{\alpha\in\widehat V:
+		\operatorname{Re}\alpha(\Lambda)\subset\mathbb Z\}.
+	\]
+	\(\widehat V\) 的复数乘法作用于泛函的值。商 \(\widehat X=\widehat V/\widehat\Lambda\) 称为 \(X\) 的\term[duiouhuanmian]{对偶环面}[dual torus]。
+\end{definition}
+
+\begin{proposition}\label{g4:prop:2101:dual-characters}
+	设 \(X=V/\Lambda\) 是复 \(g\) 维环面。则 \(\widehat\Lambda\) 是 \(\widehat V\) 中的实满格，故 \(\widehat X\) 也是复 \(g\) 维环面。公式
+	\begin{equation}\label{g4:eq:2101:dual-character}
+		\chi_\alpha(\lambda)
+		=\exp\bigl(2\pi\mathrm i\operatorname{Re}\alpha(\lambda)\bigr)
+	\end{equation}
+	给出实 Lie 群的自然同构
+	\[
+		\widehat X\simeq\operatorname{Hom}(\Lambda,U(1)).
+	\]
+\end{proposition}
+
+\begin{proof}
+	映射 \(\alpha\mapsto\operatorname{Re}\alpha\) 是 \(\widehat V\to V_{\mathbf R}^*\) 的实线性同构。其逆可以直接写出：对实线性泛函 \(\ell\)，令
+	\[
+		\alpha_\ell(v)=\ell(v)+\mathrm i\ell(Jv).
+	\]
+	它满足 \(\alpha_\ell(Jv)=-\mathrm i\alpha_\ell(v)\)，故反线性，实部正是 \(\ell\)。反过来，对反线性 \(\alpha\)，\(\operatorname{Im}\alpha(v)=\operatorname{Re}\alpha(Jv)\)，所以此式确能恢复 \(\alpha\)。
+
+	若 \(\lambda_1,\ldots,\lambda_{2g}\) 是格基，\(\ell_1,\ldots,\ell_{2g}\) 是其实对偶基，则 \(\alpha_{\ell_j}\) 构成 \(\widehat\Lambda\) 的整数基。这证明它是满格。给定任一酉特征 \(\chi\)，选实数 \(t_j\) 使 \(\chi(\lambda_j)=e^{2\pi\mathrm it_j}\)，并令 \(\ell(\lambda_j)=t_j\)。相应的 \(\alpha_\ell\) 满足 \(\chi=\chi_{\alpha_\ell}\)。两个选择给同一特征，当且仅当实部在格上相差整数，即它们之差属于 \(\widehat\Lambda\)。
+
+	在这组实基下，对应就是 \(\mathbb R^{2g}/\mathbb Z^{2g}\to U(1)^{2g}\)、\([t_j]\mapsto(e^{2\pi\mathrm it_j})\)，所以它及其局部逆光滑，且保持群运算。复结构由左端的反线性泛函空间确定。
+\end{proof}
+
+这个定义仅使用线性空间与格。\secref{g4:sec:2102}将证明它也参数化第一陈类为零的全纯线丛；那一解释还需要线丛的分类，不能由特征的定义单独得出。这里采用实部在格上取整数的归一化；若从实一形式的 \((0,1)\) 投影定义坐标，投影带有 \(1/2\)，其反线性泛函格相应取半整数实部，二者由乘以 \(2\) 对应。
+
+\begin{proposition}\label{g4:prop:2101:dual-homomorphism}
+	设 \(f:X=V/\Lambda\to Y=W/\Gamma\) 是复环面群同态，对应复线性映射 \(A\)。则
+	\[
+		\widehat A:\widehat W\longrightarrow\widehat V,
+		\qquad\alpha\longmapsto\alpha\circ A
+	\]
+	下降为全纯群同态 \(\widehat f:\widehat Y\to\widehat X\)，在特征上对应 \(\chi\mapsto\chi\circ A|_\Lambda\)。此外，映射
+	\begin{equation}\label{g4:eq:2101:bidual}
+		V\longrightarrow\widehat{\widehat V},
+		\qquad v\longmapsto\bigl(\alpha\longmapsto\overline{\alpha(v)}\bigr)
+	\end{equation}
+	诱导自然复环面同构 \(X\simeq\widehat{\widehat X}\)。若 \(f\) 为同源，则 \(\widehat f\) 也是同源，且 \(\deg\widehat f=\deg f\)。
+\end{proposition}
+
+\begin{proof}
+	\(\widehat A\) 对泛函值的复数乘法线性，并将 \(\widehat\Gamma\) 送入 \(\widehat\Lambda\)：对 \(\lambda\in\Lambda\)，\(A\lambda\in\Gamma\)，故 \(\operatorname{Re}\alpha(A\lambda)\in\mathbb Z\)。因此它能下降；特征的关系直接代入\eqref{g4:eq:2101:dual-character}得到。复合映射的次序由预合成而反转。
+
+	式\eqref{g4:eq:2101:bidual}中的泛函对 \(\alpha\) 反线性，对 \(v\) 复线性。它是同构，因为反线性泛函能分离 \(V\) 中的点，两边复维数又同为 \(g\)。其所诱导实配对为 \(\operatorname{Re}\alpha(v)\)。若 \(v=\sum_jt_j\lambda_j\)，这个配对在 \(\widehat\Lambda\) 上全取整数，当且仅当每个 \(t_j\) 都为整数。因此双对偶格恰是 \(\Lambda\)，得到商上的同构；代入公式也可核对它与 \(f\) 自然相容。
+
+	若 \(A\) 可逆，则 \(\widehat A\) 可逆。取 \(\Lambda,\Gamma\) 的整数基以及由其实对偶基构造的两份对偶格基，若 \(A\) 的整数矩阵为 \(M\)，则 \(\widehat A\) 的整数矩阵是 \(M^{\mathsf T}\)，因为
+	\[
+		\operatorname{Re}(\widehat A\alpha)(\lambda)
+		=\operatorname{Re}\alpha(A\lambda).
+	\]
+	由\cref{g4:prop:2101:isogeny}，两同源的次数分别为 \(|\det M|\) 和 \(|\det M^{\mathsf T}|\)，因此相等。
+\end{proof}
 
 \subsection{周期矩阵及换基}
 \label{g4:subsec:2101:03}
-待撰写
+为了把环面交给矩阵计算，需要同时选择 \(V\) 的复坐标和 \(\Lambda\) 的整数基。在选定复坐标下，将格基作为列向量排成
+\[
+	\Omega=(\lambda_1\ \cdots\ \lambda_{2g})=[A\ B]\in M_{g,2g}(\mathbb C).
+\]
+这就是周期矩阵，\(X\simeq\mathbb C^g/\Omega\mathbb Z^{2g}\)。满格条件是实矩阵
+\begin{equation}\label{g4:eq:2101:period-real-rank}
+	\Omega_{\mathbf R}=
+	\begin{pmatrix}\operatorname{Re}\Omega\\\operatorname{Im}\Omega\end{pmatrix}
+	\in\operatorname{GL}(2g,\mathbb R),
+\end{equation}
+它强于 \(\Omega\) 的复秩等于 \(g\)。
 
-\subsection{全纯函数和亚纯函数的区别}
+\begin{proposition}\label{g4:prop:2101:period-change}
+	设 \(\Omega,\Omega'\) 都满足\eqref{g4:eq:2101:period-real-rank}。它们定义同构的复环面，当且仅当存在
+	\[
+		C\in\operatorname{GL}(g,\mathbb C),\qquad
+		M\in\operatorname{GL}(2g,\mathbb Z)
+	\]
+	使
+	\begin{equation}\label{g4:eq:2101:period-equivalence}
+		\Omega'=C\Omega M.
+	\end{equation}
+	其中左乘 \(C\) 表示复坐标变换，右乘 \(M\) 表示格的整数基变换。更一般地，\(g\) 维和 \(h\) 维周期矩阵 \(\Omega,\Omega'\) 之间的群同态，恰对应满足
+	\[
+		C\Omega=\Omega'N,
+		\qquad C\in M_{h,g}(\mathbb C),\quad
+		N\in M_{2h,2g}(\mathbb Z)
+	\]
+	的复线性矩阵 \(C\)。
+\end{proposition}
+
+\begin{proof}
+	新格基的每个向量是旧格基的整数线性组合，组合系数按列排成 \(M\)。两组都为整数基，故 \(M\) 及其逆均为整数矩阵。复坐标变换 \(z'=Cz\) 则把每个格向量左乘 \(C\)，得到\eqref{g4:eq:2101:period-equivalence}。由于 \(M\mathbb Z^{2g}=\mathbb Z^{2g}\)，线性映射 \(C\) 诱导两商的同构。
+
+	反过来，对任一全纯同构，先减去其在原点的值。\cref{g4:thm:2101:affine-lift}给出复线性同构 \(C\)，且它将一个格恰好送到另一个格。因此 \(C\Omega=\Omega'N\)，其中 \(N\in\operatorname{GL}(2g,\mathbb Z)\)；令 \(M=N^{-1}\) 即得所需形式。一般同态只要求每个 \(C\lambda_j\) 是目标格基的整数线性组合，所以得到最后的矩阵条件；反向也由格包含条件成立。
+\end{proof}
+
+\begin{proposition}\label{g4:prop:2101:period-chart}
+	每个复 \(g\) 维环面都能在适当格基及复坐标下写成
+	\[
+		\mathbb C^g/(\mathbb Z^g+Z\mathbb Z^g),
+		\qquad Z\in M_g(\mathbb C),\quad
+		\det\operatorname{Im}Z\ne0.
+	\]
+	对这种表示，若格基变换为
+	\[
+		M=\begin{pmatrix}P&Q\\R&S\end{pmatrix}\in\operatorname{GL}(2g,\mathbb Z)
+	\]
+	且 \(P+ZR\) 可逆，则重新将前 \(g\) 列化为单位阵后，新的矩阵为
+	\begin{equation}\label{g4:eq:2101:period-fractional}
+		Z'=(P+ZR)^{-1}(Q+ZS).
+	\end{equation}
+\end{proposition}
+
+\begin{proof}
+	格的实张成是 \(V\)，所以其复张成也是 \(V\)，从格基中可以挑出 \(g\) 个复线性无关向量。将它们调到前 \(g\) 列，得到 \([A\ B]\)，其中 \(A\) 可逆；再左乘 \(A^{-1}\)，得到 \([I_g\ Z]\)。相应的实矩阵是
+	\[
+		\begin{pmatrix}I_g&\operatorname{Re}Z\\0&\operatorname{Im}Z\end{pmatrix},
+	\]
+	故满秩等价于 \(\operatorname{Im}Z\) 可逆。反过来，这个条件保证 \((x,y)\mapsto x+Zy\) 是实线性同构，因而确实给出满格。最后直接相乘得到
+	\[
+		[I_g\ Z]M=[P+ZR\ \ Q+ZS].
+	\]
+	当前一块可逆时，左乘其逆，就得到\eqref{g4:eq:2101:period-fractional}。
+\end{proof}
+
+此时 \(Z\) 未必对称，\(\operatorname{Im}Z\) 也未必正定；条件只是可逆。比如\cref{g4:exm:1905:nonprojective-torus}的矩阵
+\[
+	Z=\begin{pmatrix}\mathrm i&\sqrt3\\\sqrt5&\mathrm i\sqrt2\end{pmatrix}
+\]
+满足满格条件，却给出非射影复环面。后面加入整数正交替型，才会得到极化所要求的 \([D\ \tau]\) 表示及 \(\tau^{\mathsf T}=\tau\)、\(\operatorname{Im}\tau>0\)。
+
+\begin{example}\label{g4:exm:2101:elliptic-change}
+	对 \(g=1\)，可选择基使周期表示为 \([1\ \tau]\)、\(\operatorname{Im}\tau>0\)。换基
+	\[
+		\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+		\begin{pmatrix}0&-1\\1&0\end{pmatrix}
+	\]
+	分别给出 \(\tau\mapsto\tau+1\) 和 \(\tau\mapsto-1/\tau\)。前者只换格基，后者还要将复坐标除以 \(\tau\)。在方格环面 \(\mathbb C/(\mathbb Z+\mathrm i\mathbb Z)\) 上，乘 \(\mathrm i\) 将格保持，因而下降为群自同构；在 \(\mathbb C/(\mathbb Z+2\mathrm i\mathbb Z)\) 上，\(\mathrm i\cdot1\) 不在格中，所以同一个复线性运算不能下降。切空间中的复数乘法与商上的群自同态由此明确区分。
+\end{example}
+
+\subsection{复环面上的全纯与亚纯函数}
 \label{g4:subsec:2101:04}
-待撰写
+全纯函数的常数性来自“没有极点”和紧性的共同限制。亚纯函数允许局部写成两个全纯函数之商：在连通坐标域内写作 \(a/b\)、\(b\not\equiv0\)，重叠处要求交叉相乘相等。记所有全局亚纯函数组成的域为 \(\mathcal M(X)\)。这种局部商的定义并不要求 \(a,b\) 是整个紧空间上的全纯函数；否则它们都是常数，只能给出常数商。
+
+\begin{proposition}\label{g4:prop:2101:meromorphic-periodic}
+	对复环面 \(X=V/\Lambda\)，覆盖投影的拉回给出域同构
+	\[
+		\mathcal M(X)\simeq
+		\{F\in\mathcal M(V):F(z+\lambda)=F(z)
+		\;\text{对所有}\;\lambda\in\Lambda\}.
+	\]
+	右边的等式按亚纯函数芽理解。
+\end{proposition}
+
+\begin{proof}
+	局部双全纯映射把全纯函数的局部商拉回为局部商；不同点若属于同一格轨道，它们在 \(X\) 上的像相同，所以拉回函数具有周期。投影满射且局部双全纯，也保证拉回单射。
+
+	反过来，给定周期亚纯函数 \(F\)，在商的一张覆盖坐标图中选一份提升，借此将 \(F\) 写成该图上的局部全纯函数商。换另一份提升只会作格平移，周期性保证得到相同的亚纯函数。不同坐标图上的表达式因此相容，粘成 \(X\) 上的亚纯函数。这与拉回互逆，且保持加法、乘法与非零元素的倒数。
+\end{proof}
+
+\begin{example}\label{g4:exm:2101:elliptic-meromorphic}
+	设 \(\Lambda_0\subset\mathbb C\) 为秩二格，\(E=\mathbb C/\Lambda_0\)。\cref{g4:thm:0405:weierstrass-series}已从格级数证明
+	\[
+		\wp_{\Lambda_0}(z)=\frac1{z^2}
+		+\sum_{\lambda\in\Lambda_0\setminus\{0\}}
+		\left(\frac1{(z-\lambda)^2}-\frac1{\lambda^2}\right)
+	\]
+	在格外正常收敛、具有全部格周期，并在每个格点有主部 \((z-\lambda)^{-2}\)。因而它下降为 \(E\) 上的非常值亚纯函数，在 \([0]\) 处有二阶极点。与之同时，\(H^0(E,\mathcal O_E)=\mathbb C\)。所以
+	\[
+		\mathcal M(E)\ne\operatorname{Frac}H^0(E,\mathcal O_E).
+	\]
+	对任意复环面 \(T\)，函数 \(([t],[z])\mapsto\wp_{\Lambda_0}(z)\) 又给出 \(T\times E\) 上的非常值亚纯函数；它是椭圆因子投影的拉回。
+\end{example}
+
+这个例子中，新增极点使周期函数避开了有界性的结论。高维环面上的亚纯函数却不能仅凭“它是一个格商”就由一变量公式产生：一个复线性函数 \(V\to\mathbb C\) 若要下降到椭圆环面，还必须把全部 \(\Lambda\) 送入某个秩二格。上述矩阵条件正能检验这一要求。
+
+\ProseParagraphBreak
+
+射影性要求足够多的截面来分离点和切向量；一个非常值亚纯函数只提供其中很少的信息。\cref{g4:exm:2103:nonpolarizable-product}将把非射影环面与上述椭圆模型相乘，得到有非常值亚纯函数却仍不可极化的复环面。下一节研究线丛及其周期因子，正是为了描述比单个函数更完整的整体数据。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

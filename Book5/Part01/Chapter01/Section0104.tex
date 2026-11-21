@@ -1,5 +1,5 @@
 % !TeX root = ../../Book5.tex
-% 纲要标题：### 1.4 消去与有效计算
+% 纲要标题：### 1.4 Gröbner 基与消去
 % 纲要位置：几何学计划纲要.md，第 5054 行。
 % 正文状态：初稿；尚未正式审核。
 
@@ -13,11 +13,12 @@
 % 
 % 纲要内容结束
 
-\section{消去与有效计算}
+\section{Gröbner 基与消去}
 \label{g5:sec:0104}
 
-方程组给定以后，怎样判定另一个方程是否由它推出？怎样从参数式得到隐式方程，又怎样保留相交时的重数？这些问题需要在理想中实际运算。单变量多项式的除法提供了起点：选出最高项，逐次消去。多变量中首先要决定什么叫“最高”，其次要处理不同消去路线之间的抵消。本节先建立 Gröbner 基方法，再把它用于投影、射影闭包和有限点集。\footnote{Wolfgang Gröbner（1899--1980），奥地利数学家，研究代数几何及 Lie 级数；Gröbner 基以其姓氏命名。}
+方程组给定以后，怎样判定另一个方程是否由它推出？怎样从参数式得到隐式方程，又怎样保留相交时的重数？这些问题需要在理想中实际运算。单变量多项式的除法提供了起点：选出最高项，逐次消去。多变量中首先要决定什么叫“最高”，其次要处理不同消去路线之间的抵消。本节先建立 Gröbner 基方法，再把它用于投影、射影闭包和有限点集。\footnote{格罗布纳（Wolfgang Gröbner，1899--1980），奥地利数学家，研究代数几何及 Lie 级数；Gröbner 基以其姓氏命名。这套算法理论由他的学生 Buchberger 建立，并以导师 Gröbner 的姓名命名。}
 
+\ProseParagraphBreak
 多项式计算部分适用于任意域；讨论零点与闭包时仍取代数闭域 \(k\)。实际执行算法还要求能够精确完成系数的四则运算和判零，例如在有理数域或明确给定的代数数域中计算。单项式序、除法和 Gröbner 基算法的进一步材料见\cite[第2章第2--7节]{CoxLittleOShea2015}。
 
 \subsection{全局单项式序和多元除法}
@@ -34,6 +35,7 @@
 
 最常用的两个例子是字典序与分次字典序。固定变量优先次序 \(x_1\succ\cdots\succ x_n\)。\term[zidianxu]{字典序}[lexicographic order]从左到右比较指数，在第一个不同的位置上指数较大者为大；\term[fencizidianxu]{分次字典序}[graded lexicographic order]先比较总次数，总次数相同时再比较字典序。两者都与乘法相容。字典序的良序性可用依次选择最小的第一、第二、……坐标证明；分次字典序则先选最小总次数，再在有限集合中取最小元。例如在 \(k[x,y]\) 中取 \(x\succ y\)，字典序有 \(x\succ y^{100}\)，分次字典序却有 \(y^{100}\succ x\)。这个差别将在消去变量时发挥作用。
 
+\ProseParagraphBreak
 对非零多项式 \(f\)，记最大的单项式为 \(\operatorname{LM}(f)\)，其系数为 \(\operatorname{LC}(f)\)，并记
 \[
 	\operatorname{LT}(f)=\operatorname{LC}(f)\operatorname{LM}(f).
@@ -58,6 +60,7 @@
 
 每次循环都消去了 \(p\) 的首项，且只留下更小的单项式，因此良序性保证算法终止。等式 \(f=\sum_iq_ig_i+p+r\) 在每一步保持成立，终止时就是所需分解。若 \(f\ne0\)，计算还保证每个非零 \(q_ig_i\) 的首单项式不超过 \(\operatorname{LM}(f)\)。这个上界将用来控制后面的抵消。
 
+\ProseParagraphBreak
 余式通常依赖除式的排列。例如在字典序 \(x\succ y\) 下，用 \(xy-1,y^2-1\) 除 \(xy^2\)，先用前者得到余式 \(y\)，先用后者则得到余式 \(x\)。两者之差 \(x-y\) 属于同一个理想，却不能再被这两个首单项式整除。因此，一般的生成元表还不能用非零余式判定理想成员关系。
 
 \subsection{Buchberger 判据与算法}
@@ -91,7 +94,7 @@
 \[
 	S(g,h)=\frac{L}{\operatorname{LT}(g)}g-\frac{L}{\operatorname{LT}(h)}h.
 \]
-两个最高项都是 \(L\)，因而被消去；若结果非零，它的首单项式严格小于 \(L\)。下面的 Buchberger 判据把所有可能的抵消归结为这些成对的抵消。\footnote{Bruno Buchberger（1942--），奥地利数学家，建立了 Gröbner 基的算法理论，并推动符号计算与自动推理的发展。}
+两个最高项都是 \(L\)，因而被消去；若结果非零，它的首单项式严格小于 \(L\)。下面的 Buchberger 判据把所有可能的抵消归结为这些成对的抵消。\footnote{布赫贝格尔（Bruno Buchberger，1942--），奥地利数学家，建立了 Gröbner 基的算法理论，并推动符号计算与自动推理的发展。}
 
 \begin{theorem}[Buchberger 判据]\label{g5:thm:buchberger-criterion}
 	\termidx[Buchbergerpanju]{Buchberger 判据}\foreignidx{Buchberger's criterion}设 \(k\) 为域，\(G=\{g_1,\ldots,g_s\}\) 为非零多项式的有限集合，并固定全局单项式序及除法时的排列。则 \(G\) 是 \((G)\) 的 Gröbner 基，当且仅当每个 \(S(g_i,g_j)\) 除以 \(G\) 的余式都是零。
@@ -220,9 +223,9 @@
 \begin{definition}\label{g5:def:saturation}
 	设 \(R=k[x_1,\ldots,x_n]\)、\(I\subseteq R\)，并取 \(h\in R\)。理想
 	\[
-		I:h^\infty=\{f\in R:\text{存在 }N\ge0\text{ 使 }h^Nf\in I\}
+		I:h^\infty=\{f\in R:\text{存在}\;N\ge0\;\text{使}\;h^Nf\in I\}
 	\]
-	称为 \(I\) 关于 \(h\) 的\term[baohe]{饱和}[saturation]。\symidx{\(I:h^\infty\)：关于 \(h\) 的饱和}它是升链 \(I:h^N\) 的并，因而是理想；多项式环的 Noether 性保证这个并等于某个 \(I:h^N\)。
+	称为 \(I\) 关于 \(h\) 的饱和\termidx[baohe]{理想的饱和}\foreignidx{saturation of an ideal}。\symidx{\(I:h^\infty\)：关于 \(h\) 的饱和}它是升链 \(I:h^N\) 的并，因而是理想；多项式环的 Noether 性保证这个并等于某个 \(I:h^N\)。
 \end{definition}
 
 \begin{proposition}\label{g5:prop:saturation-elimination}
@@ -243,6 +246,7 @@
 
 因此，只要采用先消去 \(u\) 的次序，就能用 Gröbner 基计算饱和。几何上它保留 \(h\ne0\) 部分的闭包；例如 \((xy):x^\infty=(y)\)，从两条坐标轴中去除了完全位于 \(x=0\) 上的那一支。关于饱和的进一步讨论见\cite[第4章第4节]{CoxLittleOShea2015}。
 
+\ProseParagraphBreak
 射影闭包需要同一种操作。以 \([x_0:x_1:\cdots:x_n]\) 为射影坐标，把仿射空间识别为 \(x_0\ne0\) 的标准图。对次数为 \(d\) 的非零多项式 \(f\)，记
 \[
 	 f^{\mathrm h}(x_0,\ldots,x_n)=x_0^d f(x_1/x_0,\ldots,x_n/x_0)
@@ -307,6 +311,7 @@
 
 当 \(k\) 代数闭时，这个有限维条件恰好等价于 \(V(I)\) 为有限集合。为核对两种有限性的关系，若 \(V(I)=\{a^{(1)},\ldots,a^{(s)}\}\) 非空，则对每个坐标 \(i\)，多项式 \(p_i(T)=\prod_{j=1}^s(T-a_i^{(j)})\) 满足 \(p_i(x_i)\in\sqrt I\)。由零点定理，某个幂 \(p_i(x_i)^{N_i}\) 属于 \(I\)；它是关于 \(x_i\) 的首一多项式，故每个坐标的高次幂都能约为较低次幂，商代数有限维。空集情形由弱零点定理给出 \(I=R\)。反过来，若商代数有限维，则 \(1,x_i,x_i^2,\ldots\) 的类线性相关，给出非零单变量关系 \(q_i(x_i)\in I\)。每个零点的第 \(i\) 个坐标只能是 \(q_i\) 的有限多个根之一，故零点总数有限。
 
+\ProseParagraphBreak
 本节将这种非零有限维商代数称为零维商代数。它的\term[changdu]{长度}[length]在代数闭基域上等于 \(\dim_k(R/I)\)；下面把这个数分配到各个点，说明它为什么是重数之和。
 
 \begin{proposition}\label{g5:prop:finite-algebra-multiplicities}

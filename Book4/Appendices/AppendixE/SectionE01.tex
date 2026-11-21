@@ -1,0 +1,249 @@
+% !TeX root = ../../Book4.tex
+% 正文状态：初稿；尚未正式审核。
+
+\section{过滤链复形}
+\label{g4:sec:E01}
+
+同一个完整同调类可以有许多不同的圈代表，而这些代表所需的作用上界可能不同。另一方面，一个低作用圈即使暂时不是边界，也可能在允许更高作用的链以后被消去。过滤链复形同时记录这两种现象：一方面寻找最终留下的类最早能在什么高度表示，另一方面保留那些只存在于有限作用区间内的类。下面先用有限维线性代数描述这些对象，再把延拓方程的能量估计代入。
+
+\subsection{作用滤过的子复形与商复形}
+\label{g4:subsec:E01:01}
+
+\begin{definition}\label{g4:def:E01:filtered-complex}
+	设 \(\mathbf k\) 为域，\((C_*,\partial)\) 为总维数有限的分次链复形，\(\partial:C_k\to C_{k-1}\)。在 \(C_*\) 中选取齐次基 \(\mathcal E\)，并给每个基向量 \(e\) 一个实数权值 \(\lambda(e)\)。对链定义
+	\[
+		\ell\left(\sum_{e\in\mathcal E}a_e e\right)
+		=\max_{a_e\ne0}\lambda(e),\qquad \ell(0)=-\infty.
+	\]
+	若 \(\ell(\partial z)\le\ell(z)\) 对每条链成立，则称这些资料为一个有限带基\term[guolulianfuxing]{过滤链复形}[filtered chain complex]。对 \(a\in\mathbb R\)，其严格子水平复形为
+	\[
+		C_*^{<a}=\{z:\ell(z)<a\}
+		=\operatorname{span}_{\mathbf k}\{e:\lambda(e)<a\}.
+	\]
+\end{definition}
+
+权值控制的是允许使用的生成元。由于
+\[
+	\ell(z+w)\le\max\{\ell(z),\ell(w)\},\qquad
+	\ell(cz)=\ell(z)\quad(c\in\mathbf k^\times),
+\]
+每个子水平集都是向量子空间。微分不增加过滤，当且仅当 \(\partial e\) 中每个非零系数对应的基向量 \(f\) 都满足 \(\lambda(f)\le\lambda(e)\)；所以 \(\partial\) 限制到每个 \(C_*^{<a}\)。不同基向量可以具有相同权值，一般过滤复形也允许等权值之间有微分。
+
+\ProseParagraphBreak
+
+对于第26章的 Floer 复形，取 \(\mathbf k=\mathbb F_2\)，基为非退化可缩一周期轨道，\(\lambda(x)=A_H(x)\)。\cref{g4:thm:2605:square-zero}给出 \(\partial^2=0\)，能量恒等式还使每个非零微分项严格降低作用。因此它是上述定义的一个特殊情形。这里的严格子水平约定与\secref{g4:sec:2705}一致：作用恰为 \(a\) 的生成元尚未进入 \(C^{<a}\)。
+
+\begin{proposition}\label{g4:prop:E01:window-sequence}
+	设 \((C_*,\partial,\ell)\) 为域上的有限带基过滤链复形，\(a<b\) 为实数。则
+	\[
+		C_*^{[a,b)}\coloneqq C_*^{<b}/C_*^{<a}
+	\]
+	是链复形，其基由权值在 \([a,b)\) 内的生成元给出。相应短正合列诱导长正合列
+	\begin{equation}\label{g4:eq:E01:window-sequence}
+		\cdots\longrightarrow H_k(C^{<a})
+		\longrightarrow H_k(C^{<b})
+		\longrightarrow H_k(C^{[a,b)})
+		\xrightarrow{\delta}H_{k-1}(C^{<a})
+		\longrightarrow\cdots.
+	\end{equation}
+\end{proposition}
+\begin{proof}
+	子空间 \(C^{<a}\) 被微分保持，所以商上的微分由 \(\partial[z]=[\partial z]\) 给出，与代表无关且平方为零。权值小于 \(a\) 的基向量在商中为零，其余权值小于 \(b\) 的基向量仍线性无关，给出所列基。
+
+	若商中的 \(\bar z\) 是圈，取提升 \(z\in C_k^{<b}\)，则 \(\partial z\in C_{k-1}^{<a}\)，并定义 \(\delta[\bar z]=[\partial z]\)。改变提升会给 \(\partial z\) 加上 \(C^{<a}\) 中的边界；改变商同调类的圈代表，即把 \(z\) 改成 \(z+\partial w+v\)、\(v\in C^{<a}\)，也只增加 \(\partial v\)。故连接同态良定义。
+
+	在 \(H_k(C^{<b})\) 处，若圈 \(z\) 在商中成为边界，则 \(z-\partial w\in C^{<a}\)，它仍为圈，所以 \([z]\) 来自低子水平同调；反向包含直接成立。在 \(H_k(C^{[a,b)})\) 处，若 \([\partial z]=0\) 于低子水平同调，就可取 \(v\in C_k^{<a}\) 使 \(\partial v=\partial z\)，从而 \(z-v\) 是高子水平中的圈并提升原商类；反向同样成立。在 \(H_{k-1}(C^{<a})\) 处，一个低子水平圈 \(u\) 在高子水平成为边界，恰意味着 \(u=\partial z\) 对某个 \(z\in C_k^{<b}\) 成立，而 \(\bar z\) 是商中的圈。于是它恰落在连接同态的像中，证明所有位置的正合性。
+\end{proof}
+
+商复形只丢弃低于窗口下界的项，并不是把这些项对应的同调简单删掉。连接同态正是记住“在窗口内部出现的链，其边界落到了窗口下方”这件事。
+
+\begin{example}\label{g4:exm:E01:window-connecting}
+	取 \(C_0=\mathbf k x\)、\(C_1=\mathbf k y\)，\(\partial y=x\)，赋值 \(\lambda(x)=0\)、\(\lambda(y)=2\)。完整复形的同调为零，而
+	\[
+		H_0(C^{<a})=
+		\begin{cases}
+			\mathbf k[x],&0<a\le2,\\
+			0,&a\le0\;\text{或}\;a>2.
+		\end{cases}
+	\]
+	取作用窗 \([1,3)\)，商复形只剩 \(y\)，其微分为零，所以 \(H_1(C^{[1,3)})=\mathbf k[y]\)。连接同态把 \([y]\) 送到 \([x]\)，是到 \(H_0(C^{<1})\) 的同构。这一窗口同调显然不是完整同调的子空间。
+\end{example}
+
+对每个固定次数 \(k\)，记
+\begin{equation}\label{g4:eq:E01:filtered-homology}
+	V_k^C(a)=H_k(C^{<a}),\qquad
+	\iota^C_{a,b}:V_k^C(a)\longrightarrow V_k^C(b)\quad(a\le b).
+\end{equation}
+这些映射由同一复形中的包含诱导，满足恒等与复合关系。若不同权值依次为 \(\lambda_1<\cdots<\lambda_N\)，则 \(V_k^C(a)=0\) 于 \(a\le\lambda_1\)，在每个 \((\lambda_i,\lambda_{i+1}]\) 内结构映射均为同构，在 \(a>\lambda_N\) 时等于完整同调。后面将把这一有限变化的资料分解为区间。
+
+\subsection{延拓的过滤移位}
+\label{g4:subsec:E01:02}
+
+链映射通常不保持原来的作用阈值，但能量估计会给出它最多提高多少。还要同时控制链同伦：若两个映射在完整复形中同伦，而同伦使用的链越过了当前阈值，它们在该子水平同调上的映射仍可能不同。
+
+\begin{definition}\label{g4:def:E01:filtered-shift}
+	设 \(C,D\) 为域 \(\mathbf k\) 上的有限带基过滤链复形，\(T:C_*\to D_{*+r}\) 为齐次线性映射。若实数 \(\rho\) 满足
+	\[
+		\ell_D(Tz)\le\ell_C(z)+\rho\quad(z\in C_*),
+	\]
+	则称 \(T\) 的\term[guoluyiwei]{过滤移位}[filtration shift]至多为 \(\rho\)。此时 \(T(C^{<a})\subset D^{<a+\rho}\)。
+\end{definition}
+
+移位可以为负。若 \(F:C\to D\)、\(G:D\to E\) 的移位至多为 \(\rho,\sigma\)，则复合的移位至多为 \(\rho+\sigma\)，因为逐次代入两条不等式即可。以下的链同伦均为次数一映射，采用 \(F_1-F_0=\partial P+P\partial\) 的约定。
+
+\begin{proposition}\label{g4:prop:E01:filtered-homotopy}
+	设 \(C,D\) 为域上的有限带基过滤链复形，\(F:C\to D\)、\(G:D\to C\) 为移位分别至多 \(\rho,\sigma\) 的链映射，并设 \(D_0=\rho+\sigma\ge0\)。若存在链同伦 \(P_C,P_D\)，满足
+	\[
+		GF-I_C=\partial_C P_C+P_C\partial_C,\qquad
+		FG-I_D=\partial_D P_D+P_D\partial_D,
+	\]
+	且两同伦的过滤移位都至多为 \(D_0\)，则对每个次数 \(k\)，诱导映射
+	\[
+		f_a:V_k^C(a)\to V_k^D(a+\rho),\qquad
+		g_a:V_k^D(a)\to V_k^C(a+\sigma)
+	\]
+	与结构映射相容，并满足
+	\begin{equation}\label{g4:eq:E01:round-trip}
+		g_{a+\rho}f_a=\iota^C_{a,a+D_0},\qquad
+		f_{a+\sigma}g_a=\iota^D_{a,a+D_0}.
+	\end{equation}
+\end{proposition}
+\begin{proof}
+	移位条件使限制映射有定义；由于 \(F,G\) 在所有阈值上都是同一组链映射的限制，它们与阈值包含交换。若 \(z\in C_k^{<a}\) 为圈，则
+	\[
+		GFz-z=\partial_C(P_Cz),\qquad P_Cz\in C_{k+1}^{<a+D_0}.
+	\]
+	所以在 \(H_k(C^{<a+D_0})\) 中，两边代表同一类，给出第一条往返关系。第二条完全相同。这里使用了同伦本身的作用界，才能在指定目标子复形内取得边界。
+\end{proof}
+
+接下来把这一命题用于正文已建立的 Floer 理论。仍用
+\[
+	A_H(x)=-\int_{\mathbb D}v^*\omega-\int_0^1H_t(x(t))\,\mathrm dt,
+	\qquad \iota_{X_{H_t}}\omega=\mathrm dH_t.
+\]
+对两个光滑 Hamilton 函数，置
+\begin{equation}\label{g4:eq:E01:continuation-costs}
+	\begin{aligned}
+		\rho_{HK}&=\int_0^1\max_M(H_t-K_t)\,\mathrm dt,\\
+		\rho_{KH}&=\int_0^1\max_M(K_t-H_t)\,\mathrm dt,\\
+		D(H,K)&=\rho_{HK}+\rho_{KH}
+		=\int_0^1\operatorname{osc}_M(H_t-K_t)\,\mathrm dt.
+	\end{aligned}
+\end{equation}
+其中 \(\operatorname{osc}_M f=\max_M f-\min_M f\)。两个单向常数可以有负值，其和总非负。
+
+\begin{theorem}\label{g4:thm:E01:controlled-continuation}
+	设 \((M^{2n},\omega)\) 是闭辛流形，且
+	\([\omega]|_{\pi_2(M)}=c_1(\mathrm TM)|_{\pi_2(M)}=0\)。取非退化光滑一周期 Hamilton 函数 \(H,K\) 及正则相容结构 \(J_H,J_K\)，以可缩轨道和 \(\mathbb F_2\) 系数构造 Floer 复形。可以同时选择自然延拓链映射
+	\[
+		F:CF_*(H,J_H)\to CF_*(K,J_K),\qquad
+		G:CF_*(K,J_K)\to CF_*(H,J_H),
+	\]
+	以及 \(GF\) 到恒等、\(FG\) 到恒等的链同伦，使 \(F,G\) 的过滤移位分别至多为 \(\rho_{HK},\rho_{KH}\)，两链同伦的过滤移位至多为 \(D(H,K)\)。
+\end{theorem}
+\begin{proof}
+	本卷\cref{g4:thm:2701:continuation,g4:prop:2701:composition}已经从正则延拓与参数族的紧化、粘合给出这些链映射和同伦。需要补充的是选择数据时始终保留同一个能量上界。对从 \(H\) 到 \(K\) 的单调参数插值
+	\[
+		H_{s,t}=H_t+\beta(s)(K_t-H_t),\qquad \beta'\ge0,
+	\]
+	\cref{g4:prop:2701:energy}中的移位代价恰为 \(\rho_{HK}\)；反向代价为 \(\rho_{KH}\)。这里“单调”指 \(\beta\)，没有要求函数 \(H_t,K_t\) 逐点可比。
+
+	先不作正则扰动，考察从 \(H\) 经过 \(K\) 再回到 \(H\) 的数据。它可以写成
+	\[
+		H_{s,t}^{h}=H_t+h(s)(K_t-H_t),
+	\]
+	其中 \(h\) 先从零单调升到 \(r\in[0,1]\)，再单调降回零。上升段和下降段的变化量都为 \(r\)，因此
+	\begin{equation}\label{g4:eq:E01:excursion-cost}
+		\begin{aligned}
+		C(H^h)
+		&=r\int_0^1\max_M(H_t-K_t)\,\mathrm dt
+		+r\int_0^1\max_M(K_t-H_t)\,\mathrm dt\\
+		&=rD(H,K)\le D(H,K).
+		\end{aligned}
+	\end{equation}
+	可以在同一参数族中先令 \(r\) 从零增到一，再把最高平台的长度增加到无穷。具体取两端平坦的光滑上升函数，先乘一个从零到一的平坦参数，再把上升与下降的两个过渡带向两侧平移；在拼接参数处保持数据恒定一小段，即得光滑族。每个参数处仍只有一次上升和一次下降。相容结构连接 \(J_H,J_K,J_H\)，并在 \(r=0\) 的端点收缩成恒定 \(J_H\)；相容结构空间的可缩性保证可以这样选择，且它不增加能量公式中的变化项。
+
+	\(r=0\) 的参数端是恒等延拓。作下述正则化以后，长 \(K\) 平台端按\cref{g4:prop:2701:composition}的长颈粘合给出 \(GF\)，总维数为零的参数解定义次数一映射 \(P_H\)，一维紧化的边界关系为 \(GF-I=\partial P_H+P_H\partial\)。交换 \(H,K\) 得到 \(P_K\)。在未扰动模型上，能量恒等式与\eqref{g4:eq:E01:excursion-cost}已经给出输出作用不超过输入作用加 \(D(H,K)\)；正则化时要控制的正是对这一上界的影响。
+
+	现在处理正则性。先在两条单向延拓的固定过渡带内作足够小的 Hamilton 扰动，再把这两段已扰动数据用于所有充分长的平台。平移不改变扰动的 \(\int\|\partial_s\cdot\|_\infty\)；在其余紧参数段内，用光滑截断延伸这些小扰动，并依\cref{g4:lem:2701:regularity}作相对正则扰动，保持恒等端及长颈端不变。可使全部数据增加的能量代价同时小于任意给定的 \(\varepsilon>0\)。于是暂时得到的四个移位界是
+	\(\rho_{HK}+\varepsilon\)、\(\rho_{KH}+\varepsilon\)、\(D(H,K)+\varepsilon\)、\(D(H,K)+\varepsilon\)。计数所需总维数零、一的长颈尾部，其正则性与覆盖由已经选择的两端延拓及粘合保证，额外扰动只需支持在紧参数段内。
+
+	最后利用端点的有限作用谱去掉误差。对 \(F\) 的全部轨道对，考察正数
+	\(A_K(y)-A_H(x)-\rho_{HK}\)；对 \(G\) 同样考察反向差；对 \(P_H,P_K\) 则分别考察同一端的
+	\(A_H(y)-A_H(x)-D(H,K)\)、\(A_K(y)-A_K(x)-D(H,K)\)。这里只须取相应次数零或次数一的轨道对，全部可能性有限。若这些严格正差的集合非空，取 \(\varepsilon\) 小于其最小值；若为空则不加此限制。四个带误差的估计便都不允许任何违反精确上界的矩阵系数出现。等于上界的系数仍可出现，因此得到的是所需的非严格不等式，\(D(H,K)=0\) 时也成立。按基向量逐项取最大值，就得到全部链上的过滤移位界。
+\end{proof}
+
+取 \(V_k^H(a)=HF_k^{<a}(H,J_H)\)、\(V_k^K(a)=HF_k^{<a}(K,J_K)\)，上一定理与\cref{g4:prop:E01:filtered-homotopy}给出往返前移 \(D(H,K)\) 的相容映射。这也说明固定 \(H\) 改变 \(J\) 时，所得持续资料不变：此时两个单向常数及同伦代价均为零，两组滤过同调映射逐阈值互逆。这与\cref{g4:prop:2701:filtered-J-independence}的直接构造一致。
+
+\ProseParagraphBreak
+
+两个单向移位一般不同。若要用同一个非负数控制它们，可以取 \(\delta_0=\max\{\rho_{HK},\rho_{KH}\}\)，并在较短的一侧再接一个阈值包含。若允许整体移动第二个作用坐标，则可以把误差对称分配。令
+\begin{equation}\label{g4:eq:E01:balanced-shift}
+	s=\frac{\rho_{HK}-\rho_{KH}}2,\qquad
+	\widehat V_k^K(a)=V_k^K(a+s),\qquad
+	\delta=\frac{D(H,K)}2.
+\end{equation}
+由于 \(s+\delta=\rho_{HK}\)、\(s+\rho_{KH}=\delta\)，两组延拓变成
+\[
+	V_k^H(a)\longrightarrow\widehat V_k^K(a+\delta),\qquad
+	\widehat V_k^K(a)\longrightarrow V_k^H(a+\delta),
+\]
+其往返为前移 \(2\delta\) 的结构映射。这种相容关系将在下一节称为交错。\(\widehat V^K\) 使用的是 \(\ell_K-s\)；把 Hamilton 函数 \(K\) 加上时间积分为 \(s\) 的纯时间函数，正好产生这一作用平移。因此 \(D/2\) 的比较同时移动了作用原点，与不移动原点时的 \(\delta_0\) 比较是不同陈述。
+
+\subsection{谱数的定义和存在}
+\label{g4:subsec:E01:03}
+
+完整同调中的一个非零类可能在较小阈值已经有代表，也可能需要等到一些高权值生成元出现。谱数为每个这样的类记录最早的作用高度。为了使定义不依赖先选出的代表圈，必须允许在所有相差边界的代表之间取最小值。
+
+\begin{definition}\label{g4:def:E01:spectral-number}
+	设 \(C\) 为域上的有限带基过滤链复形，\(0\ne u\in H_*(C)\)，并记 \(i_a:H_*(C^{<a})\to H_*(C)\) 为包含诱导的映射。定义
+	\begin{equation}\label{g4:eq:E01:spectral-number}
+		c_C(u)=\inf\{a\in\mathbb R:u\in\operatorname{im}i_a\}.
+	\end{equation}
+	另约定 \(c_C(0)=-\infty\)。
+\end{definition}
+
+\begin{proposition}\label{g4:prop:E01:spectrality}
+	设 \(C\) 如上，\(\mathbf k\) 可以是任意域。每个非零 \(u\in H_*(C)\) 满足
+	\begin{equation}\label{g4:eq:E01:minimax}
+		c_C(u)=\min_{\substack{\partial z=0\\{}[z]=u}}\ell_C(z)
+		\in\{\lambda(e):e\in\mathcal E\}.
+	\end{equation}
+	特别地，该数是有限实数，而且
+	\(u\in\operatorname{im}i_a\) 当且仅当 \(a>c_C(u)\)。
+\end{proposition}
+\begin{proof}
+	非零同调类有圈代表，且任一代表非零。所有非零链的过滤值都属于有限集合 \(\{\lambda(e):e\in\mathcal E\}\)，所以这些代表的过滤值构成非空有限集合，存在最小值 \(m\)。这一论证不需要域或代表圈集合有限。取到 \(m\) 的代表在每个 \(a>m\) 的子复形中；若 \(a\le m\)，则任何属于该子复形的圈都不可能代表 \(u\)。故定义中的参数集合恰为 \((m,\infty)\)，下确界为 \(m\)，得到全部结论。
+\end{proof}
+
+最小最大值由一个具体圈取到，严格子水平中的类却在阈值恰等于该数时尚未出现。这个端点差别与\cref{g4:exm:E01:window-connecting}中的区间 \((0,2]\) 是同一约定的结果。
+
+\begin{proposition}\label{g4:prop:E01:spectral-shift}
+	设 \(F:C\to D\) 是域上有限带基过滤复形之间的链映射，过滤移位至多为 \(\rho\)。若 \(u\in H_*(C)\) 且 \(u,F_*u\) 均非零，则
+	\[
+		c_D(F_*u)\le c_C(u)+\rho.
+	\]
+	若还存在移位至多 \(\sigma\) 的链映射 \(G:D\to C\)，满足 \(G_*F_*u=u\)，则
+	\begin{equation}\label{g4:eq:E01:spectral-comparison}
+		-\sigma\le c_D(F_*u)-c_C(u)\le\rho.
+	\end{equation}
+\end{proposition}
+\begin{proof}
+	取达到 \(c_C(u)\) 的代表圈 \(z\)。\(Fz\) 是 \(F_*u\) 的代表圈，且其过滤值至多为 \(\ell_C(z)+\rho\)，故得第一式。把同一论证用于 \(G\) 和 \(F_*u\)，得到 \(c_C(u)\le c_D(F_*u)+\sigma\)，即第二式的下界。这里比较的是完整同调类，因此只需 \(G_*F_*u=u\)；前面比较所有滤过同调时才需要受控链同伦。
+\end{proof}
+
+谱数还满足 \(c_C(tu)=c_C(u)\)（\(t\ne0\)）及
+\[
+	c_C(u+v)\le\max\{c_C(u),c_C(v)\}.
+\]
+第一式由代表圈乘以非零标量及其逆得到；第二式取两个最优代表相加即可。若两个谱数不同，上式必为等号：否则把较大谱数的类写为另两个类之差，再应用同一不等式，就会使其谱数严格小于自身。这说明谱数比较的是同调类之间的线性关系，不能用各个阈值的维数直接替代。
+
+\ProseParagraphBreak
+
+在 Floer 情形，\cref{g4:thm:2703:comparison}把奇异同调类 \(0\ne u\in H_*(M;\mathbb F_2)\) 自然地送到 \(HF_*(H)\)。于是 \(c(u,H)=c_{CF(H)}(\Phi_Hu)\) 正是\cref{g4:def:2705:spectral-number}。比较同构的自然性与\eqref{g4:eq:E01:spectral-comparison}恢复
+\[
+	\int_0^1\min_M(H_t-K_t)\,\mathrm dt
+	\le c(u,K)-c(u,H)
+	\le\int_0^1\max_M(H_t-K_t)\,\mathrm dt.
+\]
+\cref{g4:thm:2705:continuity}已经借非退化逼近把这些数延拓到退化 Hamilton 函数，并证明极限仍属于作用谱。这里的有限复形论证说明非退化端为何能够取到最优代表；退化端的谱性还使用轨道的紧性及封口面积的连续比较，两者的依据不同。

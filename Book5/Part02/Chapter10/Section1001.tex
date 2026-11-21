@@ -1,35 +1,456 @@
 % !TeX root = ../../Book5.tex
-% 纲要标题：### 10.1 层与局部数据
+% 纲要标题：### 10.1 层与局部环空间
 % 纲要位置：几何学计划纲要.md，第 5401 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
-% * 预层、层化及茎
+% * 层的定义与层化
 % * 基上的层和粘合引理
 % * 局部环空间及局部同态
 % * Zariski 空间的拟紧性与一般点
 % 
 % 纲要内容结束
 
-\section{层与局部数据}
+\section{层与局部环空间}
 \label{g5:sec:1001}
 
-待撰写
+一个有理表达式可能只在部分点附近有意义，而不同表达式又可能在重叠区域表示同一个函数。第一章用局部分式描述正则函数，第二章用局部化记录允许哪些分母；现在要把所有开集上的数据及其相互限制组织起来。层的作用正是说明局部表达怎样比较、何时能够拼成整体。随后把环层放到素谱上，点、邻域与局部环就能同时成为几何对象的一部分。本节讨论集合层、交换群层与交换含幺环层；环允许为零环，环同态均保持单位元。
 
-\subsection{预层、层化及茎}
+\subsection{层的定义与层化}
 \label{g5:subsec:1001:01}
-待撰写
+
+\begin{definition}\label{g5:def:presheaf-sheaf}
+	设 \(X\) 为拓扑空间。对每个开集 \(U\subseteq X\) 给定集合 \(\mathcal F(U)\)，对每个开集包含 \(V\subseteq U\) 给定映射
+	\[
+		\rho_{U,V}:\mathcal F(U)\longrightarrow\mathcal F(V),
+	\]
+	并满足
+	\[
+		\rho_{U,U}=\operatorname{id},\qquad
+		\rho_{U,W}=\rho_{V,W}\circ\rho_{U,V}
+		\quad(W\subseteq V\subseteq U),
+	\]
+	就得到 \(X\) 上的一个集合\term[yuceng]{预层}[presheaf]。映射 \(\rho_{U,V}\) 称为限制映射，记 \(\rho_{U,V}(s)=s|_V\)；\(\mathcal F(U)\) 的元素称为 \(U\) 上的\term[jiemian]{截面}[section]，也记
+	\(\Gamma(U,\mathcal F)=\mathcal F(U)\)。若各 \(\mathcal F(U)\) 是交换群或交换含幺环，且限制映射保持相应运算，就分别得到交换群预层或环预层。
+
+	若对每个开覆盖 \(U=\bigcup_{i\in I}U_i\) 及每组截面 \(s_i\in\mathcal F(U_i)\)，只要
+	\[
+		s_i|_{U_i\cap U_j}=s_j|_{U_i\cap U_j}
+		\qquad(i,j\in I),
+	\]
+	就存在唯一的 \(s\in\mathcal F(U)\) 满足 \(s|_{U_i}=s_i\)，则称 \(\mathcal F\) 为\term[ceng]{层}[sheaf]。
+\end{definition}
+\symidx{\(\Gamma(U,\mathcal F)\)：层或预层在开集 \(U\) 上的截面}
+
+层条件包括两件事：已经存在的截面由局部限制唯一确定，而相容的局部截面可以粘合。这里允许空覆盖：它覆盖空集，所以层在空集上的截面集合必须只有一个元素。交换群层在空集上取零群，环层在空集上取零环。预层的定义本身不另加这一要求；层条件会自动补上它。
+
+\begin{example}\label{g5:exm:continuous-and-constant-sheaves}
+	对任意拓扑空间 \(X\)，令 \(\mathcal C_X(U)\) 为 \(U\) 上实值连续函数组成的环，限制映射取函数限制。这是环层：相容函数先逐点拼成唯一函数；每一点附近它等于一个连续函数，因而整体连续。第一章的正则函数也具有同样的局部定义性质，因此在仿射代数集上形成正则函数层。
+
+	预层却未必能粘合。取两个离散点组成的空间 \(X=\{p,q\}\) 及至少含两个元素的集合 \(S\)。令每个非空开集的截面集合均为 \(S\)，非空开集之间的限制为恒等，空集处取单点。这称为 \(S\) 对应的\term[changzhiyuceng]{常值预层}[constant presheaf]，同一规定适用于任意拓扑空间。在 \(\{p\}\)、\(\{q\}\) 上分别取两个不同元素，交集为空，相容条件成立，却不能由 \(X\) 上的同一个元素限制得到。
+\end{example}
+
+\begin{definition}\label{g5:def:sheaf-morphism}
+	设 \(\mathcal F,\mathcal G\) 为同一拓扑空间 \(X\) 上的预层。对每个开集 \(U\) 给定映射
+	\(\varphi_U:\mathcal F(U)\to\mathcal G(U)\)，且对所有开集包含 \(V\subseteq U\)，下图交换：
+	\[
+		\begin{tikzcd}
+			\mathcal F(U) \arrow[r,"\varphi_U"] \arrow[d,"\rho_{U,V}"'] &
+			\mathcal G(U) \arrow[d,"\rho_{U,V}"] \\
+			\mathcal F(V) \arrow[r,"\varphi_V"'] & \mathcal G(V).
+		\end{tikzcd}
+	\]
+	则称这族映射为预层同态，记 \(\varphi:\mathcal F\to\mathcal G\)。对交换群预层或环预层，要求每个 \(\varphi_U\) 为相应同态。两端均为层时，称为\term[cengtongtai]{层同态}[morphism of sheaves]。存在双侧逆同态时称为同构。
+\end{definition}
+
+第一章已经用缩小邻域定义函数的芽。同样的构造可以应用于任意预层；它记住一个截面在点附近的全部信息，而不要求保留最初选定的定义域。
+
+\begin{definition}\label{g5:def:stalk}
+	设 \(\mathcal F\) 为拓扑空间 \(X\) 上的预层，\(x\in X\)。对所有满足 \(x\in U\) 且 \(s\in\mathcal F(U)\) 的对 \((U,s)\)，规定
+	\[
+		(U,s)\sim(V,t)
+		\quad\Longleftrightarrow\quad
+		\text{存在开集}\;x\in W\subseteq U\cap V
+		\;\text{使}\;s|_W=t|_W.
+	\]
+	所得等价类集合称为 \(\mathcal F\) 在 \(x\) 处的\term[jing]{茎}[stalk]，记为
+	\[
+		\mathcal F_x=\varinjlim_{x\in U}\mathcal F(U).
+	\]
+	截面 \(s\) 对应的类记为 \(s_x\)，称为它在 \(x\) 处的芽。
+\end{definition}
+\symidx{\(\mathcal F_x\)：预层或层 \(\mathcal F\) 在 \(x\) 处的茎}
+
+这是一个等价关系：传递性只需把两个用于比较的邻域再取交。交换群和环的运算先在共同邻域上进行，再取等价类；若更换代表元，就进一步缩小到各个等式共同成立的邻域，所以运算良定义。上式的直接极限记号表达如下性质：一族从 \(\mathcal F(U)\) 到固定对象的映射，只要与缩小邻域的限制相容，就唯一地通过 \(\mathcal F_x\) 分解。每个芽有一个邻域代表元，因而分解被强制为 \(s_x\mapsto s\) 在所给映射下的像。
+
+\ProseParagraphBreak
+
+预层同态诱导茎同态 \(\varphi_x:\mathcal F_x\to\mathcal G_x\)，定义为 \(s_x\mapsto\varphi_U(s)_x\)。对于层，相等与同构可以逐点在茎上检查，但满射所对应的是局部提升。
+
+\begin{proposition}\label{g5:prop:sheaf-stalk-detection}
+	设 \(\mathcal F,\mathcal G\) 为拓扑空间 \(X\) 上的集合层、交换群层或交换含幺环层，\(\varphi:\mathcal F\to\mathcal G\) 为层同态。则有以下结论：
+	\begin{enumerate}
+		\item 对 \(s,t\in\mathcal F(U)\)，\(s=t\) 当且仅当 \(s_x=t_x\) 对每个 \(x\in U\) 成立。
+		\item 每个 \(\varphi_x\) 单射，当且仅当每个 \(\varphi_U\) 单射。
+		\item 每个 \(\varphi_x\) 满射，当且仅当对任意 \(t\in\mathcal G(U)\) 及 \(x\in U\)，存在开邻域 \(x\in V\subseteq U\) 和 \(s\in\mathcal F(V)\)，使 \(\varphi_V(s)=t|_V\)。
+		\item \(\varphi\) 是层同构，当且仅当每个 \(\varphi_x\) 都为同构。
+	\end{enumerate}
+	此外，两份层同态若在每个茎上相等，就相等。
+\end{proposition}
+\begin{proof}
+	若 \(s_x=t_x\)，芽的定义给出 \(x\) 的一个邻域 \(V_x\subseteq U\)，使 \(s|_{V_x}=t|_{V_x}\)。这些邻域覆盖 \(U\)，层条件的唯一性给出 \(s=t\)。相反方向直接成立，空开集的情形由唯一空截面保证。
+
+	若各 \(\varphi_x\) 单射，\(\varphi_U(s)=\varphi_U(t)\) 蕴含所有芽相等，再由第一项得 \(s=t\)。反过来，若各 \(\varphi_U\) 单射，取两个在 \(x\) 处像相等的芽；先将代表元限制到共同邻域，再缩小到它们的像作为截面相等。该邻域上的单射性使两个代表元相等，所以原来的芽相等。
+
+	若 \(\varphi_x\) 满射，把 \(t_x\) 提升为 \(\mathcal F_x\) 中的芽，再选其邻域代表元 \(s\)。像的芽等于 \(t_x\)，所以再缩小邻域便有 \(\varphi(s)=t\)。反方向，给定目标芽，选一个截面代表元，按所述局部提升条件取原像，就得到茎上的满射。
+
+	最后，若所有茎同态为同构，第二项保证各截面映射单射，第三项给出 \(t\in\mathcal G(U)\) 的局部提升 \(s_i\in\mathcal F(U_i)\)。在交集上，这些提升有相同的像，单射性使它们相等。将它们粘合便得到 \(s\in\mathcal F(U)\)，且 \(\varphi_U(s)=t\)。故每个 \(\varphi_U\) 双射，其逆自动与限制相容，并保持已有代数结构，组成逆层同态。若层同态本身为同构，各茎同态自然为同构。两份层同态的相等性则对任意截面的像应用第一项即可。
+\end{proof}
+
+称逐茎满射的层同态为层意义的满射。它保证目标截面能够局部提升，并不保证每个 \(\varphi_U\) 都满射。逐茎单射与满射的不同作用，在上面同构判据的证明中十分明确：先有局部提升，再借单射性使这些提升在交集上相容。相关定义与同构判据见\cite[第II章第1节，命题1.1，第61--65页]{Hartshorne1977}。
+
+\begin{theorem}\label{g5:thm:sheafification}
+	设 \(\mathcal F\) 为拓扑空间 \(X\) 上的集合预层、交换群预层或交换含幺环预层。存在同类型的层 \(\mathcal F^{\mathrm a}\) 及预层同态
+	\(\eta:\mathcal F\to\mathcal F^{\mathrm a}\)，使对每个同类型的层 \(\mathcal G\) 及预层同态 \(\varphi:\mathcal F\to\mathcal G\)，存在唯一的层同态 \(\widetilde\varphi\) 使下图交换：
+	\[
+		\begin{tikzcd}
+			\mathcal F \arrow[r,"\eta"] \arrow[dr,"\varphi"'] &
+			\mathcal F^{\mathrm a} \arrow[d,dashed,"\widetilde\varphi"] \\
+			& \mathcal G.
+		\end{tikzcd}
+	\]
+	这个对象与映射按唯一同构确定，称为 \(\mathcal F\) 的\term[cenghua]{层化}[sheafification]\symidx{\(\mathcal F^{\mathrm a}\)：预层 \(\mathcal F\) 的层化}。对每个 \(x\in X\)，\(\eta_x:\mathcal F_x\to\mathcal F^{\mathrm a}_x\) 为同构；若 \(\mathcal F\) 已经是层，则 \(\eta\) 为同构。
+\end{theorem}
+\begin{proof}
+	把预层中允许的局部数据先放进各个茎。对开集 \(U\subseteq X\)，令 \(\mathcal F^{\mathrm a}(U)\) 为所有芽族
+	\[
+		\sigma=(\sigma(x))_{x\in U},\qquad \sigma(x)\in\mathcal F_x,
+	\]
+	满足如下局部可表示条件：对每个 \(x\in U\)，存在开邻域 \(x\in V\subseteq U\) 及 \(s\in\mathcal F(V)\)，使
+	\(\sigma(y)=s_y\) 对每个 \(y\in V\) 成立。限制映射只需删去定义域以外的分量。这些芽族不能任意逐点选择；局部可表示条件要求附近的芽来自同一截面。
+
+	相容的芽族可以逐点粘合为唯一芽族，而每点附近仍由原来的某个局部截面表示，所以 \(\mathcal F^{\mathrm a}\) 是层。对交换群或环，逐点定义运算即可；参与有限次运算的代表元可在共同邻域上相加、相乘，说明结果仍局部可表示，得到相应类型的层。定义
+	\[
+		\eta_U(s)=(s_x)_{x\in U}.
+	\]
+	它与限制和运算相容，因而为预层同态。
+
+	在 \(x\) 处，取芽族截面的值给出
+	\[
+		\mathcal F^{\mathrm a}_x\longrightarrow\mathcal F_x,\qquad
+		\sigma_x\longmapsto\sigma(x).
+	\]
+	若两个芽族在某邻域相同，其在 \(x\) 处的值也相同，所以映射良定义。它与 \(\eta_x\) 互逆：一个方向直接代入定义；另一个方向用 \(\sigma\) 在 \(x\) 附近可写成 \(\eta(s)\)。故层化不改变茎。
+
+	为证明泛性质，给定 \(\varphi:\mathcal F\to\mathcal G\)。对 \(\sigma\in\mathcal F^{\mathrm a}(U)\)，取开覆盖 \(U=\bigcup_iU_i\) 及代表元 \(s_i\in\mathcal F(U_i)\)，使 \(\sigma|_{U_i}=\eta(s_i)\)。在 \(U_i\cap U_j\) 的每一点，\((s_i)_x=(s_j)_x\)，所以
+	\(\varphi(s_i)_x=\varphi(s_j)_x\)。由目标层的逐茎相等判据，\(\varphi(s_i)\) 与 \(\varphi(s_j)\) 在整个交集上相等。因此它们唯一粘合成 \(\mathcal G(U)\) 中的截面，定义为 \(\widetilde\varphi_U(\sigma)\)。另选局部代表元时，仍可逐茎比较并得到相同的粘合，故定义与选择无关。限制或进行运算时，各局部代表元给出相容结果，再由粘合唯一性得同态性。显然 \(\widetilde\varphi\eta=\varphi\)。
+
+	任何满足这一等式的同态，在每个局部表示 \(\sigma|_{U_i}=\eta(s_i)\) 上都必须取值 \(\varphi(s_i)\)，所以唯一。若另一个对象也具有泛性质，分别应用两次泛性质得到互逆映射，且与两份自然映射相容；这证明唯一同构性。最后，当 \(\mathcal F\) 已为层时，\(\eta\) 是逐茎同构，故由\cref{g5:prop:sheaf-stalk-detection}成为层同构。
+\end{proof}
+
+
+这个构造把相同的局部数据识别起来，并补进可以局部表示的截面；其依据见\cite[第II章第1节，命题--定义1.2，第64页]{Hartshorne1977}。例如，常值预层 \(S\) 的每个茎都是 \(S\)，局部可表示恰指函数 \(U\to S\) 局部常值。因此其层化是\term[changzhiceng]{常值层}[constant sheaf]，记为 \(\underline S_X\)，截面是所有局部常值函数。即使名称中有“常值”，一个不连通开集上的截面也可以在不同部分取不同值。常值预层到常值层的映射逐茎同构，但在两个离散点上不是截面双射，这也说明茎同构判据中的层条件不能删去。
 
 \subsection{基上的层和粘合引理}
 \label{g5:subsec:1001:02}
-待撰写
+
+素谱的任意开集可能由许多主开集组成，而主开集上的环有明确的局部化公式。因而构造层时，往往先只在一组开基上给出截面。基开集之间的交未必仍属于这组基，重叠处的相容性需要用更小的基开集表达。
+
+\begin{theorem}\label{g5:thm:sheaf-on-basis}
+	设 \(\mathcal B\) 为拓扑空间 \(X\) 的开基。对每个 \(B\in\mathcal B\) 给定集合、交换群或交换含幺环 \(E(B)\)，并对基开集间的包含给定满足恒等与复合规则的限制映射。假设它们满足以下基上层条件：对每个基开集的覆盖
+	\(B=\bigcup_iB_i\)，其中 \(B_i\in\mathcal B\)，若 \(s_i\in E(B_i)\) 在每个
+	\[
+		C\in\mathcal B,\qquad C\subseteq B_i\cap B_j
+	\]
+	上的限制相同，则这些 \(s_i\) 由唯一的 \(s\in E(B)\) 限制得到。
+
+	则这些数据唯一扩张为 \(X\) 上的同类型层 \(\mathcal E\)，其中唯一性指与指定基开集截面相容的唯一同构。具体地，
+	\[
+		\mathcal E(U)=
+		\left\{
+		(s_B)_{\substack{B\in\mathcal B\\B\subseteq U}}:
+		s_B\in E(B),\
+		s_B|_C=s_C\;\text{对每个}\;C\subseteq B
+		\right\}.
+	\]
+	有自然同构 \(\mathcal E(B)\cong E(B)\)，且对每个 \(x\in X\)，
+	\[
+		\mathcal E_x\cong\varinjlim_{\substack{x\in B\\B\in\mathcal B}}E(B).
+	\]
+	两组这样的基上数据之间，与所有限制映射相容的同态，也唯一扩张为层同态。
+\end{theorem}
+\begin{proof}
+	先按所给公式定义 \(\mathcal E(U)\)，限制映射取子族。运算逐分量定义。当 \(U=B_0\in\mathcal B\) 时，相容族由其 \(B_0\) 分量完全决定；反过来，一个 \(E(B_0)\) 中的元素限制到全部 \(B\subseteq B_0\)，就给出相容族。因此 \(\mathcal E(B_0)\cong E(B_0)\)，且这些同构与限制相容。
+
+	检验任意开覆盖 \(U=\bigcup_iU_i\) 上的层条件。设各 \(U_i\) 上有相容族截面 \(\sigma_i\)，并在重叠处相等。对每个 \(B\in\mathcal B\)、\(B\subseteq U\)，用所有满足 \(C\subseteq B\cap U_i\) 的基开集 \(C\) 覆盖 \(B\)。在每个这样的 \(C\) 上，取 \(\sigma_i\) 的 \(C\) 分量；若一个 \(C\) 同时位于两个 \(U_i\) 内，重叠相等保证选择无关。对于不同的 \(C\)，再限制到交内的任意基开集，仍得到相等的数据。因此基上层条件给出唯一的 \(s_B\in E(B)\)。若 \(B'\subseteq B\)，刚才的构造在 \(B'\) 的同一个基覆盖上给出相同限制，所以唯一性使 \(s_B|_{B'}=s_{B'}\)。这些 \(s_B\) 组成所需整体截面；同样在每个 \(B\) 上应用唯一性，得到整体截面的唯一性。
+
+	若另一个层 \(\mathcal H\) 在基上给出同样数据，则把截面限制到所有 \(B\subseteq U\)，得到 \(\mathcal H(U)\to\mathcal E(U)\)。反过来，相容族中的截面在两个基开集的交上局部相等，目标层的唯一性使它们在交上相等，因而可在 \(\mathcal H\) 中粘合。这两种操作互逆，且与限制相容，给出唯一同构。
+
+	计算茎时，每个开邻域都包含一个基邻域，所以任何芽都有基开集上的代表元；若两个代表元在某个开邻域上相等，还可在其中选一个基邻域。因此茎的等价类构造只用基邻域就不变。最后，基上的兼容同态逐分量作用于上述相容族，给出层同态。任意扩张在基开集上已确定，由局部唯一性可知它在所有开集上唯一。
+\end{proof}
+
+若 \(\mathcal B\) 对有限交封闭，上面的相容条件就简化为在 \(B_i\cap B_j\) 上直接相等。若空集属于基，空覆盖要求 \(E(\varnothing)\) 为单点、零群或零环；若空集不在基，构造 \(\mathcal E(\varnothing)\) 时得到唯一的空相容族，同样满足层条件。空空间也包含在这个结论中。对主开基，将使用 \(D(f)\cap D(g)=D(fg)\)，于是基上条件正好成为局部化环之间的粘合等式。
+
+\begin{proposition}\label{g5:prop:sheaf-morphism-gluing}
+	设 \(\mathcal F,\mathcal G\) 为拓扑空间 \(X\) 上的同类型层，\(X=\bigcup_iU_i\) 为开覆盖。若给定层同态
+	\[
+		\varphi_i:\mathcal F|_{U_i}\longrightarrow\mathcal G|_{U_i}
+	\]
+	且它们在所有 \(U_i\cap U_j\) 上相等，则存在唯一的层同态
+	\(\varphi:\mathcal F\to\mathcal G\)，限制到各 \(U_i\) 后为 \(\varphi_i\)。这里对开集 \(U_i\) 的限制层由
+	\((\mathcal F|_{U_i})(V)=\mathcal F(V)\)，\(V\subseteq U_i\)，定义。
+\end{proposition}
+\begin{proof}
+	对 \(s\in\mathcal F(V)\)，各
+	\(\varphi_i(s|_{V\cap U_i})\) 是 \(V\cap U_i\) 上的截面，在重叠处相等。将它们在 \(\mathcal G\) 中粘合，定义为 \(\varphi_V(s)\)。唯一性说明这些映射与限制相容，也保持原有运算，所以组成层同态。任何满足要求的同态都必须具有这些局部限制，故唯一。
+\end{proof}
+
+还可以把局部给出的层本身粘合。此时重叠处不要求它们字面相同，而要求指定的同构在三个开集的重叠处相容。
+
+\begin{theorem}\label{g5:thm:sheaf-gluing}
+	设 \(X=\bigcup_iU_i\) 为拓扑空间的开覆盖，\(\mathcal F_i\) 为 \(U_i\) 上同一类型的层，并给定同构
+	\[
+		\theta_{ij}:\mathcal F_i|_{U_i\cap U_j}
+		\longrightarrow\mathcal F_j|_{U_i\cap U_j}.
+	\]
+	若 \(\theta_{ii}=\operatorname{id}\)，且在每个三重交集上有
+	\(\theta_{jk}\circ\theta_{ij}=\theta_{ik}\)，则存在层 \(\mathcal F\) 及同构
+	\(\alpha_i:\mathcal F|_{U_i}\to\mathcal F_i\)，满足
+	\(\alpha_j=\theta_{ij}\alpha_i\)。这组数据在与各 \(\alpha_i\) 相容的唯一同构意义下唯一。
+\end{theorem}
+\begin{proof}
+	对开集 \(V\subseteq X\)，令
+	\[
+		\mathcal F(V)=
+		\left\{
+		(s_i)_i\in\prod_i\mathcal F_i(V\cap U_i):
+		\theta_{ij}(s_i)=s_j
+		\;\text{在}\;V\cap U_i\cap U_j\;\text{上}
+		\right\},
+	\]
+	并逐分量限制和运算。对开覆盖的相容截面族，先在每个 \(\mathcal F_i\) 中粘合；重叠条件局部成立，粘合后由唯一性仍成立。因此 \(\mathcal F\) 是层。
+
+	若 \(V\subseteq U_i\)，投影到第 \(i\) 分量给出 \(\mathcal F(V)\to\mathcal F_i(V)\)。它的逆把 \(s\) 送到各分量
+	\(\theta_{ij}(s|_{V\cap U_j})\)；三重交上的复合条件恰好保证这些分量相容。因此投影组成同构 \(\alpha_i\)，且满足要求。对另一份这样的层，把各开集上的指定同构相合，由上一命题粘成唯一的整体同构。
+\end{proof}
+
+这里的三重交条件又称粘合的余循环条件；它说明从第 \(i\) 份表示直接转到第 \(k\) 份，或先经过第 \(j\) 份，所得结果相同。层的粘合可对照\cite[第II章第1节，习题1.22，第69页]{Hartshorne1977}；上述相容族公式给出了实际构造。
 
 \subsection{局部环空间及局部同态}
 \label{g5:subsec:1001:03}
-待撰写
+
+几何映射 \(f:X\to Y\) 把点从 \(X\) 送到 \(Y\)，函数却沿相反方向拉回：\(Y\) 的开集 \(V\) 上的函数给出 \(f^{-1}(V)\) 上的函数。为了把这写成一个层同态，先将 \(X\) 上的层按 \(Y\) 的开集重新组织。
+
+\begin{definition}\label{g5:def:direct-image-sheaf}
+	设 \(f:X\to Y\) 为拓扑空间之间的连续映射，\(\mathcal F\) 为 \(X\) 上的集合层、交换群层或交换含幺环层。定义 \(Y\) 上的\term[zhijiexiangceng]{直接像层}[direct image sheaf]为
+	\[
+		(f_*\mathcal F)(V)=\mathcal F(f^{-1}(V)),
+	\]
+	限制映射取 \(\mathcal F\) 的相应限制。
+\end{definition}
+
+\symidx{\(f_*\mathcal F\)：层 \(\mathcal F\) 沿连续映射 \(f\) 的直接像}
+
+这确实是层：\(V=\bigcup_iV_i\) 的开覆盖拉回为
+\(f^{-1}(V)=\bigcup_if^{-1}(V_i)\)，而逆像保持交集，所以其唯一粘合就是 \(\mathcal F\) 中的唯一粘合。同理，层同态可逐开集取直接像；若 \(g:Y\to Z\) 连续，则
+\[
+	g_*(f_*\mathcal F)=(g\circ f)_*\mathcal F.
+\]
+这些公式不要求 \(f\) 单射或满射。直接像的定义见\cite[第II章第1节，第65页]{Hartshorne1977}。
+
+\ProseParagraphBreak
+
+对每个 \(x\in X\)，有自然映射
+\[
+	(f_*\mathcal F)_{f(x)}\longrightarrow\mathcal F_x.
+\]
+具体地，一个源芽由 \(f(x)\) 的邻域 \(V\) 及
+\(s\in\mathcal F(f^{-1}(V))\) 表示，将它送到 \(s_x\)。缩小 \(V\) 只会限制这个截面，故映射良定义。这个映射一般不是同构，因为形如 \(f^{-1}(V)\) 的开集未必足以组成 \(x\) 的邻域基。例如 \(X\) 是两个离散点，\(Y\) 只有一点，\(\mathcal F\) 是到域 \(k\) 的函数层，则这份茎映射是 \(k\times k\to k\) 的一个投影。
+
+\begin{definition}\label{g5:def:locally-ringed-space}
+	设 \(X\) 为拓扑空间，\(\mathcal O_X\) 为其上的交换含幺环层。称
+	\((X,\mathcal O_X)\) 为\term[huankongjian]{环空间}[ringed space]，称 \(\mathcal O_X\) 为它的\term[jiegouceng]{结构层}[structure sheaf]。若对每个 \(x\in X\)，茎 \(\mathcal O_{X,x}\) 都是局部环，则称
+	\((X,\mathcal O_X)\) 为\term[jubuhuankongjian]{局部环空间}[locally ringed space]。
+
+	这里局部环沿用第二章的约定，要求非零且具有唯一极大理想，记为 \(\mathfrak m_x\)；相应的剩余域为
+	\[
+		\kappa(x)=\mathcal O_{X,x}/\mathfrak m_x.
+	\]
+\end{definition}
+
+空空间上只有一个环层，即在空集上取零环；因为没有需要检验的茎，它是局部环空间。非空空间上，结构层在空集处仍取零环，但各点处的茎要求非零。这将与零环的素谱没有点相配合。
+
+\begin{definition}\label{g5:def:locally-ringed-morphism}
+	设 \((X,\mathcal O_X)\)、\((Y,\mathcal O_Y)\) 为环空间。一份\term[huankongjiantaishe]{环空间态射}[morphism of ringed spaces]由连续映射 \(f:X\to Y\) 及环层同态
+	\[
+		f^\sharp:\mathcal O_Y\longrightarrow f_*\mathcal O_X\symidx{\(f^\sharp\)：几何态射在结构层上的拉回同态}
+	\]
+	组成。它在每个 \(x\in X\) 处诱导环同态
+	\[
+		f_x^\sharp:\mathcal O_{Y,f(x)}
+		\longrightarrow(f_*\mathcal O_X)_{f(x)}
+		\longrightarrow\mathcal O_{X,x};\symidx{\(f_x^\sharp\)：点 \(x\) 处由几何态射诱导的局部环同态}
+	\]
+	等价地，对 \(f(x)\) 的邻域 \(V\) 上的截面 \(s\)，规定
+	\[
+		f_x^\sharp(s_{f(x)})
+		=\bigl(f^\sharp_V(s)\bigr)_x.
+	\]
+
+	若两端均为局部环空间，而且每个 \(f_x^\sharp\) 都是局部同态，即
+	\[
+		(f_x^\sharp)^{-1}(\mathfrak m_x)=\mathfrak m_{f(x)},
+	\]
+	则称 \((f,f^\sharp)\) 为\term[jubuhuankongjiantaishe]{局部环空间态射}[morphism of locally ringed spaces]。
+\end{definition}
+
+层映射与取芽的相容性可写成交换图
+\[
+	\begin{tikzcd}
+		\mathcal O_Y(V) \arrow[r,"f^\sharp_V"] \arrow[d] &
+		\mathcal O_X(f^{-1}(V)) \arrow[d] \\
+		\mathcal O_{Y,f(x)} \arrow[r,"f_x^\sharp"'] &
+		\mathcal O_{X,x}.
+	\end{tikzcd}
+\]
+按\cref{g5:def:local-homomorphism}，局部性也等价于
+\(f_x^\sharp(\mathfrak m_{f(x)})\subseteq\mathfrak m_x\)：极大理想外的元素是单位，含幺环同态必将它们送成单位。因此局部态射还诱导剩余域嵌入
+\(\kappa(f(x))\hookrightarrow\kappa(x)\)。它表达函数在 \(f(x)\) 处为零的芽，拉回后在 \(x\) 处仍为零；这里的“为零”指剩余域中的值为零，而不要求整个芽为零。环空间与局部环空间态射的定义见\cite[第II章第2节，第72--73页]{Hartshorne1977}。
+
+\begin{example}\label{g5:exm:continuous-locally-ringed-space}
+	对任意拓扑空间 \(X\)，实值连续函数层 \(\mathcal C_X\) 使 \(X\) 成为局部环空间。事实上，在 \(x\) 处求值给出满同态
+	\[
+		\mathcal C_{X,x}\longrightarrow\mathbb R.
+	\]
+	若一个芽的值非零，其连续代表元在某个邻域不为零，倒数在那里仍连续，所以该芽可逆；若其值为零，求值同态说明它不可逆。因此非单位恰为求值核，这个核是唯一极大理想。
+
+	任意连续映射 \(f:X\to Y\) 通过 \(h\mapsto h\circ f\) 给出这些局部环空间之间的态射。茎映射的局部性由
+	\((h\circ f)(x)=h(f(x))\) 得到。这是层映射反向于点映射的一个直接模型。
+\end{example}
+
+\begin{proposition}\label{g5:prop:locally-ringed-composition}
+	局部环空间态射可以复合。若
+	\[
+		(X,\mathcal O_X)\xrightarrow{(f,f^\sharp)}
+		(Y,\mathcal O_Y)\xrightarrow{(g,g^\sharp)}
+		(Z,\mathcal O_Z),
+	\]
+	则其复合的层同态为
+	\[
+		\mathcal O_Z\xrightarrow{g^\sharp}g_*\mathcal O_Y
+		\xrightarrow{g_*f^\sharp}g_*f_*\mathcal O_X
+		=(g\circ f)_*\mathcal O_X.
+	\]
+	一个局部环空间态射是同构，当且仅当其点映射是同胚，且 \(f^\sharp\) 是环层同构。
+\end{proposition}
+\begin{proof}
+	各映射在截面上的复合与限制相容，且在 \(x\) 处的茎同态是
+	\(f_x^\sharp\circ g_{f(x)}^\sharp\)。局部同态的复合仍局部，因为极大理想逐次取原像仍为相应极大理想。这也给出结合律；恒等连续映射配恒等层同态就是恒等态射。
+
+	若态射有双侧逆，底层映射必为同胚，各开集上的截面映射必互逆。反过来，设 \(f\) 为同胚且 \(f^\sharp\) 为同构。对 \(X\) 的开集 \(U\)，取
+	\[
+		\mathcal O_X(U)\longrightarrow\mathcal O_Y(f(U))
+	\]
+	为 \(f^\sharp_{f(U)}\) 的逆。它们与限制相容，组成 \(f^{-1}\) 所需的层同态。在茎上，它们是局部环同构的逆，当然仍局部，故构成双侧逆局部环空间态射。
+\end{proof}
+
+\begin{proposition}\label{g5:prop:locally-ringed-morphism-gluing}
+	设 \(X,Y\) 为局部环空间，\(X=\bigcup_iU_i\) 为开覆盖。若给定态射
+	\(f_i:(U_i,\mathcal O_X|_{U_i})\to(Y,\mathcal O_Y)\)，且它们在所有交集 \(U_i\cap U_j\) 上相等，则存在唯一的态射 \(f:X\to Y\) 限制为各 \(f_i\)。
+\end{proposition}
+\begin{proof}
+	点映射先逐点粘成唯一的 \(f\)。对 \(Y\) 的开集 \(V\)，
+	\(f^{-1}(V)\cap U_i=f_i^{-1}(V)\) 在 \(U_i\) 中开，故其并 \(f^{-1}(V)\) 在 \(X\) 中开；这证明 \(f\) 连续。对 \(s\in\mathcal O_Y(V)\)，各 \(f_i^\sharp(s)\) 是 \(f^{-1}(V)\cap U_i\) 上的截面，且在重叠处相等。将它们粘合为 \(f^\sharp_V(s)\)。唯一性保证这些映射与限制及环运算相容。在任意 \(x\in U_i\) 处，所得茎映射就是 \(f_i\) 的茎映射，故局部。点与截面两方面的粘合唯一性共同给出唯一态射。
+\end{proof}
 
 \subsection{Zariski 空间的拟紧性与一般点}
 \label{g5:subsec:1001:04}
-待撰写
+
+把层放到素谱上之前，需要明确素谱作为拓扑空间有哪些有限性。它的点是全部素理想，而非只取极大理想；第二章已经证明主开集组成开基，每个主开集拟紧。下面把这些结论与闭包及不可约分支连起来。
+
+\ProseParagraphBreak
+
+设 \(A\) 为交换含幺环。回顾\cref{g5:prop:spec-basic-opens}，
+\[
+	D(f)\cap D(g)=D(fg),\qquad
+	D(f)\cong\operatorname{Spec}A_f.
+\]
+任意主开覆盖的有限化有一个具体的代数含义：
+\begin{equation}\label{g5:eq:principal-cover-radical}
+	D(f)\subseteq\bigcup_{\lambda}D(g_\lambda)
+	\quad\Longleftrightarrow\quad
+	f\in\sqrt{(g_\lambda)_\lambda}.
+\end{equation}
+这是把包含取补集，再用\cref{g5:prop:radical-prime-intersection}得到的。右端意味着对某个 \(N\geq1\)，有有限和
+\[
+	f^N=\sum_{i=1}^r a_i g_{\lambda_i}.
+\]
+所以左端只需有限多个覆盖成员。一般开覆盖先细化为主开覆盖，便得到 \(D(f)\) 的拟紧性；取 \(f=1\) 得整个素谱拟紧。此处没有 Noether 假设。零环的素谱为空，这些结论同样成立；反过来，非零环含有极大理想，所以素谱非空。主开覆盖的这种代数化也出现在\cite[第II章第2节，第70--72页]{Hartshorne1977}中。
+
+\begin{proposition}\label{g5:prop:spec-generic-points}
+	设 \(A\) 为交换含幺环。则有以下结论：
+	\begin{enumerate}
+		\item 对每个 \(\mathfrak p\in\operatorname{Spec}A\)，
+		\[
+			\overline{\{\mathfrak p\}}=V(\mathfrak p).
+		\]
+		特别地，\(\mathfrak p\) 为闭点当且仅当它为极大理想；不同点具有不同闭包。
+		\item 非空闭集 \(V(I)\) 不可约，当且仅当 \(\sqrt I\) 为素理想。此时
+		\[
+			\eta=\sqrt I\in\operatorname{Spec}A
+		\]
+		是满足 \(\overline{\{\eta\}}=V(I)\) 的唯一点。
+	\end{enumerate}
+\end{proposition}
+\begin{proof}
+	包含点 \(\mathfrak p\) 的闭集 \(V(I)\)，恰好满足 \(I\subseteq\mathfrak p\)。每个这样的闭集都包含 \(V(\mathfrak p)\)，而 \(V(\mathfrak p)\) 本身也包含该点，所以它就是最小闭集，即点的闭包。它只有一个点，恰好意味着没有严格包含 \(\mathfrak p\) 的素理想，这等价于 \(\mathfrak p\) 极大。若 \(V(\mathfrak p)=V(\mathfrak q)\)，取相应根式得 \(\mathfrak p=\mathfrak q\)。
+
+	若 \(V(I)\) 非空不可约，记 \(J=\sqrt I\)，它是真理想。若 \(ab\in J\)，则
+	\[
+		V(I)\subseteq V(ab)=V(a)\cup V(b).
+	\]
+	不可约性使 \(V(I)\) 包含于其中一项，因而 \(a\in J\) 或 \(b\in J\)。故 \(J\) 素。反过来，若 \(J\) 素，则 \(V(I)=V(J)\) 是点 \(J\) 的闭包。一个点的闭包不可约：若它包含于两个闭集之并，这个点必属于其中一个，该闭集也包含其整个闭包。因此 \(V(I)\) 不可约。点 \(J\) 的存在已给出所需闭包，唯一性由第一项得到。
+\end{proof}
+
+第二章将闭包等于给定不可约闭集的点称为它的泛型点；它表示这整个不可约闭集的一般位置。上述结果说明，素谱的每个不可约闭集都有且只有一个这样的点。还可把闭包关系写成
+\[
+	\mathfrak q\in\overline{\{\mathfrak p\}}
+	\quad\Longleftrightarrow\quad
+	\mathfrak p\subseteq\mathfrak q.
+\]
+这时称 \(\mathfrak q\) 是 \(\mathfrak p\) 的\term[teshuhua]{特殊化}[specialization]，反向称 \(\mathfrak p\) 是 \(\mathfrak q\) 的\term[yibanhua]{一般化}[generalization]。素理想包含越大，点的闭包越小；闭点是这一方向的终端。
+
+\begin{proposition}\label{g5:prop:noetherian-spectrum}
+	设 \(A\) 为 Noether 交换含幺环。则 \(\operatorname{Spec}A\) 是 Noether 拓扑空间，其每个子空间都拟紧。每个非空闭集可唯一写成有限个互不包含的不可约闭集之并；其不可约分量各有唯一泛型点。特别地，整个素谱的不可约分量为 \(V(\mathfrak p_i)\)，其中 \(\mathfrak p_i\) 遍历 \(A\) 的极小素理想。
+\end{proposition}
+\begin{proof}
+	对闭集降链 \(V(I_1)\supseteq V(I_2)\supseteq\cdots\)，相应的根式理想组成升链
+	\(\sqrt{I_1}\subseteq\sqrt{I_2}\subseteq\cdots\)。Noether 性使理想链稳定，从而闭集链稳定。
+
+	若 \(Y\subseteq\operatorname{Spec}A\)，则 \(Y\) 中一个闭集降链的各项在整个素谱中的闭包也组成降链；这些闭包稳定后，再与 \(Y\) 相交，原链便稳定。因此每个子空间也 Noether。一个开覆盖若没有有限子覆盖，可以逐次加入一个覆盖成员，使有限并严格增大；这违反开集升链稳定性。所以每个子空间均拟紧。
+
+	对于闭集的有限不可约分解，采用第一章的 Noether 归纳。若有不能有限分解的闭集，在其中选一个极小者 \(Z\)。它必非空可约，写成两个真闭子集之并；两者由极小性均可有限分解，合起来即分解 \(Z\)，矛盾。再删去被其他项包含的分量。任何不可约子集包含于有限个闭集之并时，都包含于某一个闭集，因此剩下的各项正是极大不可约闭子集，唯一性随之成立。
+
+	由\cref{g5:prop:spec-generic-points}，每个不可约闭集为唯一的 \(V(\mathfrak p)\)。因为素理想与这些闭集之间反向包含，极大不可约闭集恰对应极小素理想。空谱时分量族为空，结论中的非空闭集断言无需检验。
+\end{proof}
+
+Noether 性保证任意开集拟紧，而一般环只能直接保证主开集拟紧。例如对
+\(A=k[x_1,x_2,\ldots]\)，开集 \(U=\bigcup_{i\geq1}D(x_i)\) 没有这份覆盖的有限子覆盖：给定有限指标集 \(J\)，理想
+\(\mathfrak p=(x_j:j\in J)\) 是素理想，属于某个 \(D(x_i)\)（\(i\notin J\)），却不属于任何 \(D(x_j)\)（\(j\in J\)）。因此不能把整个素谱的拟紧性直接传给任意开子集。
+
+\begin{example}\label{g5:exm:closed-points-insufficient}
+	令 \(R=k[t]_{(t)}\)。这是 DVR，其素谱有两个点
+	\[
+		\eta=(0),\qquad s=(t),
+	\]
+	开集恰为 \(\varnothing,\{\eta\},\{\eta,s\}\)。点 \(s\) 闭，点 \(\eta\) 的闭包为整个空间。若只保留闭点，就只剩一个点，与 \(\operatorname{Spec}k\) 的闭点集合没有区别；然而前者有一条长度为一的严格特殊化链，后者没有。有限的闭点集合因而不能代替整个素谱。
+
+	有限域上的有理点还会遗漏更多闭点。在 \(\operatorname{Spec}\mathbb F_2[t]\) 中，
+	\((t)\)、\((t+1)\) 对应两个 \(\mathbb F_2\) 有理点，而
+	\((t^2+t+1)\) 也是闭点：这个二次多项式在 \(\mathbb F_2\) 中没有根，所以不可约，其商是域。多项式 \(t^2+t\) 在两个有理点都为零，却是环中的非零元素，并且不属于泛型点 \((0)\)。只在一个有限点集上求值，既不足以恢复所有点，也不足以判定环中的元素是否为零。
+\end{example}
+
+层保留的是邻域上的代数及其限制，素谱则把闭点与不可约闭集的一般位置放进同一个空间。下一节将在主开集 \(D(f)\) 上放置 \(A_f\)，用基上的层构造将它们扩张到全部开集，并把每个茎识别为相应的局部环 \(A_{\mathfrak p}\)。
+
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

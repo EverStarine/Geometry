@@ -1,7 +1,7 @@
 % !TeX root = ../../Book5.tex
-% 纲要标题：### 9.5 正则局部环阶乘性的证明
+% 纲要标题：### 9.5 正则局部环的阶乘性
 % 纲要位置：几何学计划纲要.md，第 5377 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
@@ -14,32 +14,270 @@
 % 
 % 纲要内容结束
 
-\section{正则局部环阶乘性的证明}
+\section{正则局部环的阶乘性}
 \label{g5:sec:0905}
 
-待撰写
+在正则局部环中，高度一的不可约闭集应当由一个方程定义。这个结论比各点附近都能找到一个方程更强：不同邻域中的方程可能相差单位，未必来自同一个整体元素。有限自由消解提供了控制这种差异的办法。将局部生成元的变化取行列式后，整份自由消解会使所得秩一模变为自由模。再沿一个正则参数作维数归纳，就能证明每个高度一素理想都是主理想，进而得到元素分解的唯一性。
 
 \subsection{高度一素理想主性的归约}
 \label{g5:subsec:0905:01}
-待撰写
+
+先回顾分解所用的几个条件。整环中两个元素相伴，是指它们相差一个单位因子。非零非单位 \(a\) 若每次写成 \(a=bc\) 时至少有一个因子为单位，就称为不可约元；若 \(a\mid bc\) 总能推出 \(a\mid b\) 或 \(a\mid c\)，就称为素元。后一个条件等价于 \((a)\) 是非零素理想。素元总不可约，而一般整环中的不可约元未必是素元。
+
+\begin{definition}\label{g5:def:factorial-domain}
+	设 \(A\) 为整环。若每个非零非单位都可写成有限个不可约元的乘积，且任意两种这样的分解仅相差因子的次序与单位因子，则称 \(A\) 为\term[jiechengzhenghuan]{阶乘整环}[factorial domain]，也称唯一分解整环，缩写为 UFD。
+\end{definition}
+\termidx[weiyifenjiezhenghuan]{唯一分解整环}
+\foreignidx{unique factorization domain}
+
+高度一素理想把元素分解与素链联系起来。在 Noether 整环 \(A\) 中，若 \(a\ne0\) 是非单位，在 \((a)\) 上取一个极小素理想 \(\mathfrak p\)。主理想定理给出 \(\operatorname{ht}\mathfrak p\leq1\)，而整环中 \((0)\subsetneq\mathfrak p\)，所以其高度恰为一。下面说明，若这个素理想已经由一个元素生成，不可约性就会迫使原元素本身生成它。
+
+\begin{lemma}\label{g5:lem:height-one-principal-reduction}
+	设 \(A\) 为 Noether 整环。
+	\begin{enumerate}
+		\item 若 \(A\) 的每个高度一素理想都是主理想，则 \(A\) 的每个不可约元都是素元。
+		\item 若 \(A\) 是阶乘整环，则 \(A\) 的每个高度一素理想都是主理想。
+	\end{enumerate}
+\end{lemma}
+\begin{proof}
+	设每个高度一素理想主，取不可约元 \(a\)。在 \((a)\) 上选极小素理想 \(\mathfrak p\)，由\cref{g5:thm:principal-ideal}及 \(a\ne0\) 得 \(\operatorname{ht}\mathfrak p=1\)。按假设写成 \(\mathfrak p=(b)\)，则 \(a=bc\)。因为 \(b\) 属于真理想 \(\mathfrak p\)，不是单位，所以不可约性使 \(c\) 为单位。于是 \((a)=(b)=\mathfrak p\)，证明 \(a\) 为素元。
+
+	反过来，设 \(A\) 为阶乘整环，\(\mathfrak p\) 为高度一素理想。先说明这种环中的不可约元确为素元：若不可约元 \(q\) 整除非零乘积 \(bc\)，把等式 \(bc=qd\) 两侧各因子分解，唯一性迫使 \(q\) 与 \(b\) 或 \(c\) 的某个不可约因子相伴。若乘积为零，整环性直接给出结论。因此 \((q)\) 为素理想。
+
+	现在取 \(0\ne a\in\mathfrak p\)，将 \(a\) 分解为不可约元之积。素性保证其中一个因子 \(q\) 属于 \(\mathfrak p\)。若 \((q)\subsetneq\mathfrak p\)，就有严格素链 \((0)\subsetneq(q)\subsetneq\mathfrak p\)，与高度一矛盾。故 \(\mathfrak p=(q)\)。
+\end{proof}
+
+Noether 性还会保证不可约分解存在；到本节末尾，将它与第一个结论结合，就得到高度一主性与唯一分解的等价。这个归约见\cite[第20节，定理20.1，第161--162页]{Matsumura1989}。接下来要解决的具体问题是：怎样把一个高度一素理想在各点附近的生成元合成一个整体生成元？
 
 \subsection{有限自由消解与行列式线}
 \label{g5:subsec:0905:02}
-待撰写
+
+第二章已经证明，有限呈示模若在每个素理想处自由，就是有限生成投射模。秩一情形仍可能没有整体基，因此需要为它保留一个专门名称。
+
+\begin{definition}\label{g5:def:invertible-module}
+	设 \(R\) 为交换含幺环。若有限生成投射 \(R\) 模 \(L\) 满足
+	\[
+		L_{\mathfrak q}\cong R_{\mathfrak q}
+		\qquad\text{对每个}\;\mathfrak q\in\operatorname{Spec}R,
+	\]
+	就称 \(L\) 为\term[kenimo]{可逆模}[invertible module]，或秩一局部自由模。若还有 \(L\cong R\)，则称它为平凡的可逆模。
+\end{definition}
+
+由\cref{g5:lem:local-basis-extension,g5:thm:finite-projective-local}，定义中的条件等价于有限呈示模在一个主开覆盖上均自由且秩为一。令 \(L^*=\operatorname{Hom}_R(L,R)\)。求值映射
+\[
+	L\otimes_R L^*\longrightarrow R,
+	\qquad \ell\otimes\varphi\longmapsto\varphi(\ell)
+\]
+是同构：在每个素理想处选一个局部基，它就是 \(R_{\mathfrak q}\otimes R_{\mathfrak q}\to R_{\mathfrak q}\) 的乘法同构；有限呈示保证对偶与局部化相容，\cref{g5:prop:local-detection}再将局部同构提升为整体同构。这也解释了“可逆”的含义：\(L^*\) 是 \(L\) 对张量积的逆。
+
+\ProseParagraphBreak
+
+设 \(P\) 是常秩 \(r\) 的有限生成投射 \(R\) 模。对于任意模，外幂 \(\bigwedge_R^rP\) 可以由 \(P^{\otimes r}\) 除去交替关系定义，即要求一个张量中两处输入相同时其像为零；\(r=0\) 时规定外幂为 \(R\)。它的泛性质是把交替的 \(r\) 重线性映射变成线性映射。张量积与取商都和局部化相容，故它在每个自由邻域上就是第八章的自由模外幂。
+
+\begin{definition}\label{g5:def:determinant-line}
+	设 \(R\) 为交换含幺环，\(P\) 为常秩 \(r\) 的有限生成投射 \(R\) 模。称
+	\[
+		\det_R P=\bigwedge_R^rP
+	\]
+	为 \(P\) 的\term[hanglieshixian]{行列式线}[determinant line]。\symidx{\(\det_R P\)：有限投射模的行列式线}特别地，\(\det_R0=R\)。
+\end{definition}
+
+行列式线确为可逆模。事实上，选 \(Q\) 使 \(P\oplus Q\) 有限自由；包含与投影在外幂上仍复合为恒等映射，所以 \(\bigwedge^rP\) 是有限自由模 \(\bigwedge^r(P\oplus Q)\) 的直和分量。它因此有限投射，而在每个素理想处的秩是 \(\binom rr=1\)。局部基变换矩阵作用在顶次外幂上，恰好乘以该矩阵的行列式。
+
+\begin{lemma}\label{g5:lem:determinant-exact-sequence}
+	设 \(R\) 为交换含幺环，且
+	\[
+		0\longrightarrow P'\longrightarrow P\longrightarrow P''\longrightarrow0
+	\]
+	是常秩有限生成投射 \(R\) 模的短正合列。则有自然同构
+	\[
+		\det_R P\cong\det_R P'\otimes_R\det_R P''.
+	\]
+\end{lemma}
+\begin{proof}
+	记 \(P'\)、\(P''\) 的秩为 \(a,b\)。由于 \(P''\) 投射，短正合列分裂，故 \(P\) 的秩为 \(a+b\)。把 \(u_1\wedge\cdots\wedge u_a\) 与 \(v_1\wedge\cdots\wedge v_b\) 的张量送到
+	\[
+		u_1\wedge\cdots\wedge u_a\wedge
+		\widetilde v_1\wedge\cdots\wedge\widetilde v_b,
+	\]
+	其中 \(\widetilde v_j\) 是 \(v_j\) 在 \(P\) 中的任意提升。更换一个提升，差属于 \(P'\)，因而新增项含有来自秩 \(a\) 模 \(P'\) 的 \(a+1\) 个因子。这一项在每个素理想处都为零，故整体为零。因此映射与提升无关，交替多重线性又保证它定义在两个外幂的张量积上。
+
+	在每个素理想处选 \(P'\)、\(P''\) 的基，将后者提升后与前者合在一起，便得到 \(P\) 的基。所构造的映射将两个顶次基的张量送到合并的顶次基，所以局部为同构。由\cref{g5:prop:local-detection}，它是整体同构。定义使用的只有包含、商映射与楔积，故也与短正合列之间的同构相容。
+\end{proof}
+
+\begin{proposition}\label{g5:prop:finite-free-resolution-line-trivial}
+	设 \(R\) 为交换含幺环，\(L\) 为可逆 \(R\) 模。若 \(L\) 有有限自由消解
+	\[
+		0\longrightarrow F_s\longrightarrow\cdots\longrightarrow F_0
+		\longrightarrow L\longrightarrow0,
+	\]
+	其中每个 \(F_i\) 都是有限秩自由模，则 \(L\cong R\)。
+\end{proposition}
+\begin{proof}
+	置 \(Z_0=L\)，并沿消解依次取核，得到
+	\[
+		0\longrightarrow Z_{i+1}\longrightarrow F_i
+		\longrightarrow Z_i\longrightarrow0
+		\qquad(0\leq i\leq s),
+		\qquad Z_{s+1}=0.
+	\]
+	因为 \(Z_0\) 投射，第一个短正合列分裂，故 \(Z_1\) 是有限自由模的直和分量，仍有限投射。逐次重复，可知全部 \(Z_i\) 都有限投射。它们也都有常秩：从 \(\operatorname{rk}Z_0=1\) 出发，每次用
+	\(\operatorname{rk}Z_{i+1}=\operatorname{rk}F_i-\operatorname{rk}Z_i\)
+	即可确定。
+
+	对这些短正合列应用上个引理，得到
+	\(\det F_i\cong\det Z_{i+1}\otimes\det Z_i\)。用可逆模的对偶逐项消去中间行列式线，可得
+	\begin{equation}\label{g5:eq:resolution-determinant-line}
+		L=\det Z_0
+		\cong\bigotimes_{i=0}^{s}(\det F_i)^{(-1)^i}.
+	\end{equation}
+	这里指数 \(-1\) 表示取对偶；最后的 \(\det Z_{s+1}=R\) 不贡献额外因子。每个 \(F_i\) 自由，选基后有 \(\det F_i\cong R\)，所以右侧同构于 \(R\)，从而 \(L\) 平凡。
+\end{proof}
+
+这里利用的是有限自由消解，而非仅仅有限投射消解。后者的各项行列式线本身可能不平凡，因而不能作最后一步。上述行列式证明展开了\cite[第19节，习题19.2，第161页；第20节，引理1及其后说明，第162--163页]{Matsumura1989}中稳定自由秩一模为自由模的思路。
 
 \subsection{主开集上的可逆模控制}
 \label{g5:subsec:0905:03}
-待撰写
+
+正则局部环上的有限模具有有限自由消解。要把这个结论用于主开集 \(D(f)\)，先要把 \(A_f\) 上的有限关系矩阵改写成 \(A\) 上的矩阵。有限呈示保证只须清除有限多个分母。
+
+\begin{lemma}\label{g5:lem:finite-presentation-principal-open-extension}
+	设 \(A\) 为交换含幺环，\(f\in A\)，\(N\) 为有限呈示 \(A_f\) 模。则存在有限呈示 \(A\) 模 \(M\)，使 \(M_f\cong N\)。
+\end{lemma}
+\begin{proof}
+	选有限呈示
+	\[
+		A_f^m\xrightarrow{B}A_f^n\longrightarrow N\longrightarrow0.
+	\]
+	把矩阵 \(B\) 的所有条目写成以 \(f\) 的幂为分母的分式。取一个共同指数 \(e\)，便有 \(B=f^{-e}C\)，其中 \(C\) 为 \(A\) 上的 \(n\times m\) 矩阵。定义 \(M=\operatorname{coker}(C:A^m\to A^n)\)。局部化后 \(f^e\) 为单位，故 \(B\) 与 \(C\) 的像相同，于是 \(M_f\cong N\)。构造直接给出 \(M\) 的有限呈示。
+\end{proof}
+
+\begin{proposition}\label{g5:prop:principal-open-line-trivial}
+	设 \((A,\mathfrak m)\) 为 Noether 正则局部环，\(0\ne f\in A\)。则每个可逆 \(A_f\) 模都同构于 \(A_f\)。
+\end{proposition}
+\begin{proof}
+	设 \(L\) 为可逆 \(A_f\) 模。有限投射模有限呈示，故由上个引理，可选有限呈示 \(A\) 模 \(M\)，使 \(M_f\cong L\)。\cref{g5:thm:regular-global-dimension}给出 \(M\) 的有限自由消解；这里 \(M\) 是有限模，且 \(A\) 是正则局部环，正好满足该定理的假设。
+
+	局部化正合性使这份消解变成 \(L\) 在 \(A_f\) 上的有限自由消解。现在应用\cref{g5:prop:finite-free-resolution-line-trivial}，得到 \(L\cong A_f\)。延拓所得 \(M\) 在 \(V(f)\) 上不必局部自由；本证明只使用它的有限性及其在 \(D(f)\) 上给出的 \(L\)。
+\end{proof}
+
+这个命题给出了主开集上共同生成元的存在性。若只知道每个局部环 \((A_f)_{\mathfrak q}\) 都是阶乘整环，尚且只能说明高度一理想在各点附近主；必须再用这个命题消除不同局部生成元之间的整体差异。
 
 \subsection{沿正则参数的维数归纳}
 \label{g5:subsec:0905:04}
-待撰写
+
+设 \((A,\mathfrak m)\) 为维数 \(d>0\) 的 Noether 正则局部环，选 \(x\in\mathfrak m\setminus\mathfrak m^2\)。参数商 \(A/(x)\) 仍正则且维数为 \(d-1\)，所以它是整环，\((x)\) 因而为素理想。另一方面，主开集 \(D(x)\) 不包含闭点 \(\mathfrak m\)，其中各点的局部环维数严格小于 \(d\)，可以应用归纳假设。下面的引理负责把反演 \(x\) 后的生成元拉回 \(A\)。
+
+\begin{lemma}\label{g5:lem:prime-element-descent}
+	设 \((A,\mathfrak m)\) 为 Noether 局部整环，\(0\ne x\in\mathfrak m\)，且 \((x)\) 为素理想。若素理想 \(\mathfrak p\) 不包含 \(x\)，并且 \(\mathfrak pA_x\) 为主理想，则 \(\mathfrak p\) 为主理想。
+\end{lemma}
+\begin{proof}
+	\(\mathfrak p=0\) 时结论成立。以下设 \(\mathfrak p\ne0\)。选 \(0\ne c\in\mathfrak p\)，使 \(\mathfrak pA_x=cA_x\)：局部生成元可写成 \(c/x^e\)，乘以单位 \(x^e\) 不改变其生成的理想。
+
+	由\cref{g5:thm:krull-intersection}，\(\bigcap_{n\geq0}x^nA=0\)。所以 \(c\) 能被 \(x\) 整除的次数有限。取最大整数 \(n\) 使 \(c\in x^nA\)，写 \(c=x^na\)。则 \(a\notin(x)\)，而 \(x\notin\mathfrak p\) 与 \(\mathfrak p\) 的素性给出 \(a\in\mathfrak p\)。仍有 \(\mathfrak pA_x=aA_x\)。
+
+	任取 \(b\in\mathfrak p\)，清除局部等式的分母，可得
+	\[
+		x^s b=av\qquad(s\geq0,\ v\in A).
+	\]
+	这里 \(A\) 为整环，故 \(A\to A_x\) 单射，清分母后的等式确实在 \(A\) 中成立。若 \(s>0\)，由 \((x)\) 素且 \(a\notin(x)\)，可知 \(v\in(x)\)。写 \(v=xv_1\) 并约去 \(x\)，得到 \(x^{s-1}b=av_1\)。重复 \(s\) 次，便有 \(b\in(a)\)。因此 \(\mathfrak p\subseteq(a)\)，反向包含由 \(a\in\mathfrak p\) 得到。
+\end{proof}
+
+这一清分母步骤是\cite[第20节，定理20.2，第162页]{Matsumura1989}在反演一个素元素时的情形。其关键是先把生成元中的全部 \(x\) 因子除掉，随后才能在每一步约去分母。
+
+\begin{theorem}\label{g5:thm:regular-local-height-one-principal}
+	设 \((A,\mathfrak m)\) 为 Noether 正则局部环。则 \(A\) 的每个高度一素理想都是主理想。
+\end{theorem}
+\begin{proof}
+	由\cref{g5:prop:regular-local-domain}，\(A\) 是整环。对有限整数 \(d=\dim A\) 归纳。若 \(d=0\)，正则性给出 \(\mathfrak m/\mathfrak m^2=0\)，Nakayama 引理使 \(\mathfrak m=0\)，所以 \(A\) 是域，没有高度一素理想。
+
+	设 \(d>0\)，并已对维数小于 \(d\) 的所有正则局部环证明结论。选 \(x\in\mathfrak m\setminus\mathfrak m^2\)。由\cref{g5:prop:regular-parameter-quotient}，\(A/(x)\) 是维数 \(d-1\) 的正则局部环，再由正则局部环的整环性，\((x)\) 为素理想。主理想定理及 \(x\ne0\) 还给出 \(\operatorname{ht}(x)=1\)。
+
+	取高度一素理想 \(\mathfrak p\)。若 \(x\in\mathfrak p\)，则 \((0)\subsetneq(x)\subseteq\mathfrak p\)，高度一迫使 \(\mathfrak p=(x)\)。以下设 \(x\notin\mathfrak p\)，置 \(B=A_x\)、\(P=\mathfrak pB\)。局部化的素理想对应给出 \(P\ne0\) 且 \(\operatorname{ht}_B P=1\)：\(\mathfrak p\) 以下的全部素理想都避开 \(x\)，所以这部分素链在局部化下完整保留。
+
+	我们先证明 \(P\) 是可逆 \(B\) 模。任取 \(\mathfrak q\in\operatorname{Spec}B\)，令 \(\mathfrak r=\mathfrak q\cap A\)。若 \(P\not\subseteq\mathfrak q\)，则 \(P_{\mathfrak q}=B_{\mathfrak q}\)。若 \(P\subseteq\mathfrak q\)，则
+	\[
+		B_{\mathfrak q}=A_{\mathfrak r},
+		\qquad P_{\mathfrak q}=\mathfrak pA_{\mathfrak r}.
+	\]
+	\cref{g5:thm:regular-localizations}说明 \(A_{\mathfrak r}\) 正则。又因 \(x\notin\mathfrak r\) 而 \(x\in\mathfrak m\)，有 \(\mathfrak r\subsetneq\mathfrak m\)。任何以 \(\mathfrak r\) 结束的严格素链都能再接上 \(\mathfrak m\)，故
+	\[
+		\dim A_{\mathfrak r}=\operatorname{ht}_A\mathfrak r\leq d-1.
+	\]
+	素理想 \(\mathfrak pA_{\mathfrak r}\) 的高度仍为一，同样因为其下方的素链全部保留。归纳假设于是说明它是非零主理想。由于 \(A_{\mathfrak r}\) 为整环，该理想作为模自由且秩为一。
+
+	综上，\(P\) 在 \(B\) 的每个素理想处都自由且秩为一。\(B\) Noether，故理想 \(P\) 有限呈示。由\cref{g5:thm:finite-projective-local}，\(P\) 有限投射，因而为可逆模。现在应用\cref{g5:prop:principal-open-line-trivial}，得到 \(P\cong B\)。这个同构将 \(1\) 送到 \(P\) 的一个整体生成元，所以 \(\mathfrak pA_x\) 为主理想。
+
+	最后，\cref{g5:lem:prime-element-descent}将这个主性拉回 \(A\)，得到 \(\mathfrak p\) 为主理想，归纳完成。
+\end{proof}
+
+这份维数归纳中的两个关键输入各有职责：正则局部化使各点降到较低维数，有限自由消解则将各点的一个生成元提升为主开集上的一个共同生成元。证明可对照\cite[第20节，定理20.3，第163页]{Matsumura1989}。
 
 \subsection{局部为主与全局平凡的区别}
 \label{g5:subsec:0905:05}
-待撰写
+
+设 \(R\) 为交换含幺环。若理想 \(I\subseteq R\) 在主开覆盖 \(D(f_i)\) 上分别写成 \(I_{f_i}=a_iR_{f_i}\)，且每个 \(a_i\) 都给出自由基，那么在交集上有
+\[
+	a_i=u_{ij}a_j,\qquad u_{ij}\in R_{f_if_j}^{\times}.
+\]
+这些单位满足 \(u_{ij}u_{jk}=u_{ik}\)。要得到整体基，必须能够通过分别乘以局部单位，使这些基在交集上相同。秩一局部自由性给出前一组关系，却未必给出这种调整。以下算例把这一区别直接写成理想等式。
+
+\begin{example}\label{g5:exm:invertible-nonprincipal-ideal}
+	取整环
+	\[
+		R=\mathbb Z[\sqrt{-5}],\qquad
+		I=(2,1+\sqrt{-5}).
+	\]
+	记 \(w=\sqrt{-5}\)。直接相乘得
+	\[
+		I^2=(4,2+2w,-4+2w)=(2).
+	\]
+	右向包含来自每个生成元都被 \(2\) 整除；反向包含来自
+	\((2+2w)-(-4+2w)-4=2\)。令分式理想 \(J=\tfrac12I\)，便有 \(IJ=R\)。
+
+	这说明 \(I\) 在每个素理想处都是秩一自由模。确实，写 \(1=\sum_i a_ib_i\)，其中 \(a_i\in I\)、\(b_i\in J\)。在任意局部环 \(R_{\mathfrak q}\) 中，至少一项 \(a_ib_i\) 为单位。对任意 \(z\in I_{\mathfrak q}\)，有
+	\[
+		\frac{z}{a_i}=\frac{zb_i}{a_ib_i}\in R_{\mathfrak q},
+	\]
+	因为 \(IJ=R\)。故 \(I_{\mathfrak q}=a_iR_{\mathfrak q}\)。\(R\) 是 \(\mathbb Z\) 上的有限型 Noether 环，\(I\) 有限呈示，因此由局部投射判据，它是可逆模。
+
+	但 \(I\) 不主。假设 \(I=(\alpha)\)，则 \(I^2=(2)\) 给出 \(\alpha^2=2u\)，其中 \(u\) 为单位。范数
+	\[
+		N(a+bw)=(a+bw)(a-bw)=a^2+5b^2
+	\]
+	具有乘法性，单位的范数为 \(1\)。所以 \(N(\alpha)^2=4\)，从而 \(N(\alpha)=2\)。然而整数方程 \(a^2+5b^2=2\) 无解：\(b\ne0\) 时左侧至少为 \(5\)，\(b=0\) 时 \(a^2\ne2\)。这给出矛盾。
+\end{example}
+
+在这个例子中，局部生成元都存在，可逆模却不平凡。正则局部环主开集上的结论额外使用了从底环延拓来的有限自由消解；\eqref{g5:eq:resolution-determinant-line}把可能非平凡的秩一对象写成自由模行列式线的交替张量积，才得到整体平凡性。
 
 \subsection{由高度一主性得到唯一分解}
 \label{g5:subsec:0905:06}
-待撰写
+
+现在将理想的主性转回元素的分解。需要分别处理存在性和唯一性：Noether 性阻止分解过程无限延续，素元性质则使两种有限分解可以逐项比较。
+
+\begin{theorem}\label{g5:thm:height-one-ufd}
+	设 \(A\) 为 Noether 整环。则 \(A\) 是阶乘整环，当且仅当每个高度一素理想都是主理想。
+\end{theorem}
+\begin{proof}
+	先证明每个非零非单位都可分解为不可约元。若存在不能这样分解的元素，在所有相应主理想中，由 Noether 上升链条件选择一个极大者 \((a)\)。\(a\) 不可能不可约，否则自身就是所需分解。因此 \(a=bc\)，其中 \(b,c\) 都是非单位，并且由于 \(a\ne0\)，两者都非零。
+
+	整环中有严格包含 \((a)\subsetneq(b)\)、\((a)\subsetneq(c)\)。例如若 \((a)=(b)\)，则 \(b=ad=bcd\)，约去 \(b\ne0\) 得 \(cd=1\)，与 \(c\) 非单位矛盾。极大性使 \(b,c\) 都可分解为不可约元，合起来又给出 \(a\) 的分解，矛盾。
+
+	现在假设所有高度一素理想主。由\cref{g5:lem:height-one-principal-reduction}，每个不可约元都是素元。若有两个分解
+	\[
+		u p_1\cdots p_r=v q_1\cdots q_s,
+	\]
+	其中 \(u,v\) 为单位、\(p_i,q_j\) 都不可约，则 \(p_1\) 整除某个 \(q_j\)。\(q_j\) 的不可约性使它与 \(p_1\) 相伴。调换次序并约去这一对因子，继续比较。若一侧先没有因子，另一侧的乘积必须为单位；乘积为单位使每个因子都是单位，故另一侧也没有剩余因子。因此 \(r=s\)，两组因子逐项相伴，证明唯一性。
+
+	反方向已经由\cref{g5:lem:height-one-principal-reduction}证明。
+\end{proof}
+
+\begin{theorem}\label{g5:thm:regular-local-ufd}
+	每个 Noether 正则局部环都是阶乘整环。
+\end{theorem}
+\begin{proof}
+	由\cref{g5:prop:regular-local-domain}，它是整环；由\cref{g5:thm:regular-local-height-one-principal}，其高度一素理想全部主。应用\cref{g5:thm:height-one-ufd}即得结论。
+\end{proof}
+
+阶乘性并不表示每个理想都主。例如，对域 \(k\)，环 \(A=k[x,y]_{(x,y)}\) 是二维正则局部环，所以是阶乘整环，但其极大理想 \(\mathfrak m=(x,y)A\) 需要两个生成元：\(\mathfrak m/\mathfrak m^2\) 的 \(k\) 维数为二，Nakayama 引理排除了单生成元的可能。这里主性控制的是高度一素理想，而这个极大理想的高度为二。对后续的除子问题，恰是高度一处的这一结论将不可约余维一对象转成局部方程。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

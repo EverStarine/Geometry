@@ -1,11 +1,11 @@
 % !TeX root = ../../Book4.tex
 % 纲要标题：### 32.1 整 Hodge 结构与极化
 % 纲要位置：几何学计划纲要.md，第 4822 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
-% * 整格、权和型分解
+% * 整 Hodge 结构的定义
 % * Hodge 滤过的等价表述
 % * 极化及双线性关系
 % * 纯结构与混合结构的区别
@@ -15,21 +15,240 @@
 \section{整 Hodge 结构与极化}
 \label{g4:sec:3201}
 
-待撰写
+第十七章已经把紧 Kähler 流形的复上同调分成不同的型，并在原始部分上建立了带正性的积分配对。现在考虑一个随参数变化的流形族：底空间的拓扑可以局部保持不变，而哪些类由全纯形式表示却会改变。因此需要把整数格、复子空间以及双线性型分别保存，才有可能说明“什么不变、什么在变”。
 
-\subsection{整格、权和型分解}
+\subsection{整 Hodge 结构的定义}
 \label{g4:subsec:3201:01}
-待撰写
+设 \(H_{\mathbb Z}\) 是有限秩自由交换群，记
+\[
+	H_{\mathbb Q}=H_{\mathbb Z}\otimes_{\mathbb Z}\mathbb Q,\qquad
+	H_{\mathbb R}=H_{\mathbb Z}\otimes_{\mathbb Z}\mathbb R,\qquad
+	H_{\mathbb C}=H_{\mathbb Z}\otimes_{\mathbb Z}\mathbb C.
+\]
+复共轭总是相对于这个实结构定义：若 \(e_j\) 是整基，则
+\(\overline{\sum z_je_j}=\sum\bar z_je_j\)。它不需要选择 Hermitian 度量。
+
+\begin{definition}\label{g4:def:3201:integral-hodge}
+	设 \(w\in\mathbb Z\)，\(H_{\mathbb Z}\) 为有限秩自由交换群。权为 \(w\) 的\term[zhengHodgejiegou]{整 Hodge 结构}[integral Hodge structure]是在 \(H_{\mathbb C}\) 上给定有限直和分解
+	\[
+		H_{\mathbb C}=\bigoplus_{p+q=w}H^{p,q},
+		\qquad \overline{H^{p,q}}=H^{q,p}.
+	\]
+	这里 \(p,q\) 为整数；\(H^{p,q}\) 称为型 \((p,q)\) 的子空间，\(w\) 称为权。将自由整格换成有限维有理或实向量空间，就分别得到有理或实 Hodge 结构。
+\end{definition}
+
+这恢复了\cref{g4:def:1706:polarized-hodge-structure}中的纯结构定义，并把整格放在首位。通常的紧 Kähler 上同调只出现 \(p,q\ge0\)，但对偶和次数平移会产生负指标，所以一般定义允许所有整数型。
+
+\begin{example}\label{g4:exm:3201:geometric-hodge}
+	设 \(X\) 为紧 Kähler 流形。取
+	\[
+		H_{\mathbb Z}=H^k(X,\mathbb Z)/\operatorname{Tor}H^k(X,\mathbb Z).
+	\]
+	\secref{g4:sec:1706}已由整数系数比较说明它是实上同调中的满格；\cref{g4:thm:1704:hodge-decomposition}给出权 \(k\) 的分解
+	\[
+		H_{\mathbb C}=H^k(X,\mathbb C)
+		=\bigoplus_{p+q=k}H^{p,q}(X).
+	\]
+	除去挠元是为了得到格，并非断言挠元没有拓扑意义。挠元在张量到 \(\mathbb C\) 时消失，因此仅凭这个型分解无法恢复它。
+\end{example}
+
+设 \(f:H_{\mathbb Z}\to H'_{\mathbb Z}\) 为同一权的整 Hodge 结构之间的群同态。若其复线性延拓满足 \(f(H^{p,q})\subseteq H'^{p,q}\)，则称 \(f\) 为 Hodge 结构的态射。底群相同不表示 Hodge 结构相同；整基的改变也只有在保持这些子空间时才给出这种结构的自同构。
+
+\ProseParagraphBreak
+
+几个基本运算可以直接从分解读出。权 \(w\) 与权 \(w'\) 的结构之张量积具有权 \(w+w'\)，型分量为
+\[
+	(H\otimes H')^{a,b}
+	=\bigoplus_{\substack{p+r=a\\q+s=b}}H^{p,q}\otimes H'^{r,s}.
+\]
+对偶 \(H^\vee=\operatorname{Hom}(H_{\mathbb Z},\mathbb Z)\) 的权为 \(-w\)，其型 \((-p,-q)\) 部分是只在 \(H^{p,q}\) 上可能非零的线性泛函。共轭分别交换两组指标，所以这些运算仍满足定义。
+
+\begin{definition}\label{g4:def:3201:tate}
+	对整数 \(m\)，以一个生成元 \(t_m\) 张成秩一自由格，并令其复化全部具有型 \((-m,-m)\)，所得权 \(-2m\) 的结构记为 \(\mathbb Z(m)\)，称为\term[tatejiegou]{Tate 结构}[Tate structure]\footnote{泰特（John Torrence Tate, Jr.，1925--2019），美国数学家，研究数论、类域论、椭圆曲线与算术几何。这里的纯结构用固定的双次数与整格记号组织权重平移，名称联系 Tate 的算术上同调与扭转记号。}。习惯用 \((2\pi\mathrm i)^m\) 记这个生成元；作为 Hodge 结构时，共轭仍指抽象实格的复化上的共轭。
+	对权 \(w\) 的结构 \(H\)，其\term[tateniuzhuan]{Tate 扭转}[Tate twist]定义为 \(H(m)=H\otimes\mathbb Z(m)\)，权为 \(w-2m\)，且
+	\[
+		H(m)^{p-m,q-m}=H^{p,q}\otimes\mathbb C t_m.
+	\]
+\end{definition}
+
+特别地，\(\mathbb Z(0)\) 的型为 \((0,0)\)，\(\mathbb Z(-1)\) 的型为 \((1,1)\)。若 \(H\) 来自次数为 \(k\) 的上同调，扭转改变的是型与权的记账方式，并不把底群改成另一个上同调次数。后面极限结构的不同权分量会出现这两种秩一模型。
 
 \subsection{Hodge 滤过的等价表述}
 \label{g4:subsec:3201:02}
-待撰写
+逐型分解同时涉及全纯对象与其共轭；在全纯参数族中，保存“全纯次数至少为 \(p\)”的全部分量更适合求导。给定权 \(w\) 的纯结构，定义\term[Hodgelvguo]{Hodge 滤过}[Hodge filtration]
+\begin{equation}\label{g4:eq:3201:hodge-filtration}
+	F^pH_{\mathbb C}=\bigoplus_{r\ge p}H^{r,w-r}.
+\end{equation}
+\symidx{\(F^\bullet H_{\mathbb C}\)：Hodge 滤过}
+它是递减的有限滤过：\(F^{p+1}\subseteq F^p\)，且充分小的 \(p\) 给出整个空间，充分大的 \(p\) 给出零。记
+\(\operatorname{Gr}_F^pH_{\mathbb C}=F^p/F^{p+1}\)。
+
+\begin{proposition}\label{g4:prop:3201:opposed-filtration}
+	设 \(H_{\mathbb R}\) 为有限维实向量空间，\(w\in\mathbb Z\)。权 \(w\) 的 Hodge 分解与满足
+	\begin{equation}\label{g4:eq:3201:opposed}
+		H_{\mathbb C}=F^p\oplus\overline{F^{w-p+1}}
+		\qquad(p\in\mathbb Z)
+	\end{equation}
+	的有限递减滤过一一对应。对应关系为式\eqref{g4:eq:3201:hodge-filtration}及
+	\begin{equation}\label{g4:eq:3201:recover-types}
+		H^{p,q}=F^p\cap\overline{F^q},\qquad p+q=w.
+	\end{equation}
+	在此对应下，\(H^{p,w-p}\to\operatorname{Gr}_F^pH_{\mathbb C}\) 是自然同构。
+\end{proposition}
+\begin{proof}
+	由一个分解出发，\(\overline{F^{w-p+1}}\) 恰为所有第一指标小于 \(p\) 的型分量之和，所以式\eqref{g4:eq:3201:opposed}成立；两个滤过相交时，只剩第一指标为 \(p\) 的分量。
+
+	反过来，设滤过满足所列直和。用指标 \(p+1\) 的等式分解一个 \(v\in F^p\)，可唯一写成
+	\[
+		v=a+b,\qquad a\in F^{p+1},\quad b\in\overline{F^{w-p}}.
+	\]
+	因 \(a,v\in F^p\)，还有 \(b\in F^p\)。因此
+	\[
+		F^p=F^{p+1}\oplus
+		\bigl(F^p\cap\overline{F^{w-p}}\bigr).
+	\]
+	从滤过的上端逐步展开，便得到
+	\(F^p=\bigoplus_{r\ge p}(F^r\cap\overline{F^{w-r}})\)；到下端时得到整个空间的直和。对交集取共轭即交换两个指标，故它是所需的 Hodge 分解。最后的商同构也由这个直和直接给出。
+\end{proof}
+
+式\eqref{g4:eq:3201:opposed}要求滤过与共轭滤过在所列位置互补。这是实条件，因而并非任意同维数的复旗标都能成为 Hodge 滤过。周期域要在旗标空间内再加上这个条件和极化正性。
+
+\begin{proposition}\label{g4:prop:3201:pure-strictness}
+	设 \(H,H'\) 为同一权 \(w\) 的有理 Hodge 结构，\(f:H_{\mathbb Q}\to H'_{\mathbb Q}\) 为有理线性映射。则 \(f\) 保持型分解，当且仅当 \(f(F^p)\subseteq F'^p\) 对所有 \(p\) 成立。此时还有
+	\[
+		f(F^p)=f(H_{\mathbb C})\cap F'^p.
+	\]
+\end{proposition}
+\begin{proof}
+	保持型分解显然保持各型的部分和。反之，\(f\) 在实数上定义，故与共轭交换；它既保持 \(F\) 又保持 \(\bar F\)，从式\eqref{g4:eq:3201:recover-types}得到保持每个型。
+
+	最后一个等式的正向包含直接成立。若 \(y=f(x)\in F'^p\)，将 \(x=\sum_r x^{r,w-r}\) 分型。因为不同型的像仍在不同型中，而 \(y\) 没有第一指标小于 \(p\) 的分量，所以
+	\(y=f(\sum_{r\ge p}x^{r,w-r})\in f(F^p)\)。这证明反向包含。
+\end{proof}
+
+最后一个等式称为态射对滤过的严格性。它保证同一权纯结构的核、像和余核在有理向量空间层面都有相容的型分解。整格层面还可能出现有限余核，例如乘以 \(2\) 的映射；这不由复子空间的计算消除。
 
 \subsection{极化及双线性关系}
 \label{g4:subsec:3201:03}
-待撰写
+Hodge 滤过只记录哪些子空间相交；极化还给出它们之间的正性关系。沿用第十七章的约定，次数符号已经吸收到双线性型中。
+
+\begin{definition}\label{g4:def:3201:polarization}
+	设 \(H_{\mathbb Z}\) 带权 \(w\) 的 Hodge 结构。一个极化是有理双线性型 \(Q\)（在 \(H_{\mathbb Q}\) 上定义），满足
+	\[
+		Q(v,u)=(-1)^wQ(u,v),\qquad
+		Q(H^{p,q},H^{r,s})=0\quad\text{若}\;(r,s)\ne(q,p),
+	\]
+	以及
+	\begin{equation}\label{g4:eq:3201:positivity}
+		\mathrm i^{p-q}Q(v,\bar v)>0
+		\qquad(0\ne v\in H^{p,q}).
+	\end{equation}
+	若 \(Q(H_{\mathbb Z},H_{\mathbb Z})\subseteq\mathbb Z\)，称为整极化；不要求配对矩阵的行列式为 \(\pm1\)。这里“整 Hodge 结构”和“带整极化”是两项不同的数据。
+\end{definition}
+
+本节使用 \(Q\) 记一般极化，而第十七章的 \(Q_k\) 是带固定阶乘的几何配对；取整时所需的正倍数仍按该章约定处理。正性本身已经蕴含非退化性。
+
+\begin{proposition}\label{g4:prop:3201:polarization-filtration}
+	设 \(H\) 为权 \(w\) 的纯 Hodge 结构，\(Q\) 为实定义的 \((-1)^w\)-对称双线性型。型正交条件等价于
+	\begin{equation}\label{g4:eq:3201:bilinear-filtration}
+		Q(F^p,F^{w-p+1})=0\qquad(p\in\mathbb Z).
+	\end{equation}
+	若再满足式\eqref{g4:eq:3201:positivity}，令 \(C|_{H^{p,q}}=\mathrm i^{p-q}\operatorname{id}\)，则
+	\[
+		h(u,v)=Q(Cu,\bar v)
+	\]
+	是第一变量复线性的正定 Hermitian 型，且 \(Q\) 非退化。
+\end{proposition}
+\begin{proof}
+	若有型正交性，两个可能非零配对的第一指标之和必须为 \(w\)。而 \(F^p\) 与 \(F^{w-p+1}\) 中第一指标之和至少为 \(w+1\)，故配对为零。
+
+	反之，取 \(u\in H^{a,w-a}\)、\(v\in H^{b,w-b}\)。若 \(a+b>w\)，则 \(u\in F^a\)、\(v\in F^{w-a+1}\)，配对为零。若 \(a+b<w\)，对 \(\bar u,\bar v\) 应用刚才的情形，再利用 \(Q\) 的实性，同样得到零。只剩 \(a+b=w\)，这正是允许的共轭型。
+
+	不同型对 \(h\) 正交。对同型 \(u,v\in H^{p,q}\)，有
+	\[
+		\overline{\mathrm i^{p-q}Q(v,\bar u)}
+		=\mathrm i^{q-p}Q(\bar v,u)
+		=(-1)^w\mathrm i^{q-p}Q(u,\bar v)
+		=\mathrm i^{p-q}Q(u,\bar v),
+	\]
+	最后使用 \(p-q\equiv w\pmod2\)。因此 \(h\) 为 Hermitian 型，且由每个型上的正性成为正定型。若非零 \(u\) 属于 \(Q\) 的根，取其一个非零型分量并与相应共轭分量配对，正性立即给出矛盾。
+\end{proof}
+
+\begin{example}\label{g4:exm:3201:elliptic-polarization}
+	取 \(H_{\mathbb Z}=\mathbb Z\alpha\oplus\mathbb Z\beta\)，令 \(Q(\alpha,\beta)=1\)、\(Q(\alpha,\alpha)=Q(\beta,\beta)=0\)。对 \(\tau\in\mathbb C\)，置
+	\[
+		H^{1,0}=\mathbb C(\alpha+\tau\beta),\qquad
+		H^{0,1}=\overline{H^{1,0}}.
+	\]
+	两个复直线互补当且仅当 \(\tau\notin\mathbb R\)，而
+	\[
+		\mathrm iQ(\alpha+\tau\beta,\alpha+\bar\tau\beta)
+		=2\operatorname{Im}\tau.
+	\]
+	所以给定 \(Q\) 的极化条件恰好选出上半平面。若
+	\(E_\tau=\mathbb C/(\mathbb Z+\tau\mathbb Z)\)、\(\operatorname{Im}\tau>0\)，在光滑环面坐标中写 \(z=x+\tau y\)，则
+	\[
+		\alpha=[\mathrm dx],\qquad \beta=[\mathrm dy],\qquad
+		[\mathrm dz]=\alpha+\tau\beta,\qquad
+		Q(u,v)=\int_{E_\tau}u\wedge v.
+	\]
+	这恰是椭圆曲线的整上同调及其杯积配对。只改变 \(\tau\)，格和 \(Q\) 均保持原样，而全纯直线改变。
+\end{example}
+
+高维几何中的极化还需要原始分解。若 \(X\) 为紧 Kähler \(n\) 维流形，\(0\le k\le n\)，且 Kähler 类 \(\ell\) 来自整数上同调，则\cref{g4:prop:1706:rational-polarization}已经证明：在原始格上，
+\begin{equation}\label{g4:eq:3201:primitive-polarization}
+	Q(a,b)=(-1)^{k(k-1)/2}
+	\langle a\smile b\smile\ell^{\,n-k},[X]\rangle
+\end{equation}
+是整极化。饱和原始格的定义是整数自由部分与有理核
+\(\ker(\ell^{n-k+1}\smile-)\) 相交。由\cref{g4:prop:1706:lefschetz-orthogonal}，若要在整个 \(H^k\) 上使用配对，须对第 \(j\) 个 Lefschetz 分量改变符号 \((-1)^j\)，然后清除有理分解产生的分母。对一个仅为实数的 Kähler 类，原始空间和配对未必在 \(\mathbb Q\) 上定义。因而紧 Kähler 上同调有实的正性，与一个给定整格具有有理极化，不能直接混为同一结论。
+
+\ProseParagraphBreak
+
+例如在射影平面上，超平面类 \(h\) 具有型 \((1,1)\)，并满足 \(\int h^2=1\)。若把式\eqref{g4:eq:3201:primitive-polarization}在 \(k=2\) 时的负号原样用于整个 \(H^2\)，便得到 \(Q(h,h)=-1\)，违反正性。这里 \(h\) 属于 \(L H^0\)，不是原始部分；该分量须再改变一次符号，才得到极化。这说明修正来自分解本身，而不是可以任意删掉的归一化习惯。
 
 \subsection{纯结构与混合结构的区别}
 \label{g4:subsec:3201:04}
-待撰写
+纯结构要求整个空间只有一个权。退化时，某些圈缩小，另一些周期产生对数项；即使所有光滑纤维的上同调次数相同，极限中不同部分也可能需要不同的权。为保存这些部分之间尚未分裂的关系，先用递增滤过记录权，再只要求每个商空间是纯结构。
+
+\begin{definition}\label{g4:def:3201:mixed-hodge}
+	一个\term[hunheHodgejiegou]{混合 Hodge 结构}[mixed Hodge structure]由有限维有理向量空间 \(H_{\mathbb Q}\)、其上的有限递增滤过 \(W_\bullet\)，以及 \(H_{\mathbb C}\) 上的有限递减滤过 \(F^\bullet\) 组成，并要求每个
+	\[
+		\operatorname{Gr}_k^WH_{\mathbb Q}=W_kH_{\mathbb Q}/W_{k-1}H_{\mathbb Q}
+	\]
+	在诱导滤过
+	\[
+		F^p\operatorname{Gr}_k^WH_{\mathbb C}
+		=\frac{(F^p\cap W_kH_{\mathbb C})+W_{k-1}H_{\mathbb C}}
+		{W_{k-1}H_{\mathbb C}}
+	\]
+	下为权 \(k\) 的纯 Hodge 结构。\(W\) 称为\term[quanlvguo]{权滤过}[weight filtration]。若另给定满格 \(H_{\mathbb Z}\subset H_{\mathbb Q}\)，得到本章所用的整混合结构。
+	\symidx{\(W_\bullet H_{\mathbb Q}\)：混合 Hodge 结构的权滤过}
+\end{definition}
+
+有限递增在这里指充分小的 \(k\) 给零、充分大的 \(k\) 给整个空间。权 \(w\) 的纯结构是其特例：取 \(W_{w-1}=0\)、\(W_w=H\)。一般情形要求的是每个分次商与其共轭满足式\eqref{g4:eq:3201:opposed}，并不要求整个 \(F^\bullet H_{\mathbb C}\) 对某个统一的权满足这个条件。
+
+\begin{example}\label{g4:exm:3201:mixed-extension}
+	取 \(H_{\mathbb Z}=\mathbb Za\oplus\mathbb Zb\)，令
+	\[
+		W_k=\begin{cases}
+			0,&k<0,\\
+			\mathbb Qa,&k=0,1,\\
+			H_{\mathbb Q},&k\ge2,
+		\end{cases}
+		\qquad
+		F^p=\begin{cases}
+			H_{\mathbb C},&p\le0,\\
+			\mathbb C(b+za),&p=1,\\
+			0,&p\ge2,
+		\end{cases}
+	\]
+	其中 \(z\in\mathbb C\) 任意。则 \(\operatorname{Gr}_0^W=\mathbb Qa\) 的型为 \((0,0)\)，因为 \(F^1\cap\mathbb Ca=0\)；\(\operatorname{Gr}_2^W\) 由 \(b\) 的像生成，诱导的 \(F^1\) 为整个复化，\(F^2=0\)，故其型为 \((1,1)\)。其余分次商为零。因此这些数据总是混合 Hodge 结构，两个非零分次商分别同构于 \(\mathbb Q(0)\) 与 \(\mathbb Q(-1)\)。
+
+	不过，它未必是两者的直和。一个与给定包含及商映射相容的有理分裂，必须把 \(b\) 的商类提升为 \(b+ra\)，其中 \(r\in\mathbb Q\)。要保持 \(F^1\)，该向量必须张成 \(\mathbb C(b+za)\)，比较 \(b\) 的系数可知 \(r=z\)。所以这种有理分裂存在当且仅当 \(z\in\mathbb Q\)；整分裂则要求 \(z\in\mathbb Z\)。同理，实分裂要求 \(z\in\mathbb R\)。
+
+	更一般地，两个参数 \(z,z'\) 给出在 \(a\) 和 \(b\) 的商类上均为恒等的整同构，当且仅当 \(z'-z\in\mathbb Z\)：这样的同构只能形如 \(a\mapsto a\)、\(b\mapsto b+ma\)，而保持 \(F^1\) 正好要求 \(z'=z+m\)。
+\end{example}
+
+这个例子中，所有分次商及其型均未改变，参数却保留在它们之间的扩张中。因此，列出各权的 Hodge 数还不足以确定混合结构。后面的结点椭圆曲线会给出具有权 \(0\) 与 \(2\) 的具体极限；权滤过来自单值的对数，极限 Hodge 滤过则还需要周期的渐近信息。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

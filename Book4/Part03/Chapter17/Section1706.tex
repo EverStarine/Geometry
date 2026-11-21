@@ -1,7 +1,7 @@
 % !TeX root = ../../Book4.tex
 % 纲要标题：### 17.6 Hodge–Riemann 双线性关系
 % 纲要位置：几何学计划纲要.md，第 4169 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
@@ -9,7 +9,7 @@
 % * Hodge 星的符号
 % * 正定性和非退化性
 % * 极化及整格
-% * 紧性或 Kähler 条件失败的模型
+% * 双线性关系的假设与反例
 % 
 % ---
 % 
@@ -18,25 +18,232 @@
 \section{Hodge–Riemann 双线性关系}
 \label{g4:sec:1706}
 
-待撰写
+Hard Lefschetz 定理说明外乘 Kähler 类给出同构，却还没有告诉我们由积分形成的双线性型具有怎样的符号。Hodge--Riemann 关系把两种结构接起来：先把上同调类取成原始调和代表，再用 Weil 星公式把楔积积分改写为平方范数。这样，原本可能正负不定的相交数在每个原始型分量上都有确定的相位与正性。
 
 \subsection{原始型分量的配对}
 \label{g4:subsec:1706:01}
-待撰写
+本节固定紧 Kähler 流形 \((X,\omega)\)，复维数为 \(n\)。对于 \(0\le k\le n\)，在实上同调上定义双线性型，并复线性延拓为
+\begin{equation}\label{g4:eq:1706:Q-pairing}
+	Q_k(a,b)=(-1)^{k(k-1)/2}
+	\int_X\alpha\wedge\beta\wedge\frac{\omega^{n-k}}{(n-k)!},
+	\qquad a=[\alpha],\quad b=[\beta].
+\end{equation}
+这里 \(\alpha,\beta\) 是任意闭代表。若把 \(\alpha\) 改为 \(\alpha+\mathrm d\eta\)，积分的差为一个全微分的积分，因为 \(\beta,\omega\) 都闭；紧无边界条件和 Stokes 公式使其为零。改变 \(\beta\) 同理。所以 \(Q_k\) 确实只依赖上同调类和 Kähler 类。
+
+\begin{proposition}\label{g4:prop:1706:bilinear-types}
+	上述配对满足
+	\[
+		Q_k(b,a)=(-1)^kQ_k(a,b),\qquad
+		Q_k(\bar a,\bar b)=\overline{Q_k(a,b)}.
+	\]
+	若 \(a\in H^{p,q}(X)\)、\(b\in H^{r,s}(X)\)，其中 \(p+q=r+s=k\)，则
+	\[
+		Q_k(a,b)=0\qquad\text{除非}\;(r,s)=(q,p).
+	\]
+	这些性质也成立于原始上同调的相应子空间。
+\end{proposition}
+\begin{proof}
+	交换两个 \(k\) 次形式给出符号 \((-1)^{k^2}=(-1)^k\)，而 \(\omega\) 实，所以前两式成立。由\cref{g4:thm:1704:hodge-decomposition}，各型的类可取闭的纯型调和代表。积分中的形式具有型
+	\((p+r+n-k,q+s+n-k)\)。它要成为非零的顶次形式，必须为 \((n,n)\)，即 \(p+r=q+s=k\)。结合 \(p+q=k\) 可得 \(r=q,s=p\)。原始空间由这些型的直和组成，故限制后仍成立。
+\end{proof}
+
+因此 \(Q_k\) 不是 Hermitian 内积：当 \(k\) 为奇数时，它甚至是反对称的。正性需要先对第二变量取共轭，再按型乘上一个相位。这个相位正是 Weil 算子 \(C\) 在 \((p,q)\) 型上的特征值 \(\mathrm i^{p-q}\)。
 
 \subsection{Hodge 星的符号}
 \label{g4:subsec:1706:02}
-待撰写
+若 \(a\in P^{p,q}(X)\)，\cref{g4:prop:1705:primitive-cohomology}保证其调和代表 \(\alpha\) 逐点原始。令 \(k=p+q\)，对 \(\bar\alpha\) 使用\cref{g4:thm:1702:weil-star}，得到
+\[
+	*\bar\alpha
+	=(-1)^{k(k+1)/2}\mathrm i^{q-p}
+	\frac{\omega^{n-k}}{(n-k)!}\wedge\bar\alpha.
+\]
+由于 \(p-q\equiv k\pmod2\)，系数又等于
+\((-1)^{k(k-1)/2}\mathrm i^{p-q}\)。所以
+\begin{equation}\label{g4:eq:1706:HR-norm}
+	\mathrm i^{p-q}Q_k(a,\bar a)
+	=\int_X\alpha\wedge*\bar\alpha
+	=\|\alpha\|_{L^2}^2.
+\end{equation}
+这一步同时确定了符号和阶乘：\(Q_k\) 中的 \((-1)^{k(k-1)/2}\) 与星公式中的 \((-1)^{k(k+1)/2}\) 相差 \((-1)^k\)，恰由共轭型的相位补偿。
+
+\ProseParagraphBreak
+
+在 \(k=1\)、型 \((1,0)\) 时，正性写成 \(\mathrm i\int\alpha\wedge\bar\alpha\wedge\omega^{n-1}/(n-1)!>0\)。在 \(k=2\)、型 \((1,1)\) 时，它变成 \(-\int\alpha\wedge\bar\alpha\wedge\omega^{n-2}/(n-2)!>0\)；对型 \((2,0)\)，还要再乘 \(\mathrm i^2=-1\)，故积分本身反而为正。这三个低次情形能区分“按型的正性”与未经相位调整的积分正性。
 
 \subsection{正定性和非退化性}
 \label{g4:subsec:1706:03}
-待撰写
+将型正交与范数公式合在一起，便得到\term[HodgeRiemannshuangxianxing]{Hodge--Riemann 双线性关系}[Hodge--Riemann bilinear relations]。
+
+\begin{theorem}[Hodge--Riemann 双线性关系]\label{g4:thm:1706:hodge-riemann}
+	设 \((X,\omega)\) 为紧复 \(n\) 维 Kähler 流形，\(0\le k\le n\)。配对 \(Q_k\) 在原始上同调上满足型的正交关系
+	\[
+		Q_k(P^{p,q},P^{r,s})=0
+		\qquad\text{若}\;(r,s)\ne(q,p),
+	\]
+	且对每个非零 \(a\in P^{p,q}(X)\) 有
+	\begin{equation}\label{g4:eq:1706:HR-positive}
+		\mathrm i^{p-q}Q_k(a,\bar a)>0.
+	\end{equation}
+	更一般地，\(P^k(X)\) 上的型
+	\[
+		\mathscr H_k(a,b)=Q_k(Ca,\bar b)
+	\]
+	是正定 Hermitian 内积，其中第一变量线性。\(Q_k\) 在 \(P^k(X)\) 上非退化，并把 \(P^{p,q}\) 与 \(P^{q,p}\) 配成非退化双线性对。
+\end{theorem}
+\begin{proof}
+	型正交关系已证。若 \(a\) 非零，其唯一调和代表 \(\alpha\) 不为零，故\eqref{g4:eq:1706:HR-norm}的右侧严格为正，得到正性。
+
+	若 \(a,b\in P^{p,q}\)，取原始调和代表 \(\alpha,\beta\)，同一个星公式直接给出
+	\[
+		\mathrm i^{p-q}Q_k(a,\bar b)
+		=\int_X\alpha\wedge*\bar\beta
+		=(\alpha,\beta)_{L^2}.
+	\]
+	不同型在左侧由型正交关系相互正交，在右侧也由外代数的 Hermitian 内积相互正交。因此对任意原始类的型分解求和，\(\mathscr H_k\) 正好等于调和代表的 \(L^2\) 内积，故为正定 Hermitian 型。若 \(Q_k(a,b)=0\) 对所有 \(b\in P^k\) 成立，则其非退化性可由型逐项看出：非零的 \(a^{p,q}\) 与 \(\overline{a^{p,q}}\) 的配对非零，而其余型不给这个配对贡献。于是只能 \(a=0\)。同一论证限制到一对共轭型即得最后一项。
+\end{proof}
+
+这种证明把一般次数的双线性关系完全归结于已证的 Weil 星公式。经典叙述及曲面上的相交形式计算可对照\cite[第0章第7节，第123--126页]{GriffithsHarris1994}。
+
+\begin{proposition}\label{g4:prop:1706:lefschetz-orthogonal}
+	设 \(0\le k\le n\)。\(H^k(X,\mathbb C)\) 的 Lefschetz 分解各项对 \(Q_k\) 两两正交。若 \(s=k-2j\)、\(a,b\in P^s(X)\)，则
+	\begin{equation}\label{g4:eq:1706:lefschetz-sign}
+		Q_k(L^ja,L^jb)
+		=(-1)^j\frac{(n-s)!}{(n-k)!}\,Q_s(a,b).
+	\end{equation}
+	特别地，\(Q_k\) 在整个 \(H^k(X,\mathbb C)\) 上非退化。
+\end{proposition}
+\begin{proof}
+	设 \(a\in P^{k-2j}\)、\(b\in P^{k-2l}\)，且 \(j<l\)。配对的被积式含有 \(a\wedge\omega^{n-k+j+l}\)。因
+	\[
+		n-k+j+l\ge n-k+2j+1=n-(k-2j)+1,
+	\]
+	这在上同调中为零，正是 \(a\) 的原始性。因此不同项正交。
+
+	同一项上的总 \(\omega\) 次数为 \(n-k+2j=n-s\)，两个定义的分母之比为 \((n-s)!/(n-k)!\)。符号之比由
+	\[
+		\frac{k(k-1)-s(s-1)}2=j(2k-2j-1)\equiv j\pmod2
+	\]
+	给出，得到\eqref{g4:eq:1706:lefschetz-sign}。每个原始部分的 \(Q_s\) 非退化，所乘常数非零，而 \(L^j\) 在该原始部分上单射，所以每个直和项上的限制非退化，整个正交直和亦然。
+\end{proof}
+
+\begin{corollary}[曲面的 Hodge 指数定理]\label{g4:cor:1706:hodge-index}
+	设 \(X\) 为连通紧 Kähler 曲面。实空间
+	\(H^{1,1}(X,\mathbb R)=H^{1,1}(X)\cap H^2(X,\mathbb R)\)
+	上的相交型 \(I(a,b)=\int_Xa\wedge b\) 的符号为 \((1,h^{1,1}-1)\)：\(\mathbb R[\omega]\) 为正方向，其正交补为负定。整个 \(H^2(X,\mathbb R)\) 上的符号为
+	\[
+		(1+2h^{2,0},\ h^{1,1}-1).
+	\]
+\end{corollary}
+\begin{proof}
+	连通性使 \(H^0(X,\mathbb R)=\mathbb R\)，故 Lefschetz 分解给出
+	\(H^{1,1}(X,\mathbb R)=\mathbb R[\omega]\oplus P^{1,1}(X,\mathbb R)\)。两项对 \(I\) 正交；第一项上 \(\int_X\omega^2>0\)，第二项上 \(I=-Q_2\) 负定。共轭给出实 \((1,1)\) 空间的实维数为 \(h^{1,1}\)，得到第一项结论。
+
+	\(H^{2,0}\) 与 \(H^{0,2}\) 全部原始，因为再乘 \(\omega\) 后超出曲面的型范围。若 \(0\ne a\in H^{2,0}\)，Hodge--Riemann 正性给出 \(I(a,\bar a)>0\)。相应实空间中的向量唯一写成 \(a+\bar a\)，且
+	\(I(a+\bar a,a+\bar a)=2I(a,\bar a)>0\)，因为 \(I(a,a)=I(\bar a,\bar a)=0\)。这一实空间维数为 \(2h^{2,0}\)，并与 \(H^{1,1}(X,\mathbb R)\) 正交，得到总符号。
+\end{proof}
 
 \subsection{极化及整格}
 \label{g4:subsec:1706:04}
-待撰写
+正定 Hermitian 型使用了共轭和按型乘相位；其背后的 \(Q_k\) 却来自实的杯积。在 Kähler 类有理时，它还能保存上同调的有理结构。这是把双线性关系组织成“极化”语言的原因。
 
-\subsection{紧性或 Kähler 条件失败的模型}
+\begin{definition}\label{g4:def:1706:polarized-hodge-structure}
+	设 \(H_{\mathbb Q}\) 为有限维有理向量空间。一个权为 \(k\) 的\term[chunHodgejiegou]{纯 Hodge 结构}[pure Hodge structure]是分解
+	\[
+		H_{\mathbb C}=H_{\mathbb Q}\otimes_{\mathbb Q}\mathbb C
+		=\bigoplus_{p+q=k}H^{p,q},
+		\qquad\overline{H^{p,q}}=H^{q,p},
+	\]
+	其中共轭相对于 \(H_{\mathbb R}\)。本书约定\term[Hodgejiegoudejihua]{Hodge 结构的极化}[polarization of a Hodge structure]为一个有理双线性型 \(S\)，满足：\(S\) 为 \((-1)^k\)-对称，非共轭型之间的配对为零，并且
+	\[
+		\mathrm i^{p-q}S(v,\bar v)>0
+		\qquad(0\ne v\in H^{p,q}).
+	\]
+	若给定满格 \(H_{\mathbb Z}\subset H_{\mathbb Q}\)，称其为整 Hodge 结构；当 \(S\) 在此格上取整数值时，称 \(S\) 为整极化。这里不要求整配对幺模。
+\end{definition}
+
+上述定义已将次数符号吸收入 \(S\)，与\eqref{g4:eq:1706:Q-pairing}的约定一致。正性和型正交自动保证 \(S\) 非退化；证明正如\cref{g4:thm:1706:hodge-riemann}的末段。
+
+\ProseParagraphBreak
+
+紧光滑流形的整数同调有限生成，这是第二卷引理6.5.1的结论。结合该卷定理4.2.3的上同调万有系数列，可知
+\[
+	H^k(X,\mathbb Z)_{\mathrm{free}}
+	\coloneqq H^k(X,\mathbb Z)/\operatorname{Tor}H^k(X,\mathbb Z)
+\]
+经系数映射嵌入 \(H^k(X,\mathbb R)\)，成为一个满格。具体说，整数系数列中的 \(\operatorname{Ext}^1\) 项为有限挠群，\(\operatorname{Hom}(H_k,\mathbb Z)\) 为自由群；实系数列的 \(\operatorname{Ext}^1\) 项为零，右端是 \(\operatorname{Hom}(H_k,\mathbb R)\)。自然的系数映射把前者的自由部分送为后者中的整数格，实线性扩张为同构。de Rham 的积分比较及其乘法相容性，即第二卷定理7.3.11、命题7.3.12，将这些结构识别到本章的微分形式上同调中。
+
+\begin{proposition}\label{g4:prop:1706:rational-polarization}
+	设 \((X,\omega)\) 为紧复 \(n\) 维 Kähler 流形，\(0\le k\le n\)。
+	若 \([\omega]\in H^2(X,\mathbb Q)\)，则
+	\[
+		P^k_{\mathbb Q}
+		=\ker\bigl([\omega]^{n-k+1}\smile-:
+		H^k(X,\mathbb Q)\to H^{2n-k+2}(X,\mathbb Q)\bigr)
+	\]
+	与 \(P^{p,q}(X)\) 组成权为 \(k\) 的纯 Hodge 结构，\(Q_k\) 是其有理极化。
+	若 \([\omega]\) 来自整数类，则在满格
+	\[
+		P^k_{\mathbb Z}=P^k_{\mathbb R}\cap H^k(X,\mathbb Z)_{\mathrm{free}}
+	\]
+	上，双线性型
+	\begin{equation}\label{g4:eq:1706:integral-polarization}
+		S_k(a,b)=(n-k)!Q_k(a,b)
+		=(-1)^{k(k-1)/2}
+		\langle a\smile b\smile[\omega]^{n-k},[X]\rangle
+	\end{equation}
+	为整极化。
+\end{proposition}
+\begin{proof}
+	有理线性映射的核经扩张系数仍为对应实、复映射的核，所以 \(P^k_{\mathbb Q}\otimes\mathbb C=P^k(X)\)。原始分解与型相容，且 \([\omega]\) 实，故其型分解满足共轭关系。杯积与基本类的评价为有理数，\(1/(n-k)!\) 也是有理数，故 \(Q_k\) 在有理空间上有理；对称性、型正交与正性都已由双线性关系证明。
+
+	整数情形中，\(P^k_{\mathbb Z}\) 是整数自由群到另一个整数自由群的杯积映射之核；这里把目标的挠群也除去。因此它是饱和子群：若非零整数 \(m\) 满足 \(ma\) 落在核中，则目标无挠迫使 \(a\) 也在核中。其秩等于有理核的维数，所以是 \(P^k_{\mathbb Q}\) 的满格。
+
+	取 \(a,b,[\omega]\) 的整数提升作杯积，并在整数基本类上评价，结果为整数。改变一个提升的挠部分只改变顶次的挠类，而整数评价会杀掉挠元，故定义与提升无关。乘法的 de Rham 比较使此评价等于所列积分。\(S_k\) 是 \(Q_k\) 的正整数倍，因而保留极化的全部正性条件。
+\end{proof}
+
+若 \([\omega]\) 仅为有理类，对格上配对矩阵清除有限个分母，也能得到整极化。对任意实 Kähler 类，前面的实原始空间与正性仍成立，但原始子空间及积分配对未必在有理数上定义，不能自动称为给定整数格的极化。例如在 \(\mathbb P^1\) 上把 Kähler 形式缩放到总面积 \(\sqrt2\)，便有 \(Q_0(1,1)=\sqrt2\)，这不是有理配对。
+
+\ProseParagraphBreak
+
+还应区分原始部分与整个 \(H^k\)。由\eqref{g4:eq:1706:lefschetz-sign}，在第 \(j\) 个 Lefschetz 分量上，原来的 \(Q_k\) 多出符号 \((-1)^j\)。当 \([\omega]\) 有理时，分解本身有理；将第 \(j\) 个正交块上的 \(Q_k\) 改乘 \((-1)^j\)，得到的有理双线性型才在整个 \(H^k\) 上满足上述极化正性。其正性来自 \(Q_{k-2j}\)，因为外乘 \(\omega^j\) 同时增加 \(p,q\)，不改变 \(p-q\)。对 \(n<k\le2n\)，再通过有理同构 \(L^{k-n}:H^{2n-k}\to H^k\) 传递低次的配对；型差和次数奇偶性均不变，因此所得配对仍为权 \(k\) 的极化。有限维时清除分母即可使其在整数格上取整。
+
+\ProseParagraphBreak
+
+极化的整数性与整配对是否幺模是两项不同性质。例如上一节 \(\mathbb P^1\) 上的整数 Kähler 类 \(2u\) 给出 \(S_0(1,1)=2\)，是整极化而非幺模配对。挠上同调在实、复化时消失，本节的正性并不给挠群定义额外的内积。
+
+\subsection{双线性关系的假设与反例}
 \label{g4:subsec:1706:05}
-待撰写
+这些结论使用了三种不同条件：原始性控制星公式中的符号，Kähler 条件使升降算子保持调和代表，紧性提供通常上同调的调和实现与积分配对。下面分别检验它们。
+
+\begin{example}\label{g4:exm:1706:nonprimitive-sign}
+	在任意紧 Kähler 曲面上，取 \(a=[\omega]\in H^{1,1}\)，则
+	\[
+		\mathrm i^{1-1}Q_2(a,a)=-\int_X\omega^2<0.
+	\]
+	这不违反双线性关系，因为 \(a\) 不原始：其调和代表满足 \(\Lambda\omega=2\)。在同一空间中，非零原始实 \((1,1)\) 类的 \(Q_2\) 却严格为正。原始限制使这两个相反符号分处不同的直和项。
+\end{example}
+
+\begin{example}\label{g4:exm:1706:noncompact-failure}
+	\(\mathbb C^n\)（\(n\ge1\)）配标准 Euclid 度量是 Kähler 流形，而且
+	\[
+		\omega=\sum_a\mathrm dx_a\wedge\mathrm dy_a
+		=\mathrm d\left(\frac12\sum_a(x_a\,\mathrm dy_a-y_a\,\mathrm dx_a)\right).
+	\]
+	它可缩，所以通常上同调满足 \(H^0(\mathbb C^n,\mathbb R)=\mathbb R\)、\(H^{2n}(\mathbb C^n,\mathbb R)=0\)。因而 \(L^n:H^0\to H^{2n}\) 为零，不是同构。逐点的 Lefschetz 分解、Weil 星公式和局部 Kähler 恒等式仍然成立；失效的是把它们通过紧流形的调和代表定理传到通常上同调这一步。这里 \(\int_{\mathbb C^n}\omega^n\) 也不收敛，不能照搬 \(Q_0\) 的积分定义。紧支上同调和带适当条件的 \(L^2\) 理论需要各自的支集、完备性与定义域设置。
+\end{example}
+
+\begin{example}\label{g4:exm:1706:hopf-obstruction}
+	\cref{g4:prop:1504:hopf-quotient,g4:prop:1504:hopf-cohomology}给出的标量 Hopf 曲面是紧复曲面，微分同胚于 \(S^3\times S^1\)，满足 \(b_1=1\)、\(H^2(X,\mathbb R)=0\)。它不存在 Kähler 度量。除了第15章使用的二次上同调障碍，现在还可从双线性关系看出：若它是 Kähler，则 \(P^1=H^1\)，\(Q_1\) 将是一个实非退化反对称型。但奇数阶反对称矩阵 \(A\) 满足
+	\[
+		\det A=\det A^{\mathsf T}=\det(-A)=-\det A,
+	\]
+	故行列式为零，与 \(b_1=1\) 矛盾。这个论证同时说明，任意紧 Kähler 流形的第一 Betti 数必为偶数。
+
+	Hopf 曲面可以具有 Hermitian 度量，故每个切空间仍有本节以前的 Lefschetz 线性代数；但其基本二形式不可能闭。此时
+	\[
+		\mathrm d(L\alpha)-L(\mathrm d\alpha)
+		=\mathrm d\omega\wedge\alpha,
+	\]
+	外乘 \(\omega\) 甚至不再给出 de Rham 复形的链映射。局部 Hermitian 正性本身因而不足以产生本章的上同调配对与 Hard Lefschetz 同构。
+\end{example}
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

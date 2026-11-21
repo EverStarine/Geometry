@@ -1,7 +1,7 @@
 % !TeX root = ../../Book4.tex
 % 纲要标题：### 28.1 全实边界的分析
 % 纲要位置：几何学计划纲要.md，第 4656 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
@@ -15,21 +15,272 @@
 \section{全实边界的分析}
 \label{g4:sec:2801}
 
-待撰写
+两条 Lagrange 子流形的交点可以看成一条常路径。把圆柱的时间圆周换成区间，并让区间两端分别落在两条子流形上，Floer 方程便把这些交点连成条带。边界条件改变了线性算子的定义域，也允许能量在边界集中成圆盘。本节先确定条带的作用、渐近与指数，再证明边界处所需的局部估计；这些估计在下一节的精确模型中同时用于紧性和粘合。
 
 \subsection{条带方程及交点渐近}
 \label{g4:subsec:2801:01}
-待撰写
+设 \((M^{2n},\omega)\) 为辛流形，\(L_0,L_1\subset M\) 为光滑嵌入 Lagrange 子流形。给定光滑 Hamilton 函数族 \(H_t\) 和相容概复结构族 \(J_t\)，其中 \(0\le t\le1\)。沿用 \(\iota_{X_{H_t}}\omega=\mathrm dH_t\) 的约定，考虑
+\begin{equation}\label{g4:eq:2801:strip-equation}
+	\partial_su+J_t(u)(\partial_tu-X_{H_t}(u))=0,
+	\qquad u(s,0)\in L_0,\quad u(s,1)\in L_1.
+\end{equation}
+这里 \(s\in\mathbb R\)，能量定义为
+\[
+	E(u)=\int_{\mathbb R\times[0,1]}|\partial_su|_{g_t}^2\,\mathrm ds\,\mathrm dt,
+	\qquad g_t=\omega(\,\cdot\,,J_t\,\cdot\,).
+\]
+当 \(H=0\) 时，方程就是带 Lagrange 边界的伪全纯条带方程，而且 \(E(u)=\int u^*\omega\)。由于 \(\omega\) 在 \(\mathrm TL_i\) 上为零、\(\omega(v,J_tv)>0\)，每个 \(\mathrm TL_i\) 都是全实子空间；\secref{g4:sec:2204}的边界椭圆理论因而适用。
+
+\ProseParagraphBreak
+
+方程中与 \(s\) 无关的解是满足
+\[
+	\dot x(t)=X_{H_t}(x(t)),\qquad x(0)\in L_0,\quad x(1)\in L_1
+\]
+的 \term[Hamiltonxian]{Hamilton 弦}[Hamiltonian chord]。当 Hamilton 流在所考察区域存在至时刻 \(1\) 时，弦对应于 \(\phi_H^1(L_0)\cap L_1\)。若
+\begin{equation}\label{g4:eq:2801:nondegenerate-chord}
+	\mathrm d\phi_H^1(\mathrm T_{x(0)}L_0)
+	\cap\mathrm T_{x(1)}L_1=0,
+\end{equation}
+则称该弦非退化。对 \(H=0\)，这正是交点横截。
+
+\begin{proposition}\label{g4:prop:2801:interval-spectrum}
+	设 \(x\) 为光滑辛流形中满足\eqref{g4:eq:2801:nondegenerate-chord}的 Hamilton 弦，\(J_t\) 相容，并取任一无挠联络 \(\nabla\)。算子
+	\[
+		A_x\xi=J_t(x)(\nabla_t\xi-\nabla_\xi X_{H_t}),
+		\qquad \xi(0)\in\mathrm T_{x(0)}L_0,\quad
+		\xi(1)\in\mathrm T_{x(1)}L_1
+	\]
+	在实 \(L^2([0,1],x^*\mathrm TM)\) 中，以满足所示端点条件的 \(W^{1,2}\) 截面为定义域，是自伴算子。其谱离散、实且避开零；若
+	\(\gamma_x=\min|\operatorname{spec}A_x|\)，则
+	\begin{equation}\label{g4:eq:2801:interval-gap}
+		\gamma_x>0,\qquad
+		\|\xi\|_{W^{1,2}}\le C_x\|A_x\xi\|_2,
+		\qquad \|A_x\xi\|_2\ge\gamma_x\|\xi\|_2.
+	\end{equation}
+\end{proposition}
+\begin{proof}
+	在酉标架中写成 \(A_x=J_0\partial_t+S(t)\)。它是下一小节局部作用的 Hessian，因此 \(S\) 对称；也可直接对一阶变分求导得到这一点。分部积分产生的边界项为 \([\omega(\xi,\eta)]_0^1\)，在 Lagrange 端点条件下为零。若 \(\eta\) 属于伴随的定义域，则分布方程先给出 \(\eta\in W^{1,2}\)；再让 \(\xi\) 的两个端点分别遍历对应 Lagrange 子空间，边界项消失迫使 \(\eta\) 满足同样的端点条件。这里用了 Lagrange 子空间等于其辛正交补。故伴随定义域与原定义域相同。
+
+	一阶方程给出 \(\|\xi\|_{W^{1,2}}\le C(\|A_x\xi\|_2+\|\xi\|_2)\)。区间上的紧嵌入 \(W^{1,2}\hookrightarrow L^2\) 使预解算子紧，\cref{g4:prop:2502:asymptotic-spectrum}中对 \((A_x^2+I)^{-1}\) 的谱分解证明遂逐字适用。最后，\(A_x\xi=0\) 的解为 \(\xi(t)=\mathrm d\phi_H^t\xi(0)\)；端点非退化性使此解只能为零。离散谱与一阶估计给出\eqref{g4:eq:2801:interval-gap}。
+\end{proof}
+
+\begin{theorem}[条带的渐近与指数衰减]\label{g4:thm:2801:strip-asymptotics}
+	设 \(L_0,L_1\) 为辛流形中的闭嵌入 Lagrange 子流形，\(H_t,J_t\) 为光滑且与 \(s\) 无关的资料。设 \(u\) 是\eqref{g4:eq:2801:strip-equation}的有限能量光滑解，其像包含于一个固定紧集 \(K\)，并且像位于 \(K\) 的 Hamilton 弦均非退化。则存在唯一的弦 \(x_-,x_+\)，使 \(u(s,\cdot)\to x_\pm\) 在所有 \(C^k\) 范数下成立。对任意
+	\(0<\delta<\min(\gamma_{x_-},\gamma_{x_+})\)，在端部的指数坐标中有
+	\begin{equation}\label{g4:eq:2801:strip-decay}
+		\|u(s,\cdot)-x_\pm\|_{C^k}
+		+\|\partial_su(s,\cdot)\|_{C^k}
+		\le C_{k,\delta}e^{-\delta|s|}.
+	\end{equation}
+	同一结论适用于半条带的无穷端。这里的闭嵌入只要求 \(L_i\) 在 \(M\) 中为闭子集，不要求 \(M\) 或 \(L_i\) 紧。
+\end{theorem}
+\begin{proof}
+	先使用下文\cref{g4:thm:2801:boundary-regularity}的局部估计；该估计由半圆盘上的常系数反射证明，不依赖本定理。若沿 \(s\to+\infty\) 有导数峰值，\cref{g4:lem:2305:point-selection}给出以峰值倒数为尺度的重缩放。峰值到边界的距离与尺度之比趋于无穷时，极限定义在平面上；比值有界时，把最近的直边作为实轴，得到半平面上的全实边界极限。缩放后导数局部有界，峰值处归一化为 \(1\)，Hamilton 项则乘以趋于零的尺度。内估计和边界估计给出一个光滑的非恒定伪全纯极限。然而每个紧源域的轴向能量均由原条带的尾部能量控制，故极限能量为零，矛盾。这一步与\cref{g4:thm:2502:finite-energy-limits}的重缩放相同，只多出半平面的情形。
+
+	因此尾部导数有界，再由边界自举得到各阶一致估计。任意向正端平移的序列都有局部光滑收敛子列；尾部能量趋零，使极限与 \(s\) 无关，因而是一条 Hamilton 弦。像在 \(K\) 中的弦构成紧集，非退化性使每条弦孤立，故总数有限。给它们取互不相交的小邻域，连续的尾部切片只能最终落在其中一个邻域内；否则子列紧性会给出位于这些邻域之外的极限弦。缩小邻域便得唯一的 \(C^\infty\) 极限。
+
+	在极限弦附近，将两端点分别用 \(L_i\) 内的局部坐标表示，路径空间就有满足线性端点条件的坐标。作用 \(A\) 的 Hessian 是 \(A_x\)，一阶余项仍为 \(O(|\xi|\,|\partial_t\xi|+|\xi|^2)\)。用\eqref{g4:eq:2801:interval-gap}重复\cref{g4:lem:2502:action-gradient}的 Taylor 展开，得到
+	\[
+		|A(y)-A(x)|\le
+		\left(\frac1{2\gamma_x}+\varepsilon\right)
+		\|\operatorname{grad}A(y)\|_2^2.
+	\]
+	作用只需在这个邻域中单值，无需全局精确性。沿正尾令 \(F(s)=E(u;[s,\infty)\times[0,1])\)。下一小节的能量恒等式给出
+	\(F=A(u(s,\cdot))-A(x_+)\) 及 \(F'=-\|u_s\|_2^2\)。选择足够小的 \(\varepsilon\)，得到 \(F\le-F'/(2\delta)\)，所以 \(F(s)\le Ce^{-2\delta s}\)。
+
+	轴向导数 \(v=u_s\) 满足线性化齐次方程，且在边界上属于 \(u^*\mathrm TL_i\)。边界局部高阶估计与嵌入给出
+	\[
+		\|v\|_{C^k([s,s+1]\times[0,1])}
+		\le C_k\|v\|_{L^2([s-1,s+2]\times[0,1])}
+		\le C_{k,\delta}e^{-\delta s}.
+	\]
+	系数常数统一，因为已有端部的各阶一致界。沿 \(s\) 积分，并对 \(t\) 求导，即得 \(u-x_+\) 的估计。负端反向处理。
+\end{proof}
+
+端点横截性在这里给出的是谱隙。若两条边界都为同一条平直 \(\mathbb R^n\subset\mathbb C^n\)、\(H=0\)，则渐近算子 \(J_0\partial_t\) 的谱为 \(\pi\mathbb Z\)，核是 \(n\) 维实常数截面。此时必须保留极限点这一有限维参数，再对非零谱使用小于 \(\pi\) 的权；不能把非退化端的逆算子直接用于这种半条带。下一节的带标记半圆盘正会出现这个零模。
 
 \subsection{相对作用和 Maslov 分次}
 \label{g4:subsec:2801:02}
-待撰写
+令 \(\mathcal P(L_0,L_1)\) 表示端点分别落在 \(L_0,L_1\) 上的光滑路径空间。选定其中一个连通分支及参考路径 \(x_*\)。对路径 \(y\)，取一张从 \(x_*\) 到 \(y\) 的带 \(w:[0,1]\times[0,1]\to M\)，其两条横边仍落在 \(L_0,L_1\) 上。定义
+\begin{equation}\label{g4:eq:2801:relative-action}
+	A_H([y,w])=-\int_{[0,1]^2}w^*\omega
+	-\int_0^1H_t(y(t))\,\mathrm dt.
+\end{equation}
+两张带之差是路径空间的一条闭路，作用差为相应相对圆柱的负辛面积。因而作用天然定义在按零面积闭路取商的覆盖上；若所有这些周期都为零，才可下降到该路径分支。参考路径只确定一个加法常数。
+
+\begin{proposition}\label{g4:prop:2801:action-energy}
+	设 \(L_0,L_1\) 为辛流形中的 Lagrange 子流形，\(H_t,J_t\) 光滑且 \(J_t\) 相容。相对作用\eqref{g4:eq:2801:relative-action}的一阶变分为
+	\[
+		\mathrm dA_H(y)[\xi]
+		=\int_0^1\omega(\dot y-X_{H_t},\xi)\,\mathrm dt,
+		\qquad \operatorname{grad}A_H=J_t(\dot y-X_{H_t}).
+	\]
+	因此\eqref{g4:eq:2801:strip-equation}是负梯度方程。对具有非退化渐近弦的有限能量条带，在其两端取由该条带相接的提升，则
+	\begin{equation}\label{g4:eq:2801:action-drop}
+		E(u)=A_H(\widetilde x_-)-A_H(\widetilde x_+).
+	\end{equation}
+	若 \(\omega=-\mathrm d\theta\)、\(\theta|_{L_i}=\mathrm dF_i\)，作用可直接写为
+	\begin{equation}\label{g4:eq:2801:exact-action}
+		A_H(y)=\int_0^1\theta(\dot y)\,\mathrm dt
+		-\int_0^1H_t(y)\,\mathrm dt+F_0(y(0))-F_1(y(1)).
+	\end{equation}
+	特别地，\(H=0\) 时交点 \(x\) 的作用是 \(F_0(x)-F_1(x)\)。
+\end{proposition}
+\begin{proof}
+	变分辛面积时，移动的两条边界产生 \(\omega\) 在 \(\mathrm TL_i\) 上的取值，因而为零。剩下 \(y\) 所在端边的积分；带前的负号给出 \(-\int\omega(\xi,\dot y)\)。再减去 Hamilton 项的变分，并用 \(\mathrm dH_t(\xi)=\omega(X_{H_t},\xi)\)，得到所示公式。相容度量满足 \(g_t(J_tv,\xi)=\omega(v,\xi)\)，故梯度确如所述。沿负梯度解积分 \(\dfrac{\mathrm d}{\mathrm ds}A_H=-\|u_s\|_2^2\)，即得能量差。
+
+	在精确情形，Stokes 公式把 \(-\int w^*\omega\) 化为 \(\int_{\partial w}\theta\)。按 \(\mathrm dr\wedge\mathrm dt\) 的边界方向，\(y\) 端贡献 \(\int\theta(\dot y)\)，\(t=0\) 边贡献 \(F_0(y(0))\)，\(t=1\) 边贡献 \(-F_1(y(1))\)；参考端的各项合成常数。于是得到\eqref{g4:eq:2801:exact-action}。
+\end{proof}
+
+在余切丛中，本书取 \(\theta=\sum_jp_j\,\mathrm dq_j\)、\(\omega=-\mathrm d\theta\)。若 \(L_0\) 为零截面、\(L_1=\operatorname{graph}(-\varepsilon\,\mathrm df)\)，可取 \(F_0=0\)、\(F_1=-\varepsilon f\)，所以临界点作用为 \(+\varepsilon f\)。它随条带下降，与后面使用的负梯度流方向一致。若改用 \(\lambda=-\theta\)，则 \(\omega=\mathrm d\lambda\)、\(\lambda|_{L_i}=\mathrm df_i\)，同一交点作用写成 \(f_1-f_0\)；这里的符号变化来自原始一形式的切换。
+
+\ProseParagraphBreak
+
+作用控制能量，Maslov 指数控制维数。对一张以非退化弦为端的条带，沿两条边界记录 \(u^*\mathrm TL_0,u^*\mathrm TL_1\)。选取沿 \(s\) 变化的酉标架，并把端点子空间拉回固定的 Lagrange 端点条件，线性化可以写为
+\[
+	D_u=\partial_s+A_s+K_s,
+\]
+其中 \(A_s\) 为区间上的自伴一阶算子，\(K_s\) 为趋于零的零阶修正；两端算子可逆。沿 \(s\) 观察 \(A_s\) 的特征值穿过零的代数次数，负到正记 \(+1\)，得到条带的相对 Maslov 指数 \(\mu(u)\)。这一谱流定义与\cref{g4:def:2204:maslov-index}中的闭边界定义相容：把两张具有相同端点的带反向粘合，其指数之差就是所得闭边界丛对的 Maslov 指数。
+
+\begin{proposition}\label{g4:prop:2801:strip-index}
+	设 \(u\) 是\eqref{g4:eq:2801:strip-equation}的光滑条带，具有非退化两端并满足\eqref{g4:eq:2801:strip-decay}。对 \(1<p<\infty\)，其线性化在满足 Lagrange 边界条件的 \(W^{1,p}\) 截面上 Fredholm，而且
+	\begin{equation}\label{g4:eq:2801:strip-index}
+		\operatorname{ind}_{\mathbb R}D_u=\mu(u).
+	\end{equation}
+	若已为两条 Lagrange 子流形选定相容的整数分次结构，则可给弦赋整数次数，使
+	\(\mu(u)=|x_-|-|x_+|\)。在 \(T^*L\) 的零截面与 \(\operatorname{graph}(-\varepsilon\,\mathrm df)\) 的自然分次下，\(f\) 的非退化临界点满足
+	\begin{equation}\label{g4:eq:2801:graph-grading}
+		|x|=\operatorname{ind}_f(x).
+	\end{equation}
+\end{proposition}
+\begin{proof}
+	\cref{g4:thm:2204:boundary-fredholm}给出紧条带上的局部双侧近似逆。无穷端使用\cref{g4:prop:2801:interval-spectrum}的正交特征展开：对 \(\partial_s+A_x\)，正谱沿正向衰减，负谱沿负向衰减，指数核的积分给出有界端部逆。把端部逆与中部近似逆粘合，交换子支撑在紧条带上，余项由紧嵌入成为紧算子。这正是\cref{g4:thm:2504:cylindrical-fredholm}的证明，所用时间变量的椭圆估计在这里换成区间端点估计。
+
+	指数计算也可逐段采用\cref{g4:thm:2504:spectral-flow-index}：在没有零谱的区间，端部积分给出指数零；孤立的横截穿越分解为有限维穿越空间和可逆补空间。一个由负穿到正的特征值产生一个向两端衰减的核方向，贡献 \(+1\)；反向穿越贡献 \(-1\)。相加便是 \(\mu(u)\)。一般路径先作任意小扰动，再由 Fredholm 指数和谱流的同伦不变性恢复。若改变条带同伦类，粘合两带并应用\cref{g4:thm:2204:boundary-index}，得到指数差为闭边界的 Maslov 指数，这也证明所用指数不依赖标架。
+
+	有分次结构时，边界切平面的相位已有一致提升，粘合带的 Maslov 周期为零，故选一个基准次数后可以把相对指数写成端点次数之差。图的分次从零截面沿 \(r\mapsto\operatorname{graph}(-r\varepsilon\,\mathrm df)\) 输送。局部把 \(\operatorname{Hess}f(x)\) 正交对角化，每个特征方向成为平面中的两条直线。等价地，以 Hamilton 变换把图拉回零截面，常数模上的作用 Hessian 是 \(\varepsilon\operatorname{Hess}f(x)\)；其余区间模在 \(\varepsilon=0\) 的谱为非零的 \(\pi\mathbb Z\)，小扰动下不穿零。因此每个负 Hessian 方向贡献一个下降次数，正方向贡献零；将局部极小点定为零次，就得到\eqref{g4:eq:2801:graph-grading}。任意 \(\varepsilon>0\) 与足够小的正值相连时，这些临界点处的图与零截面始终横截，次数不变。
+\end{proof}
+
+整数分次结构包含实际的拓扑选择。例如，若平方复行列式丛 \((\det_{\mathbb C}\mathrm TM)^{\otimes2}\) 已平凡化，Lagrange 切平面便有平方相位映射到 \(S^1\)；要求这相位在每条 \(L_i\) 上提升到 \(\mathbb R\)，才能选择相容的整数分次。其障碍分别涉及 \(2c_1(\mathrm TM)\) 和各 Lagrange 的 Maslov 类；更一般地可用 Lagrange Grassmann 丛的 Maslov 覆盖描述。没有这些选择时，仍有按条带同伦类记录的相对整数指数；把同伦类忘掉后，次数通常只能按 Maslov 周期取模。精确性消去辛面积周期，并不同时消去这些指数周期。
 
 \subsection{边界正则性}
 \label{g4:subsec:2801:03}
-待撰写
+边界估计从最简单的实边界条件开始。记 \(D_r^+=\{s+\mathrm it:|s+\mathrm it|<r,\ t\ge0\}\)，其直边记为 \(I_r\)。若 \(v(I_r)\subset\mathbb R^n\)，令
+\[
+	Rv(s,t)=
+	\begin{cases}
+		v(s,t),&t\ge0,\\
+		\overline{v(s,-t)},&t<0.
+	\end{cases}
+\]
+两侧迹一致，所以 \(Rv\in W^{1,p}\) 且弱导数没有沿实轴的集中项。对 \(P=\partial_s+J_0\partial_t\)，有 \(P(Rv)=R(Pv)\)。这就是\cref{g4:eq:2204:real-reflection}中反射的作用：它把常系数的边界估计化为内估计。
+
+\begin{theorem}[局部全实边界估计]\label{g4:thm:2801:boundary-regularity}
+	设 \(E\to D_1^+\) 为光滑复向量丛，\(F\subset E|_{I_1}\) 为光滑全实子丛，\(D\) 为光滑实 Cauchy--Riemann 型算子。对 \(0<r<R<1\)、\(1<p<\infty\) 和整数 \(k\ge0\)，存在常数使所有满足 \(\xi|_{I_1}\in F\) 的光滑截面满足
+	\begin{equation}\label{g4:eq:2801:boundary-estimate}
+		\|\xi\|_{W^{k+1,p}(D_r^+)}
+		\le C\bigl(\|D\xi\|_{W^{k,p}(D_R^+)}
+		+\|\xi\|_{L^p(D_R^+)}\bigr).
+	\end{equation}
+	常数在系数、全实边界条件具有统一有限阶光滑界且一致全实时可统一选取。若 \(J\) 光滑、\(L\) 光滑全实，\(p>2\) 的 \(W^{1,p}\) 映射 \(u:D_1^+\to M\) 弱满足 \(u_s+J(u)u_t=0\)、\(u(I_1)\subset L\)，则 \(u\) 在直边附近光滑。光滑的源变量依赖和光滑零阶非齐次项也有同样的局部结论。
+\end{theorem}
+\begin{proof}
+	取 \(F\) 的实标架并复线性延拓，边界条件即成为实迹。冻结一点的主系数并作实线性坐标变换，可把主部化为 \(P\)。反射与截断后应用内估计，得到 \(k=0\) 的不等式；未冻结的主系数在小图上任意接近冻结值，故其乘以一阶导数的项可吸收到左边。这是\cref{g4:thm:2204:boundary-fredholm}证明中局部估计的部分，不用全局紧性。有限覆盖给出所示 \(r,R\) 版本。
+
+	高阶估计先沿直边取 \(s\) 差商。它保留实迹，交换子只含已控制阶数的导数，故可再次应用一阶估计。法向最高阶导数由方程解出，因为法向主符号可逆。例如已知 \(\partial_s\xi\) 的一阶导数后，\(D\xi\) 的法向导数给出 \(\partial_t^2\xi\)。归纳即可得到任意 \(k\)。这个证明只在原半圆盘中微分系数，不要求反射后的系数跨实轴光滑。
+
+	对非线性方程，\(p>2\) 保证 \(u\) 连续。沿 \(L\) 取实坐标，以 \(J\mathrm TL\) 作横向方向延拓到目标坐标，便有 \(L=\mathbb R^n\)，而 \(J\) 在实平面上是标准结构。缩小源半圆盘，使 \(J(u)\) 与冻结主系数充分接近。切向差商的方程右端含有 \(\partial u\) 的二次项，属于 \(L^{p/2}\)；一阶估计及从方程恢复法向导数给出 \(u\in W^{2,p/2}\)。当 \(2<p<4\) 时，二维嵌入把一阶导数的可积指数从 \(p\) 提高到 \(2p/(4-p)>p\)。重复有限次可超过 \(4\)；遇到临界指数时先稍降指数。此后 \(W^{2,q}\)、\(q>2\) 给出一阶 Hölder 正则，前述高阶估计逐次提高到光滑。差商中系数的变化由 \(\mathrm dJ(u)\,\partial u\) 控制，故上述吸收和乘积估计同样适用于弱解。
+
+	目标坐标把弯曲的 \(L\) 拉直，并没有使 \(J\) 在法向保持常数。若反射 \(J\)，新系数一般只分片光滑；本证明只在最初的一阶估计中反射常系数模型，随后在半圆盘中作差商。因此不需要把反射后的映射宣称为某个全局光滑概复结构的伪全纯曲线。
+\end{proof}
+
+\begin{lemma}[边界小能量估计]\label{g4:lem:2801:boundary-small-energy}
+	设 \(L\subset(M,\omega)\) 为闭嵌入的光滑 Lagrange 子流形，\(J\) 光滑相容，并固定包含像的紧集 \(K\)。存在 \(\varepsilon_0,C>0\)，使每个光滑的 \(J\)-全纯映射 \(u:(D_r^+,I_r)\to(M,L)\)，\(0<r\le1\)，满足
+	\begin{equation}\label{g4:eq:2801:boundary-small-energy}
+		E(u;D_r^+)<\varepsilon_0
+		\quad\Longrightarrow\quad
+		\sup_{D_{r/2}^+}|\mathrm du|^2
+		\le \frac C{r^2}E(u;D_r^+).
+	\end{equation}
+	这里能量为 \(\int u^*\omega\)，常数只依赖紧集附近的固定资料。
+\end{lemma}
+\begin{proof}
+	先缩放到 \(r=1\)。先证小能量时 \(\sup_{D_{3/4}^+}|\mathrm du|\) 有一个统一上界。若不存在任何小能量阈值和上界，可取 \(E(u_\nu)\to0\)，而内半圆盘中的导数峰值趋于无穷。点选择论证在半圆盘中仍成立：只用到距离三角不等式和上确界选择。以所选峰值的倒数缩放后，导数在越来越大的圆盘或半圆盘上有界，并在一个固定有限距离内的点等于 \(1\)。\cref{g4:thm:2801:boundary-regularity}的一阶界自举给出光滑子列极限；极限的导数不为零，而每个紧域上的能量为零，矛盾。半平面情形中先平移最近的边界点到实轴；若归一化点到边界的缩放距离趋于无穷，就使用内估计。
+
+	现已有统一一阶界，源域可用固定半径的小圆盘和半圆盘覆盖，使每块的像落入一个目标图。对 \(v=u_s\) 微分原方程，得
+	\[
+		v_s+J(u)v_t+(\mathrm dJ(u)v)u_t=0,
+		\qquad v|_{I_1}\in u^*\mathrm TL.
+	\]
+	局部自举先把系数的有限阶范数统一控制，再用\eqref{g4:eq:2801:boundary-estimate}及 Sobolev 嵌入得到 \(\sup|v|\le C\|v\|_{L^2}\)。由于 \(u_t=J(u)u_s\)，这给出 \(\sup|\mathrm du|^2\le CE(u)\)。有限覆盖并恢复尺度即得结论。
+\end{proof}
+
+去除一个边界穿孔时，两条相邻边都落在同一个 \(L\) 上。短路径的两端可以在 \(L\) 中闭合，这提供了与\cref{g4:lem:2305:short-loop-action}对应的面积控制。具体地，在 \(L\) 的小坐标邻域中取 \(\omega\) 的原始一形式 \(\lambda\)，并减去一个恰当的全微分，使 \(\lambda|_L=0\)。其存在性来自相对 Poincaré 引理，也可先取任一原始形式，再将它在可缩的 \(L\) 坐标片上的原函数延拓到邻域。若短弧 \(\gamma:[0,\pi]\to M\) 的两端在 \(L\) 上，闭合后的小相对面积为 \(a(\gamma)=\int_\gamma\lambda\)，而且
+\begin{equation}\label{g4:eq:2801:short-arc-area}
+	|a(\gamma)|\le C\int_0^\pi|\dot\gamma|^2\,\mathrm dt.
+\end{equation}
+事实上，可进一步使 \(\lambda\) 作为环境空间的余切向量在 \(L\) 上为零：在坐标 \((x,y)\) 中写 \(L=\{y=0\}\)，若原始形式的法向系数为 \(b_j(x,y)\)，则减去 \(\mathrm d(\sum_jb_j(x,0)y_j)\) 即可，且不改变 \(\mathrm d\lambda=\omega\) 或其沿 \(L\) 的零切向限制。此时系数随到 \(L\) 的距离线性增长；该距离不超过弧长，故积分由弧长平方控制，再用 Cauchy--Schwarz 不等式。不同小坐标片中的原始形式给出同一小相对面积，因为其差为全微分、在 \(L\) 上的原函数为常数。
+
+\begin{theorem}[边界去奇点]\label{g4:thm:2801:boundary-removal}
+	设 \(L\) 为辛流形 \((M,\omega)\) 中的闭嵌入 Lagrange 子流形，\(J\) 光滑相容。若光滑映射
+	\[
+		u:(D_1^+\setminus\{0\},I_1\setminus\{0\})\longrightarrow(M,L)
+	\]
+	伪全纯、像包含于固定紧集且能量有限，则 \(u\) 唯一延拓为整个 \(D_1^+\) 上的光滑伪全纯映射，延拓后的实边界仍落在 \(L\) 上。
+\end{theorem}
+\begin{proof}
+	用 \(z=e^{s+\mathrm it}\)、\(s<0\)、\(0\le t\le\pi\) 写成半无穷条带 \(v(s,t)\)。能量的共形不变性使负尾能量有限。\cref{g4:lem:2801:boundary-small-energy}与内估计应用于移动的单位源域，给出 \(\sup_t|\mathrm dv(s,t)|\to0\)。所以每条尾部弧都足够短，可以定义\eqref{g4:eq:2801:short-arc-area}的 \(a(s)\)，并且 \(a(s)\to0\)。端点运动的贡献因 \(\lambda|_L=0\) 消失，因此
+	\[
+		a'(s)=\int_0^\pi\omega(v_s,v_t)\,\mathrm dt
+		=\int_0^\pi|v_s|^2\,\mathrm dt.
+	\]
+	令 \(F(s)=E(v;(-\infty,s]\times[0,\pi])\)，便有 \(F(s)=a(s)\)。由短弧估计和 \(|v_t|=|v_s|\)，得到 \(0\le F(s)\le C F'(s)\)，从而 \(F(s)\le C_1e^{\alpha s}\)，其中 \(\alpha>0\)。再用小能量估计，得 \(|\mathrm dv(s,t)|\le C_2e^{\alpha s/2}\)。沿 \(s\) 的长度可积，而各弧的长度趋零，故 \(v(s,t)\) 一致趋于同一个 \(p\in L\)。
+
+	恢复半圆盘坐标后，\(|\mathrm du(z)|\le C|z|^{\alpha/2-1}\)。因此存在 \(p_0>2\)，使延拓后的 \(u\) 属于 \(W^{1,p_0}\)。在穿孔半圆盘上分部积分时，小半圆上的边界项随半径趋零；也可先作上述实迹反射，再以截断函数验证弱导数。因此穿孔点没有产生分布集中项，延拓仍弱满足方程和全实迹条件。\cref{g4:thm:2801:boundary-regularity}把它提高为光滑解。连续性决定了填入点，故延拓唯一。
+\end{proof}
+
+这一去奇点定理的两侧边界必须属于同一光滑 \(L\)。若穿孔两侧分别落在 \(L_0,L_1\)，填入后通常是带角的边界问题；非退化交点处应使用\cref{g4:thm:2801:strip-asymptotics}的条带坐标，而不能直接要求圆盘坐标中的所有阶导数光滑。
 
 \subsection{\texorpdfstring{圆盘冒泡与 \(m_0\) 障碍}{圆盘冒泡与 m₀ 障碍}}
 \label{g4:subsec:2801:04}
-待撰写
+设一列条带的能量一致有界，像包含于固定紧集。若导数峰值到边界的距离远大于峰值倒数，重缩放产生平面泡，并由内去奇点定理填成球面；若两者可比，则产生带 \(L_i\) 边界的半平面泡。共形变换把半平面的无穷远化为一个边界穿孔，\cref{g4:thm:2801:boundary-removal}将它填成非恒定伪全纯圆盘。
+
+\ProseParagraphBreak
+
+边界小能量估计还给出圆盘泡的统一正能量下界。若有非恒定圆盘的能量趋零，在闭圆盘的有限个内图、边界图上应用小能量估计，得到导数一致趋零，故整张圆盘的像落入 \(L\) 附近的一个小图。在该图中选 \(\lambda|_L=0\)、\(\mathrm d\lambda=\omega\)，Stokes 公式给出圆盘面积为零，矛盾。结合\cref{g4:prop:2305:energy-quantization}的球泡下界，任何有界能量列都只能出现有限多个非恒定泡。
+
+\begin{example}[单位圆所围的圆盘]\label{g4:exm:2801:unit-circle-disk}
+	在 \(\mathbb C\) 中取 \(\omega=\mathrm dx\wedge\mathrm dy\)、标准复结构和 \(L=S^1\)。映射 \(u(z)=z\) 给出面积为 \(\pi\) 的圆盘。沿边界 \(e^{\mathrm it}\)，切线为 \(\mathrm i e^{\mathrm it}\mathbb R\)，其平方相位绕圆两次，所以 \(\mu(u)=2\)。虽然 \(\mathbb C\) 的辛形式精确，圆盘仍然存在；取 \(\theta=y\,\mathrm dx\) 有 \(\omega=-\mathrm d\theta\)，但 \(\int_{S^1}\theta=-\pi\)，故 \(\theta|_L\) 并不精确。
+
+	更具体地，带一个边界标记点的 Maslov 指数 \(2\) 圆盘，通过 \(S^1\) 上每个给定点恰有一个模 \(2\) 类。任一这样的全纯圆盘边界映到单位圆。将其有限个内部零点 \(a_j\) 按重数列出，除以 \(\prod_j(z-a_j)/(1-\bar a_jz)\)，得到处处非零且边界模为一的全纯函数；对它及其倒数用最大模原理，知此函数为模一常数。边界切线的平方相位绕数等于映射次数的两倍，故 Maslov 指数 \(2\) 意味着恰有一个零点。因此原映射形如 \(e^{i\phi}(z-a)/(1-\bar a z)\)，为圆盘自同构。除去源圆盘自同构后，唯一留下的参数就是标记点的像。在 \(u(z)=z\) 处，线性化核由全纯函数 \(\xi\) 组成，边界条件是 \(\xi(e^{\mathrm it})/(\mathrm i e^{\mathrm it})\) 为实数。比较 Fourier 系数可得 \(\xi(z)=a+\mathrm ibz-\bar a z^2\)，其中 \(a\in\mathbb C\)、\(b\in\mathbb R\)，恰为三维自同构方向。边界指数为 \(1+2=3\)，所以余核为零。加入一个实标记并商去三维自同构后，评价映射遂是到 \(S^1\) 的微分同胚，计数为 \(1\)。
+\end{example}
+
+圆盘泡为何影响微分的平方，可以从低维模空间的边界看出。一个带一条输入和一条输出的条带断成两段，对应 \(d\circ d\)；若一侧边界脱落一个没有输入的圆盘，就多出另一类端点。把没有输入的圆盘所给的运算记为 \(m_0\)，下标 \(0\) 正表示没有输入。要把这种描述变成数值等式，需要先说明哪些圆盘可以计数。
+
+\begin{definition}\label{g4:def:2801:monotone-lagrangian}
+	设 \(L\subset(M,\omega)\) 为 Lagrange 子流形。若存在 \(\tau>0\)，使每个 \(\beta\in\pi_2(M,L)\) 满足
+	\[
+		\omega(\beta)=\tau\mu_L(\beta),
+	\]
+	则称 \(L\) 为单调 Lagrange 子流形。\(\mu_L(\pi_2(M,L))\subset\mathbb Z\) 的正生成元称为最小 Maslov 数，记为 \(N_L\)；像为零时置 \(N_L=\infty\)。\symidx{\(N_L\)：最小 Maslov 数}\termidx[dandiaoLagrangeziliuxing]{单调 Lagrange 子流形}\foreignidx{monotone Lagrangian submanifold}\termidx[zuixiaoMaslovshu]{最小 Maslov 数}\foreignidx{minimal Maslov number}
+\end{definition}
+
+对单调且 \(N_L\ge2\) 的 \(L^n\)，非恒定圆盘的 Maslov 指数至少为 \(2\)。由\cref{g4:thm:2204:boundary-index}和标记点计数，Maslov 指数 \(2\)、带一个边界标记、模源自同构的圆盘空间，其预期维数是
+\[
+	n+2+1-3=n.
+\]
+若它已正则化且其评价映射为紧的模 \(2\) 伪循环，则可以与 \(L\) 的一般点相交计数。这里伪循环的意思是：评价映射在紧化中遗漏的像至少余维二，故一般点和连接两一般点的一般路径避开这部分像。记总计数为 \(w(L)\in\mathbb F_2\)，其中对 Maslov 指数 \(2\) 的所有圆盘类求和；单调性把它们的面积固定为 \(2\tau\)，紧性使一般点上的总计数有限。若 \(L\) 连通，计数与一般点无关，因为一般路径的逆像是一维紧模空间，其模 \(2\) 边界恰为两端纤维。此时可把曲率项写成 \(m_0(L)=w(L)e_L\)，其中 \(e_L\) 表示单位。
+
+\begin{proposition}[正则单调模型中的曲率关系]\label{g4:prop:2801:curvature-relation}
+	设 \(L_0,L_1\) 是连通紧 Lagrange 子流形，具有同一单调常数且 \(N_{L_i}\ge2\)。在 \(\mathbb F_2\) 上，假设非退化 Hamilton 弦、零维条带计数及其一维模空间已有相容的正则化和紧化；假设圆盘评价计数 \(w(L_i)\) 如上有定义，并且一维条带空间的余维一退化恰为两层条带断裂，以及与 \(s\) 无关的平凡条带在一侧附着一个 Maslov 指数 \(2\) 圆盘。若这些边界均有相应的粘合领圈，则条带计数算子满足
+	\begin{equation}\label{g4:eq:2801:curvature-relation}
+		d^2=\bigl(w(L_0)+w(L_1)\bigr)\operatorname{id}.
+	\end{equation}
+\end{proposition}
+\begin{proof}
+	固定输入弦 \(x\) 和输出弦 \(z\)，对它们之间指数 \(2\) 条带模去平移所得的一维紧化数端点。每个条带断裂端点给出一个先从 \(x\) 到 \(y\)、再从 \(y\) 到 \(z\) 的零维条带对；对 \(y\) 求和就是 \(d^2\) 中从 \(x\) 到 \(z\) 的系数。圆盘端点附着在平凡条带 \(u(s,t)=x(t)\) 上，因此只在 \(x=z\) 时出现；当 \(H=0\) 时，这张条带才是常值映射。圆盘位于 \(L_0\) 一侧时计数为 \(w(L_0)\)，位于 \(L_1\) 一侧时为 \(w(L_1)\)。一维紧流形的边界点总数为偶数，所以这三项在 \(\mathbb F_2\) 中之和为零，得到公式。
+\end{proof}
+
+命题把所需的正则紧化列为条件，因而可用于已经建立这些资料的单调模型。单调性和最小 Maslov 数排除了 Maslov 指数小于 \(2\) 的非恒定圆盘，但一般多重覆盖的正则化、球泡层的处理及其相容粘合仍是额外的构造工作；本命题并未由单调性单独推导这些结论。它说明，\(d^2=0\) 所需的是两侧曲率相等；在精确模型中，两侧圆盘全被面积恒等式排除，因而二者均为零。单位圆的算例则给出 \(w(S^1)=1\)，具体显示了没有输入的圆盘计数可以非零。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

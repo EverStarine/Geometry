@@ -1,50 +1,282 @@
 % !TeX root = ../../Book4.tex
-% 纲要标题：### 20.4 射影 GAGA 的连续证明
+% 纲要标题：### 20.4 射影 GAGA 定理
 % 纲要位置：几何学计划纲要.md，第 4313 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
-% * 解析化的正合性所需局部环性质
+% * 解析局部环的忠实平坦性
 % * 扭转线丛的上同调比较
 % * 有限呈示和长正合列归纳
 % * 一般凝聚层的上同调比较
 % * Hom 比较及全忠实性
 % * 解析凝聚层的代数化构造
-% * 代数化唯一性及张量、对偶相容
+% * 代数化的唯一性与函子相容性
 % 
 % 纲要内容结束
 
-\section{射影 GAGA 的连续证明}
+\section{射影 GAGA 定理}
 \label{g4:sec:2004}
 
-待撰写
+代数局部函数允许有理分母，解析局部函数允许收敛级数。把前者的系数扩充到后者时，首先要证明关系不会凭空增加；随后才能比较上同调的长正合列。本节先完成这一局部问题，再从扭转线丛推广到所有凝聚层。证明顺序分成两段：上同调比较与全忠实性对全部环境维数独立成立；解析层的代数化再与上一节的生成定理一起，按环境维数归纳。原始论证见\cite[第9--17段，第16--27页；附录第21--24段，第34--41页]{Serre1956GAGA}。
 
-\subsection{解析化的正合性所需局部环性质}
+\subsection{解析局部环的忠实平坦性}
 \label{g4:subsec:2004:01}
-待撰写
+一个矩阵在多项式局部环上的关系模，扩张到收敛幂级数后应当恰好成为新的关系模。这是\term[pingtan]{平坦}[flat]扩张的内容：张量乘该环保持短正合列。若还能够由扩张后一个模为零推出原模为零，就称为\term[zhongshipingtan]{忠实平坦}[faithfully flat]。本章所有局部关系模有限生成；下面先在这个范围内证明所需性质，并说明它给出通常意义的平坦性。
+
+\begin{lemma}\label{g4:lem:2004:completion-exact}
+	设 \((A,\mathfrak m)\) 是 Noether 局部环，\(M\) 为有限生成 \(A\)-模，记 \(\widehat M=\varprojlim_rM/\mathfrak m^rM\)、\(\widehat A=\varprojlim_rA/\mathfrak m^r\)。则有限模的完备化保持短正合列，且
+	\[
+		M\otimes_A\widehat A\cong\widehat M,
+		\qquad M\longrightarrow\widehat M\;\text{单射}.
+	\]
+	若 \(\widehat M=0\)，则 \(M=0\)。因此 \(\widehat A\) 是忠实平坦的 \(A\)-代数。
+\end{lemma}
+\begin{proof}
+	先证明子模拓扑所需的估计。若 \(N\subset M\)，考虑分次环与分次模
+	\[
+		R=\bigoplus_{r\ge0}\mathfrak m^rt^r,
+		\quad E=\bigoplus_{r\ge0}\mathfrak m^rMt^r,
+		\quad E'=\bigoplus_{r\ge0}(N\cap\mathfrak m^rM)t^r.
+	\]
+	\(\mathfrak m\) 有限生成，故 \(R\) 是 \(A\) 上有限型代数，由第一节的 Hilbert 基定理为 Noether 环；\(E\) 是有限 \(R\)-模。其分次子模 \(E'\) 因而有有限个齐次生成元。令其次数均不超过 \(c\)，比较次数 \(r\ge c\)，得到
+	\begin{equation}\label{g4:eq:2004:artin-rees}
+		N\cap\mathfrak m^rM
+		=\mathfrak m^{r-c}(N\cap\mathfrak m^cM).
+	\end{equation}
+	一边由乘法立即包含于另一边；反向将各个次数 \(d\le c\) 的生成元所乘系数分成次数 \(r-c\) 与 \(c-d\) 即得。这给出了子模与环境模的幂次拓扑之间的定量比较。它说明 \(N\) 自身的 \(\mathfrak m\)-进拓扑与从 \(M\) 诱导的拓扑相同。
+
+	对 \(0\to N\to M\to Q\to0\)，有短正合列
+	\[
+		0\to N/(N\cap\mathfrak m^rM)
+		\to M/\mathfrak m^rM\to Q/\mathfrak m^rQ\to0.
+	\]
+	左端商之间的过渡映射满射。因此相容的右端元素可以逐级提升：若已有第 \(r\) 级提升，任取第 \(r+1\) 级提升，再用左端的一个元素修正两者之差。这样得到相容提升，逆极限仍正合。上式与诱导拓扑的比较给出 \(0\to\widehat N\to\widehat M\to\widehat Q\to0\)。
+
+	取有限呈示 \(A^a\to A^b\to M\to0\)。刚证明的正合性使完备化的余核为 \(\widehat M\)，而张量的右正合性使同一矩阵在 \(\widehat A\) 上的余核为 \(M\otimes_A\widehat A\)，所以二者自然同构。
+
+	再令 \(K=\bigcap_r\mathfrak m^rM\)。它是有限子模，应用\eqref{g4:eq:2004:artin-rees}并取 \(r=c+1\)，得到 \(K=\mathfrak mK\)。有限模的 Nakayama 引理给 \(K=0\)：若有限生成向量满足 \(v=Cv\)、矩阵 \(C\) 的元素均在 \(\mathfrak m\)，乘伴随矩阵得 \(\det(I-C)v=0\)，而该行列式模 \(\mathfrak m\) 为一，是单位。故 \(M\to\widehat M\) 单射；这也给出有限模范围内的忠实性。
+
+	最后，有限模上的正合性足以推出任意模上的平坦性。一个张量元素及其成为零的关系只涉及有限多个元素和有限多个关系；将它们收进原模的一个有限生成子模，再用 Noether 性保证所涉及子模仍有限生成，就归结为已证的有限模单射。通常的忠实性也可由局部性说明：\(\mathfrak m\widehat A\ne\widehat A\)，而平坦局部扩张中任何非零循环子模 \(A/I\) 扩张后仍非零，因为真理想 \(I\subset\mathfrak m\)。平坦性使该循环子模仍嵌入整个扩张模，故任何非零模都不被消去。
+\end{proof}
+
+\begin{proposition}\label{g4:prop:2004:local-flatness}
+	设 \(X\) 是有限型复概形，\(x\in X(\mathbb C)\)，\(A=\mathcal O_{X,x}\)、\(B=\mathcal O_{X^{\mathrm{an}},x}\)。自然局部环同态 \(A\to B\) 忠实平坦。对任意有限 \(A\)-模 \(M\)，映射 \(M\to M\otimes_AB\) 单射。
+\end{proposition}
+\begin{proof}
+	将一个含 \(x\) 的仿射开集嵌入 \(\mathbb A^s_{\mathbb C}\)，平移坐标使 \(x=0\)，可写
+	\[
+		A=\mathbb C[z_1,\ldots,z_s]_{(z)}/I,
+		\qquad B=\mathbb C\{z_1,\ldots,z_s\}/I\mathbb C\{z\}.
+	\]
+	多项式局部环 Noether，收敛级数环由\cref{g4:thm:1403:noetherian}也 Noether。模坐标极大理想的 \(r\) 次幂时，两者均只保留次数小于 \(r\) 的 Taylor 多项式；因此其完备化自然同构为
+	\[
+		\widehat A\cong\mathbb C[[z_1,\ldots,z_s]]/I\mathbb C[[z]]
+		\cong\widehat B=:C.
+	\]
+	商与完备化的交换来自前一引理对有限呈示的应用，故这里也包含非根理想的情形。
+
+	对有限 \(A\)-模单射 \(M\to N\)，令 \(K\) 为 \(M\otimes_AB\to N\otimes_AB\) 的核。它是有限 \(B\)-模。因 \(C\) 对 \(B\) 平坦，\(K\otimes_BC\) 等于进一步张量后的核；因 \(C\) 对 \(A\) 平坦，该核为零。\(C\) 对 \(B\) 忠实，故 \(K=0\)。上一个引理末段的有限关系论证给出全部模上的平坦性。又因两局部环的剩余域同为 \(\mathbb C\)，其极大理想保持真，扩张忠实。最后 \(M\to M\otimes_AB\to M\otimes_AC=\widehat M\) 的复合单射，所以第一箭头也单射。
+\end{proof}
+
+这个证明保留了函数关系及其任意有限阶邻域。解析化虽然增加局部函数，却不会消去一个非零的有限模，也不会破坏原来矩阵的正合关系。
+
+\begin{proposition}\label{g4:prop:2004:exact-analytification}
+	在有限型复概形上，凝聚层的解析化保持短正合列、核、像与余核，并反映零对象及同构。解析化与有限直和、张量积及闭浸入的直接像相容。
+\end{proposition}
+\begin{proof}
+	在每个复数值点取茎，正合性就是前一命题的平坦性。有限呈示解析化后仍为有限呈示，由\cref{g4:prop:1404:coherent-operations}得到解析凝聚性。若 \(\mathcal F^{\mathrm{an}}=0\)，忠实性使 \(\mathcal F\) 在每个闭点的茎为零；凝聚层的非空支集是闭集，在有限型复概形中必含闭点，故 \(\mathcal F=0\)。对核和余核应用此结论，便能反映同构。
+
+	直和与张量相容由张量结合律给出。若 \(i:Y\hookrightarrow X\) 对应理想层 \(\mathcal I\)，则局部 \(\mathcal O_Y=A/I\)，而其解析化为 \(B/IB\)。对于有限 \(A/I\)-模 \(M\)，有
+	\[
+		M\otimes_AB\cong M\otimes_{A/I}(B/IB).
+	\]
+	两种直接像的茎在 \(Y\) 外均为零，在 \(Y\) 上由该式识别，故 \((i_*\mathcal F)^{\mathrm{an}}\cong i_*^{\mathrm{an}}\mathcal F^{\mathrm{an}}\)。
+\end{proof}
 
 \subsection{扭转线丛的上同调比较}
 \label{g4:subsec:2004:02}
-待撰写
+记 \(P=\mathbb P^n_{\mathbb C}\)、\(P^{\mathrm{an}}=\mathbb{CP}^n\)。第一节定义的解析化来自连续映射 \(\epsilon:P^{\mathrm{an}}\to P\) 及环层同态 \(\epsilon^{-1}\mathcal O_P\to\mathcal O_{P^{\mathrm{an}}}\)。代数开集上的截面因而成为相应解析开集上的截面。这给出自然比较映射
+\begin{equation}\label{g4:eq:2004:comparison-map}
+	c^q_{\mathcal F}:H^q(P,\mathcal F)
+	\longrightarrow H^q(P^{\mathrm{an}},\mathcal F^{\mathrm{an}}).
+\end{equation}
+具体构造可在有限仿射覆盖的 Čech 复形上进行：先把代数截面逐交集送为解析截面，再使用 Čech 到层上同调的自然映射。代数侧由\cref{g4:prop:2001:cech-comparison}计算上同调，解析侧此处只用自然映射，未假定这些交集对所有解析凝聚层无上同调。覆盖细化的链同伦使构造与选择无关。对短正合列取相应的覆盖与消解双复形，提升闭元再取余边界的操作彼此相容，故比较映射也与连接同态交换。
+
+\begin{theorem}\label{g4:thm:2004:twist-comparison}
+	对所有 \(n\ge0\)、\(k\in\mathbb Z\)、\(q\ge0\)，自然映射
+	\[
+		H^q(\mathbb P^n_{\mathbb C},\mathcal O(k))
+		\longrightarrow H^q(\mathbb{CP}^n,\mathcal O(k)^{\mathrm{an}})
+	\]
+	是同构。
+\end{theorem}
+\begin{proof}
+	先取 \(k=0\)。代数侧由\cref{g4:thm:2001:projective-twist-cohomology}可知只有零次的常数。解析侧的全纯函数也为常数，由紧性和最大模原理得到。正次消失可以用已经证明的曲率理论：射影坐标换图的 Jacobian 行列式表明
+	\[
+		K_{\mathbb{CP}^n}\cong\mathcal O(-n-1)^{\mathrm{an}}.
+	\]
+	具体地，从 \(Z_i\ne0\) 换到 \(Z_j\ne0\)，将各仿射坐标除以 \(Z_j/Z_i\)，其顶次微分的变换因子为固定符号乘 \((Z_j/Z_i)^{-n-1}\)；调整各图的顶次基符号后，正是上述扭转的过渡函数。\(\mathcal O(n+1)\) 的 Fubini--Study 度量正，故\cref{g4:thm:1803:nakano-vanishing}应用于 \(K\otimes\mathcal O(n+1)\cong\mathcal O\)，得到 \(H^q(\mathcal O)=0\)、\(1\le q\le n\)。\(q>n\) 时 Dolbeault 消解已无相应项。于是 \(k=0\) 的比较在所有次数均为同构。
+
+	现对 \(n\) 归纳，\(n=0\) 是一个点，所有扭转均平凡。设低一维已证，取坐标超平面 \(H\cong\mathbb P^{n-1}\)，其方程为 \(t\)。代数短正合列
+	\[
+		0\longrightarrow\mathcal O(k-1)
+		\xrightarrow{\ t\ }\mathcal O(k)
+		\longrightarrow i_*\mathcal O_H(k)\longrightarrow0
+	\]
+	解析化后仍正合。对应的上同调长正合列构成交换图；闭浸入直接像不改变上同调，因为它保持松弛消解且整体截面不变。归纳假设使 \(\mathcal O_H(k)\) 的比较在全部次数为同构。五引理遂说明：\(\mathcal O(k-1)\) 的全部比较成立，当且仅当 \(\mathcal O(k)\) 的全部比较成立。由已证的 \(k=0\)，向两边逐个整数推进，得到所有 \(k\)。
+\end{proof}
+
+这里比较的是由代数截面进入解析截面所定义的自然映射。因此它不仅说明两边维数相同，还保证第一节算出的单项式上同调类在解析侧给出同一组基。
 
 \subsection{有限呈示和长正合列归纳}
 \label{g4:subsec:2004:03}
-待撰写
+一般凝聚层可以逐次由扭转线丛的有限直和覆盖。每次取核后仍凝聚，因此我们可以把问题向更高的上同调次数移动。为使这种移动停下来，只须先给出一个统一的有限上界；不需要最佳的维数界。
+
+\begin{lemma}\label{g4:lem:2004:topological-bound}
+	设 \(n\ge0\)，\(D=(n+1)^2\)。对 \(\mathbb{CP}^n\) 上任意交换群层 \(\mathcal A\)，有 \(H^q(\mathbb{CP}^n,\mathcal A)=0\)、\(q>D\)。
+\end{lemma}
+\begin{proof}
+	将 \([Z]\) 送到 Hermitian 矩阵 \(ZZ^*/\|Z\|^2\)，得到到实 \(D\) 维向量空间的连续单射。因为源紧、靶 Hausdorff，它是到像的同胚。给定该紧像的一份开覆盖，取一个 Lebesgue 数。将 \(\mathbb R^D\) 的足够细立方格作相容的单形剖分，例如每个立方体按坐标增量的全部排列分成单形。顶点的开星形邻域直径小于该 Lebesgue 数，所以与紧像的交细化给定覆盖；紧性使我们只需有限个这样的邻域。
+
+	若若干顶点的开星形邻域有公共点，这些顶点都属于含该点的最小单形，故个数至多 \(D+1\)。因此这份覆盖的交错 Čech 复形在次数 \(q>D\) 为零。每份开覆盖都能如此细化，故覆盖极限中的 Čech 上同调在这些次数为零。第二卷定理7.2.10的 Čech 与层上同调比较，在 Hausdorff、第二可数、局部紧空间上适用于任意交换群层；\(\mathbb{CP}^n\) 满足这些条件，故得到结论。
+\end{proof}
+
+\begin{lemma}\label{g4:lem:2004:descending-comparison}
+	固定 \(P=\mathbb P^n_{\mathbb C}\) 及 \(q\ge0\)。若每个代数凝聚层 \(\mathcal F\) 的 \(c^{q+1}_{\mathcal F}\) 都是同构，且扭转线丛有限直和的比较在所有次数均为同构，则每个代数凝聚层的 \(c^q_{\mathcal F}\) 也是同构。
+\end{lemma}
+\begin{proof}
+	由\cref{g4:cor:2001:twist-presentation}选取
+	\[
+		0\to\mathcal K\to\mathcal E\to\mathcal F\to0,
+		\qquad \mathcal E=\bigoplus_{j=1}^r\mathcal O(a_j).
+	\]
+	解析化正合，长正合列给出交换图
+	\[
+	\begin{tikzcd}[column sep=small]
+		H^q(\mathcal K)\arrow[r]\arrow[d,"c^q_{\mathcal K}"]&
+		H^q(\mathcal E)\arrow[r]\arrow[d,"\cong"]&
+		H^q(\mathcal F)\arrow[r]\arrow[d,"c^q_{\mathcal F}"]&
+		H^{q+1}(\mathcal K)\arrow[r]\arrow[d,"\cong"]&
+		H^{q+1}(\mathcal E)\arrow[d,"\cong"]\\
+		H^q(\mathcal K^{\mathrm{an}})\arrow[r]&
+		H^q(\mathcal E^{\mathrm{an}})\arrow[r]&
+		H^q(\mathcal F^{\mathrm{an}})\arrow[r]&
+		H^{q+1}(\mathcal K^{\mathrm{an}})\arrow[r]&
+		H^{q+1}(\mathcal E^{\mathrm{an}}).
+	\end{tikzcd}
+	\]
+	为节省位置，图中省略了各行的底空间。先证明中间箭头满射。解析类的连接像可以由上行 \(H^{q+1}(\mathcal K)\) 提升；该提升在 \(H^{q+1}(\mathcal E)\) 中为零，因为最右比较单射，所以来自一个上行 \(H^q(\mathcal F)\) 的类。减去其比较像后，原解析类来自 \(H^q(\mathcal E^{\mathrm{an}})\)，再利用第二个竖箭头满射即可提升。因此在次数 \(q\)，对全部凝聚层的比较已经证明满射。
+
+	将这项结论应用于 \(\mathcal K\)。若 \(a\in H^q(\mathcal F)\) 的比较像为零，右侧同构使其连接像为零，故 \(a\) 来自 \(b\in H^q(\mathcal E)\)。\(b\) 的解析像来自 \(H^q(\mathcal K^{\mathrm{an}})\)，而刚证的满射性允许把这个类提升到 \(H^q(\mathcal K)\)。减去其像后，\(b\) 的解析像为零；第二个竖箭头单射使所得 \(b\) 为零，故 \(a=0\)。这证明单射。
+\end{proof}
+
+这一论证在每个次数先对全部凝聚层证明满射，再利用核的满射性证明单射。若只对一个固定层运行五引理，最左边的未知比较就会留下缺口。
 
 \subsection{一般凝聚层的上同调比较}
 \label{g4:subsec:2004:04}
-待撰写
+\begin{theorem}\label{g4:thm:2004:cohomology-comparison}
+	设 \(X\) 为复数域上的射影概形，\(\mathcal F\) 为代数凝聚层。对每个 \(q\ge0\)，自然映射
+	\[
+		H^q(X,\mathcal F)\xrightarrow{\ \cong\ }
+		H^q(X^{\mathrm{an}},\mathcal F^{\mathrm{an}})
+	\]
+	是同构。该同构对层态射自然，并与短正合列的连接同态相容。
+\end{theorem}
+\begin{proof}
+	先取 \(X=\mathbb P^n\)。代数侧由有限标准仿射覆盖得到 \(q>n\) 时消失，解析侧由\cref{g4:lem:2004:topological-bound}在 \(q>D\) 消失，所以比较在所有 \(q>D\) 是零空间之间的同构。\cref{g4:thm:2004:twist-comparison}已经处理所有扭转线丛。反复应用\cref{g4:lem:2004:descending-comparison}，按 \(q=D,D-1,\ldots,0\) 递降，得到全部凝聚层的比较。
+
+	一般 \(X\) 取闭浸入 \(i:X\hookrightarrow\mathbb P^n\)。\(i_*\mathcal F\) 凝聚，且解析化与此直接像相容。闭浸入的直接像保持松弛层、保持正合，并使整体截面相同，因而
+	\[
+		H^q(X,\mathcal F)=H^q(\mathbb P^n,i_*\mathcal F)
+	\]
+	及解析侧的对应等式成立。应用刚证的射影空间比较即得结论。自然性与连接同态相容性来自\eqref{g4:eq:2004:comparison-map}的构造，推广时保持不变。
+\end{proof}
+
+至此还没有用到解析凝聚层的整体生成或代数化。特别地，这条比较定理可用于上一节的低维归纳，而不会与高次扭转生成互相预设。
 
 \subsection{Hom 比较及全忠实性}
 \label{g4:subsec:2004:05}
-待撰写
+对象之间的映射也必须比较。层 Hom 是一个局部对象；整体 Hom 则是它的零次上同调。有限呈示使前者归结为有限矩阵的核，平坦性正好保证这个核不变。
+
+\begin{proposition}\label{g4:prop:2004:hom-sheaf}
+	设 \(X\) 为有限型复概形，\(\mathcal F,\mathcal G\) 为代数凝聚层。则自然映射
+	\[
+		\mathcal H om_{\mathcal O_X}(\mathcal F,\mathcal G)^{\mathrm{an}}
+		\longrightarrow
+		\mathcal H om_{\mathcal O_{X^{\mathrm{an}}}}
+		(\mathcal F^{\mathrm{an}},\mathcal G^{\mathrm{an}})
+	\]
+	为同构。
+\end{proposition}
+\begin{proof}
+	在一点的局部环上，选有限呈示 \(A^a\to A^b\to M\to0\)，将目标模记为 \(N\)。取 Hom 得
+	\[
+		0\to\operatorname{Hom}_A(M,N)\to N^b\to N^a.
+	\]
+	与 \(B\) 张量后仍正合；另一方面，解析化的呈示给出同一个 \((N\otimes_AB)^b\to(N\otimes_AB)^a\) 的核。这两个核的识别正是所述自然映射在茎上的映射，故可粘合为层同构。
+\end{proof}
+
+\begin{theorem}\label{g4:thm:2004:fully-faithful}
+	设 \(X\) 为复射影概形，\(\mathcal F,\mathcal G\) 为代数凝聚层。则
+	\[
+		\operatorname{Hom}_{\mathcal O_X}(\mathcal F,\mathcal G)
+		\xrightarrow{\ \cong\ }
+		\operatorname{Hom}_{\mathcal O_{X^{\mathrm{an}}}}
+		(\mathcal F^{\mathrm{an}},\mathcal G^{\mathrm{an}}).
+	\]
+	因此解析化在凝聚层范畴上全忠实。
+\end{theorem}
+\begin{proof}
+	第一节的有限呈示论证保证 \(\mathcal H om(\mathcal F,\mathcal G)\) 凝聚。对它应用零次上同调比较，再用前一命题，便得到所列同构。局部 Hom 的整体截面就是层态射：局部映射的相容性由层公理粘合。这识别了整个 Hom 集，因而同时给出存在性与唯一性，并保持复合。
+\end{proof}
 
 \subsection{解析凝聚层的代数化构造}
 \label{g4:subsec:2004:06}
-待撰写
+现在将解析层写成两个扭转直和之间映射的余核。前一小节保证该映射来自代数矩阵，所以只须在代数侧取同一余核。这里所需的生成结果与环境维数归纳如下衔接。
 
-\subsection{代数化唯一性及张量、对偶相容}
+\begin{theorem}\label{g4:thm:2004:algebraization}
+	设 \(X\) 为复射影概形，\(\mathcal M\) 为 \(X^{\mathrm{an}}\) 上的解析凝聚层。则存在代数凝聚层 \(\mathcal F\) 以及同构 \(\mathcal F^{\mathrm{an}}\cong\mathcal M\)。
+\end{theorem}
+\begin{proof}
+	先对 \(\mathbb P^n\) 的环境维数 \(n\) 归纳。\(n=0\) 时，两侧都是有限维复向量空间。设 \(n-1\) 维已知代数化，则上一节\cref{g4:thm:2003:analytic-generation}的证明成立于维数 \(n\)：其中超平面上的两个凝聚层先由归纳假设代数化，应用已经对所有维数证明的上同调比较，再由代数 Serre 生成、消失和解析有限性完成提升。因此 \(\mathcal M\) 可被一个扭转直和 \(\mathcal E_0^{\mathrm{an}}\) 满射覆盖；核解析凝聚，再次应用同维生成，得到呈示
+	\[
+		\mathcal E_1^{\mathrm{an}}\xrightarrow{\ A\ }
+		\mathcal E_0^{\mathrm{an}}\longrightarrow\mathcal M\longrightarrow0,
+	\]
+	其中 \(\mathcal E_0,\mathcal E_1\) 是代数扭转线丛的有限直和。
+
+	由全忠实性，\(A=a^{\mathrm{an}}\) 对唯一的代数态射 \(a:\mathcal E_1\to\mathcal E_0\) 成立。令 \(\mathcal F=\operatorname{coker}a\)。它是代数凝聚层，解析化的右正合性给出 \(\mathcal F^{\mathrm{an}}\cong\mathcal M\)。这完成维数 \(n\) 的代数化；随后该维数的解析生成与消失也都成立。归纳只向严格较低维数调用代数化，所以闭合。
+
+	一般取 \(i:X\hookrightarrow\mathbb P^n\)，理想层记为 \(\mathcal I\)。\(i_*^{\mathrm{an}}\mathcal M\) 是射影空间上的凝聚解析层，刚证结论给一个代数层 \(\mathcal G\) 将其代数化。乘法映射
+	\[
+		\mathcal I\otimes\mathcal G\longrightarrow\mathcal G
+	\]
+	解析化为零，因为 \(i_*^{\mathrm{an}}\mathcal M\) 被 \(\mathcal I^{\mathrm{an}}\) 消去。全忠实性使原映射也为零，故 \(\mathcal I\mathcal G=0\)。局部地，一个被 \(I\) 消去的有限 \(A\)-模就是有限 \(A/I\)-模，所以 \(\mathcal G=i_*\mathcal F\) 对某个 \(X\) 上的凝聚层成立。解析化与闭浸入相容，限制回 \(X^{\mathrm{an}}\) 即得所求同构。此步骤保留了理想的全部幂零信息。
+\end{proof}
+
+\subsection{代数化的唯一性与函子相容性}
 \label{g4:subsec:2004:07}
-待撰写
-% 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。
+\begin{theorem}[射影 GAGA]\label{g4:thm:2004:projective-gaga}
+	对复数域上的射影概形 \(X\)，解析化给出正合范畴等价
+	\[
+		\operatorname{Coh}(X)\simeq\operatorname{Coh}(X^{\mathrm{an}}),
+	\]
+	并保持全部凝聚层上同调。它与有限直和、张量积和层 Hom 相容，因而与对偶 \(\mathcal F^\vee=\mathcal H om(\mathcal F,\mathcal O_X)\) 相容。局部自由性及其秩在这项对应中保持并可反向识别。
+\end{theorem}
+\begin{proof}
+	存在性为前一定理，全忠实性保证范畴等价。更具体地，若 \(\alpha:\mathcal F^{\mathrm{an}}\to\mathcal M\)、\(\beta:\mathcal G^{\mathrm{an}}\to\mathcal M\) 是两项代数化，则 \(\beta^{-1}\alpha\) 唯一提升为 \(f:\mathcal F\to\mathcal G\)。其解析逆也唯一提升，复合的忠实性使两者互逆。因此唯一性是相对于所给解析识别的唯一同构。上同调、张量和 Hom 的相容已分别证明；取 \(\mathcal G=\mathcal O_X\) 即得对偶相容。
+
+	局部自由模扩张后当然仍自由。反过来，在复数值点令 \(M\otimes_AB\cong B^r\)。两边剩余域相同，故 \(\dim_{\mathbb C}M/\mathfrak mM=r\)。选择一组提升，由 Nakayama 引理得到满射 \(A^r\to M\)。其解析化为 \(B^r\to B^r\) 的满射，模极大理想可逆，所以矩阵行列式为单位，该映射是同构。平坦性与忠实性使原满射的核为零，因而 \(M\cong A^r\)。有限呈示使这组基在一个代数开邻域中仍为基：呈示映射的有限核、余核在该点为零，可同时缩小使它们消失。这样的邻域覆盖所有闭点，补集若非空会含闭点，所以覆盖整个 \(X\)。
+\end{proof}
+
+GAGA 是法语 \emph{géométrie algébrique et géométrie analytique} 的缩写。这里的结论同时包含奇异及非约化射影概形。对偶相容表示所得对象及映射相同；一般凝聚层的对偶函子本身未必正合，这一点不由范畴等价改变。
+
+\begin{corollary}\label{g4:cor:2004:map-algebraization}
+	设 \(X,Y\) 是复射影概形。每个解析空间态射 \(f:X^{\mathrm{an}}\to Y^{\mathrm{an}}\) 都是唯一代数态射 \(g:X\to Y\) 的解析化。
+\end{corollary}
+\begin{proof}
+	固定 \(Y\hookrightarrow\mathbb P^r\)，拉回 \(\mathcal O_Y(1)^{\mathrm{an}}\) 及坐标截面，得到 \(X^{\mathrm{an}}\) 上的线丛和无基点截面 \(t_0,\ldots,t_r\)。由 GAGA 及局部自由性的反映，它们来自代数线丛 \(L\) 和截面 \(s_0,\ldots,s_r\)。求值映射 \(\mathcal O_X^{r+1}\to L\) 的余核解析化为零，故原余核为零。这些截面定义代数态射 \(g:X\to\mathbb P^r\)，在 \(s_i\ne0\) 的开集上以 \(s_j/s_i\) 表示，其解析化就是给定映射的射影坐标。
+
+	若 \(P\) 是定义 \(Y\) 的任一齐次方程，次数为 \(d\)，则 \(P(s_0,\ldots,s_r)\in H^0(X,L^d)\) 的解析化为零。零次比较单射使它本身为零，所以 \(g\) 通过由全部这些方程定义的闭子概形 \(Y\) 因子化。这里使用的是定义理想中的方程，而不只是它们在点集上消失，故保留非约化结构。唯一性可在目标仿射图核对：两个态射解析化相同，使每个坐标函数的差在全部闭点的解析芽为零；局部环映射的单射性使代数芽也为零，因而两态射相同。
+\end{proof}

@@ -1,35 +1,328 @@
 % !TeX root = ../../Book5.tex
 % 纲要标题：### 16.2 模的忠实平坦下降
 % 纲要位置：几何学计划纲要.md，第 5643 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
-% * Amitsur 复形的最低正合性
+% * Amitsur 复形的低阶正合性
 % * 等化子构造下降模
 % * 基变换恢复及有限呈示
-% * 局部自由、秩和线丛的下降
+% * 局部自由层的下降
 % 
 % 纲要内容结束
 
 \section{模的忠实平坦下降}
 \label{g5:sec:1602}
 
-待撰写
+给定一个 \(B\) 模 \(N\) 和下降同构，最自然的候选底模是那些在两次拉回后彼此一致的元素。难点在于，这些元素是否足够：能否用 \(B\) 中的系数把它们组合成任意 \(n\in N\)，并且恰好恢复原来的线性关系？平坦性让等化子在张量后仍是等化子，余循环给出所需的相容张量，对角条件则使恢复映射有逆。这个构造适用于任意模；有限呈示与局部自由性在构造完成后另行检测。
 
-\subsection{Amitsur 复形的最低正合性}
+\subsection{Amitsur 复形的低阶正合性}
 \label{g5:subsec:1602:01}
-待撰写
+
+第六章已经证明，忠实平坦扩张后的双重比较可以恢复原模。把三重、四重张量也写进来，会得到同一计算的系统形式。
+
+\begin{definition}\label{g5:def:amitsur-complex}
+	设 \(A\to B\) 为交换环同态，\(M\) 为 \(A\) 模。其加法模版本的\term[Amitsurfuxing]{Amitsur 复形}[Amitsur complex]\footnote{希姆雄·阿夫拉罕·阿米楚尔（\OriginalHebrewName{שמשון אברהם עמיצור}，Shimshon Avraham Amitsur，1921--1994），以色列数学家，研究环的多项式恒等式与中心单代数。他利用域扩张的张量幂及其中插入单位的映射，研究不要求 Galois 条件的分裂代数上同调；这里使用相同张量构造的加法模形式。}取
+	\[
+		C^{-1}=M,\qquad
+		C^q=B^{\otimes_A(q+1)}\otimes_A M\quad(q\ge0).
+	\]
+	增广映射为 \(\mathrm d^{-1}(m)=1\otimes m\)。对 \(q\ge0\)，微分 \(\mathrm d^q:C^q\to C^{q+1}\) 是在各位置插入一个 \(1\) 的交错和：
+	\[
+		\mathrm d^q(b_0\otimes\cdots\otimes b_q\otimes m)
+		=
+		\sum_{i=0}^{q+1}(-1)^i
+		b_0\otimes\cdots\otimes b_{i-1}
+		\otimes1\otimes b_i\otimes\cdots\otimes b_q\otimes m.
+	\]
+	端点 \(i=0,q+1\) 分别表示在全部 \(b_j\) 之前、之后插入单位。
+\end{definition}
+
+连续插入两个单位时，每一对最终位置都有两种插入次序：先插左边与先插右边对应的符号相反。它们逐对相消，所以 \(\mathrm d^{q+1}\mathrm d^q=0\)。最低几项具体为
+\[
+	0\longrightarrow M\longrightarrow B\otimes_A M
+	\xrightarrow{\mathrm d^0}B\otimes_A B\otimes_A M
+	\xrightarrow{\mathrm d^1}B\otimes_A B\otimes_A B\otimes_A M,
+\]
+其中
+\[
+	\begin{aligned}
+		\mathrm d^0(b\otimes m)
+		&=1\otimes b\otimes m-b\otimes1\otimes m,\\
+		\mathrm d^1(b\otimes c\otimes m)
+		&=1\otimes b\otimes c\otimes m
+		-b\otimes1\otimes c\otimes m
+		+b\otimes c\otimes1\otimes m.
+	\end{aligned}
+\]
+第一行与\cref{g5:thm:faithful-flat-equalizer}中的差同态完全相同。
+
+\begin{proposition}\label{g5:prop:amitsur-exact}
+	设 \(A\to B\) 为忠实平坦同态，\(M\) 为任意 \(A\) 模。则上述增广 Amitsur 复形正合。
+\end{proposition}
+\begin{proof}
+	由\cref{g5:prop:faithful-flat-reflects-exactness}，只须在整个复形左边再张量一个 \(B\) 后证明正合。把新加的因子标为 \(b_*\)，并记
+	\(\widetilde C^q=B\otimes_A C^q\)、
+	\(\widetilde{\mathrm d}^{\,q}=1\otimes\mathrm d^q\)。
+	定义降次数同态
+	\[
+		h^q:\widetilde C^q\longrightarrow\widetilde C^{q-1},
+		\qquad
+		h^q(b_*\otimes b_0\otimes\cdots\otimes b_q\otimes m)
+		=b_*b_0\otimes b_1\otimes\cdots\otimes b_q\otimes m
+	\]
+	对 \(q\ge0\) 成立。它只是把新因子与第一个旧因子相乘。
+
+	有 \(h^0\widetilde{\mathrm d}^{\,-1}=1\)。对 \(q\ge0\)，在
+	\(h^{q+1}\widetilde{\mathrm d}^{\,q}\) 中，插入位置 \(i=0\) 的项给出恒等映射；其余各项分别与
+	\(\widetilde{\mathrm d}^{\,q-1}h^q\) 中位置 \(i-1\) 的项相同而符号相反。因此
+	\[
+		h^{q+1}\widetilde{\mathrm d}^{\,q}
+		+\widetilde{\mathrm d}^{\,q-1}h^q
+		=1_{\widetilde C^q}.
+	\]
+	这给出收缩同伦。若 \(\widetilde{\mathrm d}^{\,q}z=0\)，便有
+	\(z=\widetilde{\mathrm d}^{\,q-1}h^q(z)\)，故每个闭链都是边界；增广项的单射也由左逆得到。于是张量后的序列逐处正合，忠实平坦性将正合性传回。
+\end{proof}
+
+下降中最先使用的是零次正合性：一份扩张后的元素能下降，当且仅当两份拉回相等。上面的收缩计算说明，交错比较的相容关系本身也没有遗漏下一层线性关系。最低等化子结论对应于\cite[第VIII讲，推论1.5，第155页]{Grothendieck2003SGA1}。
 
 \subsection{等化子构造下降模}
 \label{g5:subsec:1602:02}
-待撰写
+
+现在 \(N\) 只给在 \(B\) 上，不预先假定它来自某个 \(A\) 模。固定\cref{g5:def:descent-datum}的方向
+\[
+	\theta:N\otimes_A B\xrightarrow{\ \sim\ }B\otimes_A N,
+	\qquad \rho(n)=\theta(n\otimes1).
+\]
+取候选底模
+\begin{equation}\label{g5:eq:descent-invariant-module}
+	M=N^\theta
+	=\{n\in N:\rho(n)=1\otimes n\}
+	=\ker\bigl(\rho-\tau:N\to B\otimes_A N\bigr),
+	\qquad \tau(n)=1\otimes n.
+\end{equation}
+这里 \(\rho,\tau\) 都是 \(A\) 线性，所以 \(M\) 是 \(A\) 子模；通常不是 \(B\) 子模。相容元素只应允许底环系数，扩展到 \(B\) 后才重新得到全部 \(N\)。
+
+\begin{theorem}\label{g5:thm:faithfully-flat-module-descent}
+	设 \(A\to B\) 为忠实平坦的交换含幺环同态，\((N,\theta)\) 为任意模下降数据。令 \(M=N^\theta\) 如\eqref{g5:eq:descent-invariant-module}。则
+	\[
+		\beta:B\otimes_A M\xrightarrow{\ \sim\ }N,
+		\qquad b\otimes m\longmapsto bm
+	\]
+	是保持下降数据的同构。于是
+	\[
+		D:\operatorname{Mod}(A)\xrightarrow{\ \sim\ }\operatorname{Desc}(B/A)
+	\]
+	为范畴等价，其逆函子由上述等化子给出。
+\end{theorem}
+\begin{proof}
+	先说明余循环怎样给出 \(\beta\) 的逆。对等化子正合列张量平坦 \(A\) 模 \(B\)，得到
+	\[
+		0\longrightarrow B\otimes_A M
+		\xrightarrow{i}B\otimes_A N
+		\xrightarrow{\,1\otimes(\rho-\tau)\,}
+		B\otimes_A B\otimes_A N.
+	\]
+	若 \(\rho(n)=\sum_j b_j\otimes n_j\)，由\eqref{g5:eq:descent-coaction-identities}，
+	\[
+		(1\otimes\rho)\rho(n)
+		=\sum_j b_j\otimes1\otimes n_j
+		=(1\otimes\tau)\rho(n).
+	\]
+	所以整个张量 \(\rho(n)\) 落在最后箭头的核，因而唯一来自某个
+	\(\alpha(n)\in B\otimes_A M\)。这定义同态
+	\[
+		\alpha:N\longrightarrow B\otimes_A M,\qquad i\alpha=\rho.
+	\]
+	因为 \(\rho(bn)=(b\otimes1)\rho(n)\)，且 \(i\) 单射，\(\alpha\) 为 \(B\) 线性。此处只证明整个和属于 \(B\otimes_A M\)，不需要、也不能由张量等式逐项断言各 \(n_j\) 属于 \(M\)。
+
+	令 \(\varepsilon:B\otimes_A N\to N\) 为乘法，\(\varepsilon(b\otimes n)=bn\)。对角条件给出 \(\varepsilon\rho=1_N\)，而 \(\varepsilon i=\beta\)，故
+	\[
+		\beta\alpha=\varepsilon i\alpha=\varepsilon\rho=1_N.
+	\]
+	反向对 \(m\in M\) 有 \(\rho(m)=1\otimes m\)，所以
+	\[
+		i\alpha\beta(b\otimes m)
+		=\rho(bm)=b\otimes m=i(b\otimes m).
+	\]
+	由 \(i\) 单射，得到 \(\alpha\beta=1\)。这就证明 \(\beta\) 是同构。
+
+	还要检查它保持原有数据。\(B\otimes_A M\) 的典范 \(\rho\) 为
+	\(b\otimes m\mapsto b\otimes(1\otimes m)\)。因此
+	\[
+		\rho\beta(b\otimes m)=b\otimes m
+		=(1\otimes\beta)\bigl(b\otimes(1\otimes m)\bigr),
+	\]
+	正是所需相容式。保持数据的同态把等化子映到等化子，故 \(N\mapsto N^\theta\) 也是函子。
+
+	最后，若从任意 \(A\) 模 \(L\) 出发，给 \(B\otimes_A L\) 典范数据，上一小节的零次正合性给出
+	\((B\otimes_A L)^{\theta_L}=1\otimes L\cong L\)。
+	结合刚证明的 \(\beta\)，两次复合函子都自然同构于恒等函子。态射对应也与\cref{g5:prop:descent-full-faithful}相同，所以得到范畴等价。
+\end{proof}
+
+等化子、恢复同构及其唯一性对应于\cite[第VIII讲，定理1.1、推论1.3及引理1.6，第153--156页]{Grothendieck2003SGA1}。证明中平坦性负责保留等化子的核，忠实性负责从典范数据重新识别原来的底模；两项作用都可在公式中直接指出。
+
+\begin{proposition}\label{g5:prop:descent-tensor-operations}
+	设 \(A\to B\) 忠实平坦。模下降等价与张量积、单位模、直和及短正合列相容。具体地，若 \((N,\theta)\)、\((N',\theta')\) 的下降模为 \(M,M'\)，则 \(N\otimes_BN'\) 上自然张量下降数据的下降模典范同构于 \(M\otimes_AM'\)；\(B\) 的典范数据下降为 \(A\)。下降同态的核与余核具有诱导数据，并分别下降为底模同态的核与余核。
+\end{proposition}
+\begin{proof}
+	两份数据的张量同构由
+	\[
+		p_i^*(N\otimes_BN')
+		\cong p_i^*N\otimes_{B\otimes_A B}p_i^*N'
+	\]
+	定义，再使用 \(\theta\otimes\theta'\)。三重积上的余循环由两份余循环张量得到。自然同构
+	\[
+		(B\otimes_A M)\otimes_B(B\otimes_A M')
+		\cong B\otimes_A(M\otimes_A M')
+	\]
+	把 \((b\otimes m)\otimes(c\otimes m')\) 送到 \(bc\otimes(m\otimes m')\)，在两次拉回后仍是同一公式，所以保持下降数据。由唯一性，张量对象的下降就是 \(M\otimes_AM'\)。单位模和直和同样由张量的自然同构得到。
+
+	两张 \(B\to B\otimes_A B\) 都是平坦基变换，所以拉回保持核，且总保持余核。下降同态的交换方块于是把两边的核、余核分别同构起来；余循环由原同构的限制或商映射继承。恢复同构把它们识别为底模相应核、余核的基变换。短正合性再由\cref{g5:prop:faithful-flat-reflects-exactness}检测。
+\end{proof}
+
+例如，一个相容的双线性乘法 \(N\otimes_BN\to N\) 可唯一下降为 \(M\otimes_AM\to M\)，相容的单位映射 \(B\to N\) 也可下降。结合律、交换律及单位律是有限张交换图，它们在忠实平坦基变换后成立便在底上成立。这是后面下降仿射代数结构所需的模论事实；相关张量结构的说明见\cite[第VIII讲第2节开头，第158页]{Grothendieck2003SGA1}。
 
 \subsection{基变换恢复及有限呈示}
 \label{g5:subsec:1602:03}
-待撰写
 
-\subsection{局部自由、秩和线丛的下降}
+恢复同构还须与改变底环相容。若新底环不平坦，不能直接声称它与等化子的核交换；可以先用已经恢复的对象，再重新应用下降定理。
+
+\begin{proposition}\label{g5:prop:descent-arbitrary-base-change}
+	设 \(A\to B\) 忠实平坦，\((N,\theta)\) 的下降模为 \(M\)。对任意 \(A\) 代数 \(A'\)，令
+	\[
+		B'=B\otimes_AA',\qquad N'=B'\otimes_BN,
+	\]
+	并给 \(N'\) 基变换所得的数据 \(\theta'\)。则自然映射为同构
+	\[
+		A'\otimes_AM\xrightarrow{\ \sim\ }(N')^{\theta'}.
+	\]
+\end{proposition}
+\begin{proof}
+	由\cref{g5:prop:faithful-flat-base-change}，\(A'\to B'\) 仍忠实平坦。恢复同构给出
+	\[
+		N'\cong B'\otimes_B(B\otimes_AM)
+		\cong B'\otimes_{A'}(A'\otimes_AM).
+	\]
+	这些同构只是重排张量，故把 \(\theta'\) 识别为右端的典范下降数据。在 \(A'\to B'\) 上再用主定理，右端的等化子就是 \(A'\otimes_AM\)。同构将 \(a'\otimes m\) 送到 \(a'm\) 的像，所以恰为陈述中的自然映射。
+\end{proof}
+
+现在讨论有限性。它的下降不要求先有一组能逐个下降的 \(B\) 生成元；只需把有限组生成元中出现的底模元素全部收集起来。
+
+\begin{proposition}\label{g5:prop:descent-finite-presentation}
+	设 \(A\to B\) 忠实平坦，\(M\) 为任意 \(A\) 模。则
+	\begin{equivalences}
+		\item \(M\) 有限生成，当且仅当 \(B\otimes_AM\) 是有限生成 \(B\) 模；
+		\item \(M\) 有限呈示，当且仅当 \(B\otimes_AM\) 是有限呈示 \(B\) 模。
+	\end{equivalences}
+	特别地，若给定的下降数据 \((N,\theta)\) 的 \(B\) 模 \(N\) 有限生成或有限呈示，其下降模也具有同一性质。
+\end{proposition}
+\begin{proof}
+	基变换保持有限生成与有限呈示，因为一份有限生成组或有限矩阵呈示可直接张量。反方向先设 \(B\otimes_AM\) 由有限个元素 \(z_1,\ldots,z_t\) 生成。每个 \(z_i\) 是有限和，故全部这些和中只出现有限多个 \(m_1,\ldots,m_s\in M\)。令 \(M_0=\sum_jAm_j\)。则
+	\(B\otimes_AM_0\to B\otimes_AM\) 满射，所以
+	\[
+		B\otimes_A(M/M_0)=0.
+	\]
+	忠实性使 \(M/M_0=0\)，于是 \(M\) 有限生成。
+
+	再设 \(B\otimes_AM\) 有限呈示。由刚证明的结论，选一个有限自由满射 \(A^r\to M\)，记核为 \(K\)。平坦性给出短正合列
+	\[
+		0\longrightarrow B\otimes_AK\longrightarrow B^r
+		\longrightarrow B\otimes_AM\longrightarrow0.
+	\]
+	有限呈示的核判据\cref{g5:prop:finite-presentation-kernel}表明 \(B\otimes_AK\) 有限生成。再用第一部分，\(K\) 有限生成，所以 \(M\) 有限呈示。对一般数据先用恢复同构 \(N\cong B\otimes_AM\)，便得到最后断言。
+\end{proof}
+
+这个证明先下降生成元，再下降关系，二者都依赖有限组元素能在同一次选择中处理。与\cite[第VIII讲，命题1.10及推论1.11，第157页]{Grothendieck2003SGA1}的有限性下降一致；这里不要求 \(A\) 或 \(B\) 为 Noether 环。
+
+\begin{proposition}\label{g5:prop:descent-flat-module}
+	设 \(A\to B\) 忠实平坦，\(M\) 为任意 \(A\) 模。则 \(M\) 在 \(A\) 上平坦，当且仅当 \(B\otimes_AM\) 在 \(B\) 上平坦。
+\end{proposition}
+\begin{proof}
+	必要性是平坦模的基变换性质。证明充分性时，取任意 \(A\) 模单射 \(U\to V\)，令
+	\(K=\ker(U\otimes_AM\to V\otimes_AM)\)。由于 \(B\) 平坦，有 \(B\otimes_AU\to B\otimes_AV\) 单射，且
+	\[
+		B\otimes_AK
+		\cong
+		\ker\bigl(
+			(B\otimes_AU)\otimes_B(B\otimes_AM)
+			\longrightarrow
+			(B\otimes_AV)\otimes_B(B\otimes_AM)
+		\bigr).
+	\]
+	假定的 \(B\) 平坦性使右端为零。忠实性再给出 \(K=0\)，这正是 \(M\) 在 \(A\) 上平坦的定义。
+\end{proof}
+
+\subsection{局部自由层的下降}
 \label{g5:subsec:1602:04}
-待撰写
+
+第二章已经把有限局部自由性分成有限呈示与平坦性两项。两项分别能够下降，所以局部自由性也能下降；自由秩则由剩余域向量空间直接比较。
+
+\begin{proposition}\label{g5:prop:descent-finite-locally-free}
+	设 \(A\to B\) 忠实平坦，\((N,\theta)\) 为模下降数据，\(M=N^\theta\)。则 \(M\) 是有限生成投射 \(A\) 模，当且仅当 \(N\) 是有限生成投射 \(B\) 模；等价地，两者对应的模层同时有限局部自由。若 \(\mathfrak q\in\operatorname{Spec}B\) 位于 \(\mathfrak p\in\operatorname{Spec}A\) 上方，则
+	\[
+		\operatorname{rank}_{\mathfrak q}N
+		=\operatorname{rank}_{\mathfrak p}M.
+	\]
+	因此固定有限秩，特别是秩一，也能下降。
+\end{proposition}
+\begin{proof}
+	由\cref{g5:thm:finite-presented-flat}，有限生成投射等价于有限呈示且平坦。前两命题分别使这两项条件在忠实平坦扩张前后等价，故得到第一部分。
+
+	对秩，恢复同构给出
+	\[
+		N\otimes_B\kappa(\mathfrak q)
+		\cong
+		(M\otimes_A\kappa(\mathfrak p))
+			\otimes_{\kappa(\mathfrak p)}\kappa(\mathfrak q).
+	\]
+	有限维向量空间扩域不改变维数，于是两边的自由秩相等。由\cref{g5:thm:faithful-flat-spectrum}，每个 \(\mathfrak p\) 都有上方 \(\mathfrak q\)，故若 \(N\) 的秩处处为同一个整数 \(r\)，则 \(M\) 的秩也处处为 \(r\)。
+\end{proof}
+
+若 \(N\) 的秩随点变化，相同底点上方的秩仍相等，且下降后的秩函数局部常数，因为 \(M\) 已是有限局部自由模。秩一的情形给出线丛下降。这里下降的是局部自由性；在扩张后恰好选到一个全局基，并不保证该基满足下降关系。
+
+\begin{example}\label{g5:exm:descent-free-to-nonfree-line}
+	取
+	\[
+		A=\mathbb Z[w],\qquad w^2=-5,\qquad
+		I=(2,1+w),\qquad B=A_2\times A_3.
+	\]
+	因 \(D(2),D(3)\) 覆盖 \(\operatorname{Spec}A\)，\(A\to B\) 忠实平坦。由\cref{g5:exm:invertible-nonprincipal-ideal}，\(I\) 是非主的可逆模。现在具体写出使它变成自由模的两份基：
+	\[
+		I_2=A_2e_1,\quad e_1=1,\qquad
+		I_3=A_3e_2,\quad e_2=1+w.
+	\]
+	第一式因为 \(2\) 可逆；第二式因为
+	\(2=(1+w)(1-w)/3\)。
+	所以 \(B\otimes_AI\) 是秩一自由 \(B\) 模。
+
+	在交 \(D(6)\) 上，\(1+w\) 是单位，其逆为 \((1-w)/6\)。按从第一份到第二份的约定，比较系数为
+	\[
+		g_{12}=(1+w)^{-1},\qquad g_{21}=1+w,
+		\qquad g_{11}=g_{22}=1.
+	\]
+	于是下降模在两份坐标中的等化子是
+	\[
+		\{(a_1,a_2)\in A_2\times A_3:
+			a_1=(1+w)a_2\;\text{于}\;A_6\}.
+	\]
+	恢复同构把一对坐标识别为同一个理想截面。这份下降是 \(I\)，而不是自由模 \(A\)。若存在两个局部单位把全部 \(g_{ij}\) 同时化成 \(1\)，由\eqref{g5:eq:descent-matrix-change}及全忠实性，\(I\) 就会同构于 \(A\)，与它非主矛盾。
+\end{example}
+
+最后把环上的结论翻译成模层。下述仿射覆盖情形直接来自刚才的构造；它也说明这些构造不依赖选取哪一组底仿射图。
+
+\begin{corollary}\label{g5:cor:affine-flat-sheaf-descent}
+	设 \(p:T\to S\) 为仿射、忠实平坦概形态射。拉回函子给出 \(S\) 上拟凝聚模层与 \(T\) 上带相对于 \(p\) 的下降数据的拟凝聚模层之间的等价。此等价限制到局部有限型、局部有限呈示、有限局部自由及秩一局部自由层；秩函数经 \(p\) 拉回。
+\end{corollary}
+\begin{proof}
+	对 \(S\) 的任一仿射开集 \(V=\operatorname{Spec}A\)，其逆像 \(p^{-1}(V)=\operatorname{Spec}B\) 仿射，且 \(A\to B\) 忠实平坦。由\cref{g5:thm:affine-qc-equivalence}，给定拟凝聚层在此图上对应一个 \(B\) 模，其层下降同构对应前面的模下降同构。主定理产生唯一的 \(A\) 模 \(M_V\)。
+
+	若 \(W\subseteq V\) 为另一仿射开集，拟凝聚层在 \(W\) 上的模由相应环基变换给出。\cref{g5:prop:descent-arbitrary-base-change}遂给出 \(M_V\) 限制到 \(W\) 与 \(M_W\) 的典范同构。两张仿射图的交可由这样的仿射开集覆盖；全忠实性保证比较同构在进一步相交时相同，也保证三重交上的余循环。因此各 \(\widetilde M_V\) 按层的粘合性质得到 \(S\) 上的拟凝聚层。恢复同构与同态同样粘合，得到所述等价。
+
+	局部有限型与局部有限呈示分别由有限生成和有限呈示模的下降检测；有限局部自由、秩及线丛由上一命题检测。这些都是底上的局部条件，故仿射图中的结论已经足够。
+\end{proof}
+
+对有限局部自由层，张量、对偶和行列式线也与下降相容。张量已由\cref{g5:prop:descent-tensor-operations}处理；对偶及外幂可在自由图上用对偶基和楔积基计算，它们的换基矩阵分别为逆转置和相应外幂矩阵，所以同样满足余循环，并由唯一性粘成下降对象。有限局部自由层及固定秩的下降也见\cite[第VIII讲，命题1.10、推论1.11及说明1.12，第157页]{Grothendieck2003SGA1}。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

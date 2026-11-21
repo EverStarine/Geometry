@@ -1,35 +1,262 @@
 % !TeX root = ../../Book5.tex
 % 纲要标题：### 19.1 射影空间的 Čech 计算
 % 纲要位置：几何学计划纲要.md，第 5771 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
 % * 标准仿射覆盖
 % * 分次 Laurent 单项式的复形
 % * 各次数上同调的确定
-% * 顶次配对与对偶的准备
+% * 顶次上同调配对
 % 
 % 纲要内容结束
 
 \section{射影空间的 Čech 计算}
 \label{g5:sec:1901}
 
-待撰写
+射影空间的各张标准仿射图没有正次拟凝聚层上同调，整体上同调却可以非零。这些非零类来自不同图之间无法消去的 Laurent 单项式。把上一章的 Čech 复形按单项式拆开，就能逐个看清哪些类能够成为边界，哪些类必须保留。计算既给出所有扭转层的上同调，也将提供下一节证明凝聚层有限性和消失性的基本对象。
+
+\ProseParagraphBreak
+
+本节固定交换含幺环 \(A\)，不要求它是域或 Noether 环；置
+\[
+	S=A[x_0,\ldots,x_n],\qquad
+	X=\mathbb P^n_A=\operatorname{Proj}S,\qquad n\ge0.
+\]
+各变量的次数为 \(1\)，并沿用 \(S(d)_r=S_{r+d}\)、\(\mathcal O_X(d)=\widetilde{S(d)}\) 的约定。若 \(A=0\)，概形为空，下面各模均为零，公式仍成立。
 
 \subsection{标准仿射覆盖}
 \label{g5:subsec:1901:01}
-待撰写
+
+令 \(U_i=D_+(x_i)\)。由\cref{g5:thm:proj-standard-charts}，
+\[
+	U_i=\operatorname{Spec}A
+	\left[\frac{x_0}{x_i},\ldots,\widehat{\frac{x_i}{x_i}},\ldots,
+	\frac{x_n}{x_i}\right].
+\]
+对非空指标集 \(I=\{i_0<\cdots<i_p\}\)，记
+\[
+	U_I=U_{i_0}\cap\cdots\cap U_{i_p}
+	=D_+\left(\prod_{i\in I}x_i\right),\qquad
+	S_{x_I}=S\left[\left(\prod_{i\in I}x_i\right)^{-1}\right].
+\]
+每个交集仍仿射。在 \(S_{x_I}\) 中，所有 \(x_i\)、\(i\in I\) 都可逆；例如 \(x_i^{-1}\) 等于其余因子的乘积除以 \(\prod_{j\in I}x_j\)。
+
+\ProseParagraphBreak
+
+\Cref{g5:prop:proj-graded-module}给出
+\[
+	\Gamma(U_I,\mathcal O_X(d))=(S_{x_I})_d.
+\]
+因此固定 \(d\in\mathbb Z\) 后，标准覆盖的 Čech 复形是
+\[
+	C^p(d)=\bigoplus_{0\le i_0<\cdots<i_p\le n}(S_{x_{i_0}\cdots x_{i_p}})_d,
+	\qquad 0\le p\le n.
+\]
+这里只有有限个指标组，所以直和也等于直积。微分沿用上一章的符号：
+\[
+	(\delta c)_{i_0\cdots i_{p+1}}
+	=\sum_{r=0}^{p+1}(-1)^r
+	c_{i_0\cdots\widehat{i_r}\cdots i_{p+1}}
+	\bigm|_{U_{i_0\cdots i_{p+1}}}.
+\]
+特别在零次，\((\delta c)_{ij}=c_j-c_i\)。各交集上正次上同调由仿射消失定理为零，故\cref{g5:cor:affine-cover-cech}给出
+\[
+	H^q(X,\mathcal O_X(d))\cong H^q(C^\bullet(d)).
+\]
+这一比较不需要 \(A\) 为 Noether 环：所用条件只是拟凝聚性，以及有限仿射覆盖的交集仍仿射。
 
 \subsection{分次 Laurent 单项式的复形}
 \label{g5:subsec:1901:02}
-待撰写
+
+任取整数向量 \(\alpha=(\alpha_0,\ldots,\alpha_n)\)，令
+\[
+	|\alpha|=\sum_{i=0}^n\alpha_i,\qquad
+	x^\alpha=x_0^{\alpha_0}\cdots x_n^{\alpha_n},\qquad
+	N(\alpha)=\{i:\alpha_i<0\}.
+\]
+模 \((S_{x_I})_d\) 有一组 \(A\) 基：它由满足 \(|\alpha|=d\) 且 \(N(\alpha)\subseteq I\) 的单项式组成。这个基的存在对有零因子的 \(A\) 也成立，因为 Laurent 多项式仍有唯一的有限单项式展开。
+
+\ProseParagraphBreak
+
+限制映射保留单项式及其系数，故复形分解为
+\[
+	C^\bullet(d)
+	=\bigoplus_{|\alpha|=d}C^\bullet_\alpha,\qquad
+	C^p_\alpha=
+	\bigoplus_{\substack{|I|=p+1\\N(\alpha)\subseteq I}}A.
+\]
+虽可能有无限多个 \(\alpha\)，每个余链只涉及有限多个单项式。核、像和上同调因而都按这个直和逐项分解。剩下的问题只与有限集合 \(N(\alpha)\) 有关。
+
+\begin{lemma}\label{g5:lem:projective-monomial-complex}
+	设 \(E=\{0,\ldots,n\}\)，\(N\subseteq E\)。令 \(C_N^p\) 为所有满足 \(N\subseteq I\subseteq E\)、\(|I|=p+1\) 的指标组各放一个 \(A\) 所成的复形，微分为上述交错求和，不出现的分量视为零。则有：
+	\begin{enumerate}
+		\item 若 \(N=\varnothing\)，则 \(H^0(C_N^\bullet)=A\)，且正次上同调为零；
+		\item 若 \(\varnothing\ne N\ne E\)，则各次上同调均为零；
+		\item 若 \(N=E\)，则只有 \(C_N^n=A\) 非零，所以 \(H^n(C_N^\bullet)=A\)。
+	\end{enumerate}
+\end{lemma}
+\begin{proof}
+	把余链扩充为交错指标记法：交换两个指标变号，指标重复时分量为零。若 \(N=\varnothing\)，在零次之前加上常值对角映射 \(A\to C_N^0\)。固定 \(j\in E\)，定义次数减一的算子
+	\[
+		(hc)_{i_0\cdots i_{p-1}}=c_{j i_0\cdots i_{p-1}},
+		\qquad
+		h:C_N^0\longrightarrow A,\quad h(c)=c_j.
+	\]
+	在每个分量上展开交错和，含 \(j\) 的各项两两抵消，留下
+	\[
+		\delta h+h\delta=\operatorname{id}.
+	\]
+	所以增广复形正合，未增广复形的零次上同调恰为对角的 \(A\)。
+
+	若 \(\varnothing\ne N\ne E\)，选 \(j\in E\setminus N\)，仍用插入 \(j\) 定义 \(h\)。这个操作保持所考察的复形：若 \(I\) 不包含 \(N\)，加入不属于 \(N\) 的 \(j\) 后仍不包含 \(N\)，所以对应分量始终为零。正次数中的同一消去等式仍成立。零次没有增广项，但 \(c_j=0\)，因为 \(\{j\}\) 不包含非空的 \(N\)；于是对每个 \(i\)，
+	\[
+		(h\delta c)_i=(\delta c)_{ji}=c_i-c_j=c_i.
+	\]
+	故未增广复形自身收缩，各次上同调全为零。
+
+	最后，若 \(N=E\)，唯一允许的指标集就是整个 \(E\)，它位于次数 \(n\)，结论直接成立。
+\end{proof}
+
+这个证明解释了中间次数为何消失。只要一个单项式既有负指数，又至少留有一个非负指数，就能用那个非负指数对应的图构造收缩。所有指数同时为负时，没有这样的图可用，单项式便保留在顶次。
+
+\begin{example}\label{g5:exm:plane-negative-monomials}
+	在 \(\mathbb P^2_A\) 上，单项式 \(x_0^{-1}x_1^{-1}x_2\) 的负指数集为 \(\{0,1\}\)。它只出现在 \(C^1\) 的 \(\{0,1\}\) 分量和 \(C^2\) 的 \(\{0,1,2\}\) 分量，两者之间的微分是恒等映射，所以没有上同调贡献。相反，\(x_0^{-1}x_1^{-1}x_2^{-1}\) 只出现在 \(C^2(-3)\)，给出一个无法消去的类。两者的差别来自每个指数的符号，而不只来自总次数。
+\end{example}
 
 \subsection{各次数上同调的确定}
 \label{g5:subsec:1901:03}
-待撰写
 
-\subsection{顶次配对与对偶的准备}
+\begin{theorem}\label{g5:thm:projective-space-twist-cohomology}
+	设 \(A\) 为任意交换含幺环，\(X=\mathbb P^n_A\)，\(d\in\mathbb Z\)。若 \(n\ge1\)，则
+	\[
+		H^0(X,\mathcal O_X(d))=
+		\begin{cases}
+			S_d,&d\ge0,\\
+			0,&d<0,
+		\end{cases}
+	\]
+	并且
+	\[
+		H^q(X,\mathcal O_X(d))=0
+		\qquad(0<q<n\;\text{或}\;q>n).
+	\]
+	顶次上同调有以下显式 \(A\) 基：
+	\[
+		H^n(X,\mathcal O_X(d))
+		=
+		\bigoplus_{\substack{b_0,\ldots,b_n\ge0\\
+		b_0+\cdots+b_n=-d-n-1}}
+		A\left[x_0^{-b_0-1}\cdots x_n^{-b_n-1}\right].
+	\]
+	特别，顶次模在 \(d>-n-1\) 时为零，在 \(d\le-n-1\) 时为秩
+	\(\binom{-d-1}{n}\) 的有限自由模。
+
+	若 \(n=0\)，则 \(X=\operatorname{Spec}A\)，对所有整数 \(d\) 都有
+	\[
+		H^0(X,\mathcal O_X(d))=A x_0^d,\qquad
+		H^q(X,\mathcal O_X(d))=0\quad(q>0).
+	\]
+\end{theorem}
+\begin{proof}
+	对 \(n\ge1\)，把上一个引理用于每个 \(C^\bullet_\alpha\)。全非负的指数向量给出零次基，恰为 \(S_d\) 的单项式基。全负的指数向量可唯一写为 \(\alpha_i=-b_i-1\)，给出定理中的顶次基。其余向量不给出上同调。所有 \(q>n\) 的复形项本来就是零。
+
+	计数时，次数 \(d\ge0\) 的单项式个数是 \(\binom{d+n}{n}\)。顶次基对应把非负整数 \(-d-n-1\) 写为 \(n+1\) 个非负整数之和，个数为 \(\binom{-d-1}{n}\)。
+
+	当 \(n=0\) 时只有一张图 \(D_+(x_0)=\operatorname{Spec}A\)，而
+	\((A[x_0,x_0^{-1}])_d=A x_0^d\)。这时零次和顶次是同一次数，不能把 \(n\ge1\) 的两个公式机械地并用。
+\end{proof}
+
+这里的顶次方括号表示 Čech 上同调类。例如在 \(\mathbb P^2_A\) 上，
+\[
+	H^2(\mathcal O(-4))
+	=A\left[\frac1{x_0^2x_1x_2}\right]
+	\oplus A\left[\frac1{x_0x_1^2x_2}\right]
+	\oplus A\left[\frac1{x_0x_1x_2^2}\right],
+\]
+而 \(H^1(\mathcal O(d))\) 对所有 \(d\) 都为零。即使 \(A\) 有幂零元，三个基向量也不发生额外关系。原书中的计算见\cite[第III章第5节，定理5.1及其证明，第225--228页]{Hartshorne1977}；上面的单项式分解同时说明，本定理本身不需要该处使用的 Noether 假设。
+
+\begin{corollary}\label{g5:cor:projective-twist-base-change}
+	对任意环同态 \(A\to B\)，射影空间的扭转层满足自然同构
+	\[
+		H^q(\mathbb P^n_A,\mathcal O(d))\otimes_A B
+		\cong H^q(\mathbb P^n_B,\mathcal O(d))
+	\]
+	对所有 \(q\ge0\)、\(d\in\mathbb Z\) 成立，不要求 \(B\) 在 \(A\) 上平坦。
+\end{corollary}
+\begin{proof}
+	换底后的 Čech 复形是 \(C^\bullet(d)\otimes_A B\)。前面每个单项式复形的收缩只使用系数 \(0,1,-1\)，所以换底后仍是同一个收缩。留下的零次、顶次基也分别由 \(A\) 系数换为 \(B\) 系数。这就直接验证了自然比较映射为同构。
+\end{proof}
+
+\begin{definition}\label{g5:def:cohomological-euler-characteristic}
+	设 \(k\) 为域，\(\mathcal F\) 为 \(k\) 概形 \(Y\) 上的模层。若各 \(H^q(Y,\mathcal F)\) 都是有限维 \(k\) 空间，且只有有限多个非零，定义其\term[Eulershixingshu]{Euler 示性数}[Euler characteristic]\footnote{莱昂哈德·欧拉（Leonhard Euler，1707--1783），瑞士数学家，在分析、数论和几何中作出广泛贡献。这里的名称承接交错计数的传统；现代层上同调的定义并非 Euler 本人提出。}为
+	\[
+		\chi(Y,\mathcal F)=\sum_{q\ge0}(-1)^q\dim_kH^q(Y,\mathcal F).
+	\]
+\end{definition}
+\symidx{\(\chi(X,\mathcal F)\)：层上同调的 Euler 示性数}
+
+\begin{corollary}\label{g5:cor:projective-twist-euler}
+	设 \(k\) 为域。对所有 \(n\ge0\) 和所有 \(d\in\mathbb Z\)，
+	\[
+		\chi(\mathbb P^n_k,\mathcal O(d))=\binom{d+n}{n}.
+	\]
+	右边按整数值多项式解释：当 \(n>0\) 时，它是
+	\((d+1)\cdots(d+n)/n!\) 的整数值；当 \(n=0\) 时它等于 \(1\)。
+\end{corollary}
+\begin{proof}
+	当 \(n\ge1\)、\(d\ge0\) 时，只有零次项，结果是 \(\dim_kS_d=\binom{d+n}{n}\)。当 \(-n\le d\le-1\) 时，所有上同调均为零，而右边的乘积也有一个零因子。若 \(d\le-n-1\)，只有顶次项，由
+	\[
+		\binom{d+n}{n}=(-1)^n\binom{-d-1}{n}
+	\]
+	得到结论。\(n=0\) 时每个扭转都有一维零次上同调。
+\end{proof}
+
+二项式系数的分母只用于表示一个有理系数的整数值多项式，不是在特征可能整除 \(n!\) 的基环中作除法。对一般非零基环 \(A\)，本节各上同调是秩恒定的有限自由模，其秩的交错和也由同一公式给出。
+
+\subsection{顶次上同调配对}
 \label{g5:subsec:1901:04}
-待撰写
+
+固定齐次坐标的顺序 \(x_0,\ldots,x_n\)。对 \(n\ge1\)，顶次模
+\(H^n(X,\mathcal O_X(-n-1))\) 只有一个基向量。定义
+\[
+	\operatorname{tr}:
+	H^n(X,\mathcal O_X(-n-1))\longrightarrow A,\qquad
+	\operatorname{tr}\left[\frac1{x_0\cdots x_n}\right]=1.
+\]
+这是在所选坐标及 Čech 次序下的归一化。整体截面可以逐项乘到 Čech 余链上，而且乘法与微分交换，所以得到上同调上的配对。
+
+\begin{proposition}\label{g5:prop:projective-top-pairing}
+	设 \(A\) 为交换含幺环，\(n\ge1\)。对每个 \(d\in\mathbb Z\)，乘法与上述 \(\operatorname{tr}\) 给出有限自由 \(A\) 模的完美配对
+	\[
+		H^0(X,\mathcal O_X(d))
+		\times H^n(X,\mathcal O_X(-d-n-1))
+		\longrightarrow A.
+	\]
+	这里完美指两个模分别自然同构于另一个模的 \(A\) 对偶。等价地，约定 \(S_r=0\) 当 \(r<0\)，则
+	\[
+		H^n(X,\mathcal O_X(d))
+		\cong\operatorname{Hom}_A(S_{-d-n-1},A).
+	\]
+\end{proposition}
+\begin{proof}
+	先设 \(d\ge0\)。零次模的基是 \(x^b\)，其中各 \(b_i\ge0\)、\(|b|=d\)；另一个模的基是
+	\([x_0^{-c_0-1}\cdots x_n^{-c_n-1}]\)，其中各 \(c_i\ge0\)、\(|c|=d\)。若 \(b=c\)，乘积的迹为 \(1\)。若 \(b\ne c\)，由总次数相等，必有某个 \(b_i>c_i\)，乘积在这个变量上的指数非负，所以它在顶次上同调中为零。于是这两组基互为对偶基，证明配对完美。
+
+	若 \(d<0\)，配对两边都为零，结论仍成立。把次数重新命名便得最后的同构。
+\end{proof}
+
+当 \(n=0\) 时也有相应配对，但应直接使用此前的例外公式：
+\[
+	A x_0^d\times A x_0^{-d-1}
+	\longrightarrow A x_0^{-1}\longrightarrow A,
+	\qquad x_0^{-1}\longmapsto1.
+\]
+它对每个整数 \(d\) 都完美，不能用 \(S_d=0\) 的负次数约定替换第一项。
+
+\ProseParagraphBreak
+
+例如在 \(\mathbb P^2_A\) 上，\(x_0,x_1,x_2\) 与前面列出的 \(H^2(\mathcal O(-4))\) 三个基向量依次对偶。一般地，零次中的普通单项式与顶次中的全负单项式按“指数相加等于 \((-1,\ldots,-1)\)”配对。这给出了对偶理论中最基本、可以逐项验算的模型；此处得到的结论只涉及射影空间的扭转层，尚未把它推广为任意凝聚层的对偶定理。
+
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

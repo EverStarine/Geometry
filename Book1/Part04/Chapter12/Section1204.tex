@@ -1,13 +1,13 @@
 % !TeX root = ../../Book1.tex
 % 纲要标题：### 12.4 张量场与几何结构
 % 纲要位置：几何学计划纲要.md，第 594 行。
-% 正文状态：初稿；尚未正式审核。
+% 正文状态：已按第十二章小修意见修订，待复核。
 
 % 纲要内容开始
 % 
 % * 张量丛、张量场与度量
 % * 自然丛运算与拉回
-% * 结构群约化的模型及其存在问题
+% * 结构群约化与适配标架
 % 
 % ---
 % 
@@ -39,6 +39,17 @@
 
 	如果改变原平凡化，新、旧标架之间的同构也诱导上述各空间之间的同构，所以纤维上的恒等识别给出同一个光滑结构。在这些图中，求值与收缩是坐标分量的有限次乘法和求和，对称化是有限次线性组合，楔积是带符号的有限次乘法和求和，复合是矩阵乘法，故都光滑。它们的定义不依赖基，因而在重叠图中相容，确实成为整体丛映射。
 \end{proof}
+
+对秩 \(r\) 的实光滑向量丛 \(E\to M\)，把\cref{g1:def:determinant-density-line}的密度线逐纤维取不交并，记 \(\mathcal D(E)_p=\lvert\Lambda^r E_p^*\rvert\)。在局部标架 \(e_i\) 中，用取值 \(\mu_i=\mu(e_i)\) 作为纤维坐标。由 \(e_j=e_i g_{ij}\) 和密度的换基公式可得
+\[
+	\mu_j=|\det g_{ij}|\,\mu_i,\qquad
+	\mu_i=|\det g_{ij}|^{-1}\mu_j.
+\]
+因此从第 \(j\) 个坐标到第 \(i\) 个坐标的过渡函数为 \(|\det g_{ij}|^{-1}\)。行列式处处非零，所以过渡函数光滑。行列式的乘法性与 \(g_{ij}g_{jk}=g_{ik}\) 给出余循环条件，故\cref{g1:thm:bundle-cocycle-gluing}赋予 \(\mathcal D(E)\) 光滑实线丛结构，称为 \(E\) 的\term[miducong]{密度丛}[density bundle]。任意两组标架之间也按同一公式变换，故这一结构与标架选择无关。零秩时空行列式为 \(1\)，所得密度丛为平凡实线丛。
+
+\ProseParagraphBreak
+
+\(\mathcal D(E)\) 的光滑截面称为 \(E\) 上的光滑密度。流形 \(M\) 上的光滑密度指 \(\mathcal D(\mathrm{T}M)\) 的光滑截面。由\cref{g1:prop:gram-volume-density}，丛度量的局部矩阵 \(G\) 给出体积密度系数 \(\sqrt{\det G}\)，它是正光滑函数，因而定义光滑正密度。
 
 \begin{definition}
 	\label{g1:def:smooth-tensor-field}
@@ -115,8 +126,9 @@
 
 对微分形式，若 \(x^1,\ldots,x^n\) 是坐标，则每个 \(k\) 次形式唯一写成
 \[
-	\alpha=\sum_{i_1<\cdots<i_k}a_{i_1\cdots i_k},
-	\mathrm{d}x^{i_1}\wedge\cdots\wedge\mathrm{d}x^{i_k},
+	\alpha=\sum_{i_1<\cdots<i_k}
+	a_{i_1\cdots i_k}\,
+	\mathrm{d}x^{i_1}\wedge\cdots\wedge\mathrm{d}x^{i_k}.
 \]
 光滑性等价于这些系数光滑。\(k>n\) 时只有零形式，\(\Omega^0(M)=C^\infty(M)\)。逐点楔积定义 \(\Omega^p(M)\times\Omega^q(M)\to\Omega^{p+q}(M)\)，逐点插入向量场定义 \(\iota_X\alpha\in\Omega^{k-1}(M)\)。它们光滑，并满足\cref{g1:prop:wedge-algebra,g1:prop:interior-product-rule}的分次公式，因为每一点上都满足同样的代数恒等式。外微分将由\chapref{g1:ch:14}另行构造；当前的一形式 \(\mathrm{d}f\) 已有第十一章的定义。
 
@@ -202,16 +214,18 @@
 	\(\mathrm{d}F\) 的局部矩阵光滑且可逆，故逆矩阵光滑，公式因而定义光滑张量场。收缩中一次切向量与一次协变向量的配对变成 \((\alpha\circ\mathrm{d}F)((\mathrm{d}F)^{-1}v)=\alpha(v)\)，所以收缩不变。张量积相容性由定义直接得到，复合公式则使用链式法则以及复合线性同构的逆按反向顺序复合。
 \end{proof}
 
-密度还需要单独辨析。密度丛本身作为向量丛，可以沿任意 \(F\) 拉回；但若要把目标的顶维密度变成源上的同维密度，公式中会出现 \(|\det \mathrm{D}F|\)。在局部微分同胚下，行列式处处非零，绝对值仍光滑，所以这一步没有问题。对一般光滑映射则可能失去光滑性：\(F(t)=t^2\) 会把 \(|\mathrm{d}y|\) 按该逐点规则变成 \(2|t|\,|\mathrm{d}t|\)，它在零点不光滑。\cref{g1:prop:covariant-tensor-pullback}适用于交替形式，不能因此不加条件地套到密度上。
+密度也有两种拉回。对任意光滑映射 \(F:M\to N\)，\(N\) 上的光滑密度可以拉回为 \(F^*\mathcal D(\mathrm{T}N)\) 的光滑截面。若 \(M,N\) 同维，要得到 \(\mathcal D(\mathrm{T}M)\) 的截面，还须用 \(\mathrm{d}F\) 拉回各点的密度，局部公式中会出现 \(|\det \mathrm{D}F|\)。在局部微分同胚下，行列式处处非零，绝对值仍光滑。对一般同维光滑映射，绝对值可以失去光滑性。例如 \(F(t)=t^2\) 把 \(|\mathrm{d}y|\) 按逐点公式变成 \(2|t|\,|\mathrm{d}t|\)，它在零点不光滑。
 
-\subsection{结构群约化的模型及其存在问题}
+\subsection{结构群约化与适配标架}
 \label{g1:subsec:1204:03}
 
 一个任意标架允许全部可逆线性换基。如果选定内积，就可以只使用正交单位标架，其间换基矩阵只能是正交矩阵。这个观察把“额外几何结构”与“允许怎样换标架”联系起来。这里先用局部标架给出定义；一般主丛的语言将在\chapref{g1:ch:18}系统展开。
 
 \begin{definition}
 	\label{g1:def:frame-structure-reduction}
-	设 \(E\to M\) 为秩 \(r\geq1\) 的实光滑向量丛，\(H\subset\operatorname{GL}(r,\mathbb R)\) 为矩阵子群。一份 \(H\)-\term[jiegouqunyuehua]{结构群约化}[reduction of structure group]由覆盖上的局部光滑标架 \(e_i\) 给出，要求所有过渡矩阵 \(e_j=e_i g_{ij}\) 都取值于 \(H\)。在同一基点处把 \(e_i(p)\) 右乘全部 \(H\) 元素得到的标架子集，因过渡条件而与 \(i\) 无关；记为 \(P_{H,p}\)。定义同一约化的局部标架，允许在各自图中再右乘光滑的 \(H\) 值函数，并允许细化覆盖。
+	设 \(E\to M\) 为秩 \(r\geq0\) 的实光滑向量丛，\(H\subseteq\operatorname{GL}(r,\mathbb R)\) 为矩阵子群。一份 \(H\)-\term[jiegouqunyuehua]{结构群约化}[reduction of structure group]由覆盖上的局部光滑标架 \(e_i\) 给出，要求所有过渡矩阵 \(e_j=e_i g_{ij}\) 都取值于 \(H\)。在同一基点处把 \(e_i(p)\) 右乘全部 \(H\) 元素得到的标架子集，因过渡条件而与 \(i\) 无关；记为 \(P_{H,p}\)。定义同一约化的局部标架，允许在各自图中再右乘光滑的 \(H\) 值函数，并允许细化覆盖。
+
+	当 \(r=0\) 时，标架是唯一的空标架，即 \(\mathbb R^0\to E_p\) 的唯一线性同构。沿用 \(\operatorname{GL}(0,\mathbb R)=\{I_0\}\) 的约定，过渡矩阵恒为 \(I_0\)，故有唯一的约化。
 \end{definition}
 
 局部标架之间的矩阵约定与\cref{g1:def:frame-bundle}一致：标架是同构 \(\mathbb R^r\to E_p\)，右作用为复合同构。在 \(P_{H,p}\) 上，\(H\) 的右作用仍自由且传递。几何结构由这组适配标架确定；限制允许的换基群，正是要求额外结构在换标架后保持不变。
@@ -222,6 +236,8 @@
 \end{proposition}
 
 \begin{proof}
+	秩为零时，唯一的逐纤维双线性型满足正定条件，空标架给出唯一的 \(\operatorname{O}(0)=\{I_0\}\) 约化。以下设 \(r>0\)。
+
 	若给定度量，在任一局部标架 \(e_1,\ldots,e_r\) 上逐步定义
 	\[
 		u_k=e_k-\sum_{j<k}g(e_k,v_j)v_j,
@@ -282,6 +298,8 @@
 \end{proposition}
 
 \begin{proof}
+	秩为零时，唯一的 \(J\) 满足 \(J^2=-\mathrm{id}\)，空复标架给出唯一的 \(\operatorname{GL}(0,\mathbb C)=\{I_0\}\) 约化，实定向由 \(\Lambda^0 E_p=\mathbb R\) 中的 \(1\) 给出。以下设秩为正。
+
 	每个纤维通过上述复数乘法成为有限维复向量空间，实维数因此为偶数。为光滑地选基，先取任意丛度量 \(g\)，定义
 	\[
 		h(v,w)=g(v,w)+g(Jv,Jw).

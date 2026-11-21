@@ -1,35 +1,262 @@
 % !TeX root = ../../Book4.tex
 % 纲要标题：### 14.1 多元全纯函数
 % 纲要位置：几何学计划纲要.md，第 4015 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
 % * 多圆盘 Cauchy 公式
 % * 幂级数与正常收敛
 % * 解析逆函数和常秩模型
-% * Hartogs 可微与延拓现象
+% * 分别全纯与 Hartogs 延拓
 % 
 % 纲要内容结束
 
 \section{多元全纯函数}
 \label{g4:sec:1401}
 
-待撰写
+一元全纯函数的幂级数来自圆周上的 Cauchy 积分。增加变量后，先在每个变量上各取一个圆周，便得到多圆盘上的积分公式；它同时控制所有混合导数。真正的新问题出现在两个地方：只知道各个变量分别全纯时，联合连续性如何产生；一个洞周围的全纯函数，又为什么可能被迫穿过这个洞延拓。这两项结论都称为 Hartogs 现象，但所用的估计与构造各不相同。
 
 \subsection{多圆盘 Cauchy 公式}
 \label{g4:subsec:1401:01}
-待撰写
+在 \(\mathbb C^n\) 中写 \(z_j=x_j+\mathrm{i}y_j\)，并约定
+\[
+	\partial_{z_j}=\frac12(\partial_{x_j}-\mathrm{i}\partial_{y_j}),\qquad
+	\partial_{\bar z_j}=\frac12(\partial_{x_j}+\mathrm{i}\partial_{y_j}).
+\]
+若 \(f:\Omega\to\mathbb C\) 在每点具有复线性的全微分，即
+\[
+	f(a+h)=f(a)+\sum_{j=1}^n A_j(a)h_j+o(|h|),
+\]
+则称它在开集 \(\Omega\subset\mathbb C^n\) 上全纯，仍记 \(f\in\mathcal O(\Omega)\)。这种微分蕴含连续性，限制在任一坐标复直线上得到一元全纯函数。对于 \(C^1\) 函数，这一条件等价于全部方程 \(\partial_{\bar z_j}f=0\)；因为实微分展开后，反线性部分的系数正是这些偏导数。下文将证明，全纯函数自动光滑并有收敛幂级数。
+
+\begin{definition}\label{g4:def:1401:polydisc}
+	给定 \(a\in\mathbb C^n\) 与 \(r_j>0\)，集合
+	\[
+		P(a,r)=\{z:|z_j-a_j|<r_j,\ 1\le j\le n\}
+	\]
+	称为\term[duoyuanpan]{多圆盘}[polydisc]。各圆周的乘积
+	\[
+		\Gamma(a,r)=\{z:|z_j-a_j|=r_j,\ 1\le j\le n\}
+	\]
+	称为它的\term[tezhengbianjie]{特征边界}[distinguished boundary]，按各因子逆时针的乘积定向积分。\(n\ge2\) 时它只是整个拓扑边界的一部分。
+\end{definition}
+
+\begin{theorem}[多圆盘 Cauchy 公式]\label{g4:thm:1401:cauchy-polydisc}
+	设 \(\overline{P(a,r)}\subset\Omega\)，\(f\) 在 \(\Omega\) 上连续，并对每个变量分别全纯。则对 \(z\in P(a,r)\)，
+	\begin{equation}\label{g4:eq:1401:cauchy-polydisc}
+		f(z)=\frac1{(2\pi\mathrm{i})^n}
+		\int_{\Gamma(a,r)}
+		\frac{f(\zeta)\,\mathrm{d}\zeta_1\cdots\mathrm{d}\zeta_n}
+		{(\zeta_1-z_1)\cdots(\zeta_n-z_n)}.
+	\end{equation}
+	特别地，满足这些条件的 \(f\) 联合全纯。
+\end{theorem}
+\begin{proof}
+	固定其余变量，先对第一个变量使用一元 Cauchy 公式。对所得被积函数中的第二个变量再使用同一公式，依次做到第 \(n\) 个变量。各积分圆周及其乘积紧，而分母在固定内多圆盘上与零保持正距离；连续性使被积函数有界，Fubini 定理允许交换积分次序。这就得到式\eqref{g4:eq:1401:cauchy-polydisc}。
+
+	右边在任意较小闭多圆盘上可以对实变量任意次求导，理由仍是分母的统一正下界。对 \(\bar z_j\) 求导所得为零，所以积分光滑并满足全部 Cauchy--Riemann 方程，因而联合全纯。
+\end{proof}
+
+这个公式说明，联合连续且分别全纯已经足够；一般分别全纯函数是否自动连续，则留到本节最后证明。积分所用的是实维数 \(n\) 的乘积圆周，不需要在实维数 \(2n-1\) 的整个边界上积分。\cite[第2.2节，定理2.2.1，第25--26页]{Hormander1990SCV}
 
 \subsection{幂级数与正常收敛}
 \label{g4:subsec:1401:02}
-待撰写
+记多重指标 \(\nu=(\nu_1,\ldots,\nu_n)\in\mathbb N^n\)，并写
+\[
+	|\nu|=\sum_j\nu_j,\qquad \nu!=\prod_j\nu_j!,\qquad
+	(z-a)^\nu=\prod_j(z_j-a_j)^{\nu_j}.
+\]
+若函数项级数 \(\sum_k f_k\) 对每个紧集 \(K\Subset\Omega\) 都满足 \(\sum_k\sup_K|f_k|<\infty\)，则称它在 \(\Omega\) 上\term[zhengchangshoulian]{正常收敛}[normally convergent]。它比紧集上一致收敛多保留了绝对可求和控制，因而允许重新排列、分组以及交换有限次紧路径积分。
+
+\begin{theorem}[幂级数与 Cauchy 估计]\label{g4:thm:1401:power-series}
+	设 \(f\in\mathcal O(P(a,r))\)。则
+	\begin{equation}\label{g4:eq:1401:taylor}
+		f(z)=\sum_{\nu\in\mathbb N^n}c_\nu(z-a)^\nu,
+		\qquad c_\nu=\frac{\partial_z^\nu f(a)}{\nu!},
+	\end{equation}
+	在 \(P(a,r)\) 上正常收敛。若 \(0<s_j<r_j\) 且 \(M_s=\sup_{\Gamma(a,s)}|f|\)，则
+	\begin{equation}\label{g4:eq:1401:cauchy-estimate}
+		c_\nu=\frac1{(2\pi\mathrm{i})^n}
+		\int_{\Gamma(a,s)}\frac{f(\zeta)\,\mathrm{d}\zeta_1\cdots\mathrm{d}\zeta_n}
+		{\prod_j(\zeta_j-a_j)^{\nu_j+1}},\qquad
+		|\partial_z^\nu f(a)|\le\nu!M_s\prod_j s_j^{-\nu_j}.
+	\end{equation}
+	反之，在某多圆盘正常收敛的幂级数之和全纯，且所有阶导数可逐项求得。
+\end{theorem}
+\begin{proof}
+	在 \(|z_j-a_j|\le t_j<s_j\) 上展开积分核
+	\[
+		\frac1{\zeta_j-z_j}
+		=\sum_{k\ge0}\frac{(z_j-a_j)^k}{(\zeta_j-a_j)^{k+1}}.
+	\]
+	这些几何级数在积分圆周与内闭多圆盘的乘积上绝对一致收敛。将乘积展开后逐项积分，得到系数公式及
+	\[
+		\sum_\nu |c_\nu|t^\nu
+		\le M_s\prod_{j=1}^n\frac1{1-t_j/s_j}.
+	\]
+	对任意固定多重指标 \(\mu\)，求导只把第 \(j\) 个几何级数的系数乘上一个关于 \(\nu_j\) 的固定次数多项式；当 \(t_j/s_j<1\) 时相应级数仍收敛。因此各阶导数级数也在较小闭多圆盘上一致收敛。沿实坐标线使用积分基本定理，便可把这些级数识别为和函数的导数。令 \(z=a\) 给出 \(c_\nu=\partial_z^\nu f(a)/\nu!\)。任意紧子集都包含于某个这样的内闭多圆盘，故收敛正常。
+
+	反向，正常收敛保证和连续，并且固定其余变量后是一元全纯函数的局部一致极限，故分别全纯。前一定理给出联合全纯；在较大的内多圆盘上使用 Cauchy 公式，将积分与正常收敛级数交换，再对核求导，便得到逐项求导结论。
+\end{proof}
+
+\begin{corollary}\label{g4:cor:1401:normal-limits-identity}
+	开集 \(\Omega\subset\mathbb C^n\) 上全纯函数的紧集上一致极限仍全纯，各阶导数也在紧集上一致收敛。若 \(\Omega\) 连通，且全纯函数 \(f\) 在一个非空开子集上为零，则 \(f\equiv0\)。
+\end{corollary}
+\begin{proof}
+	对任一闭多圆盘 \(\overline P\Subset\Omega\)，一致极限可移入其特征边界上的 Cauchy 积分；所得积分是全纯函数。对核求导，内闭多圆盘上的导数差由边界上的函数差乘固定常数控制，故各阶导数一致收敛。
+
+	令 \(E\) 为 \(f\) 在邻域恒为零的点集。它开且非空。若 \(a_k\in E\)、\(a_k\to a\in\Omega\)，所有阶导数在 \(a_k\) 处为零，由连续性在 \(a\) 处也为零。幂级数定理使 \(a\) 的一个邻域上 \(f=0\)，所以 \(E\) 还相对闭。连通性给出 \(E=\Omega\)。
+\end{proof}
+
+这里的恒等定理要求在开集上消失，或在一点所有阶导数消失。仅有一列零点趋向内点，在多元情形已不够：\(f(z_1,z_2)=z_1\) 在整个复超平面 \(z_1=0\) 上为零，却不恒为零。零点从离散集合变为高维几何对象，是下一节引入正规变量的原因。
 
 \subsection{解析逆函数和常秩模型}
 \label{g4:subsec:1401:03}
-待撰写
+全纯映射 \(F:\Omega\subset\mathbb C^n\to\mathbb C^m\) 是分量均全纯的映射，其复微分由矩阵 \(F'(z)=(\partial F_i/\partial z_j)\) 表示。能否把方程化为坐标方程，首先取决于这个矩阵的秩。
 
-\subsection{Hartogs 可微与延拓现象}
+\begin{theorem}[全纯逆函数定理]\label{g4:thm:1401:inverse}
+	设 \(F:\Omega\subset\mathbb C^n\to\mathbb C^n\) 全纯，\(a\in\Omega\)，且 \(\det F'(a)\ne0\)。则存在 \(a\) 和 \(F(a)\) 的开邻域 \(U,V\)，使 \(F:U\to V\) 为双全纯映射。
+\end{theorem}
+\begin{proof}
+	幂级数定理说明 \(F\) 光滑。复线性同构 \(F'(a)\) 也是实线性同构，因此第一卷定理11.3.3的实逆函数定理给出光滑局部逆 \(G\)。微分恒等式为
+	\[
+		\mathrm{D}G_w=\bigl(\mathrm{D}F_{G(w)}\bigr)^{-1}.
+	\]
+	右边是复线性映射的逆，仍为复线性。所以 \(G\) 按本节定义全纯，所得局部逆为全纯逆。
+\end{proof}
+
+同样地，若全纯方程组 \(F(z,w)=0\) 在 \((a,b)\) 处满足 \(F(a,b)=0\)，且对 \(w\in\mathbb C^r\) 的 \(r\times r\) 偏导矩阵可逆，则对映射 \((z,w)\mapsto(z,F(z,w))\) 使用该定理，便得到唯一全纯解图 \(w=g(z)\)。这是全纯隐函数定理。
+
+\begin{theorem}[全纯常秩模型]\label{g4:thm:1401:constant-rank}
+	设 \(F:\Omega\subset\mathbb C^n\to\mathbb C^m\) 全纯，并在 \(a\) 的一个邻域中恒有复秩 \(r\)。则存在源点 \(a\) 及目标点 \(F(a)\) 附近的全纯坐标，使 \(F\) 表为
+	\[
+		(u_1,\ldots,u_n)\longmapsto(u_1,\ldots,u_r,0,\ldots,0).
+	\]
+\end{theorem}
+\begin{proof}
+	若 \(r=0\)，微分处处为零，在连通小邻域中每个分量为常数，平移目标坐标即得结论。设 \(r>0\)。重排变量和分量，使 \(\partial(F_1,\ldots,F_r)/\partial(z_1,\ldots,z_r)\) 在 \(a\) 可逆。映射
+	\[
+		z\longmapsto(F_1(z),\ldots,F_r(z),z_{r+1},\ldots,z_n)
+	\]
+	给出一张全纯坐标图。在这张图中 \(F=(u_1,\ldots,u_r,G_{r+1}(u),\ldots,G_m(u))\)。其微分的前 \(r\) 行为 \((I_r,0)\)。秩恒为 \(r\) 迫使 \(\partial G_j/\partial u_k=0\) 对 \(k>r\) 成立。缩到乘积多圆盘后，沿每个后续变量的线段积分可知 \(G_j\) 只依赖 \(u_1,\ldots,u_r\)。最后在目标端作可逆坐标变换
+	\[
+		(w',w'')\longmapsto
+		\bigl(w',w''-G(w')\bigr),
+	\]
+	便得到所述表达。
+\end{proof}
+
+例如 \(F(z_1,z_2)=(z_1,z_1z_2)\) 在 \(z_1\ne0\) 时是局部双全纯映射，但在 \(z_1=0\) 时秩下降。常秩模型只能用于秩确实恒定的邻域；沿退化集合出现的结构，需要用解析方程而非正则坐标描述。
+
+\subsection{分别全纯与 Hartogs 延拓}
 \label{g4:subsec:1401:04}
-待撰写
+分别全纯的假设只控制一条条坐标复直线，尚未给出乘积紧集上的统一界。Hartogs 定理的关键，就是从这些逐线信息恢复联合控制\footnote{哈托格斯（Friedrich Moritz Hartogs，1874--1943），德国数学家，研究多复变函数的延拓与分别解析性。}。先证明所需的一元估计。这里允许次调和函数为上半连续的扩展实值函数，取值于 \([-\infty,\infty)\)，并要求它满足圆周次平均不等式；特别允许函数恒为 \(-\infty\)。
+
+\begin{lemma}[次平均估计的紧集一致化]\label{g4:lem:1401:hartogs-bound}
+	设 \(u_k\) 为平面开集 \(D\) 上的次调和函数，允许恒取 \(-\infty\)，且在每个紧子集上一致有上界。如果对每个 \(z\in D\) 都有 \(\limsup_k u_k(z)\le C\)，其中 \(C\in\mathbb R\)，则对任意 \(K\Subset D\) 与 \(\varepsilon>0\)，充分大的 \(k\) 满足 \(u_k\le C+\varepsilon\) 于 \(K\)。
+\end{lemma}
+\begin{proof}
+	在 \(K\) 的一个相对紧邻域减去共同上界，可设全部 \(u_k\le0\)。固定 \(a\in K\)，取闭盘 \(\overline{D(a,2r)}\) 留在该邻域内。圆周次平均不等式对半径积分，给出面积次平均不等式。因为 \(u_k\le0\)，Fatou 引理应用于 \(-u_k\) 得
+	\[
+		\limsup_k\frac1{\pi r^2}\int_{D(a,r)}u_k\,\mathrm{d}A\le C.
+	\]
+	于是充分大的 \(k\) 使该平均不超过 \(C+\varepsilon/2\)。对 \(|z-a|<\delta<r\)，有 \(D(a,r)\subset D(z,r+\delta)\)，且因 \(u_k\le0\)，
+	\[
+		u_k(z)\le\frac1{\pi(r+\delta)^2}\int_{D(z,r+\delta)}u_k
+		\le\frac{r^2}{(r+\delta)^2}(C+\varepsilon/2).
+	\]
+	选 \(\delta\) 充分小，右边不超过 \(C+\varepsilon\)。这些小邻域覆盖 \(K\)，取有限子覆盖及各自指标的最大值即得结论。
+\end{proof}
+
+上面允许次调和函数取 \(-\infty\)，具体用途是 \(u_k=c_k\log|a_k|\)，其中 \(a_k\) 全纯、\(c_k>0\)。在全纯函数非零处，对数模调和；在零点处，将 \(a_k\) 分解为 \((z-b)^m h(z)\)、\(h(b)\ne0\)，可见对数模局部可积。截断 \(\max(\log|a_k|,-A)\) 连续次调和：零点附近它为常数，其他地方由调和函数与常数取最大值得到。令 \(A\to\infty\)，次平均不等式由单调收敛保留下来。因此引理适用于这些系数函数，包括恒为零的系数。
+
+\begin{theorem}[Hartogs 分别全纯定理]\label{g4:thm:1401:hartogs-separate}
+	设 \(\Omega\subset\mathbb C^n\) 开，\(f:\Omega\to\mathbb C\) 为函数。若固定其余变量时，\(f\) 对每个变量分别全纯，则 \(f\in\mathcal O(\Omega)\)。无需预先假设联合连续性或局部有界性。
+\end{theorem}
+\begin{proof}
+	对变量数归纳，\(n=1\) 已知。先注意，若 \(f\) 在一个多圆盘上有界，则在任意较小多圆盘上，各变量的一元 Cauchy 导数估计都有同一个上界。逐个改变坐标并沿线段积分，得到 \(|f(z)-f(w)|\le A\sum_j|z_j-w_j|\)。于是 \(f\) 联合连续，再由\cref{g4:thm:1401:cauchy-polydisc}联合全纯。
+
+	现在固定 \(\zeta\in\Omega\)，选 \(R>0\)，使以 \(\zeta\) 为中心、各半径为 \(2R\) 的闭多圆盘包含于 \(\Omega\)。写 \(z=(z',w)\)，其中 \(z'\in\mathbb C^{n-1}\)。在闭多圆盘 \(K'=\{|z'_j-\zeta_j|\le R\}\) 上令
+	\[
+		E_M=\{z'\in K': |f(z',w)|\le M
+		\;\text{对所有 }|w-\zeta_n|\le R\},\qquad M\in\mathbb N.
+	\]
+	归纳假设使固定 \(w\) 时的 \(f(\cdot,w)\) 连续，故 \(E_M\) 闭；固定 \(z'\) 时的一元全纯函数在闭圆盘有界，故 \(\bigcup_ME_M=K'\)。Baire 定理保证某个 \(E_M\) 有非空相对内点\footnote{贝尔（René-Louis Baire，1874--1932），法国数学家，研究实函数、逐点极限与拓扑中的范畴方法。}。这里所用的完备性论证是：若各闭集都无内点，可逐次取半径趋于零的嵌套闭球，第 \(M\) 个球避开 \(E_M\)；其公共点将避开全部 \(E_M\)，与覆盖矛盾。因 \(K'\) 的内部稠密，可在 \(E_M\) 中取一个中心 \(b'\) 位于 \(K'\) 内部的小闭多圆盘。
+
+	所以存在 \(r>0\)，使 \(f\) 在细管
+	\[
+		|z'_j-b'_j|<r,\qquad |w-\zeta_n|<R
+	\]
+	上一致有界，从而联合全纯。另一方面，以 \(b'\) 为中心、半径 \(R\) 的 \(z'\) 多圆盘与上述 \(w\) 圆盘的乘积仍在原大多圆盘中。对每个固定 \(w\)，归纳假设允许展开
+	\[
+		f(z',w)=\sum_{\nu\in\mathbb N^{n-1}}a_\nu(w)(z'-b')^\nu.
+	\]
+	系数可在细管中的固定小特征边界上积分得到，故 \(a_\nu\) 在整个 \(w\) 圆盘上全纯。细管的一致界及 Cauchy 估计给出 \(|a_\nu(w)|\le M r_0^{-|\nu|}\)，其中可取任意固定 \(0<r_0<r\)。因此 \(|\nu|^{-1}\log|a_\nu(w)|\) 对 \(|\nu|\ge1\) 一致有上界。
+
+	取 \(0<R_1<R_2<R\)。对固定 \(w\)，在半径 \(R_2\) 的 \(z'\) 特征边界上取 \(f\) 的最大模，Cauchy 估计说明
+	\[
+		\limsup_{|\nu|\to\infty}\frac1{|\nu|}\log|a_\nu(w)|
+		\le-\log R_2.
+	\]
+	将多重指标按次数递增排列，应用前一引理，便知在 \(w\) 的任意紧子盘上，当 \(|\nu|\) 充分大时，\(|a_\nu(w)|\le R_1^{-|\nu|}\)。于是对 \(\rho<R_1\)，
+	\[
+		\sum_\nu |a_\nu(w)|\rho^{|\nu|}<\infty
+	\]
+	一致成立；有限个低次项由系数的连续性控制。级数各项联合全纯，故其和联合全纯。令 \(R_1\uparrow R\)，得到整个上述乘积域上的联合全纯性。因为 \(|b'_j-\zeta_j|<R\)，该域包含 \(\zeta\)，从而证明任意点附近的结论。\cite[定理1.6.13，第21页；定理2.2.8及引理2.2.9--2.2.11，第28--29页]{Hormander1990SCV}
+\end{proof}
+
+分别全纯的困难至此由统一的系数估计解决。下面转向延拓，所需工具是把一个紧支的 \(\bar\partial\) 误差消掉。
+
+\begin{lemma}\label{g4:lem:1401:compact-dbar}
+	设 \(n\ge2\)，\(v=\sum_{j=1}^n v_j\,\mathrm{d}\bar z_j\) 是 \(\mathbb C^n\) 上紧支光滑 \((0,1)\) 形式，且 \(\partial_{\bar z_k}v_j=\partial_{\bar z_j}v_k\)。则存在紧支光滑函数 \(u\)，使 \(\partial_{\bar z_j}u=v_j\) 对所有 \(j\) 成立。
+\end{lemma}
+\begin{proof}
+	沿第一个变量使用\cref{g4:thm:0302:local-dbar}的一元核，令
+	\[
+		u(z_1,z')=\frac1\pi\int_{\mathbb C}
+		\frac{v_1(\zeta,z')}{z_1-\zeta}\,\mathrm{d}A(\zeta).
+	\]
+	原定理的证明将所有导数移到光滑紧支函数上；同一支配收敛论证也允许对参数 \(z'\) 求导，故 \(u\) 光滑，且 \(\partial_{\bar z_1}u=v_1\)。对 \(j>1\)，闭性与分部积分给出
+	\[
+		\partial_{\bar z_j}u
+		=\frac1{\pi z_1}*_{z_1}\partial_{\bar z_j}v_1
+		=\frac1{\pi z_1}*_{z_1}\partial_{\bar z_1}v_j=v_j;
+	\]
+	最后一步正是该定理已证的基本解恒等式，紧支保证没有无穷远边界项。
+
+	取 \(A>0\)，使所有系数的支集包含于 \(\{|z_j|<A\}\)。若任一 \(j>1\) 满足 \(|z_j|\ge A\)，积分直接为零。若 \(|z_1|>A\)，则固定其他变量后，\(u\) 关于 \(z_2\) 是整函数，因为 \(\partial_{\bar z_2}u=v_2=0\)；它在 \(|z_2|\ge A\) 为零，故由一元恒等定理恒为零。于是 \(u\) 的支集包含于闭多圆盘 \(\{|z_j|\le A\}\)。第二个变量正是在这里保证紧支性。
+\end{proof}
+
+\begin{theorem}[Hartogs 延拓定理]\label{g4:thm:1401:hartogs-extension}
+	设 \(\Omega\subset\mathbb C^n\) 为区域，\(n\ge2\)，\(K\Subset\Omega\) 紧，且 \(\Omega\setminus K\) 连通。则每个 \(f\in\mathcal O(\Omega\setminus K)\) 都唯一延拓为 \(\widetilde f\in\mathcal O(\Omega)\)。
+\end{theorem}
+\begin{proof}
+	选 \(\chi\in C_c^\infty(\Omega)\)，使它在 \(K\) 的一个邻域为 \(1\)。将 \(f_0=(1-\chi)f\) 在 \(K\) 附近定义为零，就得到 \(\Omega\) 上的光滑函数。其误差
+	\[
+		v=\bar\partial f_0=-f\bar\partial\chi
+	\]
+	紧支于 \(\Omega\setminus K\)，在 \(\Omega\) 外补零后仍光滑且 \(\bar\partial v=0\)。前一引理给出紧支的 \(u\)，满足 \(\bar\partial u=v\)。因此 \(F=f_0-u\) 在 \(\Omega\) 上全纯。
+
+	还须证明它保留原来的函数。记 \(G\) 为 \(\mathbb C^n\setminus\operatorname{supp}\chi\) 的无界连通分支。在 \(G\) 上 \(u\) 全纯，并因紧支在足够远处为零，故 \(u|_G=0\)。当 \(\chi\not\equiv0\) 时，\(\partial G\subset\operatorname{supp}\chi\Subset\Omega\)，于是 \(G\cap\Omega\) 是非空开集；它与 \(K\) 不相交，且其上 \(F=f\)。连通性和恒等定理使 \(F=f\) 于全部 \(\Omega\setminus K\)。若 \(K\) 空，可直接取 \(\chi=0\)、\(u=0\)。唯一性同样来自 \(\Omega\) 上的恒等定理。
+\end{proof}
+
+例如 \(n\ge2\) 时，全纯函数在一个穿孔球上的孤立奇点总可去，无需一元可去奇点定理中的有界假设。与之不同，\(1/z_1\) 的奇异集合是整张超平面，它在一个区域内不会成为可由上述定理填掉的孤立紧洞。
+
+\ProseParagraphBreak
+
+还可以直接看见延拓怎样由两组变量配合产生。令 \(0<r,s<1\)，在 \(\mathbb C^2\) 中取
+\[
+	H_{r,s}=\bigl(\mathbb D\times\{s<|w|<1\}\bigr)
+	\cup\bigl(r\mathbb D\times\mathbb D\bigr).
+\]
+这是一个\term[Hartogstuxing]{Hartogs 图形}[Hartogs figure]。若 \(f\) 在其上全纯，选 \(s<\tau<1\)，则
+\[
+	F_\tau(z,w)=\frac1{2\pi\mathrm{i}}
+	\int_{|\eta|=\tau}\frac{f(z,\eta)}{\eta-w}\,\mathrm{d}\eta,
+	\qquad |z|<1,\quad |w|<\tau
+\]
+联合全纯。在 \(|z|<r\) 时它由 Cauchy 公式等于 \(f\)；固定 \(s<|w|<\tau\)，关于 \(z\) 的恒等定理又使等式成立于全部 \(|z|<1\)。不同 \(\tau\) 的构造在重叠处相等，故拼成整个双圆盘上的唯一延拓。沿 \(w\) 圆周得到的积分，借助 \(z\) 方向上一小片已知圆盘，把中间空缺全部填满。
+
+\input{Figures/Ch14-HartogsFigure}
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

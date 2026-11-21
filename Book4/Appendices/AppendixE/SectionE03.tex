@@ -1,0 +1,368 @@
+% !TeX root = ../../Book4.tex
+% 正文状态：初稿；尚未正式审核。
+
+\section{Hofer 距离与谱估计}
+\label{g4:sec:E03}
+
+作用滤过在延拓下允许多少移位，由 Hamilton 函数的振幅控制。反过来，谱数发生了多大变化，也能给出 Hamilton 运动所需振幅的下界。要把这种比较写成距离，首先应说明比较的对象：是运动结束时的辛同胚，还是连同端点固定同伦类一起保留的整条 Hamilton 道路。这两种对象对应不同的下确界。
+
+\subsection{Hofer 长度及范数}
+\label{g4:subsec:E03:01}
+
+本小节设 \((M^{2n},\omega)\) 为闭连通辛流形，\(n\ge1\)。Hamilton 向量场仍按 \(\iota_{X_{H_t}}\omega=\mathrm dH_t\) 定义，\(\phi_H^t\) 表示从恒等映射出发的流。闭性保证光滑的含时 Hamilton 向量场在 \(0\le t\le1\) 上完备。其时间一映射组成的群记为 \(\operatorname{Ham}(M,\omega)\)；下面的生成函数公式同时验证了这个集合对群运算封闭。
+
+\begin{definition}\label{g4:def:E03:hofer-length}
+	光滑 Hamilton 函数 \(H:[0,1]\times M\to\mathbb R\) 的\term[Hoferchangdu]{Hofer 长度}[Hofer length]为
+	\begin{equation}\label{g4:eq:E03:hofer-length}
+		L(H)=\int_0^1\operatorname{osc}_M H_t\,\mathrm dt,
+		\qquad
+		\operatorname{osc}_M H_t=\max_M H_t-\min_M H_t.
+	\end{equation}
+	对 \(\phi\in\operatorname{Ham}(M,\omega)\)，定义
+	\begin{equation}\label{g4:eq:E03:endpoint-norm}
+		\|\phi\|_H=\inf_{\phi_H^1=\phi}L(H).
+	\end{equation}
+	对从恒等映射出发的 Hamilton 道路的端点固定同伦类 \(\widetilde\phi\)，定义
+	\begin{equation}\label{g4:eq:E03:path-norm}
+		\nu_H(\widetilde\phi)
+		=\inf_{[\phi_H^t]=\widetilde\phi}L(H).
+	\end{equation}
+\end{definition}
+
+长度只使用函数值的振幅，并不对 \(\mathrm dH_t\) 作逐点估计。若加上纯时间函数 \(r(t)\)，则向量场和振幅都不变，所以长度确实是 Hamilton 道路的量。反过来，同一条道路的两个生成函数之差满足空间微分为零；由 \(M\) 连通，它们只能相差这样的 \(r(t)\)。因此可随时采用归一化
+\[
+	\int_M H_t\,\omega^n=0.
+\]
+每条道路都有唯一的归一化生成函数。
+
+\ProseParagraphBreak
+把所有上述道路类组成的群记为 \(\widetilde{\operatorname{Ham}}(M,\omega)\)，乘法由逐时复合表示，逆元由逐时取逆表示。它是通常的万有覆盖群的道路模型。投影 \(\widetilde\phi\mapsto\phi\) 只保留终点，因而
+\begin{equation}\label{g4:eq:E03:inf-over-lifts}
+	\|\phi\|_H
+	=\inf_{\widetilde\phi\mapsto\phi}\nu_H(\widetilde\phi).
+\end{equation}
+这两个下确界中，右边还允许改变道路的同伦类；只针对一个道路类得到的下界，需要先检查是否能适用于全部这样的类，才能给出左边的下界。
+
+\begin{proposition}[生成函数的群运算]\label{g4:prop:E03:generator-operations}
+	设 \(H,K\) 是光滑 Hamilton 函数，\(\psi\) 是固定的辛同胚。以下道路分别由所列函数生成：
+	\begin{equation}\label{g4:eq:E03:generators}
+		\begin{aligned}
+			\phi_H^t\phi_K^t:
+			&\quad (H\mathbin{\#}K)_t
+			=H_t+K_t\circ(\phi_H^t)^{-1},\\
+			(\phi_H^t)^{-1}:
+			&\quad\overline H_t=-H_t\circ\phi_H^t,\\
+			\psi\phi_H^t\psi^{-1}:
+			&\quad H_t^\psi=H_t\circ\psi^{-1}.
+		\end{aligned}
+	\end{equation}
+	它们满足
+	\begin{equation}\label{g4:eq:E03:length-operations}
+		L(H\mathbin{\#}K)\le L(H)+L(K),\qquad
+		L(\overline H)=L(H),\qquad L(H^\psi)=L(H).
+	\end{equation}
+\end{proposition}
+
+\begin{proof}
+	对任意辛同胚 \(f\)，在 \(y=f(x)\) 处有
+	\[
+		\omega_y(f_*X_F,v)
+		=\omega_x(X_F,\mathrm df^{-1}v)
+		=\mathrm d(F\circ f^{-1})_y(v).
+	\]
+	故 \(f_*X_F=X_{F\circ f^{-1}}\)。对复合道路求导，其生成向量场为
+	\[
+		X_{H_t}+(\phi_H^t)_*X_{K_t}
+		=X_{H_t+K_t\circ(\phi_H^t)^{-1}},
+	\]
+	得到第一式。对 \(\phi_H^t(\phi_H^t)^{-1}=\operatorname{id}\) 求导，逆道路的生成向量场为
+	\[
+		-((\phi_H^t)^{-1})_*X_{H_t}
+		=X_{-H_t\circ\phi_H^t},
+	\]
+	得到第二式。固定 \(\psi\) 的共轭公式同样由推前公式得到。
+
+	复合一个双射不改变函数的最大值和最小值，乘以 \(-1\) 则交换最大值与最小值的相反数。因此逆和共轭保持振幅。再用
+	\[
+		\operatorname{osc}(F+G)
+		\le\operatorname{osc}F+\operatorname{osc}G
+	\]
+	逐时积分，即得全部长度公式。辛同胚还保持 \(\omega^n\)，所以当输入函数归一化时，所列复合、逆和共轭生成函数也归一化。
+\end{proof}
+
+时间参数的改变也有直接公式。若 \(\beta:[0,1]\to[0,1]\) 光滑非减、\(\beta(0)=0\)、\(\beta(1)=1\)，则道路 \(\phi_H^{\beta(s)}\) 的生成函数为
+\begin{equation}\label{g4:eq:E03:reparametrization}
+	H_s^\beta=\beta'(s)H_{\beta(s)},\qquad L(H^\beta)=L(H).
+\end{equation}
+长度等式来自换元公式；也可把原函数振幅的一个原函数与 \(\beta\) 复合后直接求导。取 \(\beta\) 在两端附近为常数，便使新生成函数在两端附近为零，从而光滑延拓为一周期函数。插值 \((1-u)t+u\beta(t)\) 给出端点固定同伦，所以这种处理保留道路类及其长度，适用于下一小节的周期 Floer 构造。
+
+\begin{proposition}\label{g4:prop:E03:hofer-properties}
+	端点上的量 \(\|\cdot\|_H\) 满足
+	\[
+		\|\operatorname{id}\|_H=0,\qquad
+		\|\phi^{-1}\|_H=\|\phi\|_H,\qquad
+		\|\phi\eta\|_H\le\|\phi\|_H+\|\eta\|_H,
+	\]
+	并在任意辛同胚的共轭下不变。道路类上的 \(\nu_H\) 满足对应的性质。因此
+	\begin{equation}\label{g4:eq:E03:hofer-distances}
+		d_H(\phi,\eta)=\|\phi^{-1}\eta\|_H,
+		\qquad
+		\widetilde d_H(\widetilde\phi,\widetilde\eta)
+		=\nu_H(\widetilde\phi^{-1}\widetilde\eta)
+	\end{equation}
+	都是左右平移不变的伪距离。
+\end{proposition}
+
+\begin{proof}
+	零函数生成恒等道路。若 \(H\) 生成 \(\phi\)，则 \(\overline H\) 生成 \(\phi^{-1}\) 且长度相等，取下确界给出 \(\|\phi^{-1}\|_H\le\|\phi\|_H\)；再取一次逆得到等号。共轭同理，使用 \(\psi\) 和 \(\psi^{-1}\) 得到两个方向的不等式。
+
+	给定 \(\varepsilon>0\)，可选生成 \(\phi,\eta\) 的 \(H,K\)，使长度分别小于相应下确界加 \(\varepsilon\)。由\cref{g4:prop:E03:generator-operations}，
+	\[
+		\|\phi\eta\|_H
+		\le L(H\mathbin{\#}K)
+		<\|\phi\|_H+\|\eta\|_H+2\varepsilon.
+	\]
+	令 \(\varepsilon\to0\) 即得三角不等式。所有这些道路运算都保留相应的端点固定同伦关系，限制在指定的道路类中取下确界，同样得到 \(\nu_H\) 的性质。
+
+	距离的对称性和三角不等式随即由逆与乘积的公式推出。左平移后 \((\gamma\phi)^{-1}(\gamma\eta)=\phi^{-1}\eta\)；右平移后得到 \(\gamma^{-1}\phi^{-1}\eta\gamma\)，由共轭不变性仍有同样的值。道路类上的论证相同。
+\end{proof}
+
+还应证明端点不同的映射具有正距离。这里需要辛几何的刚性：一个映射若把一个小球移开自身，所需的 Hamilton 长度就有正下界。
+
+\begin{definition}\label{g4:def:E03:displacement-energy}
+	紧集 \(A\subset M\) 的\term[weiyinengliang]{位移能量}[displacement energy]定义为
+	\[
+		e_H(A;M)=\inf\{\,\|\phi\|_H:
+		\phi\in\operatorname{Ham}(M,\omega),\ 
+		\phi(A)\cap A=\varnothing\,\}.
+	\]
+	若不存在这样的 \(\phi\)，下确界取为 \(+\infty\)。
+\end{definition}
+
+有些文献使用全时空振幅
+\[
+	R(H)=\max_{[0,1]\times M}H-\min_{[0,1]\times M}H
+\]
+对生成函数取下确界。在闭流形上，这给出同样的端点量，甚至给出同样的指定道路类量。下面的比较说明这一点，也使所引用的能量不等式与本书的定义准确对应。
+
+\begin{lemma}\label{g4:lem:E03:spacetime-oscillation}
+	对一个固定的终点，或一个固定的端点同伦类，分别对所有生成函数取下确界，都有 \(\inf R(H)=\inf L(H)\)。
+\end{lemma}
+
+\begin{proof}
+	逐时振幅不超过全时空振幅，故 \(L(H)\le R(H)\)。反过来，固定 \(H\) 和 \(\varepsilon>0\)，记连续函数 \(f(t)=\operatorname{osc}H_t\)。用光滑函数一致逼近 \(f\)，再加一个小的正常数，可得光滑正函数 \(a(t)>f(t)\)，满足
+	\[
+		A=\int_0^1a(t)\,\mathrm dt<L(H)+\varepsilon.
+	\]
+	令 \(s=\theta(t)=A^{-1}\int_0^t a(u)\,\mathrm du\)，其光滑逆函数记为 \(t=\tau(s)\)。重参数化后的生成函数 \(K_s=\tau'(s)H_{\tau(s)}\) 满足
+	\[
+		\operatorname{osc}K_s
+		=\frac{A}{a(\tau(s))}f(\tau(s))\le A.
+	\]
+	函数 \(s\mapsto\min_M K_s\) 连续。选取光滑实函数 \(b(s)\)，使其与该函数的一致距离小于 \(\varepsilon/2\)。于是 \(K-b\) 在整个时空上的值都落入 \((-\varepsilon/2,A+\varepsilon/2)\)，故
+	\[
+		R(K-b)\le A+\varepsilon<L(H)+2\varepsilon.
+	\]
+	减去 \(b(s)\) 不改变道路，重参数化不改变其端点固定同伦类。对 \(H\) 取下确界并令 \(\varepsilon\to0\)，便得到反向不等式。
+\end{proof}
+
+\begin{theorem}[能量与容量不等式，外部定理]\label{g4:thm:E03:energy-capacity}
+	设 \((M^{2n},\omega)\) 为闭连通辛流形，\(A\subset M\) 为紧集。则
+	\begin{equation}\label{g4:eq:E03:energy-capacity}
+		e_H(A;M)\ge\frac12c_G(\operatorname{Int}A,\omega),
+	\end{equation}
+	其中 \(c_G\) 是\cref{g4:def:2405:gromov-width}定义的 Gromov 宽度。
+\end{theorem}
+
+这是\cite[作者稿第1节，定理1.1(ii)及推论1.2，第4页]{LalondeMcDuff1995Energy}的一个特例；该文对一般辛流形建立了所需不等式，其几何能量还不大于由全时空振幅定义的 Hofer 量，因而结合\cref{g4:lem:E03:spacetime-oscillation}得到这里的形式。证明使用局部运动的延伸与非挤压论证，本附录引用这一外部定理。系数 \(1/2\) 已足以处理下面的非退化性，不需要额外假设流形的球面类消失。
+
+\begin{corollary}\label{g4:cor:E03:hofer-metric}
+	\(\|\cdot\|_H\) 是 \(\operatorname{Ham}(M,\omega)\) 上的共轭不变范数，称为\term[Hoferfanshu]{Hofer 范数}[Hofer norm]；\(d_H\) 是双不变的\term[Hoferjuli]{Hofer 距离}[Hofer metric]。\symidx{\(\lVert\cdot\rVert_H,d_H\)：Hamilton 同胚群的 Hofer 范数及距离}
+\end{corollary}
+
+\begin{proof}
+	只需证明 \(\phi\ne\operatorname{id}\) 时 \(\|\phi\|_H>0\)。选取 \(x\) 满足 \(\phi(x)\ne x\)。两点有不交的邻域，再缩小 \(x\) 的邻域，可得开集 \(U\ni x\)，使 \(\phi(U)\cap U=\varnothing\)。由 Darboux 定理，可在 \(U\) 中取一个辛坐标下的闭球 \(A=\overline B^{2n}(r)\)，\(r>0\)。于是 \(\phi\) 位移 \(A\)，并且
+	\[
+		\|\phi\|_H\ge e_H(A;M)
+		\ge\frac12c_G(\operatorname{Int}A,\omega)
+		=\frac{\pi r^2}{2}>0.
+	\]
+	球的宽度由\cref{g4:prop:2405:width-capacity}给出。其余范数与距离性质已在\cref{g4:prop:E03:hofer-properties}中证明。
+\end{proof}
+
+对道路类总有 \(\nu_H(\widetilde\phi)\ge\|\phi\|_H\)，所以终点不为恒等映射时，道路类长度下确界也为正。终点为恒等映射而道路类非平凡时，上述位移小球的论证不适用；后文使用 \(\widetilde d_H\) 的估计只需要已经证明的伪距离性质。
+
+\subsection{谱不变量给出的估计}
+\label{g4:subsec:E03:02}
+
+现在进一步假设
+\[
+	[\omega]|_{\pi_2(M)}=0,\qquad c_1(\mathrm TM)|_{\pi_2(M)}=0,
+\]
+采用可缩周期轨道和 \(\mathbb F_2\) 系数。这正是\secref{g4:sec:2705}构造谱数时的条件。对非零类 \(a\in H_*(M;\mathbb F_2)\)，记其谱数为 \(c(a,H)\)。本书作用为
+\[
+	A_H(x)=-\int_{D^2}v^*\omega-\int_0^1H_t(x(t))\,\mathrm dt,
+\]
+所以增加 Hamilton 函数会降低作用。相应的双向延拓估计\eqref{g4:eq:2705:two-sided-estimate}是
+\begin{equation}\label{g4:eq:E03:spectral-comparison}
+	\int_0^1\min_M(H_t-K_t)\,\mathrm dt
+	\le c(a,K)-c(a,H)
+	\le\int_0^1\max_M(H_t-K_t)\,\mathrm dt.
+\end{equation}
+谱数已由连续性延拓到退化的光滑 Hamilton 函数。这使零函数及下面的自治例子都可直接代入这些估计。
+
+\ProseParagraphBreak
+纯时间修正使所有谱数同时平移：
+\[
+	c(a,H+r)=c(a,H)-\int_0^1r(t)\,\mathrm dt.
+\]
+若关注不同类所需作用阈值的差，就可以消去这种平移。为此引入如下量。
+
+\begin{definition}\label{g4:def:E03:spectral-width}
+	称
+	\begin{equation}\label{g4:eq:E03:spectral-width}
+		W(H)=\max_{a\ne0}c(a,H)-\min_{a\ne0}c(a,H)
+	\end{equation}
+	为 \(H\) 的\term[pukuandu]{谱宽}[spectral width]，其中 \(a\) 取遍 \(H_*(M;\mathbb F_2)\) 中的非零类。
+\end{definition}
+
+闭流形的同调在 \(\mathbb F_2\) 上有限维，故这里只涉及有限多个非零类，两个极值都有意义。对于非退化 \(H\)，\cref{g4:prop:E02:infinite-bars-spectral}把这个量写得更具体：若无限区间的出生点为 \(b_1,\ldots,b_N\)，相应终端同调基为 \(h_1,\ldots,h_N\)，则
+\[
+	c\!\left(\sum_j a_jh_j,H\right)
+	=\max_{a_j\ne0}b_j,\qquad
+	W(H)=\max_jb_j-\min_jb_j.
+\]
+这里利用 Floer 同调与 \(H_*(M;\mathbb F_2)\) 的对应来解释 \(h_j\)。有限区间中的类最终成为边界，因此不出现在这个最大值与最小值中。谱宽记录的是所有无限条出生点的散布，有限条的长度还保存着另外的信息。
+
+\begin{proposition}\label{g4:prop:E03:spectral-width}
+	谱宽不随纯时间修正改变，而且对任意光滑 \(H,K\) 都有
+	\begin{equation}\label{g4:eq:E03:spectral-width-lipschitz}
+		|W(H)-W(K)|
+		\le\int_0^1\operatorname{osc}_M(H_t-K_t)\,\mathrm dt
+		=L(H-K).
+	\end{equation}
+	特别地，\(0\le W(H)\le L(H)\)。
+\end{proposition}
+
+\begin{proof}
+	纯时间修正给所有谱数加上同一个数，两个极值之差因而不变。记
+	\[
+		m=\int_0^1\min_M(H_t-K_t)\,\mathrm dt,
+		\qquad
+		B=\int_0^1\max_M(H_t-K_t)\,\mathrm dt.
+	\]
+	由\eqref{g4:eq:E03:spectral-comparison}，每个类都满足
+	\(c(a,H)+m\le c(a,K)\le c(a,H)+B\)。因此
+	\[
+		\max_a c(a,K)\le\max_a c(a,H)+B,\qquad
+		\min_a c(a,K)\ge\min_a c(a,H)+m.
+	\]
+	相减得 \(W(K)-W(H)\le B-m=L(H-K)\)。交换 \(H,K\) 得到另一方向。最后，\eqref{g4:eq:2705:basic-bound}给出 \(c(a,0)=0\)，故 \(W(0)=0\)；令 \(K=0\) 即得长度上界。
+\end{proof}
+
+这个证明先使用同一个有向区间同时控制所有类，再对区间两端作差。若先把每个谱数变化粗略估为 \(L(H-K)\)，再分别估计最大值和最小值，就会多出一个不必要的系数二。
+
+\ProseParagraphBreak
+对归一化生成函数，\cref{g4:prop:2705:path-homotopy}证明了谱数只依赖道路类；因而可写 \(c(a,\widetilde\phi)\) 和 \(W(\widetilde\phi)\)。同一结果与纯时间平移公式也说明，不归一化时得到的谱宽仍只依赖道路类。
+
+\begin{proposition}[道路类上的谱估计]\label{g4:prop:E03:path-spectral-bounds}
+	在本小节的流形假设下，对任意非零同调类 \(a\) 及 Hamilton 道路类 \(\widetilde\phi,\widetilde\psi\)，有
+	\begin{equation}\label{g4:eq:E03:path-spectral-bounds}
+		\begin{aligned}
+			|c(a,\widetilde\phi)|&\le\nu_H(\widetilde\phi),\\
+			W(\widetilde\phi)&\le\nu_H(\widetilde\phi),\\
+			|c(a,\widetilde\phi)-c(a,\widetilde\psi)|
+			&\le\widetilde d_H(\widetilde\phi,\widetilde\psi),\\
+			|W(\widetilde\phi)-W(\widetilde\psi)|
+			&\le\widetilde d_H(\widetilde\phi,\widetilde\psi).
+		\end{aligned}
+	\end{equation}
+\end{proposition}
+
+\begin{proof}
+	对归一化 \(H\)，每个 \(H_t\) 的平均值为零，因而 \(\min H_t\le0\le\max H_t\)。基本谱估计给出
+	\[
+		-\int_0^1\max H_t\,\mathrm dt
+		\le c(a,H)\le-\int_0^1\min H_t\,\mathrm dt.
+	\]
+	这是一个含零、长度为 \(L(H)\) 的区间。因此 \(|c(a,H)|\le L(H)\)，且所有类的谱宽也不超过 \(L(H)\)。在指定道路类的全部归一化生成函数中取下确界，得到前两个不等式。
+
+	为证明后两个不等式，固定一个生成 \(\widetilde\phi\) 的归一化 \(H\)，再任取生成 \(\widetilde\phi^{-1}\widetilde\psi\) 的归一化 \(G\)。可按\eqref{g4:eq:E03:reparametrization}使二者在端点附近为零。令 \(K=H\mathbin{\#}G\)，则 \(K\) 归一化并生成 \(\widetilde\psi\)，而
+	\[
+		K_t-H_t=G_t\circ(\phi_H^t)^{-1},\qquad
+		L(K-H)=L(G).
+	\]
+	由\eqref{g4:eq:E03:spectral-width-lipschitz}得到 \(|W(K)-W(H)|\le L(G)\)。对于单个谱数，\(K_t-H_t\) 也归一化，故\eqref{g4:eq:E03:spectral-comparison}中的区间含零，区间长度为 \(L(G)\)，同样有 \(|c(a,K)-c(a,H)|\le L(G)\)。这些谱数由相应道路类确定，对 \(G\) 的长度取下确界即得结论。
+\end{proof}
+
+这里的下界针对指定的道路类。若改变到同一终点的另一条道路类，现有论证并未证明其谱数或谱宽保持不变，因而不能直接把\eqref{g4:eq:E03:path-spectral-bounds}右边换成端点上的 \(d_H\)。前一小节的能量与容量不等式则直接约束所有位移给定集合的终点映射，已经独立给出了端点 Hofer 范数的非退化性。
+
+\subsection{环面剪切与局部平移}
+\label{g4:subsec:E03:03}
+
+在坐标中写出生成函数，可以直接得到 Hofer 范数的上界；再找出它所位移的球，就能给出正的下界。全局平移与局部平移的差别也在这些模型中显现：局部公式 \(H=vp_1\) 可以在坐标片中使用，但在周期坐标上未必定义全局函数。
+
+\begin{example}[环面上的剪切]\label{g4:exm:E03:torus-shear}
+	取 \(T^2=\mathbb R^2/\mathbb Z^2\)、\(\omega=\mathrm dq\wedge\mathrm dp\)，设 \(h:\mathbb R/\mathbb Z\to\mathbb R\) 光滑，令 \(H(q,p)=h(p)\)。由 Hamilton 坐标公式，
+	\[
+		X_H=h'(p)\partial_q,\qquad
+		\phi_H^t(q,p)=(q+t h'(p),p),
+	\]
+	其中 \(q\) 模一。因此
+	\begin{equation}\label{g4:eq:E03:shear-bound}
+		\|\phi_H^1\|_H\le L(H)=\max h-\min h.
+	\end{equation}
+	若 \(h\) 非常数，则 \(\phi_H^1\ne\operatorname{id}\)。否则对每个 \(p\) 都有 \(h'(p)\in\mathbb Z\)；由连续性，\(h'\) 为常整数，而周期性使其积分为零，只能恒为零，矛盾。因此非常数 \(h\) 给出
+	\[
+		0<\|\phi_H^1\|_H\le\operatorname{osc}h.
+	\]
+	右边是这条指定剪切道路的长度，计算本身并未证明它在所有同终点道路中最短。
+\end{example}
+
+与之比较，常速平移道路 \((q,p)\mapsto(q+ta,p+tb)\) 的生成向量场满足
+\[
+	\iota_{a\partial_q+b\partial_p}\omega=a\,\mathrm dp-b\,\mathrm dq.
+\]
+若 \((a,b)\ne(0,0)\)，这个一形式不恰当，所以该平移道路不是 Hamilton 道路。对于它的终点是否可能由另一条 Hamilton 道路到达，还应使用\cref{g4:prop:0903:torus-flux-lattice}：环面的通量群为整数格，故平移终点 \((q,p)\mapsto(q+a,p+b)\) 为 Hamilton 同胚当且仅当 \(a,b\in\mathbb Z\)，也就是终点为恒等映射。剪切的速度 \(h'(p)\) 则满足 \(\int_0^1h'(p)\,\mathrm dp=0\)；不同条带的运动共同满足了全局周期性要求。
+
+\begin{proposition}[带紧支撑的局部平移]\label{g4:prop:E03:local-translation}
+	设闭连通辛流形 \(M\) 含有一个 Darboux 坐标片 \(\iota:V\to M\)，其中 \(V\subset\mathbb R^{2n}\)，标准辛形式为 \(\sum_j\mathrm dq^j\wedge\mathrm dp_j\)。取 \(r>0\)、\(v\in\mathbb R\)，并假设闭管状集合
+	\[
+		T=\bigcup_{0\le t\le1}
+		\bigl(\overline B^{2n}(r)+tv e_{q^1}\bigr)
+	\]
+	紧包含于 \(V\)。给定 \(P>r\)，可构造一个支撑紧包含于该坐标片的光滑自治 Hamilton 函数 \(H\)，使其流在初始闭球上满足
+	\[
+		\phi_H^t(\iota(x))=\iota(x+tv e_{q^1})
+		\qquad(x\in\overline B^{2n}(r),\ 0\le t\le1),
+	\]
+	且 \(L(H)\le2|v|P\)。若 \(|v|>2r\)，则
+	\begin{equation}\label{g4:eq:E03:translation-bounds}
+		\frac{\pi r^2}{2}
+		\le\|\phi_H^1\|_H
+		\le L(H)\le2|v|P.
+	\end{equation}
+\end{proposition}
+
+\begin{proof}
+	集合 \(T\) 中始终有 \(|p_1|\le r<P\)，故 \(T\) 紧包含于开集 \(V\cap\{|p_1|<P\}\)。取光滑截断函数 \(\chi\)，使
+	\[
+		0\le\chi\le1,\qquad
+		\chi=1\ \text{于}\;T\;\text{的某邻域},\qquad
+		\operatorname{supp}\chi\Subset V\cap\{|p_1|<P\}.
+	\]
+	在坐标片内规定 \(H\circ\iota=vp_1\chi\)，片外延拓为零。截断函数的紧支撑保证这个延拓光滑。在 \(T\) 附近，\(\chi=1\)、\(\mathrm d\chi=0\)，故
+	\[
+		\mathrm d(H\circ\iota)=v\,\mathrm dp_1,\qquad
+		X_{H\circ\iota}=v\partial_{q^1}.
+	\]
+	对初始球中的 \(x\)，曲线 \(x+tv e_{q^1}\) 始终留在 \(T\)，并满足这一 Hamilton 方程。由常微分方程解的唯一性，它就是实际轨道。
+
+	在整个坐标片中，\(|H\circ\iota|\le|v|P\)，而片外函数为零。由于 \(H\) 自治，
+	\[
+		L(H)=\operatorname{osc}_M H\le2|v|P.
+	\]
+	若 \(|v|>2r\)，平移后的闭球与原闭球不交，因此 \(\phi_H^1\) 位移 \(\iota(\overline B^{2n}(r))\)。应用\cref{g4:thm:E03:energy-capacity}，再用球的宽度 \(\pi r^2\)，便得到下界。
+\end{proof}
+
+在这个构造中，截断函数必须在整段运动扫过的集合附近恒等于一；只在初始球附近取一，不能保证轨道随后仍按所写的平移公式运动。上界来自一个明确的全局生成函数，下界来自终点实际位移的球，因而二者约束的是同一个 Hofer 范数。归一化时减去空间平均值会改变函数在坐标片外的常数，却不改变这些轨道、长度和估计。

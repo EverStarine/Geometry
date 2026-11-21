@@ -1,7 +1,7 @@
 % !TeX root = ../../Book5.tex
 % 纲要标题：### 19.4 固有凝聚直像
 % 纲要位置：几何学计划纲要.md，第 5792 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
@@ -12,32 +12,235 @@
 % 
 % * 由射影情形推广有限性
 % * 高阶直像的凝聚性
-% * 不能仅凭每根纤维有限维推出凝聚
+% * 纤维上同调与凝聚直像
 % 
 % 纲要内容结束
 
 \section{固有凝聚直像}
 \label{g5:sec:1904}
 
-待撰写
+射影有限性把上同调群控制在有限生成模的范围内，但固有概形未必有给定的射影嵌入。要处理一般固有态射，先寻找一个射影概形映到原概形，并使这个映射在稠密开集上保持不变。两侧的差异于是集中在真闭集上，可以对支集作归纳。修改的高阶直像也会产生差异；Leray 谱序列负责把这些高阶项一起纳入比较。
+
+\ProseParagraphBreak
+
+本节先在 Noether 仿射基底上证明全部上同调群有限生成，再用\cref{g5:prop:cohomology-localization}把这些模恢复成高阶直像层。归纳时保留原概形的幂零结构和全部不可约分量，通过有限过滤逐层处理。最终的结论适用于局部 Noether 基底上的固有态射，不需要源概形本身射影。
 
 \subsection{Chow 引理的射影修改构造}
 \label{g5:subsec:1904:01}
-待撰写
+先处理后面归纳真正需要的整概形情形。每个仿射开集都能嵌入某个仿射空间，也就有一个射影闭包。困难在于不同开集使用不同射影空间，不能直接把这些嵌入粘成原概形的射影嵌入。下面同时记录所有这些坐标，得到一个新的概形。
+
+\begin{theorem}[仿射基底上的周炜良引理]\label{g5:thm:chow-projective-modification}
+	设 \(A\) 为 Noether 环，\(S=\operatorname{Spec}A\)，\(f:X\to S\) 为固有态射，且 \(X\) 为整概形。则存在整概形 \(X'\) 及射影满射 \(g:X'\to X\)，使复合 \(h=f\circ g:X'\to S\) 为射影态射，并且存在非空开集 \(U\subseteq X\)，使 \(g^{-1}(U)\to U\) 为同构。
+\end{theorem}
+\begin{proof}
+	取有限个非空仿射开集 \(U_1,\ldots,U_r\) 覆盖 \(X\)。由于 \(X\) 整，它们的交 \(U=\bigcap_iU_i\) 非空且稠密。各 \(U_i\) 是 \(X\) 的拟紧开子概形，仍有限型于 \(A\)；其坐标环是有限型 \(A\) 代数，故可取闭浸入 \(U_i\hookrightarrow\mathbb A_A^{n_i}\)。令 \(P_i\) 为它在 \(\mathbb P_A^{n_i}\) 中的概形闭包。于是 \(P_i\) 在 \(S\) 上射影，且 \(U_i\hookrightarrow P_i\) 为开浸入：与标准仿射图相交时，闭包仍是原来的闭子概形。
+
+	这里使用的闭包可以直接在仿射图上构造。对整的局部闭子概形 \(T\subseteq W\)，取局部函数到 \(T\) 上函数的限制同态之核；所得理想局部化相容，定义最小的包含 \(T\) 的闭子概形。因 \(T\) 整，这些核为素理想或单位理想。在主开集上检查相容性时，若主开集不与 \(T\) 相交，两边都是单位理想；否则它与 \(T\) 的交在 \(T\) 中稠密，函数在此交上为零当且仅当在 \(T\) 上为零，故核随之局部化。所得闭包为整概形，其拓扑空间就是通常的闭包；构造也与环境的开限制相容。
+
+	置 \(P=\prod_{i=1}^rP_i\)，纤维积均在 \(S\) 上取。令 \(X'\) 为映射
+	\[
+		U\longrightarrow X\times_S P,
+		\qquad u\longmapsto(u,u,\ldots,u)
+	\]
+	的图的概形闭包。各个坐标中的 \(u\) 分别使用 \(U\subseteq U_i\subseteq P_i\)。图是整的局部闭子概形，所以 \(X'\) 整。\(P\) 经有限次 Segre 嵌入是 \(S\) 上的射影概形，故投影 \(g:X'\to X\) 为射影态射。在 \(U\times_SP\) 内，原图已经闭，因为 \(P\to S\) 分离；所以 \(g^{-1}(U)\to U\) 是同构。\(g\) 固有，其像为包含稠密开集 \(U\) 的闭集，因此满射。
+
+	还须证明 \(X'\) 自身在 \(S\) 上射影；仅知道 \(g\) 射影还不够。记另一投影为 \(a:X'\to P\)。对每个 \(i\)，令 \(\Gamma_i\subseteq X\times_SP_i\) 为 \(U_i\) 的图的闭包。\(\Gamma_i\) 在 \(X\) 一侧限制到 \(U_i\) 后是原图，因为 \(P_i\to S\) 分离；它在 \(P_i\) 一侧限制到开集 \(U_i\) 后也为原图，因为 \(X\to S\) 分离。这两次使用闭图，分别得到
+	\[
+		\Gamma_i\times_XU_i\cong U_i,
+		\qquad
+		\Gamma_i\times_{P_i}U_i\cong U_i.
+	\]
+	\(X'\to X\times_SP_i\) 经由 \(\Gamma_i\) 分解：\(\Gamma_i\) 的逆像是包含 \(U\) 的闭子概形，故包含它的概形闭包 \(X'\)。
+
+	令 \(W_i=\operatorname{pr}_i^{-1}(U_i)\subseteq P\)。若 \(x'\in X'\)，可选择 \(i\) 使 \(g(x')\in U_i\)。第一个图同构使 \(a(x')\) 的第 \(i\) 个坐标落在 \(U_i\)，所以 \(a(X')\subseteq\bigcup_iW_i\)。在 \(W_i\) 上，第二个图同构又说明 \(g\) 完全由第 \(i\) 个坐标恢复：它等于
+	\[
+		W_i\longrightarrow U_i\hookrightarrow X
+	\]
+	与 \(a\) 的复合。因而 \(X'\cap(X\times_SW_i)\) 包含在此映射的闭图中。它本来是 \(X\times_SW_i\) 的闭子概形，而该图同构于 \(W_i\)，故 \(a^{-1}(W_i)\to W_i\) 是闭浸入。
+
+	最后，\(a\) 固有，因为它是闭浸入 \(X'\hookrightarrow X\times_SP\) 与固有投影 \(X\times_SP\to P\) 的复合。所以 \(a(X')\) 为闭集。开集 \(W_i\) 连同 \(P\setminus a(X')\) 覆盖 \(P\)，而 \(a\) 在这个覆盖的各项上都是闭浸入，后一开集上的逆像为空。因此 \(a\) 整体为闭浸入，\(X'\) 在 \(S\) 上射影，证明完成。
+\end{proof}
+
+这个\term[zhouweiliangyinli]{周炜良引理}[Chow's lemma]的图闭包构造可对照\cite[第II章第4节，习题4.10，第107页]{Hartshorne1977}。它同时产生两条射影态射，后面的证明将分别使用它们：
+\[
+	\begin{tikzcd}[column sep=large]
+		X'\arrow[r,"g"]\arrow[dr,"h"']&X\arrow[d,"f"]\\
+		&S=\operatorname{Spec}A.
+	\end{tikzcd}
+\]
+\(g\) 的射影性控制修改所产生的层，\(h\) 的射影性控制上层的整体上同调。原来的 \(f\) 此时只有固有性。
 
 \subsection{支集维数的 Noether 归纳}
 \label{g5:subsec:1904:02}
-待撰写
+真闭集上的问题应当先于整个支集的问题解决。对 Noether 概形，这可直接按闭集包含关系归纳：若每个真闭子集上的断言都已成立，就证明给定闭集上的断言。其依据是闭集的严格下降链不能无限继续，不要求先给整个概形选定一个有限的 Krull 维数上界。对有限型域上概形，真闭集在每个相关不可约分量中的维数下降，便给出了熟悉的维数归纳图景。
+
+\begin{lemma}\label{g5:lem:coherent-support-filtration}
+	设 \(X\) 为 Noether 概形，\(Z\subseteq X\) 为闭集，\(Z_1,\ldots,Z_r\) 为它的不可约分量，各自取约化闭子概形结构。对任意满足 \(\operatorname{Supp}\mathcal F\subseteq Z\) 的凝聚层 \(\mathcal F\)，存在有限过滤，使每个相邻商都为某个闭浸入 \(i_j:Z_j\hookrightarrow X\) 下的 \(i_{j*}\mathcal G\)，其中 \(\mathcal G\) 为 \(Z_j\) 上的凝聚层。
+\end{lemma}
+\begin{proof}
+	\(Z=\varnothing\) 时 \(\mathcal F=0\)，结论成立。设 \(Z\ne\varnothing\)。用 \(\mathcal I_j\) 表示 \(Z_j\) 的凝聚理想层，置 \(\mathcal J=\mathcal I_1\cdots\mathcal I_r\)。它的零点集为 \(Z\)。在每个仿射图上，由\cref{g5:prop:support-annihilator}，\(\operatorname{Supp}\mathcal F\subseteq V(\mathcal J)\) 意味着 \(\mathcal J\subseteq\sqrt{\operatorname{Ann}\mathcal F}\)。\(\mathcal J\) 有有限组生成元，每个生成元的某个幂杀死 \(\mathcal F\)；将次数加大，就有 \(\mathcal J^N\mathcal F=0\)。\(X\) 有有限仿射覆盖，取各图所需指数的最大值，可使这个等式在整体成立。
+
+	依次乘以 \(\mathcal I_1,\ldots,\mathcal I_r\)，并重复 \(N\) 遍，得到有限下降列
+	\[
+		\mathcal F\supseteq\mathcal I_1\mathcal F
+		\supseteq\mathcal I_2\mathcal I_1\mathcal F
+		\supseteq\cdots\supseteq\mathcal J\mathcal F
+		\supseteq\cdots\supseteq\mathcal J^N\mathcal F=0.
+	\]
+	每一步的商都被当前乘入的某个 \(\mathcal I_j\) 杀死，且仍凝聚。因此它是 \(\mathcal O_X/\mathcal I_j\) 模层，也就是 \(Z_j\) 上一个凝聚层的闭直像。这个识别在仿射图上只是把被理想杀死的有限模视为商环上的有限模，故与局部化和粘合相容。
+\end{proof}
+
+这个有限过滤同时处理了两个问题。若支集不可约，各相邻商都生活在同一个约化整闭子概形上，原来的幂零厚度由过滤层数保留；若支集可约，每个相邻商都落在某个真闭分量上。特别不能把 \(\mathcal F\) 直接换成其在约化概形上的拉回，因为这样通常会丢失部分过滤商。
+
+\begin{lemma}\label{g5:lem:finite-cohomology-devissage}
+	设 \(A\) 为 Noether 环，\(X\) 为 \(A\) 概形。对 \(X\) 上的模层，考虑性质
+	\[
+		\mathcal P(\mathcal F):\quad
+		H^q(X,\mathcal F)\;\text{对每个}\;q\ge0\;\text{都是有限}\;A\;\text{模}.
+	\]
+	在一个模层短正合列中，若两项满足 \(\mathcal P\)，则第三项也满足。若 \(i:Z\hookrightarrow X\) 为闭浸入、\(\mathcal G\) 为 \(Z\) 上的模层，则自然有
+	\[
+		H^q(X,i_*\mathcal G)\cong H^q(Z,\mathcal G).
+	\]
+\end{lemma}
+\begin{proof}
+	第一句由上同调长正合列得到：第三项的每个上同调模都由已知有限模的一个商和另一个有限模的子模组成。Noether 性保证这些子模仍有限生成。
+
+	第二句是\cref{g5:lem:closed-immersion-cohomology}。在这里应用它，是为了把上述过滤商的上同调移到相应的闭子概形上。
+\end{proof}
+
+约化支集、有限过滤和正合列的这种配合，称为分解论证；与凝聚层有限性相关的标准形式见\cite[第III章第3节，定理3.1.2及推论3.1.3，第115--116页]{Grothendieck1961EGAIII1}。下面保留修改产生的全部高阶项，用支集归纳控制它们。
 
 \subsection{由射影情形推广有限性}
 \label{g5:subsec:1904:03}
-待撰写
+先把谱序列中需要的一步单独说明。在本节的应用中，最下面一行正是尚待证明有限的模；其余各行则已经因支集变小而受到控制。
+
+\begin{lemma}\label{g5:lem:leray-bottom-row-finiteness}
+	设 \(A\) 为 Noether 环，\(E_2^{p,q}\Rightarrow H^{p+q}\) 为第一象限 \(A\) 模谱序列，微分的双次数为 \((r,1-r)\)，并收敛于每个次数的有限过滤。若所有 \(H^n\) 及所有 \(q>0\) 的 \(E_2^{p,q}\) 都是有限 \(A\) 模，则 \(E_2^{n,0}\) 对每个 \(n\ge0\) 也是有限 \(A\) 模。
+\end{lemma}
+\begin{proof}
+	任何 \(E_r^{p,q}\) 都是 \(E_2^{p,q}\) 的子商，所以 \(q>0\) 的各页项都有限。对底行位置 \((n,0)\)，\(r\ge2\) 时没有出射微分，因为目标纵次数 \(1-r\) 为负；唯一可能的改变来自
+	\[
+		E_r^{n-r,r-1}\xrightarrow{\mathrm d_r}E_r^{n,0}.
+	\]
+	源项在 \(q=r-1>0\) 的行上，已经有限，且当 \(r>n\) 时为零。因此只有有限个可能非零的入射，并有短正合列
+	\[
+		0\longrightarrow\operatorname{im}\mathrm d_r
+		\longrightarrow E_r^{n,0}
+		\longrightarrow E_{r+1}^{n,0}\longrightarrow0.
+	\]
+	稳定项 \(E_\infty^{n,0}=F^nH^n\) 是有限模 \(H^n\) 的子模，故有限。从稳定页沿这些短正合列倒推到第二页，逐次得到 \(E_2^{n,0}\) 有限。
+\end{proof}
+
+\begin{theorem}\label{g5:thm:proper-cohomology-finite}
+	设 \(A\) 为 Noether 环，\(f:X\to\operatorname{Spec}A\) 为固有态射，\(\mathcal F\) 为 \(X\) 上的凝聚层。则对每个 \(n\ge0\)，\(H^n(X,\mathcal F)\) 都是有限 \(A\) 模。
+\end{theorem}
+\begin{proof}
+	\(X\) 在 Noether 基底上有限型，故为 Noether 概形。对每个闭集 \(Z\subseteq X\)，令 \(\mathcal P(Z)\) 表示：所有支集包含于 \(Z\) 的凝聚层，其全部上同调模都有限。对闭集作 Noether 归纳。空集情形只有零层。现在假定每个真闭子集 \(T\subsetneq Z\) 都满足 \(\mathcal P(T)\)，证明 \(\mathcal P(Z)\)。
+
+	由\cref{g5:lem:coherent-support-filtration,g5:lem:finite-cohomology-devissage}，若 \(Z\) 可约，所有过滤商都支撑在 \(Z\) 的真闭分量上，直接由归纳假设完成。若 \(Z\) 不可约，过滤把问题化为 \(Z\) 所带约化整概形上的凝聚层；闭直像保持凝聚，且保持所求上同调。于是可在这个整概形上工作。为简化记号，仍把它记作 \(X\)，并把其凝聚层记作 \(\mathcal F\)。此时已知每个支撑在 \(X\) 的真闭集上的凝聚层都满足有限性。
+
+	应用\cref{g5:thm:chow-projective-modification}，得到
+	\[
+		X'\xrightarrow{g}X\xrightarrow{f}S,
+		\qquad h=f\circ g,
+	\]
+	其中 \(g\) 射影满射、\(h\) 射影，且 \(g\) 在非空开集 \(U\subseteq X\) 上为同构。置 \(\mathcal G=g^*\mathcal F\)。拉回保持有限呈示，而 \(X'\) Noether，所以 \(\mathcal G\) 凝聚。令
+	\[
+		\eta:\mathcal F\longrightarrow g_*\mathcal G
+	\]
+	为拉回与直像伴随的单位，见\cref{g5:thm:pullback-pushforward-adjunction}。
+
+	现在分别核对所有需要归纳的层。由 \(g\) 的射影性和\cref{g5:thm:projective-higher-direct-coherent}，每个 \(R^qg_*\mathcal G\) 都凝聚，特别地 \(g_*\mathcal G\) 凝聚。因此 \(\mathcal K=\ker\eta\)、\(\mathcal Q=\operatorname{coker}\eta\) 也凝聚。在 \(U\) 上，\(g\) 是同构，\(\eta\) 成为恒等同态，而正次高阶直像为零；这里用的是\cref{g5:prop:higher-direct-image-local}的开限制性质。故
+	\[
+		\operatorname{Supp}\mathcal K,\quad
+		\operatorname{Supp}\mathcal Q,\quad
+		\operatorname{Supp}(R^qg_*\mathcal G)\;(q>0)
+		\quad\text{都包含于真闭集}\;X\setminus U.
+	\]
+	归纳假设于是给出这些层的全部上同调模有限。
+
+	对 \(g\) 应用\cref{g5:thm:leray-spectral-sequence}，得到
+	\[
+		E_2^{p,q}=H^p(X,R^qg_*\mathcal G)
+		\ \Longrightarrow\ H^{p+q}(X',\mathcal G).
+	\]
+	右端由 \(h\) 的射影性及\cref{g5:thm:projective-cohomology-finite}为有限 \(A\) 模。左端正纵次数的各项刚由支集归纳证明有限。因此\cref{g5:lem:leray-bottom-row-finiteness}给出
+	\[
+		H^n(X,g_*\mathcal G)=E_2^{n,0}
+		\quad\text{为有限}\;A\;\text{模}.
+	\]
+	这一步对 \(g\) 使用 Leray，对复合 \(h=f\circ g\) 使用射影有限性；两条射影态射在不同位置提供了所需的控制。
+
+	最后令 \(\mathcal L=\operatorname{im}\eta\)。两个短正合列
+	\[
+	\begin{gathered}
+		0\longrightarrow\mathcal K\longrightarrow\mathcal F
+		\longrightarrow\mathcal L\longrightarrow0,\\
+		0\longrightarrow\mathcal L\longrightarrow g_*\mathcal G
+		\longrightarrow\mathcal Q\longrightarrow0
+	\end{gathered}
+	\]
+	中，\(\mathcal K,\mathcal Q,g_*\mathcal G\) 的全部上同调已有限。先对第二列、再对第一列使用\cref{g5:lem:finite-cohomology-devissage}，得到 \(\mathcal F\) 的有限性。于是归纳完成。
+\end{proof}
+
+比较映射可能改变上同调。上面的证明允许 \(\mathcal K\)、\(\mathcal Q\) 和 \(R^qg_*\mathcal G\) 非零；它使用的是这些层的支集较小，以及谱序列中每个总次数只有有限个需要处理的位置。标准有限性定理与射影修改的用法见\cite[第III章第3节，定理3.2.1及其证明、推论3.2.3，第116--117页]{Grothendieck1961EGAIII1}；原书以充分高次扭转消去修改的高阶直像，本节则保留这些项并逐一用支集归纳控制。
 
 \subsection{高阶直像的凝聚性}
 \label{g5:subsec:1904:04}
-待撰写
+上一定理给出的是仿射基底上的有限模。还要核对这些模在缩小基底开集时按局部化变化，才会得到一个凝聚层。这个相容性已在射影有限性的证明中独立建立；它只要求拟紧、分离以及拟凝聚系数。
 
-\subsection{不能仅凭每根纤维有限维推出凝聚}
+\begin{theorem}[固有凝聚直像]\label{g5:thm:proper-higher-direct-coherent}
+	设 \(S\) 为局部 Noether 概形，\(f:X\to S\) 为固有态射，\(\mathcal F\) 为 \(X\) 上的凝聚层。则对每个 \(q\ge0\)，\(R^qf_*\mathcal F\) 是 \(S\) 上的凝聚层。
+\end{theorem}
+\begin{proof}
+	凝聚性可在 \(S\) 的仿射开覆盖上检查。固定 \(V=\operatorname{Spec}A\subseteq S\)，其中 \(A\) Noether，置 \(X_V=f^{-1}(V)\)，并记
+	\[
+		M_q=H^q(X_V,\mathcal F|_{X_V}).
+	\]
+	态射 \(X_V\to V\) 仍固有，故 \(M_q\) 由\cref{g5:thm:proper-cohomology-finite}为有限 \(A\) 模。对每个 \(a\in A\)，\cref{g5:prop:cohomology-localization}给出与限制相容的同构
+	\[
+		(M_q)_a\cong
+		H^q(f^{-1}(D_V(a)),\mathcal F).
+	\]
+	因此在 \(V\) 的主开基上，定义高阶直像的上同调预层与有限模 \(M_q\) 的局部化预层相同。由\cref{g5:prop:higher-direct-image-local}取层化，得到
+	\[
+		(R^qf_*\mathcal F)|_V\cong\widetilde{M_q}.
+	\]
+	Noether 环上的有限模给出凝聚层，所以每个仿射开集上都成立，结论随之成立。
+\end{proof}
+
+主开局部化与预层层化给出了高阶直像的拟凝聚描述，而上一定理补足了有限生成性。最终陈述与\cite[第III章第3节，定理3.2.1，第116--117页]{Grothendieck1961EGAIII1}一致。取 \(q=0\)，特别得到固有态射把凝聚层的直像仍送到凝聚层。
+
+\begin{corollary}\label{g5:cor:proper-fiber-cohomology-finite}
+	设 \(f:X\to S\) 为局部 Noether 概形之间的固有态射，\(\mathcal F\) 为凝聚层。对任意点 \(s\in S\)，令 \(X_s=X\times_S\operatorname{Spec}\kappa(s)\)，以 \(\mathcal F_s\) 表示 \(\mathcal F\) 在纤维上的拉回。则每个 \(H^q(X_s,\mathcal F_s)\) 都是有限维 \(\kappa(s)\) 向量空间。
+\end{corollary}
+\begin{proof}
+	固有性保持于基变换，所以 \(X_s\) 在域 \(\kappa(s)\) 上固有；\(\mathcal F_s\) 凝聚。对这一域上概形应用\cref{g5:thm:proper-cohomology-finite}即可。
+\end{proof}
+
+这个推论是固有有限性的一个应用。要比较 \((R^qf_*\mathcal F)\otimes\kappa(s)\) 与纤维上同调，还须考察它们之间的基变换映射。下一章将研究这个映射何时为同构，以及纤维维数怎样变化。
+
+\subsection{纤维上同调与凝聚直像}
 \label{g5:subsec:1904:05}
-待撰写
+下面给出一个所有纤维都很小、直像却不凝聚的态射。反例已经发生在零次，不需要特殊的高阶现象。
+
+\begin{example}\label{g5:exm:finite-fiber-cohomology-noncoherent}
+	设 \(k\) 为域，取主开浸入
+	\[
+		j:U=D(t)\hookrightarrow S=\operatorname{Spec}k[t],
+		\qquad \mathcal F=\mathcal O_U.
+	\]
+	\(j\) 分离且有限呈示，\(\mathcal F\) 凝聚。对 \(s\in D(t)\)，纤维为 \(\operatorname{Spec}\kappa(s)\)，所以零次纤维上同调维数为一，正次全为零；在 \(s=(t)\) 处纤维为空，所有上同调群都为零。因此每个次数、每根纤维的上同调都有限维。
+
+	但
+	\[
+		j_*\mathcal O_U\cong\widetilde{k[t,t^{-1}]}
+	\]
+	不是凝聚层。若 \(k[t,t^{-1}]\) 由有限个 Laurent 多项式作为 \(k[t]\) 模生成，取它们出现的最低次数的统一下界 \(-N\)。任何 \(k[t]\) 线性组合的次数仍不低于 \(-N\)，却无法产生 \(t^{-N-1}\)，矛盾。在遗漏点处也可直接看到问题：其茎为 \(k(t)\)，若它是有限 \(k[t]_{(t)}\) 模，因为 \(t\,k(t)=k(t)\)，Nakayama 引理将迫使它为零。
+
+	这里 \(j\) 不是固有态射，因为它的像 \(D(t)\) 不是闭集。这个例子说明，即使源层凝聚、态射有限呈示而且全部纤维上同调维数都有限，也不能省略固有性而推出直像凝聚。第十八章用同一个开浸入区分直像的茎与空纤维；这里进一步检验了整个直像模的有限生成性。
+\end{example}
+
+反过来，已经知道直像凝聚，也不等于知道它局部自由。例如有限闭浸入 \(i:\operatorname{Spec}k\hookrightarrow\operatorname{Spec}k[t]\)，其中 \(t\) 映到零，是固有态射，且 \(i_*\mathcal O\) 对应凝聚模 \(k[t]/(t)\)。该模在原点的纤维维数为一，在其余点为零，不能在原点的任何邻域上成为固定秩自由模。固有有限性给出的是有限代数数据；平坦性、局部自由性与纤维上同调的相容性仍有各自的条件。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

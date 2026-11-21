@@ -1,7 +1,7 @@
 % !TeX root = ../../Book4.tex
 % 纲要标题：### 14.3 解析集合的局部结构
 % 纲要位置：几何学计划纲要.md，第 4029 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
@@ -15,21 +15,331 @@
 \section{解析集合的局部结构}
 \label{g4:sec:1403}
 
-待撰写
+方程 \(zw=0\) 在原点给出两条相交的复直线，而 \(w^2=z^3\) 给出只有一个分支的尖点。两者在原点都不能直接使用隐函数定理，却仍具有有限而可描述的局部结构。Weierstrass 除法把任意收敛幂级数对一个方程取模后的余项限制为有界次数多项式；这一有限性将依次控制理想的生成元、解析集的分支以及投影的纤维。以下先建立点芽上的代数，再把代数中的有限扩张落实为实际邻域中的有限覆盖。
 
 \subsection{解析局部环的有限性}
 \label{g4:subsec:1403:01}
-待撰写
+把坐标中心移到原点。记
+\[
+	\mathcal O_n=\mathbb C\{z_1,\ldots,z_n\},\qquad \mathcal O_0=\mathbb C,
+\]
+其中花括号表示在某个原点邻域收敛的幂级数；两个全纯函数若在某个更小邻域相等，就确定同一个全纯函数芽\termidx[hanshuya]{全纯函数芽}，沿用\cref{g4:def:0102:germ-continuation}的等价关系。本章的多圆盘展开将多元全纯函数芽与 \(\mathcal O_n\) 识别。邻域可以随函数芽改变，因此这里既不固定一个共同收敛半径，也不把收敛幂级数换成任意形式幂级数。
+
+\begin{proposition}\label{g4:prop:1403:local-ring}
+	环 \(\mathcal O_n\) 是整环，其唯一极大理想为
+	\[
+		\mathfrak m_n=\{f:f(0)=0\}=(z_1,\ldots,z_n).
+	\]
+	一个芽为单位当且仅当其常数项非零。
+\end{proposition}
+\begin{proof}
+	两个非零级数的最低非零齐次部分相乘仍为非零多项式，所以其乘积不为零。若 \(f(0)\ne0\)，缩小邻域后 \(1/f\) 全纯；若 \(f(0)=0\)，它不可能有乘法逆。故所有非单位恰组成理想 \(\mathfrak m_n\)，任意真理想都包含于其中，它就是唯一极大理想。最后，在一个小星形邻域内，
+	\[
+		f(z)-f(0)=\sum_{j=1}^nz_j\int_0^1\frac{\partial f}{\partial z_j}(tz)\,\mathrm{d}t.
+	\]
+	各积分为全纯函数，说明 \(\mathfrak m_n\) 由坐标芽生成。
+\end{proof}
+
+\begin{lemma}\label{g4:lem:1403:noetherian-modules}
+	若交换环 \(A\) 的每个理想都有限生成，则对每个有限整数 \(r\)，自由模 \(A^r\) 的每个子模都有限生成。因此，有限生成 \(A\) 模的每个子模都有限生成，且具有有限生成的关系模。
+\end{lemma}
+\begin{proof}
+	对 \(r\) 归纳。\(r=1\) 正是理想的假设。设 \(N\subset A^r\)，投影到第一坐标所得 \(I\subset A\) 为理想。取 \(I\) 的有限生成元，并各选一个在 \(N\) 中的提升。减去这些提升的线性组合后，\(N\) 中每个元素都落在 \(N\cap(0\oplus A^{r-1})\) 中；后者由归纳假设有限生成。两批生成元合起来即生成 \(N\)。一般有限模是某个 \(A^r\) 的商，对子模取逆像即可；有限生成元之间的关系是一个有限自由模的子模，亦适用第一部分。
+\end{proof}
+
+\begin{theorem}\label{g4:thm:1403:noetherian}
+	对每个 \(n\ge0\)，收敛幂级数环 \(\mathcal O_n\) 是\term[Noetherhuan]{Noether 环}[Noetherian ring]，即每个理想都有限生成。因而其任意商环也为 Noether 环，有限自由模的子模以及有限模的关系模均有限生成。
+\end{theorem}
+\begin{proof}
+	对变量数归纳。\(\mathcal O_0=\mathbb C\) 的结论成立。若 \(I\subset\mathcal O_n\) 含单位，则 \(I=\mathcal O_n\)，已经有限生成。以下设 \(I\) 为非零真理想，取非零芽 \(f\in I\)。先作可逆复线性换坐标，使 \(f\) 对末变量 \(w=z_n\) 正规；\cref{g4:thm:1402:preparation}给出 \(f=uP\)，其中 \(u\) 为单位，\(P\in\mathcal O_{n-1}[w]\) 是次数 \(m\) 的首一 Weierstrass 多项式。因此 \(P\in I\)，且 \(m\ge1\)。
+
+	对 \(m>0\)，\cref{g4:thm:1402:division}将每个 \(g\in I\) 唯一写成
+	\[
+		g=qP+r,\qquad r=\sum_{j=0}^{m-1}r_j(z')w^j.
+	\]
+	因为 \(P,g\in I\)，余项 \(r\) 也在 \(I\) 中。所有这样的余项组成 \(\mathcal O_{n-1}^m\) 的子模。归纳假设与\cref{g4:lem:1403:noetherian-modules}给出有限个余项生成元 \(r^{(1)},\ldots,r^{(s)}\)。于是 \(P,r^{(1)},\ldots,r^{(s)}\) 生成 \(I\)。零理想无需生成元；可逆换坐标为环同构，不改变有限生成性。商环的理想对应于原环中包含核的理想，最后两项再由引理得到。
+\end{proof}
+
+这个归纳中，分析的任务是保证除法所得系数仍收敛；代数的任务则是在少一个变量的环上控制有限列余项。可与 Hörmander 的引理6.3.2、定理6.3.3对照。\cite[第6.3节，第161--162页]{Hormander1990SCV}
+
+\ProseParagraphBreak
+
+复流形 \(\Omega\) 的子集 \(A\)，若在 \(\Omega\) 的每一点附近都由有限个全纯函数的公共零点定义，就称为\term[jiexijihe]{解析集合}[analytic set]；特别地，它在 \(\Omega\) 中闭。其在点 \(a\) 附近、允许缩小邻域后的等价类称为解析集合芽，记为 \((A,a)\)。记 \(I(A,a)\) 为所有在该集合芽上消失的全纯函数芽组成的理想；局部坐标确定
+\[
+	\mathcal O_{A,a}=\mathcal O_{n}/I(A,a).
+\]
+这是把环境全纯函数限制到 \(A\) 后所得的\term[jiexijubuhuan]{解析局部环}[analytic local ring]。反过来，对 \(J=(f_1,\ldots,f_s)\subset\mathcal O_n\)，取生成元的共同代表并记其零点芽为 \(V(J)\)。更换有限生成元只需缩小有限次邻域，故不改变这个芽。由定义，\(V(I(A,a))=(A,a)\)；但给定方程理想 \(J\) 未必等于 \(I(V(J))\)，例如 \((z^2)\) 与 \((z)\) 有相同零点。下一小节将准确计算两者之差。
 
 \subsection{不可约分支与局部维数}
 \label{g4:subsec:1403:02}
-待撰写
+解析集合芽的有限分解首先来自 Noether 性。若 \(A_1\supset A_2\supset\cdots\) 是递降的解析集合芽，则 \(I(A_1)\subset I(A_2)\subset\cdots\) 是递升理想链；其并理想的有限生成元已全部出现在某一项中，所以此后理想链恒定，集合芽也随之恒定。
+
+\begin{theorem}\label{g4:thm:1403:irreducible-components}
+	每个非空解析集合芽 \((A,a)\) 都有有限分解
+	\[
+		(A,a)=\bigcup_{j=1}^r(A_j,a),
+	\]
+	其中每个 \((A_j,a)\) 不能写成两个真解析子集芽之并，且不同 \((A_j,a)\) 互不包含。这样的芽称为\term[bukeyuejiexifenzhi]{不可约解析分支}[irreducible analytic branch]；分解除排列外唯一。解析集合芽不可约当且仅当其消失理想为素理想。
+\end{theorem}
+\begin{proof}
+	若存在没有有限不可约分解的芽，就可将它分成两个真子集芽，其中至少一个仍没有有限分解；继续选取这样的子集将产生严格递降链，与上面的稳定性矛盾。得到有限分解后，删去包含在其他项中的项。若另有分解 \(A=\bigcup_k B_k\)，则
+	\[
+		A_j=\bigcup_k(A_j\cap B_k).
+	\]
+	不可约性及有限归纳说明 \(A_j\subset B_k\) 对某个 \(k\) 成立；反向同理有 \(B_k\subset A_\ell\)。互不包含条件迫使 \(\ell=j\)，于是 \(A_j=B_k\)，证明唯一性。
+
+	若 \(fg\) 在不可约芽 \(A\) 上消失，则 \(A=(A\cap V(f))\cup(A\cap V(g))\)，其中一项等于 \(A\)，所以 \(f\in I(A)\) 或 \(g\in I(A)\)。反之，若 \(A=B\cup C\) 为两个真子集芽之并，从各自的有限定义方程中可分别选 \(f\in I(B)\setminus I(A)\)、\(g\in I(C)\setminus I(A)\)，却有 \(fg\in I(A)\)，因此 \(I(A)\) 不是素理想。
+\end{proof}
+
+要知道一个分支的维数，还须找到它的光滑部分。我们将把一个素理想的商环写为较少变量的幂级数环的有限扩张，再把有限扩张的共轭根变为邻域中的实际点。以下三个步骤分别处理有界函数的可去性、有限代数和零点几何。
+
+\begin{lemma}\label{g4:lem:1403:integrally-closed}
+	设 \(D\subset\mathbb C^d\) 为域，\(d\ge1\)，\(b\) 为不恒为零的全纯函数。定义在 \(D\setminus V(b)\) 上、在 \(V(b)\) 附近局部有界的全纯函数可唯一全纯延拓到 \(D\)。特别地，对每个 \(d\ge0\)，\(\mathcal O_d\) 在其分式域中整闭：若分式 \(f/g\) 满足系数属于 \(\mathcal O_d\) 的首一多项式方程，则 \(f/g\in\mathcal O_d\)。
+\end{lemma}
+\begin{proof}
+	问题局部化到 \(V(b)\) 的一点并把它移到原点。选一条复直线，使 \(w\mapsto b(0,w)\) 不恒为零，再取足够小的圆 \(|w|=r\)，使该圆上无零点。缩小其他变量 \(z'\) 的范围后，\(b(z',w)\) 在整个柱面边界 \(|w|=r\) 上均不为零。若原函数记为 \(h\)，定义
+	\[
+		H(z',w)=\frac{1}{2\pi\mathrm{i}}\int_{|\zeta|=r}
+		\frac{h(z',\zeta)}{\zeta-w}\,\mathrm{d}\zeta,\qquad |w|<r.
+	\]
+	参数积分给出联合全纯函数。对每个固定 \(z'\)，分母零点集合 \(b(z',\cdot)=0\) 在圆内离散；有界性与一元可去奇点定理说明 \(H=h\) 在原定义域成立。各片延拓在稠密开集上相同，故由唯一性粘合。
+
+	若 \(h=f/g\) 满足 \(h^m+a_1h^{m-1}+\cdots+a_m=0\)，缩小邻域后所有 \(a_j\) 有界。由根的初等估计
+	\[
+		|h|\le 2\max_{1\le j\le m}|a_j|^{1/j}
+	\]
+	得 \(h\) 在 \(g\ne0\) 处有界。该估计来自反证：若右侧严格小于 \(|h|\)，除以 \(h^m\) 并取绝对值后得到
+	\[
+		1\le\sum_{j=1}^m\left|\frac{a_j}{h^j}\right|
+		<\sum_{j=1}^m2^{-j}<1,
+	\]
+	矛盾。应用第一部分便得 \(h\in\mathcal O_d\)。\(d=0\) 时结论只是 \(\mathbb C\) 为域。
+\end{proof}
+
+\begin{proposition}[有限解析正规化]\label{g4:prop:1403:finite-normalization}
+	设 \(\mathfrak p\) 为 \(\mathcal O_n\) 的真素理想。适当作复线性换坐标后，存在 \(0\le d\le n\)，使
+	\[
+		A=\mathcal O_d\lhook\joinrel\longrightarrow B=\mathcal O_n/\mathfrak p
+	\]
+	为单射，且 \(B\) 是有限生成 \(A\) 模。还可选取 \(P_k\in\mathfrak p\cap\mathcal O_k\)、\(d<k\le n\)，使每个 \(P_k\) 关于 \(z_k\) 是 Weierstrass 多项式，其零点满足共同的局部估计
+	\begin{equation}\label{g4:eq:1403:normalization-cone}
+		|z''|\le C|z'|,\qquad
+		z'=(z_1,\ldots,z_d),\quad z''=(z_{d+1},\ldots,z_n).
+	\end{equation}
+	每个 \(B\) 中的元素都在 \(A\) 上整。这里“正规化”指选取有限投影坐标，与把一个环改为其整闭包是不同的构造。
+\end{proposition}
+\begin{proof}
+	若 \(\mathfrak p=0\)，取 \(d=n\)。否则选 \(0\ne f\in\mathfrak p\)，记其最低非零齐次项次数为 \(s\)。选择末坐标轴使该齐次项在轴向非零，便使 \(f\) 关于 \(z_n\) 的正规阶数恰为 \(s\)。预备定理给出 \(P_n\in\mathfrak p\)，
+	\[
+		P_n=z_n^s+a_1(z_1,\ldots,z_{n-1})z_n^{s-1}+\cdots+a_s(z_1,\ldots,z_{n-1}).
+	\]
+	单位因子不改变最低总次数，所以 \(a_j\) 至少 \(j\) 阶消失。再对素理想 \(\mathfrak p\cap\mathcal O_{n-1}\) 重复此步骤，直到某个 \(\mathfrak p\cap\mathcal O_d=0\) 为止。后续只在前面的坐标内作线性变化，已取得的阶数估计仍成立。于是得到三角形排列的 \(P_{d+1},\ldots,P_n\)。
+
+	从 \(P_n\) 起逐个作 Weierstrass 除法，可将任意 \(f\in\mathcal O_n\) 模这些多项式化为有限和
+	\[
+		\sum_{0\le\nu_k<\deg_{z_k}P_k}
+		c_{\nu}(z')z_{d+1}^{\nu_{d+1}}\cdots z_n^{\nu_n},\qquad c_\nu\in A.
+	\]
+	这些有限个单项式生成 \(B\)；\(A\to B\) 的核正是 \(\mathfrak p\cap A=0\)。若 \(b\in B\)，以这组生成元写出乘法 \(v\mapsto bv\) 的系数矩阵 \(C_b\)。伴随矩阵恒等式表明 \(\det(bI-C_b)\) 消去全部生成元，因而也消去1，给出 \(b\) 的首一方程。这是有限模性推出整性的具体形式。
+
+	由上一引理证明中的根估计，\(P_k=0\) 蕴含
+	\[
+		|z_k|\le C_k|(z_1,\ldots,z_{k-1})|,
+	\]
+	因为其第 \(j\) 个系数至少 \(j\) 阶消失。逐个代入便得式\eqref{g4:eq:1403:normalization-cone}。若 \(d=0\)，有限维复整域 \(B\) 是 \(\mathbb C\)，且这个估计将公共零点限制为原点。
+\end{proof}
+
+\begin{theorem}[局部有限参数化]\label{g4:thm:1403:local-parametrization}
+	设 \(\mathfrak p\subset\mathcal O_n\) 为真素理想，\(B=\mathcal O_n/\mathfrak p\)，并取\cref{g4:prop:1403:finite-normalization}的坐标及 \(d\)。若 \(d>0\)，记
+	\[
+		q=[\operatorname{Frac}(B):\operatorname{Frac}(\mathcal O_d)].
+	\]
+	则存在足够小的多圆盘 \(\Delta'\subset\mathbb C^d\)、\(\Delta''\subset\mathbb C^{n-d}\)，以及非零 \(a\in\mathcal O(\Delta')\)，使 \(X=V(\mathfrak p)\cap(\Delta'\times\Delta'')\) 到 \(\Delta'\) 的坐标投影 \(\pi\) 为固有满射、所有纤维有限，并满足：
+	\begin{enumerate}
+		\item \(X^\circ=X\cap\{a(z')\ne0\}\) 是连通的 \(d\) 维复流形，在 \(X\) 中稠密；
+		\item \(\pi:X^\circ\to\Delta'\setminus V(a)\) 为 \(q\) 层全纯覆盖；任意纤维至多含 \(q\) 个点；
+		\item 消失理想满足 \(I(X,0)=\mathfrak p\)。
+	\end{enumerate}
+	若 \(d=0\)，则 \(V(\mathfrak p)=\{0\}\)、\(B=\mathbb C\)。若 \(\mathfrak p=0\)，则取 \(d=n\)、\(q=1\) 及恒等投影。
+\end{theorem}
+\begin{proof}
+	只须处理 \(0<d<n\)。我们先在删去一个解析超曲面后写出全部分支，再证明它们的闭包恰为原零点集。
+
+	令 \(A=\mathcal O_d\)、\(K=\operatorname{Frac}(A)\)。有限整域 \(B\) 对 \(A\setminus\{0\}\) 局部化后，成为有限维 \(K\) 整代数；每个非零元素的乘法是单射，也就为满射，故该代数是域 \(L=\operatorname{Frac}(B)\)。特征为零意味着有限扩张 \(L/K\) 可分。可取常数 \(c_k\in\mathbb C\)，使
+	\[
+		u=\sum_{k>d}c_k\overline z_k,\qquad L=K(u).
+	\]
+	这里横线表示模 \(\mathfrak p\) 的类。说明这一选择：\(L\) 在代数闭包中有 \(q\) 个不同的 \(K\) 嵌入；要求任意两个嵌入在 \(u\) 上取不同值，只排除系数空间中有限个真复线性子空间。这样的 \(u\) 有 \(q\) 个不同共轭值，故其次数为 \(q\)。
+
+	每个 \(\overline z_k\) 及 \(u\) 都在 \(A\) 上整。其在 \(K\) 上的首一最小多项式系数是共轭根的初等对称函数，既在 \(K\) 中，又在 \(A\) 上整，故由\cref{g4:lem:1403:integrally-closed}属于 \(A\)。此处使用了整元素对加法、乘法封闭：有限个整元素生成的代数由有限个有界幂次单项式生成，再应用上一个证明的行列式论证即可。记这些最小多项式为 \(Q_k(z',T)\) 及 \(W(z',T)\)，其中 \(\deg_TW=q\)。它们都是 Weierstrass 多项式。事实上，\(W(z',u)=0\) 在原点给出 \(W(0,0)=0\)；若 \(W(0,T)\) 还有非零根，\cref{g4:lem:1402:root-clusters}按零根与其他根分解为 \(W=W_0U\)，其中 \(W_0\) 首一、次数小于 \(q\)，\(U(0,0)\ne0\)。代入 \(u\) 后 \(U(z',u)\) 在局部环 \(B\) 中为单位，迫使 \(W_0(z',u)=0\)，与最小次数矛盾。\(Q_k\) 同理。
+
+	在基 \(1,u,\ldots,u^{q-1}\) 中表达每个 \(\overline z_k\)，清除有限个分母，再乘上 \(W\) 的非零判别式，可得非零 \(a\in A\) 与 \(B_k\in A[T]\)，使
+	\[
+		a\overline z_k=B_k(z',u),\qquad \deg_TB_k<q.
+	\]
+	把 \(u\) 也记为环境中的线性函数 \(\sum c_kz_k\)，并令
+	\[
+		G=(Q_k(z',z_k),\ W(z',u),\ az_k-B_k(z',u):k>d)\subset\mathfrak p.
+	\]
+	存在固定整数 \(N\)，使 \(a^N\mathfrak p\subset G\)。为验证此点，先对各 \(Q_k\) 除法，将 \(f\in\mathfrak p\) 化成每个 \(z_k\) 次数小于 \(\deg Q_k\) 的多项式；取 \(N\ge\sum_{k>d}(\deg Q_k-1)\)，用关系 \(az_k=B_k(z',u)\) 消去其全部横向单项式，再对首一的 \(W\) 除法，余项为 \(R(z',u)\)、\(\deg_TR<q\)。在 \(L\) 中，\(a^Nf=0\)，因此 \(R(z',u)=0\)；\(u\) 的最小次数为 \(q\)，迫使 \(R=0\)。所有除法均在收敛幂级数环中进行。
+
+	取 \(\mathfrak p\) 的有限生成元后，上述有限关系可在一个共同邻域实现。因此在 \(a\ne0\) 处，\(V(\mathfrak p)=V(G)\)。每个底点 \(z'\) 满足 \(a(z')\ne0\) 时，\(W(z',T)\) 有 \(q\) 个不同根。对任一根 \(T\)，令
+	\begin{equation}\label{g4:eq:1403:branches}
+		z_k=\frac{B_k(z',T)}{a(z')},\qquad k>d.
+	\end{equation}
+	这些坐标满足全部 \(Q_k\)，且 \(\sum c_kz_k=T\)：相应多项式关系在 \(L\) 中成立，清分母后被 \(W\) 整除，故在每个根处也成立。\(Q_k\) 的系数在原点消失，所以其全部根随 \(z'\to0\) 趋于零；于是式\eqref{g4:eq:1403:branches}给出的所有 \(q\) 个点都进入所选小邻域。反过来，\(G\) 的每个零点都如此得到。隐函数定理用于 \(W\) 的单根，给出 \(q\) 张局部全纯图。
+
+	式\eqref{g4:eq:1403:normalization-cone}使得先选小 \(\Delta''\)，再把 \(\Delta'\) 取得足够小后，\(X\) 不碰到竖直边界 \(\Delta'\times\partial\Delta''\)。因此 \(\pi\) 固有；三角多项式 \(P_k\) 逐个限制横向坐标，又保证每个纤维有限。删去 \(V(a)\) 后得到 \(q\) 层覆盖。底空间 \(\Delta'\setminus V(a)\) 连通：两点之间的复直线与多圆盘相交为凸域，\(a\) 在该直线上不恒为零，可以在直线内绕开离散零点连接两点。
+
+	现在先证第三项。若 \(f\) 在 \(X\) 的原点芽上消失，其类 \(\overline f\in B\) 有系数属于 \(A\) 的首一不可约最小多项式
+	\[
+		T^r+b_1(z')T^{r-1}+\cdots+b_r(z').
+	\]
+	在上述覆盖的每个点代入 \(f=0\)，得到 \(b_r(z')=0\) 对全部充分小的 \(a(z')\ne0\) 成立，故 \(b_r=0\)。不可约性于是迫使该多项式为 \(T\)，即 \(f\in\mathfrak p\)。反向包含由定义成立。
+
+	覆盖 \(X^\circ\) 必连通。否则取其一个连通分支，该分支在每个底点上选出固定数目的根，根之积
+	\[
+		\prod_{T\text{ 属于该分支}}(s-T)
+	\]
+	的系数在底空间上单值全纯且有界。由\cref{g4:lem:1403:integrally-closed}延拓后，它与其余根的乘积给出 \(W\) 在 \(A[s]\) 中的非平凡分解，与不可约性矛盾。
+
+	最后证明 \(X=\overline{X^\circ}\) 及特殊纤维的点数界。对任意横向复线性函数 \(\ell\)，在 \(a\ne0\) 的底点定义
+	\[
+		P_\ell(z',s)=\prod_{(z',z'')\in X^\circ}(s-\ell(z'')).
+	\]
+	系数单值全纯且有界，可延拓到整个 \(\Delta'\)。每个 \(\overline{X^\circ}\) 的纤维至多有 \(q\) 个点：若有 \(q+1\) 个，选 \(\ell\) 将它们两两分开，就迫使次数为 \(q\) 的 \(P_\ell(z',s)\) 有 \(q+1\) 个不同根。固有性和根的连续性还说明，该多项式在任一底点的根恰来自这个闭包纤维的 \(\ell\) 值，允许重复。
+
+	函数 \(a(z')P_\ell(z',\ell(z''))\) 在 \(X\) 上处处消失。由刚证的第三项及 \(a\notin\mathfrak p\)，有 \(P_\ell(z',\ell(z''))\in\mathfrak p\)。为将这个芽的陈述落实到一个共同邻域，令 \(m=n-d\)，选 \(q(m-1)+1\) 个线性函数 \(\ell_j\)，使其中任意 \(m\) 个线性无关；对这有限组同时缩小邻域。若某点 \((z',v)\in X\) 不属于闭包，记闭包的同底点纤维为 \(\{w_1,\ldots,w_s\}\)、\(s\le q\)。对每个 \(j\)，上面的多项式等式要求 \(\ell_j(v-w_i)=0\) 对某个 \(i\) 成立。但每个非零向量 \(v-w_i\) 至多被 \(m-1\) 个所选函数消去，全部 \(s\) 个向量合计至多覆盖 \(q(m-1)\) 个函数，矛盾。因此 \(X=\overline{X^\circ}\)。固有像闭且包含稠密的 \(\Delta'\setminus V(a)\)，又得满射；纤维点数界随之成立。必要时缩小底多圆盘，并利用锥估计保证其整条纤维仍留在已选共同邻域，以上结论都保持成立。
+\end{proof}
+
+上述证明把有限解析代数、共轭根与实际邻域的覆盖分别连接起来；局部结构的经典版本见 Hörmander 命题6.5.4。\cite[第6.5节，第169--173页]{Hormander1990SCV}
+
+\begin{theorem}[局部解析零点定理]\label{g4:thm:1403:analytic-nullstellensatz}
+	对每个理想 \(J\subset\mathcal O_n\)，有
+	\[
+		I(V(J),0)=\sqrt J
+		=\{f\in\mathcal O_n:f^N\in J\;\text{对某个}\;N\ge1\}.
+	\]
+	因此约化解析集合芽与 \(\mathcal O_n\) 的根理想反向对应。
+\end{theorem}
+\begin{proof}
+	先说明 Noether 环中的每个根理想是有限个素理想的交，其中全环解释为空交。若有反例，递升链稳定性允许选取极大的反例 \(J\)。它不是素理想，故存在 \(f,g\notin J\) 而 \(fg\in J\)。两个严格较大的根理想 \(\sqrt{J+(f)}\)、\(\sqrt{J+(g)}\) 都是有限素交；又
+	\[
+		J=\sqrt{J+(f)}\cap\sqrt{J+(g)}.
+	\]
+	右向左的包含可将 \(h^r\in J+(f)\)、\(h^s\in J+(g)\) 相乘得到 \(h^{r+s}\in J\)，再用 \(J\) 为根理想。于是 \(J\) 也为有限素交，矛盾。
+
+	将 \(\sqrt J\) 写成 \(\mathfrak p_1\cap\cdots\cap\mathfrak p_r\)，有 \(V(J)=\bigcup_iV(\mathfrak p_i)\)。有限交理想的零点并公式可逐点证明：若一点不在任何 \(V(\mathfrak p_i)\) 中，各选一个不在那里为零的函数，相乘便得到交理想中仍不为零的函数。若 \(f\) 在 \(V(J)\) 上消失，则在每个 \(V(\mathfrak p_i)\) 上消失，\cref{g4:thm:1403:local-parametrization}第三项给出 \(f\in\mathfrak p_i\)，故 \(f\in\sqrt J\)。反向包含由 \(f^N\) 消失就推出 \(f\) 消失而得。
+\end{proof}
+
+现在可定义维数而不依赖投影坐标的选择。不可约芽 \((A,a)\) 的消失理想为素理想，因而有上述连通稠密光滑开集 \(A^\circ\)。设 \(A_{\mathrm{reg}}\) 为在某邻域内整个 \(A\) 是复子流形的点；则
+\[
+	A^\circ\subset A_{\mathrm{reg}}\subset\overline{A^\circ}=A.
+\]
+因此 \(A_{\mathrm{reg}}\) 连通，且其中每个点附近的复维数都为 \(d\)：局部流形维数是局部常数，连通性与 \(A^\circ\) 上已知的维数确定其值。这说明不同有限投影得到同一个整数。定义\term[jiexijubuweishu]{局部复维数}[local complex dimension]为
+\[
+	\dim_aA=d\quad\text{当}\;(A,a)\;\text{不可约},\qquad
+	\dim_aA=\max_j\dim_aA_j\quad\text{一般情形}.
+\]
+若所有不可约分支的维数均为 \(d\)，则称该芽为纯 \(d\) 维。
+
+\begin{proposition}\label{g4:prop:1403:dimension-drop}
+	设 \((A,a)\) 为不可约解析集合芽，\((B,a)\subsetneq(A,a)\) 为非空真解析子集芽，则 \(\dim_aB<\dim_aA\)。特别地，真解析子集在充分小代表的 \(A\) 中没有内点。
+\end{proposition}
+\begin{proof}
+	令 \(a=0\)，取上述有限投影 \(\pi:A\to\Delta'\subset\mathbb C^d\)。选 \(f\in I(B)\setminus I(A)\)。\(f\) 在域扩张中的最小多项式具有非零常数项 \(b(z')\)；把 \(f=0\) 代入该关系，得 \(\pi(B)\subset V(b)\)。
+
+	对 \(B\) 的任一不可约分支，取其稠密光滑部分，设维数为 \(e\)。在这部分上，\(\pi\) 仍具有有限纤维。若其微分的最大秩小于 \(e\)，在最大秩达到的一片开集上应用\cref{g4:thm:1401:constant-rank}，会产生正维纤维，矛盾。因此某处秩为 \(e\)，故 \(e\le d\)。若 \(e=d\)，\cref{g4:thm:1401:inverse}使 \(\pi(B)\) 含有底空间开集，与非零全纯函数 \(b\) 在其上消失矛盾。所以每个分支都有 \(e<d\)。若 \(B\) 有 \(A\) 中的内点，该开集会遇到稠密的 \(A^\circ\)，在一张局部双全纯投影图中又迫使 \(b\) 在开集消失，产生同一矛盾。
+\end{proof}
 
 \subsection{正则点和奇异点}
 \label{g4:subsec:1403:03}
-待撰写
+一个解析集合的正则点是它在该点附近恰为复子流形的点，其余点称为\term[jiexijiheqiyidian]{奇异点}[singular point of an analytic set]，记两部分为 \(A_{\mathrm{reg}}\)、\(A_{\mathrm{sing}}\)。从定义可知前者开、后者闭；局部有限参数化及有限分支分解还说明正则点稠密。具体说，先在每个分支取其稠密光滑部分，再删去与其他分支的交；这些交是该分支的真解析子集，由\cref{g4:prop:1403:dimension-drop}没有内点。所得点附近只有一条光滑分支。
+
+\begin{definition}\label{g4:def:1403:analytic-tangent}
+	设 \((A,a)\subset(\mathbb C^n,a)\) 为解析集合芽。由所有实际消失函数的一阶部分确定的线性空间
+	\[
+		\mathrm T_aA=\{v\in\mathbb C^n:\mathrm{d}f_a(v)=0\;\text{对所有}\;f\in I(A,a)\}
+	\]
+	称为它的\term[jiexitangqiekongjian]{解析切空间}[analytic tangent space]。它也是 \((\mathfrak m_{A,a}/\mathfrak m_{A,a}^2)^*\)，其中 \(\mathfrak m_{A,a}\) 为 \(\mathcal O_{A,a}\) 的极大理想。\symidx{\(\mathcal O_{A,a},\mathfrak m_{A,a}\)：解析集芽在该点的局部环与极大理想}
+\end{definition}
+
+最后一个识别直接来自线性项：环境的 \(\mathfrak m_n/\mathfrak m_n^2\) 由坐标线性项组成，模去 \(I(A,a)\) 的线性项后取对偶，恰得到共同核。因此定义不依赖所选环境坐标，正则点处就是通常的子流形切空间。
+
+\begin{theorem}[约化解析集合的光滑判据]\label{g4:thm:1403:jacobian-criterion}
+	设 \((A,a)\subset(\mathbb C^n,a)\) 为非空解析集合芽，\(d=\dim_aA\)，且 \(f_1,\ldots,f_s\) 生成其完整消失理想 \(I(A,a)\)。则 \(\dim_{\mathbb C}\mathrm T_aA\ge d\)，并且下列条件等价：
+	\begin{enumerate}
+		\item \(a\) 是 \(A\) 的正则点；
+		\item \(\dim_{\mathbb C}\mathrm T_aA=d\)；
+		\item 矩阵 \((\partial f_i/\partial z_j)(a)\) 的秩为 \(n-d\)。
+	\end{enumerate}
+\end{theorem}
+\begin{proof}
+	若 \(f=\sum h_if_i\)，因各 \(f_i(a)=0\)，有 \(\mathrm{d}f_a=\sum h_i(a)\mathrm{d}f_i|_a\)。故切空间就是所列矩阵的核，第二项与第三项等价。
+
+	设矩阵秩为 \(r\)，选 \(r\) 个微分线性无关的生成函数。隐函数定理说明它们的共同零点在 \(a\) 附近形成维数 \(n-r\) 的复子流形 \(S\)，且 \(A\subset S\)。若 \(A=S\)，则 \(d=n-r\)；若为真子集，\cref{g4:prop:1403:dimension-drop}应用于不可约的流形芽 \(S\)，给出 \(d<n-r\)。这同时证明 \(\dim\mathrm T_aA=n-r\ge d\)，并说明等号成立时必须有 \(A=S\)，所以第二项推出第一项。
+
+	反过来，若 \(A\) 是 \(d\) 维复子流形，用全纯子流形坐标将其写成 \(z_{d+1}=\cdots=z_n=0\)。沿横向变量积分 Taylor 公式，任何在 \(A\) 上消失的函数都属于 \((z_{d+1},\ldots,z_n)\)。因此消失理想的一阶部分恰为 \(n-d\) 维，其共同核维数为 \(d\)，得到第二项。
+\end{proof}
+
+“完整消失理想”在这个判据中不可删去。单个方程 \(z^2=0\) 的零点集是一个正则点，但这个方程在零点的微分为零。它给出的理想没有取根式；真正的消失理想为 \((z)\)，微分才检测到正确的余维。下一节将用非约化解析子空间保留 \((z^2)\) 所携带的额外代数信息。
+
+\begin{example}\label{g4:exm:1403:node-cusp}
+	在 \(\mathbb C^2\) 中，\(A=V(xy)\) 有两条不可约分支 \(V(x)\)、\(V(y)\)，各为一维。其消失理想为 \((xy)\)：在两轴上消失的收敛幂级数只可能含同时带有 \(x,y\) 的单项式。原点处微分 \(\mathrm{d}(xy)=0\)，所以 \(\mathrm T_0A=\mathbb C^2\)，原点奇异；其他点均正则。这是\term[jiedian]{节点}[node]的基本模型。
+
+	曲线 \(C=V(y^2-x^3)\) 则由
+	\[
+		\nu(t)=(t^2,t^3)
+	\]
+	参数化。任意小的非零曲线点满足 \(t=y/x\)，所以参数化在原点附近单射并覆盖整条曲线。对任意 \(F\in\mathbb C\{x,y\}\)，Weierstrass 除法写成
+	\[
+		F=Q(y^2-x^3)+A(x)+yB(x).
+	\]
+	若 \(F(t^2,t^3)=0\)，则 \(A(t^2)+t^3B(t^2)=0\)。第一项只含偶次幂，第二项只含奇次幂，故 \(A=B=0\)。因此代入同态的核恰为 \((y^2-x^3)\)，商环嵌入整环 \(\mathbb C\{t\}\)，所以该理想为素理想，\(C\) 只有一个不可约分支。它的维数为1，而原点的解析切空间仍为 \(\mathbb C^2\)，故原点是\term[jiandian]{尖点}[cusp]。单一分支及单射参数化都没有保证原点光滑；这里 \(\nu'(0)=0\)。
+\end{example}
+
+\begin{example}\label{g4:exm:1403:mixed-dimension}
+	在 \(\mathbb C^3\) 中，平面 \(V(z)\) 与直线 \(V(x,y)\) 的并由 \(xz=yz=0\) 定义。原点有一个二维分支与一个一维分支，局部维数为2，因而不是纯维数的芽。在直线上离开原点后，局部维数变为1且为正则点。讨论奇异点或维数时必须说明所考察的点；仅记录整个集合的最大维数不能恢复这些局部信息。
+\end{example}
+
+本节已经得到正则集的开放性、稠密性及点芽上的 Jacobian 判据。要在一个邻域内用统一的有限个函数刻画整个奇异集，还需要下一节建立理想层的局部有限生成；这正是从单点代数走向邻域陈述时增加的要求。
 
 \subsection{有限投影和重数}
 \label{g4:subsec:1403:04}
-待撰写
+局部有限参数化中的 \(q\) 同时有两种含义：它是分式域扩张的次数，也是避开判别集合后投影纤维的点数。把有限投影固定下来，就可用这个数记录分支如何覆盖底空间。它与临界纤维的点数不同：几个普通纤维点可能在极限中合并到同一个点。
+
+\begin{definition}\label{g4:def:1403:projection-degree}
+	对不可约解析芽的一个有限坐标投影 \(\pi:(A,a)\to(\mathbb C^d,0)\)，若 \(\mathcal O_d\to\mathcal O_{A,a}\) 单射且后者为有限模，则称
+	\[
+		q_\pi=[\operatorname{Frac}(\mathcal O_{A,a}):\operatorname{Frac}(\mathcal O_d)]
+	\]
+	为该投影的\term[jubutouyingcishu]{局部投影次数}[local degree of a finite projection]。对纯 \(d\) 维约化芽，在每个分支上都满足上述条件时，定义总次数为各分支次数之和。
+\end{definition}
+
+这里可将各分支与两两交集的坏值一起排除。交集维数较小，\cref{g4:prop:1403:dimension-drop}证明中的非零底函数将其像限制在一个解析超曲面内。于是一般底点恰有总次数个不同原像。临界纤维如何计重，可先在首一方程模型中直接读出。
+
+\begin{proposition}\label{g4:prop:1403:weierstrass-fiber-multiplicity}
+	设
+	\[
+		P(z',w)=w^m+a_1(z')w^{m-1}+\cdots+a_m(z')
+	\]
+	为 Weierstrass 多项式。则 \(\mathcal O_{d+1}/(P)\) 作为 \(\mathcal O_d\) 模自由，基为 \(1,w,\ldots,w^{m-1}\)。在足够小的有限投影代表中，对每个底点 \(b\)，纤维的各个根按一元多项式 \(P(b,w)\) 的消失阶数计数后，总数恒为 \(m\)。若 \((P)\) 为根理想，则避开一个真解析判别集合后共有 \(m\) 个不同根。
+\end{proposition}
+\begin{proof}
+	Weierstrass 除法的存在性说明这些单项式生成商模，唯一性说明它们线性无关，故自由。\(P(0,w)=w^m\) 使全部根在底点充分小时都留在选定圆盘内。固定 \(b\) 后，一元多项式的根的重数和为 \(m\)；在某根 \(c\) 附近，其局部商为 \(\mathbb C\{w-c\}/((w-c)^e)\)，复向量空间维数正是该根的重数 \(e\)。
+
+	若 \((P)\) 为根理想，则 \(P\) 在 \(K[w]\)、\(K=\operatorname{Frac}(\mathcal O_d)\)，中无重因子。否则一个重的首一不可约因子因整闭性具有 \(\mathcal O_d\) 系数，并由预备定理给出 \((P)\) 的非根式性，与根理想假设矛盾。特征零时，无重因子等价于 \(P\) 与 \(\partial P/\partial w\) 互素，故其判别式是非零全纯芽。在判别式非零处所有根都为单根。
+\end{proof}
+
+\begin{example}\label{g4:exm:1403:cusp-projections}
+	尖点 \(y^2=x^3\) 投影到 \(x\) 轴时，普通纤维有两个点，原点纤维只有一个点但重数为2；商模以 \(1,y\) 为 \(\mathbb C\{x\}\) 基。投影到 \(y\) 轴时，普通纤维有三个点，商模则以 \(1,x,x^2\) 为 \(\mathbb C\{y\}\) 基。这两个有限投影的次数分别为2与3，所以指定投影的次数会随投影方向改变。
+
+	参数 \((x,y)=(t^2,t^3)\) 使一般线性投影 \(\ell=ax+by\) 成为 \(at^2+bt^3\)。若 \(a\ne0\)，它在零点的阶数为2；若 \(a=0\)、\(b\ne0\)，阶数增为3。前者横截于尖点的切向方向，后者是一个特殊方向。根在原点合并的计数由消失阶数记录，不能只看原点纤维有几个几何点。
+\end{example}
+
+对一个由约化方程 \(f=0\) 定义的超曲面芽，其\term[chaocumianchongshu]{超曲面重数}[multiplicity of a hypersurface]可直接定义为 \(f\) 的最低非零总次数 \(\operatorname{ord}_af\)。若换另一个生成同一理想的方程，只会乘上单位，故次数不变；可逆全纯换坐标的线性部分可逆，也保持这个最低次数。若记最低齐次项为 \(f_m\)，选轴向 \(v\) 满足 \(f_m(v)\ne0\)，则 \(t\mapsto f(tv)\) 的消失阶数恰为 \(m\)，预备定理给出次数 \(m\) 的 Weierstrass 多项式。因此一般轴向有限投影的次数就是这一重数；特殊方向可能提高投影次数。节点 \(xy=0\) 与尖点 \(y^2=x^3\) 的超曲面重数同为2，但它们的分支数不同。
+
+\ProseParagraphBreak
+
+有限投影将局部解析集合分成两部分：离开一个较低维的异常集合后是有限张全纯图，异常处则需要保留方程的重数和局部环。到目前为止，所有生成元与关系都围绕一个固定点选择；下一节要证明它们可以在一个共同邻域内控制每一点的函数芽，这才得到解析层的凝聚性。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

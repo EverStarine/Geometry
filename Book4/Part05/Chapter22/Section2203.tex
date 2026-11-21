@@ -1,7 +1,7 @@
 % !TeX root = ../../Book4.tex
-% 纲要标题：### 22.3 Banach 流形及 Fredholm
+% 纲要标题：### 22.3 Banach 流形与 Fredholm 算子
 % 纲要位置：几何学计划纲要.md，第 4387 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：完整初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
@@ -12,24 +12,357 @@
 % 
 % 纲要内容结束
 
-\section{Banach 流形及 Fredholm}
+\section{Banach 流形与 Fredholm 算子}
 \label{g4:sec:2203}
 
-待撰写
+线性化公式描述一个变分怎样改变方程，但要用它求解，还须把变分和方程分别放进完备空间。曲面的实维数为二，选择 \(p>2\) 后，一阶 Sobolev 范数既控制一阶导数的 \(L^p\) 大小，也控制映射本身的连续变化。这样，逐点指数映射能够提供坐标，Cauchy--Riemann 方程成为 Banach 丛的光滑截面，而椭圆估计把线性化的核与余核限制在有限维中。
+
+\ProseParagraphBreak
+
+本节固定闭黎曼曲面 \((\Sigma,j)\) 和光滑几乎复流形 \((M,J)\)，所有非线性微分均按实 Banach 空间理解。目标可以紧，也可以只在所考察映射的像的一个相对紧邻域内工作；系数及指数坐标的界均取在这个邻域上。第三卷第13.5—13.6节已经证明 Banach 微分、分裂满射、Sobolev 复合与映射空间图册。本节把这些工具具体用于伪全纯方程，并补上核维数变化时仍能粘合的行列式线。
 
 \subsection{Sobolev 映射空间的图册}
 \label{g4:subsec:2203:01}
-待撰写
+设 \(p>2\)，在 \(\Sigma\) 上固定光滑度量和体积形式。对一个光滑有限秩丛 \(E\to\Sigma\)，用光滑丛度量和联络规定
+\[
+	\|\xi\|_{W^{1,p}}=\|\xi\|_{L^p}+\|\nabla\xi\|_{L^p}.
+\]
+有限坐标覆盖上的相应范数与它等价。第三卷定理11.3.9、11.5.5给出连续嵌入及紧嵌入
+\begin{equation}\label{g4:eq:2203:sobolev-control}
+	W^{1,p}(E)\longrightarrow C^{0,\alpha}(E),
+	\qquad W^{1,p}(E)\Subset C^0(E),
+	\qquad \alpha=1-\frac2p>0.
+\end{equation}
+尤其有 \(\|\xi\|_\infty\le C\|\xi\|_{W^{1,p}}\)。这个不等式使“映射的像仍在某张目标坐标图内”成为一个 Sobolev 开条件。
+
+\begin{lemma}\label{g4:lem:2203:composition-estimates}
+	设 \(\Sigma\) 为闭光滑曲面，\(p>2\)。在固定有限坐标片及固定有限秩丛上，相容的逐点乘法满足
+	\begin{equation}\label{g4:eq:2203:product-estimates}
+		\|ab\|_{W^{1,p}}\le C\|a\|_{W^{1,p}}\|b\|_{W^{1,p}},
+		\qquad
+		\|a\eta\|_{L^p}\le C\|a\|_{W^{1,p}}\|\eta\|_{L^p}.
+	\end{equation}
+	若 \(F(x,y)\) 是光滑纤维映射，则逐点复合 \(\xi\mapsto F(x,\xi(x))\) 在其定义域内是 \(W^{1,p}\) 空间之间的光滑映射。其各阶微分为对 \(y\) 的逐点微分；在像位于固定紧集、\(W^{1,p}\) 范数有界的充分小邻域内，有
+	\begin{align}
+		\|F(\cdot,\xi)-F(\cdot,\zeta)\|_{W^{1,p}}
+		&\le C_R\|\xi-\zeta\|_{W^{1,p}},\label{g4:eq:2203:composition-lipschitz}\\
+		\|F(\cdot,\xi+h)-F(\cdot,\xi)-F_y(\cdot,\xi)h\|_{W^{1,p}}
+		&\le C_R\|h\|_{W^{1,p}}^2.\label{g4:eq:2203:composition-remainder}
+	\end{align}
+\end{lemma}
+\begin{proof}
+	由 \(W^{1,p}\to L^\infty\) 及 Leibniz 公式，
+	\[
+		\|\nabla(ab)\|_p
+		\le\|a\|_\infty\|\nabla b\|_p
+		+\|\nabla a\|_p\|b\|_\infty.
+	\]
+	这证明第一式；第二式直接来自 \(L^\infty\cdot L^p\subset L^p\)。分量收缩和有限片相加给出丛上的结论。
+
+	复合部分是第三卷定理13.6.2在 \(k=1\)、源维数二时的情形。其估计在这里可以直接恢复：对光滑 \(\xi\)，链式法则为
+	\(\mathrm d(F(x,\xi))=F_x(x,\xi)+F_y(x,\xi)\mathrm d\xi\)。两个这样的表达相减，系数差由 \(F\) 的有限阶导数和 \(\|\xi-\zeta\|_\infty\) 控制，导数因子由 \(L^p\) 范数控制，得到\eqref{g4:eq:2203:composition-lipschitz}。取足够小的邻域，保证两点之间的纤维线段留在同一紧邻域中。光滑逼近同时在 \(W^{1,p}\) 和 \(C^0\) 收敛，于是这些等式与估计延伸到一般截面。
+
+	Taylor 余项写成
+	\[
+		\int_0^1\bigl(F_y(x,\xi+th)-F_y(x,\xi)\bigr)h\,\mathrm dt.
+	\]
+	对 \(F_y\) 用刚得到的 Lipschitz 界，再用第一项乘法估计，便得\eqref{g4:eq:2203:composition-remainder}。这证明的是目标范数中的 Fréchet 可微性。将同一论证用于 \(F\) 的各阶纤维导数，逐次得到连续的各阶微分。
+\end{proof}
+
+现在定义 \(\mathcal B=W^{1,p}(\Sigma,M)\)：它由连续映射组成，要求覆盖其图像的有限组源、目标坐标中的表达属于局部 \(W^{1,p}\)。上一引理保证这个条件与目标坐标选择无关。以 Banach 空间的开集为图域、具有光滑过渡映射的 Hausdorff 空间，称为\term[Banachliuxing]{Banach 流形}[Banach manifold]；下面说明 \(\mathcal B\) 的图从何而来。
+
+\begin{theorem}\label{g4:thm:2203:mapping-charts}
+	设 \(\Sigma\) 为闭光滑曲面，\(M\) 为有限维光滑流形，\(p>2\)。在 \(M\) 上选择辅助光滑黎曼度量。对光滑参考映射 \(u_0:\Sigma\to M\)，公式
+	\begin{equation}\label{g4:eq:2203:exponential-chart}
+		\mathcal E_{u_0}(\xi)(z)=\exp_{u_0(z)}\xi(z),
+		\qquad \xi\in W^{1,p}(\Sigma,u_0^*\mathrm TM),
+	\end{equation}
+	在 \(\|\xi\|_\infty\) 充分小时给出 \(\mathcal B=W^{1,p}(\Sigma,M)\) 的光滑 Banach 图册。这个图册覆盖全部 \(\mathcal B\)，更换辅助度量所得图册与它光滑相容，并且
+	\[
+		\mathrm T_u\mathcal B=W^{1,p}(\Sigma,u^*\mathrm TM).
+	\]
+	当 \(u\) 仅为 \(W^{1,p}\) 时，右侧的范数及局部截面由这些图册传递定义。
+\end{theorem}
+\begin{proof}
+	映射 \((x,v)\mapsto(x,\exp_xv)\) 在零截面处的微分可逆。紧集 \(u_0(\Sigma)\) 允许统一选择一个小半径，使它具有光滑逆 \((x,y)\mapsto(x,\log_xy)\)。\eqref{g4:eq:2203:sobolev-control}使逐点半径条件给出 \(W^{1,p}\) 开集，上一引理则同时控制指数映射及其逆。
+
+	两个光滑中心 \(u_0,u_1\) 的图相交时，过渡映射为
+	\[
+		\xi(z)\longmapsto
+		\log_{u_1(z)}\bigl(\exp_{u_0(z)}\xi(z)\bigr).
+	\]
+	这是两个光滑拉回丛之间的光滑纤维映射，所以由\cref{g4:lem:2203:composition-estimates}在 Sobolev 范数下光滑。更换辅助度量只改变这条纤维映射，论证相同。
+
+	还须保证光滑中心足够多。第三卷引理13.6.3的光滑逼近证明适用于此处：把紧像的一个邻域嵌入有限维 Euclid 空间，在其中卷积逼近，再用光滑管状回缩投回目标。复合估计保证逼近在 \(W^{1,p}\) 中成立，连续嵌入又使它一致成立。因此每个 \(u\) 都与某个光滑 \(u_0\) 一致充分接近，落入其指数图。第三卷定理13.6.4正是这一图册构造；此处将其参数限定为 \(k=1,p>2\)。不同映射可由不交的 \(C^0\) 邻域分开，所以所得空间 Hausdorff。
+
+	对\eqref{g4:eq:2203:exponential-chart}逐点微分，切向量沿 \(u\) 取值于 \(\mathrm TM\)。当 \(u\) 非光滑时，过渡矩阵属于 \(W^{1,p}\)，而它及其逆的乘法由\eqref{g4:eq:2203:product-estimates}控制，故这个截面空间的定义相容。这里不把连续拉回丛 \(u^*\mathrm TM\) 当成由 \(u\) 自动给出的光滑丛。
+\end{proof}
+
+固定一点 \(z_0\in\Sigma\) 时，求值 \(u\mapsto u(z_0)\) 光滑：图中先作有界线性求值 \(\xi\mapsto\xi(z_0)\)，再作有限维指数映射。让求值点随参数移动，则会涉及 \(\mathrm du\)；这种变化与固定点求值的正则性不同。这个差别也会出现在源的重参数化中。
 
 \subsection{截面方程的光滑性}
 \label{g4:subsec:2203:02}
-待撰写
+方程的值沿 \(u\) 落在不同的拉回丛里。令
+\begin{equation}\label{g4:eq:2203:cr-banach-bundle}
+	\mathcal Y_u=L^p\bigl(\Sigma,
+	\operatorname{Hom}_{\overline{\mathbb C}}
+	(\mathrm T\Sigma,u^*\mathrm TM)\bigr),
+	\qquad \mathcal Y=\coprod_{u\in\mathcal B}\mathcal Y_u.
+\end{equation}
+下标中的反线性表示 \(A\circ j=-J(u)\circ A\)。要把 \(\mathcal Y\) 变成 Banach 丛，需要在指数图中识别这些变化的纤维。
+
+\ProseParagraphBreak
+
+选一个保持 \(J\) 的光滑联络 \(\nabla^J\)。它总能构造：从任意光滑联络 \(\nabla\) 出发，令
+\[
+	\nabla^J_Xv=\nabla_Xv-\frac12J(\nabla_XJ)v.
+\]
+由 \((\nabla_XJ)J+J(\nabla_XJ)=0\)，可核对 \(\nabla^JJ=0\)。沿 \(t\mapsto\exp_{u_0(z)}(t\xi(z))\) 平行运输，得到复线性同构
+\[
+	P_\xi(z):T_{u_0(z)}M\longrightarrow T_{u(z)}M,
+	\qquad u=\mathcal E_{u_0}(\xi).
+\]
+它只需保持 \(J\)，不要求这个联络无挠。指数图所用的度量与这里的联络也不必相同。
+
+\begin{proposition}\label{g4:prop:2203:bundle-trivialization}
+	设 \(\Sigma\) 为闭黎曼曲面，\(M\) 带光滑几乎复结构 \(J\)，且 \(p>2\)。\eqref{g4:eq:2203:cr-banach-bundle}是 \(\mathcal B=W^{1,p}(\Sigma,M)\) 上的光滑实 Banach 丛。在光滑中心 \(u_0\) 的指数图中，一组局部平凡化为
+	\[
+		\mathcal Y_u\longrightarrow\mathcal Y_{u_0},
+		\qquad A\longmapsto P_\xi^{-1}A.
+	\]
+\end{proposition}
+\begin{proof}
+	平行运输与 \(J\) 交换，所以它保持所规定的反线性条件。线性常微分方程的光滑参数依赖使 \(P_\xi(z)\) 成为 \((z,\xi(z))\) 的光滑矩阵函数。紧像邻域中，矩阵及其逆一致有界，故它们在 \(L^p\) 上给出有界同构。
+
+	重叠图上的转换仍是逐点矩阵乘法，矩阵写成 \(G(z,\xi(z))\)。由复合估计，它对 \(\xi\) 光滑依赖于 \(C^0\) 范数。若 \(M_G\) 表示乘法算子，则
+	\[
+		\|M_G\|_{\mathcal L(L^p,L^p)}\le\|G\|_\infty.
+	\]
+	同一界应用于各阶参数导数和 Taylor 余项，说明转换映射在有界算子的算子范数中光滑。这正是 Banach 丛图册所需的条件。平行运输复合的恒等式保证重叠转换满足余循环条件。
+\end{proof}
+
+\begin{theorem}\label{g4:thm:2203:cr-section-smooth}
+	设 \(\Sigma\) 为闭黎曼曲面，\(M\) 带光滑几乎复结构 \(J\)，\(p>2\)。公式
+	\begin{equation}\label{g4:eq:2203:cr-section}
+		\mathcal S(u)=\bar\partial_Ju
+		=\frac12\bigl(\mathrm du+J(u)\mathrm du\circ j\bigr)
+	\end{equation}
+	定义 \(\mathcal B=W^{1,p}(\Sigma,M)\) 上的光滑截面 \(\mathcal S:\mathcal B\to\mathcal Y\)。在一个零点 \(u\) 处，其垂直微分为
+	\[
+		D_u:\mathrm T_u\mathcal B\longrightarrow\mathcal Y_u.
+	\]
+	若 \(u\) 光滑，用任意无挠联络计算，这个算子正是\cref{g4:prop:2201:linearization}的
+	\begin{equation}\label{g4:eq:2203:linearization}
+		D_u\xi=\frac12\bigl(\nabla\xi+J(u)\nabla\xi\circ j
+		+(\nabla_\xi J)\mathrm du\circ j\bigr).
+	\end{equation}
+	若 \(j,J\) 在固定有限维参数空间中光滑变化，同一局部构造给出带参数的光滑截面。
+\end{theorem}
+\begin{proof}
+	由 \(\mathrm du\in L^p\) 及 \(J(u)\in C^0\)，表达式有定义。直接代入 \(j^2=J^2=-I\)，可知它满足反线性条件。
+
+	先在源的全纯坐标和目标坐标中考虑局部表达
+	\(\mathcal F(u)=\partial_su+J(u)\partial_tu\)。\(u\mapsto J(u)\) 是 \(W^{1,p}\) 中的光滑复合，而 \(\partial_t:W^{1,p}\to L^p\) 有界，\eqref{g4:eq:2203:product-estimates}又控制二者的乘积。故这个映射光滑，且
+	\[
+		\mathrm D\mathcal F(u)h
+		=\partial_sh+J(u)\partial_th+\mathrm dJ(u)[h]\partial_tu.
+	\]
+	特别地，非线性余项恰为
+	\[
+		\bigl(J(u+h)-J(u)-\mathrm dJ(u)[h]\bigr)\partial_tu
+		+\bigl(J(u+h)-J(u)\bigr)\partial_th.
+	\]
+	其 \(L^p\) 范数不超过 \(C_R\|h\|_{W^{1,p}}^2\)：第一项用系数的二阶点态余项及 \(\|\mathrm du\|_p\)，第二项用 \(\|h\|_\infty\|\mathrm dh\|_p\)。这也是第三卷定理13.6.7的关键估计，目标空间无需成为乘法代数。
+
+	在指数图中，\(\mathrm du\) 由光滑系数乘 \(\mathrm d\xi\)，再加一个光滑的零阶复合项组成。再左乘 \(P_\xi^{-1}\)，仍由同一种乘法与复合构成。因此局部代表
+	\[
+		\mathcal F_{u_0}(\xi)=P_\xi^{-1}\mathcal S(\mathcal E_{u_0}(\xi))
+	\]
+	是到固定 \(\mathcal Y_{u_0}\) 的光滑映射。
+
+	在零点处，对变化的平凡化求导所增加的项含因子 \(\mathcal S(u)=0\)，因而消失。所以此处的垂直微分与平凡化选择无关；对光滑变分使用前节的无挠联络公式，再由光滑截面的 \(W^{1,p}\) 稠密性延拓，得到\eqref{g4:eq:2203:linearization}。在非零点，局部代表的导数依赖目标纤维的识别，不能不加说明地把它当成这个典范垂直微分。
+
+	最后，在给定光滑有限维参数族中，各局部系数共同光滑。变化的反线性纤维可用投影 \(A\mapsto\tfrac12(A+JA j)\) 在参考纤维附近识别；其限制在参数充分接近时可逆。上述复合及算子范数估计对参数一并适用，便得最后一项。
+\end{proof}
+
+对整数 \(k\ge1\)，仍取 \(p>2\)，第三卷命题13.6.5的乘子估计同样给出 \(W^{k,p}\to W^{k-1,p}\) 的光滑截面。这里最高阶导数只线性出现，所以只损失一阶。若 \(J\) 只具有有限正则性，能够求几次 Banach 导数须随实际系数导数重新计算；本节固定光滑 \(J\)。
+
+\ProseParagraphBreak
+
+固定参数的方程光滑，并不意味着源的重参数化在同一个 Sobolev 空间上光滑。取局部一参数微分同胚 \(\phi_t\)，形式导数为
+\begin{equation}\label{g4:eq:2203:reparametrization-loss}
+	\left.\frac{\mathrm d}{\mathrm dt}\right|_{t=0}u\circ\phi_t
+	=\mathrm du(X),\qquad X=\left.\frac{\mathrm d}{\mathrm dt}\right|_{t=0}\phi_t.
+\end{equation}
+一般 \(u\in W^{1,p}\) 只使右侧属于 \(L^p\)。例如二维环面上令 \(u(s,t)=f(s)\)，取 \(f\in W^{1,p}(S^1)\setminus W^{2,p}(S^1)\)，并沿 \(s\) 平移；差商的分布极限为 \(f'\)，它不属于 \(W^{1,p}\)，故平移轨道不能在该范数下可微。第二十三章处理参数化解与自同构商时，需要保留这一阶损失。
 
 \subsection{线性椭圆算子的 Fredholm 性}
 \label{g4:subsec:2203:03}
-待撰写
+固定光滑 \(u\) 后，源丛 \(E=u^*\mathrm TM\) 和目标丛 \(F=\operatorname{Hom}_{\overline{\mathbb C}}(\mathrm T\Sigma,E)\) 的实秩同为 \(2n\)。\cref{g4:prop:2201:cr-symbol}说明线性化为实椭圆算子。下面用一般的光滑一阶椭圆算子 \(D:C^\infty(E)\to C^\infty(F)\) 说明这项局部事实怎样产生全局有限维结论。
+
+\begin{theorem}\label{g4:thm:2203:linear-fredholm}
+	设 \(\Sigma\) 为闭光滑曲面，\(E,F\to\Sigma\) 为同秩有限秩光滑实度量丛，\(D:C^\infty(E)\to C^\infty(F)\) 为光滑系数的一阶实椭圆算子。固定光滑底度量、体积形式、丛度量及参考联络，以 \(D^*\) 表示相应形式伴随。对所有 \(1<p<\infty\)，算子
+	\[
+		D:W^{1,p}(E)\longrightarrow L^p(F)
+	\]
+	具有有限维核、闭值域及有限维余核，因而为 Fredholm 算子。其核与伴随分布核均由光滑截面组成，且
+	\begin{equation}\label{g4:eq:2203:range-annihilator}
+		\operatorname{im}D
+		=\left\{\eta\in L^p(F):
+		\int_\Sigma\langle\eta,h\rangle\,\mathrm dV=0
+		\;\text{对所有}\;h\in\ker D^*\right\}.
+	\end{equation}
+	于是 \(\operatorname{coker}D\cong\ker D^*\)，并有
+	\begin{equation}\label{g4:eq:2203:real-index}
+		\operatorname{ind}_{\mathbb R}D
+		=\dim_{\mathbb R}\ker D-\dim_{\mathbb R}\ker D^*.
+	\end{equation}
+	这些核、余核模型及指数不依赖 Sobolev 实现 \(D:W^{k+1,p}(E)\to W^{k,p}(F)\) 中的整数 \(k\ge0\) 和 \(1<p<\infty\)。
+\end{theorem}
+\begin{proof}
+	这是第三卷定理13.2.7的实丛、一阶版本。为明确椭圆性、紧性及伴随各自的作用，恢复其证明中的主要估计。第三卷定理12.4.7在坐标片中冻结主系数，使用常系数 \(L^p\) 估计，再缩小片使主系数振幅项被吸收。截断交换子为零阶，有限覆盖给出第三卷定理13.1.3的估计
+	\begin{equation}\label{g4:eq:2203:elliptic-estimate}
+		\|\xi\|_{W^{1,p}}
+		\le C\bigl(\|D\xi\|_p+\|\xi\|_p\bigr).
+	\end{equation}
+	第三卷定理12.4.8又保证光滑系数椭圆算子的分布齐次解光滑。这两项结论分开使用：先验估计不预先替代分布正则性。
+
+	若光滑核无限维，在其中取 \(L^2\) 正交归一列。对 \(p=2\) 使用\eqref{g4:eq:2203:elliptic-estimate}，这列在 \(W^{1,2}\) 中有界，Rellich 紧性给出 \(L^2\) 收敛子列，与不同项之间距离为 \(\sqrt2\) 矛盾。故核有限维。取它的光滑 \(L^2\) 正交归一基 \(e_1,\ldots,e_a\)，投影
+	\[
+		\Pi\xi=\sum_i\left(\int_\Sigma\langle\xi,e_i\rangle\,\mathrm dV\right)e_i
+	\]
+	对每个 \(L^p\) 都有界。第三卷定理13.1.6的紧性论证给出加强估计
+	\begin{equation}\label{g4:eq:2203:complement-estimate}
+		\|\xi\|_{W^{1,p}}\le C\|D\xi\|_p
+		\qquad(\Pi\xi=0).
+	\end{equation}
+	确实，若归一化为 \(\|\xi_\nu\|_p=1\) 的反例满足 \(D\xi_\nu\to0\)，原估计与紧嵌入给出 \(L^p\) 极限。它既是非零齐次解，又与核正交，矛盾。把这个零阶界代回原估计便得加强式。给定收敛列 \(D\xi_\nu\)，先减去 \(\Pi\xi_\nu\)，加强式使剩余截面在 \(W^{1,p}\) 中 Cauchy，故值域闭。
+
+	现在令 \(q=p/(p-1)\)。\(L^p\) 对偶中的每个泛函都由某个 \(h\in L^q(F)\) 作积分配对给出。它消灭值域，恰好表示 \(D^*h=0\) 分布成立。在本章不加入 \(\mathrm i\) 的主符号约定下，一阶分部积分给出 \(\sigma(D^*)=-\sigma(D)^*\)，右侧星号表示纤维度量下的实伴随，故 \(D^*\) 同样椭圆；分布正则性使 \(h\) 光滑。对 \(D^*\) 重复核有限维论证，得到所有这些障碍组成有限维的 \(\ker D^*\)。Hahn--Banach 对闭值域的分离给出\eqref{g4:eq:2203:range-annihilator}。选 \(\ker D^*\) 的正交基后，积分配对到其坐标空间为满射，因此余维恰等于它的实维数。相应正交投影在 \(L^p\) 上有界，并诱导所述余核同构。
+
+	若右端属于 \(W^{k,p}\)，先在 \(L^p\) 中求解，再由椭圆正则性提升到 \(W^{k+1,p}\)。相同的有限个积分条件仍然刻画值域，而所有齐次解都光滑。因此核和余核模型不随 \(k,p\) 改变，指数也相同。
+\end{proof}
+
+在光滑伪全纯曲线处，\cref{g4:prop:2201:cr-symbol}给出的符号在源坐标中为 \(\tfrac12(\eta_s I+\eta_tJ)\)，非零实余切向量下可逆，因此满足上一定理的假设。\cref{g4:thm:2202:weak-regularity}还说明 \(W^{1,p}\) 零点本身光滑。由此，完成后的 Banach 空间没有增加新的弱零点，其线性化的核与余核也仍是光滑对象。一般的 \(D_u\) 只是实线性；\eqref{g4:eq:2203:real-index}中的维数不能未经核对便当成复维数。
+
+\begin{lemma}\label{g4:lem:2203:fredholm-perturbation}
+	设 \(X,Y\) 为实 Banach 空间，\(P:X\to Y\) 为 Fredholm 算子。则充分小的算子范数扰动仍为 Fredholm 且指数不变；任意紧算子 \(K:X\to Y\) 也满足 \(P+K\) 为 Fredholm，且 \(\operatorname{ind}(P+K)=\operatorname{ind}P\)。
+\end{lemma}
+\begin{proof}
+	第三卷命题13.5.10给出闭分解 \(X=\ker P\oplus X_1\)、\(Y=\operatorname{im}P\oplus C\)，其中核与 \(C\) 有限维，\(P|_{X_1}\) 有有界逆。对充分接近的算子，这个无限维块仍由 Neumann 级数可逆。按此块作行列消元，便只剩一个从 \(\ker P\) 到 \(C\) 的有限维算子 \(S\)。因此扰动后的指数为
+	\[
+		\dim\ker S-\dim\operatorname{coker}S
+		=\dim\ker P-\dim C.
+	\]
+	这就是第三卷定理13.2.9的分块证明；该证明仅用 Banach 分裂，故在当前空间同样成立。
+
+	为处理不必小的紧扰动，将 \((P|_{X_1})^{-1}\) 在 \(C\) 上延为零，得到有界 \(Q:Y\to X\)，使 \(QP-I_X\)、\(PQ-I_Y\) 为有限秩。令 \(A=P+K\)，则
+	\[
+		QA=I_X+C_1,\qquad AQ=I_Y+C_2,
+	\]
+	其中 \(C_1,C_2\) 紧。第一个等式使 \(\ker A\) 的闭单位球紧：对核中任一有界列，\(C_1\) 有收敛子列，而 \(x=-C_1x\)。因此核有限维；无限维赋范空间可以逐次选择与已有有限维张成空间距离至少 \(1/2\) 的单位向量，不可能有紧单位球。
+
+	取核的有界补空间 \(X_2\)。若其上没有 \(\|x\|\le C\|Ax\|\)，则可取 \(\|x_\nu\|=1\)、\(Ax_\nu\to0\)。由 \(x_\nu=QAx_\nu-C_1x_\nu\)，某子列收敛到 \(X_2\cap\ker A\) 中的单位向量，矛盾。这个估计证明 \(\operatorname{im}A\) 闭。令 \(\pi:Y\to Y/\operatorname{im}A\) 为商映射，第二个等式给出 \(\pi y=-\pi C_2y\)。商的每个单位球元素可选范数至多二的代表，故其单位球相对紧，商遂有限维。这样 \(A\) 为 Fredholm。对每个 \(t\in[0,1]\)，同一论证适用于 \(P+tK\)；再由已证的局部指数不变性及区间连通性，得到指数相同。
+\end{proof}
+
+\begin{proposition}\label{g4:prop:2203:rough-base-fredholm}
+	设 \(\Sigma\) 为闭黎曼曲面，\(M\) 带光滑几乎复结构 \(J\)，\(p>2\)。在上述指数图及由逐点平行运输给出的目标平凡化中，局部代表 \(\mathcal F_{u_0}\) 的导数在每个 \(W^{1,p}\) 基点均为 Fredholm。基点只为 \(W^{1,p}\) 时，这一结论不附带核、余核光滑性的断言；后者在光滑基点由\cref{g4:thm:2203:linear-fredholm}保证。
+\end{proposition}
+\begin{proof}
+	固定光滑参考映射 \(u_0\)。用保持 \(J\) 的平行运输 \(P_\xi\) 同时识别切向量丛与反线性目标丛。指数图微分与这种切向量识别之差是一个 \(W^{1,p}\) 矩阵给出的有界同构；其逆也有相同正则性。
+
+	在这些识别中，一阶主符号成为固定光滑复丛 \((u_0^*\mathrm TM,J(u_0))\) 的 Cauchy--Riemann 主符号。对运输矩阵求一次源导数，只产生 \(L^p\) 系数；对 \(J(u)\) 及非线性零阶项求导，也只产生光滑有界系数乘 \(\mathrm du\) 的项。因此，经过上述源空间有界同构后，导数写成
+	\[
+		D_0+B_\xi,
+	\]
+	其中 \(D_0\) 是参考丛上某个光滑 Cauchy--Riemann 型算子，例如一条光滑复联络的反线性部分；\(B_\xi\) 是 \(L^p\) 矩阵乘法。这里主符号相同正是差为零阶的原因；目标平凡化的参数导数乘 \(\mathcal S(u)\) 也属于同一类零阶项。
+
+	\(D_0\) 由前一定理为 Fredholm。若 \(v_\nu\) 在 \(W^{1,p}\) 中有界，\eqref{g4:eq:2203:sobolev-control}给出一致收敛子列；于是
+	\[
+		\|B_\xi(v_\nu-v_\mu)\|_p
+		\le\|B_\xi\|_p\|v_\nu-v_\mu\|_\infty\longrightarrow0.
+	\]
+	故 \(B_\xi:W^{1,p}\to L^p\) 紧。\cref{g4:lem:2203:fredholm-perturbation}完成证明。局部代表的导数在算子范数中连续，所以其指数在每个连通的参数邻域内不变。
+\end{proof}
 
 \subsection{核、余核和行列式线}
 \label{g4:subsec:2203:04}
-待撰写
+Fredholm 性把无限维方程中的线性自由度分成两部分：核给出一阶允许方向，余核给出一阶可解障碍。第三卷命题13.5.10还保证它们有有界补空间；特别地，满射的 Fredholm 算子有有界右逆，可以用于隐函数定理。第二十三章将据此分析局部解空间。本小节先处理一个在算子族中不能忽略的问题：核与余核的维数可能跳跃。
+
+\begin{example}\label{g4:exm:2203:kernel-jump}
+	令 \(D_t:\mathbb R\to\mathbb R\)、\(D_tx=tx\)。当 \(t\ne0\) 时核与余核均为零；当 \(t=0\) 时二者都为一维。指数始终为零，但这些核不能组成区间上的向量丛。若固定补充空间 \(E=\mathbb R\)，令
+	\[
+		\widetilde D_t(x,e)=tx+e,
+	\]
+	则它对每个 \(t\) 都满射，而核是由 \((1,-t)\) 张成的光滑线丛。稳定化把两种同步跳跃放进同一个恒秩对象。
+\end{example}
+
+\begin{definition}\label{g4:def:2203:determinant-line}
+	设 \(D:X\to Y\) 为实 Banach 空间之间的 Fredholm 算子。定义它的\term[xinglieshixian]{行列式线}[determinant line]为
+	\begin{equation}\label{g4:eq:2203:determinant-line}
+		\det D=\Lambda^{\max}\ker D
+		\otimes\bigl(\Lambda^{\max}\operatorname{coker}D\bigr)^*.
+	\end{equation}
+	这里所有外幂均在实数域上取，零维空间的最高外幂约定为 \(\mathbb R\)。因此无论核、余核维数为何，\(\det D\) 总是一维实向量空间。\symidx{\(\det D\)：实 Fredholm 算子的行列式线}
+\end{definition}
+
+\begin{theorem}\label{g4:thm:2203:determinant-bundle}
+	设 \(X,Y\) 为实 Banach 空间，\(B\) 为光滑 Banach 流形，\(b\mapsto D_b\in\mathcal L(X,Y)\) 是算子范数意义下光滑的 Fredholm 算子族。则各纤维 \(\det D_b\) 可组成 \(B\) 上的光滑实线丛。它可在每个基点附近由有限维稳定化构造，并且不同稳定化给出的局部线丛具有相容的过渡同构。结论也适用于光滑 Banach 丛之间的光滑 Fredholm 算子族。
+\end{theorem}
+\begin{proof}
+	固定 \(b_0\)。取有限维实空间 \(E\) 及线性映射 \(\iota:E\to Y\)，使
+	\[
+		\widetilde D_{b_0}:X\oplus E\longrightarrow Y,
+		\qquad(x,e)\longmapsto D_{b_0}x+\iota(e)
+	\]
+	满射；例如可让 \(\iota(E)\) 代表余核。这个算子的核有限维，故它有有界右逆 \(Q_0\)。当 \(b\) 接近 \(b_0\) 时，\(\widetilde D_bQ_0\) 接近恒等，因而
+	\[
+		Q_b=Q_0(\widetilde D_bQ_0)^{-1}
+	\]
+	是光滑变化的有界右逆。于是
+	\[
+		\Pi_b=I_{X\oplus E}-Q_b\widetilde D_b
+	\]
+	是光滑变化的投影，其像为 \(K_b^E=\ker\widetilde D_b\)。在 \(b_0\) 附近，\(\Pi_b\) 与 \(\Pi_{b_0}\) 足够接近，它在 \(K_{b_0}^E\) 上的限制给出到 \(K_b^E\) 的同构。亦可用固定分解 \(X\oplus E=K_{b_0}^E\oplus\operatorname{im}Q_0\) 解出核的图。故 \(K^E\) 是有限秩光滑向量丛，并得到光滑线丛
+	\begin{equation}\label{g4:eq:2203:stabilized-determinant}
+		\lambda_E=\Lambda^{\max}K^E\otimes(\Lambda^{\max}E)^*.
+	\end{equation}
+
+	它与目标纤维的关系来自正合列
+	\begin{equation}\label{g4:eq:2203:stabilization-exact}
+		0\longrightarrow\ker D_b
+		\xrightarrow{x\mapsto(x,0)}K_b^E
+		\xrightarrow{(x,e)\mapsto e}E
+		\xrightarrow{e\mapsto[\iota(e)]}\operatorname{coker}D_b
+		\longrightarrow0.
+	\end{equation}
+	正合性可以逐项检查：一个 \(e\) 能提升到 \(K_b^E\)，恰好是 \(\iota(e)\) 落在 \(\operatorname{im}D_b\)，而稳定化满射保证最后一个箭头满。有限维正合列的外幂规则给出
+	\[
+		\det D_b\cong\Lambda^{\max}K_b^E\otimes(\Lambda^{\max}E)^*.
+	\]
+	这里固定一个与增添稳定化相容的符号约定。记 \(a\) 为核的一组基的最高外积，\(v\) 为 \(K_b^E\) 在 \(E\) 中的像的一组基的最高外积，\(c\) 为余核的基的最高外积；取 \(v\) 到 \(K_b^E\) 的提升 \(\widetilde v\)，以及 \(c\) 到 \(E\) 的提升 \(\widetilde c\)。令 \(r=\dim E\)、\(c_0=\dim\operatorname{coker}D_b\)，采用同构
+	\begin{equation}\label{g4:eq:2203:determinant-sign}
+		a\otimes c^*\longmapsto
+		(-1)^{rc_0}(a\wedge\widetilde v)
+		\otimes(v\wedge\widetilde c)^*.
+	\end{equation}
+	这里 \(c^*\) 是对 \(c\) 取值为一的对偶外积。提升的改变只增加已出现的方向，不改变右侧；更换中间像的基时，相同的行列式在两边抵消。所以这条公式良定义，并把每个局部模型的纤维识别为\eqref{g4:eq:2203:determinant-line}。
+
+	还要核对不同稳定化之间的光滑粘合。若 \(E'\xrightarrow{\iota'}Y\) 也使算子满射，就取有序共同稳定化 \(E\oplus E'\)。投影到 \(E'\) 给出光滑向量丛正合列
+	\[
+		0\longrightarrow K^E\longrightarrow K^{E\oplus E'}
+		\longrightarrow E'\longrightarrow0.
+	\]
+	它满射，因为给定 \(e'\) 后，可用 \(\widetilde D_b\) 解出 \((x,e)\)，使 \(D_bx+\iota(e)=-\iota'(e')\)。相应的外幂同构把共同模型 \(\lambda_{E\oplus E'}\) 与 \(\lambda_E\) 识别；反过来以 \(E'\) 为已有稳定化，也得到与 \(\lambda_{E'}\) 的识别。这些映射光滑，因为它们只用恒秩向量丛正合列的局部基与提升。
+
+	说明这一光滑识别与\eqref{g4:eq:2203:determinant-sign}相容。设 \(s=\dim E'\)。在共同稳定化中，\(K^{E\oplus E'}\) 的基先放 \(K^E\) 的基，再放 \(E'\) 的提升；补充空间的基先放 \(E\)，再放 \(E'\)。应用四项正合列的外幂公式时，余核的 \(c_0\) 个提升与 \(E'\) 的 \(s\) 个方向交换，贡献 \((-1)^{c_0s}\)。公式中的校正因子则从 \((-1)^{rc_0}\) 变成 \((-1)^{(r+s)c_0}\)，恰好抵消这个符号。因此由恒秩短正合列取得的光滑转换，在每个纤维上正是上述行列式线同构。
+
+	在三个稳定化的有序直和中，逐个提升基并消去补充空间的外幂因子，与分两次完成给出相同结果；中间换基的行列式及外积块的交换符号按同一规则抵消。因此过渡同构满足三重交叠的余循环恒等式，所得局部实线丛粘合为 \(\det D\to B\)。这同时证明它不依赖局部稳定化。一般 Banach 丛的情形先作局部平凡化，源、目标的可逆转换在核与余核上诱导相同的外幂规则，故构造继续相容。
+\end{proof}
+
+这个构造只要求稳定化后的核组成向量丛，并未要求原来的核、余核分别恒秩。在一个满射族上可以取 \(E=0\)，此时行列式线就是核丛的最高外幂；在有障碍的点上，余核的对偶因子保留了缺少的维数信息。它因而适合记录 Fredholm 方程族的取向。
+
+\ProseParagraphBreak
+
+实线丛的构造本身没有给出取向。尤其 \(D_u\) 通常不与乘以 \(J\) 交换，核不能直接借助 \(J\) 被当成复向量空间来定向。若算子确为复线性，核与余核的复结构给出它们的自然实取向，从而给出 \(\det D\) 的取向；将这种取向沿算子族延拓时，还须核对所用道路和绕圈的相容性。对闭曲面的 Cauchy--Riemann 型算子，可以利用它们与复线性算子的仿射联系研究这一步；有边界时还涉及边界条件。单是 Fredholm 性和指数计算并不包含这些取向资料。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

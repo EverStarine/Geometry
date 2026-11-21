@@ -1,7 +1,7 @@
 % !TeX root = ../../Book4.tex
-% 纲要标题：### 25.2 渐近算子与有限能量极限
+% 纲要标题：### 25.2 Floer 轨线的渐近行为
 % 纲要位置：几何学计划纲要.md，第 4524 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
@@ -13,28 +13,279 @@
 % 
 % 纲要内容结束
 
-\section{渐近算子与有限能量极限}
+\section{Floer 轨线的渐近行为}
 \label{g4:sec:2502}
 
-待撰写
+能量恒等式控制轴向导数的平方积分。要把圆柱两端标记为周期轨道，还须证明端部没有越来越尖锐的导数峰值；要在无穷圆柱上建立 Fredholm 理论，则还需要定量控制趋近速度。本节先由局部椭圆估计取得轨道极限，再由临界轨道处 Hessian 的谱隙得到指数衰减。
+
+\ProseParagraphBreak
+
+固定闭辛流形 \((M,\omega)\)、光滑一周期 Hamilton 函数 \(H_t\) 和光滑一周期相容概复结构 \(J_t\)，并设所有一周期轨道非退化。仍假定 \([\omega]|_{\pi_2(M)}=c_1(\mathrm{T}M)|_{\pi_2(M)}=0\)，作用与方程采用\secref{g4:sec:2501}的约定。记 \(g_t=\omega(\,\cdot\,,J_t\,\cdot\,)\)；所有 \(L^2\) 范数在时间变量上用 \(g_t\) 与 \(\mathrm dt\)。另外固定一个光滑参考度量，用来定义指数坐标和一般的导数范数。紧性保证这些度量间的比较常数统一。
 
 \subsection{非退化轨道的渐近自伴算子}
 \label{g4:subsec:2502:01}
-待撰写
+设 \(x:S^1\to M\) 是一条可缩一周期轨道。沿它的变分为 \(x^*\mathrm{T}M\) 的截面。任取无挠联络 \(\nabla\)，定义
+\begin{equation}\label{g4:eq:2502:asymptotic-operator}
+	A_x\xi=J_t(x)\bigl(\nabla_t\xi-\nabla_\xi X_{H_t}\bigr),
+	\qquad
+	A_x:W^{1,2}(S^1,x^*\mathrm{T}M)\longrightarrow L^2(S^1,x^*\mathrm{T}M).
+\end{equation}
+称 \(A_x\) 为轨道 \(x\) 的\term[jianjinsuanzi]{渐近算子}[asymptotic operator]。两个无挠联络之差在两个输入上对称，而 \(\dot x=X_{H_t}(x)\)，所以两项中的联络差恰好相消，定义与所选联络无关。
+
+\ProseParagraphBreak
+
+由\cref{g4:prop:2501:first-variation}，作用梯度为 \(J_t(y)(\dot y-X_{H_t}(y))\)。在 \(y=x\) 处求导时，微分 \(J_t\) 所乘的轨道缺陷为零，故得到 \(A_x\)。因此它正是本书作用的 Hessian；Floer 方程在静止圆柱 \(u(s,t)=x(t)\) 处的线性化是 \(\partial_s+A_x\)。
+
+\begin{proposition}\label{g4:prop:2502:asymptotic-spectrum}
+	对上述非退化轨道 \(x\)，以 \(W^{1,2}\) 为定义域的 \(A_x\) 是实 \(L^2\) 空间上的自伴算子。它有光滑特征截面组成的正交归一基，特征值实、重数有限，在任意有界区间内只有有限多个。其核为零，且
+	\begin{equation}\label{g4:eq:2502:spectral-gap}
+		\gamma_x\coloneqq\min\{\lvert\lambda\rvert:\lambda\in\operatorname{spec}(A_x)\}>0,
+		\qquad
+		\|A_x\xi\|_2\ge\gamma_x\|\xi\|_2,
+		\qquad
+		\|\xi\|_{W^{1,2}}\le C_x\|A_x\xi\|_2.
+	\end{equation}
+\end{proposition}
+\begin{proof}
+	在临界轨道处，对作用作二参数变分并交换两次求导，得到
+	\[
+		\langle A_x\xi,\eta\rangle_{L^2}
+		=\mathrm d^2A_H(x)[\xi,\eta]
+		=\langle\xi,A_x\eta\rangle_{L^2}.
+	\]
+	因一阶变分在此为零，二次变分不受坐标或联络的选择影响。这先证明光滑截面上的形式自伴性。
+
+	沿 \(x\) 选择 \(J_t\)-复线性、\(g_t\)-正交的周期标架。这样的标架存在：先在区间上选择标架，再利用 \(\operatorname U(n)\) 的道路连通性修正两端的差。该标架中
+	\begin{equation}\label{g4:eq:2502:unitary-asymptotic}
+		A_x=J_0\partial_t+S_x(t),\qquad S_x(t)^{\mathsf T}=S_x(t).
+	\end{equation}
+	对称性来自刚证的形式自伴性，因为常系数 \(J_0\partial_t\) 在周期边界条件下自伴。方程本身给出
+	\(\|\xi\|_{W^{1,2}}\le C(\|A_x\xi\|_2+\|\xi\|_2)\)。若 \(\eta\in L^2\) 属于算子伴随的定义域，则分布意义下 \(A_x\eta\in L^2\)，由
+	\(\partial_t\eta=-J_0(A_x\eta-S_x\eta)\) 得 \(\eta\in W^{1,2}\)。因此伴随定义域恰为原定义域，算子自伴。
+
+	为说明谱的离散性，暂将空间复化。自伴性给出
+	\[
+		\|(A_x\pm\mathrm i)\xi\|_2^2
+		=\|A_x\xi\|_2^2+\|\xi\|_2^2.
+	\]
+	上式与一阶估计说明 \(A_x\pm\mathrm i\) 的值域闭；其正交补是 \(A_x\mp\mathrm i\) 的核，亦由上式知为零，故两者满射。逆算子从 \(L^2\) 有界映到 \(W^{1,2}\)，再利用圆周上的紧嵌入，知其作为 \(L^2\) 算子紧。于是
+	\[
+		R=(A_x^2+I)^{-1}
+				=(A_x-\mathrm i)^{-1}(A_x+\mathrm i)^{-1}
+	\]
+	是单射、紧、正自伴算子。第三卷定理13.3.3的紧正自伴谱分解给出 \(R\) 的正交归一特征基。每个特征空间有限维，并在 \(A_x\) 下不变；在其中将 \(A_x\) 正交对角化，便得到所求特征基。相应特征截面的光滑性由一阶方程逐次求导得到。若 \(A_x\) 的特征值在一个有界区间内有无限多个，则 \(R\) 有无限多个远离零的特征值，与紧性矛盾。因系数实，可取实特征基。
+
+	最后，\(A_x\xi=0\) 等价于 \(\nabla_t\xi=\nabla_\xi X_{H_t}\)，其解为
+	\(\xi(t)=\mathrm d\phi_H^t(x(0))\xi(0)\)。周期条件等价于
+	\((\mathrm d\phi_H^1-I)\xi(0)=0\)，故非退化性正是核为零。离散谱因此与零有正距离。按正交特征基展开即得第一个范数不等式，再与一阶估计结合得到最后一个。
+\end{proof}
+
+正、负特征值分别对应线性方程 \(\partial_s\xi+A_x\xi=0\) 向正端、负端衰减的方向。例如特征截面 \(e\) 的解为 \(e^{-\lambda s}e(t)\)。谱隙说明不存在任意缓慢的线性衰减方向，下面将这个事实用于非线性解。
 
 \subsection{有限能量解的轨道极限}
 \label{g4:subsec:2502:02}
-待撰写
+\begin{theorem}\label{g4:thm:2502:finite-energy-limits}
+	在本节假设下，设光滑映射 \(u:\mathbb R\times S^1\to M\) 满足 Floer 方程，切片 \(u(s,\cdot)\) 可缩，且
+	\[
+		E(u)=\int_{\mathbb R\times S^1}|\partial_su|_{g_t}^2\,\mathrm ds\,\mathrm dt<\infty.
+	\]
+	则存在唯一的非退化可缩一周期轨道 \(x_-\)、\(x_+\)，使
+	\[
+		u(s,\cdot)\longrightarrow x_\pm
+		\quad\text{当}\;s\longrightarrow\pm\infty,
+	\]
+	且收敛在 \(C^k(S^1,M)\) 中对每个 \(k\ge0\) 成立。
+\end{theorem}
+\begin{proof}
+	先证明正端的一阶导数一致有界。若不成立，可取 \(s_\nu\to+\infty\) 和 \(t_\nu\in S^1\)，使 \(|\mathrm du(s_\nu,t_\nu)|\to\infty\)。在半径小于 \(1/8\) 的圆柱坐标盘中使用\cref{g4:lem:2305:point-selection}，取得中心 \(a_\nu=(\sigma_\nu,\tau_\nu)\)、半径 \(r_\nu\) 和
+	\[
+		\lambda_\nu=|\mathrm du(a_\nu)|^{-1}\longrightarrow0,
+		\qquad \frac{r_\nu}{\lambda_\nu}\longrightarrow\infty,
+		\qquad
+		\sup_{D_{r_\nu}(a_\nu)}|\mathrm du|\le2\lambda_\nu^{-1}.
+	\]
+	点选择只把中心移动有界距离，故 \(\sigma_\nu\to+\infty\)。定义
+	\(v_\nu(\sigma,\tau)=u(a_\nu+\lambda_\nu(\sigma,\tau))\)。在穷竭平面的圆盘上有 \(|\mathrm dv_\nu|\le2\)、\(|\mathrm dv_\nu(0)|=1\)，且方程变成
+	\begin{equation}\label{g4:eq:2502:rescaled-floer}
+		\partial_\sigma v_\nu
+		+J_{\tau_\nu+\lambda_\nu\tau}(v_\nu)
+			\bigl(\partial_\tau v_\nu
+								-\lambda_\nu X_{H_{\tau_\nu+\lambda_\nu\tau}}(v_\nu)\bigr)=0.
+	\end{equation}
+	这里时间变量在 \(S^1\) 中理解。取子列使 \(\tau_\nu\to t_*\)。与\cref{g4:prop:2305:bubble-rescaling}的局部自举相同，一阶界使固定小源盘的像落入统一目标坐标图；将方程微分后应用\cref{g4:lem:2202:continuous-principal-estimate}，再用二维 Sobolev 嵌入，逐次得到各阶一致内估计。新增的零阶项带因子 \(\lambda_\nu\)，其所有系数导数都有统一界。因此有子列 \(C^\infty_{\mathrm{loc}}\) 收敛到
+	\(v:\mathbb R^2\to M\)，满足
+	\[
+		\partial_\sigma v+J_{t_*}(v)\partial_\tau v=0,
+		\qquad |\mathrm dv(0)|=1.
+	\]
+	然而对任意固定 \(R\)，换元与度量的一致等价性给出
+	\[
+		\int_{D_R}|\partial_\sigma v_\nu|^2
+		\le C\int_{\{s\ge\sigma_\nu-\lambda_\nu R\}\times S^1}
+																		|\partial_su|_{g_t}^2\,\mathrm ds\,\mathrm dt
+		\longrightarrow0.
+	\]
+	故 \(\partial_\sigma v=0\)，极限方程继而给出 \(\partial_\tau v=0\)，与单位导数矛盾。这证明了端部的一阶界。
+
+	现在在未经缩放的单位圆柱带上重复局部估计。方程的系数只依赖紧的时间圆周、紧流形上的固定光滑资料和已有的一阶界，故所有阶导数在端部一致有界。更具体地，微分一次后，导数满足一阶椭圆方程，右端是已有导数的乘积与光滑有界项；先对任意有限 \(p>2\) 用内估计，再用 \(W^{1,p}\) 的乘法与嵌入性质，归纳提高阶数。所用小圆盘可取统一半径，故估计常数与圆柱带的平移无关。
+
+	因而任意 \(s_\nu\to+\infty\) 都有子列，使
+	\(u_\nu(s,t)=u(s+s_\nu,t)\) 在每个紧圆柱带上光滑收敛。有限能量使这些带上的轴向能量趋零，所以极限与 \(s\) 无关，并由 Floer 方程满足 \(\dot x=X_{H_t}(x)\)。充分接近的两条环路可用短测地线逐点相连，故极限轨道仍可缩。
+
+	由\cref{g4:prop:2501:nondegenerate-orbits}，可缩非退化轨道只有有限条。为每条选取互不相交的小 \(C^0\) 邻域。上述子列结论表明，充分远端的每个切片都落在这些邻域的并中；否则可从并外取一列切片，其光滑收敛子列却趋于其中一条轨道，产生矛盾。由于 \(s\mapsto u(s,\cdot)\) 连续，整个连通的尾区间只能落入同一个邻域。缩小邻域并再用子列紧性，得到唯一的 \(C^\infty\) 极限 \(x_+\)。负端采用同一论证，得到 \(x_-\)。
+\end{proof}
+
+上述重缩放只使用单条解的尾部能量趋零。它解释了为什么有限积分足以排除端部导数峰值；单凭从积分中挑出一列小导数切片，还不能取得整个端部的轨道极限。
 
 \subsection{\texorpdfstring{谱隙与 \(L^2\) 衰减不等式}{谱隙与 L² 衰减不等式}}
 \label{g4:subsec:2502:03}
-待撰写
+在已知的极限轨道附近，作用差是二阶量，梯度是一阶量。Hessian 可逆使前者由后者的平方控制；保留谱隙的常数，还可以指定指数衰减的速率。
+
+\begin{lemma}\label{g4:lem:2502:action-gradient}
+	设 \(x\) 是本节的非退化可缩轨道，\(\gamma_x\) 如\eqref{g4:eq:2502:spectral-gap}。对任意 \(\varepsilon>0\)，存在 \(x\) 的一个 \(C^1\) 环路邻域，使其中每条光滑环路 \(y\) 都满足
+	\begin{equation}\label{g4:eq:2502:action-gradient}
+		|A_H(y)-A_H(x)|
+		\le\left(\frac1{2\gamma_x}+\varepsilon\right)
+											\|\operatorname{grad}A_H(y)\|_{L^2(y)}^2.
+	\end{equation}
+\end{lemma}
+\begin{proof}
+	取沿 \(x\) 的指数坐标 \(y(t)=\exp_{x(t)}\xi(t)\)，并用该坐标的微分拉回切向量。把作用在此坐标中的表达记为 \(F(\xi)\)，把拉回的梯度记为 \(V(\xi)\)。拉回的 \(L^2\) 度量可写成
+	\(\langle G(\xi)\,\cdot\,,\,\cdot\,\rangle_{L^2(x)}\)，其中
+	\(G(0)=I\)、\(\|G(\xi)-I\|_{L^\infty}\le C\|\xi\|_{C^0}\)。
+
+	梯度是一阶微分表达式，且对最高阶导数 \(\partial_t\xi\) 为仿射式。将其光滑系数在 \(\xi=0\) 展开，轨道方程消去常数项，得到
+	\[
+		V(\xi)=A_x\xi+R(\xi),\qquad
+		\|R(\xi)\|_2\le C\|\xi\|_{C^0}\|\xi\|_{W^{1,2}}.
+	\]
+	这一估计逐点来自 \(O(|\xi|\,|\partial_t\xi|+|\xi|^2)\) 的余项。沿射线 \(r\xi\) 积分
+	\(\mathrm dF(r\xi)[\xi]=\langle G(r\xi)V(r\xi),\xi\rangle\)，得到
+	\[
+		F(\xi)-F(0)=\tfrac12\langle A_x\xi,\xi\rangle+q(\xi),
+		\qquad
+		|q(\xi)|\le C\|\xi\|_{C^0}\|\xi\|_{W^{1,2}}\|\xi\|_2.
+	\]
+	由\eqref{g4:eq:2502:spectral-gap}，右侧余项至多为
+	\(C\|\xi\|_{C^0}\|A_x\xi\|_2^2\)，且
+	\[
+		\tfrac12|\langle A_x\xi,\xi\rangle|
+		\le\frac1{2\gamma_x}\|A_x\xi\|_2^2,
+		\qquad
+		\|\operatorname{grad}A_H(y)\|_{L^2(y)}
+		\ge(1-C\|\xi\|_{C^0})\|A_x\xi\|_2.
+	\]
+	将 \(\|\xi\|_{C^0}\) 取充分小，合并这些不等式即得结论。
+\end{proof}
+
+\begin{proposition}\label{g4:prop:2502:tail-decay}
+	对\cref{g4:thm:2502:finite-energy-limits}中的 \(u\)，记
+	\[
+		F_+(s)=\int_s^{+\infty}\int_{S^1}|\partial_\sigma u|_{g_t}^2\,\mathrm dt\,\mathrm d\sigma,
+		\qquad
+		F_-(s)=\int_{-\infty}^s\int_{S^1}|\partial_\sigma u|_{g_t}^2\,\mathrm dt\,\mathrm d\sigma.
+	\]
+	对任意 \(0<\delta<\min\{\gamma_{x_-},\gamma_{x_+}\}\)，存在 \(S,C>0\)，使
+	\begin{equation}\label{g4:eq:2502:tail-decay}
+		F_+(s)\le Ce^{-2\delta s}\quad(s\ge S),
+		\qquad
+		F_-(s)\le Ce^{2\delta s}\quad(s\le-S).
+	\end{equation}
+\end{proposition}
+\begin{proof}
+	在有限圆柱带上应用\cref{g4:prop:2501:energy-identity}，再利用已经证明的光滑轨道收敛以及局部作用的连续性，得到
+	\[
+		F_+(s)=A_H(u(s,\cdot))-A_H(x_+),
+		\qquad
+		F_-(s)=A_H(x_-)-A_H(u(s,\cdot)).
+	\]
+	取 \(\varepsilon>0\) 使
+	\(1/(2\gamma_{x_+})+\varepsilon\le1/(2\delta)\)。正端切片最终进入前引理的邻域，因此
+	\[
+		F_+(s)\le\frac1{2\delta}\|\partial_su(s,\cdot)\|_2^2
+										=-\frac1{2\delta}F_+'(s).
+	\]
+	即 \((e^{2\delta s}F_+(s))'\le0\)，积分便得到正端估计。负端同理有
+	\(F_-(s)\le F_-'(s)/(2\delta)\)，从 \(s\) 积分到固定负端点得第二式。
+\end{proof}
 
 \subsection{高阶指数衰减}
 \label{g4:subsec:2502:04}
-待撰写
+尾能量估计还只控制积分。Floer 方程的轴向导数满足齐次线性椭圆方程，因而可以把积分衰减提升为每阶逐点衰减。
+
+\begin{theorem}\label{g4:thm:2502:exponential-decay}
+	在\cref{g4:thm:2502:finite-energy-limits}的条件下，对每个
+	\(0<\delta<\min\{\gamma_{x_-},\gamma_{x_+}\}\)，在充分远的两端可写
+	\[
+		u(s,t)=\exp_{x_\pm(t)}\xi_\pm(s,t).
+	\]
+	对任意非负整数 \(k\)，存在 \(C_k,S_k>0\)，使
+	\begin{equation}\label{g4:eq:2502:exponential-decay}
+		\sum_{a+b\le k}\sup_{t\in S^1}
+							|\partial_s^a\nabla_t^b\xi_\pm(s,t)|
+		\le C_ke^{-\delta|s|}\qquad(\pm s\ge S_k).
+	\end{equation}
+	这里沿固定丛 \(x_\pm^*\mathrm{T}M\) 采用任一光滑联络；更换联络只改变常数。
+\end{theorem}
+\begin{proof}
+	令 \(v=\partial_su\)。对 Floer 方程作轴向微分，无挠性给出
+	\begin{equation}\label{g4:eq:2502:axis-linearization}
+		\nabla_s v+J_t(u)\bigl(\nabla_t v-\nabla_vX_{H_t}\bigr)
+							+(\nabla_vJ_t)(u)\bigl(\partial_tu-X_{H_t}(u)\bigr)=0.
+	\end{equation}
+	在端部的平移圆柱带上，前一定理证明中已取得 \(u\) 的各阶统一界。因此该线性方程的系数及其各阶导数统一有界。
+
+	反复应用\cref{g4:lem:2202:continuous-principal-estimate}，并在嵌套小圆盘中求导，可得每个 \(m\ge1\) 的统一估计
+	\[
+		\|v\|_{W^{m,2}([s-1,s+1]\times S^1)}
+		\le C_m\|v\|_{L^2([s-2,s+2]\times S^1)}.
+	\]
+	第一步将零阶系数项放在右侧，直接得到 \(W^{1,2}\) 控制；下一步对方程求导，新增项只含已有导数乘以有界系数，故归纳成立。覆盖圆周只需固定数目的坐标盘。取 \(m>k+1\)，二维 Sobolev 嵌入遂给出同一形式的 \(C^k\) 内估计。由\eqref{g4:eq:2502:tail-decay}，正端右侧至多为 \(C e^{-\delta s}\)，负端同理。因此 \(v\) 及其所有导数具有所需指数衰减。
+
+	正端指数坐标中 \(\partial_s\xi_+\) 是 \(v\) 乘以光滑有界矩阵；该矩阵各阶导数也一致有界，所以
+	\(\|\partial_s\xi_+(s,\cdot)\|_{C^j}\le C_je^{-\delta s}\)。已知 \(\xi_+(s,\cdot)\to0\) 于各阶范数，故沿轴向积分可得
+	\[
+		\|\xi_+(s,\cdot)\|_{C^j}
+		\le\int_s^{+\infty}\|\partial_\sigma\xi_+(\sigma,\cdot)\|_{C^j}\,\mathrm d\sigma
+		\le C_j\delta^{-1}e^{-\delta s}.
+	\]
+	含轴向导数的混合导数直接由 \(v\) 的估计控制。负端向 \(-\infty\) 积分，得到同样结论。
+\end{proof}
+
+定理允许任取严格小于两端谱隙的速率；常数依赖该速率及具体轨线。后续把多条轨线拼接时，截断位置越远，这里的误差及其导数便越小。
 
 \subsection{平移和加权范数}
 \label{g4:subsec:2502:05}
-待撰写
+选择光滑函数 \(\beta:\mathbb R\to[0,\infty)\)，使 \(\beta(s)=|s|\) 当 \(|s|\ge1\)。在两端有固定平凡化的圆柱向量丛上，取一个在端部与这些平凡化相容的联络。对整数 \(k\ge0\)、\(1<p<\infty\) 和实数 \(\delta\)，定义
+\begin{equation}\label{g4:eq:2502:weighted-norm}
+	W^{k,p}_\delta=\{\xi:e^{\delta\beta}\xi\in W^{k,p}\},
+	\qquad
+	\|\xi\|_{W^{k,p}_\delta}=\|e^{\delta\beta}\xi\|_{W^{k,p}}.
+\end{equation}
+称它为指数带权 Sobolev 空间。两个这样的 \(\beta\) 只在紧区间内不同，因此所得范数等价。对于给定极限轨道的映射，先在两端写成 \(\exp_{x_\pm}\xi_\pm\)，再要求这些端部截面满足相应加权条件；紧的中段采用通常的 Sobolev 范数。
+
+\ProseParagraphBreak
+若 \(0<\delta<\min\{\gamma_{x_-},\gamma_{x_+}\}\)，可再选
+\(\delta<\delta'<\min\{\gamma_{x_-},\gamma_{x_+}\}\)。\cref{g4:thm:2502:exponential-decay}以速率 \(\delta'\) 给出
+\[
+	e^{\delta|s|}|\nabla^j\xi_\pm(s,t)|
+	\le C_je^{-(\delta'-\delta)|s|}.
+\]
+故有限能量轨线的端部差属于每个 \(W^{k,p}_\delta\)。选择严格较小的权保证右侧可积；只有速率恰为 \(\delta\) 的逐点上界时，还不能直接推出这一结论。
+
+\ProseParagraphBreak
+对 \(a\in\mathbb R\)，定义轴向平移
+\[
+	(\tau_a u)(s,t)=u(s+a,t).
+\]
+方程不显含 \(s\)，故平移保持解、能量和两端轨道。对于平凡丛上的截面，
+\(|\beta(s)-\beta(s+a)|\le |a|+C\)，而 \(\beta\) 的高阶导数有界，乘积求导和换元于是给出
+\begin{equation}\label{g4:eq:2502:translation-weight}
+	\|\tau_a\xi\|_{W^{k,p}_\delta}
+	\le C_{k,\delta}e^{|\delta|\,|a|}\|\xi\|_{W^{k,p}_\delta}.
+\end{equation}
+对有两端平凡化的丛，平移的比较也在这些标架中进行，中段的光滑识别只改变局部常数。
+
+\ProseParagraphBreak
+在光滑解上对 \(a\) 求导，得到平移方向 \(\partial_su\)；\eqref{g4:eq:2502:axis-linearization}说明它属于轨线线性化的核，而指数衰减保证它也属于上述带权空间。若 \(u\) 不是静止圆柱，这个核向量非零。固定阶数的 Sobolev 空间中，平移求导会用到一阶额外导数：从 \(W^{k+1,p}_\delta\) 到 \(W^{k,p}_\delta\) 可求导，导数为轴向微分。后文在光滑解空间上处理平移商时，将保留这一正则性次序。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

@@ -1,35 +1,288 @@
 % !TeX root = ../../Book5.tex
-% 纲要标题：### 18.2 Čech 与导出比较
+% 纲要标题：### 18.2 层上同调的 Čech 计算
 % 纲要位置：几何学计划纲要.md，第 5737 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
 % * 覆盖复形和细化
-% * 双复形的最低谱序列工具
+% * 双复形与谱序列
 % * 无上同调覆盖的比较
-% * 非分离情形交集的注意事项
+% * 非分离概形的 Čech 比较
 % 
 % 纲要内容结束
 
-\section{Čech 与导出比较}
+\section{层上同调的 Čech 计算}
 \label{g5:sec:1802}
 
-待撰写
+在开覆盖的每一块上求出截面以后，还须比较它们在交集上的差；差满足的相容条件又把三重交、四重交依次带入计算。由此得到的覆盖复形很具体，却未必包含全部层上同调。要说明它何时足够，需要同时记录两件事：开集之间如何粘合，以及每个交集内部是否还存在高阶上同调。双复形正好把这两种次数分开。
 
 \subsection{覆盖复形和细化}
 \label{g5:subsec:1802:01}
-待撰写
 
-\subsection{双复形的最低谱序列工具}
+设 \(X\) 为环化空间，\(\mathcal F\) 为 \(\mathcal O_X\) 模层，\(\mathcal U=(U_1,\ldots,U_m)\) 为有限开覆盖。以下构造也适用于拓扑空间上的交换群层。记 \(U_{i_0\cdots i_p}=U_{i_0}\cap\cdots\cap U_{i_p}\)，空交上的截面群取零。
+
+\begin{definition}\label{g5:def:finite-cech-complex}
+	设 \(X\) 为环化空间，\(\mathcal F\) 为模层，\(\mathcal U=(U_1,\ldots,U_m)\) 为有限开覆盖。定义\term[Cechfuxing]{Čech 复形}[Čech complex]\footnote{爱德华·切赫（Eduard Čech，1893--1960），捷克数学家，研究射影微分几何与拓扑。其以开覆盖组织同调信息的工作，是这一构造名称的来源。}
+	\[
+		\check C^p(\mathcal U,\mathcal F)
+		=\prod_{i_0<\cdots<i_p}\Gamma(U_{i_0\cdots i_p},\mathcal F),
+		\qquad p\ge0,
+	\]
+	以及微分
+	\[
+		(\delta c)_{i_0\cdots i_{p+1}}
+		=\sum_{a=0}^{p+1}(-1)^a
+		c_{i_0\cdots\widehat{i_a}\cdots i_{p+1}}|_{U_{i_0\cdots i_{p+1}}}.
+	\]
+	其上同调记作 \(\check H^p(\mathcal U,\mathcal F)\)，称为相对于该覆盖的\term[Cechshangtongdiao]{Čech 上同调}[Čech cohomology]。
+\end{definition}
+\symidx{\(\check C^\bullet(\mathcal U,\mathcal F)\)：有限开覆盖的 Čech 复形}
+
+每一项先删去两个不同指标时，按两种先后次序得到同一限制，而符号相反，所以 \(\delta^2=0\)。零次余循环是一族在两两交上相等的截面，层公理给出
+\[
+	\check H^0(\mathcal U,\mathcal F)=\Gamma(X,\mathcal F).
+\]
+计算时把 \(c_{i_0\cdots i_p}\) 延拓到任意有序指标组：有重复指标则为零，交换两个指标则变号。这使上面的微分公式不必另分指标次序。
+
+\begin{proposition}\label{g5:prop:cech-refinement}
+	设 \(\mathcal U\)、\(\mathcal V=(V_1,\ldots,V_l)\) 为环化空间 \(X\) 的有限开覆盖，\(\mathcal F\) 为模层。若函数 \(r:\{1,\ldots,l\}\to\{1,\ldots,m\}\) 满足 \(V_j\subseteq U_{r(j)}\)，则限制公式
+	\[
+		(r^*c)_{j_0\cdots j_p}
+		=c_{r(j_0)\cdots r(j_p)}|_{V_{j_0\cdots j_p}}
+	\]
+	给出复形同态。它在上同调上只依赖覆盖的细化关系，不依赖 \(r\) 的选择；复合细化所给映射等于相应映射的复合。
+\end{proposition}
+\begin{proof}
+	限制与交替求和交换，故公式与 \(\delta\) 相容。设 \(s\) 为另一细化函数。对 \(p\ge1\)，令
+	\[
+		(Hc)_{j_0\cdots j_{p-1}}
+		=\sum_{a=0}^{p-1}(-1)^a
+		c_{r(j_0)\cdots r(j_a)s(j_a)\cdots s(j_{p-1})}
+		|_{V_{j_0\cdots j_{p-1}}},
+	\]
+	并令 \(H\) 在零次为零。所有限制都有定义，因为每个出现的 \(U_{r(j)}\)、\(U_{s(j)}\) 都包含相应的 \(V_j\)。展开 \(\delta H+H\delta\) 后，删去一个不处于两种选择交界的指标时，两项成对抵消；交界处留下首尾两项。因此
+	\[
+		\delta H+H\delta=s^*-r^*.
+	\]
+	例如在零次，剩下的正是 \(c_{s(j)}-c_{r(j)}\)。故两个映射链同伦，在上同调上相同。复合细化的公式则直接是复合限制。
+\end{proof}
+
+两个有限开覆盖有共同的有限细化 \((U_i\cap V_j)_{i,j}\)。因而可以继续对有限覆盖取直极限；本章的具体计算使用固定覆盖，并会证明它何时已经给出导出上同调。对固定覆盖，层的短正合列未必成为截面复形的短正合列，因为在交集上取截面未必保持满射。因此不能未经检验就给 \(\check H^p(\mathcal U,-)\) 配上通常的长正合列。定义与这一限制可对照\cite[第III章第4节，第218--221页；习题4.4，第223页]{Hartshorne1977}。
+
+\subsection{双复形与谱序列}
 \label{g5:subsec:1802:02}
-待撰写
+
+取消解以后，每个交集都产生一个纵向复形，而交集之间的限制形成横向复形。先做哪一方向的上同调，常会使不同的信息显露出来。下面给出所需的代数工具，包括“收敛”在这里的确切含义。
+
+\begin{lemma}\label{g5:lem:first-quadrant-double-complex}
+	设 \(K^{p,q}\) 为交换群或同一环上的模，\(p,q\ge0\)，具有交换的微分
+	\[
+		\mathrm d_h:K^{p,q}\to K^{p+1,q},\qquad
+		\mathrm d_v:K^{p,q}\to K^{p,q+1},\qquad
+		\mathrm d_h^2=\mathrm d_v^2=0,\quad
+		\mathrm d_h\mathrm d_v=\mathrm d_v\mathrm d_h.
+	\]
+	这是第八章双复形的上链版本，且两个次数都非负，称为位于第一象限。定义其总复形
+	\[
+		C^n=\operatorname{Tot}^nK=\bigoplus_{p+q=n}K^{p,q},
+		\qquad \mathrm D|_{K^{p,q}}=\mathrm d_h+(-1)^p\mathrm d_v.
+	\]
+	则有自然的\term[puxulie]{谱序列}[spectral sequence]
+	\[
+		E_1^{p,q}=H^q(K^{p,\bullet},\mathrm d_v),\qquad
+		E_2^{p,q}=H_h^p(H_v^q(K)),\qquad
+		\mathrm d_r:E_r^{p,q}\to E_r^{p+r,q-r+1},
+	\]
+	满足 \(E_{r+1}=H(E_r,\mathrm d_r)\)。对每个 \(n\)，\(H^n(C)\) 有有限递减滤过
+	\[
+		H^n(C)=F^0H^n\supseteq\cdots\supseteq F^{n+1}H^n=0,
+		\qquad F^pH^n/F^{p+1}H^n\cong E_\infty^{p,n-p},
+	\]
+	其中每一项 \(E_r^{p,q}\) 在充分大的 \(r\) 后稳定。这就是记号
+	\(E_2^{p,q}\Longrightarrow H^{p+q}(C)\) 在本节中的含义。交换两个方向也得到同样收敛于总上同调的谱序列。
+\end{lemma}
+\begin{proof}
+	总微分中的符号使两个混合项抵消，所以 \(\mathrm D^2=0\)。按横次数滤过，令
+	\[
+		F^pC^n=\bigoplus_{i\ge p}K^{i,n-i}.
+	\]
+	约定 \(p\le0\) 时 \(F^pC^n=C^n\)，而 \(p>n\) 时为零。\(\mathrm D\) 保持这个滤过。相邻滤过的商只看见纵向微分，故
+	\(E_0^{p,q}=K^{p,q}\)、\(\mathrm d_0=(-1)^p\mathrm d_v\)；取上同调便得到所述 \(E_1\)，它的下一微分由 \(\mathrm d_h\) 诱导。
+
+	为构造其余各页，并核实没有无限过程造成的歧义，对 \(r\ge0\) 置
+	\[
+		Z_r^{p,n}=F^pC^n\cap\mathrm D^{-1}(F^{p+r}C^{n+1}).
+	\]
+	特别地 \(Z_0^{p,n}=F^pC^n\)。对 \(r\ge1\)、\(n=p+q\)，定义
+	\[
+		E_r^{p,q}=
+		\frac{Z_r^{p,n}}
+		{Z_{r-1}^{p+1,n}+\mathrm D Z_{r-1}^{p-r+1,n-1}}.
+	\]
+	分母包含于分子。取代表元 \(z\)，以 \(\mathrm Dz\) 定义 \(\mathrm d_r[z]\)。它属于 \(Z_r^{p+r,n+1}\)。改变代表元的第一类项在微分后成为目标的边界，第二类项则被 \(\mathrm D^2=0\) 消去，因此该定义良好，且 \(\mathrm d_r^2=0\)。在 \(r=1\) 时，这一商正是前述纵向上同调。
+
+	再检验下一页。如果 \(\mathrm d_r[z]=0\)，可写
+	\[
+		\mathrm Dz=u+\mathrm Dv,
+		\qquad u\in Z_{r-1}^{p+r+1,n+1},\quad
+		v\in Z_{r-1}^{p+1,n}.
+	\]
+	于是 \(z-v\in Z_{r+1}^{p,n}\)，且代表同一 \(E_r\) 类。这说明 \(Z_{r+1}^{p,n}\) 满射到 \(\ker\mathrm d_r/\operatorname{im}\mathrm d_r\)。其核恰为
+	\[
+		Z_r^{p+1,n}+\mathrm D Z_r^{p-r,n-1}.
+	\]
+	确实，若该类是一个 \(\mathrm d_r\) 边界，则可写 \(z=\mathrm Dw+u+\mathrm Dv\)，其中 \(w\in Z_r^{p-r,n-1}\)，而 \(u,v\) 属于上一页分母中的两处。此时 \(v\in Z_r^{p-r,n-1}\)，且由 \(\mathrm Du=\mathrm Dz\in F^{p+r+1}\) 得 \(u\in Z_r^{p+1,n}\)。反向包含由定义立即成立。所得商正是 \(E_{r+1}^{p,q}\)。
+
+	最后固定 \(p,n\)。当 \(r\) 足够大时，分子为 \(F^pC^n\cap\ker\mathrm D\)，而分母稳定为
+	\[
+		(F^{p+1}C^n\cap\ker\mathrm D)
+		+(F^pC^n\cap\operatorname{im}\mathrm D).
+	\]
+	因此稳定商就是总上同调按
+	\(F^pH^n=\operatorname{im}(H^n(F^pC)\to H^n(C))\)
+	所得的相邻商。每个总次数只有有限个位置，滤过穷尽且终止，这证明收敛。所有构造均由核、像和商给出，故对保持双次数的复形同态自然。交换横纵方向时，用 \(K^{p,q}\) 上的符号 \((-1)^{pq}\) 识别两种总复形，再重复此构造即可。
+\end{proof}
+
+这个证明同时说明如何阅读高页微分：一个纵向上同调类若能补上相邻位置的修正，使总微分连续若干步消失，下一处尚未消去的分量就是 \(\mathrm d_r\)。若第二页只剩一行或一列，则所有后续微分都为零，而且每个总次数只有一个可能的滤过商，从而直接得到总上同调。
+
+\begin{corollary}\label{g5:cor:first-quadrant-five-term}
+	对上一引理的第一象限谱序列，存在自然正合列
+	\[
+		0\longrightarrow E_2^{1,0}\longrightarrow H^1(\operatorname{Tot}K)
+		\longrightarrow E_2^{0,1}\xrightarrow{\mathrm d_2}
+		E_2^{2,0}\longrightarrow H^2(\operatorname{Tot}K).
+	\]
+\end{corollary}
+\begin{proof}
+	第一象限条件给出 \(E_\infty^{1,0}=E_2^{1,0}\)，以及
+	\[
+		E_\infty^{0,1}=\ker(\mathrm d_2:E_2^{0,1}\to E_2^{2,0}),
+		\qquad E_\infty^{2,0}=E_2^{2,0}/\operatorname{im}\mathrm d_2.
+	\]
+	因为再高阶的入射或出射会离开第一象限。\(H^1\) 的两步滤过把前两个稳定项连成短正合列；\(E_\infty^{2,0}=F^2H^2\) 又自然嵌入 \(H^2\)。把这些映射连接起来，就是所述正合列。
+\end{proof}
 
 \subsection{无上同调覆盖的比较}
 \label{g5:subsec:1802:03}
-待撰写
 
-\subsection{非分离情形交集的注意事项}
+\begin{lemma}\label{g5:lem:flasque-cech-exact}
+	设 \(X\) 为环化空间，\(\mathcal U=(U_1,\ldots,U_m)\) 为有限开覆盖，\(\mathcal F\) 为模层。令 \(j_I:U_I\hookrightarrow X\)，则增广层复形
+	\[
+		0\longrightarrow\mathcal F\longrightarrow
+		\mathcal C^0\longrightarrow\cdots\longrightarrow\mathcal C^{m-1}
+		\longrightarrow0,
+		\qquad\mathcal C^p=\prod_{|I|=p+1}j_{I*}(\mathcal F|_{U_I})
+	\]
+	正合。若 \(\mathcal F\) 松弛，则增广截面复形
+	\(0\to\Gamma(X,\mathcal F)\to\check C^\bullet(\mathcal U,\mathcal F)\)
+	也正合。特别地，后一结论适用于内射模层。
+\end{lemma}
+\begin{proof}
+	固定 \(x\in U_i\)，并在 \(U_i\) 内取它的邻域 \(W\)。对该邻域上的交替族，令
+	\[
+		(hc)_{i_0\cdots i_{p-1}}=c_{i,i_0\cdots i_{p-1}}.
+	\]
+	因为 \(W\subseteq U_i\)，插入 \(i\) 没有改变截面所在的开集。直接展开得
+	\[
+		(\delta h c)_{i_0\cdots i_p}
+		=\sum_{a=0}^p(-1)^a c_{i,i_0\cdots\widehat{i_a}\cdots i_p},
+	\]
+	而 \((h\delta c)_{i_0\cdots i_p}\) 是 \(c_{i_0\cdots i_p}\) 减去右侧的和。零次到增广项也用同一公式。因此 \(\delta h+h\delta=1\)，各茎上的增广复形可收缩，层复形正合。
+
+	若 \(\mathcal F\) 松弛，其开限制、沿开浸入的直接像以及有限积都松弛：这些断言逐一化为开集截面的限制满射。因此各 \(\mathcal C^p\) 为松弛层。由\cref{g5:thm:flasque-acyclic,g5:thm:acyclic-resolution-computes}，此消解的截面上同调等于 \(H^p(X,\mathcal F)\)，后者在正次数为零。零次由层的粘合公理得到。由\cref{g5:prop:injective-flasque}，内射层松弛，故也适用。
+\end{proof}
+
+这里先在茎上插入指标，使层复形正合，再使用已经建立的松弛层无上同调；没有把某张图本身的上同调预先设为零。相应构造可见\cite[第III章第4节，引理4.2及命题4.3，第220--221页]{Hartshorne1977}。
+
+\begin{theorem}\label{g5:thm:cech-derived-spectral-sequence}
+	设 \(X\) 为环化空间，\(\mathcal F\) 为模层，\(\mathcal U=(U_1,\ldots,U_m)\) 为有限开覆盖。存在自然收敛谱序列
+	\[
+		E_1^{p,q}=\prod_{i_0<\cdots<i_p}H^q(U_{i_0\cdots i_p},\mathcal F)
+		\Longrightarrow H^{p+q}(X,\mathcal F),
+	\]
+	其第一微分为限制映射的交替和。特别地，\(E_2^{p,0}=\check H^p(\mathcal U,\mathcal F)\)，并有自然比较映射
+	\[
+		\check H^n(\mathcal U,\mathcal F)\longrightarrow H^n(X,\mathcal F).
+	\]
+	比较映射与层同态及覆盖细化相容；到 \(E_1^{0,n}\) 的边缘映射就是各图上的限制映射。
+\end{theorem}
+\begin{proof}
+	取内射消解 \(0\to\mathcal F\to\mathcal I^\bullet\)，并令
+	\[
+		K^{p,q}=\check C^p(\mathcal U,\mathcal I^q),
+		\qquad \mathrm d_h=\delta,\quad \mathrm d_v=\mathrm d_{\mathcal I}.
+	\]
+	限制与层同态交换，所以这是前一引理意义下的双复形。按纵向先取上同调时，\cref{g5:prop:injective-open-restriction}说明 \(\mathcal I^\bullet|_{U_I}\) 仍为内射消解；有限积正合，故得到所述 \(E_1\)。
+
+	另一方面，每个横向增广行由\cref{g5:lem:flasque-cech-exact}正合。先做横向上同调，只剩横次数零的复形 \(\Gamma(X,\mathcal I^\bullet)\)。另一滤过的收敛因而给出
+	\[
+		H^n(\operatorname{Tot}K)\cong H^n(\Gamma(X,\mathcal I^\bullet))
+		=H^n(X,\mathcal F).
+	\]
+	这个同构由增广复形同态 \(\Gamma(X,\mathcal I^\bullet)\to\operatorname{Tot}K\) 诱导。将 \(\mathcal F\hookrightarrow\mathcal I^0\) 用于每个交集，又得到 \(\check C^\bullet(\mathcal U,\mathcal F)\to\operatorname{Tot}K\)，从而构造出比较映射。
+
+	不同消解之间的比较同态及其链同伦可以限制到各交集，由\cref{g5:thm:injective-resolution-comparison}知结果与消解选择无关。细化在每一纵次数使用\cref{g5:prop:cech-refinement}的公式；其中的同伦与纵向微分交换，总微分的符号使纵向混合项抵消。因此比较映射也与细化相容。投影到横次数零的列正是把整体消解截面限制到各 \(U_i\)，这说明边缘映射的限制含义。
+\end{proof}
+
+\begin{corollary}\label{g5:thm:acyclic-cover-comparison}
+	设 \(X\) 为环化空间，\(\mathcal F\) 为模层，\(\mathcal U\) 为有限开覆盖。若每个非空有限交 \(U_I\) 都满足
+	\[
+		H^q(U_I,\mathcal F|_{U_I})=0\qquad(q>0),
+	\]
+	则比较映射给出自然同构
+	\(\check H^n(\mathcal U,\mathcal F)\cong H^n(X,\mathcal F)\)。特别地，若覆盖有 \(m\) 个开集，则 \(H^n(X,\mathcal F)=0\) 对 \(n\ge m\) 成立。
+\end{corollary}
+\begin{proof}
+	覆盖谱序列的第一页面只有 \(q=0\) 行可能非零，第二页是该行的 Čech 上同调。其余微分全部为零，而且每个总次数只有一个滤过商，故比较映射为同构。覆盖复形在次数 \(m-1\) 后为零，给出最后结论。
+\end{proof}
+
+\begin{corollary}\label{g5:cor:two-open-mayer-vietoris}
+	设环化空间 \(X=U\cup V\)，\(\mathcal F\) 为模层，则有自然长正合列
+	\[
+		\cdots\longrightarrow H^n(X,\mathcal F)
+		\longrightarrow H^n(U,\mathcal F)\oplus H^n(V,\mathcal F)
+		\longrightarrow H^n(U\cap V,\mathcal F)
+		\longrightarrow H^{n+1}(X,\mathcal F)\longrightarrow\cdots .
+	\]
+	中间的映射为两次限制之差。
+\end{corollary}
+\begin{proof}
+	对内射消解的每一项，松弛性使
+	\[
+		0\to\Gamma(X,\mathcal I^q)\to
+		\Gamma(U,\mathcal I^q)\oplus\Gamma(V,\mathcal I^q)
+		\to\Gamma(U\cap V,\mathcal I^q)\to0
+	\]
+	正合：最后的截面可以从交延拓到 \(U\)。这给出复形的短正合列。取上同调长正合列，并用内射开限制计算各开集的上同调，便得结论。
+\end{proof}
+
+\subsection{非分离概形的 Čech 比较}
 \label{g5:subsec:1802:04}
-待撰写
+
+覆盖比较要求所有非空有限交都无上同调，而不仅是各个 \(U_i\)。若概形在仿射基底上分离，\cref{g5:thm:separated-affine-cover}保证两张仿射开图的交仍仿射；反复取交即可处理有限交。下一节将证明任意仿射概形上的拟凝聚层无高阶上同调，从而把这一几何条件变成可直接使用的计算方法。非分离时，交集是否仿射需要实际检验。
+
+\begin{example}\label{g5:exm:doubled-origin-plane-cover}
+	设 \(k\) 为域，\(A=k[x,y]\)，\(W=\operatorname{Spec}A\setminus\{(x,y)\}\)。取两个平面 \(X_1,X_2\cong\operatorname{Spec}A\)，沿各自的 \(W\) 用恒等映射粘合，得到具有两个原点的平面 \(X\)。它有两张仿射开图，但交 \(X_1\cap X_2=W\) 不是仿射。
+\end{example}
+\begin{proof}
+	由 \(W=D(x)\cup D(y)\) 及层的粘合，有
+	\[
+		\Gamma(W,\mathcal O_W)=A_x\cap A_y=A
+	\]
+	其中交取在 \(k(x,y)\) 中。最后等式可由唯一分解看出：同时只有 \(x\) 的幂分母、又只有 \(y\) 的幂分母的分式，约分后不能有非常数分母。若 \(W\) 仿射，其到整体截面谱 \(\operatorname{Spec}\Gamma(W,\mathcal O_W)\) 的典范态射应为同构；这里该态射就是遗漏原点的开浸入 \(W\hookrightarrow\operatorname{Spec}A\)，矛盾。由分离性的仿射交判据，\(X\) 不分离。
+
+	相对于两张平面的 Čech 复形却非常短：
+	\[
+		A\oplus A\xrightarrow{(a,b)\mapsto b-a}A.
+	\]
+	其正次数上同调全为零。因此这份复形本身没有看见交集内部可能存在的障碍。\cref{g5:exm:doubled-origin-plane-cohomology}将在仿射消失证明之后算出
+	\[
+		H^2(X,\mathcal O_X)\cong
+		\bigoplus_{a,b\ge1}k\,x^{-a}y^{-b}\ne0,
+	\]
+	从而得到同一有限仿射覆盖的 Čech 上同调与导出上同调不一致的具体反例。
+\end{proof}
+
+较简单的双原点直线不能说明这个问题：它的交是 \(\mathbb G_m=\operatorname{Spec}k[t,t^{-1}]\)，仍然仿射，所以其仿射覆盖反而可以用于拟凝聚层的 Čech 计算。非分离性提示可能失效的位置，真正进入比较定理的条件则是各个交集上的无上同调。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

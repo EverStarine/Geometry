@@ -1,7 +1,7 @@
 % !TeX root = ../../Book5.tex
 % 纲要标题：### 17.3 线性系与射影态射
 % 纲要位置：几何学计划纲要.md，第 5708 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
@@ -16,25 +16,272 @@
 \section{线性系与射影态射}
 \label{g5:sec:1703}
 
-待撰写
+可逆层把各张图中的局部方程组织在一起，而一组整体截面能把这些方程变成射影坐标。需要依次解决三个问题：坐标是否在每一点都有定义，是否区分不同的点，以及是否保留点附近的一阶结构。前一个问题由基概形记录，后两个问题共同决定何时得到闭浸入。充足性则允许先取线丛的张量幂，再寻找这样的坐标；它不保证原来的截面已经足够。
 
 \subsection{基点和固定部分}
 \label{g5:subsec:1703:01}
-待撰写
+
+\begin{definition}\label{g5:def:linear-system-base-scheme}
+	设 \(k\) 为域，\(X\) 为 \(k\) 概形，\(L\) 为 \(X\) 上的可逆层，\(V\subseteq H^0(X,L)\) 为非零有限维 \(k\) 子空间。数据 \((L,V)\) 称为一个\term[xianxingxi]{线性系}[linear system]，其维数为 \(\dim_kV-1\)。当 \(V=H^0(X,L)\) 时称为\term[wanquanxianxingxi]{完全线性系}[complete linear system]。评价同态及其扭转为
+	\[
+		\operatorname{ev}:V\otimes_k\mathcal O_X\longrightarrow L,
+		\qquad V\otimes_kL^{-1}\longrightarrow\mathcal O_X.
+	\]
+	后一同态的像记为 \(\mathfrak b(V)\)，它定义的闭子概形
+	\[
+		\operatorname{Bs}(V)=V\bigl(\mathfrak b(V)\bigr)
+	\]
+	称为线性系的\term[jigaixing]{基概形}[base scheme]，其底空间中的点称为\term[jidian]{基点}[base point]。若基概形为空，称线性系\term[wujidian]{无基点}[base-point-free]。
+\end{definition}
+\symidx{\(\mathfrak b(V)\)：线性系的基理想层}
+\symidx{\(\operatorname{Bs}(V)\)：线性系的基概形}
+
+在使 \(L\) 平凡的仿射图上，选择 \(V\) 的基 \(s_0,\ldots,s_r\)，写 \(s_i=f_i e\)。基理想就是 \((f_0,\ldots,f_r)\)。改变线丛的基会同乘一个单位，改变 \(V\) 的基会作可逆线性变换，因而都不改变这个理想。各图中的理想由此粘成有限型拟凝聚理想层。点 \(x\) 为基点，当且仅当全部 \(s_i(x)\) 在一维剩余域空间 \(L\otimes\kappa(x)\) 中为零；无基点等价于评价同态满射。
+
+\ProseParagraphBreak
+
+基概形保留消失的厚度。例如在 \(\mathbb A^2_k\) 上取平凡线丛及 \(V=\langle x^2,xy,y^2\rangle\)，基概形由 \((x,y)^2\) 定义，而不仅是约化原点。另一方面，\(V=\langle x,y\rangle\) 的基概形是约化原点，但两截面没有共同的余维一零点分量。这是基点与固定除子必须分开的最简单情形。
+
+\ProseParagraphBreak
+
+按照第十四章的商约定，\(\mathbb P(V)=\operatorname{Proj}\operatorname{Sym}V\) 参数化 \(V\) 的一维商。因此线性系中非零截面的方向由 \(\mathbb P(V^\vee)\) 参数化：一个一维子空间 \(k s\subset V\) 对偶后给出 \(V^\vee\) 的一维商。\(\mathbb P(V^\vee)\) 是截面的参数空间，而下面截面定义的态射以 \(\mathbb P(V)\) 为靶。
+
+\ProseParagraphBreak
+
+若 \(X\) 整，每个非零截面给出有效 Cartier 除子，见\cref{g5:prop:section-effective-divisor}。此时可以谈这些除子的共同部分。若 \(X\) 非约化或可约，非零截面的局部系数可能是零因子，其零概形未必是有效 Cartier 除子，故一般定义仍应使用上面的基理想。在固有整概形且 \(k\) 代数闭时，同一零 Cartier 除子的两个非零截面只差一个 \(k^\times\) 倍数。确实，其比是整体可逆函数；任一整体函数给出 \(X\to\mathbb A^1_k\subset\mathbb P^1_k\)，由固有性，其在 \(\mathbb P^1_k\) 中的像闭，又因 \(X\) 整而不可约。该像避开无穷远，故只能是一个闭点；因 \(X\) 约化，函数本身等于这个点的常数值。这解释了经典线性系与有效除子族的对应，参见\cite[第II章第7节，命题7.7及随后定义，第157页]{Hartshorne1977}。
+
+\begin{proposition}\label{g5:prop:fixed-divisor-linear-system}
+	设 \(X\) 为 Noether 正规整 \(k\) 概形，\((L,V)\) 如上。对每个素除子 \(E\)，在其泛点的 DVR 中用 \(L\) 的局部基计算非零截面的消失阶，令
+	\[
+		m_E=\min_{0\ne s\in V}\operatorname{ord}_E(s),
+		\qquad F=\sum_E m_E E.
+	\]
+	则 \(F\) 为有效 Weil 除子，称为线性系的\term[gudingbufen]{固定部分}[fixed part]。若 \(F\) 还是 Cartier 除子，则 \(V\) 唯一来自 \(L(-F)\) 的截面子空间 \(V'\)，并有
+	\[
+		\mathfrak b(V)=\mathcal O_X(-F)\,\mathfrak b(V').
+	\]
+	剩余线性系 \((L(-F),V')\) 没有固定的素除子分量，但仍可能有余维至少二的基点。
+\end{proposition}
+\begin{proof}
+	取 \(V\) 的基 \(s_0,\ldots,s_r\)。赋值的三角不等式给出
+	\(m_E=\min_i\operatorname{ord}_E(s_i)\)；非零常数的赋值为零。各阶非负，且 \(m_E>0\) 的素除子都出现在任一个固定非零 \(s_i\) 的零除子中，所以只有有限多个，\(F\) 良定义。
+
+	若 \(F\) Cartier，局部写它的方程为 \(g\)，写 \(s_i=f_i e\)。在该图的每个高度一素理想处，\(f_i/g\) 的赋值非负。由正规环的高度一交表示（\cref{g5:thm:normal-domain-height-one-intersection}），\(f_i/g\) 为该图上的正则函数。因此每个 \(s_i\) 唯一写为 \(L(-F)\hookrightarrow L\) 下的一个截面像；唯一性使这些局部截面粘合。局部等式 \((f_i)=g(f_i/g)\) 给出基理想公式，而除去每个 \(m_E\) 后，至少一个截面在 \(E\) 上的剩余阶为零。
+\end{proof}
+
+正规性并不保证 \(F\) Cartier。一般 Weil 除子对应的是秩一反射层，不能未经检验就把“减去固定部分”仍看作线丛的线性系。正则曲线上，每个有效 Weil 除子 Cartier，且不存在余维二的基点；除去 \(F\) 后，在每个闭点的 DVR 中至少一个剩余截面为单位，所以剩余线性系无基点。高维情形中，\(\mathbb A^2\) 上的 \(\langle x,y\rangle\) 已说明后一结论失效。
 
 \subsection{无基点截面给出的映射}
 \label{g5:subsec:1703:02}
-待撰写
+
+\begin{theorem}\label{g5:thm:linear-system-morphism}
+	设 \(X\) 为 \(k\) 概形，\(L\) 为线丛，\(V\subseteq H^0(X,L)\) 为非零有限维子空间。令 \(U=X\setminus\operatorname{Bs}(V)\)。评价满射在 \(U\) 上唯一确定一个态射
+	\[
+		\varphi_V:U\longrightarrow\mathbb P(V),
+		\qquad \varphi_V^*\mathcal O_{\mathbb P(V)}(1)\cong L|_U,
+	\]
+	并在此同构下把普遍商恢复为评价同态。特别地，若 \(V\) 无基点，该态射定义在整个 \(X\) 上。反过来，给定 \(X\to\mathbb P(V)\)，拉回普遍商就得到线丛及由 \(V\) 参数化的一组生成截面；其参数映射 \(V\to H^0(X,L)\) 允许有核。
+\end{theorem}
+\begin{proof}
+	\cref{g5:thm:projective-bundle-quotients}应用于 \(V\otimes_k\mathcal O_U\twoheadrightarrow L|_U\)，便给出存在性、唯一性及拉回同构。具体地，取基 \(s_0,\ldots,s_r\)，令 \(U_i\) 为 \(s_i\) 不消失的开集。在 \(U_i\) 上，\(s_i\) 是 \(L\) 的基，坐标环同态为
+	\[
+		k[Z_0/Z_i,\ldots,\widehat{Z_i/Z_i},\ldots,Z_r/Z_i]
+		\longrightarrow\Gamma(U_i,\mathcal O_X),
+		\qquad Z_j/Z_i\longmapsto s_j/s_i.
+	\]
+	这些比值在交上按同一公式转换，故各图粘合。所列同构由局部基 \(Z_i\mapsto s_i\) 给出；其与普遍商的相容性写成
+	\[
+		\begin{tikzcd}[column sep=large]
+			V\otimes_k\mathcal O_U \arrow[r,two heads] \arrow[d,equal] &
+			\varphi_V^*\mathcal O(1) \arrow[d,"\simeq"]\\
+			V\otimes_k\mathcal O_U \arrow[r,two heads,"\operatorname{ev}"'] & L|_U.
+		\end{tikzcd}
+	\]
+	反向构造只是拉回这个满射；拉回右正合且线丛仍为线丛，故截面共同生成。
+\end{proof}
+
+这也是\cite[第II章第7节，定理7.1及例7.1.2，第150--151页]{Hartshorne1977}的截面构造。若 \(X\) 整，非零 \(V\) 在泛点不全消失，所以 \(U\) 稠密。态射 \(U\to\mathbb P(V)\) 因而代表从 \(X\) 到 \(\mathbb P(V)\) 的有理映射。基点的存在并不排除这条有理映射在消去共同因子后延拓；它说明原评价同态还不是线丛商。
+
+\ProseParagraphBreak
+
+“到射影空间的态射”与第十四章定义的“射影态射”有不同内容。当 \(X\) 已在 \(k\) 上射影时，\(\varphi_V\) 本身是射影态射：选 \(X\hookrightarrow\mathbb P^N_k\)，则图态射给出闭浸入
+\[
+	X\hookrightarrow X\times_k\mathbb P(V)
+	\hookrightarrow\mathbb P^N_{\mathbb P(V)}.
+\]
+若只知道 \(X\) 在 \(k\) 上固有，同一个图论证只需用于固有投影，便知 \(\varphi_V\) 固有。一般基底上，若 \(E\) 为 \(S\) 上的有限型拟凝聚层，满射 \(f^*E\twoheadrightarrow L\) 给出 \(X\to\mathbb P_S(E)\)；当该态射是闭浸入时，才直接得到由这个商指定的一份射影呈示。
+
+\begin{proposition}\label{g5:prop:linear-system-affine-chart-embedding}
+	设 \(k\) 为域，\(X\) 为 \(k\) 概形，\(L\) 为线丛，\(V\subseteq H^0(X,L)\) 为无基点的有限维子空间，\(s_0,\ldots,s_r\) 为其一组基，\(U_i=X_{s_i}\)。由它给出的 \(\varphi_V:X\to\mathbb P^r_k\) 是闭浸入，当且仅当每个 \(U_i\) 仿射，且上面由 \(Z_j/Z_i\mapsto s_j/s_i\) 给出的环同态满射。
+\end{proposition}
+\begin{proof}
+	\(U_i\) 正是 \(D_+(Z_i)\) 的逆像。闭浸入到仿射概形的逆像仿射，并对应商环，故必要性成立。反之，所给条件说明在靶的每张标准仿射图上都是闭浸入；由\cref{g5:prop:closed-immersion-affine-criterion}，这些局部商环给出整体闭浸入。
+\end{proof}
 
 \subsection{很充足与充足的区别}
 \label{g5:subsec:1703:03}
-待撰写
+
+\begin{definition}\label{g5:def:very-ample-ample}
+	设 \(X\) 为非空固有有限型 \(k\) 概形，\(L\) 为线丛。若存在闭浸入 \(i:X\hookrightarrow\mathbb P^N_k\) 及同构 \(L\cong i^*\mathcal O(1)\)，称 \(L\) 在 \(k\) 上\term[henchongzu]{很充足}[very ample]。在本节的固有有限型范围内，称 \(L\) \term[chongzu]{充足}[ample]，是指存在整数 \(m>0\)，使 \(L^{\otimes m}\) 很充足。
+\end{definition}
+
+这是此范围内充足性的幂次刻画。更一般的 Noether 概形上，常用“每个凝聚层作充分高次扭转后整体生成”定义充足性；在这里的固有有限型 \(k\) 范围内，它与上面的幂次定义等价，见\cite[第II章第7节，定理7.6，第154--155页]{Hartshorne1977}。本节使用上面的幂次表述；第十九章将建立高次扭转的整体生成与消失工具。很充足则保留给定底与给定一次线丛所决定的嵌入，不把换取张量幂隐藏在定义中。
+
+\begin{proposition}\label{g5:prop:very-ample-powers-restriction}
+	设 \(X\) 为非空固有有限型 \(k\) 概形，\(L\) 为线丛。很充足线丛的每个正张量幂仍很充足；很充足性与充足性都保持到非空闭子概形的限制。对任意整数 \(a>0\)，\(L\) 充足当且仅当 \(L^{\otimes a}\) 充足。
+\end{proposition}
+\begin{proof}
+	先在 \(\mathbb P^N_k\) 上考察 \(\mathcal O(d)\)，\(d>0\)。多项式环 \(R=k[X_0,\ldots,X_N]\) 的 \(d\) 次 Veronese 子环由有限个 \(d\) 次单项式在新次数一生成，故是这些单项式所对应的多项式环的分次商。\cref{g5:cor:proj-homogeneous-quotient,g5:thm:proj-veronese}给出闭浸入
+	\[
+		\mathbb P^N_k\cong\operatorname{Proj}R^{(d)}
+		\hookrightarrow\mathbb P^{\binom{N+d}{d}-1}_k,
+	\]
+	其 \(\mathcal O(1)\) 拉回正是 \(\mathcal O(d)\)。于是对 \(L=i^*\mathcal O(1)\)，复合此嵌入使 \(L^{\otimes d}\) 很充足。
+
+	将闭浸入限制到闭子概形仍是闭浸入，所以很充足性保持限制。对充足线丛取一个很充足正幂再限制，得到充足性。若 \(L^{\otimes m}\) 很充足，则 \((L^{\otimes a})^{\otimes m}\) 很充足；反之，\((L^{\otimes a})^{\otimes m}\) 很充足本就说明 \(L\) 充足。
+\end{proof}
+
+很充足等价于存在一个无基点的有限维截面空间，使相应态射为闭浸入。确实，闭浸入的齐次坐标拉回后共同生成 \(L\)；若这些截面线性相关，只须把靶缩到它们所确定的射影线性子空间。反方向由\cref{g5:thm:linear-system-morphism}直接成立。很充足的线丛可以有不定义嵌入的较小子系；充足的线丛甚至可能在一次截面层次有基点，下面的三次曲线将具体展示这一点。
+
+\ProseParagraphBreak
+
+数值判断也有适用范围。\(\mathbb P^1\) 上，\(\mathcal O(d)\) 的充足性只由 \(d>0\) 判定；在乘积曲面上却至少有两个不同的纤维方向。末小节将算出 \(\mathcal O(a,b)\) 的充足性要求 \(a,b\) 都正，单个总和为正不足以替代这些条件。对一般簇，交数及相应的数值判据还需要另外建立；本节不会由某个截面数或某一条曲线上的正次数直接推出充足性。
 
 \subsection{拉回 O(1) 和分离喷射}
 \label{g5:subsec:1703:04}
-待撰写
+
+\(L=\varphi_V^*\mathcal O(1)\) 还解释了线性系如何测量一阶方向。过像点的一次超平面，其方程拉回为在原点消失的截面；这些截面的线性部分是否足够，正是切映射能否保持所有切向量的问题。
+
+\begin{definition}\label{g5:def:linear-system-jets}
+	设 \(k\) 代数闭，\(X\) 为有限型 \(k\) 概形，\(x\) 为闭点，\(L\) 为线丛，\(V\subseteq H^0(X,L)\) 有限维。对整数 \(r\ge0\)，点 \(x\) 的 \(r\) 阶无穷小邻域为由该点理想层的 \((r+1)\) 次幂定义的闭子概形，记为 \(Z_x^{(r)}\)。其局部环为 \(\mathcal O_{X,x}/\mathfrak m_x^{r+1}\)。映射
+	\[
+		j_x^r:V\longrightarrow
+		L_x/\mathfrak m_x^{r+1}L_x
+	\]
+	称为截面的 \(r\) 阶\term[penshe]{喷射}[jet]评价；若它满射，称 \(V\) 在 \(x\) 处分离 \(r\) 阶喷射。
+\end{definition}
+
+零阶满射就是在 \(x\) 无基点。一阶目标的维数为 \(1+\dim_k\mathfrak m_x/\mathfrak m_x^2\)，一般不等于二。在光滑 \(d\) 维点，由\cref{g5:thm:regular-associated-graded}，正则局部环的伴随分次环为 \(k[T_1,\ldots,T_d]\)，从而
+\[
+	\dim_k L_x/\mathfrak m_x^{r+1}L_x=\binom{d+r}{d}.
+\]
+这是把次数不超过 \(r\) 的单项式逐层相加所得的数目。一条非零切向量只选取一阶邻域中的一个长二方向；检验所有这样的方向，可以恢复一阶评价的满性。
+
+\begin{theorem}\label{g5:thm:length-two-embedding-criterion}
+	设 \(k\) 为代数闭域，\(X\) 为非空固有有限型 \(k\) 概形，允许 \(X\) 非约化。设线丛 \(L\) 由有限维子空间 \(V\subseteq H^0(X,L)\) 生成，记相应态射为 \(\varphi:X\to\mathbb P(V)\)。下列条件等价：
+	\begin{equivalences}
+		\item \(\varphi\) 为闭浸入。
+		\item 对每个长度为二的闭子概形 \(Z\subseteq X\)，限制 \(V\to H^0(Z,L|_Z)\) 满射。
+		\item \(V\) 分离任意两个不同闭点，且在每个闭点分离一阶喷射。
+	\end{equivalences}
+	第三条件的二点分离指 \(V\to L(x)\oplus L(y)\) 满射，其中 \(L(x)=L\otimes\kappa(x)\)。一阶条件也等价于 \(\mathrm d\varphi_x:\mathrm T_xX\to\mathrm T_{\varphi(x)}\mathbb P(V)\) 对每个闭点单射。
+\end{theorem}
+\begin{proof}
+	先比较长二条件与第三条件。长二闭子概形由有限个局部 Artin 图不交并而成，因而有限于基域。长度为二的有限 \(k\) 概形若有两个点，其环是 \(k\times k\)；若只有一个点，其环是 \(k[\epsilon]/(\epsilon^2)\)。后一断言来自局部 Artin 环的长度：极大理想是一维 \(k\) 空间，其平方若非零就等于自身，Nakayama 引理会使它为零，矛盾。因此一个支持于 \(x\) 的长二子概形，等价于非零线性泛函
+	\[
+		\mathfrak m_x/\mathfrak m_x^2\longrightarrow k
+	\]
+	所给出的商，泛函的非零倍数确定同一个子概形。
+
+	取 \(s_0\in V\) 在 \(x\) 非零，以它平凡化 \(L\)。把 \(s\in V\) 写成 \(f_s s_0\)，并以 \(s-f_s(x)s_0\) 消去常数项。一阶评价满射，当且仅当这些 \(f_s-f_s(x)\) 的类张成 \(\mathfrak m_x/\mathfrak m_x^2\)。有限维线性代数说明，这又等价于每个非零泛函至少在其中一个类上非零，恰好是对每个支持于 \(x\) 的长二子概形限制满射。两个点的情形则正是二点分离。由坐标比值 \(s/s_0\) 的公式，张成条件也是射影空间余切空间到 \(\mathfrak m_x/\mathfrak m_x^2\) 满射，即切映射单射。这证明第二、三条件及最后一句的等价。
+
+	若 \(\varphi\) 为闭浸入，它在闭点上单射。不同射影点的评价商核不同，所以存在一个线性坐标组合在其中一点消失而在另一点不消失；结合无基点性可得二点评价满射。闭浸入又给出局部环的满射，因而给出余切空间的满射。于是第三条件成立。
+
+	反过来假定第三条件。\(\varphi\) 固有，理由是 \(X/k\) 固有及靶分离所给的图分解。相对微分层 \(\Omega_{X/\mathbb P(V)}\) 是凝聚层。对任一闭点 \(x\)，\(\kappa(x)=\kappa(\varphi(x))=k\)，\cref{g5:thm:rational-cotangent-space}将绝对微分的纤维识别为余切空间。微分传递正合列与一阶分离给出
+	\[
+		\Omega_{X/\mathbb P(V)}\otimes\kappa(x)=0.
+	\]
+	Nakayama 引理使它在 \(x\) 处的茎为零。若这个凝聚层的支集非空，它是 Noether 概形中的非空闭集，必含闭点，产生矛盾。因此相对微分层处处为零。
+
+	对任意像点 \(y\)，微分与基变换相容说明纤维 \(X_y\) 的相对微分层在 \(\kappa(y)\) 上为零。它是有限型 \(\kappa(y)\) 概形，故有有限仿射开覆盖。由\cref{g5:lem:zero-differentials-finite-field-algebra}，每张仿射图的环都是有限个有限可分域扩张的积。于是每条纤维只有有限个点，且为零维约化概形；这里没有假设源 \(X\) 约化。\(\varphi\) 因而拟有限，再由\cref{g5:thm:proper-quasifinite-finite}成为有限态射。
+
+	最后，在靶的一张标准仿射图 \(\operatorname{Spec}A\) 上写源为 \(\operatorname{Spec}B\)，其中 \(B\) 为有限 \(A\) 模。对每个极大理想 \(\mathfrak m\subset A\)，剩余域为 \(k\)。二点分离保证该闭纤维至多有一个点，而前段已证明纤维约化，故 \(B/\mathfrak mB\) 或为零，或同构于 \(k\)。因此 \(A/\mathfrak m\to B/\mathfrak mB\) 满射。有限 \(A\) 模 \(C=\operatorname{coker}(A\to B)\) 满足 \(C/\mathfrak mC=0\)；逐极大理想使用 Nakayama 引理及局部检测，得到 \(C=0\)。所以 \(A\to B\) 满射，每张靶图上都是闭浸入，结论成立。
+\end{proof}
+
+射影概形上的二点与切向量版本见\cite[第II章第7节，命题7.3及引理7.4，第152--153页]{Hartshorne1977}。上面的证明使用已证的固有拟有限定理，因而只要求源固有，并同时保留非约化情形。若底域不代数闭，本定理可应用于到代数闭包的基变换；原域有理点本身不足以代替这些几何点与切方向。若删去固有性，点与切向量条件并不保证像闭，例如开浸入 \(\mathbb A^1_k\hookrightarrow\mathbb P^1_k\)。
+
+\ProseParagraphBreak
+
+特征 \(p>0\) 时，\(\mathbb P^1_k\) 上 \(\mathcal O(p)\) 的子系 \(\langle s^p,t^p\rangle\) 无基点，给出 \([s:t]\mapsto[s^p:t^p]\)。在代数闭域上它在闭点集合上双射，但在图 \(s\ne0\) 上坐标为 \(u\mapsto u^p\)，切映射为零。对原点的长二邻域 \(k[u]/(u^2)\)，两个截面限制后只张成常数，故不是闭浸入。即使线丛本身很充足，所选子系仍可能漏掉全部一阶方向。
 
 \subsection{典型射影嵌入的计算}
 \label{g5:subsec:1703:05}
-待撰写
+
+\begin{example}\label{g5:exm:linear-system-rational-normal-curve}
+	在任意域 \(k\) 上，取 \(X=\mathbb P^1_k\) 及 \(L=\mathcal O(d)\)。在图 \(s\ne0\) 上令 \(u=t/s\)，截面写成 \(f(u)s^d\)；在另一图令 \(v=s/t\)，写成 \(g(v)t^d\)。交上相容等价于
+	\[
+		g(v)=v^d f(v^{-1}).
+	\]
+	两边都须是多项式，所以当 \(d\ge0\) 时，\(f\) 的次数至多为 \(d\)，这给出一组含 \(d+1\) 个截面的基
+	\[
+		s^d,\ s^{d-1}t,\ \ldots,\ t^d.
+	\]
+	当 \(d<0\) 时没有非零截面。这与\cref{g5:exm:picard-projective-line}的 \(\mathcal O(d)\) 正号约定一致。
+
+	对 \(d\ge1\)，完整截面系无基点，并给出
+	\[
+		\nu_d:\mathbb P^1_k\longrightarrow\mathbb P^d_k,
+		\qquad[s:t]\longmapsto[s^d:s^{d-1}t:\cdots:t^d].
+	\]
+	它的像作为闭子概形由矩阵
+	\[
+		\begin{pmatrix}
+			Z_0&Z_1&\cdots&Z_{d-1}\\
+			Z_1&Z_2&\cdots&Z_d
+		\end{pmatrix}
+	\]
+	的全部二阶子式定义，\(d=1\) 时没有关系。为核对概形结构，记这一闭子概形为 \(C\)。在 \(D_+(Z_0)\) 上置 \(a_i=Z_i/Z_0\)，第一列与其余列的子式给出 \(a_i=a_1^i\)。把全部 \(a_i\) 代为 \(a_1^i\) 后，其余子式也为零，所以该图的环恰为 \(k[a_1]\)，没有额外关系或幂零元。同样，\(D_+(Z_d)\) 的环为 \(k[b]\)，其中 \(b=Z_{d-1}/Z_d\)。这两图覆盖 \(C\)：若一个齐次素理想包含 \(Z_0,Z_d\)，由 \(Z_i^2=Z_{i-1}Z_{i+1}\) 逐次知它包含全部 \(Z_i\)，不属于 Proj。
+
+	在两张图上，\(\nu_d\) 分别给出 \(a_1=u\)、\(b=v\)，交上的关系为 \(uv=1\)。因此 \(\nu_d\) 是 \(\mathbb P^1_k\) 到 \(C\) 的同构，特别是闭浸入；它的 \(\mathcal O(1)\) 拉回为 \(\mathcal O(d)\)。这把第一章的有理正规曲线进一步识别为完整线性系的概形嵌入。对 \(d=0\)，所有截面只给常值映射；对 \(d<0\) 则没有可用截面。所以在 \(\mathbb P^1_k\) 上，\(\mathcal O(d)\) 充足、很充足与 \(d>0\) 三者等价。
+\end{example}
+
+\begin{example}\label{g5:exm:bidegree-ample-boundary}
+	在 \(Q=\mathbb P^1_k\times_k\mathbb P^1_k\) 上记
+	\[
+		\mathcal O_Q(a,b)=p_1^*\mathcal O(a)\otimes p_2^*\mathcal O(b).
+	\]
+	它很充足当且仅当 \(a,b>0\)，也当且仅当它充足。若 \(a,b>0\)，分别作上例的两次嵌入，再作 Segre 映射，得到乘积截面 \(s^{a-i}t^i u^{b-j}v^j\) 给出的闭浸入。此处 Segre 的概形结构也可直接由第一章的坐标恢复式核对：其二阶子式在图 \(Z_{ij}\ne0\) 上给出
+	\[
+		Z_{\alpha\beta}/Z_{ij}=(Z_{\alpha j}/Z_{ij})(Z_{i\beta}/Z_{ij}),
+	\]
+	故该图坐标环就是两组自由仿射坐标的多项式环，按同一比值公式粘合。\(\mathcal O(1)\) 拉回为 \(\mathcal O_Q(a,b)\)。
+
+	反之，若某个正幂很充足，把它限制到 \(\mathbb P^1\times\{q\}\) 和 \(\{p\}\times\mathbb P^1\)，分别得到很充足的 \(\mathcal O(ma)\)、\(\mathcal O(mb)\)。上例迫使 \(a,b>0\)。例如 \(a+b>0\) 仍允许 \((a,b)=(2,-1)\)，并不能保证充足；\(\mathcal O_Q(1,0)\) 虽由截面整体生成，却把第二因子的每条纤维压成一点。这个两方向的数值计算亦见\cite[第II章第7节，例7.6.1--7.6.2，第155--156页]{Hartshorne1977}。
+\end{example}
+
+\begin{example}\label{g5:exm:ample-not-globally-generated-cubic}
+	设 \(k\) 为特征零的代数闭域，取平面三次曲线
+	\[
+		E=V_+(y^2z-x^3+xz^2)\subseteq\mathbb P^2_k,
+		\qquad O=[0:1:0].
+	\]
+	仿射方程 \(v^2=u^3-u\) 的右边在 \(u=0\) 处有一阶零点，不是 \(k(u)\) 中的平方；它因而不可约。齐次式又不被 \(z\) 整除，所以曲线整。偏导检验说明它光滑：有限图中可能的奇点必须满足 \(v=0\)、\(u^3-u=0\)，但在 \(u=0,\pm1\) 处对 \(u\) 的偏导均非零；无穷远只有 \(O\)，该处对 \(z\) 的偏导非零。
+
+	在 \(y\ne0\) 的图上置 \(a=x/y\)、\(b=z/y\)，则
+	\[
+		b(1+ab)=a^3.
+	\]
+	点 \(O\) 的局部环是 DVR，\(a\) 为统一化元，\(1+ab\) 为单位。因此 \(\operatorname{ord}_O(b)=3\)，而
+	\[
+		u=x/z=a/b,\qquad v=y/z=1/b,
+		\qquad \operatorname{ord}_O(u)=-2,\quad
+		\operatorname{ord}_O(v)=-3.
+	\]
+	直线 \(z=0\) 在 \(E\) 上的零除子为 \(3O\)，所以
+	\(\mathcal O_E(3O)\cong\mathcal O_E(1)\)。令 \(L=\mathcal O_E(O)\)，其三次幂很充足，故 \(L\) 充足。
+
+	现在直接计算低次截面。\(E\setminus\{O\}=\operatorname{Spec}k[u,v]/(v^2-u^3+u)\)，任一只允许在 \(O\) 有极点的函数唯一写成
+	\[
+		A(u)+vB(u),\qquad A,B\in k[u].
+	\]
+	非零 \(A\) 的极点阶为 \(2\deg A\)，非零 \(vB\) 的极点阶为 \(3+2\deg B\)。两者奇偶性不同，不能相消；各自最高次项也唯一。因此
+	\[
+		H^0(E,L)=\langle1\rangle,\qquad
+		H^0(E,L^{\otimes2})=\langle1,u\rangle,\qquad
+		H^0(E,L^{\otimes3})=\langle1,u,v\rangle.
+	\]
+	作为 \(L\) 的截面，\(1\) 的零除子是 \(O\)，所以 \(L\) 具有基点而不很充足。二次幂的两个截面无公共零点：在 \(O\) 外，\(1\) 生成线丛；在 \(O\) 处，\(u\) 的极点恰抵消 \(2O\)。但它们给出的映射是 \(u:E\to\mathbb P^1\)，不能区分 \((u,v)\) 与 \((u,-v)\) 中 \(v\ne0\) 的两点，所以 \(L^{\otimes2}\) 也不很充足。三次幂的坐标 \([1:u:v]=[z:x:y]\) 则恢复原来的平面嵌入。
+
+	这个例子同时区分了充足、无基点和很充足。除子 \(O\) 已有正次数一，但其一次截面还不能消去基点；很充足性要求的二点与一阶分离，比这一数值信息更强。该曲线作为充足而非很充足的例子见\cite[第II章第7节，例7.6.3，第156页]{Hartshorne1977}；这里用极点阶完成了全部截面计算。
+\end{example}
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

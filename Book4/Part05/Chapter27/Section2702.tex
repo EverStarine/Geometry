@@ -1,7 +1,7 @@
 % !TeX root = ../../Book4.tex
 % 纲要标题：### 27.2 Morse–Floer 混合模空间
 % 纲要位置：几何学计划纲要.md，第 4620 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
@@ -15,21 +15,180 @@
 \section{Morse–Floer 混合模空间}
 \label{g4:sec:2702}
 
-待撰写
+Morse 生成元是临界点，Floer 生成元是周期轨道，两者不能直接逐个对应。一个可计数的连接办法是先沿有限维负梯度流走到某个点，再把这个点张成一条逐渐接近周期轨道的圆柱。圆柱在点的一侧封口，在轨道的一侧保留无限端；两部分的接点条件决定比较映射的次数。
 
 \subsection{半圆柱和梯度半轨线}
 \label{g4:subsec:2702:01}
-待撰写
+固定闭辛流形 \((M^{2n},\omega)\)，满足 \([\omega]|_{\pi_2(M)}=c_1(\mathrm{T}M)|_{\pi_2(M)}=0\)。取非退化 \(H_t\) 及正则相容 \(J_t^H\)。另取第二卷第18章的正规化 Morse--Smale 数据 \((f,g)\)：\(f\) 的临界值互异，下降场为 \(-\operatorname{grad}_g f\)，在临界点附近可写为 \((\dot a,\dot b)=(2a,-2b)\)。记 \(\lambda(p)\) 为临界点 \(p\) 的 Morse 指数，\(W^u(p)\)、\(W^s(p)\) 分别为不稳定流形和稳定流形。
+
+\ProseParagraphBreak
+
+选光滑截断 \(\beta:\mathbb R\to[0,1]\)，使 \(\beta=0\) 于 \(s\le-1\)，\(\beta=1\) 于 \(s\ge1\)。选相容结构族 \(J_{s,t}^+\)，负端等于一个与 \(t\) 无关的 \(J^0\)，正端等于 \(J_t^H\)。Hamilton 数据取
+\[
+	K_{s,t}^+=\beta(s)H_t+k_{s,t},\qquad
+	\operatorname{supp}k\subset(-1,1)\times S^1\times M.
+\]
+中间扰动 \(k\) 将用于取得横截性。取 \(z=e^{2\pi(s+\mathrm it)}\)，把负无穷填为 \(z=0\)。所得曲面记为 \(\Sigma^+\)；它是一张带有正柱端的平面。扰动在填点附近为零，方程在那里就是 \(J^0\)-全纯方程。
+
+\begin{definition}\label{g4:def:2702:mixed}
+	在上述闭流形和数据下，对 \(x\in\mathcal P_0(H)\)，正盖帽空间 \(\mathcal C^+(x)\) 由光滑映射 \(u:\Sigma^+\to M\) 组成，满足
+	\begin{equation}\label{g4:eq:2702:cap-equation}
+		\partial_su+J_{s,t}^+(u)\bigl(\partial_tu-X_{K_{s,t}^+}(u)\bigr)=0,
+		\qquad\lim_{s\to+\infty}u(s,t)=x(t),\qquad E(u)<\infty.
+	\end{equation}\symidx{\(\mathcal C^+(x)\)：正盖帽模空间}\termidx[zhenggaimaokongjian]{正盖帽空间}\foreignidx{positive cap moduli space}
+	令 \(\operatorname{ev}_-(u)=u(0)\)，其中 \(0\) 表示填入的圆点。对 \(p\in\operatorname{Crit}(f)\)，定义混合模空间
+	\[
+		\begin{aligned}
+		\mathcal P(p,x)=\{(\gamma,u):{}&u\in\mathcal C^+(x),\quad
+		\gamma:(-\infty,0]\to M,\\
+		&\dot\gamma=-\operatorname{grad}_g f(\gamma),\quad\gamma(-\infty)=p,\\
+		&\gamma(0)=\operatorname{ev}_-(u)\}.
+		\end{aligned}
+	\]
+	等价地，\(\mathcal P(p,x)=W^u(p)\times_M\mathcal C^+(x)\)，纤维积沿包含映射和 \(\operatorname{ev}_-\) 取得。
+\end{definition}
+
+给定 \(\gamma(0)\in W^u(p)\)，常微分方程唯一决定整条半轨线。半轨线终点固定在参数零处，盖帽的过渡带也固定在源曲面上，因此这里没有再除去平移。填点附近有限能量的解由\cref{g4:thm:2305:removable}光滑延拓；正端则由\cref{g4:thm:2502:exponential-decay}指数趋向 \(x\)。这说明也可以先在圆柱上求解，再补上左端点。
+
+\begin{lemma}\label{g4:lem:2702:cap-energy}
+	设闭 \((M,\omega)\) 满足 \([\omega]|_{\pi_2(M)}=0\)，\(u\in\mathcal C^+(x)\)，数据如上。则
+	\begin{equation}\label{g4:eq:2702:cap-energy}
+		E(u)=-A_H(x)-\int_{\mathbb R\times S^1}
+		\partial_sK_{s,t}^+(u(s,t))\,\mathrm ds\,\mathrm dt.
+	\end{equation}
+	特别地，固定数据和轨道时，盖帽能量一致有界；紧参数族的数据也具有共同的上界。
+\end{lemma}
+\begin{proof}
+	沿闭路 \(u(s,\cdot)\) 对变化作用求导，方程给出
+	\[
+		\frac{\mathrm d}{\mathrm ds}A_{K_s^+}(u(s,\cdot))
+		=-\int_0^1|u_s|_{J_{s,t}^+}^2\,\mathrm dt
+		-\int_0^1\partial_sK_{s,t}^+(u)\,\mathrm dt.
+	\]
+	在负端，闭路缩向填点，其小圆盘面积及 Hamilton 项都趋零，故作用趋零；正端作用趋于 \(A_H(x)\)。积分得到公式。由于 \(\partial_sK^+\) 支于固定紧带，积分的绝对值至多为 \(\int\max_M|\partial_sK_{s,t}^+|\,\mathrm ds\,\mathrm dt\)。球面面积消失保证采用盖帽提供的封口与第25章的单值作用一致。紧参数集上这个界可以统一。Morse 半轨线另满足 \(\int_{-\infty}^0|\dot\gamma|^2=f(p)-f(\gamma(0))\le\max f-\min f\)。
+\end{proof}
 
 \subsection{匹配条件及指数}
 \label{g4:subsec:2702:02}
-待撰写
+负端的 \(H=0\) 有整族常值轨道，因而不满足第25章双非退化端定理的假设。这里要把填点的取值保留为一个 \(2n\) 维变量，再对其余衰减部分使用带权估计。
+
+\begin{lemma}\label{g4:lem:2702:cap-fredholm}
+	设闭辛流形 \((M^{2n},\omega)\) 满足 \([\omega]|_{\pi_2(M)}=c_1(\mathrm{T}M)|_{\pi_2(M)}=0\)，\(H\) 非退化，\(u\in\mathcal C^+(x)\)。正盖帽方程的线性化为实 Fredholm 算子，其指数为
+	\begin{equation}\label{g4:eq:2702:cap-index}
+		\operatorname{ind}D_u^+=n+\mu_{\mathrm{CZ}}(x)=2n-|x|.
+	\end{equation}
+	若将正、负端互换，令负端趋于 \(x\)、正端填为圆点，则相应负盖帽算子的指数为 \(n-\mu_{\mathrm{CZ}}(x)=|x|\)。这些指数包含填点取值的自由度。
+\end{lemma}
+\begin{proof}
+	固定 \(p_0>2\)，取 \(0<\delta<2\pi\)，并使 \(\delta\) 小于 \(x\) 的谱隙。为避免与临界点 \(p\) 混淆，本证明将 Sobolev 指数写成 \(p_0\)。令 \(q=u(0)\)，在负端用平行移动识别邻近切空间，取 \(\chi_-=1\) 于充分负的端，且在 \(s\ge-1\) 为零。局部切空间使用
+	\begin{equation}\label{g4:eq:2702:cap-space}
+		\xi=\chi_-a+\eta,\qquad
+		a\in\mathrm T_qM,\quad\eta\in W^{1,p_0}_\delta,
+		\qquad\|\xi\|_{\mathrm{cap}}=|a|+\|\eta\|_{W^{1,p_0}_\delta}.
+	\end{equation}
+	权在两个柱端为 \(e^{\delta|s|}\)，在中间光滑连接；值域为 \(L^{p_0}_\delta\)。非线性图以邻近的填点 \(q'\) 和趋于零的 \(\eta\) 为变量，不把不同 \(q'\) 的恒定尾部塞入衰减空间。评价映射在该图中的导数就是 \(a\)。
+
+	先限制到 \(a=0\)。在延伸过封口圆盘的辛平凡化中，负端极限为 \(A_0=J_0\partial_t\)。权共轭把负端变为 \(A_0+\delta\)，把正端变为 \(A_x-\delta\)。前者的 Fourier 特征值为 \(\delta-2\pi m\)，\(m\in\mathbb Z\)，没有零特征值；后者因谱隙条件也可逆。有限核心上的椭圆估计和这两个端部逆给出\cref{g4:thm:2504:cylindrical-fredholm}的带紧余项估计，故限制算子 Fredholm。原算子多加有限维输入 \(a\)，其作用为 \(D_u^+(\chi_-a)\)，所以指数增加 \(2n\)。
+
+	\(A_0+\delta\) 对应每个复方向上的正向小旋转，Conley--Zehnder 指数为 \(n\)。\(A_x-\delta\) 与 \(A_x\) 之间无过零特征值，其指数仍为 \(\mu_{\mathrm{CZ}}(x)\)。由\cref{g4:thm:2504:spectral-flow-index,g4:prop:2504:sf-cz}，衰减部分的指数是 \(\mu_{\mathrm{CZ}}(x)-n\)；加回 \(2n\) 即得正盖帽公式。反向情形把自由常数放在正端：该端的权共轭为 \(A_0-\delta\)，对应指数 \(-n\)，所以衰减部分指数为 \(-n-\mu_{\mathrm{CZ}}(x)\)，再加 \(2n\) 得到所述负盖帽指数。更换封口平凡化可能产生的差由球面上的 \(2c_1\) 衡量，本节条件使它为零。
+
+	这个模型确实描述光滑填点，而非额外的奇异解。其零集在柱端有有限极限；负端的全纯方程和去奇点定理使解在 \(z\) 坐标光滑。线性核中的截面满足相应实 Cauchy--Riemann 型方程，有限极限同样排除奇异项，局部弱正则性给出光滑延拓。于是对解及其光滑参数导数，\(u(z)-q=O(|z|)\)，全部正阶柱面导数为 \(O(e^{2\pi s})\)。变更 \(p_0\) 或上述允许范围内的权只改变 Banach 实现，不改变光滑解及指数。
+\end{proof}
+
+\begin{proposition}\label{g4:prop:2702:mixed-regularity}
+	设闭辛流形 \((M^{2n},\omega)\) 满足 \([\omega]|_{\pi_2(M)}=c_1(\mathrm{T}M)|_{\pi_2(M)}=0\)，取非退化正则端点数据 \((H,J^H)\) 及正规化 Morse--Smale 数据 \((f,g)\)。对上述正盖帽构造，可任意小地选择光滑紧支扰动 \(k_{s,t}\)，使各正盖帽空间正则，且评价映射与全部 \(W^u(p)\) 横截。于是
+	\[
+		\dim\mathcal C^+(x)=2n-|x|,\qquad
+		\dim\mathcal P(p,x)=\lambda(p)-|x|.
+	\]
+	对紧有限维参数族，也可保持已正则的参数边界数据，使含参数的混合空间横截；预期维数应再加参数维数。
+\end{proposition}
+\begin{proof}
+	考虑同时记录方程与填点评价的映射 \(u\mapsto(F(u),\operatorname{ev}_-(u))\)。允许 \(k\) 变化时，方程的参数导数是 \(-J_{s,t}^+X_{\dot k_{s,t}}(u)\)。在过渡带的任意源点，Hamilton 向量场的取值可以任意指定：在目标坐标中指定 \(\mathrm d\dot k\)，再乘以目标和源变量的光滑截断即可。扰动依赖 \(s,t\)，所以这里不要求曲线在目标中单射。
+
+	若通用线性化连同评价不满射，由 Fredholm 性可找一个非零的消灭泛函对 \((\zeta,b)\)，其中 \(\zeta\) 属于方程值域的对偶，\(b\in\mathrm T_q^*M\)。在填点以外取紧支映射变分，得到 \((D_u^+)^*\zeta=0\)。椭圆正则性使 \(\zeta\) 在圆柱上光滑。任意局部 Hamilton 扰动迫使 \(\zeta\) 在过渡带上恒零；\cref{g4:thm:2202:similarity}用于伴随方程的唯一延拓，又使它在整个圆柱为零。最后取\eqref{g4:eq:2702:cap-space}中的任意常数变分 \(a\)，得到 \(b(a)=0\)，所以 \(b=0\)，矛盾。通用方程与评价因此满射，其与 \(W^u(p)\) 的纤维积也横截。
+
+	将紧支光滑扰动嵌入第25章所用的可分 Banach 参数空间：取可数光滑稠密族，给第 \(j\) 个方向乘以使全部固定阶导数可求和的正系数，再以 \(\ell^1\) 为参数。对通用零集的 Fredholm 投影应用 Sard--Smale，并对有限个临界点、有限条端点轨道及可数张映射图取正则值集的交。可同时要求盖帽自身正则及所有匹配正则。指数引理和横截纤维积的维数公式给出结论。参数族时把参数方向加入定义域；在参数边界附近沿用已有满射性，在内部用参数截断支持扰动，同一消灭泛函论证给出相对版本。若要保留端部的几何拼接数据，可只扰动其补集，再利用满射性的开放性。
+\end{proof}
 
 \subsection{紧化和计数}
 \label{g4:subsec:2702:03}
-待撰写
+记 \(\mathcal M_f(p,r)\) 为第二卷的非参数 Morse 轨线空间，\(\mathcal M_H(y,x)\) 为第26章的非参数 Floer 轨线空间。混合轨线有两个可能的断裂方向：Morse 部分在某个临界点附近停留越来越久；或盖帽的正柱端在某条 Hamilton 轨道附近拉出长颈。填入的圆点是源曲面的普通内点，不能再当成一个可自由平移的柱端。
+
+\begin{theorem}\label{g4:thm:2702:mixed-compactification}
+	设 \((M^{2n},\omega)\) 闭，\([\omega]|_{\pi_2(M)}=c_1(\mathrm{T}M)|_{\pi_2(M)}=0\)，\(H\) 非退化、\(J^H\) 正则，\((f,g)\) 为正规化 Morse--Smale 数据，盖帽与匹配条件按\cref{g4:prop:2702:mixed-regularity}横截。则零维 \(\mathcal P(p,x)\) 为有限集。一维 \(\mathcal P(p,x)\) 可紧化为紧一维带边界流形，其边界为
+	\begin{equation}\label{g4:eq:2702:mixed-boundary}
+		\begin{aligned}
+		\partial\overline{\mathcal P}(p,x)
+		={}&\coprod_{\lambda(r)=\lambda(p)-1}
+		\mathcal M_f(p,r)\times\mathcal P(r,x)\\
+		&\amalg\coprod_{|y|=|x|+1}
+		\mathcal P(p,y)\times\mathcal M_H(y,x).
+		\end{aligned}
+	\end{equation}
+	每个乘积中的因子均为零维；每个断裂对恰给一个边界点。
+\end{theorem}
+\begin{proof}
+	先证明极限只有所列类型。能量引理给盖帽列统一的能量界。在填点所在固定圆盘、过渡带及正端的任一单位带上，若导数爆破，按\cref{g4:prop:2601:bubble-extraction}的点选择和重缩放论证，可抽出一个非恒定伪全纯平面；源依赖的光滑系数在缩放下冻结，Hamilton 项因尺度因子趋于零而消失。去奇点定理把它补成正面积球面，与 \([\omega]|_{\pi_2(M)}=0\) 矛盾。因此固定核心上有全部导数界，盖帽列取子列后在含填点的每个紧集光滑收敛。
+
+	正柱端从 \(s\ge1\) 起是固定 Floer 方程。第26章的作用层标记、小能量轨道引理和双端衰减估计可在这半无限端使用：把仍留在核心的成分固定不动，只对向正无穷逃逸的成分平移，得到一张正盖帽，随后接有限条非恒定 Floer 轨线。相邻端点由同一小能量长颈识别，能量没有遗留；尾段的作用严格下降，故有限轨道集给出有限断裂长度。盖帽填点 \(q_\nu\) 同时收敛于极限盖帽的填点 \(q\)。
+
+	以 \(q_\nu\) 为终点的 Morse 半轨线在固定时间区间上由常微分方程的光滑依赖收敛。其负端可能改变为某个临界点 \(r\)。第二卷第18.2节的作用水平选点证明在半轨线上同样适用：在 \(f\) 的相邻临界值之间选正则水平，记录首次到达时刻；有限时差保留在同一段，趋于无穷的时差分出一条整轨线。固定的终点时刻零保留最后一条半轨线，前面得到从 \(p\) 到 \(r\) 的有限 Morse 断裂链。半轨线终点仍是 \(q\)，故两种极限确实匹配。
+
+	设一个极限有 \(a\) 条额外 Morse 整轨线、\(b\) 条额外 Floer 整轨线。各段指数相加后，断裂层的总维数为
+	\[
+		\lambda(p)-|x|-a-b.
+	\]
+	所有成分均由已选数据正则化，实际存在的因子维数非负。因此零维时 \(a=b=0\)，空间本身紧；离散且紧便有限。一维时只有 \(a+b=1\) 的边界配置，恰为\eqref{g4:eq:2702:mixed-boundary}。这些候选点的数目有限，因为可能的中间临界点与轨道有限，各零维因子也已证明有限。
+
+	还须证明每个候选点有唯一半区间邻域。先看 Morse 断裂 \((\alpha,(\gamma,u))\)。最后一段混合解为刚性，故填点评价在其附近给一个横截 \(W^u(r)\) 的局部子流形；确切地，盖帽空间维数为 \(2n-\lambda(r)\)，而评价到 \(\mathrm T M/\mathrm T W^u(r)\) 的导数为同构，所以评价在此是嵌入。将这个子流形反向流入 \(r\) 的正规化坐标，写成 \(B=(U(b),b)\)；前一段轨线在进入截面上的局部数据写成 \(A=(a,V(a))\)。停留时间 \(T\) 的匹配方程是
+	\[
+		a=\rho U(b),\qquad b=\rho V(a),\qquad\rho=e^{-2T}.
+	\]
+	图函数在小闭邻域的一阶导数有界，所以充分小的 \(\rho\) 使右侧成为压缩映射。唯一解光滑依赖 \(\rho\)，并在 \(\rho=0\) 恢复断裂配置。进入截面的 \(|b|=\rho\varepsilon\) 恢复参数；任一断裂收敛的混合解最终落在这些坐标中，故由匹配唯一性也属于此族。这正是第二卷第18.3节“参数尾部粘合”引理的第一种情形，其中目标稳定条件由横截的盖帽评价子流形代替。
+
+	再看 Floer 断裂 \(((\gamma,u),v)\)，其中 \(u\) 趋于 \(y\)，而 \(v:y\to x\) 刚性。将 \(v\) 的一个固定作用切片移到 \(s=R\)，保持盖帽核心和填点不动；在长颈中央按第26章的固定宽度截断连接两条指数尾部，得到误差 \(O(e^{-\kappa R/2})\) 的预粘合。在线性估计中保留零 Hamilton 负端的权，而把非退化正端和 Floer 圆柱改用无权范数；第25章的谱隙估计说明这一改变保持核、余核及指数。线性化同时包含盖帽方程与填点落在 \(W^u(p)\) 的条件。前一刚性混合成分的这个算子为指数零的同构；后一个圆柱算子加上归一化平移核的紧支泛函后也是同构。用第26章的缓变分割分别调用这两个逆，分割在盖帽核心恒为一，故原有点评价条件不被截断改变。拼接算子 \(B_R\) 满足
+	\[
+		\|B_R\|\le C,\qquad
+		L_RB_R=I+E_R,\qquad
+		\|E_R\|\le C\bigl(R^{-1}+e^{-\kappa R/2}\bigr).
+	\]
+	盖帽的零端仍用\eqref{g4:eq:2702:cap-space}并保留其常数变量；这里只在非退化轨道 \(y\) 的颈部使用无权范数。固定核心的范数和评价算子均不随 \(R\) 变化，所以第26章的交换子估计直接给出上述常数。Neumann 级数得到统一逆，二次余项估计及\cref{g4:thm:2604:nonlinear-gluing}证明中的压缩映射给出唯一的小修正。
+
+	反向识别也需全局范数。核心光滑收敛给出填点变量及核心范数趋零；在非退化长颈和正外尾用\cref{g4:lem:2601:neck-estimate}，在固定负端则由光滑圆盘坐标和可去奇点取得任意小的尾部控制。因而断裂收敛的实际解与适当预粘合在上述混合范数中趋近。右侧轨线的紧支相位泛函唯一确定其移位，随后小修正唯一性迫使实际解属于粘合族。将右侧固定作用水平的到达时刻作为颈长，其导数为 \(1+O(e^{-\kappa R/2})\)，故参数单射；取该到达时刻的倒数作边界坐标，光滑性由\cref{g4:eq:2604:all-derivatives}的参数估计及同一平坦延拓计算得到。盖帽没有整体平移自由度，所以无需再作一次平移商。
+
+	最后，取盖帽核心上的光滑收敛、Morse 正则水平标记和 Floer 作用水平标记组成收敛拓扑。前述抽取给出序列紧性；核心值与标记轨线通过方程唯一延拓确定全部成分，故它是可度量 Hausdorff 的紧拓扑。刚构造的两类领圈覆盖全部断裂极限，与内部光滑结构相容。因而紧化确为所述紧一维带边界流形。
+\end{proof}
 
 \subsection{与第二卷 Morse 复形的链映射}
 \label{g4:subsec:2702:04}
-待撰写
-% 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。
+第二卷第18.4节以负梯度轨线定义
+\[
+	CM_k(f,g;\mathbb F_2)=\bigoplus_{\lambda(p)=k}\mathbb F_2p,
+	\qquad
+	\partial_f p=\sum_{\lambda(r)=k-1}\#\mathcal M_f(p,r)\,r,
+\]
+并已证明它与奇异链复形的比较诱导 \(HM_k(f,g;\mathbb F_2)\cong H_k(M;\mathbb F_2)\)。本节先把这个有限维链模型送到 Floer 链模型。
+
+\begin{theorem}\label{g4:thm:2702:chain-map}
+	设闭辛流形 \((M^{2n},\omega)\) 满足 \([\omega]|_{\pi_2(M)}=c_1(\mathrm{T}M)|_{\pi_2(M)}=0\)，取非退化正则 Floer 数据、正规化 Morse--Smale 数据及上述正则混合数据。则
+	\begin{equation}\label{g4:eq:2702:comparison-map}
+		\Phi:CM_k(f,g;\mathbb F_2)\longrightarrow CF_k(H,J^H;\mathbb F_2),
+		\qquad
+		\Phi(p)=\sum_{|x|=\lambda(p)}\#\mathcal P(p,x)\,x
+	\end{equation}
+	是次数零的链映射，即 \(\mathrm d_H\Phi=\Phi\partial_f\)。所有计数均取模二。
+\end{theorem}
+\begin{proof}
+	维数公式说明求和中的混合空间为零维，紧化定理保证它们有限；非退化 Hamilton 轨道总数也有限，所以映射有定义。对 \(\lambda(p)-|x|=1\)，紧一维流形 \(\overline{\mathcal P}(p,x)\) 的边界点数为偶数，故边界公式给出
+	\[
+		\sum_{\lambda(r)=\lambda(p)-1}
+		\#\mathcal M_f(p,r)\,\#\mathcal P(r,x)
+		+\sum_{|y|=|x|+1}
+		\#\mathcal P(p,y)\,\#\mathcal M_H(y,x)=0
+		\quad\text{于}\;\mathbb F_2.
+	\]
+	第一项是 \(\Phi\partial_f p\) 中 \(x\) 的系数，第二项是 \(\mathrm d_H\Phi p\) 中 \(x\) 的系数。在 \(\mathbb F_2\) 中两者相等；逐一比较所有系数便得链映射方程。
+\end{proof}
+
+指数计算还检验了分次约定：临界点 \(p\) 与周期轨道 \(x\) 只有在 \(\lambda(p)=|x|\) 时才作零维计数。因此后面的同调比较不带额外的 \(n\) 次移位。这一结论来自填点的 \(2n\) 个自由方向与匹配所施加的 \(2n\) 个条件，不能只凭“点对应轨道”的直观确定。

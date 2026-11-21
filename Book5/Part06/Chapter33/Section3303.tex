@@ -1,14 +1,14 @@
 % !TeX root = ../../Book5.tex
 % 纲要标题：### 33.3 Hilbert 概形的局部几何
 % 纲要位置：几何学计划纲要.md，第 6437 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
 % * 切空间 Hom(I,O_Z)
 % * 嵌入障碍及 Ext
 % * 点、线和完全交的计算
-% * Hilbᵈ(A¹) 的完整模型
+% * Hilbᵈ(A¹) 的计算
 % * 不可约分支及奇异点
 % 
 % 纲要内容结束
@@ -16,25 +16,92 @@
 \section{Hilbert 概形的局部几何}
 \label{g5:sec:3303}
 
-待撰写
+在 Grassmann 参数空间中写出方程以后，一个闭点附近可能仍有许多分支，也可能只有一个光滑分支。如果只想知道一个嵌入能朝什么方向移动，就不必先写出全部参数方程。把它的理想提升到双数环，再比较关系的一阶项，就能直接读出切空间。把基底再加厚一次，则能看见哪些一阶方向可以继续延长。
 
 \subsection{\texorpdfstring{切空间 \(\operatorname{Hom}(I,\mathcal O_Z)\)}{切空间 Hom(I,O\_Z)}}
 \label{g5:subsec:3303:01}
-待撰写
+设 \(X\) 是射影 \(k\)-概形，\(i:Z\hookrightarrow X\) 的 Hilbert 多项式为 \(P\)，理想层为 \(\mathcal I\)。写 \(H=\operatorname{Hilb}^P(X/k)\)，\(z=[Z]\in H(k)\)，\(D=k[\varepsilon]/(\varepsilon^2)\)。一个切向量是 \(D\) 值点，其闭点落在 \(z\)。通用族的性质将它识别为 \(X_D\) 中一个平坦闭子概形，模 \(\varepsilon\) 后恢复原来的嵌入。在唯一的几何纤维上多项式已经是 \(P\)，无须另加一阶方程。由\cref{g5:thm:first-order-embedded-ideal}得到自然的线性同构
+\[
+	\mathrm T_z H
+	\simeq\operatorname{Hom}_{X}(\mathcal I,i_*\mathcal O_Z)
+	\simeq H^0(Z,\mathcal N_{Z/X}).
+\]
+这里法层是 \((\mathcal I/\mathcal I^2)^\vee\)，对奇异嵌入也有意义。具体说，在仿射图上为每个 \(f\in I\) 写出理想中的提升 \(f-\varepsilon g\)，便得到 \(\phi(f)=g\bmod I\)。平坦性使 \(g\bmod I\) 与选择无关；\(I\) 的关系要求 \(\phi\) 为线性同态。反过来，所有满足 \(g\bmod I=\phi(f)\) 的 \(f-\varepsilon g\) 组成所求的理想。把两个参数都映到 \(\varepsilon\) 会把相应的 \(\phi\) 相加，所以这是切空间的向量空间结构。对一个开概形中的有限点族，可以先嵌入射影闭包，只取族包含在该开集内的参数；这是开条件，因为通用有限族中落在补集的部分对底的像闭。因而同一个公式也适用于下面的仿射点簇。
 
 \subsection{嵌入障碍及 Ext}
 \label{g5:subsec:3303:02}
-待撰写
+现给定局部 Artin \(k\)-代数的小扩张 \(A'\twoheadrightarrow A\)，其核 \(J\) 被极大理想零化。设 \(Z_A\subset X_A=X\times_k\operatorname{Spec}A\) 是 \(Z\) 的一个平坦嵌入形变，理想为 \(\mathcal I_A\)。把 \(\mathcal I_A\) 在 \(\mathcal O_{X_{A'}}\) 中的原像记为 \(\mathcal K\)。一个真正的提升理想必须包含 \(J\mathcal K\)：原理想的任何提升乘以 \(J\)，结果都只取决于它在特殊纤维上的值。因此先考察所有候选提升共同决定的正合列
+\[
+	0\longrightarrow i_*\mathcal O_Z\otimes_k J
+	\longrightarrow \mathcal K/J\mathcal K
+	\longrightarrow \mathcal I_A\longrightarrow 0 .
+\]
+三项都视作 \(\mathcal O_{X_A}\)-模，左端沿特殊纤维直像。这里 \(J\mathcal O_{X_{A'}}=\mathcal O_X\otimes_k J\)，而 \(J\mathcal K=\mathcal I\otimes_k J\)，于是左端正是两者之商。
+
+\begin{proposition}\label{g5:prop:hilbert-embedded-ext-obstruction}
+	设 \(Z\hookrightarrow X\) 是域 \(k\) 上射影概形的闭子概形。在上述小扩张和给定嵌入形变下，该列的扩张类自然属于
+	\[
+		\operatorname{Ext}^1_X(\mathcal I,i_*\mathcal O_Z)\otimes_kJ .
+	\]
+	其消失是嵌入提升存在的充要条件。存在时，各提升构成 \(\operatorname{Hom}_X(\mathcal I,i_*\mathcal O_Z)\otimes_kJ\) 的扭子。
+\end{proposition}
+\begin{proof}
+	先看正合列在 \(X_A\) 上的分裂。取一个 \(\mathcal O_{X_A}\)-线性截面，将它的像在 \(\mathcal K\) 中取原像 \(\mathcal I'\)。因作用在中间项上经 \(\mathcal O_{X_A}\) 分解，\(\mathcal I'\) 是理想，满射到 \(\mathcal I_A\)，且与 \(J\mathcal O_{X_{A'}}\) 的交恰为 \(J\mathcal K\)。因此商 \(Q'\) 的模 \(J\) 约化是 \(\mathcal O_{Z_A}\)，乘法还给出 \(J\otimes_k\mathcal O_Z\simeq JQ'\)。这两条性质给出 \(A'\)-平坦性。逐茎来看，已知的 \(A\)-平坦模在局部 Artin 环 \(A\) 上自由：提升剩余域上的一组基，按极大理想的有限幂过滤比较，平坦性保证各相邻商都是该剩余空间的相应张量积。把这组基进一步提升到 \(Q'\) 的茎，得到从自由 \(A'\)-模到该茎的映射。模 \(J\) 后它为同构，在乘 \(J\) 的部分也由刚才的乘法识别成为同构，故原映射为同构。
+
+	反过来，若已有平坦提升 \(\mathcal I'\)，商的平坦性说明 \(\mathcal I'\) 在 \(\mathcal I_A\) 上满，且 \(\mathcal I'\cap J\mathcal O_{X_{A'}}=J\mathcal K\)。因此 \(\mathcal I'/J\mathcal K\) 给出截面的像，恢复刚才的分裂。正合列分裂的充要条件是它在一次 Ext 中的类为零，两个截面的差则是从右端到左端的同态。
+
+	最后将 Ext 移回特殊纤维。因 \(\mathcal O_{X_A}\) 和 \(\mathcal O_{Z_A}\) 都对 \(A\) 平坦，核 \(\mathcal I_A\) 也对 \(A\) 平坦。记特殊纤维嵌入为 \(j:X\to X_A\)，则 \(\mathbf L j^*\mathcal I_A=\mathcal I\)：局部可将 \(k\) 在 \(A\) 上的自由消解张量到 \(\mathcal O_{X_A}\)，再与 \(\mathcal I_A\) 张量，正次数 Tor 均消失。导出拉回与闭浸入直像的伴随把所用 Ext 识别为命题中的群。零次同理，而有限维系数 \(J\) 可提到群外。
+\end{proof}
+对正则闭浸入，局部方程总能提升；\cref{g5:thm:cech-small-extension-gluing}还把粘合障碍直接放在较小的 \(H^1(Z,\mathcal N_{Z/X})\otimes_kJ\) 中。一般的 Ext 群非零时，仍须看给定形变产生的是哪个扩张类。
 
 \subsection{点、线和完全交的计算}
 \label{g5:subsec:3303:03}
-待撰写
+取 \(k\)-有理点 \(p\) 嵌在一个 \(n\) 维光滑 \(k\)-簇 \(X\) 中。其理想的局部余法模是 \(\mathfrak m_p/\mathfrak m_p^2\)，因而 Hilbert 切空间就是 \(\mathrm T_p X\)，维数为 \(n\)。这个结论还有整个参数空间的解释：有限平坦秩一的族的代数以 \(1\) 为基，因为单位在每个剩余域上都是基，故族到测试底是同构。于是这样的嵌入族正是 \(T\to X\) 的图，分离性保证图是闭的。这给出 \(\operatorname{Hilb}^1(X)=X\)，也适用于分离的奇异 \(X\)。
 
-\subsection{\texorpdfstring{\(\operatorname{Hilb}^d(\mathbb A^1)\) 的完整模型}{Hilbᵈ(A¹) 的完整模型}}
+在 \(X=\mathbb P^3_k\) 中，一条直线 \(L\) 由两个独立的一次式切出。余法丛为 \(\mathcal O_L(-1)^{\oplus2}\)，故法丛有 \(4\) 个独立整体截面，一次上同调为零。给两条方程各加一个直线上一次式，恰给出这四个方向；对每个小扩张都能提升。Grassmann 图上把二维子空间写成从它到固定补空间的线性映射，得到的也是一个 \(2\times2\) 系数矩阵。
+
+再取 \(\mathbb P^3_k\) 中由正则序列 \(F_2,F_3\) 切出的完全交曲线 \(C\)，下标为次数。它的法丛为 \(\mathcal O_C(2)\oplus\mathcal O_C(3)\)。Koszul 消解给出
+\[
+	0\longrightarrow\mathcal O(-5)
+	\longrightarrow\mathcal O(-2)\oplus\mathcal O(-3)
+	\longrightarrow\mathcal I_C\longrightarrow0 .
+\]
+由于 \(\mathbb P^3\) 上线丛的中间上同调消失，次数 \(2,3\) 的齐次式都满射到相应的曲线截面。二次式的核由 \(F_2\) 张成，三次式的核由 \(F_2\) 乘四个坐标及 \(F_3\) 张成，后者独立，因为 \(F_3\notin(F_2)\)。所以切空间维数为 \((10-1)+(20-5)=24\)。改变方程生成组所造成的冗余，正是这个减法中除去的方向。这里即使 \(C\) 有奇点，只要两式仍构成正则序列，这个嵌入切空间的计算也成立。
+
+\subsection{\texorpdfstring{\(\operatorname{Hilb}^d(\mathbb A^1)\) 的计算}{Hilbᵈ(A¹) 的计算}}
 \label{g5:subsec:3303:04}
-待撰写
+仿射直线上的有限子概形特别容易从方程恢复。域上长度为 \(d\) 的子概形由唯一的首一 \(d\) 次多项式切出。要得到 Hilbert 概形，必须在带幂零元的参数环上也能自然地恢复系数。
+\begin{theorem}\label{g5:thm:hilbert-points-affine-line}
+	设 \(k\) 为域，\(d\ge1\)。仿射直线中有限局部自由秩 \(d\) 的闭子族由 \(\mathbb A^d_k\) 代表。其通用代数为
+	\[
+		k[c_1,\ldots,c_d][x]\big/(x^d+c_1x^{d-1}+\cdots+c_d).
+	\]
+\end{theorem}
+\begin{proof}
+	先在仿射测试底 \(T=\operatorname{Spec}A\) 上写族的代数 \(B=A[x]/I\)。它在 \(A\) 上有限局部自由，秩为 \(d\)。对每个素理想取纤维，得到 \(\kappa(\mathfrak p)[x]\) 的长度 \(d\) 商，故 \(1,x,\ldots,x^{d-1}\) 在各纤维都是基。由局部环上的 Nakayama 引理，这些幂给出 \(A^d\to B\) 的同构：在任何自由标架下其行列式都是单位。于是 \(x^d\) 在这一组基中的坐标唯一，给出 \(B\) 中一条首一关系 \(f=0\)。对 \(f\) 作带余除法可见，\(A[x]/(f)\) 亦以同一组幂为基，因此到 \(B\) 的商映射已是同构。反过来，对任意系数，首一除法都给出秩 \(d\) 的自由代数。这个过程与 \(A\) 的任意基变换相容，且首一系数在开集交上唯一，故可粘合到一般 \(T\)。
+\end{proof}
+例如 \(d=2\) 时，即使方程有重根，其系数仍在一个光滑平面内。在特征不为二时，重根条件为 \(c_1^2-4c_2=0\)，这是参数平面中一个闭子簇。非约化的是它所分类的那些点簇；参数平面本身在重根对应点仍然光滑。
 
 \subsection{不可约分支及奇异点}
 \label{g5:subsec:3303:05}
-待撰写
+两个分支相交与非约化点簇也是不同的现象。取 \(X=V(xy)\subset\mathbb A_k^2\)。由长度一族的图的描述，\(\operatorname{Hilb}^1(X)=X\)。两个不可约分支在原点相遇，局部维数为 \(1\)，切空间维数却为 \(2\)。下面固定光滑环境，仍可以在点的 Hilbert 概形上找到奇异点。
+\begin{example}\label{g5:exm:four-points-three-space-singular}
+	设 \(k\) 为代数闭域，\(R=k[x_1,x_2,x_3]\)，\(\mathfrak m=(x_1,x_2,x_3)\)。原点处的子概形 \(Z=\operatorname{Spec}R/\mathfrak m^2\) 长度为 \(4\)。在 \(H=\operatorname{Hilb}^4(\mathbb A^3_k)\) 中，\([Z]\) 位于四个互异点所成开集的闭包上，且为奇异点。
+\end{example}
+\begin{proof}
+	写 \(B=R/\mathfrak m^2\)。若 \(\phi:\mathfrak m^2\to B\) 是 \(R\)-线性的，对每个 \(i,j\) 取 \(\ell\ne i\)，有
+	\[
+		x_\ell\phi(x_ix_j)=x_i\phi(x_\ell x_j).
+	\]
+	两端只保留 \(\phi\) 取值的常数项。因 \(x_\ell,x_i\) 在 \(B\) 中线性无关，\(\phi(x_ix_j)\) 的常数项必为零。反过来，六个二次单项式的像可独立选在三维空间 \(\mathfrak m/\mathfrak m^2\) 中：任一这样的选择给出从 \(\mathfrak m^2/\mathfrak m^3\) 到 \(\mathfrak m/\mathfrak m^2\) 的线性映射，而 \(\mathfrak m\) 在这两个空间上都作用为零。于是 \(\dim_k\mathrm T_{[Z]} H=6\cdot3=18\)。
+
+	四个互异点构成开集 \(U\)：有限局部自由的通用族在给定纤维上平展是开条件，非平展点的闭集在有限投影下有闭像。给四个点排序，得到从 \((\mathbb A^3_k)^4\) 中去掉两两对角线的开集到 \(U\) 的有限平展满射。确实，在有限平展的四点族上，顺次取第一、第二、第三、第四张，每取一张就从拉回族中去掉对应的开闭截面，因而排序覆盖的次数为 \(4!\)。故 \(U\) 不可约且维数为 \(12\)，其闭包是一个不可约分支。
+
+	为证明此分支含有 \([Z]\)，令 \(t\) 为参数，取方程
+	\[
+		x_i x_j=0\quad(i\ne j),\qquad x_i^2=t x_i\quad(1\le i\le3).
+	\]
+	商在 \(k[t]\) 上由 \(1,x_1,x_2,x_3\) 生成。把一条线性关系依次代入原点和三个坐标轴上的点 \(t e_i\)，先得常数项为零，再得每个一次项系数乘 \(t\) 为零，故四个生成元线性无关。这个平坦族在 \(t\ne0\) 时恰为上述四个互异点，在 \(t=0\) 时为 \(Z\)。若 \(H\) 在 \([Z]\) 光滑，该点的局部环是正则局部整环，故只有一个分支经过，局部维数为这一分支在该闭点的维数 \(12\)。这与切空间维数 \(18\) 矛盾。
+\end{proof}
+这里辨认奇异点只需找到一个经过它的分支并算出切空间。经过该点的全部分支及其重数，需要更细的局部方程才能确定。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

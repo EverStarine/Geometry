@@ -1,35 +1,285 @@
 % !TeX root = ../../Book4.tex
-% 纲要标题：### 13.2 局部与稳定性定理
+% 纲要标题：### 13.2 接触结构的局部模型与稳定性
 % 纲要位置：几何学计划纲要.md，第 3986 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
-% * 接触 Darboux 的变形证明
+% * 接触 Darboux 定理的变形证明
 % * Gray 稳定性的向量场方程
 % * 紧性和相对版本
 % * Legendrian 邻域模型
 % 
 % 纲要内容结束
 
-\section{局部与稳定性定理}
+\section{接触结构的局部模型与稳定性}
 \label{g4:sec:1302}
 
-待撰写
+上一节的标准形式给出了一张具体模型，但一般接触形式的系数会随位置变化。我们现在寻找坐标变化来吸收这些系数。局部问题中可以先把 Reeb 流化为平移，使变形保持同一个横向方向；整体问题中则允许形式乘上正函数，把要求放在接触分布本身。两种变形都由接触超平面上的非退化二形式解出速度场，区别在于最后保留的是指定的一形式，还是它的核。
 
-\subsection{接触 Darboux 的变形证明}
+\subsection{接触 Darboux 定理的变形证明}
 \label{g4:subsec:1302:01}
-待撰写
+对辛形式，Moser 方法利用一个闭二形式族的原始一形式。接触形式本来就是一形式，我们可以直接用它的变化率写方程；困难在于 \(\mathrm{d}\alpha\) 在整个奇维切空间上有一维核。以下证明先用 Reeb 场整理这个核，再在横截面上解非退化方程。
+
+\begin{theorem}[接触 Darboux 定理]\label{g4:thm:1302:contact-darboux}
+	设 \(M^{2n+1}\) 为无边界光滑流形，\(n\ge1\)，\(\alpha\) 为 \(M\) 上的接触形式，\(x\in M\)。则存在以 \(x\) 为原点的局部坐标 \((q^1,\ldots,q^n,p_1,\ldots,p_n,z)\)，使
+	\[
+		\alpha=\mathrm{d}z-\sum_{j=1}^np_j\,\mathrm{d}q^j.
+	\]
+	特别地，同维接触结构在每一点附近都有相同的局部模型。
+\end{theorem}
+\begin{proof}
+	记 \(R\) 为 \(\alpha\) 的 Reeb 场，\(\xi=\ker\alpha\)。先选过 \(x\) 的 \(2n\) 维小横截面 \(S\)，使 \(\mathrm{T}_xS=\xi_x\)。取 \(S\) 上以 \(x\) 为原点的坐标 \((q,p)\)，使
+	\[
+		(\mathrm{d}\alpha)_x|_{\mathrm{T}_xS}
+		=\sum_{j=1}^n\mathrm{d}q^j\wedge\mathrm{d}p_j.
+	\]
+	这是把 \(\xi_x\) 上的非退化交替型选成辛基。将 \(S\) 上的点沿 \(R\) 流动时间 \(z\)，得到映射 \(F(q,p,z)\)。在原点，它的微分把横截面的切空间与 \(\partial_z\) 分别送到 \(\xi_x\) 与 \(R_x\)，因此可逆；缩小定义域后，\(F\) 就是一张邻域坐标图。
+
+	Reeb 方程与 Cartan 公式给出
+	\[
+		\mathcal L_R\alpha
+		=\iota_R\mathrm{d}\alpha+\mathrm{d}(\alpha(R))=0.
+	\]
+	所以 \(F^*\alpha\) 的系数不随 \(z\) 变化，而其在 \(\partial_z\) 上的值为1。于是可以写成
+	\[
+		F^*\alpha=\mathrm{d}z+\beta(q,p),\qquad
+		\beta(0)=0,\qquad
+		(\mathrm{d}\beta)_0=\sum_j\mathrm{d}q^j\wedge\mathrm{d}p_j.
+	\]
+	其中 \(\beta\) 是横截面上的一形式。令
+	\[
+		\beta_0=-\sum_jp_j\,\mathrm{d}q^j,\qquad
+		\beta_t=(1-t)\beta_0+t\beta,\qquad
+		\alpha_t=\mathrm{d}z+\beta_t,\qquad 0\le t\le1.
+	\]
+	所有 \(\mathrm{d}\beta_t\) 在原点都等于同一个辛型。非退化性为开条件，加上时间区间紧致，可将横截面缩小为一个共同邻域，使每个 \(\mathrm{d}\beta_t\) 都非退化。因此每个 \(\alpha_t\) 都是接触形式，且有同一个 Reeb 场 \(\partial_z\)。
+
+	在横截面上唯一解出光滑场 \(Y_t\)，使
+	\[
+		\iota_{Y_t}\mathrm{d}\beta_t=-\dot\beta_t.
+	\]
+	然后令
+	\[
+		X_t=Y_t-\beta_t(Y_t)\partial_z.
+	\]
+	这一竖直分量保证 \(\alpha_t(X_t)=0\)，而 \(\mathrm{d}\alpha_t=\mathrm{d}\beta_t\) 不含 \(\mathrm{d}z\)，故
+	\[
+		\dot\alpha_t+\mathcal L_{X_t}\alpha_t
+		=\dot\beta_t+\iota_{Y_t}\mathrm{d}\beta_t=0.
+	\]
+	由于 \(\dot\beta_t(0)=0\)，有 \(Y_t(0)=0\) 及 \(X_t(0,0)=0\)。原点因而是全时段的固定解。由光滑常微分方程的初值连续依赖与演化域开性，缩小原点邻域后，从该邻域出发的流 \(\varphi_t\) 都存在到时间1；具体论证与\cref{g4:prop:0801:relative-flow}证明中围绕固定解选取全时段初值邻域的步骤相同。
+
+	应用\cref{g4:prop:0801:pullback-derivative}，得到
+	\[
+		\frac{\mathrm{d}}{\mathrm{d}t}\varphi_t^*\alpha_t=0,
+		\qquad \varphi_1^*(F^*\alpha)=\alpha_0.
+	\]
+	所以 \((F\circ\varphi_1)^*\alpha=\alpha_0\)，其逆给出所需坐标。该映射把原点送到 \(x\)，故坐标确以 \(x\) 为原点。
+\end{proof}
+
+这里得到的是指定形式的标准表达。证明能够消去缩放因子，是因为先利用指定形式的 Reeb 流，使整条路径具有同一个 Reeb 场。仅讨论分布时，也可以从任意匹配线性数据的坐标出发；下一小节的方程会自然产生一个正的缩放因子。
+
+\begin{example}\label{g4:exm:1302:explicit-darboux}
+	在 \(\mathbb R^3\) 上，\(\alpha=\mathrm{d}z+x\,\mathrm{d}y-y\,\mathrm{d}x\) 满足 \(\mathrm{d}\alpha=2\,\mathrm{d}x\wedge\mathrm{d}y\)。令
+	\[
+		q=x,\qquad p=2y,\qquad Z=z+xy.
+	\]
+	则坐标变换处处可逆，且
+	\[
+		\mathrm{d}Z-p\,\mathrm{d}q
+		=\mathrm{d}z+x\,\mathrm{d}y-y\,\mathrm{d}x=\alpha.
+	\]
+	横向坐标 \(Z\) 的修正吸收了一个恰当一形式，而 \(p\) 的尺度变化匹配了横截面上的面积形式。这两项对应于上述变形中整理一形式与其外微分的工作。
+\end{example}
 
 \subsection{Gray 稳定性的向量场方程}
 \label{g4:subsec:1302:02}
-待撰写
+现在设 \(\alpha_t\) 是流形上给定的一族接触形式，记 \(\xi_t=\ker\alpha_t\)。我们要把整族分布拉回到 \(\xi_0\)，因而允许
+\[
+	\varphi_t^*\alpha_t=g_t\alpha_0,\qquad g_t>0.
+\]
+若把速度场限制在 \(\xi_t\) 内，则 \(\alpha_t(X_t)=0\)，Cartan 公式中 \(\mathrm{d}(\alpha_t(X_t))\) 一项消失。于是需要求解的正是
+\begin{equation}\label{g4:eq:1302:gray-equation}
+	X_t\in\xi_t,\qquad
+	\bigl(\iota_{X_t}\mathrm{d}\alpha_t\bigr)|_{\xi_t}
+	=-\dot\alpha_t|_{\xi_t}.
+\end{equation}
+这个方程只在偶维超平面上求逆，避开了整个切空间中的 Reeb 核。
+
+\begin{lemma}\label{g4:lem:1302:gray-field}
+	设 \(M^{2n+1}\) 为无边界光滑流形，\(\alpha_t\)、\(0\le t\le1\)，为光滑接触形式族，\(R_t\) 为相应 Reeb 场。方程\eqref{g4:eq:1302:gray-equation}唯一确定一个光滑时间依赖向量场 \(X_t\)。令
+	\[
+		h_t=\dot\alpha_t(R_t).
+	\]
+	则有整个切空间上的等式
+	\begin{equation}\label{g4:eq:1302:gray-full-equation}
+		\dot\alpha_t+\mathcal L_{X_t}\alpha_t=h_t\alpha_t.
+	\end{equation}
+	在 \(X_t\) 的流 \(\varphi_t\) 存在的任一全时段初值邻域上，成立
+	\begin{equation}\label{g4:eq:1302:gray-factor}
+		\varphi_t^*\alpha_t=g_t\alpha_0,
+		\qquad
+		g_t(x)=\exp\left(\int_0^t h_s(\varphi_s(x))\,\mathrm{d}s\right).
+	\end{equation}
+\end{lemma}
+\begin{proof}
+	\(\mathrm{d}\alpha_t|_{\xi_t}\) 非退化，故收缩给出 \(\xi_t\to\xi_t^*\) 的丛同构。其矩阵逆随 \((t,x)\) 光滑变化，得到唯一光滑的 \(X_t\)。令 \(\eta_t=\dot\alpha_t+\iota_{X_t}\mathrm{d}\alpha_t\)。方程说明 \(\eta_t\) 在 \(\xi_t\) 上为零，而
+	\[
+		\eta_t(R_t)=\dot\alpha_t(R_t)=h_t.
+	\]
+	每个向量唯一分解为 \(v=v_\xi+\alpha_t(v)R_t\)，因此 \(\eta_t=h_t\alpha_t\)。再由 \(\alpha_t(X_t)=0\) 得到式\eqref{g4:eq:1302:gray-full-equation}。
+
+	拉回求导后，\(A_t=\varphi_t^*\alpha_t\) 满足
+	\[
+		\dot A_t=(h_t\circ\varphi_t)A_t,\qquad A_0=\alpha_0.
+	\]
+	固定初值点并在其切空间的任一向量上取值，这就是标量线性常微分方程。解出所得的因子恰为式\eqref{g4:eq:1302:gray-factor}，并且处处为正。
+\end{proof}
+
+\term[Graywendingxing]{Gray 稳定性定理}[Gray stability theorem]把这个局部速度方程积分为闭流形上的整体同位。\footnote{格雷（John Walker Gray，生年未详，2017年卒），享年85岁，长期任教于美国 University of Illinois 的数学家，研究接触几何与范畴论。这里的稳定性定理用同位保持一族接触超平面场，是其接触结构研究中的结果。}
+
+\begin{theorem}[Gray 稳定性]\label{g4:thm:1302:gray-stability}
+	设 \(M^{2n+1}\) 为紧无边界光滑流形，\(\alpha_t\)、\(0\le t\le1\)，为光滑接触形式族。则存在光滑微分同胚同位 \(\varphi_t:M\to M\) 与光滑正函数族 \(g_t\)，使
+	\[
+		\varphi_0=\operatorname{id},\qquad
+		\varphi_t^*\alpha_t=g_t\alpha_0.
+	\]
+	特别地，\(\mathrm{d}\varphi_t(\ker\alpha_0)=\ker\alpha_t\)。同样的分布结论适用于一族具有光滑相容共定向的接触结构 \(\xi_t\)。
+\end{theorem}
+\begin{proof}
+	按\cref{g4:lem:1302:gray-field}取 \(X_t\)。紧流形上的光滑时间依赖向量场在紧时间区间内不会逃出任何定义域，其演化映射对每个初值都存在。反向演化给出逆，故 \(\varphi_t\) 是整个 \(M\) 的微分同胚。式\eqref{g4:eq:1302:gray-factor}便给出要求的正函数及拉回等式。取两边的核，得到分布的对应。
+
+	若给定的是光滑共定向分布族，在 \([0,1]\times M\) 上选固定的辅助度量。每个 \(\xi_t\) 的正单位法向量 \(N_t\) 随参数光滑；令 \(\alpha_t=g(N_t,\cdot)\)，便得到光滑非零一形式族，其核正是 \(\xi_t\)。局部任意接触定义形式与 \(\alpha_t\) 相差正函数，故 \(\alpha_t\) 也接触。应用第一部分即可。
+\end{proof}
+
+\begin{example}\label{g4:exm:1302:constant-distribution}
+	若 \(\alpha_t=e^{tf}\alpha_0\)，其中 \(f\) 为固定光滑实函数，则 \(\xi_t=\xi_0\)，且 \(\dot\alpha_t|_{\xi_t}=0\)。方程\eqref{g4:eq:1302:gray-equation}给出 \(X_t=0\)，所以 \(\varphi_t=\operatorname{id}\)、\(g_t=e^{tf}\)。分布完全没有变化，而所选形式及其 Reeb 场仍可变化。这也说明稳定性等式中保留正函数有实际作用。
+\end{example}
+
+即使缩放是常数，在闭流形上也不能普遍将上述结论加强为 \(\varphi_t^*\alpha_t=\alpha_0\)。例如令 \(\alpha_t=(1+t)\alpha_0\)，则接触体积为
+\[
+	\int_M\alpha_t\wedge(\mathrm{d}\alpha_t)^n
+	=(1+t)^{n+1}\int_M\alpha_0\wedge(\mathrm{d}\alpha_0)^n.
+\]
+按 \(\alpha_0\) 的接触定向，右端的初始积分为正。若存在从恒等出发且严格保持形式的同位，积分的微分同胚不变性就要求该体积恒定，与上式矛盾。局部 Darboux 坐标没有这样的整体积分约束。
 
 \subsection{紧性和相对版本}
 \label{g4:subsec:1302:03}
-待撰写
+Gray 方程的逐点求解不使用紧性。紧性进入的是流的存在时间；在非紧流形上，可以用共同紧支条件控制流，也可以围绕一条始终固定的子流形缩小初值邻域。后者正是建立邻域模型所需的形式。
+
+\begin{proposition}\label{g4:prop:1302:relative-gray}
+	设 \(M^{2n+1}\) 为无边界光滑流形，\(\alpha_t\) 是其上的光滑接触形式族。
+	\begin{enumerate}
+		\item 若存在紧集 \(K\subset M\)，使 \(\dot\alpha_t|_{\xi_t}=0\) 在 \(M\setminus K\) 上对所有 \(t\in[0,1]\) 成立，则 Gray 方程的流是整个 \(M\) 上的同位，在 \(K\) 外恒等，并满足式\eqref{g4:eq:1302:gray-factor}。
+		\item 若 \(S\subset M\) 为无边界嵌入子流形，且对每个 \(x\in S\) 有 \((\alpha_t)_x=(\alpha_0)_x\) 作为整个 \(\mathrm{T}_x^*M\) 中的协向量成立，则存在含 \(S\) 的开集 \(U\)，使 Gray 方程的流 \(\varphi_t:U\to M\) 对 \(0\le t\le1\) 都存在。它逐点固定 \(S\)，每个 \(\varphi_t\) 都是到开像的微分同胚，并满足式\eqref{g4:eq:1302:gray-factor}及 \(g_t|_S=1\)。此项不要求 \(S\) 紧致。
+	\end{enumerate}
+\end{proposition}
+\begin{proof}
+	第一项中，非退化性迫使 \(X_t=0\) 在 \(K\) 外成立，故这族场具有共同紧支。在紧集内，光滑场的有限时间解可继续延拓；紧集外则为常值解。因此正向与反向演化在整个时段都存在，得到同位和所述固定性质。拉回等式来自\cref{g4:lem:1302:gray-field}。
+
+	第二项中，\((\dot\alpha_t)_x=0\) 对 \(x\in S\) 成立，故 \(X_t(x)=0\) 及 \(h_t(x)=0\)。每个这样的点都是存在于整个时段的常值解。固定 \(x\)，用局部存在与初值连续依赖，沿紧时间区间作有限次接续，得到 \(x\) 的一个初值邻域 \(U_x\)，其中所有初值解都存在到时间1。令 \(U=\bigcup_{x\in S}U_x\)，唯一性使各片演化相容，反向演化给出每张时间映射的逆。式\eqref{g4:eq:1302:gray-factor}给出拉回等式；沿 \(S\) 的积分为零，所以 \(g_t|_S=1\)。非紧时允许 \(U_x\) 的大小随 \(x\) 变化。
+\end{proof}
+
+条件 \((\alpha_t)_x=(\alpha_0)_x\) 检验的是整个环境切空间。只要求限制到 \(\mathrm{T}_xS\) 后相等，便不能从 Gray 方程推出 \(X_t(x)=0\)。例如在 \(\mathbb R^3_{q,p,z}\) 上取 \(\alpha_t=\mathrm{d}z-p\,\mathrm{d}q+t\,\mathrm{d}p\) 及 \(S=\{p=z=0\}\)。所有 \(\alpha_t\) 在 \(S\) 上的拉回都为零，但方程给出
+\[
+	X_t=-\partial_q-p\partial_z,
+\]
+它沿 \(S\) 平移而不逐点固定 \(S\)。这里 \(\alpha_t\wedge\mathrm{d}\alpha_t=\mathrm{d}z\wedge\mathrm{d}q\wedge\mathrm{d}p\)，所以整条路径确实保持接触。
+
+\ProseParagraphBreak
+
+对邻域比较，还须先保证连接两端的路径始终接触。下面的条件把这一点落实在共同子流形的整个环境线性数据上。
+
+\begin{corollary}[相对接触邻域比较]\label{g4:cor:1302:contact-neighborhood-comparison}
+	设 \(S\) 是无边界光滑流形 \(M^{2n+1}\) 中的闭的无边界嵌入子流形，\(\alpha_0,\alpha_1\) 为 \(S\) 的某共同邻域上的接触形式。若对每个 \(x\in S\)，有
+	\[
+		(\alpha_0)_x=(\alpha_1)_x,\qquad
+		(\mathrm{d}\alpha_0)_x=(\mathrm{d}\alpha_1)_x
+	\]
+	作为整个环境切空间上的一形式与二形式成立，则存在含 \(S\) 的开集 \(U\)、到开像的微分同胚 \(\varphi:U\to M\) 及正函数 \(g\)，使
+	\[
+		\varphi|_S=\operatorname{id}_S,\qquad
+		\varphi^*\alpha_1=g\alpha_0,\qquad g|_S=1.
+	\]
+\end{corollary}
+\begin{proof}
+	令 \(\alpha_t=(1-t)\alpha_0+t\alpha_1\)。在 \(S\) 上，其值与外微分均不依赖 \(t\)，所以 \(\alpha_t\wedge(\mathrm{d}\alpha_t)^n\) 始终非零。对每个 \(x\in S\)，利用接触条件的开性和 \([0,1]\) 的紧性，可取共同点邻域 \(V_x\)，使整条路径在 \(V_x\) 上接触。取这些邻域的并，再应用\cref{g4:prop:1302:relative-gray}第二项，便得到全时段的邻域流。令 \(\varphi=\varphi_1\)、\(g=g_1\) 即得结论。
+\end{proof}
+
+这个推论与\cref{g4:thm:0803:relative-moser}具有相同的组织方式：匹配子流形上的环境线性数据，在其附近插值，再用固定子流形的流修正。接触版本的结论是形式相差正函数，因而直接识别共定向接触分布。
 
 \subsection{Legendrian 邻域模型}
 \label{g4:subsec:1302:04}
-待撰写
+接触超平面不能形成余维一的积分叶，但仍容许较低维的切向子流形。回顾\cref{g4:def:1301:legendrian}，Legendrian 子流形 \(i:L^n\hookrightarrow(M^{2n+1},\ker\alpha)\) 满足 \(i^*\alpha=0\)。于是 \(i^*\mathrm{d}\alpha=\mathrm{d}(i^*\alpha)=0\)，其切空间在每个辛超平面 \((\xi_x,\mathrm{d}\alpha_x|_{\xi_x})\) 内都是 Lagrange 子空间。这个切向性质将决定所有横向方向的模型。
+
+\ProseParagraphBreak
+
+一阶喷射空间 \(J^1L=\mathrm{T}^*L\times\mathbb R\) 带有 \(\alpha_J=\mathrm{d}z-\lambda_L\)，其中 \(\lambda_L\) 是余切丛的典范一形式。零截面
+\[
+	s:L\longrightarrow J^1L,\qquad s(q)=(q,0,0)
+\]
+满足 \(s^*\alpha_J=0\)，因而是 Legendrian 子流形。下面证明这一例子给出了任意紧 Legendrian 子流形的邻域模型。
+
+\begin{theorem}[Legendrian 邻域定理]\label{g4:thm:1302:legendrian-neighborhood}
+	设 \((M^{2n+1},\alpha)\) 为无边界接触流形，\(i:L^n\hookrightarrow M\) 为紧无边界 Legendrian 嵌入。则存在 \(J^1L\) 中零截面的开邻域 \(U\)、\(M\) 中 \(i(L)\) 的开邻域 \(V\)、微分同胚 \(\Psi:U\to V\) 及光滑正函数 \(g\)，使
+	\[
+		\Psi\circ s=i,\qquad
+		\Psi^*\alpha=g(\mathrm{d}z-\lambda_L),\qquad
+		g\circ s=1.
+	\]
+	因此，\(L\) 的邻域作为共定向接触流形，与一阶喷射空间的零截面邻域接触同胚。
+\end{theorem}
+\begin{proof}
+	我们先匹配沿 \(L\) 的切空间及接触形式，再用相对比较把这一线性匹配扩展为邻域匹配。将 \(\mathrm{T}L\) 通过 \(\mathrm{d}i\) 视为 \(\xi|_{i(L)}\) 的子丛。由\cref{g4:thm:0703:bundle-existence}，辛向量丛 \((\xi|_{i(L)},\mathrm{d}\alpha|_\xi)\) 有光滑相容几乎复结构 \(J\)。具体地，可在这个向量丛上取任意度量，再作该定理中的逐纤维极分解；所得正定度量为
+	\[
+		g_\xi(u,v)=\mathrm{d}\alpha(u,Jv).
+	\]
+	记 \(h=i^*g_\xi\)，并以 \(h^\sharp:\mathrm{T}^*L\to\mathrm{T}L\) 表示度量同构。
+
+	因为 \(\mathrm{T}L\) 为 Lagrange 子丛，\(J\mathrm{T}L\) 也是 Lagrange 子丛，且与 \(\mathrm{T}L\) 互补：若 \(Jv\in\mathrm{T}L\)，则 \(\mathrm{d}\alpha(v,Jv)=0\)，正定性给出 \(v=0\)。再加上 Reeb 方向，有
+	\[
+		\mathrm{T}M|_{i(L)}
+		=\mathrm{d}i(\mathrm{T}L)\oplus J\mathrm{d}i(\mathrm{T}L)\oplus\mathbb RR_\alpha.
+	\]
+	另一方面，\(J^1L\) 沿零截面的切丛有规范分裂
+	\[
+		s^*\mathrm{T}(J^1L)=\mathrm{T}L\oplus\mathrm{T}^*L\oplus\mathbb R.
+	\]
+	定义覆盖 \(i\) 的丛同构
+	\begin{equation}\label{g4:eq:1302:legendrian-linear-map}
+		F_q(u,p,a)=\mathrm{d}i_q(u)+J\mathrm{d}i_q(h^\sharp p)+aR_\alpha(i(q)).
+	\end{equation}
+	它在零截面的切向上为 \(\mathrm{d}i\)，而且
+	\[
+		\alpha(F_q(u,p,a))=a=(\alpha_J)_{s(q)}(u,p,a).
+	\]
+	检验外微分时，Reeb 项与任何向量配对都为零，同类的两个 Lagrange 项也为零；两个混合项给出
+	\[
+		\begin{aligned}
+		\mathrm{d}\alpha\bigl(F_q(u,p,a),F_q(v,r,b)\bigr)
+		&=r(u)-p(v)\\
+		&=(\mathrm{d}\alpha_J)_{s(q)}\bigl((u,p,a),(v,r,b)\bigr).
+		\end{aligned}
+	\]
+	最后一式使用 \(\mathrm{d}\alpha_J=-\mathrm{d}\lambda_L=\sum_j\mathrm{d}q^j\wedge\mathrm{d}p_j\)，与本卷的余切辛形式约定一致。
+
+	\cref{g4:lem:0803:realize-first-jet}把这样的环境切丛同构实现为邻域微分同胚 \(\Phi\)，使 \(\Phi\circ s=i\)、\(\mathrm{d}\Phi|_{s(L)}=F\)。该引理的构造是在两侧选互相对应的切向补丛，用短向量的指数映射给出管状坐标，再以 \(F\) 连接两侧纤维；这里零截面与 \(i(L)\) 都是闭嵌入，故可直接应用。
+
+	由上面的两个配对计算，\(\Phi^*\alpha\) 与 \(\alpha_J\) 沿零截面作为整个环境一形式相等，其外微分也相等。\cref{g4:cor:1302:contact-neighborhood-comparison}于是给出固定零截面的邻域微分同胚 \(\varphi\)，使
+	\[
+		\varphi^*\Phi^*\alpha=g\alpha_J,\qquad g|_{s(L)}=1.
+	\]
+	令 \(\Psi=\Phi\circ\varphi\)，并取其开像为 \(V\)，便得到全部结论。
+\end{proof}
+
+\begin{example}\label{g4:exm:1302:legendrian-graphs}
+	在 \(J^1L\) 中，光滑函数 \(f:L\to\mathbb R\) 的一阶喷射
+	\[
+		j^1f(q)=(q,\mathrm{d}f_q,f(q))
+	\]
+	满足 \((j^1f)^*(\mathrm{d}z-\lambda_L)=\mathrm{d}f-\mathrm{d}f=0\)，因而为 Legendrian 嵌入。反过来，若投影到 \(L\) 为恒等的图像 \(q\mapsto(q,p(q),z(q))\) 是 Legendrian，则拉回方程就是 \(p=\mathrm{d}z\)，所以它恰为 \(j^1z\)。当 \(L\) 紧且 \(f\) 的值与一阶导数充分小时，这个图像留在\cref{g4:thm:1302:legendrian-neighborhood}的 \(U\) 内，再由 \(\Psi\) 送回原流形，即得到 \(L\) 附近的 Legendrian 子流形。函数的值控制 Reeb 方向的位移，微分控制余切方向的位移。
+\end{example}
+
+邻域模型说明，Legendrian 子流形附近的接触结构由一阶喷射空间统一描述。接下来把这个模型投影到较低维空间：图像的斜率将恢复被省略的余切坐标，而不同分支在投影中的交会会记录 Reeb 弦。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

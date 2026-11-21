@@ -1,35 +1,249 @@
 % !TeX root = ../../Book4.tex
 % 纲要标题：### 17.3 Kähler 恒等式
 % 纲要位置：几何学计划纲要.md，第 4148 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
 % * 正规全纯标架和局部计算
-% * Λ 与 ∂、∂̄ 的交换子
+% * Kähler 交换子恒等式
 % * 两种 Laplace 算子的关系
-% * 丛值推广所需的曲率修正
+% * 丛值 Kähler 恒等式与曲率
 % 
 % 纲要内容结束
 
 \section{Kähler 恒等式}
 \label{g4:sec:1703}
 
-待撰写
+上一节的 \(L\) 与 \(\Lambda\) 只作用于同一点的外代数。要使它们控制整体上同调，还必须知道它们与微分算子是否相容。Kähler 条件正是在这里发挥作用：它允许在一个点同时消去度量的一阶变化，于是关于微分、伴随与收缩的一阶恒等式都能由平坦空间的计算得到。这些恒等式将把实外微分的 Laplace 算子与两个复微分的 Laplace 算子联系起来。经典局部计算可对照\cite[第0章第7节，第111--116页]{GriffithsHarris1994}；下文采用上一节的单位余标架归一化。
 
 \subsection{正规全纯标架和局部计算}
 \label{g4:subsec:1703:01}
-待撰写
+实黎曼正规坐标可以消去联络系数，却不一定全纯；任意全纯坐标又未必消去度量的一阶导数。我们需要这两项同时成立。以下把 Hermitian 度量写成
+\[
+	g=\operatorname{Re}\sum_{j,k}g_{j\bar k}\,\mathrm dz_j\otimes\mathrm d\bar z_k,
+	\qquad
+	\omega=\frac{\mathrm i}{2}\sum_{j,k}g_{j\bar k}\,\mathrm dz_j\wedge\mathrm d\bar z_k.
+\]
+这里 \(g_{j\bar k}=\overline{g_{k\bar j}}\)。\(\mathrm d\omega=0\) 的 \((2,1)\) 部分给出
+\begin{equation}\label{g4:eq:1703:kahler-coefficient-symmetry}
+	\partial_lg_{j\bar k}=\partial_jg_{l\bar k}.
+\end{equation}
+这个对称性使二次全纯换坐标足以消去全部一阶系数。
 
-\subsection{\texorpdfstring{\(\Lambda\) 与 \(\partial\)、\(\bar{\partial}\) 的交换子}{\GeometryPdfCapitalLambda{} 与 ∂、\={∂} 的交换子}}
+\begin{proposition}\label{g4:prop:1703:normal-coordinates}
+	在 Kähler 流形 \((X,J,g,\omega)\) 的任意点 \(x\)，存在中心在 \(x\) 的全纯坐标，使
+	\[
+		g_{j\bar k}(x)=\delta_{jk},\qquad
+		\partial_lg_{j\bar k}(x)=\partial_{\bar l}g_{j\bar k}(x)=0.
+	\]
+	若另给全纯 Hermitian 丛 \(E\)，还可同时取其局部全纯标架，使丛度量矩阵在 \(x\) 为 \(I\)，且一阶导数为零。
+\end{proposition}
+\begin{proof}
+	先作复线性换坐标使 \(g_{j\bar k}(x)=\delta_{jk}\)，再把 \(x\) 记为原点。置 \(c_{j\bar a,l}=\partial_lg_{j\bar a}(0)\)，由\eqref{g4:eq:1703:kahler-coefficient-symmetry}知它对 \(j,l\) 对称。以
+	\[
+		z_a=w_a-\frac12\sum_{j,l}c_{j\bar a,l}w_jw_l
+	\]
+	定义换坐标。其原点微分为恒等，故全纯逆函数定理保证在小邻域中可逆。新度量系数为
+	\[
+		g'_{j\bar k}(w)=\sum_{a,b}g_{a\bar b}(z(w))
+		\frac{\partial z_a}{\partial w_j}
+		\overline{\frac{\partial z_b}{\partial w_k}}.
+	\]
+	在原点对 \(w_l\) 求导，最后一个共轭全纯因子的导数为零，其余两项分别为 \(c_{j\bar k,l}\) 和 \(-c_{j\bar k,l}\)。所以所有 \(\partial_lg'_{j\bar k}(0)\) 消失；共轭对称性给出反全纯导数也消失。丛标架的归一化由\cref{g4:prop:1603:normal-holomorphic-frame}完成，它只改变丛标架，不改变已选底坐标。
+\end{proof}
+
+在这样的坐标中，令 \(\zeta_j=\mathrm dz_j/\sqrt2\)，\(Z_j=\sqrt2\,\partial_{z_j}\)。在考察点，\(\zeta_j,\bar\zeta_j\) 是复化余切空间的正交单位基，\(Z_j\) 与 \(\zeta_j\) 对偶，且
+\[
+	\omega=\mathrm i\sum_j\zeta_j\wedge\bar\zeta_j.
+\]
+记 \(a_j\)、\(b_j\) 分别为左外乘 \(\zeta_j\)、\(\bar\zeta_j\)，以 \(a_j^*,b_j^*\) 表示其点态 Hermitian 伴随。对外代数单项式逐项删除相应因子，得到
+\begin{equation}\label{g4:eq:1703:creation-contraction}
+	\begin{gathered}
+		a_j^*a_k+a_ka_j^*=\delta_{jk}I,
+		\qquad b_j^*b_k+b_kb_j^*=\delta_{jk}I,\\
+		a_j^*b_k+b_ka_j^*=0,
+		\qquad b_j^*a_k+a_kb_j^*=0.
+	\end{gathered}
+\end{equation}
+同类外乘之间、同类收缩之间以及不同型的两个收缩之间都反交换。这些式子中的常数为 \(1\)，因为已经把 \(\mathrm dz_j\) 除以 \(\sqrt2\)。
+
+\ProseParagraphBreak
+
+在该点，微分与形式伴随因此写成
+\begin{equation}\label{g4:eq:1703:local-differentials}
+	\begin{aligned}
+		\partial&=\sum_ja_jZ_j,&
+		\bar\partial&=\sum_jb_j\bar Z_j,\\
+		\partial^*&=-\sum_ja_j^*\bar Z_j,&
+		\bar\partial^*&=-\sum_jb_j^*Z_j.
+	\end{aligned}
+\end{equation}
+这里求导只作用于形式在坐标余标架中的系数。伴随式来自紧支形式的局部分部积分：\(Z_j\) 的形式伴随在考察点为 \(-\bar Z_j\)，因为体积密度和度量矩阵的一阶导数都为零。一般位置出现的度量导数项在这个点恰好消失。这是把平坦计算搬到流形上所需的全部一阶信息。
+
+\subsection{Kähler 交换子恒等式}
 \label{g4:subsec:1703:02}
-待撰写
+在同一点，由 \(L=\omega\wedge\) 和 \(\Lambda=L^*\)，有
+\[
+	L=\mathrm i\sum_ja_jb_j,
+	\qquad \Lambda=-\mathrm i\sum_jb_j^*a_j^*.
+\]
+先与单个外乘算子交换。用\eqref{g4:eq:1703:creation-contraction}可得
+\[
+	[b_j^*a_j^*,a_k]=\delta_{jk}b_j^*,
+	\qquad
+	[b_j^*a_j^*,b_k]=-\delta_{jk}a_j^*.
+\]
+例如第一式把 \(a_j^*a_k\) 换成 \(\delta_{jk}-a_ka_j^*\)，再把 \(b_j^*\) 移过 \(a_k\)，两项含两个收缩的表达式正好抵消。因此
+\begin{equation}\label{g4:eq:1703:lambda-wedge}
+	[\Lambda,a_k]=-\mathrm i b_k^*,
+	\qquad [\Lambda,b_k]=\mathrm i a_k^*.
+\end{equation}
+这里及以下 \([P,Q]=PQ-QP\) 为通常交换子；\(L,\Lambda\) 的总次数为偶数，所以这也等于相应的分次交换子。
+
+\ProseParagraphBreak
+下面的算子关系称为\term[Kahler hengdengshi]{Kähler 恒等式}[Kähler identities]。
+
+\begin{theorem}[Kähler 恒等式]\label{g4:thm:1703:kahler-identities}
+	在任意 Kähler 流形上，光滑复值形式满足
+	\begin{equation}\label{g4:eq:1703:kahler-identities}
+		[\Lambda,\partial]=\mathrm i\bar\partial^*,
+		\qquad
+		[\Lambda,\bar\partial]=-\mathrm i\partial^*.
+	\end{equation}
+	其伴随形式为
+	\[
+		[L,\partial^*]=\mathrm i\bar\partial,
+		\qquad [L,\bar\partial^*]=-\mathrm i\partial.
+	\]
+	这些是局部微分算子恒等式，不要求流形紧。
+\end{theorem}
+\begin{proof}
+	取上一小节的正规全纯坐标。\(\Lambda\) 的系数在考察点的一阶导数为零，故在该点可把系数导数移过 \(\Lambda\)。结合\eqref{g4:eq:1703:local-differentials}及\eqref{g4:eq:1703:lambda-wedge}，得到
+	\[
+		[\Lambda,\partial]=-\mathrm i\sum_jb_j^*Z_j
+		=\mathrm i\bar\partial^*,\qquad
+		[\Lambda,\bar\partial]=\mathrm i\sum_ja_j^*\bar Z_j
+		=-\mathrm i\partial^*.
+	\]
+	考察点任意，因而恒等式处处成立。对第一式取形式伴随，得到 \([\partial^*,L]=-\mathrm i\bar\partial\)；对第二式同样操作，便得到所列伴随式。形式伴随可在紧支测试形式上定义，所以这一步也不需要紧性。
+\end{proof}
+
+可以在复直线上检查其中的符号。对 \(f\,\mathrm dz\)，\(\Lambda(f\,\mathrm dz)=0\)，而
+\[
+	\Lambda\bar\partial(f\,\mathrm dz)
+	=\Lambda(-f_{\bar z}\,\mathrm dz\wedge\mathrm d\bar z)
+	=2\mathrm i f_{\bar z}.
+\]
+另一方面，\(\partial^*(f\,\mathrm dz)=-2f_{\bar z}\)，故确为 \([\Lambda,\bar\partial]=-\mathrm i\partial^*\)。这个低维计算同时检验了 \(\omega=(\mathrm i/2)\mathrm dz\wedge\mathrm d\bar z\) 的归一化。
 
 \subsection{两种 Laplace 算子的关系}
 \label{g4:subsec:1703:03}
-待撰写
+定义三个非负形式 Laplace 算子
+\[
+	\Delta_{\mathrm d}=\mathrm d\mathrm d^*+\mathrm d^*\mathrm d,
+	\quad \Delta_\partial=\partial\partial^*+\partial^*\partial,
+	\quad \Delta_{\bar\partial}=\bar\partial\bar\partial^*+\bar\partial^*\bar\partial.
+\]
+在紧流形上，“非负”来自与自身配对后的能量恒等式；其局部表达式和以下算子等式仍适用于非紧流形。
 
-\subsection{丛值推广所需的曲率修正}
+\begin{theorem}\label{g4:thm:1703:laplacian-identities}
+	在 Kähler 流形上，有
+	\begin{equation}\label{g4:eq:1703:laplacian-identities}
+		\Delta_{\mathrm d}=2\Delta_\partial=2\Delta_{\bar\partial}.
+	\end{equation}
+	此外，\(L,\Lambda,\partial,\bar\partial\) 及两种复微分的形式伴随均与 \(\Delta_{\mathrm d}\) 交换；特别地，\(\Delta_{\mathrm d}\) 保持 \((p,q)\) 型。
+\end{theorem}
+\begin{proof}
+	记 \(\{P,Q\}=PQ+QP\)。由 \(\partial^2=0\) 和\eqref{g4:eq:1703:kahler-identities}，
+	\[
+		\mathrm i\{\partial,\bar\partial^*\}
+		=\{\partial,[\Lambda,\partial]\}
+		=\partial\Lambda\partial-\partial^2\Lambda
+		+\Lambda\partial^2-\partial\Lambda\partial=0.
+	\]
+	同理 \(\{\bar\partial,\partial^*\}=0\)。展开 \(\mathrm d=\partial+\bar\partial\) 的 Laplace 算子，两组混合项消失，所以 \(\Delta_{\mathrm d}=\Delta_\partial+\Delta_{\bar\partial}\)。
+
+	又因 \(\partial\bar\partial+\bar\partial\partial=0\)，直接展开得到
+	\[
+		\{\bar\partial,[\Lambda,\partial]\}
+		+\{\partial,[\Lambda,\bar\partial]\}=0.
+	\]
+	利用 \(\bar\partial^*=-\mathrm i[\Lambda,\partial]\)、\(\partial^*=\mathrm i[\Lambda,\bar\partial]\)，便有
+	\[
+		\Delta_{\bar\partial}
+		=-\mathrm i\{\bar\partial,[\Lambda,\partial]\}
+		=\mathrm i\{\partial,[\Lambda,\bar\partial]\}
+		=\Delta_\partial.
+	\]
+	这证明了\eqref{g4:eq:1703:laplacian-identities}。
+
+	从 \(\partial^2=0\) 可直接看出 \(\partial\Delta_\partial=\Delta_\partial\partial\)，其伴随也与 \(\Delta_\partial\) 交换；\(\bar\partial\) 同理。由 Laplace 等式，四个交换关系均可改写成与 \(\Delta_{\mathrm d}\) 交换。
+
+	最后，\(\partial\omega=\bar\partial\omega=0\) 给出 \([L,\partial]=[L,\bar\partial]=0\)。结合上一定理的伴随式，
+	\[
+		[L,\Delta_{\bar\partial}]
+		=\bar\partial[L,\bar\partial^*]+[L,\bar\partial^*]\bar\partial
+		=-\mathrm i(\bar\partial\partial+\partial\bar\partial)=0.
+	\]
+	再取伴随得到 \([\Lambda,\Delta_{\bar\partial}]=0\)。而 \(\Delta_{\bar\partial}\) 保持双次数，故 \(\Delta_{\mathrm d}\) 也保持双次数。
+\end{proof}
+
+在紧 Kähler 流形上，三种调和条件因而相同。例如一个全纯 \((p,0)\) 形式 \(\alpha\) 满足 \(\bar\partial\alpha=0\)，而 \(\bar\partial^*\alpha\) 的反全纯次数为 \(-1\)，故为零。于是 \(\Delta_{\mathrm d}\alpha=0\)，再由整体能量恒等式得到 \(\mathrm d\alpha=0\)。这里从 Laplace 方程推出一阶闭性使用了紧性；在非紧的 \(\mathbb C^2\) 上，\(z_1\mathrm dz_2\) 全纯且满足平坦 Laplace 方程，但其外微分不为零。
+
+\subsection{丛值 Kähler 恒等式与曲率}
 \label{g4:subsec:1703:04}
-待撰写
+对全纯 Hermitian 丛 \((E,h)\)，用第十六章的陈联络写
+\[
+	\mathrm d_\nabla=\mathrm D'+\mathrm D'',
+	\qquad \mathrm D''=\bar\partial_E,
+	\qquad F=F_\nabla.
+\]
+\(L,\Lambda\) 作用于形式因子并在 \(E\) 上作恒等。陈曲率是 \((1,1)\) 型，故
+\begin{equation}\label{g4:eq:1703:bundle-squares}
+	(\mathrm D')^2=(\mathrm D'')^2=0,
+	\qquad \mathrm D'\mathrm D''+\mathrm D''\mathrm D'=F\wedge\mathord\cdot.
+\end{equation}
+最后一项作为形式上的算子，一般不为零。这正是丛值 Laplace 等式需要修正的地方。
+
+\begin{proposition}\label{g4:prop:1703:bundle-curvature-identity}
+	设 \(X\) 为 Kähler 流形，\((E,h)\) 为全纯 Hermitian 丛，\(\mathrm D',\mathrm D''\) 是其陈联络的两型分量。则
+	\begin{equation}\label{g4:eq:1703:bundle-kahler}
+		[\Lambda,\mathrm D']=\mathrm i(\mathrm D'')^*,
+		\qquad [\Lambda,\mathrm D'']=-\mathrm i(\mathrm D')^*.
+	\end{equation}
+	若 \(\Delta'=\mathrm D'(\mathrm D')^*+(\mathrm D')^*\mathrm D'\)，\(\Delta''=\mathrm D''(\mathrm D'')^*+(\mathrm D'')^*\mathrm D''\)，则
+	\begin{equation}\label{g4:eq:1703:bundle-laplacian}
+		\Delta''=\Delta'+[\mathrm iF\wedge\mathord\cdot,\Lambda].
+	\end{equation}
+	右端的曲率交换子为零阶算子，保持双次数。
+\end{proposition}
+\begin{proof}
+	在任意考察点同时使用\cref{g4:prop:1703:normal-coordinates}中的底坐标与丛标架。底度量及丛度量的一阶导数都为零，陈联络矩阵也在该点为零。\(\mathrm D',\mathrm D''\) 及其伴随的一阶表达式因此与标量情形完全相同，只多出一个恒等系数因子。\eqref{g4:eq:1703:lambda-wedge}逐系数给出\eqref{g4:eq:1703:bundle-kahler}。
+
+	为比较平方，记 \(A=\mathrm D'\)、\(B=\mathrm D''\)、\(C=AB+BA=F\wedge\mathord\cdot\)。交换子恒等式给出 \(B^*=-\mathrm i[\Lambda,A]\)、\(A^*=\mathrm i[\Lambda,B]\)，故
+	\[
+		\begin{aligned}
+		\Delta''-\Delta'
+		&=-\mathrm i\bigl(\{B,[\Lambda,A]\}+\{A,[\Lambda,B]\}\bigr)\\
+		&=-\mathrm i[\Lambda,AB+BA]
+		=[\mathrm iC,\Lambda].
+		\end{aligned}
+	\]
+	中间一步只需将四个乘积展开：含 \(A\Lambda B\) 和 \(B\Lambda A\) 的项成对抵消，余项为 \(\Lambda C-C\Lambda\)。这是\eqref{g4:eq:1703:bundle-laplacian}。曲率外乘和 \(\Lambda\) 都是零阶算子，且型的变化依次为 \((1,1)\) 与 \((-1,-1)\)，所以交换子保持双次数。
+\end{proof}
+
+\begin{example}\label{g4:exm:1703:line-curvature-term}
+	在平坦 \(\mathbb C^n\) 上的平凡全纯线丛中取度量 \(h=e^{-a|z|^2/2}\)，其中 \(a\) 为实常数。则
+	\[
+		F=\frac a2\sum_j\mathrm dz_j\wedge\mathrm d\bar z_j,
+		\qquad \mathrm iF=a\omega.
+	\]
+	由于 \([\Lambda,L]\) 在 \(k=p+q\) 次形式上为 \(n-k\)，有
+	\[
+		[\mathrm iF\wedge\mathord\cdot,\Lambda]
+		=a[L,\Lambda]=a(k-n)I.
+	\]
+	因此即使底空间平坦，丛度量有曲率时两种复 Laplace 算子仍可不同；当 \(a>0\)、\(p=n\)、\(q>0\) 时，修正项为正数 \(aq\)。下一章将把一般曲率二次型与整体能量估计结合，讨论何时这些正项迫使上同调消失。
+\end{example}
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

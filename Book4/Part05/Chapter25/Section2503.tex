@@ -1,40 +1,294 @@
 % !TeX root = ../../Book4.tex
 % 纲要标题：### 25.3 辛路径与轨道分次
 % 纲要位置：几何学计划纲要.md，第 4532 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
 % * 平凡化和封口的选择
-% * Maslov 与 Conley–Zehnder 指数
-% * 正向小旋转的规范
+% * Maslov 指数与 Conley–Zehnder 指数
+% * 平面旋转的 Conley–Zehnder 指数
 % * c₁ 消失与封口独立性
-% * 与 Morse(−H) 对应的分次
+% * Morse 指数与 Floer 分次
 % 
 % 纲要内容结束
 
 \section{辛路径与轨道分次}
 \label{g4:sec:2503}
 
-待撰写
+周期轨道的线性化决定了附近解如何伸缩、旋转。由于作用泛函的 Hessian 同时有无穷多个正、负方向，直接数负特征值不能给出有限的 Morse 指数。本节从线性化流得到一条有限维辛矩阵路径，再用它穿过特征值 \(1\) 的方式定义整数。封口负责确定平凡化的同伦类，而小自治 Hamilton 函数的计算负责确定这个整数与链复形分次的关系。
 
 \subsection{平凡化和封口的选择}
 \label{g4:subsec:2503:01}
-待撰写
+设 \(x:\mathbb R/\mathbb Z\to M\) 是可缩的一周期 Hamilton 轨道，\(v:D^2\to M\) 是封口，满足 \(v(e^{2\pi\mathrm{i}t})=x(t)\)。在可缩的圆盘上，辛向量丛 \(v^*\mathrm{T}M\) 有辛平凡化。将它限制到边界，记为
+\[
+	\tau_t:(\mathbb R^{2n},\omega_0)\longrightarrow(\mathrm{T}_{x(t)}M,\omega),
+	\qquad \tau_1=\tau_0.
+\]
+例如，固定相容概复结构后，可以在圆盘上选酉标架；其存在性来自向量丛在可缩底空间上的平凡性。
+\ProseParagraphBreak
+记 Hamilton 流为 \(\varphi_H^t\)。线性化流在上述标架中的矩阵为
+\begin{equation}\label{g4:eq:2503:linearized-path}
+	\Psi_{x,v}(t)=\tau_t^{-1}\circ\mathrm{d}\varphi_H^t(x(0))\circ\tau_0,
+	\qquad 0\le t\le1.
+\end{equation}
+这是 \(\operatorname{Sp}(2n,\mathbb R)\) 中的路径，满足 \(\Psi_{x,v}(0)=I\)。轨道非退化恰好表示
+\[
+	\det\bigl(\Psi_{x,v}(1)-I\bigr)\ne0.
+\]
+初点必为恒等矩阵，因此初点总有特征值 \(1\)；指数定义必须允许这一端点交叉。
+\ProseParagraphBreak
+若将边界标架改为 \(\widetilde\tau_t=\tau_tG(t)\)，其中 \(G:S^1\to\operatorname{Sp}(2n,\mathbb R)\)，则
+\begin{equation}\label{g4:eq:2503:frame-change}
+	\widetilde\Psi(t)=G(t)^{-1}\Psi(t)G(0).
+\end{equation}
+若两标架都在同一封口上延拓，\(G\) 也在圆盘上延拓，故它是零伦环路。不同封口所给环路则可能有非零绕数。先构造辛路径指数，再计算这个绕数对指数的影响，可以同时处理两种选择。
 
-\subsection{Maslov 与 Conley–Zehnder 指数}
+\subsection{Maslov 指数与 Conley–Zehnder 指数}
 \label{g4:subsec:2503:02}
-待撰写
+\subsecref{g4:subsec:2204:03}中的 Maslov 指数用全实边界条件的复行列式相位计数。本节需要的是一条 Lagrange 子空间路径相对一个固定子空间的指数，端点允许落在相交位置。它可以直接由对称矩阵的惯性变化构造；这样既能处理端点，也能证明交叉计数不依赖扰动。以下构造采用\cite[1992年作者稿第2节及注5.4]{RobbinSalamon1993Maslov}的规范。
+\ProseParagraphBreak
+用 \(\operatorname{Lag}(W)\) 表示辛空间 \(W\) 的全体 Lagrange 子空间组成的 Grassmann 流形。它的局部坐标来自选定补空间后的图表示。
 
-\subsection{正向小旋转的规范}
+\begin{lemma}\label{g4:lem:2503:graph-charts}
+	设 \((W,\Omega)\) 是 \(2m\) 维实辛向量空间，\(L_0\subset W\) 是固定的 Lagrange 子空间。对每个 Lagrange 子空间 \(L\)，存在同时横截于 \(L_0,L\) 的 Lagrange 子空间 \(K\)。在所有横截于 \(K\) 的 Lagrange 子空间上，写
+	\[
+		L=\{z+T_Lz:z\in L_0\},\qquad
+		q_K(L)(z,w)=\Omega(z,T_Lw).
+	\]
+	则 \(q_K(L)\) 是对称形式，且 \(\ker q_K(L)=L\cap L_0\)，这里通过图的投影识别两空间。在两张这样的坐标图的重叠处，\(\operatorname{sign}q_K(L)-\operatorname{sign}q_{K'}(L)\) 局部常值。符号差 \(\operatorname{sign}q\) 指正特征值数减去负特征值数，不计零特征值。
+\end{lemma}
+\begin{proof}
+	先在 \(L_0\cap L\) 中选基并补成辛基。对其辛正交空间取商后，余下的两个 Lagrange 子空间横截，因而可以选对偶基。所得辛基可记为 \(e_1,\ldots,e_m,f_1,\ldots,f_m\)，使
+	\[
+		L_0=\operatorname{span}(e_1,\ldots,e_m),\qquad
+		L=\operatorname{span}(e_1,\ldots,e_k,f_{k+1},\ldots,f_m).
+	\]
+	于是由 \(f_1,\ldots,f_k,e_{k+1}+f_{k+1},\ldots,e_m+f_m\) 张成的空间就是所需 \(K\)。图的各向同性等价于 \(\Omega(z,T_Lw)=\Omega(w,T_Lz)\)，从而得到对称性及核的识别。
+
+	证明最后的断言时，取 \(L_0\) 为水平空间、\(K\) 为竖直空间。记 \(L=\operatorname{graph}A\)，另一补空间为 \(K'=\{(By,y)\}\)，其中 \(A,B\) 对称。将 \((x,0)+(By,y)\) 代入 \(L\) 得到 \(y=A(x+By)\)，故另一张图的矩阵为
+	\[
+		A'=A(I-BA)^{-1},\qquad \det(I-BA)\ne0.
+	\]
+	考虑可逆对称矩阵
+	\[
+		\mathcal B(A)=\begin{pmatrix}A&I\\ I&B\end{pmatrix}.
+	\]
+	其核方程为 \(Au+v=0,\ u+Bv=0\)，代入即得 \((I-BA)u=0\)，所以它确实可逆。
+	当 \(A\) 可逆时，分块消元及 \(A'=(A^{-1}-B)^{-1}\) 给出
+	\[
+		\operatorname{sign}\mathcal B(A)
+		=\operatorname{sign}A+\operatorname{sign}(B-A^{-1})
+		=\operatorname{sign}A-\operatorname{sign}A'.
+	\]
+	当 \(A\) 不可逆时，将 \(\mathbb R^m=\ker A\oplus(\ker A)^\perp\) 代入分块矩阵。核所对应的两个变量形成 \(\bigl(\begin{smallmatrix}0&I\\ I&B_{00}\end{smallmatrix}\bigr)\)，其符号差为零；消去这组变量后，剩余块应用刚才的可逆情形。另一方面，\(A'\) 在核上也为零，在补空间上的矩阵恰为 \(A_1(I-B_{11}A_1)^{-1}\)。所以同一个等式仍成立。由于 \(\mathcal B(A)\) 在重叠处始终可逆，其符号差局部常值，结论随之成立。
+\end{proof}
+
+\begin{definition}\label{g4:def:2503:relative-maslov}
+	设 \(\Lambda:[a,b]\to\operatorname{Lag}(W)\) 连续，\(L_0\) 为固定 Lagrange 子空间。选细分 \(a=t_0<\cdots<t_N=b\)，使每段 \(\Lambda|_{[t_{j-1},t_j]}\) 落在上引理的一张图中，记相应对称形式为 \(q_j(t)\)。定义\term[xiangduimaslovzhishu]{相对 Maslov 指数}[relative Maslov index]为
+	\begin{equation}\label{g4:eq:2503:relative-maslov}
+		\mu(\Lambda,L_0)=\frac12\sum_{j=1}^N
+		\bigl(\operatorname{sign}q_j(t_j)-\operatorname{sign}q_j(t_{j-1})\bigr).
+	\end{equation}
+\end{definition}
+
+\begin{proposition}\label{g4:prop:2503:relative-properties}
+	式\eqref{g4:eq:2503:relative-maslov}不依赖细分及坐标图。它对路径连接和辛直和可加，反向路径使其变号，常辛同构不改变它。若 \(\Lambda_r(t)\) 是路径同伦，且 \(\dim(\Lambda_r(a)\cap L_0)\)、\(\dim(\Lambda_r(b)\cap L_0)\) 分别不随 \(r\) 改变，则指数不随 \(r\) 改变。此外，
+	\begin{equation}\label{g4:eq:2503:maslov-parity}
+		\mu(\Lambda,L_0)
+		-\frac{\dim(\Lambda(a)\cap L_0)-\dim(\Lambda(b)\cap L_0)}2
+		\in\mathbb Z.
+	\end{equation}
+\end{proposition}
+\begin{proof}
+	细分只拆开同一个差，不改变总和。换图时，上引理说明两个符号差函数之差在每个足够短的重叠段上常值，其端点差为零。比较两种选择时先取共同细分，即得定义独立性。连接、反向、直和及常辛同构的性质都由对称形式的相应性质得到。
+
+	对同伦方形作足够细的矩形剖分，使每个小矩形的像落在一张图中。每个小矩形边界上的符号差相消，指数和为零；所有内边也成对抵消。剩余的四条外边中，两条端点边的核维数恒定，故其非零特征值不能过零，局部符号差恒定，指数为零。两条横边的指数因此相同。
+
+	若 \(n_-(q)\) 是负特征值数，则 \(\operatorname{sign}q=m-\dim\ker q-2n_-(q)\)。代入每个分段贡献，模整数所得的半核维数差在公共端点处相消，即得最后的公式。
+\end{proof}
+
+为把定义变成可计算的公式，设 \(\Lambda\) 光滑。在满足 \(\Lambda(t_*)\cap L_0\ne0\) 的时刻，取 \(z\in\Lambda(t_*)\cap L_0\)，将它延拓为 \(z(t)\in\Lambda(t)\)，定义\term[jiaochaxing]{交叉型}[crossing form]
+\[
+	\Gamma(\Lambda,L_0,t_*)(z)=\Omega\bigl(z,\dot z(t_*)\bigr).
+\]
+两种延拓之差在 \(t_*\) 为零，其导数属于 \(\Lambda(t_*)\)，故这个值与延拓无关；极化后为对称双线性型。在图坐标中，它就是 \(\dot q(t_*)|_{\ker q(t_*)}\)。若这个限制非退化，称交叉为\term[zhengzejiaocha]{正则交叉}[regular crossing]。
+
+\begin{proposition}\label{g4:prop:2503:crossing-formula}
+	若光滑路径 \(\Lambda:[a,b]\to\operatorname{Lag}(W)\) 的交叉均正则，则交叉有限，且
+	\begin{equation}\label{g4:eq:2503:maslov-crossing}
+		\mu(\Lambda,L_0)=\tfrac12\operatorname{sign}\Gamma(a)
+		+\sum_{a<t<b}\operatorname{sign}\Gamma(t)
+		+\tfrac12\operatorname{sign}\Gamma(b).
+	\end{equation}
+	没有交叉的端点按零贡献计算。任意连续路径都可在固定端点的同伦中换成只有正则交叉的光滑路径；用这种扰动计算的结果与扰动选择无关。
+\end{proposition}
+\begin{proof}
+	在交叉时刻 \(t_*\) 附近，把图矩阵按 \(\ker q(t_*)\) 及其正交补分块为
+	\[
+		q(t)=\begin{pmatrix}a(t)&b(t)\\ b(t)^{\mathsf T}&c(t)\end{pmatrix},
+		\qquad a(t_*)=b(t_*)=0,
+	\]
+	其中 \(c(t)\) 可逆。分块消元将它合同变为 \(\operatorname{diag}(a-bc^{-1}b^{\mathsf T},c)\)。第一个块满足
+	\[
+		a(t)-b(t)c(t)^{-1}b(t)^{\mathsf T}
+		=(t-t_*)\Gamma(t_*)+o(|t-t_*|).
+	\]
+	正则性使这个块在两侧的符号差分别为 \(-\operatorname{sign}\Gamma(t_*)\) 与 \(\operatorname{sign}\Gamma(t_*)\)，而交叉时为零。因此内部交叉贡献整个符号差，端点只贡献一半。此计算也证明正则交叉孤立。交叉集合闭，定义区间紧，故交叉有限；分段相加便得到公式。
+
+	扰动的存在也归结为对称矩阵。核维数为 \(k\) 的矩阵层在核方向的局部方程是一块 \(k\) 阶对称矩阵为零，所以余维为 \(k(k+1)/2\)。先光滑逼近路径，在端点附近对核块添加一个端点消失、导数可选的微小线性项，使端点交叉正则；随后固定这些端点邻域，在内部作有限维横截扰动。具体可用有限张图及单位分解添加任意小对称矩阵参数，评价映射在每点对参数的导数满射，Sard 定理遂给出横截参数。一般位置的一维路径避开余维至少三的 \(k\ge2\) 层，并横截 \(k=1\) 层，故内部交叉均正则。充分小的图内扰动与原路径固定端点同伦。扰动独立性已经由\cref{g4:prop:2503:relative-properties}证明。
+\end{proof}
+
+现在取 \(V=(\mathbb R^{2n},\omega_0)\)，在 \(V\oplus V\) 上使用 \(\Omega=-\omega_0\oplus\omega_0\)。对角线 \(\Delta\) 及辛矩阵的图 \(\operatorname{graph}\Psi\) 都是 Lagrange 子空间，而且
+\[
+	\operatorname{graph}\Psi\cap\Delta\cong\ker(\Psi-I).
+\]
+
+\begin{definition}\label{g4:def:2503:cz-index}
+	设 \(\Psi:[0,1]\to\operatorname{Sp}(2n,\mathbb R)\) 连续，满足 \(\Psi(0)=I\)、\(\det(\Psi(1)-I)\ne0\)。定义其\term[conleyzehnderzhishu]{Conley--Zehnder 指数}[Conley--Zehnder index]为
+	\begin{equation}\label{g4:eq:2503:cz-definition}
+		\mu_{\mathrm{CZ}}(\Psi)=\mu(\operatorname{graph}\Psi,\Delta).
+	\end{equation}\symidx{\(\mu_{\mathrm{CZ}}\)：Conley--Zehnder 指数}
+	初端交空间维数为 \(2n\)，末端为零，由式\eqref{g4:eq:2503:maslov-parity}可知它是整数\footnote{康利（Charles Cameron Conley，1933--1984），美国数学家，研究动力系统，发展孤立不变集的拓扑指数理论，并与 Zehnder 共同研究 Hamilton 系统的周期轨道。这里的 Conley--Zehnder 指数用辛线性化路径记录 Hamilton 周期轨道的横截绕行，是两人周期轨道研究中的分次量。}。
+\end{definition}
+
+若 \(\Psi\) 光滑，令 \(B(t)=\dot\Psi(t)\Psi(t)^{-1}\)。微分辛条件说明 \(\omega_0(\cdot,B(t)\cdot)\) 对称。用 \(z(t)=(v,\Psi(t)v)\) 计算图路径的交叉型，在 \(\ker(\Psi(t)-I)\) 上得到
+\begin{equation}\label{g4:eq:2503:cz-crossing-form}
+	\Gamma_\Psi(t)(v)=\omega_0(v,\dot\Psi(t)v)
+	=\langle v,-J_0B(t)v\rangle.
+\end{equation}
+若交叉正则，则末端没有交叉，因而
+\begin{equation}\label{g4:eq:2503:cz-crossing}
+	\mu_{\mathrm{CZ}}(\Psi)=\tfrac12\operatorname{sign}\Gamma_\Psi(0)
+	+\sum_{0<t<1}\operatorname{sign}\Gamma_\Psi(t).
+\end{equation}
+一般图路径可先作上述 Lagrange 路径扰动来计算；图条件是相应 Grassmann 流形中的开条件，故充分小的扰动仍是辛矩阵的图。
+
+\subsection{平面旋转的 Conley–Zehnder 指数}
 \label{g4:subsec:2503:03}
-待撰写
+在 \((\mathbb R^2,\mathrm{d}x\wedge\mathrm{d}y)\) 中，\(J_0(x,y)=(-y,x)\)。考虑
+\[
+	R_\alpha(t)=e^{\alpha tJ_0}
+	=\begin{pmatrix}\cos(\alpha t)&-\sin(\alpha t)\\
+	\sin(\alpha t)&\cos(\alpha t)\end{pmatrix}.
+\]
+当 \(0<\alpha<2\pi\) 时，只有 \(t=0\) 为交叉，且
+\[
+	\Gamma_{R_\alpha}(0)(v)=\alpha\,\omega_0(v,J_0v)=\alpha|v|^2.
+\]
+它的符号差为 \(2\)，故
+\begin{equation}\label{g4:eq:2503:positive-rotation}
+	\mu_{\mathrm{CZ}}(R_\alpha)=1\qquad(0<\alpha<2\pi).
+\end{equation}
+同理，\(-2\pi<\alpha<0\) 时指数为 \(-1\)。若 \(\alpha\notin2\pi\mathbb Z\)，逐个数过整周旋转时的内部交叉，得到
+\[
+	\mu_{\mathrm{CZ}}(R_\alpha)=2\left\lfloor\frac{\alpha}{2\pi}\right\rfloor+1.
+\]
+每增加一整周，指数增加 \(2\)。对于恰好一整周的环路，末端也有交叉，此时使用相对 Maslov 指数，两端各贡献 \(1\)，总数为 \(2\)。这与\cref{g4:eq:2204:rotating-line}中实直线正向旋转一整周的 Maslov 指数相同。
+
+\begin{proposition}\label{g4:prop:2503:cz-properties}
+	Conley--Zehnder 指数具有以下性质。
+	\begin{enumerate}
+		\item 若 \(\Psi_r(0)=I\)，且整个同伦中 \(\det(\Psi_r(1)-I)\ne0\)，则 \(\mu_{\mathrm{CZ}}(\Psi_r)\) 不变。
+		\item 对常辛矩阵 \(C\)，有 \(\mu_{\mathrm{CZ}}(C^{-1}\Psi C)=\mu_{\mathrm{CZ}}(\Psi)\)；对两条满足定义条件的路径，有 \(\mu_{\mathrm{CZ}}(\Psi_1\oplus\Psi_2)=\mu_{\mathrm{CZ}}(\Psi_1)+\mu_{\mathrm{CZ}}(\Psi_2)\)。
+		\item 设 \(G(0)=G(1)=I\) 为辛矩阵环路，\(U_G\) 为它的酉极分解因子，记 \(k(G)=\deg\det_{\mathbb C}U_G\)。则
+		\begin{equation}\label{g4:eq:2503:loop-property}
+			\mu_{\mathrm{CZ}}(G\Psi)=\mu_{\mathrm{CZ}}(\Psi)+2k(G).
+		\end{equation}
+	\end{enumerate}
+\end{proposition}
+\begin{proof}
+	前两项是\cref{g4:prop:2503:relative-properties}在图路径上的应用；常辛共轭对应 \(C^{-1}\oplus C^{-1}\)，它保留对角线。
+
+	由\cref{g4:cor:0701:symplectic-topology}，辛群环路的同伦类由 \(k(G)\) 完全确定，生成元是在一个实二维坐标平面上作正向整周旋转。该平面的图指数为 \(2\)，其余恒等块是常路径，指数为零。因此 \(\mu(\operatorname{graph}G,\Delta)=2k(G)\)。
+
+	最后，方形中的映射 \((s,t)\mapsto G(s)\Psi(t)\) 将对角路径与先沿下边、再沿右边的路径给出固定端点同伦。后一条路径先走环路 \(G\)，再走 \(\Psi\)，故连接可加性给出所述公式。
+\end{proof}
+
+连接可加性在这里首先属于相对 Maslov 指数：一条长路径被切开时，切点的两个半贡献合成一个完整贡献。式\eqref{g4:eq:2503:loop-property}是其中适用于辛环路乘法的结论；它允许精确计算平凡化变化。
 
 \subsection{\texorpdfstring{\(c_1\) 消失与封口独立性}{c₁ 消失与封口独立性}}
 \label{g4:subsec:2503:04}
-待撰写
+对非退化可缩轨道及封口，定义
+\[
+	\mu_{\mathrm{CZ}}(x,v)=\mu_{\mathrm{CZ}}(\Psi_{x,v}).
+\]
+若同一圆盘上换用另一辛标架，式\eqref{g4:eq:2503:frame-change}中的环路在圆盘上延拓，绕数为零。先将 \(G\) 除以常矩阵 \(G(0)\) 化成以 \(I\) 为基点的环路，再用常共轭不变性及式\eqref{g4:eq:2503:loop-property}，可知所得整数不变。因此它只依赖带封口轨道。
 
-\subsection{\texorpdfstring{与 \(\operatorname{Morse}(-H)\) 对应的分次}{与 Morse(−H) 对应的分次}}
+\begin{proposition}\label{g4:prop:2503:recapping}
+	设 \(v,w\) 是同一非退化可缩轨道 \(x\) 的两个封口。将 \(v\) 的圆盘取正向、\(w\) 的圆盘取反向，沿公共边界粘合，得到球面类 \([v\#\bar w]\)。则
+	\begin{equation}\label{g4:eq:2503:recapping}
+		\mu_{\mathrm{CZ}}(x,w)-\mu_{\mathrm{CZ}}(x,v)
+		=-2\langle c_1(\mathrm{T}M,\omega),[v\#\bar w]\rangle.
+	\end{equation}
+	等价地，右端为 \(2\langle c_1,[w\#\bar v]\rangle\)。若 \(c_1|_{\pi_2(M)}=0\)，指数与封口无关，记为 \(\mu_{\mathrm{CZ}}(x)\)。
+\end{proposition}
+\begin{proof}
+	固定相容 \(J\)，在两个圆盘上选酉标架 \(\tau^v,\tau^w\)，并在公共边界写
+	\[
+		\tau^w_t=\tau^v_tG(t),\qquad G(t)\in\operatorname{U}(n).
+	\]
+	式\eqref{g4:eq:2503:frame-change}及环路性质给出
+	\[
+		\mu_{\mathrm{CZ}}(x,w)-\mu_{\mathrm{CZ}}(x,v)
+		=-2\deg\det_{\mathbb C}G.
+	\]
+	还须确定这个绕数对应哪一个球面方向。在球面 \(v\#\bar w\) 上，先取行列式线丛在 \(w\) 半球中的非零截面 \(\det\tau^w\)。在 \(v\) 半球的标架 \(\det\tau^v\) 中，其边界系数是 \(\det G(t)\)，而 \(t\) 增大的方向正是 \(v\) 半球的正向边界。将这条非零边界截面延拓到 \(v\) 半球并使内部零点孤立，其局部次数之和等于边界绕数 \(\deg\det G\)。按第一陈类等于底层定向实平面丛的 Euler 类，以及 \(c_1(E)=c_1(\det E)\)，这个零点总数就是
+	\[
+		\langle c_1(\mathrm{T}M,J),[v\#\bar w]\rangle.
+	\]
+	因此得到所述负号。\cref{g4:def:0704:symplectic-chern}已说明此陈类与相容 \(J\) 的选择无关。
+\end{proof}
+
+两个球面消失条件在这里承担不同职责：\([\omega]|_{\pi_2(M)}=0\) 使作用值与封口无关，\(c_1|_{\pi_2(M)}=0\) 使整数指数与封口无关。后者要求第一陈类在球面上的配对消失，并不要求它在整个 \(H^2(M;\mathbb Z)\) 中为零。
+
+\subsection{Morse 指数与 Floer 分次}
 \label{g4:subsec:2503:05}
-待撰写
+设 \(H\) 为自治 Morse 函数，\(p\) 为其临界点。在 \(p\) 附近选 Darboux 坐标，令 \(Q=\operatorname{Hess}_pH\) 为相应实对称矩阵。本书的 \(\iota_{X_H}\omega=\mathrm{d}H\) 约定给出
+\[
+	X_H=-J_0\nabla H,\qquad
+	\mathrm{d}X_H(p)=-J_0Q.
+\]
+常轨道 \(x_p(t)=p\) 取常封口及常标架，其辛路径因此为
+\[
+	\Psi_p(t)=e^{-tJ_0Q}.
+\]
+
+\begin{proposition}\label{g4:prop:2503:morse-normalization}
+	若 \(Q\) 非退化且 \(\|Q\|<2\pi\)，则 \(x_p\) 非退化，并有
+	\begin{equation}\label{g4:eq:2503:morse-normalization}
+		\begin{aligned}
+			\mu_{\mathrm{CZ}}(x_p)
+			&=-\tfrac12\operatorname{sign}Q\\
+			&=\operatorname{ind}_{\mathrm{Morse}}(H,p)-n
+			=n-\operatorname{ind}_{\mathrm{Morse}}(-H,p).
+		\end{aligned}
+	\end{equation}
+	这里的范数为坐标欧氏度量的算子范数；将固定 Morse 函数乘以充分小的正数即可在所有临界点满足这一条件。
+\end{proposition}
+\begin{proof}
+	若某个 \(0<t\le1\) 有 \(e^{-tJ_0Q}\) 的特征值等于 \(1\)，则 \(-tJ_0Q\) 的某个复特征值属于 \(2\pi\mathrm{i}\mathbb Z\)。它的绝对值小于 \(2\pi\)，故只能为零；但 \(J_0Q\) 可逆，矛盾。因此仅初端有交叉，且轨道非退化。由式\eqref{g4:eq:2503:cz-crossing-form}，初端交叉型为
+	\[
+		\Gamma_{\Psi_p}(0)(v)
+		=\omega_0(v,-J_0Qv)=-\langle v,Qv\rangle.
+	\]
+	于是指数为 \(-\dfrac12\operatorname{sign}Q\)。若 \(Q\) 的负特征值数为 \(k\)，其符号差为 \(2n-2k\)，而 \(-Q\) 的负特征值数为 \(2n-k\)。代入即得后两式。
+\end{proof}
+
+在本章 \(c_1|_{\pi_2(M)}=0\) 的条件下，为每条非退化可缩轨道规定链分次
+\begin{equation}\label{g4:eq:2503:floer-grading}
+	|x|=n-\mu_{\mathrm{CZ}}(x).
+\end{equation}
+因此对上述小自治 Hamilton 函数的常轨道，
+\[
+	|x_p|=\operatorname{ind}_{\mathrm{Morse}}(-H,p).
+\]
+这一选择与作用下降相容。事实上，对不依赖 \(t\) 的映射 \(u(s,t)=\gamma(s)\)，若 \(J\) 也不依赖 \(t\)，Floer 方程化为
+\[
+	\dot\gamma-JX_H(\gamma)=0,
+	\qquad
+	\dot\gamma=\nabla_gH=-\nabla_g(-H),
+	\qquad g=\omega(\cdot,J\cdot).
+\]
+这正是 \(-H\) 的负梯度方程；相应的 Morse 边界降低 \(\operatorname{ind}_{\mathrm{Morse}}(-H)\) 一次。下一节将对一般 Floer 轨道证明，线性化算子的 Fredholm 指数是 \(|x_-|-|x_+|\)。对线性化算子满射的非恒定解，移去平移参数后，零维解空间因而对应 \(|x_-|-|x_+|=1\)。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

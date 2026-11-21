@@ -1,15 +1,15 @@
 % !TeX root = ../../Book4.tex
 % 纲要标题：### 27.5 作用滤过与谱不变量
 % 纲要位置：几何学计划纲要.md，第 4642 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
 % * 过滤子复形和延拓估计
 % * 同调类的谱数
-% * 谱性及连续性所需有限性
+% * 谱不变量的谱性与连续性
 % * Hamilton 距离与基本下界
-% * 与持续结构附录的接口
+% * 滤过 Floer 同调与持续模
 % 
 % ---
 % 
@@ -17,26 +17,183 @@
 
 \section{作用滤过与谱不变量}
 \label{g4:sec:2705}
-
-待撰写
+同调识别说明了轨道至少有多少条，却没有保留轨道的作用值。若只允许使用作用小于某个阈值的轨道，一个给定同调类可能尚无代表；提高阈值以后，它才第一次出现。这个首次出现的数值既利用轨道的动力学数据，又由一个固定拓扑类作标记。延拓的能量估计将控制它随 Hamilton 函数的变化。
 
 \subsection{过滤子复形和延拓估计}
 \label{g4:subsec:2705:01}
-待撰写
+以下仍设 \((M^{2n},\omega)\) 闭，\([\omega]|_{\pi_2(M)}=c_1(\mathrm{T}M)|_{\pi_2(M)}=0\)，系数为 \(\mathbb F_2\)。先取非退化 \(H\) 及正则 \(J\)。对链 \(z=\sum_x z_xx\) 定义
+\[
+	\ell_H(z)=\max_{z_x\ne0}A_H(x),\qquad \ell_H(0)=-\infty.
+\]
+第26章的作用下降给出 \(\ell_H(\mathrm dz)<\ell_H(z)\)（当 \(\mathrm dz\ne0\)）。因此
+\[
+	CF_*^{<a}(H,J)=\{z:\ell_H(z)<a\},\qquad
+	HF_*^{<a}(H,J)=H_*(CF_*^{<a}(H,J),\mathrm d)
+\]
+分别为子复形及其同调。记其到完整 Floer 同调的映射为 \(i_a\)。包含链群不意味着 \(i_a\) 单射：一个圈可以在更高作用层才成为边界。
+
+\begin{proposition}\label{g4:prop:2705:filtered-continuation}
+	设闭 \((M^{2n},\omega)\) 满足上述两个球面消失条件，\(H,K\) 光滑非退化，两端取正则相容结构。置
+	\[
+		C(H,K)=\int_0^1\max_{p\in M}(H_t(p)-K_t(p))\,\mathrm dt.
+	\]
+	可选取代表自然延拓同构的链映射 \(F_{KH}\)，使
+	\begin{equation}\label{g4:eq:2705:filtered-shift}
+		\ell_K(F_{KH}z)\le\ell_H(z)+C(H,K),\qquad
+		F_{KH}:CF_*^{<a}(H)\longrightarrow CF_*^{<a+C(H,K)}(K).
+	\end{equation}
+\end{proposition}
+\begin{proof}
+	\cref{g4:prop:2701:filtered-continuation}已经构造这样的延拓：每个非零矩阵系数满足 \(A_K(y)\le A_H(x)+C(H,K)\)。将输入链的非零系数逐项代入，输出中每条轨道的作用都不超过输入最大作用加 \(C(H,K)\)；模二抵消只能删去项，不能增加这个上界。输入最大作用严格小于 \(a\)，即得所述子复形映射。
+\end{proof}
+
+与比较同构的相容性可写为
+\[
+	\begin{tikzcd}[column sep=large,row sep=large]
+		H_*(M;\mathbb F_2) \arrow[r,"\Phi_H"] \arrow[d,equal]
+		& HF_*(H) \arrow[d,"(F_{KH})_*"]\\
+		H_*(M;\mathbb F_2) \arrow[r,"\Phi_K"] & HF_*(K).
+	\end{tikzcd}
+\]
+这里的 \(\Phi_H\) 已包含第二卷 Morse 同调到奇异同调的识别，交换性由\eqref{g4:eq:2703:naturality}的参数混合构造给出。图中的同一个奇异同调类因而能够在两个不同作用滤过中比较。
 
 \subsection{同调类的谱数}
 \label{g4:subsec:2705:02}
-待撰写
+\begin{definition}\label{g4:def:2705:spectral-number}
+	设闭 \((M^{2n},\omega)\) 满足 \([\omega]|_{\pi_2(M)}=c_1(\mathrm{T}M)|_{\pi_2(M)}=0\)，\(H\) 非退化，\(0\ne a\in H_*(M;\mathbb F_2)\)。定义该类相对于 \(H\) 的\term[pushu]{谱数}[spectral number]为
+	\begin{equation}\label{g4:eq:2705:spectral-number}
+		c(a,H)=\inf\{b\in\mathbb R:\Phi_H(a)\in\operatorname{im}i_b\}.
+	\end{equation}\symidx{\(c(a,H)\)：Hamilton 谱数}
+\end{definition}
 
-\subsection{谱性及连续性所需有限性}
+这个定义允许 \(a\) 是不同次数分量之和；齐次类给出分次版本。其含义是：所有表示 \(\Phi_H(a)\) 的圈中，寻找最大作用尽可能小的一个。若 \(z\) 是代表圈，在它上面加边界会改变实际用到的轨道，因而不能仅从一个预先选定的代表读取谱数。
+
+\begin{proposition}\label{g4:prop:2705:spectrality}
+	在\cref{g4:def:2705:spectral-number}的条件下，谱数是有限实数，满足
+	\begin{equation}\label{g4:eq:2705:minimax}
+		c(a,H)=\min_{\substack{\mathrm dz=0\\ {}[z]=\Phi_H(a)}}\ell_H(z)
+		\in\operatorname{Spec}_0(H)
+		\coloneqq\{A_H(x):x\in\mathcal P_0(H)\}.
+	\end{equation}
+	它不依赖正则 \(J\)、盖帽扰动及 Morse 数据的选择。
+\end{proposition}
+\begin{proof}
+	非零同调类至少有一个圈代表，且任何代表非零。链群有限维，系数域 \(\mathbb F_2\) 有限，所以代表圈构成一个非空有限集合；其最大作用均属于有限谱 \(\operatorname{Spec}_0(H)\)，最小值存在。若最小值为 \(\lambda\)，则对每个 \(b>\lambda\) 有一个代表圈在 \(CF^{<b}\) 中，而对 \(b\le\lambda\) 没有这样的代表。这就证明下确界等于 \(\lambda\)。特别地，使用严格子水平并不要求在阈值 \(b=\lambda\) 时已取得该类。
+
+	改变 \(J\) 而保持 \(H\) 时，\cref{g4:prop:2705:filtered-continuation}中 \(C(H,H)=0\)。两个方向的延拓均不增加作用，并在完整同调上互逆、保持 \(\Phi_H(a)\)。因此两种计算的谱数互相不大于对方。混合扰动及 Morse 数据改变不改变归一化的 \(\Phi_H\)，由比较的自然性得到其余独立性。
+\end{proof}
+
+给 \(H_t\) 加一个仅依赖时间的函数 \(r(t)\)，不会改变轨道、方程和微分，却使所有作用同时减去 \(\int_0^1r(t)\,\mathrm dt\)。比较映射也不变，故
+\begin{equation}\label{g4:eq:2705:time-shift}
+	c(a,H+r)=c(a,H)-\int_0^1r(t)\,\mathrm dt.
+\end{equation}
+这说明未经归一化的谱数记住了 Hamilton 函数的时间常数。若希望它只依赖所生成的道路，应先除去这一自由度。
+
+\subsection{谱不变量的谱性与连续性}
 \label{g4:subsec:2705:03}
-待撰写
+\begin{theorem}\label{g4:thm:2705:continuity}
+	设 \((M^{2n},\omega)\) 闭，\([\omega]|_{\pi_2(M)}=c_1(\mathrm{T}M)|_{\pi_2(M)}=0\)，\(0\ne a\in H_*(M;\mathbb F_2)\)。对非退化光滑 \(H,K\)，有
+	\begin{equation}\label{g4:eq:2705:two-sided-estimate}
+		\int_0^1\min_M(H_t-K_t)\,\mathrm dt
+		\le c(a,K)-c(a,H)
+		\le\int_0^1\max_M(H_t-K_t)\,\mathrm dt.
+	\end{equation}
+	因此 \(c(a,\cdot)\) 唯一连续延拓到所有光滑 Hamilton 函数；对退化函数，上式和谱性仍成立。
+\end{theorem}
+\begin{proof}
+	选取达到 \(c(a,H)\) 的代表圈 \(z\)。延拓把它送到 \(\Phi_K(a)\) 的代表圈，而\eqref{g4:eq:2705:filtered-shift}控制该圈的最大作用，得到右侧不等式。交换 \(H,K\) 得到左侧。特别地，
+	\[
+		|c(a,K)-c(a,H)|\le\int_0^1\|H_t-K_t\|_{C^0(M)}\,\mathrm dt.
+	\]
+	由\subsecref{g4:subsec:2505:01}的非退化扰动构造，可取光滑非退化 \(H_\nu\to H\) 于 \(C^\infty\)。上述估计使谱数为 Cauchy 列，而且不同逼近列交错后仍为 Cauchy 列，故极限与选择无关。两端同时逼近，并用最大值、最小值对一致收敛的连续性，得到退化情形的双侧估计与唯一性。
+
+	还须核对极限是作用谱中的一个数。取 \(x_\nu\in\mathcal P_0(H_\nu)\) 使 \(A_{H_\nu}(x_\nu)=c(a,H_\nu)\)。闭目标中的初值有收敛子列，流的光滑依赖使轨道收敛到 \(H\) 的可缩周期轨道 \(x\)。用逐点短测地线连接 \(x\) 与 \(x_\nu\)，得到面积趋零的细圆柱；将其接在 \(x\) 的一个固定封口上，便可计算 \(x_\nu\) 的作用。球面面积消失保证这与其他封口的计算相同。因而
+	\[
+		A_{H_\nu}(x_\nu)\longrightarrow A_H(x),
+	\]
+	极限谱性成立。这里的非退化近似用于定义谱数；没有给退化轨道逐条定义微分。
+\end{proof}
+
+在 \(H=0\) 时，周期轨道都是常值闭路，作用谱为 \(\{0\}\)，所以 \(c(a,0)=0\)。将 \(K=H\)、原式中的 \(H=0\) 代入双侧估计，得到
+\begin{equation}\label{g4:eq:2705:basic-bound}
+	-\int_0^1\max_M H_t\,\mathrm dt
+	\le c(a,H)\le
+	-\int_0^1\min_M H_t\,\mathrm dt.
+\end{equation}
+同时，若 \(H\le K\)，则 \(c(a,K)\le c(a,H)\)。这一方向由本书作用中的 \(-\int H\) 决定。
+
+\ProseParagraphBreak
+
+有限轨道集有三处不同作用：它使链群有限，使最小最大值确实取到某个轨道作用，并允许把任意小正则化误差压到谱隙以下。最后一条的谱隙是两个固定端点谱之间有限个正差的最小值，不要求不同轨道具有不同作用。上述构造和延拓估计可与\cite[第2.2节、第2.4节，定义2.6及引理2.12--2.13]{Schwarz2000Action}对照；该文使用上同调及另一套作用符号，本文的全部不等式按\eqref{g4:eq:2701:energy}确定方向。
 
 \subsection{Hamilton 距离与基本下界}
 \label{g4:subsec:2705:04}
-待撰写
+本小节另设 \(M\) 连通。令 \(\operatorname{Vol}(M)=\int_M\omega^n\)，用
+\[
+	H_t^0=H_t-\operatorname{Vol}(M)^{-1}\int_M H_t\omega^n
+\]
+将 Hamilton 函数归一化。连通性保证同一 Hamilton 向量场的两个生成函数只差时间常数；所以一条 Hamilton 道路有唯一的归一化生成函数。\term[Hoferchangdu]{Hofer 长度}[Hofer length]定义为
+\[
+	L(H)=\int_0^1\bigl(\max_MH_t-\min_MH_t\bigr)\,\mathrm dt.
+\]
+它不受时间常数影响；对归一化 \(H\)，每个时刻 \(\min H_t\le0\le\max H_t\)，因此 \(|c(a,H)|\le L(H)\)。
 
-\subsection{与持续结构附录的接口}
+\begin{proposition}\label{g4:prop:2705:path-homotopy}
+	设 \((M^{2n},\omega)\) 闭且连通，并满足 \([\omega]|_{\pi_2(M)}=c_1(\mathrm{T}M)|_{\pi_2(M)}=0\)。若归一化的光滑 Hamilton 函数 \(H^r\) 生成一族道路 \(\phi_r^t\)，其中 \(\phi_r^0=I\)、\(\phi_r^1=\phi\) 与 \(r\in[0,1]\) 无关，则每个非零 \(a\in H_*(M;\mathbb F_2)\) 的 \(c(a,H^r)\) 与 \(r\) 无关。
+\end{proposition}
+\begin{proof}
+	先设共同终点 \(\phi\) 的全部固定点非退化。对每个固定点 \(p\)，轨道 \(x_r(t)=\phi_r^t(p)\) 随 \(r\) 光滑变化，可缩性不变。写 \(\partial_r\phi_r^t=X_{K_{r,t}}\circ\phi_r^t\)，其中 \(K_{r,t}\) 归一化。这个变化场确实为 Hamilton 场：对 \(t\) 的流变分公式将它表示为各个 \(X_{\partial_rH}\) 经辛流推前后的时间积分，故仍为 Hamilton 场。两端道路固定使 \(K_{r,0}=K_{r,1}=0\)。交换 \(r,t\) 求导并按本书 Poisson 号约定计算，得到
+	\[
+		\partial_rH_{r,t}=\partial_tK_{r,t}+X_{H_{r,t}}K_{r,t}.
+	\]
+	等式可能出现的空间常数由归一化消去，因为 Hamilton 向量场保持 \(\omega^n\)，其对函数的导数积分为零。
+
+	轨道是作用临界点，故沿其变化求导只留下 Hamilton 函数项：
+	\[
+		\frac{\mathrm d}{\mathrm dr}A_{H^r}(x_r)
+		=-\int_0^1\partial_rH_{r,t}(x_r(t))\,\mathrm dt
+		=-\int_0^1\frac{\mathrm d}{\mathrm dt}K_{r,t}(x_r(t))\,\mathrm dt=0.
+	\]
+	所以整族具有同一个有限作用谱。谱数对 \(r\) 连续，且取值于该有限集，因而常值。
+
+	若共同终点退化，取在时间端点附近为零的充分小生成函数，在所有道路右侧复合同一个 Hamilton 道路 \(\psi_\nu^t\)，使共同终点 \(\phi\psi_\nu^1\) 非退化。此类小扰动由终点横截构造取得。复合的归一化生成函数为 \(H^r_t+G_{\nu,t}\circ(\phi_r^t)^{-1}\)，若 \(G_\nu\to0\) 于 \(C^\infty\)，则它在紧参数区间上一致趋于 \(H^r\)。前一情形使每个逼近族的谱数恒定；由连续性取极限即得一般情形。小扰动在时间端点附近为零，保证复合的生成函数仍光滑一周期。
+\end{proof}
+
+记 \(\widetilde\phi\) 为从恒等映射出发的 Hamilton 道路的端点固定同伦类。上一命题使 \(c(a,\widetilde\phi)\) 有定义。对同一个类中的所有归一化生成函数取下确界，置
+\[
+	\nu_H(\widetilde\phi)=\inf_{[\phi_H^t]=\widetilde\phi}L(H),\qquad
+	\widetilde d_H(\widetilde\phi,\widetilde\psi)
+	=\nu_H(\widetilde\phi^{-1}\widetilde\psi).
+\]
+这是 Hamilton 道路类上的 Hofer 长度下确界。逆道路的生成函数为 \(-H_t\circ\phi_H^t\)，长度不变；复合的生成函数为 \(H_t+K_t\circ(\phi_H^t)^{-1}\)，振幅至多为两振幅之和；辛共轭保持振幅。因而它具有对称性、三角不等式及双边不变性。
+
+\begin{corollary}\label{g4:cor:2705:hofer-bound}
+	在\cref{g4:prop:2705:path-homotopy}的流形假设下，对任意 Hamilton 道路类 \(\widetilde\phi\) 及非零同调类 \(a,b\)，有
+	\[
+		|c(a,\widetilde\phi)|\le\nu_H(\widetilde\phi),\qquad
+		|c(a,\widetilde\phi)-c(b,\widetilde\phi)|\le\nu_H(\widetilde\phi).
+	\]
+\end{corollary}
+\begin{proof}
+	对每个生成函数，所有谱数由\eqref{g4:eq:2705:basic-bound}落在同一个长度为 \(L(H)\) 的闭区间中；归一化还保证该区间含零。于是两种绝对值都不超过 \(L(H)\)。谱数在同伦类内不变，对 \(H\) 取下确界即得结论。
+\end{proof}
+
+对 \(\widetilde\phi^{-1}\widetilde\psi\) 应用该推论，即得到 \(\widetilde d_H\) 的下界。若只保留时间一映射，通常定义的 Hofer 距离还要对全部端点同伦类取下确界；此时需要另证谱数对 Hamilton 环路的行为。这里已经证明的下界固定端点同伦类，不把不同同伦类自动识别。长度下确界的全部非退化性也不是仅由上面两个不等式推出的。
+
+\subsection{滤过 Floer 同调与持续模}
 \label{g4:subsec:2705:05}
-待撰写
+固定非退化数据 \((H,J)\)，对每个次数 \(k\) 考虑
+\[
+	V_k(a)=HF_k^{<a}(H,J),\qquad
+	\iota_{a,b}:V_k(a)\longrightarrow V_k(b)\quad(a\le b).
+\]
+包含映射满足 \(\iota_{a,a}=I\)、\(\iota_{b,c}\iota_{a,b}=\iota_{a,c}\)。这样的向量空间族及其相容线性映射称为一个\term[chixumo]{持续模}[persistence module]。此处每个空间有限维，并且子复形只在有限个轨道作用值处变化。若 \([a,b)\) 不含作用值，则 \(CF^{<a}=CF^{<b}\)，相应映射为同构。
+
+\ProseParagraphBreak
+
+谱数只记录在完整同调中留下来的类。有限寿命的类也包含作用信息：例如一个二项复形以 \(u,v\) 为基，\(|v|=|u|+1\)、\(\mathrm dv=u\)，并设 \(\ell(u)=\alpha<\beta=\ell(v)\)。其 \(|u|\) 次滤过同调在 \(\alpha<a\le\beta\) 时为一维，在两侧为零；完整同调则为零，因而没有可赋给这一类的非零最终谱数。记录全部 \(V_k(a)\) 能保留这段寿命。
+
+\ProseParagraphBreak
+
+延拓给出\eqref{g4:eq:2705:filtered-shift}的移位映射，并与提高阈值的结构映射交换。比较其两个方向的复合，还需带有相应作用界的链同伦；普通未滤过同伦不自动给出最佳移位。附录 E 将以这里已定义的对象讨论区间分解、交错和稳定性，进一步描述谱数之外的有限寿命信息。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

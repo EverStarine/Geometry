@@ -1,40 +1,200 @@
 % !TeX root = ../../Book4.tex
 % 纲要标题：### 24.4 局部面积与非挤压
 % 纲要位置：几何学计划纲要.md，第 4495 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
-% * 嵌入球中标准全纯曲线的单调性
+% * 全纯曲线的面积单调性
 % * 经过中心的面积下界
 % * 整体球面面积上界
-% * 缩小球和面积增量趋零
-% * 得到 R≤r 的标准结论
+% * 半径与面积界的极限
+% * Gromov 非挤压定理
 % 
 % 纲要内容结束
 
 \section{局部面积与非挤压}
 \label{g4:sec:2404}
 
-待撰写
+上一节已经保证：无论球内所适配的概复结构如何选取，总有一条指定球面类的伪全纯曲线经过球心。它的总辛面积由同调类固定。接下来要证明，这条曲线仅在嵌入球内就必须消耗足够多的面积。球内的概复结构被选成标准结构，因而这里可以直接计算普通全纯曲线的面积随球半径如何变化。
 
-\subsection{嵌入球中标准全纯曲线的单调性}
+\subsection{全纯曲线的面积单调性}
 \label{g4:subsec:2404:01}
-待撰写
+在 \(\mathbb C^n\) 中使用欧氏内积 \(\langle\cdot,\cdot\rangle\)、标准复结构 \(J_0\) 和标准辛形式 \(\omega_0\)。写 \(z_j=x_j+\mathrm i y_j\)，取径向原始形式
+\begin{equation}\label{g4:eq:2404:radial-primitive}
+	\lambda_0=\frac12\sum_{j=1}^n(x_j\,\mathrm dy_j-y_j\,\mathrm dx_j),
+	\qquad \mathrm d\lambda_0=\omega_0.
+\end{equation}
+面积的自然量纲是半径的平方。为了比较不同球中的面积，把边界积分除以半径平方，便得到定义于 \(\mathbb C^n\setminus\{0\}\) 的同一个形式 \(\beta=|x|^{-2}\lambda_0\)。它的外微分在每个复直线上非负，这正是单调性的原因。
+
+\begin{lemma}\label{g4:lem:2404:radial-positivity}
+	对 \(x\in\mathbb C^n\setminus\{0\}\) 和 \(v\in T_x\mathbb C^n\)，有
+	\begin{equation}\label{g4:eq:2404:radial-positivity}
+		\mathrm d\beta(v,J_0v)
+		=\frac{|v|^2}{|x|^2}
+		-\frac{\langle x,v\rangle^2+\langle x,J_0v\rangle^2}{|x|^4}
+		\ge0.
+	\end{equation}
+\end{lemma}
+\begin{proof}
+	由 \(\lambda_0(v)=\dfrac12\langle J_0x,v\rangle\)，以及
+	\[
+		\mathrm d\beta=\frac{\omega_0}{|x|^2}
+		-\frac{\mathrm d|x|^2\wedge\lambda_0}{|x|^4},
+	\]
+	代入 \((v,J_0v)\) 即得等式：\(\omega_0(v,J_0v)=|v|^2\)，而楔积项为 \(\langle x,v\rangle^2+\langle x,J_0v\rangle^2\)。若 \(v\ne0\)，则 \(v/|v|\) 和 \(J_0v/|v|\) 是一对正交单位向量；\(x\) 在它们张成平面上的正交投影长度不超过 \(|x|\)，所以右端非负。\(v=0\) 时各项均为零。
+\end{proof}
+
+\begin{proposition}[面积单调性]\label{g4:prop:2404:monotonicity}
+	设 \(b>0\)，\(S\) 是无边界黎曼曲面，\(f:S\to B^{2n}(b)\subset\mathbb C^n\) 为固有全纯映射，每个连通分支上的限制都非恒定。这里固有指紧集的原像为紧集，\(S\) 本身不要求紧或连通。对 \(0<t<b\) 定义
+	\[
+		S_t=f^{-1}(B^{2n}(t)),\qquad
+		E_f(t)=\int_{S_t}f^*\omega_0.
+	\]
+	则 \(E_f(t)\) 有限，且 \(E_f(t)/t^2\) 随 \(t\) 单调不减。积分按映射计数，保留各分支与覆盖的重数。
+\end{proposition}
+\begin{proof}
+	固有性使 \(f^{-1}(\overline{B^{2n}(t)})\) 为紧集，光滑面积密度在其上可积。全纯方程给出
+	\(f^*\omega_0(\partial_\xi,\partial_\eta)=|\partial_\xi f|^2\ge0\)，其中 \(z=\xi+\mathrm i\eta\) 为源坐标，所以面积非负。
+
+	先取 \(|f|\) 的两个正则值 \(0<s<t<b\)。由于 \(|f|\) 在 \(f\ne0\) 处光滑，Sard 定理保证这样的半径在 \((0,b)\) 中稠密。正则值条件与固有性使闭子水平集为紧的光滑带边曲面。由 Stokes 公式，在边界上 \(|f|=t\)，故
+	\[
+		\frac{E_f(t)}{t^2}
+		=\frac1{t^2}\int_{\partial S_t}f^*\lambda_0
+		=\int_{\partial S_t}f^*\beta.
+	\]
+	第一步使用在原点也光滑的 \(\lambda_0\)，因此不必从 \(S_t\) 中挖去 \(f^{-1}(0)\)。再对不含这些点的紧环带 \(f^{-1}(\{s\le|x|\le t\})\) 使用 Stokes 公式，得到
+	\begin{equation}\label{g4:eq:2404:annulus-monotonicity}
+		\frac{E_f(t)}{t^2}-\frac{E_f(s)}{s^2}
+		=\int_{f^{-1}(\{s<|x|<t\})}f^*\mathrm d\beta\ge0.
+	\end{equation}
+	最后一个不等式来自\cref{g4:lem:2404:radial-positivity}：在正向源坐标中，令 \(v=\partial_\xi f\)，则 \(\partial_\eta f=J_0v\)。即使 \(v=0\)，同一被积式仍为零，所以分支点不需要另行排除。
+
+	最后去掉正则值限制。对任意 \(0<s<t<b\)，分别选取从下方趋于 \(s,t\) 的正则值序列 \(s_\nu,t_\nu\)，并使 \(s_\nu<t_\nu\)。开球的递增并及非负积分的单调收敛给出 \(E_f(s_\nu)\to E_f(s)\)、\(E_f(t_\nu)\to E_f(t)\)。在\eqref{g4:eq:2404:annulus-monotonicity}中取极限，即得所有半径上的单调性。
+\end{proof}
+
+这个证明直接比较两个半径，无须假设半径函数处处没有临界点，也无须把曲线预先当作无分支的嵌入曲面。非负性描述的正是位置向量在曲线切复直线以外的分量；复直线经过原点时，这一分量为零，面积比保持常数。
 
 \subsection{经过中心的面积下界}
 \label{g4:subsec:2404:02}
-待撰写
+单调性把小尺度信息传到大尺度。经过原点的全纯曲线在足够小的邻域中近似一个有整数重数的复直线，因而归一化面积的初始值至少为 \(\pi\)。下面把这个密度计算写出，以处理球心恰好是分支点的情形。
+
+\begin{theorem}\label{g4:thm:2404:center-area}
+	设 \(b>0\)，\(S\) 为无边界黎曼曲面，\(f:S\to B^{2n}(b)\subset\mathbb C^n\) 为固有全纯映射，每个连通分支上的限制都非恒定，且 \(0\in f(S)\)。记 \(E_f(t)=\int_{f^{-1}(B^{2n}(t))}f^*\omega_0\)。则 \(f^{-1}(0)=\{p_1,\ldots,p_N\}\) 为非空有限集。在 \(p_i\) 的局部全纯坐标中写
+	\[
+		f(z)=a_i z^{m_i}+O(|z|^{m_i+1}),
+		\qquad a_i\in\mathbb C^n\setminus\{0\},\quad m_i\ge1.
+	\]
+	则
+	\begin{equation}\label{g4:eq:2404:density}
+		\lim_{t\downarrow0}\frac{E_f(t)}{\pi t^2}
+		=\sum_{i=1}^N m_i,
+		\qquad
+		E_f(t)\ge\pi t^2\sum_{i=1}^Nm_i\ge\pi t^2
+		\quad(0<t<b).
+	\end{equation}
+\end{theorem}
+\begin{proof}
+	每个连通分支上的 \(f\) 非恒定，全纯函数的恒等原理使其零点孤立；固有性又使 \(f^{-1}(0)\) 紧，所以只有有限个零点。首个非零 Taylor 系数给出所写展开；它也是\cref{g4:prop:2202:branch-expansion}在标准复结构下的形式。
+
+	先计算一个零点的贡献，省略下标。令 \(A=|a|>0\)。对任意 \(0<\delta<A\)，在充分小的坐标盘内有
+	\[
+		(A-\delta)|z|^m\le|f(z)|\le(A+\delta)|z|^m,
+		\qquad
+		f^*\omega_0=
+		\bigl(m^2A^2|z|^{2m-2}+O(|z|^{2m-1})\bigr)\,\mathrm d\xi\wedge\mathrm d\eta.
+	\]
+	这里 \(z=\xi+\mathrm i\eta\)，第二式由 \(f'(z)=ma z^{m-1}+O(|z|^m)\) 平方求和得到。在半径 \(q\) 的源圆盘上积分，得到
+	\[
+		\int_{|z|<q}f^*\omega_0=m\pi A^2 q^{2m}+O(q^{2m+1}).
+	\]
+	另一方面，\(f^{-1}(B^{2n}(t))\) 在这个坐标盘内夹在半径
+	\((t/(A+\delta))^{1/m}\) 与 \((t/(A-\delta))^{1/m}\) 的两个源圆盘之间。将上一积分式代入，先令 \(t\downarrow0\)，再令 \(\delta\downarrow0\)，该零点的面积除以 \(\pi t^2\) 就趋于 \(m\)。
+
+	还要确认足够小的目标球不会漏出这些零点邻域。取一个固定 \(t_0<b\)，在紧集 \(f^{-1}(\overline{B^{2n}(t_0)})\) 内删去各零点的不交小邻域；其余紧集上 \(|f|\) 有正的下界。故 \(t\) 充分小时，\(S_t\) 完全位于上述有限个坐标盘中，所有贡献相加便得到极限公式。再用面积比的单调性，即得\eqref{g4:eq:2404:density}中的两个不等式。
+\end{proof}
+
+\begin{example}\label{g4:exm:2404:branched-plane}
+	映射 \(f:\mathbb D\to B^{2n}(1)\)、\(f(z)=(z^m,0,\ldots,0)\) 固有，且
+	\[
+		E_f(t)=\int_{|z|<t^{1/m}}m^2|z|^{2m-2}\,\mathrm d\xi\,\mathrm d\eta
+		=m\pi t^2.
+	\]
+	因此即使球心是分支点，面积下界也不会变小；其重数反而提高了下界。定理中的 \(m_i\) 是中心处映射的消失阶。它不要求整条曲线为多重覆盖，例如尖点参数 \(z\mapsto(z^2,z^3)\) 在中心的密度为二，而离开中心后是单射。
+\end{example}
 
 \subsection{整体球面面积上界}
 \label{g4:subsec:2404:03}
-待撰写
+回到辛目标。全纯球面进入嵌入球的部分在源上可能不连通，也可能含多个球心原像；这些现象都已包含在上一估计中。需要另外核实的是：把这部分拉回标准球后，映射确实固有。
 
-\subsection{缩小球和面积增量趋零}
+\begin{proposition}\label{g4:prop:2404:local-global-area}
+	设 \((X^{2n},\Omega)\) 为辛流形，光滑概复结构 \(J\) 被 \(\Omega\) 驯服，\(\Psi:B^{2n}(b)\hookrightarrow X\) 为辛嵌入，且在球内满足 \(\Psi^*J=J_0\)。若闭连通黎曼曲面上的非恒定 \(J\)-全纯映射 \(u:\Sigma\to X\) 经过 \(\Psi(0)\)，则对每个 \(0<t<b\)，有
+	\begin{equation}\label{g4:eq:2404:local-global-area}
+		\pi t^2
+		\le\int_{u^{-1}(\Psi(B^{2n}(t)))}u^*\Omega
+		\le\int_\Sigma u^*\Omega.
+	\end{equation}
+	特别地，\(\pi b^2\le\int_\Sigma u^*\Omega\)。
+\end{proposition}
+\begin{proof}
+	令 \(S=u^{-1}(\Psi(B^{2n}(b)))\)，在其上定义 \(f=\Psi^{-1}\circ u\)。等维嵌入的像为开集，所以 \(S\) 是无边界的开黎曼曲面；\(\Psi^*J=J_0\) 表明 \(f\) 全纯。若某个连通分支上的 \(f\) 恒定，则 \(u\) 在非空开集上恒定，由\cref{g4:thm:2202:unique-continuation}可知它在 \(\Sigma\) 上恒定，与假设矛盾。
+
+	对任意紧集 \(K\subset B^{2n}(b)\)，集合 \(\Psi(K)\) 紧，故
+	\(f^{-1}(K)=u^{-1}(\Psi(K))\) 是紧源 \(\Sigma\) 的闭子集，并完全包含于 \(S\)。这证明 \(f:S\to B^{2n}(b)\) 固有。由于 \(u\) 经过 \(\Psi(0)\)，可应用\cref{g4:thm:2404:center-area}；再用 \(\Psi^*\Omega=\omega_0\)，得到第一个不等式。
+
+	在任一正向源坐标中，\(u_t=Ju_s\)，因而
+	\[
+		u^*\Omega(\partial_s,\partial_t)
+		=\Omega(u_s,Ju_s)\ge0.
+	\]
+	这正是驯服条件给出的面积非负性，与\cref{g4:prop:2201:energy-identity}一致。因此限制积分不超过整条曲线的积分，得到第二个不等式。最后令 \(t\uparrow b\) 即得所述结论。
+\end{proof}
+
+对于前面构造的 \(X=S^2\times\mathrm T_L^{2n-2}\)，球面类 \(A=[S^2\times\{q\}]\) 满足 \(\Omega(A)=a\)。只要 \(u\) 代表 \(A\)，便有
+\begin{equation}\label{g4:eq:2404:fiber-upper-bound}
+	\int_{S^2}u^*\Omega=\langle[\Omega],A\rangle=a.
+\end{equation}
+整个上界只使用同调类，不要求 \(u\) 是乘积纤维，也不要求它在球外保持标准全纯形状。
+
+\subsection{半径与面积界的极限}
 \label{g4:subsec:2404:04}
-待撰写
+现设 \(n\ge2\)，并给定辛嵌入 \(\varphi:B^{2n}(R)\hookrightarrow Z^{2n}(r)\)。任取
+\[
+	0<\rho<\rho_+<R,\qquad \varepsilon>0,
+	\qquad a=\pi r^2+\varepsilon.
+\]
+由\cref{g4:prop:2401:compactification}，可把 \(\varphi(\overline{B^{2n}(\rho_+)})\) 放入一个闭辛流形
+\[
+	(X,\Omega)
+	=\bigl(S^2\times\mathrm T_L^{2n-2},\sigma_a\oplus\omega_T\bigr),
+\]
+得到定义在 \(\overline{B^{2n}(\rho_+)}\) 邻域上的辛嵌入 \(\Psi\)。\cref{g4:lem:2401:adapted-structure}又给出相容概复结构 \(J_{\mathrm{ad}}\)，它在 \(\Psi(B^{2n}(\rho_+))\) 上适配 \(J_0\)。由\cref{g4:thm:2403:sphere-through-point}，有代表 \(A\) 的 \(J_{\mathrm{ad}}\)-全纯球面 \(u\) 经过指定点 \(\Psi(0)\)。把\cref{g4:prop:2404:local-global-area}应用于这个球面，在半径 \(\rho\) 处取得
+\begin{equation}\label{g4:eq:2404:radius-epsilon-bound}
+	\pi\rho^2
+	\le\int_{u^{-1}(\Psi(B^{2n}(\rho)))}u^*\Omega
+	\le a=\pi r^2+\varepsilon.
+\end{equation}
 
-\subsection{\texorpdfstring{得到 \(R\le r\) 的标准结论}{得到 R≤r 的标准结论}}
+这里先缩小源球有明确用途：\(\varphi\) 只定义在开球上，其整个像未必有界；但 \(\varphi(\overline{B^{2n}(\rho_+)})\) 紧，故能放进边长足够大的环面坐标块。较大的 \(\rho_+\) 又为在半径 \(\rho\) 处应用局部面积估计保留了开放邻域。
+
+\ProseParagraphBreak
+
+对固定的 \(\rho<R\)，\eqref{g4:eq:2404:radius-epsilon-bound}对每个 \(\varepsilon>0\) 都成立，所以令 \(\varepsilon\downarrow0\) 得 \(\rho\le r\)。随后令 \(\rho\uparrow R\)，便得 \(R\le r\)。不同 \(\rho,\varepsilon\) 可以使用不同的环面、概复结构和球面；这里取极限的是已经得到的数值不等式，无须另取这些几何对象的共同极限。
+
+\subsection{Gromov 非挤压定理}
 \label{g4:subsec:2404:05}
-待撰写
+\begin{theorem}[Gromov 非挤压定理]\label{g4:thm:2404:nonsqueezing}
+	设 \(n\ge1\)、\(R,r>0\)，并赋予 \(B^{2n}(R)\) 和 \(Z^{2n}(r)=B^2(r)\times\mathbb R^{2n-2}\) 标准辛形式 \(\omega_0\)。存在辛嵌入
+	\[
+		B^{2n}(R)\hookrightarrow Z^{2n}(r)
+	\]
+	当且仅当 \(R\le r\)。
+\end{theorem}
+\begin{proof}
+	若 \(R\le r\)，标准包含映射就是所需辛嵌入；即使 \(R=r\)，开球内仍有 \(|z_1|<r\)。
+
+	反过来，\(n=1\) 时，\cref{g4:prop:2401:two-dimensional-case}已由辛嵌入保持面积证明 \(\pi R^2\le\pi r^2\)。当 \(n\ge2\) 时，上一小节通过\eqref{g4:eq:2404:radius-epsilon-bound}及两个极限证明了同一结论。因此所有维数下都有 \(R\le r\)。
+\end{proof}
+
+这完成了\cref{g4:thm:0805:nonsqueezing-preview}中所预告的整体结论。证明中的二维数量有两个来源：指定球面类给出总面积上界，标准球心附近的全纯曲线给出局部面积下界。无论目标还有多少个不受柱半径约束的方向，这两个面积都必须同时满足。下一节将把这种能够随辛嵌入比较的面积尺度组织为辛容量。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

@@ -1,35 +1,232 @@
 % !TeX root = ../../Book4.tex
-% 纲要标题：### 15.2 Nijenhuis 与可积性
+% 纲要标题：### 15.2 Nijenhuis 张量与可积性
 % 纲要位置：几何学计划纲要.md，第 4070 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
 % * Nijenhuis 张量的内在定义
 % * 对合条件和形式可积性
-% * 光滑 Newlander–Nirenberg 定理的精确引用
-% * 低正则性不自动继承同一结论
+% * 光滑 Newlander–Nirenberg 定理
+% * 概复结构与坐标的正则性
 % 
 % 纲要内容结束
 
-\section{Nijenhuis 与可积性}
+\section{Nijenhuis 张量与可积性}
 \label{g4:sec:1502}
 
-待撰写
+上一节的型分解在每根切空间中成立，但复坐标要求这些复方向在一个邻域内相互协调。若坐标存在，两个 \((0,1)\) 向量场的括号仍为 \((0,1)\) 型；因此，括号离开这一子丛的分量就是应当检查的障碍。本节先把障碍写成只依赖一点处输入向量的张量，再说明它的消失怎样成为坐标方程的相容条件。由相容条件构造实际坐标，是随后准确引入的分析定理。
 
 \subsection{Nijenhuis 张量的内在定义}
 \label{g4:subsec:1502:01}
-待撰写
+设 \(J\) 为光滑实流形 \(M\) 上的概复结构。Lie 括号本身对函数系数不是线性的，例如 \([fX,Y]=f[X,Y]-Y(f)X\)，所以不能直接把 \([JX,JY]\) 当作点态张量。要消去输入向量场的导数，须同时加入另外三个括号项。
+
+\begin{definition}\label{g4:def:1502:nijenhuis}
+	设 \(J\in C^\infty(\operatorname{End}(\mathrm TM))\)、\(J^2=-I\)。对光滑实向量场 \(X,Y\)，定义
+	\begin{equation}\label{g4:eq:1502:nijenhuis}
+		N_J(X,Y)=[JX,JY]-J[JX,Y]-J[X,JY]-[X,Y].
+	\end{equation}
+	这个对象称为 \(J\) 的\term[Nijenhuiszhangliang]{Nijenhuis 张量}[Nijenhuis tensor]。以下使用式\eqref{g4:eq:1502:nijenhuis}的归一化，不在右边另乘 \(1/4\)。
+\end{definition}
+
+名称中的 Nijenhuis 研究了这类由几何结构及其一阶变化产生的张量\footnote{奈恩豪斯（Albert Nijenhuis，1926--2015），荷兰出生的数学家，长期在美国任教，研究微分几何、形变理论与组合数学。}。本定义与 \cite[第3.3节，第116页]{Cannas2006Symplectic}一致；先验证它确实有张量性。
+
+\begin{proposition}\label{g4:prop:1502:tensor-identities}
+	对光滑概复流形 \((M,J)\)，\(N_J\) 为光滑截面 \(N_J\in\Gamma(\Lambda^2\mathrm T^*M\otimes\mathrm TM)\)，并满足
+	\begin{equation}\label{g4:eq:1502:J-identities}
+		N_J(JX,Y)=N_J(X,JY)=-J N_J(X,Y),\qquad
+		N_J(JX,JY)=-N_J(X,Y).
+	\end{equation}
+	若局部微分同胚 \(F:(M,J)\to(M',J')\) 满足 \(\mathrm dF\circ J=J'\circ\mathrm dF\)，则
+	\[
+		N_{J'}(\mathrm dF X,\mathrm dF Y)=\mathrm dF\bigl(N_J(X,Y)\bigr).
+	\]
+\end{proposition}
+\begin{proof}
+	括号的反对称性立即给出 \(N_J(Y,X)=-N_J(X,Y)\)。对光滑实函数 \(f\)，将 \(fX\) 代入第一项输入，四项依次变成
+	\[
+	\begin{aligned}
+		[J(fX),JY]&=f[JX,JY]-(JYf)JX,\\
+		-J[J(fX),Y]&=-fJ[JX,Y]-(Yf)X,\\
+		-J[fX,JY]&=-fJ[X,JY]+(JYf)JX,\\
+		-[fX,Y]&=-f[X,Y]+(Yf)X.
+	\end{aligned}
+	\]
+	含 \(f\) 的导数项两两抵消，故 \(N_J(fX,Y)=fN_J(X,Y)\)。反对称性再给出第二输入的函数线性。因此 \(N_J(X,Y)(p)\) 只依赖 \(X(p),Y(p)\)，并构成所述张量。
+
+	把 \(JX\) 代入定义并使用 \(J^2=-I\)，得到
+	\[
+	\begin{aligned}
+		N_J(JX,Y)
+		&=-[X,JY]+J[X,Y]-J[JX,JY]-[JX,Y]\\
+		&=-J N_J(X,Y).
+	\end{aligned}
+	\]
+	交换 \(X,Y\) 即得第二个等式，再作用一次得到 \(N_J(JX,JY)=-N_J(X,Y)\)。最后，微分同胚的推前保持向量场括号；把 \(\mathrm dF\circ J=J'\circ\mathrm dF\) 代入四项，逐项即得到自然性公式。
+\end{proof}
+
+在实坐标 \((x^1,\ldots,x^{2n})\) 中写 \(J\partial_{x^i}=\sum_kJ_i^{,k}\partial_{x^k}\)，由坐标向量场的括号为零可得
+\begin{equation}\label{g4:eq:1502:coordinate-nijenhuis}
+	(N_J)_{ij}^{,k}
+	=\sum_p\left(
+	J_i^{,p}\partial_{x^p}J_j^{,k}
+	-J_j^{,p}\partial_{x^p}J_i^{,k}
+	-J_p^{,k}\partial_{x^i}J_j^{,p}
+	+J_p^{,k}\partial_{x^j}J_i^{,p}\right).
+\end{equation}
+公式中只出现 \(J\) 及其一阶导数。概复结构本身是零阶的点态数据，而它能否来自坐标，首先受到这些一阶数据的约束。
 
 \subsection{对合条件和形式可积性}
 \label{g4:subsec:1502:02}
-待撰写
+以下将 \(N_J\)、\(J\) 和向量场括号复线性延拓。一个光滑复子丛 \(E\subset\mathrm T_{\mathbb C}M\) 若满足 \([\Gamma(E),\Gamma(E)]\subset\Gamma(E)\)，就称为对合的；这要求任意两个局部截面的括号仍在同一子丛中。这里的截面系数只须光滑，不预设有全纯坐标。
 
-\subsection{光滑 Newlander–Nirenberg 定理的精确引用}
+\begin{proposition}\label{g4:prop:1502:type-brackets}
+	设 \((M,J)\) 为光滑概复流形，\(\pi^{1,0}\)、\(\pi^{0,1}\) 为复化切丛的型投影。若 \(U,V\in\Gamma(\mathrm T^{0,1}M)\)、\(Z,W\in\Gamma(\mathrm T^{1,0}M)\)，则
+	\begin{equation}\label{g4:eq:1502:bracket-obstruction}
+	\begin{aligned}
+		N_J(U,V)&=-4\pi^{1,0}[U,V],\\
+		N_J(Z,W)&=-4\pi^{0,1}[Z,W],\\
+		N_J(Z,U)&=0.
+	\end{aligned}
+	\end{equation}
+	对任意光滑复函数 \(f\)，还成立
+	\begin{equation}\label{g4:eq:1502:function-obstruction}
+		(\bar\partial^2f)(U,V)
+		=\mathrm df\bigl(\pi^{1,0}[U,V]\bigr)
+		=-\frac14\,\mathrm df\bigl(N_J(U,V)\bigr).
+	\end{equation}
+\end{proposition}
+\begin{proof}
+	因为 \(JU=-\mathrm iU\)、\(JV=-\mathrm iV\)，定义给出
+	\[
+		N_J(U,V)=-2[U,V]+2\mathrm iJ[U,V].
+	\]
+	将括号分成两种型，\(J\) 在 \((1,0)\) 分量上作用为 \(\mathrm i\)，在 \((0,1)\) 分量上作用为 \(-\mathrm i\)，于是上式恰等于 \(-4\pi^{1,0}[U,V]\)。复共轭给出第二式。对混合输入，四项分别为 \([Z,U]\)、\(-\mathrm iJ[Z,U]\)、\(\mathrm iJ[Z,U]\)、\(-[Z,U]\)，相加为零。
+
+	由于 \(\bar\partial f\) 在 \(\mathrm T^{0,1}M\) 上等于 \(\mathrm df\)，而在 \(\mathrm T^{1,0}M\) 上为零，外微分公式给出
+	\[
+	\begin{aligned}
+		(\bar\partial^2f)(U,V)
+		&=U(Vf)-V(Uf)-(\bar\partial f)([U,V])\\
+		&=\mathrm df([U,V])-\mathrm df(\pi^{0,1}[U,V])\\
+		&=\mathrm df(\pi^{1,0}[U,V]).
+	\end{aligned}
+	\]
+	再用第一式即可。
+\end{proof}
+
+\begin{theorem}\label{g4:thm:1502:formal-equivalences}
+	对光滑概复流形 \((M,J)\)，以下条件等价：
+	\begin{equivalences}
+		\item \(N_J=0\)。
+		\item \(\mathrm T^{0,1}M\) 对合。
+		\item \(\mathrm T^{1,0}M\) 对合。
+		\item 外微分的型分解中 \(\mu=\bar\mu=0\)，即 \(\mathrm d=\partial+\bar\partial\) 在所有复微分形式上成立。
+		\item 对每个局部光滑复函数 \(f\)，都有 \(\bar\partial^2f=0\)。
+	\end{equivalences}
+	满足这些条件时，称 \(J\)\term[xingshikejixing]{形式可积}[formally integrable]。
+\end{theorem}
+\begin{proof}
+	由式\eqref{g4:eq:1502:bracket-obstruction}，\(N_J=0\) 蕴含两种特征子丛均对合。反过来，\(\mathrm T^{0,1}M\) 的对合经共轭给出 \(\mathrm T^{1,0}M\) 对合，同型输入上的 \(N_J\) 于是为零，而混合输入本来为零。任意复向量都分成两种型，由双线性即得 \(N_J=0\)。
+
+	根据\cref{g4:thm:1501:d-components}，对 \((0,1)\) 形式 \(\beta\) 与 \((1,0)\) 场 \(Z,W\)，有 \((\mu\beta)(Z,W)=-\beta([Z,W])\)。所以 \(\mu\) 在全部 \((0,1)\) 形式上为零，恰好等价于 \(\mathrm T^{1,0}M\) 对合；共轭论证处理 \(\bar\mu\)。两种型障碍在函数上已为零，而每个形式局部由函数和一形式通过外积生成；其分次 Leibniz 法则使一形式上的消失推出所有次数上的消失。这证明第四项等价。
+
+	式\eqref{g4:eq:1502:function-obstruction}表明第一项蕴含第五项。若第五项成立，则对固定点及固定 \(U,V\)，\(\mathrm df\) 将 \(N_J(U,V)\) 送到零，对所有局部光滑复函数均如此。取实坐标函数即可张成复化余切空间，因此 \(N_J(U,V)=0\)。结合混合型消失及共轭，再得 \(N_J=0\)。
+\end{proof}
+
+形式可积时，由 \(\mathrm d^2=0\) 比较不同双次数，立即有 \(\partial^2=\bar\partial^2=0\)、\(\partial\bar\partial+\bar\partial\partial=0\)。这些等式组织了微分形式的运算；要把它们变成坐标，仍须找到足够多的函数解 \(\bar\partial f=0\)，并保证它们的微分线性无关。
+
+\begin{example}\label{g4:exm:1502:graph-obstruction}
+	在 \(\mathbb C^2\) 的标准坐标 \((z,w)\) 中，规定复子丛
+	\[
+		E=\operatorname{span}_{\mathbb C}\{L_1,L_2\},\qquad
+		L_1=\partial_{\bar z},\quad
+		L_2=\partial_{\bar w}+\bar z\,\partial_z.
+	\]
+	它与其共轭互补。确实，在 \(L_1,L_2,\overline L_1,\overline L_2\) 的线性关系中，先比较 \(\partial_{\bar w}\) 和 \(\partial_w\) 的系数，便迫使 \(L_2,\overline L_2\) 的系数为零，再比较 \(\partial_{\bar z},\partial_z\) 即得全部系数为零。因此令 \(J|_E=-\mathrm i\)、\(J|_{\overline E}=\mathrm i\)，得到一个实光滑概复结构，且 \(E=\mathrm T^{0,1}_JM\)。
+
+	直接计算得到
+	\[
+		[L_1,L_2]=\partial_z=\overline L_1,
+		\qquad N_J(L_1,L_2)=-4\partial_z.
+	\]
+	所以 \(J\) 不形式可积。这个障碍还直接限制函数：若光滑 \(f\) 满足 \(L_1f=L_2f=0\)，对这两个方程取交换子可得 \(\partial_zf=0\)。连同 \(\partial_{\bar z}f=0\)，说明 \(f\) 在小乘积邻域中与 \(z\) 无关；随后 \(L_2f=0\) 化为 \(\partial_{\bar w}f=0\)。因此全部这样的函数都形如 \(f=h(w)\)，其中 \(h\) 一元全纯。它们不足以组成两个独立的复坐标。
+\end{example}
+
+复子丛的对合与实 Frobenius 定理的假设有不同对象：这里 \(\mathrm T^{0,1}M\cap\overline{\mathrm T^{0,1}M}=0\)，它并不是某个实秩 \(n\) 分布的复化。相应的复向量场也不能直接当作实流来拉直。形式对合给出坐标方程的相容条件，存在坐标所需的分析结论如下。
+
+\subsection{光滑 Newlander–Nirenberg 定理}
 \label{g4:subsec:1502:03}
-待撰写
+第七章已经把可积性定义为局部存在与 \(J\) 相容的复坐标。现在可以准确比较这一几何条件与上一小节的形式条件。
 
-\subsection{低正则性不自动继承同一结论}
+\begin{theorem}[Newlander--Nirenberg]\label{g4:thm:1502:newlander-nirenberg}
+	设 \(M\) 是实维数 \(2n\) 的光滑流形，\(J\in C^\infty(\operatorname{End}(\mathrm TM))\) 且 \(J^2=-I\)。若 \(N_J=0\)，则每点 \(p\in M\) 都有邻域 \(U\) 及光滑微分同胚
+	\[
+		z=(z^1,\ldots,z^n):U\longrightarrow V\subset\mathbb C^n
+	\]
+	使 \(\mathrm dz\circ J=\mathrm i\,\mathrm dz\)。等价地，\(\bar\partial z^j=0\)，且 \(z\) 的实微分可逆。这些坐标确定唯一的、与原光滑结构相容并诱导 \(J\) 的最大复图册。反过来，任何复图册所诱导的概复结构均满足 \(N_J=0\)。
+\end{theorem}
+
+上述由 \(N_J=0\) 推出坐标存在的方向，在本章作为\term[NewlanderNirenbergdingli]{Newlander--Nirenberg 定理}[Newlander--Nirenberg theorem]引入\footnote{纽兰德（August Newlander Jr.，生卒年未详），于1957年在纽约大学完成关于概复结构可积性的博士论文。尼伦伯格（Louis Nirenberg，1925--2020），加拿大出生的数学家，长期在纽约大学任教，研究偏微分方程及其几何应用。}。采用的正式版本为 \cite[定义5.7.3、定理5.7.4，第152--153页]{Hormander1990SCV}：该书第149页起固定光滑流形及光滑型投影，定义5.7.3中的“integrable”是本节已证等价的型障碍消失条件。其坐标构造使用第150--151页的椭圆估计和前节的带权 \(\bar\partial\) 可解性，将初始线性函数修正为 \(J\)-全纯函数，并保留微分的独立性。
+
+\ProseParagraphBreak
+
+必要性与唯一性可以在现有工具内证明。若相容复坐标已经存在，则由\cref{g4:lem:0704:integrable-brackets}及复共轭，\(\mathrm T^{0,1}M\) 对合，故 \(N_J=0\)。若 \(z\)、\(\zeta\) 是两套相容坐标，转移映射 \(F=\zeta\circ z^{-1}\) 满足
+\[
+	\mathrm dF\circ J_0=J_0\circ\mathrm dF.
+\]
+也就是说，\(F\) 的实微分处处复线性。按\cref{g4:prop:1501:holomorphic-differentials}，它是全纯映射；逆映射也满足同样条件，因此转移为双全纯。所有相容坐标遂合成唯一的最大复图册。
+
+\ProseParagraphBreak
+
+定理的坐标是局部坐标，不要求存在一组覆盖整个流形的全局复值坐标。它也不选择度量或辛形式：输入仅为光滑概复结构及 \(N_J=0\)。这使可积性成为可以独立于度量检验的条件。
+
+\begin{corollary}\label{g4:cor:1502:complex-dimension-one}
+	实二维光滑流形上的每个光滑概复结构都可积。
+\end{corollary}
+\begin{proof}
+	此时 \(\mathrm T^{0,1}M\) 是复线丛。局部取无零截面 \(L\)，任意两个截面写成 \(fL,gL\)，而
+	\[
+		[fL,gL]=(fL(g)-gL(f))L
+	\]
+	仍在同一线丛中。由\cref{g4:thm:1502:formal-equivalences}有 \(N_J=0\)，再由光滑 Newlander--Nirenberg 定理得到相容复坐标。
+\end{proof}
+
+在复维数一，对合条件自动成立，但从光滑数据构造复坐标仍包含分析。上面特意把这两步分开：线丛计算解释为何没有张量障碍，坐标存在则使用已经明确引入的定理。
+
+\subsection{概复结构与坐标的正则性}
 \label{g4:subsec:1502:04}
-待撰写
+坐标公式\eqref{g4:eq:1502:coordinate-nijenhuis}只使用 \(J\) 的一阶导数，因此对 \(C^1\) 概复结构仍可按经典意义定义连续的 \(N_J\)。张量性与括号的代数恒等式也仍成立。另一方面，若 \(J\) 仅连续，一阶导数未必存在，式中的 \(N_J\) 一般没有经典含义。采用弱导数时，还须说明各项乘积及坐标变换在哪个函数空间中解释。
+
+\ProseParagraphBreak
+
+即使 \(N_J\) 已经有意义，\cref{g4:thm:1502:newlander-nirenberg}的 \(C^\infty\) 假设也不能删去后原样保留其光滑坐标结论。以下模型准确显示了坐标正则性为何随输入改变。
+
+\begin{example}\label{g4:exm:1502:finite-regularity}
+	取整数 \(k\ge1\)、\(0<\alpha<1\)，在实平面原点附近令
+	\[
+		a(x)=1+|x|^{k+\alpha},\qquad
+		J\partial_x=a(x)\partial_y,\qquad
+		J\partial_y=-a(x)^{-1}\partial_x.
+	\]
+	这是 \(C^{k,\alpha}\) 概复结构，在原点不属于 \(C^{k+1}\)。因为实维数为二，上述张量恒等式或线丛括号计算仍给出 \(N_J=0\)。定义
+	\[
+		u(x)=\int_0^x a(s)\,\mathrm ds,
+		\qquad z(x,y)=u(x)+\mathrm i y.
+	\]
+	由于 \(u'(x)=a(x)>0\)，\((x,y)\mapsto(u(x),y)\) 是局部 \(C^{k+1,\alpha}\) 微分同胚。对两个实坐标方向计算可得
+	\[
+		\mathrm dz(J\partial_x)=\mathrm i a(x)
+		=\mathrm i\,\mathrm dz(\partial_x),\qquad
+		\mathrm dz(J\partial_y)=-1
+		=\mathrm i\,\mathrm dz(\partial_y).
+	\]
+	所以确实存在这一正则性的相容复坐标。可是不存在相对于原实坐标为 \(C^\infty\) 的相容坐标 \(F\)：否则
+	\[
+		J=(\mathrm dF)^{-1}J_0\,\mathrm dF
+	\]
+	也为 \(C^\infty\)，与 \(a\) 在原点的正则性矛盾。
+\end{example}
+
+这个例子中的形式可积性能够产生较低正则坐标，输入正则性则排除了光滑坐标。一般有限正则性或弱正则性版本需要分别规定 \(J\) 的函数空间、\(N_J=0\) 的意义及输出坐标的正则性；它们并不是只改动光滑定理中一个形容词。后面的复流形讨论固定使用本节的光滑版本，因此坐标转移、微分形式和解析局部环均可直接在已建立的范畴中使用。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

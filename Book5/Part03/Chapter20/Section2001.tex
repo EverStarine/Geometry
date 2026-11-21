@@ -1,35 +1,242 @@
 % !TeX root = ../../Book5.tex
 % 纲要标题：### 20.1 基变换映射
 % 纲要位置：几何学计划纲要.md，第 5815 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
 % * 笛卡尔方块和自然映射
-% * 平坦基变换的先行证明
+% * 平坦基变换
 % * 普通张量与导出张量的区别
-% * 不交换的显式复形模型
+% * 基变换失效的例子
 % 
 % 纲要内容结束
 
 \section{基变换映射}
 \label{g5:sec:2001}
 
-待撰写
+上一章证明，拟紧分离态射的拟凝聚层上同调与底环的局部化交换。把底限制到一个开集，因而可以先计算上同调再限制。若改为取一个闭纤维，底环变成剩余域，张量积可能破坏核；这时仍有自然比较映射，但它未必是同构。本节先构造这个映射，再通过复形看清平坦换底为何成立，以及一般换底会在哪一步失效。
+
+\ProseParagraphBreak
+
+以下的几何构造采用拟紧分离态射与拟凝聚层。这个范围包括后面固有态射的应用，也足以用有限仿射覆盖计算上同调。底环可以有零因子和幂零元；零环及空概形仍按前章约定处理。
 
 \subsection{笛卡尔方块和自然映射}
 \label{g5:subsec:2001:01}
-待撰写
 
-\subsection{平坦基变换的先行证明}
+固定笛卡尔方块
+\[
+	\begin{tikzcd}
+		X'=X\times_S S' \arrow[r,"g'"] \arrow[d,"f'"']
+		& X \arrow[d,"f"]\\
+		S' \arrow[r,"g"'] & S,
+	\end{tikzcd}
+\]
+其中 \(f\) 拟紧且分离，\(g\) 为任意概形态射。对 \(X\) 上拟凝聚层 \(\mathcal F\)，置 \(\mathcal F'=g'^*\mathcal F\)。我们要比较 \(g^*R^qf_*\mathcal F\) 与 \(R^qf'_*\mathcal F'\)：前者先上同调后拉回，后者先拉回后上同调。
+
+\ProseParagraphBreak
+
+先看纯代数构造。对任意环 \(A\)、上链复形 \(C^\bullet\) 和 \(A\) 模 \(N\)，余循环给出自然映射
+\[
+	\gamma_N^q:H^q(C^\bullet)\otimes_A N
+	\longrightarrow H^q(C^\bullet\otimes_A N),\qquad
+	[z]\otimes n\longmapsto[z\otimes n].
+\]
+若 \(z\) 改变一个余边界，右侧也改变一个余边界；加法和标量关系同样保持，所以这个映射良定义。这里的 \(C^\bullet\otimes_A N\) 指逐项张量、微分为 \(\mathrm d_C\otimes1\) 的复形。
+
+\begin{definition}\label{g5:def:cohomology-base-change-map}
+	设上述方块中 \(f\) 拟紧分离，\(\mathcal F\) 拟凝聚。其第 \(q\) 次\term[shangtongdiaojibianhuanyingshe]{上同调基变换映射}[cohomology base change map]为
+	\[
+		\beta_g^q:g^*R^qf_*\mathcal F
+		\longrightarrow R^qf'_*(g'^*\mathcal F),
+		\qquad q\ge0,
+	\]
+	它在仿射底图上的表达是上述 \(\gamma^q\) 应用于仿射覆盖的 Čech 复形。
+\end{definition}
+
+下面证明这条局部规定确实给出一张不依赖选择的层同态。取 \(V=\operatorname{Spec}A\subseteq S\) 及 \(W=\operatorname{Spec}B\subseteq g^{-1}(V)\)。在 \(X_V=f^{-1}(V)\) 上选有限仿射开覆盖 \(\mathcal U=(U_i)\)。由分离性，各有限交 \(U_I\) 都仿射。若 \(U_I=\operatorname{Spec}C_I\)、\(M_I=\Gamma(U_I,\mathcal F)\)，则
+\[
+	U_I\times_A B=\operatorname{Spec}(C_I\otimes_A B),\qquad
+	\Gamma(U_I\times_A B,\mathcal F')=M_I\otimes_A B.
+\]
+最后一个等式是仿射模层对应下的拉回公式，见\cref{g5:prop:affine-module-pullback}。因此换底后覆盖的 Čech 复形就是
+\[
+	C^\bullet(\mathcal U,\mathcal F)\otimes_A B.
+\]
+由\cref{g5:cor:affine-cover-cech}，\(\gamma_B^q\) 给出
+\[
+	H^q(X_V,\mathcal F)\otimes_A B
+	\longrightarrow H^q(X_V\times_A B,\mathcal F').
+\]
+\Cref{g5:prop:cohomology-localization}将两边分别识别为 \(g^*R^qf_*\mathcal F\) 与 \(R^qf'_*\mathcal F'\) 在 \(W\) 上的截面。
+
+\ProseParagraphBreak
+
+换一组有限仿射覆盖时，可取两组覆盖的所有交作为共同加细。加细的复形映射与逐项张量相容，而 Čech 与层上同调的比较在加细下自然，所以上面的同态不改变。继续缩小 \(V,W\) 时，同样的余循环规定与限制相容；在重叠处再取仿射开覆盖即可检验。因此这些局部同态粘成定义中的 \(\beta_g^q\)。这也证明了它对 \(\mathcal F\) 自然。
+
+\ProseParagraphBreak
+
+对连续两次基变换 \(S''\xrightarrow{h}S'\xrightarrow{g}S\)，在各仿射图上的公式
+\[
+	([z]\otimes b)\otimes c\longmapsto[z\otimes b\otimes c]
+\]
+说明，直接沿 \(g\circ h\) 的比较等于先沿 \(g\)、再沿 \(h\) 的比较。零次时，它就是把拉回的截面送到拉回层截面的通常映射。这个构造的经典说明见\cite[第III章第9节，命题9.3后的注9.3.1，第255页]{Hartshorne1977}。
+
+\ProseParagraphBreak
+
+特别，取 \(s\in S\)、\(g:\operatorname{Spec}\kappa(s)\to S\)，并记 \(X_s=X\times_S\operatorname{Spec}\kappa(s)\)、\(\mathcal F_s=g_s^*\mathcal F\)，其中 \(g_s:X_s\to X\) 为自然投影，则比较成为
+\[
+	\beta^q(s):
+	(R^qf_*\mathcal F)_s\otimes_{\mathcal O_{S,s}}\kappa(s)
+	\longrightarrow H^q(X_s,\mathcal F_s).
+\]\symidx{\(\beta^q(s)\)：点处的上同调基变换映射}
+左边是高阶直像层的纤维，右边是纤维上拉回层的上同调。这里 \(X_s\) 是通常的概形纤维；若进一步指定代数闭扩域，才得到第十一章所称的几何纤维。
+
+\subsection{平坦基变换}
 \label{g5:subsec:2001:02}
-待撰写
+
+\begin{lemma}\label{g5:lem:flat-tensor-cohomology}
+	设 \(A\) 为环，\(C^\bullet\) 为 \(A\) 模复形，\(N\) 为平坦 \(A\) 模。则对所有次数 \(q\)，
+	\[
+		\gamma_N^q:H^q(C^\bullet)\otimes_A N
+		\xrightarrow{\ \sim\ }H^q(C^\bullet\otimes_A N).
+	\]
+\end{lemma}
+\begin{proof}
+	记 \(Z^q=\ker\mathrm d^q\)、\(B^q=\operatorname{im}\mathrm d^{q-1}\)。把微分分成满射到像再包含到下一项，并考虑
+	\[
+		0\longrightarrow Z^q\longrightarrow C^q
+		\longrightarrow B^{q+1}\longrightarrow0,\qquad
+		0\longrightarrow B^q\longrightarrow Z^q
+		\longrightarrow H^q(C^\bullet)\longrightarrow0.
+	\]
+	平坦性使这两列以及 \(B^{q+1}\hookrightarrow C^{q+1}\) 在张量后仍正合。因此张量后的余循环恰为 \(Z^q\otimes_A N\)，余边界恰为 \(B^q\otimes_A N\)，两者之商就是 \(H^q(C^\bullet)\otimes_A N\)。这个同构在代表元上正是 \(\gamma_N^q\)。
+\end{proof}
+
+\begin{theorem}[平坦基变换]\label{g5:thm:flat-cohomology-base-change}
+	设 \(f:X\to S\) 为拟紧分离态射，\(\mathcal F\) 为拟凝聚层，\(g:S'\to S\) 为平坦态射。则在相应笛卡尔方块中，对所有 \(q\ge0\)，
+	\[
+		g^*R^qf_*\mathcal F
+		\xrightarrow[\beta_g^q]{\ \sim\ }
+		R^qf'_*(g'^*\mathcal F).
+	\]
+	不要求 \(f\) 固有、底为 Noether 概形，或 \(\mathcal F\) 在 \(S\) 上平坦。
+\end{theorem}
+\begin{proof}
+	问题可在 \(S'\) 的仿射开集上检验。沿用前面 \(V=\operatorname{Spec}A\)、\(W=\operatorname{Spec}B\) 的记号，因为 \(g\) 平坦，所以 \(B\) 是平坦 \(A\) 模。两边上同调分别由 \(C^\bullet(\mathcal U,\mathcal F)\) 与其张量 \(B\) 的复形计算。上一引理证明它们之间的 \(\gamma_B^q\) 为同构，而这正是 \(\beta_g^q\) 的局部表达。
+\end{proof}
+
+取 \(B=A_a\) 就恢复第十九章的主开局部化结论；取 \(B=A_{\mathfrak p}\) 则允许把整个问题移到一个底点的局部环。若 \(A\) 是整环，取其分式域也属于平坦换底。相反，从 \(A_{\mathfrak p}\) 再取剩余域，一般不平坦，不能继续使用同一结论。上述证明与\cite[第III章第9节，命题9.3，第255页]{Hartshorne1977}的 Čech 证明相同；有限仿射覆盖使其适用范围扩大到这里的拟紧分离情形。
 
 \subsection{普通张量与导出张量的区别}
 \label{g5:subsec:2001:03}
-待撰写
 
-\subsection{不交换的显式复形模型}
+后面还会出现另一种平坦条件，约束的是被研究的层，而不是换底态射。先把这两个条件分开。
+
+\begin{definition}\label{g5:def:base-flat-sheaf}
+	设 \(f:X\to S\) 为概形态射，\(\mathcal F\) 为 \(\mathcal O_X\) 模层。若对每个 \(x\in X\)，\(\mathcal F_x\) 经由结构同态成为平坦的 \(\mathcal O_{S,f(x)}\) 模，则称 \(\mathcal F\) 在 \(S\) 上平坦，或关于底 \(S\) 平坦。
+\end{definition}
+
+当 \(S=\operatorname{Spec}A\)、\(U=\operatorname{Spec}C\subseteq X\)，且 \(\mathcal F|_U=\widetilde M\) 时，这等价于 \(M\) 是平坦 \(A\) 模。确实，第六章的相对局部检测\cref{g5:prop:flat-local-test}正是把 \(M\) 的 \(A\) 平坦性转化为各 \(M_{\mathfrak q}\) 对 \(A_{\mathfrak p}\) 的平坦性，其中 \(\mathfrak p=\mathfrak q\cap A\)。这个条件将在下一节保证 Čech 复形逐项平坦，却不会自动使其上同调模平坦。
+
+\ProseParagraphBreak
+
+普通张量积只保留消解的零次余核。为保留张量后出现的非零核，需要把消解本身一起张量。对 \(A\) 模 \(M,N\)，取自由消解 \(P_\bullet\to N\)，把 \(P_i\) 放在上链次数 \(-i\)，复形
+\[
+	\cdots\longrightarrow M\otimes_A P_2
+	\longrightarrow M\otimes_A P_1
+	\longrightarrow M\otimes_A P_0
+\]
+就是此处使用的\term[daochuzhangliangji]{导出张量积}[derived tensor product]模型，记为 \(M\otimes_A^{\mathbf L}N\)。这里使用消解给出的具体复形模型，不指定某一组自由生成元。自由消解比较定理及链同伦保证换用消解不改变这些上同调，且\symidx{\(\otimes_A^{\mathbf L}\)：导出张量积}
+\[
+	H^{-i}(M\otimes_A^{\mathbf L}N)
+	=\operatorname{Tor}_i^A(M,N),\qquad
+	H^0(M\otimes_A^{\mathbf L}N)=M\otimes_A N,
+\]
+见\cref{g5:def:ext-tor,g5:prop:tor-balanced}。
+
+\begin{example}\label{g5:exm:derived-tensor-closed-fiber}
+	设 \(A=k[t]\)、\(M=N=A/(t)=k\)。用自由消解 \(0\to A\xrightarrow{\cdot t}A\to k\to0\) 计算，得到
+	\[
+		k\otimes_A^{\mathbf L}k
+		=\bigl[k\xrightarrow{0}k\bigr],
+	\]
+	两项分别位于次数 \(-1,0\)。所以零次和负一次上同调都等于 \(k\)，其他次数为零。普通张量 \(k\otimes_A k=k\) 只保留零次；负一次的 \(\operatorname{Tor}_1^A(k,k)\) 记录了原先单射的乘法 \(t\) 在闭纤维上变成零映射。
+\end{example}
+
+对一个有界上链复形 \(C^\bullet\)，同样可定义
+\[
+	(C^\bullet\otimes_A^{\mathbf L}N)^r
+	=\bigoplus_{j-i=r}C^j\otimes_A P_i.
+\]
+每个总次数中只有有限多个 \(j\)，故这里没有无限直积的问题。总微分在 \(C^j\otimes P_i\) 上为
+\[
+	\mathrm D(c\otimes p)
+	=\mathrm d_Cc\otimes p+(-1)^j c\otimes\mathrm d_Pp.
+\]
+两个方向的混合项因符号相消，故 \(\mathrm D^2=0\)。消解的比较及同伦张量后仍给出比较及同伦，所以这一模型也不依赖自由消解的选择。
+
+\begin{proposition}\label{g5:prop:flat-complex-derived-tensor}
+	设 \(A\) 为环，\(K^\bullet\) 为有界的平坦 \(A\) 模复形。则消解增广给出的映射
+	\[
+		K^\bullet\otimes_A^{\mathbf L}N
+		\longrightarrow K^\bullet\otimes_A N
+	\]
+	对每个 \(A\) 模 \(N\) 都诱导各次上同调同构。
+\end{proposition}
+\begin{proof}
+	按 \(K^\bullet\) 的次数取递减滤过：第 \(a\) 层保留 \(K^j\)、\(j\ge a\)。因为 \(K^\bullet\) 有界，这是一列有限滤过；微分保持它。相邻滤过的商只含某个 \(K^j\)，所以所考察映射在这一商上就是移位后的增广
+	\[
+		K^j\otimes_A P_\bullet\longrightarrow K^j\otimes_A N.
+	\]
+	\(K^j\) 平坦使张量后的消解仍正合，故这个商上的映射是上同调同构。再对有限层数归纳：每一步使用滤过短正合列的上同调长正合列；若映射在子复形和商复形上都诱导同构，它在中间复形上也诱导同构。由此得到全复形上的结论。
+\end{proof}
+
+对有界平坦复形，保留全部微分并逐项张量，就能计算导出张量积。若先取各次上同调再分别张量，就失去了微分所记录的相邻次数间的关系。在下面的例子中，换底使原来的生成元变成零，又使原本不是余循环的向量成为余循环。
+
+\subsection{基变换失效的例子}
 \label{g5:subsec:2001:04}
-待撰写
+
+\begin{example}\label{g5:exm:two-parameter-base-change-failure}
+	设 \(k\) 为域，\(A=k[u,v]\)，考虑位于次数 \(0,1\) 的有限自由复形
+	\[
+		K^\bullet=
+		\left[A^2\xrightarrow{\ (u\ \ v)\ }A\right].
+	\]
+	则
+	\[
+		H^0(K^\bullet)=A(-v,u)\cong A,\qquad
+		H^1(K^\bullet)=A/(u,v).
+	\]
+	沿原点的换底 \(A\to k=A/(u,v)\)，有
+	\[
+		K^\bullet\otimes_A k=[k^2\xrightarrow{0}k].
+	\]
+	因此比较映射为
+	\[
+		\gamma_k^0:k\longrightarrow k^2,\quad \gamma_k^0=0,
+		\qquad
+		\gamma_k^1:k\xrightarrow{\ \sim\ }k.
+	\]
+\end{example}
+\begin{proof}
+	若 \(ua+vb=0\)，把等式模去 \(u\)，得到 \(v\overline b=0\) 于整环 \(k[v]\)，故 \(b=uc\)。代回得到 \(u(a+vc)=0\)，所以 \(a=-vc\)。这说明零次余循环恰为 \(A(-v,u)\)，且该生成元没有非零零化子。一次上同调则直接是余核 \(A/(u,v)\)。
+
+	张量剩余域后微分的两个系数都为零，得到所列纤维上同调。原来的零次生成元 \((-v,u)\) 张量后在 \(K^0\otimes_A k\) 中成为零向量，所以 \(\gamma_k^0\) 为零；一次比较来自余核的右正合性，故为恒等同构。
+\end{proof}
+
+这个例子说明，原来的 \(H^0(K^\bullet)\) 即使已经自由，也不保证第零次比较同构：自由性只描述已经取出的核，而这个核在纤维复形中不再是全部核。反过来，一次比较是同构，但 \(H^1(K^\bullet)=A/(u,v)\) 在原点不自由。因而“比较同构”与“高阶直像局部自由”是两种需要分别检验的性质。
+
+\ProseParagraphBreak
+
+同一个矩阵还给出纤维维数的变化。对 \(\mathfrak p\ne(u,v)\)，至少一个系数在 \(\kappa(\mathfrak p)\) 中非零，故矩阵秩为一；在原点秩为零。因此
+\[
+	\begin{array}{c|cc}
+		&\mathfrak p\ne(u,v)&\mathfrak p=(u,v)\\ \hline
+		\dim H^0(K^\bullet\otimes_A\kappa(\mathfrak p))&1&2\\
+		\dim H^1(K^\bullet\otimes_A\kappa(\mathfrak p))&0&1
+	\end{array}
+\]
+两次上同调同时在特殊点增大，交错和仍等于 \(1\)。后面将证明，固有态射下底上平坦的凝聚层在底的局部也有这样的有限自由复形。到那时，矩阵的秩既控制纤维维数，也指出比较映射可能失效的位置。
+
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

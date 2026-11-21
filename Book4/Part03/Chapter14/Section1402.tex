@@ -1,7 +1,7 @@
 % !TeX root = ../../Book4.tex
-% 纲要标题：### 14.2 Weierstrass 方法
+% 纲要标题：### 14.2 Weierstrass 除法定理与预备定理
 % 纲要位置：几何学计划纲要.md，第 4022 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
@@ -12,24 +12,222 @@
 % 
 % 纲要内容结束
 
-\section{Weierstrass 方法}
+\section{Weierstrass 除法定理与预备定理}
 \label{g4:sec:1402}
 
-待撰写
+一元全纯函数在零点附近可以写成 \(w^d\) 乘以单位。当零点还依赖参数 \(z'\) 时，分开的各个根可能无法全纯选择，例如 \(w^2-z\) 的两个根会沿绕原点的路径交换；它们的对称函数却仍是全纯的。Weierstrass 方法用一个系数全纯的首一多项式同时记录这些根，并将任意函数除以它，留下有限多个系数\footnote{Weierstrass 预备与除法把多复变函数沿一个变量写成有限阶多项式及可逆因子，承接其以收敛幂级数处理解析函数的方法；人物生平已见本卷 Weierstrass 函数处。}。关键任务是证明商与余式收敛，这也是将方程化为有限代数数据的起点。
 
 \subsection{正规变量及多项式化}
 \label{g4:subsec:1402:01}
-待撰写
+把原点附近全纯函数的芽组成的环记为
+\[
+	\mathcal O_n=\mathbb C\{z_1,\ldots,z_n\}.
+\]
+大括号表示在某个原点邻域收敛的幂级数；上一节的展开定理使它与函数芽的定义相同。若函数在原点不为零，它在较小邻域没有零点，倒数仍全纯，所以它是环中的单位。反过来，可逆芽在原点的值必非零。
+
+\begin{definition}\label{g4:def:1402:regular-variable}
+	将变量写成 \((z',w)\in\mathbb C^{n-1}\times\mathbb C\)。若非零芽 \(f\in\mathcal O_n\) 满足
+	\[
+		f(0,w)=w^d u_0(w),\qquad u_0(0)\ne0,
+	\]
+	则称 \(f\) 关于 \(w\)\term[Weierstrasszhenggui]{正规}[regular of order \(d\) in \(w\)]，阶为 \(d\)。若
+	\[
+		P(z',w)=w^d+a_1(z')w^{d-1}+\cdots+a_d(z'),
+		\qquad a_j\in\mathcal O_{n-1},\quad a_j(0)=0,
+	\]
+	则称 \(P\) 为关于 \(w\) 的 \(d\) 次\term[Weierstrassduoxiangshi]{Weierstrass 多项式}[Weierstrass polynomial]。
+\end{definition}
+
+这里的“正规”描述选定变量中的有限消失阶；它与后面解析空间的整闭性意义下的正规不同。阶为零时 \(f\) 已经是单位，以下主要讨论 \(d\geq1\)。
+
+\begin{lemma}\label{g4:lem:1402:regular-direction}
+	每个满足 \(f(0)=0\) 的非零全纯函数芽，经过一个可逆复线性坐标变换后，都关于最后变量正规。同一有限族非零芽可以使用共同的正规方向。
+\end{lemma}
+\begin{proof}
+	设 \(f=H_d+H_{d+1}+\cdots\)，其中 \(H_d\) 是首个非零齐次项。选向量 \(v\) 使 \(H_d(v)\ne0\)，并把 \(v\) 补为复向量空间的一组基。新坐标的最后轴是 \(wv\)，沿此轴有 \(f(wv)=w^d(H_d(v)+O(w))\)，故正规。对于有限族，取各首个非零齐次项之积；它仍为非零多项式，所以可选一个使乘积非零的向量。相同的坐标变换便同时适用。
+\end{proof}
+
+例如 \(f(z,w)=z\) 在原坐标中沿 \(w\) 轴恒为零，不能直接按 \(w\) 作有限阶除法；交换两个变量后便是一阶情形。正规方向的选择保证，一条指定纤维上的方程有有限个根，而不是整条纤维都落在零点集中。
+
+\ProseParagraphBreak
+
+多项式化将由除法推出。为控制解析收敛，先把“除以 \(w^d\)”写成两个有界线性算子。取正半径 \(r,s\)，令 \(A_{r,s}\) 为满足
+\[
+	\|h\|_{r,s}\coloneqq\sum_{\alpha\in\mathbb N^{n-1},\,k\geq0}
+	|c_{\alpha k}|r^{|\alpha|}s^k<\infty,
+	\qquad h=\sum c_{\alpha k}(z')^\alpha w^k
+\]
+的级数空间。这个范数把系数变为加权绝对可和数列，所以空间完备；级数在闭多圆盘上绝对一致收敛，在内部定义全纯函数。乘法的卷积估计给出 \(\|h_1h_2\|_{r,s}\leq\|h_1\|_{r,s}\|h_2\|_{r,s}\)。任何收敛芽在充分小的半径下都属于此空间，这可由较大多圆盘上的 Cauchy 系数估计求几何级数得到。
+
+\ProseParagraphBreak
+
+把 \(h\) 按 \(w\) 的次数分开，定义
+\[
+	T_dh=\sum_{k\geq d}c_{\alpha k}(z')^\alpha w^{k-d},
+	\qquad E_dh=\sum_{k<d}c_{\alpha k}(z')^\alpha w^k,
+\]
+两式都对未显示范围的 \(\alpha\) 求和。于是
+\begin{equation}\label{g4:eq:1402:monomial-division}
+	h=w^dT_dh+E_dh,\qquad
+	\|T_dh\|_{r,s}\leq s^{-d}\|h\|_{r,s},\qquad
+	\|E_dh\|_{r,s}\leq\|h\|_{r,s}.
+\end{equation}
+一般正规芽与 \(w^d\) 之间的差，将作为一个范数可控的扰动。
 
 \subsection{除法定理的构造}
 \label{g4:subsec:1402:02}
-待撰写
+\term[Weierstrasschufadingli]{Weierstrass 除法定理}[Weierstrass division theorem]的余式只有 \(d\) 个参数函数；商则吸收全部高次项。下面给出构造与唯一性，并保留随后做参数归纳所需的估计。
+
+\begin{theorem}[Weierstrass 除法]\label{g4:thm:1402:division}
+	设 \(f\in\mathbb C\{z',w\}\) 关于 \(w\) 正规，阶为 \(d\geq1\)。对每个 \(g\in\mathbb C\{z',w\}\)，存在唯一的芽 \(q\in\mathbb C\{z',w\}\) 与 \(r_0,\ldots,r_{d-1}\in\mathbb C\{z'\}\)，使
+	\[
+		g=qf+R,\qquad R=\sum_{j=0}^{d-1}r_j(z')w^j.
+	\]
+	适当固定收敛半径后，商与余式关于 \(g\) 线性，并在上述绝对系数范数下为有界算子。
+\end{theorem}
+\begin{proof}
+	先除去只依赖 \(w\) 的单位 \(u_0(w)=f(0,w)/w^d\)，令
+	\[
+		F=f/u_0=w^d+\varepsilon(z',w),\qquad \varepsilon(0,w)=0.
+	\]
+	选择 \(s>0\) 足够小，使 \(u_0\) 在稍大的闭圆盘上不为零，且 \(f,g,u_0^{-1}\) 在一个较大的多圆盘中全纯。固定这个 \(s\)，再把底半径 \(r\) 缩小。由于 \(\varepsilon\) 中每项都含至少一个 \(z'\) 因子，绝对系数级数的控制给出 \(\|\varepsilon\|_{r,s}\to0\)。可使
+	\[
+		\eta\coloneqq s^{-d}\|\varepsilon\|_{r,s}<1.
+	\]
+	这一步使用的是底变量半径与竖直半径的不同作用：先固定 \(s\)，再把含参数的误差压小。
+
+	要求 \(g=FQ+R\)、\(\deg_wR<d\)，对两边作用 \(T_d\) 后等价于
+	\[
+		Q+T_d(\varepsilon Q)=T_dg.
+	\]
+	算子 \(A:Q\mapsto T_d(\varepsilon Q)\) 的范数至多为 \(\eta<1\)。因此完备空间中的级数
+	\begin{equation}\label{g4:eq:1402:division-series}
+		Q=\sum_{\nu=0}^{\infty}(-A)^\nu T_dg
+	\end{equation}
+	绝对收敛，并满足 \((I+A)Q=T_dg\)；这是由部分和的相消及 \(\|A^{N+1}T_dg\|\to0\) 直接得到的。令 \(R=g-FQ\)，则 \(T_dR=0\)，故它在 \(w\) 中的次数小于 \(d\)。其有限个系数均为收敛的 \(z'\) 级数。再令 \(q=Q/u_0\)，便有 \(g=qf+R\)。
+
+	若在函数芽中有另一组解，缩到两组都收敛的共同多圆盘，并重复选择 \(r,s\)，则两商之差的归一化形式满足 \(Q=-AQ\)。取范数得到 \(\|Q\|\leq\eta\|Q\|\)，故 \(Q=0\)，余式之差也为零。这证明芽意义下的唯一性。
+
+	最后，几何级数估计和式\eqref{g4:eq:1402:monomial-division}给出
+	\begin{equation}\label{g4:eq:1402:division-estimates}
+		\|Q\|_{r,s}\leq\frac{s^{-d}}{1-\eta}\|g\|_{r,s},\qquad
+		\|R\|_{r,s}\leq\frac1{1-\eta}\|g\|_{r,s}.
+	\end{equation}
+	第二个估计来自 \(R=E_d(g-\varepsilon Q)\)。商 \(q\) 的估计再乘以固定的 \(\|u_0^{-1}\|_{r,s}\)。所有算子均线性，因此固定这些半径后得到所述连续线性依赖。
+\end{proof}
+
+这里用绝对系数范数写出了迭代。以多圆盘上的上确界范数作逐次逼近的同类构造，可参阅 Hörmander 的定理6.1.1；该书把除法和估计一并列在预备定理的名下。\cite[第6.1节，第155--157页]{Hormander1990SCV}
+
+\begin{example}\label{g4:exm:1402:division-quadratic}
+	以 \(P(z,w)=w^2-z\) 除 \(g=w^5+zw+1\)，连续使用 \(w^2=P+z\) 得
+	\[
+		w^5=(w^3+zw)P+z^2w,
+	\]
+	所以商为 \(w^3+zw\)，余式为 \((z^2+z)w+1\)。它只有两个底变量系数。对任意收敛函数而非多项式，定理仍给出这种两项余式；收敛由迭代估计保障。
+\end{example}
+
+在后面处理某一纤维上的多个零点时，还会用到一个不要求以原点为中心的公式。设 \(P(z',w)\) 是首一 \(d\) 次多项式，系数在底域全纯；对某个圆周 \(\Gamma\) 及所有考察的 \(z'\)，它的全部根都在 \(\Gamma\) 内部，且圆周上无根。若 \(g\) 在相应闭圆盘的邻域全纯，则对圆周内的 \(w\)，定义
+\begin{equation}\label{g4:eq:1402:contour-division}
+	\begin{aligned}
+		q(z',w)&=\frac1{2\pi\mathrm{i}}\int_\Gamma
+		\frac{g(z',\zeta)}{P(z',\zeta)(\zeta-w)}\,\mathrm{d}\zeta,\\
+		R(z',w)&=\frac1{2\pi\mathrm{i}}\int_\Gamma
+		\frac{g(z',\zeta)}{P(z',\zeta)}
+		\frac{P(z',\zeta)-P(z',w)}{\zeta-w}\,\mathrm{d}\zeta.
+	\end{aligned}
+\end{equation}
+参数 Cauchy 公式说明两者全纯；第二行是 \(w\) 的次数至多 \(d-1\) 的多项式。两式相加给出 \(Pq+R=g\)。唯一性也可逐纤维检验：若一个次数小于 \(d\) 的多项式等于 \(P\) 乘以圆盘内全纯函数，它在 \(P\) 的全部根处按各自重数消失，因而只能为零。这个公式要求 \(g\) 定义在整条积分圆周附近；只有一个根附近的函数芽时，要先分离该根所属的因子。
 
 \subsection{预备定理及单位因子}
 \label{g4:subsec:1402:03}
-待撰写
+除法已经允许把 \(w\) 的高次项移入商中。现在用它除一个特殊函数 \(w^d\)，余式将直接给出要寻找的多项式。
+
+\begin{theorem}[Weierstrass 预备]\label{g4:thm:1402:preparation}
+	设 \(f\in\mathbb C\{z',w\}\) 关于 \(w\) 正规，阶为 \(d\geq1\)。则存在唯一单位 \(u\in\mathbb C\{z',w\}\) 和唯一 \(d\) 次 Weierstrass 多项式 \(P\)，使 \(f=uP\)。
+\end{theorem}
+\begin{proof}
+	由除法定理，写 \(w^d=qf+R\)，其中 \(\deg_wR<d\)。在 \(z'=0\) 处，\(f(0,w)=w^du_0(w)\)。一元式左右的低于 \(d\) 次项表明 \(R(0,w)=0\)，随后约去 \(w^d\) 得 \(q(0,w)u_0(w)=1\)。因此 \(q(0,0)\ne0\)，它是单位。令
+	\[
+		P=w^d-R,\qquad u=q^{-1}.
+	\]
+	则 \(P\) 首一，其低次系数在 \(z'=0\) 时为零，且 \(f=uP\)。
+
+	若还有 \(f=v\widetilde P\)，其中 \(v\) 为单位、\(\widetilde P\) 为同阶的首一多项式，则
+	\[
+		P=(v/u)\widetilde P
+		=1\cdot\widetilde P+(P-\widetilde P).
+	\]
+	后一式的余式次数小于 \(d\)，前一式余式为零。对 \(\widetilde P\) 应用除法唯一性，得 \(P=\widetilde P\)、\(u=v\)。阶数本身由 \(f(0,w)\) 的消失阶确定，故不存在另一阶的预备多项式。
+\end{proof}
+
+这个结论称为\term[Weierstrassyubeidingli]{Weierstrass 预备定理}[Weierstrass preparation theorem]。\cite[推论6.1.2，第157页]{Hormander1990SCV}单位 \(u\) 在较小邻域无零点，因此 \(f\) 的零点及其竖直重数由有限次方程 \(P=0\) 完全记录。单个根可能多值，但系数不需要选择根的次序。
+
+\begin{corollary}\label{g4:cor:1402:polynomial-division}
+	设 \(P\in\mathcal O_{n-1}[w]\) 是 \(d\) 次 Weierstrass 多项式，\(G\in\mathcal O_{n-1}[w]\)。若 \(G=Ph\) 对某个收敛芽 \(h\in\mathcal O_n\) 成立，则 \(h\) 本身属于 \(\mathcal O_{n-1}[w]\)。
+\end{corollary}
+\begin{proof}
+	因 \(P\) 首一，可在系数环 \(\mathcal O_{n-1}\) 上作通常的多项式长除法，得到 \(G=PQ+R\)、\(\deg_wR<d\)。每步只用减法和乘法，不需要除以系数环中的非单位。与 \(G=Ph+0\) 比较，解析除法唯一性给出 \(R=0\)、\(h=Q\)。
+\end{proof}
+
+有限阶也体现在商环中：每个 \(\mathcal O_n/(P)\) 的元素唯一写成 \(r_0(z')+\cdots+r_{d-1}(z')w^{d-1}\)。因此
+\begin{equation}\label{g4:eq:1402:free-quotient}
+	\mathcal O_n/(P)\cong\bigoplus_{j=0}^{d-1}\mathcal O_{n-1}w^j
+\end{equation}
+作为 \(\mathcal O_{n-1}\)-模成立。这正是下一节将变量数减少一个的代数机制。
+
+\begin{lemma}[根簇的全纯分离]\label{g4:lem:1402:root-clusters}
+	设 \(P(z',w)\) 为首一 \(d\) 次多项式，其系数在 \(a\in\mathbb C^{n-1}\) 的邻域全纯。设 \(b_1,\ldots,b_s\) 为 \(P(a,w)\) 的不同根，重数分别为 \(d_1,\ldots,d_s\)。缩小底邻域后，有首一多项式分解
+	\[
+		P=P_1\cdots P_s,\qquad
+		\deg_wP_j=d_j,\qquad P_j(a,w)=(w-b_j)^{d_j},
+	\]
+	且各 \(P_j\) 的系数全纯。在 \((a,b_j)\) 附近，\(P/P_j\) 是单位，而 \(P_j\) 在变量 \(w-b_j\) 中为 Weierstrass 多项式。
+\end{lemma}
+\begin{proof}
+	在各 \(b_j\) 周围选互不相交的小闭圆盘，边界为 \(\Gamma_j\)。\(P(a,w)\) 在这些边界没有零点；参数连续性与边界紧性使得在一个共同底邻域中仍无零点。\cref{g4:thm:0102:rouche}逐圆盘保证，其中根的总重数保持为 \(d_j\)。这些数之和为 \(d\)，故全部根已被这些圆盘容纳。
+
+	对固定圆盘，记其中根按重数排列为 \(\lambda_1,\ldots,\lambda_{d_j}\)，这里只在每个固定参数处排列，不要求它们随参数单值变化。由留数公式，幂和
+	\[
+		s_k(z')=\frac1{2\pi\mathrm{i}}\int_{\Gamma_j}
+		\zeta^k\frac{\partial_wP(z',\zeta)}{P(z',\zeta)}\,\mathrm{d}\zeta
+		=\sum_{\nu=1}^{d_j}\lambda_\nu^k
+	\]
+	是底变量的全纯函数。写 \(\prod_\nu(w-\lambda_\nu)=w^{d_j}+c_1w^{d_j-1}+\cdots+c_{d_j}\)。比较这个乘积的对数导数在大 \(w\) 处的展开，得到递推式
+	\[
+		k c_k+\sum_{\ell=1}^{k}c_{k-\ell}s_\ell=0,
+		\qquad c_0=1,\quad 1\leq k\leq d_j.
+	\]
+	它依次把每个 \(c_k\) 表为已知幂和的多项式，故系数全纯。令这些系数组成 \(P_j\)，便逐参数恢复该圆盘中的根及其重数。
+
+	各圆盘容纳了全部根，且双方首一，所以 \(P=\prod_jP_j\)。在中心参数处，\(P_j(a,w)=(w-b_j)^{d_j}\)，其余因子在 \(b_j\) 处非零；缩小 \((a,b_j)\) 的邻域后乘积仍不为零。这同时证明了最后两个结论。
+\end{proof}
+
+这条引理允许在一个邻近点只除以经过该点的根簇因子。其余因子在该点是单位；因子仍是底变量系数的多项式，所以\cref{g4:cor:1402:polynomial-division}可以在平移后的坐标中使用。后面把关系的函数芽化为有界次数多项式时，需要的正是这种局部操作。
+
+\begin{example}\label{g4:exm:1402:branched-roots}
+	对于 \(P(z,w)=w^2-z\)，当 \(z\ne0\) 时两个根不同，可以各自选小圆盘分离并在小底邻域中全纯表示；在 \(z=0\) 附近则只保证整个二阶根簇的多项式全纯。若在原点邻域存在全纯根 \(h(z)\) 满足 \(h(z)^2=z\)，一元消失阶给出 \(2\operatorname{ord}_0h=1\)，矛盾。预备定理保持的是多项式系数和总重数，并不要求把相交的分支拆成全纯根函数。
+\end{example}
 
 \subsection{收敛控制与形式版本的区别}
 \label{g4:subsec:1402:04}
-待撰写
+除法的解析内容集中在式\eqref{g4:eq:1402:division-estimates}。每轮修正得到一个收敛级数，还不足以说明无穷轮修正仍收敛；共同空间中的 \(\eta<1\) 保证尾项可由几何级数控制。若 \(g_\nu\) 在这个绝对系数范数下收敛，则相应商和余式也在同一范数下收敛。只知道 \(g_\nu\) 在一个开集上局部一致收敛时，先在较大的紧多圆盘上使用 Cauchy 估计，再缩到较小多圆盘，就能转成这一范数收敛。
+
+\ProseParagraphBreak
+
+这个控制也适用于额外全纯参数：把参数并入 \(z'\)，只要在中心仍关于 \(w\) 正规，商、余式及预备单位就同时全纯依赖这些参数。若参数变化经过竖直阶数改变的点，则必须重新检验正规条件。例如 \(f_t(z,w)=tw+z\) 在 \(t\ne0\) 时对 \(w\) 为一次，\(t=0,z=0\) 时整条 \(w\) 轴都为零，因而没有统一的一次预备形式。
+
+\begin{proposition}\label{g4:prop:1402:formal-division}
+	在形式级数环 \(\mathbb C[[z',w]]\) 中，若 \(f(0,w)=w^du_0(w)\)、\(u_0(0)\ne0\)，则每个形式级数 \(g\) 仍唯一分解为 \(qf+R\)，其中 \(R\in\mathbb C[[z']][w]\)、\(\deg_wR<d\)。同样有唯一的形式预备分解 \(f=uP\)。若 \(f,g\) 原本收敛，则这里的商、余式及单位与前面构造的收敛芽一致。
+\end{proposition}
+\begin{proof}
+	仍先除去形式单位 \(u_0(w)\)，写 \(F=w^d+\varepsilon\)，其中 \(\varepsilon\in(z')\mathbb C[[z',w]]\)。算子 \(T_d\) 仍按 \(w\) 的次数移位；\(A=T_d\circ(\varepsilon\cdot)\) 每作用一次，底变量 \(z'\) 的总次数至少增加一。因此
+	\[
+		Q=\sum_{\nu\geq0}(-A)^\nu T_dg
+	\]
+	在每个固定底次数以下只有有限项贡献。这在形式环中良好定义，且满足 \((I+A)Q=T_dg\)。所得 \(R=g-FQ\) 满足 \(T_dR=0\)，再置 \(q=Q/u_0\) 即得除法。
+
+	若 \(Q=-AQ\)，反复代入可知 \(Q\) 属于所有 \((z')^k\mathbb C[[z',w]]\)，而这些理想的交为零：一个非零形式级数总有最低的底次数。故解唯一。没有底变量时，归一化后 \(\varepsilon=0\)，结论就是按 \(w\) 次数截断。以 \(g=w^d\) 再作与解析预备定理相同的代数步骤，得到形式单位和首一多项式。最后，收敛解也满足形式等式；形式唯一性迫使两种解相同。
+\end{proof}
+
+形式构造的收敛含义是逐系数稳定，并不保证任何正半径上的函数收敛。例如 \(\sum_{k\geq0}k!z^k\) 是合法形式级数，但对每个 \(z\ne0\)，相邻项绝对值之比最终大于 \(1\)，因而发散。解析除法在形式求解之外，还证明了某个实际邻域上有全纯商和余式。接下来讨论零点集、有限投影和邻近点的关系时，正是这个共同的解析邻域在发挥作用。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

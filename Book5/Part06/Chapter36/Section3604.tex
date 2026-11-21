@@ -1,37 +1,103 @@
 % !TeX root = ../../Book5.tex
-% 纲要标题：### 36.4 不同几何化的接口
+% 纲要标题：### 36.4 几何表示中的对应与卷积
 % 纲要位置：几何学计划纲要.md，第 6621 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
 % * 导出推拉与对应
 % * 卷积和表示的几何模型
-% * 增强、叠及高阶结构的额外输入
-% * 不以相似术语推断范畴等价
+% * 导出自交、微分分次增强与商叠
+% * 数值不变量与范畴等价
 % 
 % ---
 % 
 % 纲要内容结束
 
-\section{不同几何化的接口}
+\section{几何表示中的对应与卷积}
 \label{g5:sec:3604}
 
-待撰写
+给定两个空间 \(X,Y\)，积中的一个子空间可以规定哪些点彼此相关。例如，射影平面里的点与直线组成两个参数空间，条件“点落在直线上”就在两者的积中给出一个闭子簇。如果每条直线上都有一份资料，想把它们汇集到一点，先把资料拉到这个关联簇上，再沿另一投影推到点的参数空间。把对应上的系数也纳入运算，就可以用同一个公式处理图像、关联簇以及带有上同调的系数。
 
 \subsection{导出推拉与对应}
 \label{g5:subsec:3604:01}
-待撰写
+设 \(X,Y\) 是光滑复射影簇，\(p_X,p_Y\) 是 \(X\times Y\) 的两个投影。以 \(D^b_{\mathrm{coh}}(X)\) 表示上同调层有界且凝聚的导出范畴。光滑性使其每个对象都局部具有有界有限自由消解。取 \(X\times Y\) 上这样的复形 \(K\)，称它为这项变换的\term[jifenhe]{积分核}[integral kernel]。对 \(E\in D^b_{\mathrm{coh}}(X)\)，令
+\[
+	\Phi_K(E)=\mathbf R p_{Y*}
+	\bigl(\mathbf L p_X^* E\otimes^{\mathbf L}K\bigr).
+\]\symidx{\(\Phi_K\)：凝聚层的导出核变换}
+局部用有限自由模型计算，括号内的复形仍有界且有凝聚上同调。投影 \(p_Y\) 射影，对各上同调层应用固有凝聚直像定理（\cref{g5:thm:proper-higher-direct-coherent}），再按次数依次截断，可知导出直像仍有凝聚上同调。每个仿射开集的逆像都有有限仿射覆盖，Čech 复形给出直像次数的上界，故结果属于 \(D^b_{\mathrm{coh}}(Y)\)。给定态射 \(f:X\to Y\)，以其图像的结构层作核便得到 \(\mathbf Rf_*\)。事实上，图像嵌入 \(i:X\to X\times Y\) 满足 \(p_Xi=\mathrm{id}_X,\ p_Yi=f\)。由\cref{g5:prop:perfect-derived-projection}，沿 \(i\) 的投影公式把括号内的复形识别为 \(i_*E\)。取 \(f=\mathrm{id}_X\)，对角线的结构层因而给出恒等函子。
+
+\begin{proposition}\label{g5:prop:correspondence-kernel-compose}
+	设 \(Z\) 也是光滑复射影簇，\(K,L\) 分别是 \(X\times Y,Y\times Z\) 上的有界凝聚复形。用 \(p_{ij}\) 表示三重积到相应的两因子积的投影。先用 \(K\) 再用 \(L\)，所得复合函子自然同构于以
+	\[
+		K\star L=\mathbf R p_{13*}
+		\bigl(\mathbf Lp_{12}^*K\otimes^{\mathbf L}\mathbf Lp_{23}^*L\bigr)
+	\]\symidx{\(K\star L\)：凝聚层的导出核卷积}
+	为核的函子。称这个核为 \(K,L\) 的\term[juanjihe]{卷积}[convolution]。
+\end{proposition}
+\begin{proof}
+	要把两个变换合起来，先让三重积的两份资料在同一个 \(y\in Y\) 处比较。记 \(b:X\times Y\to Y,\ c:Y\times Z\to Y\)，并取 \(A=\mathbf Lp_X^*E\otimes^{\mathbf L}K\)。由平坦的换底方块
+	\[
+		\begin{tikzcd}
+			X\times Y\times Z \arrow[r,"p_{12}"] \arrow[d,"p_{23}"'] &
+			X\times Y \arrow[d,"b"]\\
+			Y\times Z \arrow[r,"c"'] & Y
+		\end{tikzcd}
+	\]
+	及\cref{g5:prop:perfect-tor-independent-base-change}，\(\mathbf Lc^*\mathbf Rb_*A\) 同构于 \(\mathbf Rp_{23*}\mathbf Lp_{12}^*A\)。代回第二个变换，沿 \(p_{23}\) 用投影公式把 \(L\) 移入推前号。令 \(p_i\) 表示三重积到第 \(i\) 个因子的投影，便得到
+	\[
+		\mathbf Rp_{3*}\bigl(\mathbf Lp_1^*E\otimes^{\mathbf L}
+		\mathbf Lp_{12}^*K\otimes^{\mathbf L}\mathbf Lp_{23}^*L\bigr).
+	\]
+	现在将 \(p_3\) 分解为先忘掉中间因子、再投影到 \(Z\)。由于 \(\mathbf Lp_1^*E\) 从 \(X\times Z\) 拉回，沿 \(p_{13}\) 用投影公式便可把它移出第一次推前，留下的正是 \(K\star L\)。换底与投影公式均自然，故得到函子的自然同构。
+\end{proof}
 
 \subsection{卷积和表示的几何模型}
 \label{g5:subsec:3604:02}
-待撰写
+固定一个素数幂 \(q\)，取 \(S=\mathbb P^1(\mathbb F_q)\)，即 \(\mathbb F_q^2\) 的全部一维子空间。共有 \(q+1\) 个，因为非零向量按各直线上的 \(q-1\) 个非零倍数分组。这里只取这些有理点，把 \(S\) 作有限离散集，系数取 \(\mathbb C\)。对这样的空间，层就是按点排列的向量空间族，推前在各纤维上取直和。于是对有限维向量空间组成的核，卷积在点对上的值为
+\[
+	(K\star L)_{x,z}=\bigoplus_{y\in S} K_{x,y}\otimes_{\mathbb C} L_{y,z}.
+\]
+取维数时，张量积变为乘法，直和变为加法。由此得到非负整值核的乘法。点对的示性函数构成全部复值函数的一组基，在这组基上作复双线性延拓，便得到卷积 \((k*l)(x,z)=\sum_{y\in S}k(x,y)l(y,z)\)。单个函数核作用在 \(\mathbb C^S\) 上，将 \(h\) 送到函数 \(z\mapsto\sum_x k(x,z)h(x)\)。
 
-\subsection{增强、叠及高阶结构的额外输入}
+\ProseParagraphBreak
+
+令 \(G=\operatorname{GL}_2(\mathbb F_q)\) 同时作用在两个端点上。任何两条不同的直线各选一个非零向量就组成基，所以 \(S\times S\) 只有两个轨道，即对角线与其补集。分别以 \(I,T\) 记这两个轨道的示性函数，则 \(I\) 是单位核，\(T\) 把一个点的函数值送到其余各点。要算 \(T*T\)，给定起点 \(x\) 和终点 \(z\)，只需数满足 \(y\ne x,\ y\ne z\) 的中间点。当 \(x=z\) 时有 \(q\) 个，当 \(x\ne z\) 时有 \(q-1\) 个。特别在 \(q=2\) 时可逐条列出路径，如\cref{g5:fig:flag-two-steps}所示。于是
+\begin{equation}\label{g5:eq:finite-flag-hecke}
+	T*T=qI+(q-1)T .
+\end{equation}
+\begin{figure}[htbp]
+	\centering
+	\input{Figures/Chapter36FlagPaths}
+	\caption{在 \(\mathbb P^1(\mathbb F_2)\) 上连续两次换到另一条直线。起点和终点相同时中间有两种选择，端点不同时只有一种}
+	\label{g5:fig:flag-two-steps}
+\end{figure}
+
+这个关系在表示里也能直接读出。对常值函数，\(T\) 的作用是乘 \(q\)。对坐标和为零的函数，有 \((Th)(z)=\sum_{x\ne z}h(x)=-h(z)\)，故 \(T\) 乘以 \(-1\)。这两个子空间的维数分别为 \(1,q\)，都在 \(G\) 的置换作用下稳定。进一步，线性算子与 \(G\) 作用交换，当且仅当它的矩阵系数在同时移动两端点时不变，因而全部这样的算子由 \(I,T\) 张成。等式\eqref{g5:eq:finite-flag-hecke}给出了这个二维代数的乘法。
+
+\subsection{导出自交、微分分次增强与商叠}
 \label{g5:subsec:3604:03}
-待撰写
+有限集上的卷积只用到普通直和与张量积。回到代数簇，即使交集只有一个点，形成交集时也可能留下另一个上同调次数。令 \(R=\mathbb C[t]\)，\(k=R/(t)\)，把直线的原点沿自身换底。普通纤维积的坐标环是 \(k\)。为了求导出张量积，给第二个 \(k\) 取带乘法的自由消解 \(R[\epsilon]\)，其中 \(\epsilon\) 次数为 \(-1\)，\(\epsilon^2=0,\ d\epsilon=t\)。其底层复形在次数 \(-1,0\) 上为 \(R\xrightarrow{t}R\)。张量第一个 \(k\) 后，微分变为零，故
+\[
+	k\otimes_R^{\mathbf L}k\simeq k\oplus k\epsilon,\qquad
+	\epsilon^2=0,\qquad d\epsilon=0 .
+\]
+负一次的类正是两次施加同一方程所产生的关系。若要把这个交本身当作几何对象，还须保留带微分的乘法，规定这些局部代数沿开集怎样限制和粘合。
 
-\subsection{不以相似术语推断范畴等价}
+\ProseParagraphBreak
+
+对函子也有保留同伦的相应做法。取两个上链复形 \(E,F\)，将所有次数为 \(p\) 的分次映射排成一个态射复形，其微分为 \(d(f)=d_F f-(-1)^p f d_E\)。零次闭元是链映射，两个这样的闭元之差为边界，恰好表示两条链映射彼此同伦。因此 \(H^0\) 只留下同伦类。一个三角范畴的\term[weifenfenzengqiang]{微分分次增强}[differential graded enhancement]给出带有态射复形和相容复合的预三角微分分次范畴，并把其 \(H^0\) 与原三角范畴等同。若要增强的是导出范畴，还需用能计算导出态射的模型，例如取适当的内射消解。此时两次复合间选取的链同伦，以及这些同伦之间的相容性，都可以在取 \(H^0\) 之前讨论。
+
+\ProseParagraphBreak
+
+叠保留的另一种资料在点上就能看见。设 \(H=\{1,\sigma\}\) 为二阶群。在商叠 \([\operatorname{Spec}\mathbb C/H]\) 上给一条线丛，要在点上给一条线，还要给 \(H\) 对它的作用。按\secref{g5:sec:3405}的下降描述，这是因为图册的二重交由 \(H\) 的元素标记，三重交上的相容性正是群乘法。于是平凡作用和 \(\sigma\) 乘以 \(-1\) 给出不同的线丛。两者间的等变映射若为乘以 \(a\)，就要满足 \(a=-a\)，故它们不能同构。粗空间只有一个点，上面的线丛只有一个同构类。此例中丢掉的是自同构群的作用，原点导出自交中丢掉的是负一次的关系，两者可由各自的计算辨认。
+
+\subsection{数值不变量与范畴等价}
 \label{g5:subsec:3604:04}
-待撰写
+一个几何模型可以给出表示的维数、一个群的作用，或者整个范畴之间的函子。即使某次计算得到不可约表示，也还须检验函子如何处理其他对象和态射。例如在 \(\mathbb P^1_\mathbb C\) 上，\(\mathcal O(-1)\) 是非零线丛，但其两个可能的上同调群都为零。故 \(\mathbf R\Gamma\) 把它及其恒等态射分别送为零对象和零态射。由此已经知道，在全部有界凝聚复形上取导出整体截面会丢失态射。齐性线丛某一权的上同调集中在一个次数，正是关于这个对象的计算。
+
+\ProseParagraphBreak
+
+反过来，两个函子诱导同一组数值，也可能把对象送到很不同的地方。例如取 \(X=\mathbb P^1_\mathbb C\)，以对角线系数 \(K=\mathcal O_\Delta\oplus\mathcal O_\Delta[1]\) 作核。图像的计算给出 \(\Phi_K(E)=E\oplus E[1]\)。在 Grothendieck 群中，三角 \(E\to0\to E[1]\to E[1]\) 给出 \([E[1]]=-[E]\)，所以这个函子在群上处处为零。若 \(E\) 是一个闭点的结构层，像却在次数 \(-1,0\) 上各有一份非零上同调层。证明范畴等价通常须给出两侧的准逆及复合的自然同构，或证明全忠实和本质满。射影 GAGA 与正则 holonomic 模的 Riemann--Hilbert 对应各有这样的等价结论。前者比较凝聚层的解析化，后者比较微分方程的导出解与可构造层，两处适用的对象、态射及函子的方向都由相应定理指定。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

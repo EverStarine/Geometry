@@ -1,12 +1,12 @@
 % !TeX root = ../../Book4.tex
 % 纲要标题：### 14.4 解析层的凝聚性
 % 纲要位置：几何学计划纲要.md，第 4036 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
 % * 有限关系及局部呈示
-% * Oka 凝聚定理的 Weierstrass 归纳模块
+% * Oka 凝聚定理的 Weierstrass 归纳
 % * 理想层与解析子空间
 % * 非约化解析空间的模型
 % 
@@ -15,21 +15,264 @@
 \section{解析层的凝聚性}
 \label{g4:sec:1404}
 
-待撰写
+两个全纯函数可以生成一个理想，但它们之间还可能有全纯系数的关系。例如，在 \(\mathbb C^2\) 中，\(z,w\) 满足 \(-wz+zw=0\)。研究由方程定义的对象时，既要控制方程的数量，也要控制这种关系的数量；而且同一组方程和关系应能在一个邻域内一起使用。凝聚性正是这种邻域中的有限性。下面先把它写成层的定义，再用 Weierstrass 除法把多变量关系化为少一个变量的有限线性方程组。
 
 \subsection{有限关系及局部呈示}
 \label{g4:subsec:1404:01}
-待撰写
 
-\subsection{Oka 凝聚定理的 Weierstrass 归纳模块}
+本节所说的复流形，是一个 Hausdorff、第二可数流形，配有到 \(\mathbb C^n\) 中开集的坐标图，重叠处的坐标变换都是双全纯映射。函数在每张这样的坐标图中全纯，便定义了复流形上的全纯函数。
+
+\ProseParagraphBreak
+
+设 \(X\) 是复流形，\(\mathcal O_X\) 是其全纯函数层。\cref{g4:def:0302:sheaf,g4:def:0302:stalk}给出的层与茎仍适用于这里。一个 \(\mathcal O_X\)-模层 \(\mathcal F\)，是一个加法群层，配有与限制相容的全纯函数乘法；称它为\term[jiexiceng]{解析层}[analytic sheaf]。例如，\(\mathcal O_X^q\) 是 \(q\) 元全纯函数组所成的层，全纯向量丛的截面层在局部与它同构。
+
+\begin{definition}\label{g4:def:1404:coherent}
+	设 \(\mathcal F\) 是复流形 \(X\) 上的解析层。
+	\begin{enumerate}
+		\item 若每个 \(x_0\in X\) 都有一个邻域 \(U\) 及有限个截面 \(s_1,\ldots,s_q\in\mathcal F(U)\)，使对每个 \(x\in U\)，\(s_{1,x},\ldots,s_{q,x}\) 都生成 \(\mathcal F_x\) 这个 \(\mathcal O_{X,x}\)-模，则称 \(\mathcal F\) \term[jubuyouxienshengcheng]{局部有限生成}[locally finitely generated]。
+		\item 对任意开集 \(U\) 及有限个截面 \(s_1,\ldots,s_q\in\mathcal F(U)\)，记
+		\[
+			\mathcal R(s_1,\ldots,s_q)
+			=\ker\!\left(\mathcal O_U^q\longrightarrow\mathcal F|_U,
+			\ (a_j)\longmapsto\sum_j a_js_j\right),
+		\]
+		称为它们的\term[guanxiceng]{关系层}[relation sheaf]。
+		\item 若 \(\mathcal F\) 局部有限生成，且任意有限组局部截面的关系层也局部有限生成，则称 \(\mathcal F\) 为\term[ningjuceng]{凝聚层}[coherent sheaf]。
+	\end{enumerate}
+\end{definition}
+
+这里“生成”是在茎上要求的：一个截面在每点附近能写成所列截面的线性组合，系数不要求自动延拓到整个 \(U\)。由\cref{g4:prop:0302:stalk-exactness}，局部有限生成等价于存在满射层态射 \(\mathcal O_U^q\to\mathcal F|_U\)。
+
+\begin{proposition}\label{g4:prop:1404:coherent-presentation}
+	若 \(\mathcal F\) 是复流形 \(X\) 上的凝聚层，则每个 \(x_0\in X\) 都有一个邻域 \(U\)，以及非负整数 \(p,q\) 和全纯矩阵 \(A\in\operatorname{Mat}_{q\times p}(\mathcal O(U))\)，使
+	\begin{equation}\label{g4:eq:1404:presentation}
+		\mathcal O_U^p\xrightarrow{A}\mathcal O_U^q
+		\longrightarrow\mathcal F|_U\longrightarrow0
+	\end{equation}
+	正合。这样的表达称为\term[jubuyouxianchengshi]{局部有限呈示}[local finite presentation]。
+\end{proposition}
+\begin{proof}
+	先选在邻域上生成 \(\mathcal F\) 的截面 \(s_1,\ldots,s_q\)。凝聚性使它们的关系层在 \(x_0\) 的一个更小邻域上由有限个截面 \(a_1,\ldots,a_p\) 生成。以 \(a_j\) 为列组成矩阵 \(A\)，其像恰是所选满射的核，故得到所列正合列。
+\end{proof}
+
+矩阵 \(A\) 记录生成元之间的全部局部关系，而不是只记录在一个点取值得到的线性关系。例如，态射 \(\mathcal O_{\mathbb C}\xrightarrow{z}\mathcal O_{\mathbb C}\) 在每个茎上单射，因为非零全纯函数芽没有零因子；但在 \(z=0\) 处将系数取值后，所得 \(\mathbb C\to\mathbb C\) 是零映射。求茎中的关系必须保留函数芽。
+
+\begin{example}[逐点有限而不局部有限]\label{g4:exm:1404:stalks-not-coherent}
+	在单位圆盘 \(D\subset\mathbb C\) 上，定义 \(\mathcal O_D\) 的理想子层 \(\mathcal I\)：\(\mathcal I(U)\) 由那些在 \(U\) 上全纯、且当 \(0\in U\) 时在零点某邻域恒为零的函数组成。这个条件是局部的，故这些截面构成层。其茎为
+	\[
+		\mathcal I_0=0,\qquad \mathcal I_x=\mathcal O_{D,x}\quad(x\ne0).
+	\]
+	所有茎都有限生成。然而，在任何包含零点的连通小圆盘上，\(\mathcal I\) 的截面由恒等原理只能是零。有限多个这样的截面无法生成附近非零点处的 \(\mathcal I_x\)，所以 \(\mathcal I\) 在零点不局部有限生成。
+\end{example}
+
+解析局部环的 Noether 性控制固定点处的理想及子模；上例说明，还需要一个定理来保证由有限组全纯函数产生的关系，能在同一个邻域内一致地有限生成。
+
+\subsection{Oka 凝聚定理的 Weierstrass 归纳}
 \label{g4:subsec:1404:02}
-待撰写
+
+Oka 凝聚定理的证明把这一邻域问题化成有界次数的多项式关系\footnote{\OriginalHanName{岡潔}（\OriginalHanName{おか きよし}，Oka Kiyoshi，1901--1978），日本数学家，研究多复变函数论，并在解析层凝聚性理论中作出基础性贡献。这里的凝聚定理以有限关系控制全纯函数芽之间的关系，联系其多复变解析空间的理想理论。}。有限次数使关系只包含有限多个系数，继而可以对复维数归纳。以下给出这条证明路线的完整细节；正式文献中的相应结果为 \cite[定理6.4.1及引理6.4.2，第165--167页]{Hormander1990SCV}。
+
+\begin{lemma}[由一个方程到有限方程组]\label{g4:lem:1404:row-reduction}
+	设 \(U\subset\mathbb C^n\) 开。假定任意有限组全纯函数 \(f_1,\ldots,f_q\) 的关系层在 \(U\) 中局部有限生成。则对任意有限全纯矩阵 \(A:\mathcal O_U^q\to\mathcal O_U^p\)，\(\ker A\) 都局部有限生成。
+\end{lemma}
+\begin{proof}
+	对行数 \(p\) 归纳。\(p=0\) 时核为整个自由层，\(p=1\) 时就是假设。设 \(p>1\)，在固定点附近，第一行的关系层由某个矩阵 \(B:\mathcal O^r\to\mathcal O^q\) 的列生成。删去 \(A\) 的第一行得到 \(A'\)。在每个邻近茎上，\(u\in\ker A\) 当且仅当可以写成 \(u=Bv\)，其中 \(A'Bv=0\)。由于 \(A'B\) 只有 \(p-1\) 行，归纳假设给出 \(\ker(A'B)\) 的有限个邻域生成元。将它们乘以 \(B\)，便得到 \(\ker A\) 的有限个邻域生成元。
+\end{proof}
+
+下面的引理专门处理附近各点的函数芽。它不要求一个点附近给定的芽能沿整个投影纤维延拓。
+
+\begin{lemma}[有界次数的关系]\label{g4:lem:1404:polynomial-relations}
+	设 \(V\subset\mathbb C^{n-1}\) 开，\(D\subset\mathbb C\) 是圆盘，记坐标为 \((z',w)\)。设 \(F_1,\ldots,F_q\in\mathcal O(V)[w]\) 都是首一多项式，其次数不超过 \(\mu\)，且至少一个的次数恰为 \(\mu\)。则在每个 \(x=(a,b)\in V\times D\) 处，关系模
+	\[
+		R_x=\left\{g\in\mathcal O_{V\times D,x}^q:
+		\sum_jF_{j,x}g_j=0\right\}
+	\]
+	由其分量属于 \(\mathcal O_{V,a}[w]\)、且次数均不超过 \(\mu\) 的元素生成。
+\end{lemma}
+\begin{proof}
+	\(q=1\) 时关系模为零，结论成立。以下设 \(q\ge2\)，重新编号使 \(\deg F_q=\mu\)。把 \(F_q(a,w)\) 在 \(b\) 附近的根与其余根分开，\cref{g4:lem:1402:root-clusters}给出
+	\[
+		F_q=P Q,\qquad
+		P,Q\in\mathcal O_{V,a}[w],\qquad
+		\deg P=\nu,\quad\deg Q=\mu-\nu,
+	\]
+	其中 \(P\) 关于 \(w-b\) 为 \(\nu\) 次 Weierstrass 多项式，\(Q(a,b)\ne0\)。当 \(F_q(a,b)\ne0\) 时，取 \(P=1\)、\(\nu=0\)、\(Q=F_q\)。这种分解只在 \(a\) 的一个小邻域中需要，且因子都是多项式。
+
+	任取 \(g=(g_1,\ldots,g_q)\in R_x\)。在点 \(x\) 用\cref{g4:thm:1402:division}分别除 \(g_j\)、\(j<q\)，得到
+	\[
+		g_j=Ph_j+r_j=F_qt_j+r_j,\qquad
+		t_j=\frac{h_j}{Q},\qquad
+		r_j\in\mathcal O_{V,a}[w],\quad\deg r_j<\nu.
+	\]
+	\(\nu=0\) 时令 \(r_j=0\)。这里 \(1/Q\) 只作为点 \(x\) 的全纯函数芽使用。对 \(j<q\)，令 \(K_j\) 为第 \(j\) 个分量等于 \(F_q\)、第 \(q\) 个分量等于 \(-F_j\)、其余分量为零的向量。显然 \(K_j\in R_x\)，而
+	\[
+		g=\sum_{j<q}t_jK_j+r,
+		\qquad r_q=g_q+\sum_{j<q}t_jF_j.
+	\]
+	所以 \(r\in R_x\)，即
+	\begin{equation}\label{g4:eq:1404:reduced-relation}
+		\sum_{j<q}F_jr_j+PQr_q=0.
+	\end{equation}
+	左边的第一项是次数小于 \(\mu+\nu\) 的多项式。用首一多项式 \(P\) 对它作通常的多项式除法，商和余式都属于 \(\mathcal O_{V,a}[w]\)。另一方面，\eqref{g4:eq:1404:reduced-relation}说明它在 \(x\) 处被 \(P\) 解析整除。\cref{g4:cor:1402:polynomial-division}的证明，也就是解析除法的唯一性，使多项式余式为零；于是 \(Qr_q\) 也是次数小于 \(\mu\) 的多项式。
+
+	对 \(j<q\)，\(Qr_j\) 的次数小于 \((\mu-\nu)+\nu=\mu\)。故 \(Qr\) 是一个所有分量次数小于 \(\mu\) 的多项式关系，而 \(r=Q^{-1}(Qr)\)。结合上式，任意 \(g\) 已写成多项式关系 \(K_j\) 及 \(Qr\) 的 \(\mathcal O_{V\times D,x}\)-线性组合。\(K_j\) 的分量次数不超过 \(\mu\)，引理得证。
+\end{proof}
+
+\begin{theorem}[Oka 凝聚定理]\label{g4:thm:1404:oka}
+	设 \(X\) 是有限维复流形。全纯函数层 \(\mathcal O_X\) 是凝聚层。更具体地，若 \(U\subset X\) 开，\(A\in\operatorname{Mat}_{p\times q}(\mathcal O(U))\)，则每个 \(x_0\in U\) 都有一个邻域 \(W\)，以及有限个 \(G_1,\ldots,G_N\in\mathcal O(W)^q\)，使
+	\[
+		AG_\ell=0\quad\text{在}\;W\;\text{上},\qquad
+		\ker A_x=\sum_{\ell=1}^N\mathcal O_{X,x}G_{\ell,x}
+		\quad\text{对每个}\;x\in W.
+	\]
+\end{theorem}
+\begin{proof}
+	结论是局部的，可在 \(\mathbb C^n\) 中以 \(x_0=0\) 为中心讨论。对 \(n\) 归纳，并在每个维数证明所有有限矩阵的结论。\(n=0\) 时是有限维复线性代数。设低一维的矩阵结论成立。由\cref{g4:lem:1404:row-reduction}，只需在维数 \(n\) 证明一个方程
+	\[
+		f_1g_1+\cdots+f_qg_q=0
+	\]
+	的关系层局部有限生成。
+
+	若某个 \(f_j\) 的芽为零，缩小邻域使这个函数恒为零，相应坐标向量本身就是一个自由关系；可先删去这些零函数。若所有函数都是零，已经得到结论。若某个函数在原点非零，重新编号使其为 \(f_q\)，并缩小到它处处非零的邻域；这时关系层直接由 \(e_j-(f_j/f_q)e_q\)、\(j<q\) 生成。以下只需处理所有剩余函数在原点为零的情形。对这些有限个非零芽，选一条同时避开其最低次齐次项零集的复直线。以此为 \(w\) 方向，每个 \(f_j\) 都关于 \(w\) 正规。\cref{g4:thm:1402:preparation}在共同的小多圆盘 \(V\times D\) 上给出 \(f_j=u_jF_j\)，其中 \(u_j\) 处处非零，\(F_j\in\mathcal O(V)[w]\) 是 Weierstrass 多项式。对关系向量逐项乘以 \(u_j\) 是可逆的对角变换，因此只须处理 \(F_1,\ldots,F_q\) 的关系。
+
+	令 \(\mu=\max_j\deg F_j\)。把所有次数不超过 \(\mu\) 的多项式向量写成
+	\[
+		P_j(z',w)=\sum_{k=0}^{\mu}c_{jk}(z')w^k,
+		\qquad 1\le j\le q.
+	\]
+	因为 \(\deg(F_jP_j)\le2\mu\)，恒等式 \(\sum_jF_jP_j=0\) 等价于 \(w^0,\ldots,w^{2\mu}\) 的系数全部为零。因此，它是关于 \(q(\mu+1)\) 个未知系数的有限齐次线性方程组
+	\begin{equation}\label{g4:eq:1404:coefficient-system}
+		C(z')c(z')=0,
+		\qquad C\in\operatorname{Mat}_{(2\mu+1)\times q(\mu+1)}(\mathcal O(V)).
+	\end{equation}
+	\(C\) 的系数只依赖 \(z'\)，所以低一维的归纳假设适用。在 \(0\) 的某个邻域 \(V_0\subset V\) 上，\(\ker C\) 由有限个全纯向量 \(c^{(1)},\ldots,c^{(N)}\) 一致生成。以这些系数组成多项式向量 \(G_1,\ldots,G_N\)，它们在 \(V_0\times D\) 上满足 \(\sum_jF_jG_{\ell,j}=0\)。
+
+	现固定任意 \(x=(a,b)\in V_0\times D\) 及任意关系芽 \(g\)。\cref{g4:lem:1404:polynomial-relations}把 \(g\) 写成有界次数多项式关系的局部线性组合。每一个这样的多项式关系，其系数是 \(a\) 处的函数芽，并满足 \(C_a c=0\)：多项式在 \((a,b)\) 的邻域恒为零，便使关于 \(w\) 的全部系数芽为零。归纳假设又把这个系数向量写成 \(c^{(\ell)}_a\) 的 \(\mathcal O_{V_0,a}\)-线性组合。因此这个多项式关系由 \(G_{\ell,x}\) 生成，进而 \(g\) 也由它们生成。
+
+	这对同一个邻域 \(V_0\times D\) 中的每个 \(x\) 都成立，完成单行情况。\cref{g4:lem:1404:row-reduction}随即给出任意有限矩阵的情况，维数归纳完成。最后 \(\mathcal O_X\) 本身由常截面 \(1\) 生成，而它的任意有限组截面的关系层已证明局部有限生成，故它是凝聚层。
+\end{proof}
+
+证明中保持不变的是多项式次数上界 \(\mu\) 和系数矩阵 \(C\)。附近不同点可以使用不同的根簇因子与不同的局部除法；这些局部选择最终都进入同一个有限系数系统。这正是把固定点的有限性提升为邻域凝聚性的步骤。
+
+\begin{proposition}\label{g4:prop:1404:coherent-operations}
+	在复流形上，解析层凝聚当且仅当它局部具有有限呈示。凝聚解析层之间的态射，其核、像和余核仍凝聚。局部有限生成的凝聚层子层凝聚；凝聚子层的有限交也凝聚。
+\end{proposition}
+\begin{proof}
+	凝聚层具有有限呈示已由\cref{g4:prop:1404:coherent-presentation}证明。反过来，设 \(\mathcal F=\operatorname{coker}(A:\mathcal O^p\to\mathcal O^q)\) 是一个局部有限呈示，任取 \(\mathcal F\) 的有限个局部截面 \(s_1,\ldots,s_r\)。在指定点附近，可将它们提升为 \(\mathcal O^q\) 的截面，以这些提升为列组成矩阵 \(B\)。在每个茎上，\(u\) 是所给截面的关系，当且仅当存在 \(v\) 使 \(Bu-Av=0\)。因此关系层是矩阵 \((B,-A)\) 的核在前 \(r\) 个分量上的像。Oka 定理给出该核的有限个邻域生成元，投影后便生成关系层。\(\mathcal F\) 已局部有限生成，故凝聚。
+
+	若 \(\mathcal H\subset\mathcal F\) 局部有限生成且 \(\mathcal F\) 凝聚，\(\mathcal H\) 中截面的关系与把它们看成 \(\mathcal F\) 的截面所得关系相同，所以 \(\mathcal H\) 凝聚。现在设 \(\phi:\mathcal F\to\mathcal G\) 是凝聚层态射。\(\operatorname{im}\phi\) 由 \(\mathcal F\) 的局部有限生成元的像生成，故它作为 \(\mathcal G\) 的子层凝聚。为处理核，取 \(\mathcal F\) 的邻域生成元 \(a_1,\ldots,a_q\)；\(\phi(a_j)\) 的关系层由有限个向量 \(b^{(\ell)}\) 生成。截面 \(\sum_j b_j^{(\ell)}a_j\) 于是生成 \(\ker\phi\)，故核也凝聚。
+
+	对余核，选 \(\mathcal G\) 的有限呈示，并把 \(\operatorname{im}\phi\) 的有限个局部生成元提升到呈示中的自由层。把这些提升作为新列加入关系矩阵，便得到 \(\operatorname{coker}\phi\) 的有限呈示。最后，有限直和通过分块矩阵仍有有限呈示；若 \(\mathcal H_1,\mathcal H_2\subset\mathcal G\) 凝聚，则 \(\mathcal H_1\cap\mathcal H_2\) 与态射 \(\mathcal H_1\oplus\mathcal H_2\to\mathcal G\)、\((u,v)\mapsto u-v\) 的核同构，因而凝聚。有限次重复即可处理有限交。
+\end{proof}
+
+\begin{example}[坐标理想的关系]\label{g4:exm:1404:coordinate-ideal}
+	在 \(\mathbb C^2\) 上，令 \(\mathcal J=(z,w)\subset\mathcal O_{\mathbb C^2}\)。它有局部正合列
+	\[
+		0\longrightarrow\mathcal O
+		\xrightarrow{\binom{-w}{z}}\mathcal O^2
+		\xrightarrow{(z\;w)}\mathcal J\longrightarrow0.
+	\]
+	确实，若 \(za+wb=0\)，在原点附近先令 \(z=0\)，得 \(b(0,w)=0\)，故幂级数展开给出 \(b=zc\)，随后 \(a=-wc\)。在原点之外，\(z\) 或 \(w\) 中至少一个是单位，同样可解出 \(c\)。第一箭头单射来自局部环的整性。因而 \(\mathcal J\) 是凝聚层。
+
+	它在原点却不是自由秩一模：\(\mathfrak m=(z,w)\) 的商 \(\mathfrak m/\mathfrak m^2\) 有基 \([z],[w]\)，所以任何生成组至少有两个元素；若它局部自由，其离开原点后的秩为一，原点处也须秩一。这给出了凝聚层比向量丛截面层更广的一个直接例子。
+\end{example}
 
 \subsection{理想层与解析子空间}
 \label{g4:subsec:1404:03}
-待撰写
+
+给定有限个全纯方程 \(f_1,\ldots,f_r\)，其生成理想层 \(\mathcal J=(f_1,\ldots,f_r)\) 记录允许的全纯线性组合；其零点集只记录共同消失的位置。Oka 定理使 \(\mathcal J\) 以及商层 \(\mathcal O/\mathcal J\) 凝聚，因为它们分别是有限自由层态射的像和余核。
+
+\begin{definition}\label{g4:def:1404:analytic-subspace}
+	设 \(U\subset\mathbb C^n\) 开，\(\mathcal J\subset\mathcal O_U\) 为凝聚理想层。定义
+	\[
+		|Z|=V(\mathcal J)
+		=\{x\in U:\mathcal J_x\subset\mathfrak m_x\},
+		\qquad
+		\mathcal O_Z=(\mathcal O_U/\mathcal J)|_{|Z|}.
+	\]
+	带有这个结构层的局部赋环空间 \(Z=(|Z|,\mathcal O_Z)\)，称为由 \(\mathcal J\) 定义的\term[jiexizikongjian]{解析子空间}[analytic subspace]。一个 Hausdorff、第二可数空间配有局部环层，若每点附近都与这样的模型同构，称为\term[fujiexikongjian]{复解析空间}[complex analytic space]。
+\end{definition}
+
+这里的“局部环层”表示每个茎是局部环。在点 \(x\in|Z|\) 处，结构层的茎为 \(\mathcal O_{U,x}/\mathcal J_x\)，其唯一极大理想为 \(\mathfrak m_x/\mathcal J_x\)，所以确实满足这一要求。局部赋环空间的同构同时识别点及其局部函数环，并保持极大理想。若在邻域内取 \(\mathcal J\) 的有限个生成元，\(|Z|\) 就是它们的公共零点集；这个集合与所选生成元无关。
+
+\ProseParagraphBreak
+
+对一个既定解析集合 \(A\subset U\)，还可以收集所有局部消失函数，得到
+\[
+	\mathcal I_A(W)=\{f\in\mathcal O(W):f|_{A\cap W}=0\}.
+\]
+这称为 \(A\) 的\term[xiaoshilixiangceng]{消失理想层}[vanishing ideal sheaf]。它的每个茎都是根理想。若 \(A=V(\mathcal J)\)，\cref{g4:thm:1403:analytic-nullstellensatz}给出逐茎等式 \((\mathcal I_A)_x=\sqrt{\mathcal J_x}\)。不过，同一个邻域上有限多个消失函数生成全部 \((\mathcal I_A)_x\)，还需要以下理想定理。
+
+\begin{theorem}[解析集合的消失理想]\label{g4:thm:1404:cartan-ideal}
+	设 \(A\) 是开集 \(U\subset\mathbb C^n\) 中的解析子集。对每个 \(x_0\in U\)，存在邻域 \(W\subset U\) 和有限个 \(g_1,\ldots,g_N\in\mathcal O(W)\)，使对所有 \(x\in W\)，
+	\[
+		(\mathcal I_A)_x=\sum_{j=1}^N\mathcal O_{U,x}g_{j,x}.
+	\]
+	因此 \(\mathcal I_A\) 是凝聚理想层。
+\end{theorem}
+
+这里外引的是一致生成断言，精确版本为 \cite[定理6.5.2，第168页]{Hormander1990SCV}。原证明还使用有限投影对消失函数作统一的多项式约化；最后的凝聚结论则立即来自\cref{g4:prop:1404:coherent-operations}。这项额外结果专门处理“全部消失函数”的理想；前面有限给定方程的生成理想凝聚已由 Oka 定理证明。
+
+\begin{definition}\label{g4:def:1404:reduced}
+	若复解析空间 \(Z\) 的每个局部环 \(\mathcal O_{Z,x}\) 都没有非零幂零元，则称 \(Z\) 为\term[yuehuajiexikongjian]{约化解析空间}[reduced analytic space]。在模型 \(\mathcal O_Z=\mathcal O_U/\mathcal J\) 中，这等价于所有 \(\mathcal J_x\) 都是根理想。
+\end{definition}
+
+由\cref{g4:thm:1404:cartan-ideal}，每个解析集合 \(A\) 都带有自然的约化结构 \(\mathcal O_A=(\mathcal O_U/\mathcal I_A)|_A\)。一般 \(Z\) 的\term[yuehua]{约化}[reduction]记为 \(Z_{\mathrm{red}}\)，由同一个底空间及此约化结构组成。逐茎看，约化把 \(\mathcal O_{Z,x}\) 的幂零根商掉。两个定义同一零点集的方程组，可能定义不同的解析空间：例如 \((w)\) 与 \((w^2)\) 都切出直线 \(w=0\)，却留下不同的局部函数环。\symidx{\(Z_{\mathrm{red}}\)：解析空间的约化}
 
 \subsection{非约化解析空间的模型}
 \label{g4:subsec:1404:04}
-待撰写
+
+方程中的重数可以记录沿法向的一阶信息。最直接的模型是在一条直线上保留一个平方为零的法向变量。
+
+\begin{example}[双重直线]\label{g4:exm:1404:double-line}
+	在 \(U\subset\mathbb C^2_{z,w}\) 中取 \(\mathcal J=(w^2)\)，令 \(Z\) 为所得解析子空间。其底空间是直线 \(w=0\)。由 Taylor 展开，任意函数芽唯一地写为
+	\[
+		f(z,w)=a(z)+w b(z)+w^2h(z,w).
+	\]
+	因此在直线的小邻域上，记 \(\varepsilon=[w]\)，有
+	\[
+		\mathcal O_Z\cong\mathcal O_{\mathbb C}\oplus
+		\varepsilon\mathcal O_{\mathbb C},\qquad
+		\varepsilon^2=0,
+	\]
+	乘法为
+	\[
+		(a+\varepsilon b)(c+\varepsilon d)
+		=ac+\varepsilon(ad+bc).
+	\]
+	\(\varepsilon\) 是非零函数芽，却在每个复数值点上取零，因为任何到 \(\mathbb C\) 的环同态都必须将幂零元送到零。它保留的正是 \(\partial_wf(z,0)\) 这一法向一阶系数。
+
+	相应的短正合列为
+	\[
+		0\longrightarrow(w)/(w^2)
+		\longrightarrow\mathcal O_Z
+		\longrightarrow\mathcal O_{Z_{\mathrm{red}}}\longrightarrow0,
+	\]
+	左端的平方为零，并作为约化直线上的模与 \(\mathcal O_{\mathbb C}\) 同构。在原点，\(\mathfrak m_Z=(z,\varepsilon)\)，而 \(\mathfrak m_Z/\mathfrak m_Z^2\) 的基为 \([z],[\varepsilon]\)。它的复维数为二，虽然底空间是一条光滑复直线。
+\end{example}
+
+\begin{example}[集中于一点的幂零信息]\label{g4:exm:1404:embedded-nilpotent}
+	令 \(\mathcal J=(w^2,zw)\)。零点集仍是 \(w=0\)，但现在 \([w]\) 同时被 \(w\) 和 \(z\) 消去。每个原点处的函数芽模 \(\mathcal J\) 都唯一写成
+	\[
+		a(z)+c\varepsilon,\qquad c\in\mathbb C,
+		\qquad \varepsilon^2=z\varepsilon=0.
+	\]
+	确实，先按 \(w^2\) 除法得到 \(a(z)+wb(z)\)，再写 \(b(z)=b(0)+z\widetilde b(z)\)。若 \(a(z)+cw\in(w^2,zw)\)，令 \(w=0\) 得 \(a=0\)，再比较 \(w\) 的一次系数并令 \(z=0\)，得 \(c=0\)。这证明唯一性。
+
+	在 \(z\ne0\) 的点，\(z\) 是单位，关系 \(zw=0\) 便使 \(w=0\)，因而这些点的结构已约化。幂零理想只在原点有非零茎，等于一个一维复数茎的摩天层。这里双重信息没有沿整条直线延伸，而是集中于一点。
+\end{example}
+
+\begin{example}[约化但奇异的尖点]\label{g4:exm:1404:reduced-cusp}
+	在原点附近取 \(C=\{w^2=z^3\}\)，结构环为
+	\[
+		A=\mathbb C\{z,w\}/(w^2-z^3).
+	\]
+	代入 \(z=t^2\)、\(w=t^3\) 得到环同态 \(A\to\mathbb C\{t\}\)。它是单射：Weierstrass 除法把任意余类唯一写为 \(a(z)+wb(z)\)，其像为 \(a(t^2)+t^3b(t^2)\)。前一项只有偶数次幂，后一项只有次数至少三的奇数次幂；若和为零，两项都为零，故 \(a=b=0\)。所以 \(A\) 是整环，特别地没有非零幂零元。在其余点，\(2w\) 与 \(3z^2\) 至少一个非零，解析隐函数定理给出光滑曲线的局部坐标，其局部环同样没有非零幂零元。因此尖点模型是约化的。
+
+	其极大理想 \(\mathfrak m=(z,w)\) 仍满足 \(\dim_{\mathbb C}\mathfrak m/\mathfrak m^2=2\)，因为定义关系没有一次项。与光滑复曲线的局部环 \(\mathbb C\{t\}\) 相比，后者的这一维数为一。投影到 \(z\) 轴是有限映射，局部维数为一，因而原点是奇异点。这里的奇异性来自一维约化空间在原点的局部函数环，不是来自幂零元。
+
+	同一计算还说明参数 \(t\) 不能作为尖点原点处的全纯函数：像环中的每个元素都没有 \(t\) 的一次项，而 \(t\) 本身有。参数化给出集合上的描述后，哪些函数能够下降到这个集合，仍由结构层决定。
+\end{example}
+
+凝聚性使有限方程、有限关系及其核与商都留在同一个可操作的类别中。约化结构记录解析集合的全部局部全纯函数，非约化结构则进一步保留幂零方向与重数。接下来研究全纯丛、层上同调和解析延拓时，这些局部呈示会提供可以实际计算的输入。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

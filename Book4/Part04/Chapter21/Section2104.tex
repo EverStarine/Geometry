@@ -1,14 +1,14 @@
 % !TeX root = ../../Book4.tex
 % 纲要标题：### 21.4 theta 函数和 Jacobi 簇
 % 纲要位置：几何学计划纲要.md，第 4358 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
 % * theta 级数的收敛与变换律
 % * 截面空间及维数
 % * 主极化和 theta 除子
-% * Jacobi 模型及族中的周期
+% * Jacobi 簇的周期与族
 % 
 % ---
 % 
@@ -17,21 +17,335 @@
 \section{theta 函数和 Jacobi 簇}
 \label{g4:sec:2104}
 
-待撰写
+前两节把线丛写成覆盖空间上的平移因子，并说明正定 Hermitian 型何时给出射影嵌入。现在可以进一步求出这些线丛的截面。覆盖空间上的截面由一个整函数表示：沿一组格方向周期不变，沿另一组格方向按规定的指数因子变化。第一组条件给出 Fourier 展开，第二组条件把无穷多个系数联系起来。剩余自由系数的数目，恰好由极化类型决定。
 
 \subsection{theta 级数的收敛与变换律}
 \label{g4:subsec:2104:01}
-待撰写
+采用\cref{g4:thm:2103:normalized-period}的归一化。固定 \(g\ge1\)，令
+\[
+	D=\operatorname{diag}(d_1,\ldots,d_g),
+	\qquad 1\le d_1\mid d_2\mid\cdots\mid d_g,
+	\qquad \tau=\tau^{\mathsf T},\quad Y=\operatorname{Im}\tau>0,
+\]
+并记
+\begin{equation}\label{g4:eq:2104:normalized-torus}
+	\Lambda_D=D\mathbb Z^g+\tau\mathbb Z^g,
+	\qquad T_{D,\tau}=\mathbb C^g/\Lambda_D.
+\end{equation}
+每个格向量有唯一表达 \(\lambda=Dm+\tau n\)。事实上，虚部先确定 \(n\)，再由实部确定 \(m\)。用 \(\mathfrak H_g\) 表示满足上述对称性与正性条件的全部 \(\tau\)。
+
+\ProseParagraphBreak
+
+为这个格选择下列平移因子：
+\begin{equation}\label{g4:eq:2104:standard-factor}
+	\rho_{Dm+\tau n}(z)
+	=\exp\bigl(-\pi\mathrm i n^{\mathsf T}\tau n
+	-2\pi\mathrm i n^{\mathsf T}z\bigr).
+\end{equation}
+若 \(\mu=Dm'+\tau n'\)，则
+\[
+	\rho_\mu(z+\lambda)\rho_\lambda(z)
+	=\rho_{\lambda+\mu}(z)
+	\exp\bigl(-2\pi\mathrm i(n')^{\mathsf T}Dm\bigr)
+	=\rho_{\lambda+\mu}(z).
+\]
+其中用了 \(\tau\) 对称及 \((n')^{\mathsf T}Dm\in\mathbb Z\)。因此
+\[
+	(z,v)\sim(z+\lambda,\rho_\lambda(z)v)
+\]
+定义 \(T_{D,\tau}\) 上的全纯线丛，记为 \(L_D\)。它的全局全纯截面恰对应满足 \(f(z+\lambda)=\rho_\lambda(z)f(z)\) 的整函数。
+
+\begin{proposition}\label{g4:prop:2104:theta-convergence}
+	设 \(g\ge1\)，\(D\) 如上，\(a\in D^{-1}\mathbb Z^g\)。级数
+	\begin{equation}\label{g4:eq:2104:theta-series}
+		\theta_a(z,\tau)
+		=\sum_{p\in\mathbb Z^g+a}
+		\exp\bigl(\pi\mathrm i p^{\mathsf T}\tau p
+		+2\pi\mathrm i p^{\mathsf T}z\bigr)
+	\end{equation}
+	及其任意阶 \(z\)、\(\tau\) 导数在 \(\mathbb C^g\times\mathfrak H_g\) 的紧集上一致绝对收敛，定义联合全纯函数。它只依赖 \(a\) 在 \(D^{-1}\mathbb Z^g/\mathbb Z^g\) 中的类，且满足
+	\begin{equation}\label{g4:eq:2104:theta-transformation}
+		\theta_a(z+Dm+\tau n,\tau)
+		=\rho_{Dm+\tau n}(z)\theta_a(z,\tau)
+		\qquad(m,n\in\mathbb Z^g).
+	\end{equation}
+	特别地，它给出 \(L_D\) 的一个非零全纯截面。
+\end{proposition}
+\begin{proof}
+	在任意固定紧集上，存在 \(\varepsilon>0\)、\(M<\infty\)，使 \(Y\ge\varepsilon I\)、\(\lvert\operatorname{Im}z\rvert\le M\)。每项的绝对值满足
+	\[
+		\left|e^{\pi\mathrm i p^{\mathsf T}\tau p+2\pi\mathrm i p^{\mathsf T}z}\right|
+		=\exp\bigl(-\pi p^{\mathsf T}Yp-2\pi p^{\mathsf T}\operatorname{Im}z\bigr)
+		\le \exp(-\pi\varepsilon|p|^2+2\pi M|p|).
+	\]
+	右端在平移格 \(\mathbb Z^g+a\) 上可求和：当 \(|p|\) 足够大时，它不超过 \(e^{-\pi\varepsilon|p|^2/2}\)。对 \(z\) 求导每次只增加一个关于 \(p\) 的一次因子；对对称矩阵 \(\tau\) 的独立坐标求导，每次增加一个至多二次的因子。这些多项式因子仍被高斯衰减控制。Weierstrass 判别法及逐变量 Cauchy 公式于是保证全部所述收敛与联合全纯性。
+
+	将 \(a\) 改为 \(a+k\)、\(k\in\mathbb Z^g\)，求和集合不变。对 \(Dm\) 平移，每项增加的因子是 \(e^{2\pi\mathrm i p^{\mathsf T}Dm}=1\)，因为 \(Dp\in\mathbb Z^g\)。对 \(\tau n\) 平移，由 \(\tau\) 对称，有
+	\[
+		p^{\mathsf T}\tau p+2p^{\mathsf T}\tau n
+		=(p+n)^{\mathsf T}\tau(p+n)-n^{\mathsf T}\tau n.
+	\]
+	以 \(p+n\) 替换求和指标，便提出因子
+	\(\exp(-\pi\mathrm i n^{\mathsf T}\tau n-2\pi\mathrm i n^{\mathsf T}z)\)，得到\eqref{g4:eq:2104:theta-transformation}。
+
+	最后取实矩形 \(Q_D=\prod_j[0,d_j]\)。逐项积分合法，而且 \(p-a\in\mathbb Z^g\)，所以
+	\[
+		\frac1{\det D}\int_{Q_D}
+		\theta_a(x,\tau)e^{-2\pi\mathrm i a^{\mathsf T}x}\,
+		\mathrm dx_1\cdots\mathrm dx_g
+		=e^{\pi\mathrm i a^{\mathsf T}\tau a}\ne0.
+	\]
+	这证明每个 \(\theta_a\) 都不恒为零。
+\end{proof}
+
+\(D=I_g\)、\(a=0\) 时，这正是第四章的 Riemann theta 函数。一般的 \(a\) 给出同一变换律的不同解；下一小节将证明，这些解已经构成全部截面的基。
+
+\begin{proposition}\label{g4:prop:2104:theta-curvature}
+	设 \(g\ge1\)、\(\tau\in\mathfrak H_g\)，\(L_D\) 是\eqref{g4:eq:2104:standard-factor}定义的线丛。它的第一陈类对应于交替形式
+	\[
+		E(v,w)=-\operatorname{Im}\bigl(v^{\mathsf T}Y^{-1}\overline w\bigr),
+	\]
+	极化类型为 \((d_1,\ldots,d_g)\)。在覆盖空间上，它有度量系数
+	\begin{equation}\label{g4:eq:2104:theta-metric}
+		h(z)=\exp\bigl(-2\pi y^{\mathsf T}Y^{-1}y\bigr),
+		\qquad y=\operatorname{Im}z,
+	\end{equation}
+	其第一陈形式为
+	\begin{equation}\label{g4:eq:2104:theta-chern-form}
+		\Omega=\frac{\mathrm iF_{L_D}}{2\pi}
+		=\frac{\mathrm i}{2}\sum_{j,k}(Y^{-1})_{jk}
+		\,\mathrm dz_j\wedge\mathrm d\overline z_k.
+	\end{equation}
+\end{proposition}
+\begin{proof}
+	当 \(z\mapsto z+Dm+\tau n\) 时，\(y\mapsto y+Yn\)，而
+	\[
+		|\rho_{Dm+\tau n}(z)|^2
+		=\exp\bigl(2\pi n^{\mathsf T}Yn+4\pi n^{\mathsf T}y\bigr).
+	\]
+	故 \(h(z+\lambda)|\rho_\lambda(z)|^2=h(z)\)，所列系数确实下降为线丛度量。用第十六章的曲率公式 \(F=-\partial\bar\partial\log h\) 求导，便得到\eqref{g4:eq:2104:theta-chern-form}。代入实切向量可得 \(\Omega(v,w)=E(v,w)\)，而
+	\[
+		E(Dm+\tau n,Dm'+\tau n')
+		=m^{\mathsf T}Dn'-n^{\mathsf T}Dm'.
+	\]
+	所以 \(\Omega\) 在基本格二圈上的周期正是极化矩阵 \(\left(\begin{smallmatrix}0&D\\-D&0\end{smallmatrix}\right)\) 的各项。由\cref{g4:prop:2102:ah-curvature}对第一陈类的周期识别，得到所述整数类与极化类型。\(Y^{-1}\) 正定同时说明这条线丛为正。
+\end{proof}
 
 \subsection{截面空间及维数}
 \label{g4:subsec:2104:02}
-待撰写
+现在从任意截面出发恢复级数。有限个候选解的收敛已经证明；还须说明任意整函数解都没有额外的 Fourier 自由度。为此先把周期整函数的展开写清楚。
+
+\begin{lemma}\label{g4:lem:2104:periodic-fourier}
+	设 \(D=\operatorname{diag}(d_1,\ldots,d_g)\)，其中 \(d_j\) 为正整数。若整函数 \(f:\mathbb C^g\to\mathbb C\) 满足 \(f(z+Dm)=f(z)\)、\(m\in\mathbb Z^g\)，则它具有唯一展开
+	\begin{equation}\label{g4:eq:2104:periodic-fourier}
+		f(z)=\sum_{p\in D^{-1}\mathbb Z^g}c_p e^{2\pi\mathrm i p^{\mathsf T}z},
+	\end{equation}
+	并在每个紧集上一致绝对收敛。
+\end{lemma}
+\begin{proof}
+	令 \(u_j=e^{2\pi\mathrm i z_j/d_j}\)。两个提升给出同一个 \(u\in(\mathbb C^*)^g\)，恰好相差 \(D\mathbb Z^g\)，所以 \(f\) 下降为 \((\mathbb C^*)^g\) 上的全纯函数 \(F(u)\)。对每个 \(k\in\mathbb Z^g\)，用重复 Cauchy 积分定义 Laurent 系数
+	\[
+		b_k=\frac1{(2\pi\mathrm i)^g}
+		\int_{|u_1|=\rho_1}\cdots\int_{|u_g|=\rho_g}
+		F(u)\prod_{j=1}^g u_j^{-k_j-1}\,
+		\mathrm du_g\cdots\mathrm du_1.
+	\]
+	各 \(\rho_j>0\) 可任取；逐变量的 Cauchy 定理说明系数与这些半径无关。
+
+	具体核对收敛。给定紧多环域 \(r_j'\le|u_j|\le R_j'\)，选择
+	\[
+		0<r_j<r_j'\le R_j'<R_j.
+	\]
+	当 \(k_j\ge0\) 时在第 \(j\) 个积分中取半径 \(R_j\)，当 \(k_j<0\) 时取半径 \(r_j\)。令 \(M\) 控制这有限个积分圆环上 \(|F|\) 的上界，Cauchy 估计给出
+	\[
+		|b_ku^k|\le M\prod_{j=1}^g
+		\begin{cases}
+			(R_j'/R_j)^{k_j},&k_j\ge0,\\
+			(r_j/r_j')^{-k_j},&k_j<0.
+		\end{cases}
+	\]
+	右边对 \(k\in\mathbb Z^g\) 的和是有限个收敛几何级数的乘积，故 Laurent 级数在该紧多环域上一致绝对收敛。逐变量应用一元 Laurent 公式，得到 \(F(u)=\sum_kb_ku^k\)；重复积分又保证系数唯一。代回 \(u_j\) 并置 \(p=D^{-1}k\)、\(c_p=b_k\)，就得到\eqref{g4:eq:2104:periodic-fourier}。\(z\) 的任意紧集在指数映射下落入某个这样的紧多环域，故收敛结论也随之成立。
+\end{proof}
+
+\begin{theorem}\label{g4:thm:2104:theta-basis}
+	设 \(g\ge1\)，\(\tau\in\mathfrak H_g\)，\(D=\operatorname{diag}(d_1,\ldots,d_g)\) 为正整数对角矩阵，\(L_D\) 为\eqref{g4:eq:2104:standard-factor}定义的线丛。取
+	\[
+		\mathcal A_D=
+		\left\{\left(\frac{r_1}{d_1},\ldots,\frac{r_g}{d_g}\right):
+		0\le r_j<d_j,\ r_j\in\mathbb Z\right\}.
+	\]
+	则 \(\{\theta_a:a\in\mathcal A_D\}\) 是 \(H^0(T_{D,\tau},L_D)\) 的一组基。因此
+	\begin{equation}\label{g4:eq:2104:theta-dimension}
+		h^0(T_{D,\tau},L_D)=d_1\cdots d_g=\det D.
+	\end{equation}
+\end{theorem}
+\begin{proof}
+	任意截面提升为满足两组变换律的整函数 \(f\)。第一组变换律 \(f(z+Dm)=f(z)\) 给出\eqref{g4:eq:2104:periodic-fourier}。把第二组
+	\[
+		f(z+\tau n)=e^{-\pi\mathrm i n^{\mathsf T}\tau n-2\pi\mathrm i n^{\mathsf T}z}f(z)
+	\]
+	代入。两边都是沿 \(D\mathbb Z^g\) 周期的整函数，比较唯一的 Fourier 系数，得到
+	\begin{equation}\label{g4:eq:2104:coefficient-recursion}
+		c_{p+n}
+		=e^{\pi\mathrm i n^{\mathsf T}\tau n+2\pi\mathrm i p^{\mathsf T}\tau n}c_p,
+		\qquad p\in D^{-1}\mathbb Z^g,\quad n\in\mathbb Z^g.
+	\end{equation}
+	因此 \(c_p e^{-\pi\mathrm i p^{\mathsf T}\tau p}\) 在每个陪集 \(p+\mathbb Z^g\) 上为常数。对代表 \(a\in\mathcal A_D\)，记这个常数为 \(b_a\)，便有
+	\[
+		f(z)=\sum_{a\in\mathcal A_D}b_a\theta_a(z,\tau),
+		\qquad b_a=c_a e^{-\pi\mathrm i a^{\mathsf T}\tau a}.
+	\]
+	这里按陪集重组级数合法，因为原 Fourier 展开在紧集上绝对收敛，而陪集数有限。反过来，任意这些常数给出的有限线性组合都收敛，并由\cref{g4:prop:2104:theta-convergence}满足全部变换律。
+
+	不同 \(a\) 的 Fourier 频率集合 \(\mathbb Z^g+a\) 互不相交。若一个线性组合为零，比较频率 \(p=a\) 的系数，得到 \(b_a e^{\pi\mathrm i a^{\mathsf T}\tau a}=0\)，从而每个 \(b_a=0\)。所以这些截面线性无关，构成所需的基。
+\end{proof}
+
+这项计数说明极化类型如何进入分析：实周期把允许频率限定在 \(D^{-1}\mathbb Z^g\)，复周期把相差整数向量的系数联系起来，恰好剩下 \(\det D\) 个独立陪集。一般极化的 Fourier 计算及主极化情形可参见\cite[第2章第6节，第317--321页]{GriffithsHarris1994}。
+
+\begin{corollary}\label{g4:cor:2104:positive-section-dimension}
+	设 \(T=V/\Lambda\) 是复维数 \(g\ge1\) 的复环面，\(L\to T\) 为正全纯线丛，极化类型为 \((d_1,\ldots,d_g)\)。则
+	\begin{equation}\label{g4:eq:2104:positive-dimension}
+		h^0(T,L)=d_1\cdots d_g
+		=\int_T\frac{c_1(L)^g}{g!}.
+	\end{equation}
+	对每个正整数 \(m\)，还有 \(h^0(T,L^m)=m^g d_1\cdots d_g\)。
+\end{corollary}
+\begin{proof}
+	由\cref{g4:thm:2103:normalized-period}选取坐标，使 \(T=T_{D,\tau}\)，且 \(L\) 与 \(L_D\) 的第一陈类相同。\cref{g4:thm:2102:appell-humbert}说明 \(P=L\otimes L_D^{-1}\) 属于 \(\operatorname{Pic}^0(T)\)。由\cref{g4:prop:2103:polarization-isogeny}，映射
+	\[
+		\phi_{L_D}:T\longrightarrow\operatorname{Pic}^0(T),
+		\qquad x\longmapsto t_x^*L_D\otimes L_D^{-1}
+	\]
+	满射，所以 \(L\cong t_x^*L_D\) 对某个 \(x\in T\) 成立。平移为双全纯同构，拉回截面给出 \(H^0(T,L_D)\cong H^0(T,L)\)，得到第一项等式。这也给出了任意 \(L\) 的截面基：选定上述线丛同构后，拉回刚求出的 theta 基。
+
+	在实坐标 \(z=Ds+\tau t\) 中，\cref{g4:prop:2104:theta-curvature}的形式写成
+	\[
+		\Omega=\sum_{j=1}^g d_j\,\mathrm ds_j\wedge\mathrm dt_j.
+	\]
+	对基本平行多面体积分 \(\Omega^g/g!\)，按复定向得到 \(\prod_jd_j\)。平移保持该积分，故得到\eqref{g4:eq:2104:positive-dimension}。最后，\(L^m\) 对应交替形式 \(mE\)，其极化类型为 \((md_1,\ldots,md_g)\)；再应用第一项便得幂次公式。
+\end{proof}
+
+\begin{example}\label{g4:exm:2104:elliptic-degree-two}
+	在 \(T=\mathbb C/(2\mathbb Z+\tau\mathbb Z)\)、\(\operatorname{Im}\tau>0\) 上，\(L_2\) 的截面空间为二维，一组基为 \(\theta_0\)、\(\theta_{1/2}\)。展开平方可得
+	\[
+		\theta_{1/2}(z,\tau)
+		=e^{\pi\mathrm i\tau/4+\pi\mathrm i z}
+		\theta_0(z+\tau/2,\tau).
+	\]
+	两者对平移 \(z\mapsto z+2\) 均不变；对 \(z\mapsto z+1\)，前者不变，后者变号。这两个字符恰好区分了 \(\tfrac12\mathbb Z/\mathbb Z\) 中的两个频率陪集。其第一陈数为 \(2\)，与第三章次数为二的正线丛的截面计数相符。
+\end{example}
 
 \subsection{主极化和 theta 除子}
 \label{g4:subsec:2104:03}
-待撰写
+当 \(D=I_g\) 时，极化为主极化，频率只有一个陪集。此时唯一到常数倍的截面使零除子成为这条线丛本身携带的几何对象。
 
-\subsection{Jacobi 模型及族中的周期}
+\begin{proposition}\label{g4:prop:2104:principal-theta}
+	设 \(T\) 为复维数 \(g\ge1\) 的复环面，\(L\) 为给出主极化的正全纯线丛。则 \(H^0(T,L)\) 为一维；任一非零截面 \(s\) 定义非空有效 Cartier 除子 \(\Theta_L\)，它与 \(s\) 的非零常数倍选择无关。在标准周期表示中，\(L=L_{I_g}\) 的截面可取为
+	\[
+		\theta(z,\tau)=\sum_{p\in\mathbb Z^g}
+		e^{\pi\mathrm i p^{\mathsf T}\tau p+2\pi\mathrm i p^{\mathsf T}z}.
+	\]
+	固定主极化类而改变承载它的线丛时，所得 theta 除子彼此相差平移。
+\end{proposition}
+\begin{proof}
+	主极化的全部初等因子为 \(1\)，故\cref{g4:cor:2104:positive-section-dimension}给出 \(h^0(T,L)=1\)。非零截面的局部系数不是零芽；复流形的局部全纯函数环是整环，所以这些系数局部定义有效 Cartier 除子。换标架只乘以全纯单位，因而零阶数及各局部方程粘合。
+
+	若 \(s\) 处处非零，它便给出 \(L\) 的全局全纯标架，从而 \(c_1(L)=0\)。但主极化的交替形式在一对对应格基向量上取值 \(1\)，其陈类不为零，矛盾。故除子非空。一维截面空间说明每个非零截面只差常数倍，零除子相同。最后，同一第一陈类的线丛由\cref{g4:prop:2103:polarization-isogeny}互为平移拉回，截面的零除子也相应拉回，得到最后一项。
+\end{proof}
+
+在维数一，这个有效除子的次数为 \(1\)，故它恰由一个重数为一的点组成。更高维的 theta 除子可以具有相交分支，最直接的例子来自环面的乘积。
+
+\begin{example}\label{g4:exm:2104:product-theta}
+	取 \(\tau_1,\tau_2\) 的虚部均为正，令
+	\[
+		T=E_1\times E_2,
+		\qquad E_j=\mathbb C/(\mathbb Z+\tau_j\mathbb Z),
+		\qquad \tau=\operatorname{diag}(\tau_1,\tau_2).
+	\]
+	标准主极化的 theta 级数绝对收敛，分开两个求和指标得到
+	\[
+		\theta((z_1,z_2),\tau)
+		=\theta(z_1,\tau_1)\theta(z_2,\tau_2).
+	\]
+	一维 theta 在 \(q_j=(1+\tau_j)/2\) 处为零：代入级数后，第 \(k\) 项为 \((-1)^k e^{\pi\mathrm i\tau_j(k^2+k)}\)。将它与第 \(-k-1\) 项配对，指数中的 \(k^2+k\) 不变，而前面的符号相反，因而两项相消。每条一维 theta 线丛的次数为 \(1\)，故 \(q_j\) 模周期是它唯一的零点，且零点简单。于是
+	\begin{equation}\label{g4:eq:2104:product-divisor}
+		\Theta=(\{q_1\}\times E_2)+(E_1\times\{q_2\}).
+	\end{equation}
+	在交点附近，取两个因子上的中心坐标 \(u,v\)，局部定义方程为一个全纯单位乘 \(uv\)。因此这个主极化的 theta 除子既可约，也在交点奇异。
+\end{example}
+
+截面空间一维控制的是给定线丛的除子唯一性；除子的局部形状则还取决于环面及其极化是否具有乘积分解。\eqref{g4:eq:2104:product-divisor}把这两项信息区分得很清楚。
+
+\subsection{Jacobi 簇的周期与族}
 \label{g4:subsec:2104:04}
-待撰写
+第四章从曲线的积分构造了 \(J(C)\)。现在把它与一般极化环面的坐标对齐，可以看出主极化具体来自哪里。设 \(C\) 为亏格 \(g\ge1\) 的紧连通黎曼曲面，取整数同调辛基 \(a_i,b_i\)，约定 \(a_i\cdot b_j=\delta_{ij}\)。\cref{g4:thm:0401:normalized-periods}给出唯一的微分基 \(\omega_j\)，使
+\[
+	\int_{a_i}\omega_j=\delta_{ij},
+	\qquad \tau_{ij}=\int_{b_i}\omega_j,
+	\qquad \tau=\tau^{\mathsf T},\quad\operatorname{Im}\tau>0.
+\]
+周期格为 \(\mathbb Z^g+\tau\mathbb Z^g\)，这里 \(b_i\) 的周期向量原本是第 \(i\) 行的转置，\(\tau\) 对称使它等于第 \(i\) 列。因而 \(J(C)\) 正是 \(D=I_g\) 的标准模型。
+
+\begin{proposition}\label{g4:prop:2104:jacobian-principal}
+	设 \(C\) 为亏格 \(g\ge1\) 的紧连通黎曼曲面。其 Jacobi 环面上的标准主极化在周期同构
+	\[
+		\operatorname{Per}:H_1(C,\mathbb Z)
+		\xrightarrow{\ \cong\ }\mathbb Z^g+\tau\mathbb Z^g
+	\]
+	下等于曲线的整数相交配对。它由标准 theta 线丛实现，因而 \(J(C)\) 是一个具有主极化的 Abel 簇。
+\end{proposition}
+\begin{proof}
+	周期同构及其格性质已由\cref{g4:prop:0401:period-lattice}证明。若
+	\[
+		\gamma=\sum_i(m_i a_i+n_i b_i),\qquad
+		\gamma'=\sum_i(m_i'a_i+n_i'b_i),
+	\]
+	则其周期向量分别为 \(m+\tau n\)、\(m'+\tau n'\)。\cref{g4:prop:2104:theta-curvature}给出
+	\[
+		E(\operatorname{Per}\gamma,\operatorname{Per}\gamma')
+		=m^{\mathsf T}n'-n^{\mathsf T}m'
+		=\gamma\cdot\gamma'.
+	\]
+	这说明极化类来自内在的相交形式；换同调辛基只是换了它的矩阵表示。正性来自\cref{g4:thm:0401:riemann-relations}的第二双线性关系，而矩阵 \(\left(\begin{smallmatrix}0&I\\-I&0\end{smallmatrix}\right)\) 保证主极化。标准 theta 线丛的曲率正，故\cref{g4:thm:2103:projectivity}将 \(J(C)\) 识别为 Abel 簇。
+\end{proof}
+
+固定 \(q\in C\)，\cref{g4:prop:0402:abel-jacobi}的映射为
+\[
+	A_q(p)=\left[\int_q^p(\omega_1,\ldots,\omega_g)^{\mathsf T}\right]\in J(C).
+\]
+改变道路只增加一个周期；改变基点只平移这个映射。\cref{g4:thm:0403:abel}说明，度零除子 \(\sum_p n_p[p]\) 为主除子，当且仅当 \(\sum_p n_p A_q(p)=0\)。再由\cref{g4:thm:0404:jacobi-inversion}，每个 Jacobi 点都可由 \(g\) 个点的积分和表示，得到第四章的同构\eqref{g4:eq:0404:picard-jacobian}：\(\operatorname{Pic}^0(C)\cong J(C)\)。这里的 \(\operatorname{Pic}^0(C)\) 参数化曲线上的度零线丛；环面 \(J(C)\) 本身的对偶是 \(\operatorname{Pic}^0(J(C))\)，标准主极化又将它与 \(J(C)\) 识别。
+
+\ProseParagraphBreak
+
+若曲线随参量变化，周期也能成为全纯函数；这需要同时固定同调的延拓方式和微分的全纯依赖。下面明确列出所需的局部资料。
+
+\begin{proposition}\label{g4:prop:2104:holomorphic-periods}
+	设 \(S\) 为一个小复多圆盘，\(\pi:\mathcal C\to S\) 为固有全纯浸没，纤维 \(C_s\) 是亏格 \(g\ge1\) 的紧连通黎曼曲面。假设已经给定 \(\pi\) 的光滑局部平凡化、由此连续延拓的同调辛基 \(a_i(s),b_i(s)\)，以及全纯相对一形式 \(\eta_1,\ldots,\eta_g\)，其限制在每条纤维上构成全纯微分空间的一组基。则
+	\[
+		A_{ij}(s)=\int_{a_i(s)}\eta_j|_{C_s},
+		\qquad B_{ij}(s)=\int_{b_i(s)}\eta_j|_{C_s}
+	\]
+	都是全纯函数，\(A(s)\) 处处可逆，归一化周期矩阵
+	\begin{equation}\label{g4:eq:2104:family-period}
+		\tau(s)=B(s)A(s)^{-1}
+	\end{equation}
+	为全纯映射 \(S\to\mathfrak H_g\)。因此 \(\theta(z,\tau(s))\) 对 \((s,z)\) 联合全纯。
+\end{proposition}
+\begin{proof}
+	先证明积分随参量全纯。这里的相对一形式，在浸没坐标 \((s,t)\) 中写成 \(f(s,t)\,\mathrm dt\)，其中 \(f\) 联合全纯，形式只在纤维方向评价。在一个小乘积坐标片内，它具有联合全纯的相对原函数
+	\[
+		F(s,t)=\int_{t_0}^{t}f(s,\zeta)\,\mathrm d\zeta.
+	\]
+	固定 \(s_0\) 的一条代表闭路，把它分成有限段，使每一段包含于这样的坐标片。各端点位于相邻坐标片的交内；浸没坐标允许将这些端点延拓为全纯局部截面。缩小 \(S\) 后，每段的两个端点仍留在同一坐标片中，可在纤维的小坐标圆盘内连接它们。拼接得到的闭路连续依赖 \(s\)，所以代表原先指定的同调类。
+
+	每一段的积分等于相应 \(F\) 在两个全纯端点上的值之差，因而全纯。有限求和就证明该闭路的周期全纯。这一论证适用于每个 \(a_i,b_i,\eta_j\)。它不要求光滑平凡化本身全纯：平凡化用于指定同调类，积分的全纯性由局部原函数给出。
+
+	在每个纤维上，若一条全纯微分的所有 \(a\) 周期都为零，第二双线性关系就使它为零。因此 \(A(s)\) 可逆。其逆矩阵由伴随矩阵公式全纯依赖 \(s\)，于是\eqref{g4:eq:2104:family-period}全纯。第一、第二双线性关系再逐纤维给出 \(\tau(s)^{\mathsf T}=\tau(s)\) 与 \(\operatorname{Im}\tau(s)>0\)。最后一项由\cref{g4:prop:2104:theta-convergence}的联合全纯性复合得到。
+\end{proof}
+
+这个命题也给出一类显式的族。给定全纯映射 \(\tau:S\to\mathfrak H_g\)，在 \(S\times\mathbb C^g\) 上作平移
+\[
+	(s,z)\longmapsto(s,z+m+\tau(s)n),\qquad m,n\in\mathbb Z^g.
+\]
+在 \(S\) 的任意紧子集上，\(\operatorname{Im}\tau\) 有统一的正下界，所以有界区域只与有限个非平凡格平移相遇。这些变换定义一个全纯的环面族，其纤维为 \(\mathbb C^g/(\mathbb Z^g+\tau(s)\mathbb Z^g)\)。\eqref{g4:eq:2104:standard-factor}也联合全纯，因而定义族上的线丛；\(\theta(z,\tau(s))\) 是它的全纯截面。这里参量空间保留了指定的周期基，换基后的比较仍按本章的格变换处理。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

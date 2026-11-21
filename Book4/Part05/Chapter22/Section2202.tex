@@ -1,13 +1,13 @@
 % !TeX root = ../../Book4.tex
 % 纲要标题：### 22.2 局部正则性和唯一延拓
 % 纲要位置：几何学计划纲要.md，第 4380 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
 % * W¹ᵖ 解的椭圆自举
-% * 相似性原理的所需形式
-% * 临界点、分支点与唯一延拓
+% * 相似性原理
+% * 分支点与唯一延拓
 % * 简单曲线与多重覆盖
 % 
 % 纲要内容结束
@@ -15,21 +15,341 @@
 \section{局部正则性和唯一延拓}
 \label{g4:sec:2202}
 
-待撰写
+上一节把伪全纯曲线写成一阶非线性椭圆方程。现在考察一个解在小圆盘内的形状：只有弱导数的解能否变得光滑，导数在哪里消失，两条解怎样由局部资料确定，以及一条闭曲线是否重复描画同一个像。分析上的关键是先控制主部，再把零阶误差吸收到一个可逆矩阵中；几何上的关键则是把参数的分支与像本身的奇点分开。
+
+\ProseParagraphBreak
+本节固定光滑概复流形 \((M,J)\) 与无边界黎曼曲面 \((\Sigma,j)\)。除讨论闭曲面的全局分解外，结论均为内部局部结论。写 \(z=s+\mathrm it\)，并将系数算子记为
+\[
+	\partial_{\bar z}=\tfrac12(\partial_s+\mathrm i\partial_t),
+	\qquad D_K=\partial_s+K(z)\partial_t.
+\]
+因此 \(D_{\mathrm i}=2\partial_{\bar z}\)；这里的系数算子与带 \(\mathrm d\bar z\) 的 \(\bar\partial\) 形式相区别。
 
 \subsection{\texorpdfstring{\(W^{1,p}\) 解的椭圆自举}{W¹ᵖ 解的椭圆自举}}
 \label{g4:subsec:2202:01}
-待撰写
+在实二维源上，\(p>2\) 保证 \(W^{1,p}_{\mathrm{loc}}\) 映射有连续代表。因此可以缩小源圆盘，使映射的像落入单个目标坐标图，并在该图中解释弱方程
+\begin{equation}\label{g4:eq:2202:weak-cr}
+	\partial_su+J(u)\partial_tu=0.
+\end{equation}
+乘积属于 \(L^p_{\mathrm{loc}}\)，所以此式既可按分布理解，也可按几乎处处成立理解。目标坐标变换通过 Sobolev 链式法则保持方程。这些操作分别使用第三卷定理11.3.6的 Morrey 连续性和定理13.6.2的复合结论。
 
-\subsection{相似性原理的所需形式}
+\begin{lemma}\label{g4:lem:2202:continuous-principal-estimate}
+	设 \(K\) 是圆盘上的连续矩阵函数，\(K^2=-I\)，且 \(1<q<\infty\)。每一点都有充分小的邻域，使嵌套圆盘 \(B'\Subset B\) 上成立
+	\begin{equation}\label{g4:eq:2202:continuous-principal-estimate}
+		\|w\|_{W^{1,q}(B')}
+		\le C\bigl(\|D_Kw\|_{L^q(B)}+\|w\|_{L^q(B)}\bigr),
+		\qquad w\in W^{1,q}(B).
+	\end{equation}
+\end{lemma}
+\begin{proof}
+	在中心冻结 \(K_0\)，并作常实线性换基使 \(K_0=\mathrm i\)。第三卷定理12.6.1的常系数估计，对支于小盘内的 \(v\) 给出
+	\[
+		\|v\|_{W^{1,q}}
+		\le C_q\bigl(\|D_{K_0}v\|_q+\|v\|_q\bigr).
+	\]
+	可在固定较大圆盘上应用这个估计，故 \(C_q\) 与较小支集无关。代入
+	\(D_{K_0}v=D_Kv+(K_0-K)\partial_tv\)，选小盘使
+	\(C_q\|K-K_0\|_\infty<1/2\)，便能把最后一项吸收到左端。取 \(v=\chi w\)，其中 \(\chi\) 在 \(B'\) 上为一且支于 \(B\)。交换子
+	\((\partial_s\chi+K\partial_t\chi)w\) 是由 \(\|w\|_q\) 控制的零阶项，得到所述估计。这个证明只用 \(K\) 的连续性，并且估计作用于已经属于 \(W^{1,q}\) 的函数。
+\end{proof}
+
+\begin{theorem}\label{g4:thm:2202:weak-regularity}
+	设 \(p>2\)，\(J\) 光滑。若 \(u\in W^{1,p}_{\mathrm{loc}}(\Sigma,M)\) 满足弱伪全纯方程，则其连续代表光滑，并满足经典伪全纯方程。
+\end{theorem}
+\begin{proof}
+	这是第三卷命题13.6.9的几何应用。下面恢复从粗系数起步的论证，以说明为何可以在本节随后对 \(u\) 反复微分。
+
+	取像紧含于目标坐标图的源小盘。对任一坐标方向及足够小的非零 \(h\)，令
+	\[
+		\delta_hu(x)=\frac{u(x+he)-u(x)}h.
+	\]
+	每个这样的差商仍属于局部 \(W^{1,p}\)。切片积分公式给出内盘上的一致估计
+	\(\|\delta_hu\|_p\le C\|\mathrm du\|_p\)。将平移后的方程减去原方程，得到
+	\[
+		D_{J(u)}\delta_hu
+		=-\delta_h(J(u))\,\partial_tu(\cdot+he).
+	\]
+	在固定紧像内 \(J\) 为 Lipschitz，故
+	\(|\delta_h(J(u))|\le C|\delta_hu|\)。右端于是由 Hölder 不等式一致控制在 \(L^{p/2}\) 中。由于 \(p/2>1\)，可将每个差商合法代入\eqref{g4:eq:2202:continuous-principal-estimate}，得它们在更小内盘上一致有界于 \(W^{1,p/2}\)。该空间反射；取弱收敛子列后，对测试函数作平移换元，极限恰为 \(\partial_eu\)。两个方向分别如此，得到
+	\[
+		u\in W^{2,p/2}_{\mathrm{loc}}.
+	\]
+
+	这一步尚未把二阶导数放进原来的 \(L^p\)，但已经改善一阶导数的可积性。若 \(2<p<4\)，二维 Sobolev 嵌入给出
+	\[
+		\mathrm du\in L^{p_1}_{\mathrm{loc}},\qquad
+		p_1=\frac{2p}{4-p}>p,\qquad
+		\frac12-\frac1{p_1}=2\left(\frac12-\frac1p\right).
+	\]
+	重复有限次后达到指数至少为 \(4\)。若恰为 \(4\)，二维临界嵌入又使一阶导数属于任意有限指数的 \(L^q_{\mathrm{loc}}\)。再做一次差商估计，便有
+	\(u\in W^{2,q}_{\mathrm{loc}}\)，其中某个 \(q>2\)。所需局部嵌入是第三卷第11.3节的 Sobolev 与临界指数结论；每一步只缩小一次内部圆盘。
+
+	现在对\eqref{g4:eq:2202:weak-cr}作用 \(\partial_s-J(u)\partial_t\)，混合二阶项相消，得到分布等式
+	\begin{equation}\label{g4:eq:2202:laplace-bootstrap}
+		(\partial_s^2+\partial_t^2)u
+		=-\bigl(\partial_sJ(u)-J(u)\partial_tJ(u)\bigr)\partial_tu.
+	\end{equation}
+	右端由 \(u\) 的一阶导数作二次组合。此时 \(\mathrm du\in W^{1,q}_{\mathrm{loc}}\)，而 \(q>2\) 使这个空间成为乘法代数；复合与乘法估计表明右端属于 \(W^{1,q}_{\mathrm{loc}}\)。对标量 Laplace 主部逐分量应用第三卷定理12.4.8的分布正则性，得到 \(u\in W^{3,q}_{\mathrm{loc}}\)。若已得 \(u\in W^{k,q}_{\mathrm{loc}}\)，\(k\ge2\)，同理右端属于 \(W^{k-1,q}_{\mathrm{loc}}\)，继而 \(u\in W^{k+1,q}_{\mathrm{loc}}\)。归纳及高阶 Sobolev 嵌入给出光滑性。
+\end{proof}
+
+证明中先只冻结连续的 \(J(u)\)，直到\eqref{g4:eq:2202:laplace-bootstrap}才使用光滑主部的分布正则性。这个次序也解释了 \(p>2\) 的作用：它同时提供坐标中的连续像，并使差商右端的指数 \(p/2\) 大于一。以后研究解列时，还要给出统一的局部范数界；本定理首先处理每一个弱解本身。
+
+\subsection{相似性原理}
 \label{g4:subsec:2202:02}
-待撰写
+全纯函数的零点由有限阶幂次控制。一般 Cauchy--Riemann 型方程多出零阶项，但对一个固定解，可以选择一个新的局部标架，把这一误差消去。标架通常只有 Sobolev 正则性；它的连续可逆性已足以保留零点及消失阶。
 
-\subsection{临界点、分支点与唯一延拓}
+\begin{lemma}\label{g4:lem:2202:cauchy-right-inverse}
+	在固定圆盘 \(D\) 上，\(1<p<\infty\) 时，\(\partial_{\bar z}\) 有有界右逆
+	\(T:L^p(D;\mathbb C^n)\to W^{1,p}(D;\mathbb C^n)\)。当 \(p>2\) 时，它也给出到 \(C^0(\overline D)\) 的有界映射。
+\end{lemma}
+\begin{proof}
+	将 \(b\) 在 \(D\) 外补零，取 Cauchy 变换
+	\[
+		Tb(z)=\frac1\pi\int_D\frac{b(\zeta)}{z-\zeta}\,
+							\mathrm d\xi\,\mathrm d\eta,
+		\qquad \zeta=\xi+\mathrm i\eta.
+	\]
+	\cref{g4:thm:0302:local-dbar}的基本解恒等式
+	\(\partial_{\bar z}(1/(\pi z))=\delta_0\)，先对光滑逼近、再取分布极限，给出 \(\partial_{\bar z}Tb=b\)。在一个包含 \(\overline D\) 的较大圆盘上，截断核 \(|z|^{-1}\) 可积，Young 不等式给出 \(\|Tb\|_p\le C\|b\|_p\)。第三卷定理12.6.1的常系数分布正则性及内估计于是给出 \(\|Tb\|_{W^{1,p}(D)}\le C\|b\|_p\)。可在稍大盘上得到同样估计，再用 Morrey 连续性控制 \(\overline D\)。各分量独立处理即得向量及矩阵版本。
+\end{proof}
+
+\termidx[xiangsixing yuanli]{相似性原理}
+\foreignidx{similarity principle}
+\begin{theorem}[相似性原理]\label{g4:thm:2202:similarity}
+	设 \(p>2\)，\(A,B\in L^p_{\mathrm{loc}}(D;\operatorname{End}_{\mathbb C}\mathbb C^n)\)，且 \(f\in W^{1,p}_{\mathrm{loc}}(D;\mathbb C^n)\) 满足
+	\begin{equation}\label{g4:eq:2202:similarity-equation}
+		\partial_{\bar z}f+Af+B\overline f=0.
+	\end{equation}
+	对每个 \(z_0\in D\)，存在小盘 \(U\ni z_0\)、连续可逆的矩阵函数
+	\(\Phi\in W^{1,p}(U;\operatorname{GL}(n,\mathbb C))\) 和全纯向量函数 \(h\)，使
+	\begin{equation}\label{g4:eq:2202:similarity-factorization}
+		f=\Phi h,\qquad \Phi(z_0)=I.
+	\end{equation}
+	若源域连通，则 \(f\) 或恒为零，或每个零点孤立且有有限阶；在一个零点附近，对某个整数 \(k\ge1\) 及正常数 \(c,C\)，有
+	\begin{equation}\label{g4:eq:2202:finite-zero-order}
+		c|z-z_0|^k\le |f(z)|\le C|z-z_0|^k.
+	\end{equation}
+\end{theorem}
+\begin{proof}
+	第一步把反线性部分沿给定的 \(f\) 改写为复线性矩阵。用列向量记法，在 \(f(z)\ne0\) 处令
+	\[
+		C_f(z)=\frac{(A(z)f(z)+B(z)\overline{f(z)})f(z)^*}{|f(z)|^2},
+	\]
+	在 \(f(z)=0\) 处令 \(C_f(z)=0\)。这是可测复线性矩阵，满足
+	\[
+		C_ff=Af+B\overline f,\qquad |C_f|\le |A|+|B|.
+	\]
+	因而 \(C_f\in L^p_{\mathrm{loc}}\)，且原方程变为
+	\(\partial_{\bar z}f+C_ff=0\)。这里的 \(f^*\) 是共轭转置；公式只对这一个解消去反线性项。
+
+	平移取 \(z_0=0\)，固定稍大圆盘 \(D_0\)，将 \(C_f|_{D_r}\) 在 \(D_0\setminus D_r\) 补零，记为 \(C_r\)。在矩阵 Banach 空间 \(W^{1,p}(D_0)\) 中求
+	\begin{equation}\label{g4:eq:2202:frame-neumann}
+		\Psi=I-T(C_r\Psi).
+	\end{equation}
+	由上一引理和连续嵌入，
+	\[
+		\|T(C_r\Psi)\|_{W^{1,p}}
+		\le C\|C_r\|_p\|\Psi\|_\infty
+		\le C'\|C_r\|_p\|\Psi\|_{W^{1,p}}.
+	\]
+	\(L^p\) 积分的绝对连续性使 \(\|C_r\|_p\to0\)。取 \(r\) 充分小，线性算子 \(T\circ C_r\) 的范数小于一，Neumann 级数
+	\(\Psi=\sum_{m\ge0}(-TC_r)^mI\) 在 \(W^{1,p}\) 中收敛。再缩小 \(r\)，可使 \(\|\Psi-I\|_\infty<1/2\)，所以每点的 \(\Psi\) 均可逆，且
+	\(\partial_{\bar z}\Psi=-C_f\Psi\) 在 \(D_r\) 上成立。
+
+	令 \(\Phi=\Psi\Psi(0)^{-1}\)。它仍满足相同方程，且 \(\Phi(0)=I\)。矩阵求逆在 \(\operatorname{GL}(n,\mathbb C)\) 上光滑，由第三卷的 Sobolev 复合与乘法结论，\(\Phi^{-1}\) 和 \(h=\Phi^{-1}f\) 属于 \(W^{1,p}\)。在弱意义下使用乘积法则，得到
+	\[
+		\Phi\,\partial_{\bar z}h
+		=\partial_{\bar z}f-(\partial_{\bar z}\Phi)h=0.
+	\]
+	故 \(h\) 全纯。可用第三卷定理12.6.1将它先提升为光滑函数，再由经典 Cauchy--Riemann 方程得到这一点。
+
+	若 \(h\) 不恒零，则取其所有分量在零点的最小消失阶 \(k\)，写成
+	\(h(z)=z^k a(z)\)，其中 \(a\) 全纯且 \(a(0)\ne0\)。\(\Phi\) 的连续可逆性给出\eqref{g4:eq:2202:finite-zero-order}及零点孤立性。若 \(f\) 在某个邻域恒零，由局部分解及全纯恒等原理，这种恒零区域不能在源域内部终止；连通性使其扩展到全域。
+\end{proof}
+
+\begin{corollary}\label{g4:cor:2202:variable-similarity}
+	设 \(K(z)\) 是光滑的线性复结构族，\(R(z)\) 为局部 \(L^p\) 的实线性矩阵，\(p>2\)。若 \(f\in W^{1,p}_{\mathrm{loc}}\) 满足
+	\[
+		\partial_sf+K(z)\partial_tf+R(z)f=0,
+	\]
+	则相似性分解在实线性标架下仍成立；特别地，非零解的零点孤立并具有有限阶。
+\end{corollary}
+\begin{proof}
+	常线性换基后设 \(K(0)=\mathrm i\)。在小盘上取
+	\[
+		P(z)=\tfrac12(I-K(z)\mathrm i).
+	\]
+	有 \(P(0)=I\)、\(KP=P\mathrm i\)，所以 \(P\) 光滑可逆。令 \(f=Pg\)，原方程化为
+	\[
+		2\partial_{\bar z}g+
+		P^{-1}(\partial_sP+K\partial_tP+RP)g=0.
+	\]
+	将后面的实线性矩阵唯一分成复线性与反线性两部分，应用上一定理即得 \(f=P\Phi h\)。乘以光滑可逆的 \(P\) 保留零点及双边阶数估计。
+\end{proof}
+
+对于光滑的实线性零阶项，沿解构造的 \(C_f\) 仍可能只可测。因此\eqref{g4:eq:2202:similarity-factorization}首先给出连续可逆的 \(W^{1,p}\) 标架；曲线的光滑分支展开还须结合原方程和 Taylor 定理，下面分别完成这两步。
+
+\subsection{分支点与唯一延拓}
 \label{g4:subsec:2202:03}
-待撰写
+\begin{proposition}\label{g4:prop:2202:critical-zeros}
+	连通黎曼曲面上的非恒定光滑伪全纯曲线，其临界点集
+	\(\operatorname{Crit}(u)=\{z:\mathrm du(z)=0\}\) 离散。在闭曲面上它有限。对任意 \(x\in M\)，纤维 \(u^{-1}(x)\) 也离散；源曲面闭时每条纤维有限。
+\end{proposition}
+\begin{proof}
+	在局部坐标中令 \(w=\partial_su\)。由 \(\partial_tu=J(u)\partial_su\)，\(\mathrm du=0\) 等价于 \(w=0\)。将原方程对 \(s\) 微分，得到
+	\begin{equation}\label{g4:eq:2202:derivative-cr}
+		\partial_sw+J(u)\partial_tw+\mathrm dJ(u)[w]\partial_tu=0.
+	\end{equation}
+	最后一项对 \(w\) 实线性，系数光滑，所以\cref{g4:cor:2202:variable-similarity}给出：\(w\) 或局部恒零，或只有孤立零点。若它局部恒零，\(u\) 在该处为常映射。对其值 \(x\)，在目标坐标中 \(u-x\) 满足
+	\(D_{J(u)}(u-x)=0\)，相似性和连通性又使这一常值延伸到全曲面，与假设矛盾。故所有临界点孤立。
+
+	同一方程应用于 \(u-x\)，说明非恒定曲线的每条纤维离散。临界集与单点纤维又都是闭集；紧源上的闭离散子集有限，得到闭曲面的两个结论。
+\end{proof}
+
+\begin{theorem}[唯一延拓]\label{g4:thm:2202:unique-continuation}
+	设 \(u,v:(\Sigma,j)\to(M,J)\) 是同一个连通黎曼曲面上的伪全纯曲线。若它们在某点的全部阶喷射相同，或相等点在源域内部有聚点，则 \(u=v\)。特别地，在任意非空开集上相等就足以确定整条参数化曲线。
+\end{theorem}
+\begin{proof}
+	在一个相等点附近，将两像放入同一目标坐标球，令 \(f=v-u\)。两方程相减得
+	\[
+		\partial_sf+J(u)\partial_tf+R(z)f=0,
+		\qquad
+		R(z)a=\left(\int_0^1\mathrm dJ(u+\tau f)[a]\,\mathrm d\tau\right)
+										\partial_tv.
+	\]
+	\(R\) 光滑。若 \(f\) 不局部恒零，\cref{g4:cor:2202:variable-similarity}给出一个有限的零阶以及正的下界 \(c|z-z_0|^k\)。这既排除零点聚积，也与全部 Taylor 系数为零时的 \(|f(z)|=o(|z-z_0|^k)\) 矛盾。所以假设在某点迫使两映射局部相等。局部相等点组成非空开集；其任一边界点又是相等点的聚点，因而也属于该开集。连通性完成延拓。
+\end{proof}
+
+这个结论比较同一源坐标中的映射。若问题只给出两条曲线的像有许多交点，还须研究交点处的不同参数分支；这将是下一小节的输入。
+
+\begin{proposition}\label{g4:prop:2202:branch-expansion}
+	设 \(u\) 非恒定，\(u(0)=0\)，并取目标坐标使 \(J(0)=\mathrm i\)。存在唯一整数 \(k\ge1\) 和非零向量 \(a\in\mathbb C^n\)，使
+	\begin{equation}\label{g4:eq:2202:branch-expansion}
+		u(z)=az^k+O(|z|^{k+1}),\qquad
+		\partial_su(z)=ka z^{k-1}+O(|z|^k),\qquad
+		\partial_tu(z)=\mathrm i k a z^{k-1}+O(|z|^k).
+	\end{equation}
+	因而 \(0\) 为临界点当且仅当 \(k\ge2\)，且此时导数的消失阶为 \(k-1\)。极限切平面是复直线 \(\mathbb Ca\)，与所选相容目标坐标无关。
+\end{proposition}
+\begin{proof}
+	对 \(u\) 本身应用变量主部的相似性原理，得到某个有限整数 \(k\) 及 \(c|z|^k\le |u(z)|\le C|z|^k\)。由光滑性和 Taylor 定理，\(u\) 的首个非零齐次 Taylor 项恰有次数 \(k\)，记为 \(P_k(z,\bar z)\)。其低阶导数全为零，故
+	\(u=P_k+O(|z|^{k+1})\)、\(\mathrm du=\mathrm dP_k+O(|z|^k)\)。原方程可写成
+	\[
+		2\partial_{\bar z}u=(\mathrm i-J(u))\partial_tu.
+	\]
+	右侧为 \(O(|z|^{2k-1})\)，因为 \(J(u)-\mathrm i=O(|u|)\)。比较次数 \(k-1\) 的齐次项，得到 \(\partial_{\bar z}P_k=0\)。一变量的齐次全纯向量多项式只能是 \(az^k\)，且 \(a\ne0\)。Taylor 定理同时给出两条导数余项，证明展开。
+
+	在 \(z\ne0\) 处，切平面由 \(\partial_su,\partial_tu\) 张成。除以 \(|z|^{k-1}\) 后，首项张成的平面始终为 \(\mathbb Ca\)，而误差趋零，所以极限存在。相容坐标变换在原点的导数复线性，正好将这条复直线送到新坐标中的极限切平面。
+\end{proof}
+
+\begin{definition}\label{g4:def:2202:branch-order}
+	非恒定伪全纯曲线的临界点也称为\term[fenzhi dian]{分支点}[branch point]。\cref{g4:prop:2202:branch-expansion}中的 \(k-1\) 称为该点的\term[fenzhi jie]{分支阶}[branching order]；\(k\) 记录映射值的首个非零阶。正则点对应 \(k=1\)。
+\end{definition}
+
+\begin{example}\label{g4:exm:2202:cusp-versus-cover}
+	标准复空间中的两条曲线
+	\[
+		u_1(z)=(z^2,0),\qquad u_2(z)=(z^2,z^3)
+	\]
+	在原点都有分支阶一，也有同一极限切线。第一条把一条光滑圆盘重复描画两次。第二条却是单射：在 \(z\ne0\) 时可由第二坐标除以第一坐标恢复 \(z\)，原点又只有原点作为原像。它的像有尖点。可见首项 \(az^k\) 记录切线与临界阶，而像被描画几次还取决于更高阶项。
+\end{example}
 
 \subsection{简单曲线与多重覆盖}
 \label{g4:subsec:2202:04}
-待撰写
+对于一条闭曲线，分支点只有有限个，但这还没有回答像是否被重复描画。例如 \(z\mapsto(z^2,0)\) 的每个非零像点都有两个原像，而尖点参数 \(z\mapsto(z^2,z^3)\) 的每个像点只有一个原像。全局分解要识别相同的局部像分支，并在每个分支中心补回一个参数点。
+
+\ProseParagraphBreak
+这一步需要比\eqref{g4:eq:2202:branch-expansion}更强的局部结构：首项只控制切线，不能区分具有同一切线的两个分支。下面明确采用局部不可约分支及分离结论作为外部输入；随后给出从这一输入到闭曲面分解的证明。
+
+\begin{theorem}[局部分支结构，外部输入]\label{g4:thm:2202:local-branch-input}
+	设 \(J\) 光滑。伪全纯曲线在内部点附近具有以下性质。
+	\begin{enumerate}
+		\item 对任一非恒定曲线芽 \(u:(D,0)\to(M,x)\)，缩小圆盘后有
+		\(u=v\circ\pi\)，其中 \(v:(D',0)\to(M,x)\) 为单射伪全纯曲线，\(\pi:(D,0)\to(D',0)\) 为非恒定全纯映射。\(v\) 可以在原点有临界点。
+		\item 两个这样的单射分支经过同一点时，或有相同的像芽，或在充分小的像邻域内只在该点相交。若像芽相同，则它们相差一个保持中心的双全纯重参数化。
+	\end{enumerate}
+\end{theorem}
+
+上述局部表示及分支结构的证明见\cite[附录B，第B.2--B.3节]{Wendl2020Contact}。其中局部表示适用于任意实偶维目标；分支分离和单射参数化也不要求目标恰为实四维。外部输入承担任意高阶相切分支的分离与局部单射参数化，相似性原理、有限阶首项和下述全局粘合则在本章证明。相同像芽的重参数化在穿孔圆盘上由两个浸入参数的逆确定，是全纯映射；它及其逆在中心连续且有界，故由全纯可去奇点定理延拓为互逆的双全纯映射。
+
+\ProseParagraphBreak
+先补齐全局分解中出现的覆盖语言。若 \(\varphi:\Sigma\to\Sigma'\) 是闭连通黎曼曲面间的非恒定全纯映射，其局部模型为
+	\begin{equation}\label{g4:eq:2202:holomorphic-branch-model}
+		w\circ\varphi=z^e,\qquad e\ge1.
+	\end{equation}
+	事实上，在任意局部坐标中将首个非零项提出，写为 \(z^e a(z)\)、\(a(0)\ne0\)，再在小盘上选择 \(a\) 的全纯 \(e\) 次根，便得到这个坐标。临界点对应 \(e>1\)，由导数的零点孤立性及紧性知它们有限。映射开且像紧，因此满射；每条纤维又有限。去掉有限个临界值及其\emph{全部原像}以后，所得映射是局部双全纯的固有映射，故为有限覆盖：在一个目标点的有限条纤维附近取逆坐标，固有性排除来自这些邻域之外的新原像，便得到覆盖邻域。目标删去有限集仍连通，所以覆盖层数是一个固定正整数 \(d\)。
+
+\ProseParagraphBreak
+把一个小圆盘中的正则值趋向中心，用\eqref{g4:eq:2202:holomorphic-branch-model}逐支计数，可得每条纤维上局部重数之和均为 \(d\)。称 \(d\) 为覆盖次数，也等于复定向下的映射度。特别地，\(d=1\) 时所有局部重数均为一，\(\varphi\) 是双全纯映射；\(d>1\) 时称它为有限\term[fenzhi fugai]{分支覆盖}[branched covering]，即使临界集为空也使用这一统称。
+
+\begin{definition}\label{g4:def:2202:simple-curve}
+	设 \(u:(\Sigma,j)\to(M,J)\) 为闭连通源上的非恒定伪全纯曲线。若不存在分解
+	\[
+		u=v\circ\varphi,
+	\]
+	其中 \(\varphi\) 是到另一闭连通黎曼曲面的次数大于一的全纯分支覆盖，\(v\) 是伪全纯曲线，则称 \(u\) 为\term[jiandan quxian]{简单曲线}[simple curve]。有这种分解时称为\term[duochong fugai quxian]{多重覆盖曲线}[multiply covered curve]。
+
+	若 \(\mathrm du(z)\ne0\) 且 \(u^{-1}(u(z))=\{z\}\)，则称 \(z\) 为 \(u\) 的\term[danshe dian]{单射点}[injective point]。至少具有一个单射点的曲线称为\term[mouchu danshe quxian]{某处单射曲线}[somewhere injective curve]，其单射点集记作 \(\operatorname{Inj}(u)\)。\symidx{\(\operatorname{Inj}(u)\)：伪全纯曲线的单射点集}
+\end{definition}
+
+\begin{theorem}[闭曲面的简单分解]\label{g4:thm:2202:simple-factorization}
+	设 \(\Sigma\) 为闭连通黎曼曲面，\(J\) 光滑，\(u:\Sigma\to M\) 为非恒定伪全纯曲线。存在闭连通黎曼曲面 \(\Sigma'\)、全纯分支覆盖 \(\varphi:\Sigma\to\Sigma'\) 及简单伪全纯曲线 \(v:\Sigma'\to M\)，使
+	\begin{equation}\label{g4:eq:2202:simple-factorization}
+		u=v\circ\varphi.
+	\end{equation}
+	可取 \(v\) 在删去有限多个临界点及相交分支的原像后为嵌入。\(v\) 与 \(\varphi\) 在 \(\Sigma'\) 的双全纯重参数化之外唯一。
+\end{theorem}
+\begin{proof}
+	记紧像为 \(C=u(\Sigma)\)。首先把有限个局部像分支组织起来。固定 \(x\in C\)，由\cref{g4:prop:2202:critical-zeros}，纤维 \(u^{-1}(x)\) 有限。在各原像处取不交小圆盘，并用\cref{g4:thm:2202:local-branch-input}将其像写成单射分支的像；相同像芽只保留一次。局部分离结论允许再缩小邻域，使不同分支在 \(x\) 以外互不相交。各单射分支在穿孔盘上为浸入，故为局部嵌入。
+
+	这些分支也包括 \(C\) 在 \(x\) 附近的全部点。确实，各原像小盘之外的集合紧，其像不含 \(x\)；取足够小的目标邻域就能避开这个紧像。必要时再缩小盘，单射分支的外侧紧环带也可这样排除。因此存在 \(x\) 的目标邻域，使其中的 \(C\setminus\{x\}\) 由有限个互不相交的光滑嵌入穿孔圆盘组成。
+
+	令 \(B\subset C\) 包括 \(u\) 的临界值，以及 \(C\) 不是单一光滑嵌入曲面芽的点。上述局部描述表明：每个 \(x\in C\) 都有邻域，其中除 \(x\) 外无后一类点；前一类点已由临界点有限性而有限。以有限个这样的邻域覆盖紧集 \(C\)，便知 \(B\) 有限。置
+	\[
+		C^\circ=C\setminus B,\qquad
+		\Sigma^\circ=\Sigma\setminus u^{-1}(B).
+	\]
+	集合 \(u^{-1}(B)\) 有限。\(C^\circ\) 是嵌入 \(M\) 的光滑曲面，其切平面由 \(J\) 保持。它的复结构也可直接由 \(u|_{\Sigma^\circ}\) 的局部逆传递：两个逆图间的导数与 \(j\) 交换，故过渡映射全纯。于是 \(u:\Sigma^\circ\to C^\circ\) 为局部双全纯映射。
+
+	现在在 \(B\) 上逐支补点。对每个 \(x\in B\) 的每个不同像芽，加入一个新点，并以其单射参数化 \(v_{x,a}:D\to M\) 作为圆盘图：穿孔盘通过 \(v_{x,a}\) 与 \(C^\circ\) 中相应分支粘合，原点对应所加的点。相同像芽的不同单射参数化相差双全纯变换，所以这个图册定义了黎曼曲面 \(\Sigma'\)。不同像点可以用 \(M\) 中的不交邻域分开；同一个 \(x\) 上的不同新增点，可以用互不相交的穿孔分支及各自中心分开。故所得空间 Hausdorff，且因只有有限个新增圆盘而第二可数。图册中的各点都有圆盘邻域，因而没有边界。
+
+	在 \(C^\circ\) 上令 \(v\) 为包含映射，在所加圆盘上令 \(v=v_{x,a}\)。这些表达在交叠处一致，定义光滑伪全纯映射 \(v:\Sigma'\to M\)。同时，将 \(u\) 的每个原像点送到它对应的像分支中心，便把 \(u|_{\Sigma^\circ}\) 提升为映射 \(\varphi:\Sigma\to\Sigma'\)。局部分解 \(u=v_{x,a}\circ\pi\) 表明，\(\varphi\) 在这些点附近正是全纯的 \(\pi\)，所以它在全域连续且全纯。它满射：\(C^\circ\) 中各点和每个被添加的分支中心都有原像。因此 \(\Sigma'\) 是紧连通曲面。\(\varphi\) 非恒定，上一段的一变量论证使它成为有限全纯分支覆盖，且按构造有 \(u=v\circ\varphi\)。
+
+	在有限集之外，\(v\) 就是 \(C^\circ\) 的包含，故在那里既是浸入又没有其他原像，特别地有单射点。若 \(v=w\circ\psi\) 且 \(\deg\psi>1\)，则在 \(v\) 的任一单射点 \(z\)，\(\mathrm dv(z)\ne0\) 迫使 \(\psi\) 的局部重数为一。\(\psi^{-1}(\psi(z))\) 的总重数等于 \(\deg\psi>1\)，故该纤维还有另一个点，它也映到 \(v(z)\)，矛盾。这证明 \(v\) 简单。
+
+	最后证明唯一性。先比较两条像同为 \(C\)、各自在有限集外嵌入的参数曲线 \(v:\Sigma'\to M\) 与 \(\widetilde v:\widetilde\Sigma\to M\)。删去两者全部例外像点，包含映射的逆给出稠密开集上的双全纯对应
+	\(F=\widetilde v^{-1}\circ v\)。在任一删去的像点，每个不可约分支在两边各恰对应一个参数点；若一边有两个点对应同一分支，则附近正则值已有两个原像，违背有限集外嵌入。相同像芽的单射参数化由局部结构定理双全纯相容，故 \(F\) 及其逆跨过所有删去点延拓。于是 \(F\) 为双全纯映射，并满足 \(v=\widetilde v\circ F\)。
+
+	若另一分解只假定 \(\widetilde v\) 简单，先对 \(\widetilde v\) 应用已经完成的构造。其得到的覆盖次数必须为一，否则违背简单性；故它本身也在有限集外嵌入，适用刚才的比较。在稠密正则部分有 \(\widetilde\varphi=F\circ\varphi\)，连续性使等式扩展到全域。这也说明 \(F\) 唯一。
+\end{proof}
+
+\begin{corollary}\label{g4:cor:2202:somewhere-injective}
+	对闭连通源上的非恒定伪全纯曲线，以下条件等价：
+	\begin{enumerate}
+		\item 曲线简单；
+		\item 曲线某处单射；
+		\item 单射点集开且稠密，并且其补集有限。
+	\end{enumerate}
+\end{corollary}
+\begin{proof}
+	若曲线简单，\cref{g4:thm:2202:simple-factorization}中的覆盖只能具有次数一，故其在有限集外嵌入，补集有限。单射点集为开集也可直接看出：在单射点附近取一个嵌入盘；其较小闭盘之外的紧集的像避开该点的像，缩小目标邻域即排除来自盘外的原像。这样附近各点仍为单射点。曲面删去有限集稠密，所以第一项蕴含第三项，第三项蕴含第二项显然。
+
+	若已有一个单射点，任何次数大于一的分解都会在该点的覆盖纤维中产生另一个原像，具体论证与上一定理的简单性证明相同。因此第二项蕴含第一项。
+\end{proof}
+
+\begin{example}\label{g4:exm:2202:closed-cusp}
+	尖点的例子可以放到闭曲面上。映射
+	\[
+		v:\mathbb{CP}^1\longrightarrow\mathbb{CP}^2,
+		\qquad [s:t]\longmapsto[s^2t:s^3:t^3]
+	\]
+	由三个同次且无共同零点的多项式给出，故全纯。在 \(t\ne0\) 的仿射图中，它就是 \(z\mapsto(z^2,z^3)\)；在无穷远处令 \(r=t/s\)，目标取第二齐次坐标非零的图，得到 \(r\mapsto(r,r^3)\)。因此它单射，只有 \(z=0\) 一个临界点，并且简单。像的尖点与参数的多重覆盖由此得到一个全局区别。再复合 \([s:t]\mapsto[s^d:t^d]\)，\(d\ge2\)，就得到同一像的 \(d\) 重覆盖。
+\end{example}
+
+分解也保留后续所需的积分次数。对任意闭二形式 \(\omega\)，在有限分支值之外按覆盖分片积分，有限点集对积分无贡献，故
+\begin{equation}\label{g4:eq:2202:cover-area}
+	\int_\Sigma u^*\omega
+	=\deg(\varphi)\int_{\Sigma'}v^*\omega.
+\end{equation}
+相容情形的能量由上一节的能量--面积恒等式按同一倍数增长。下一节将用 Sobolev 图册研究给定映射附近的方程；本节保证其弱零点都是光滑曲线，并提供区分简单解与重复覆盖解的几何条件。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

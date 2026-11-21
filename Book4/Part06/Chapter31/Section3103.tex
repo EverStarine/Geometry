@@ -1,40 +1,497 @@
 % !TeX root = ../../Book4.tex
-% 纲要标题：### 31.3 闭性所需的估计链
+% 纲要标题：### 31.3 连续方法的先验估计
 % 纲要位置：几何学计划纲要.md，第 4783 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
-% * C⁰ 控制及其额外输入
-% * 二阶迹估计的主要微分不等式
+% * C⁰ 估计
+% * 度量迹的二阶估计
 % * 高阶正则性与自举
 % * 非塌缩和退化边界
-% * 各估计的证明或外引位置逐项列明
+% * 连续方法中的估计汇总
 % 
 % 纲要内容结束
 
-\section{闭性所需的估计链}
+\section{连续方法的先验估计}
 \label{g4:sec:3103}
 
-待撰写
+若一列参数 \(t_\nu\) 趋于 \(t_\infty\)，相应解能否收敛，取决于势和度量会不会失去控制。行列式方程只规定度量特征值的乘积：某个特征值趋于零时，另一个可以趋于无穷而保持这个乘积不变。因此，闭性需要先控制势的振幅，再控制度量的迹，最后取得导数的一致连续性。每一步所得常数都必须只依赖已知数据，才能用于一整列解。
 
-\subsection{\texorpdfstring{\(C^0\) 控制及其额外输入}{C⁰ 控制及其额外输入}}
+\ProseParagraphBreak
+
+本节固定紧连通、无边界的 Kähler 流形 \((X^n,\omega)\)，其中 \(n\geq1\)。研究实光滑解
+\[
+	\omega_\varphi=\omega+\frac{\mathrm i}{2}\partial\bar\partial\varphi>0,
+	\qquad \omega_\varphi^n=\mathrm e^F\omega^n.
+\]
+记 \(L_\omega u=h^{j\bar k}u_{j\bar k}\)，\(L_\varphi u=h_\varphi^{j\bar k}u_{j\bar k}\)，沿用上一节的符号约定
+\[
+	L_\omega=-\tfrac14\Delta_g,\qquad
+	\mathrm dV_\omega=\frac{\omega^n}{n!},\qquad
+	v_\omega=\int_X\mathrm dV_\omega.
+\]
+以下未注明度量的函数范数均相对于固定背景 \(\omega\)。先取 \(\sup_X\varphi=0\) 作零阶估计，随后恢复上一节的零均值规范。
+
+\subsection{\texorpdfstring{\(C^0\) 估计}{C⁰ 估计}}
 \label{g4:subsec:3103:01}
-待撰写
+在 \(\varphi\) 的最大点，复 Hessian 非正，故方程给出该点的 \(\mathrm e^F\leq1\)；在最小点则给出相反不等式。这两项都没有控制最大值与最小值之差。所需的整体信息来自固定背景上的 Green 核与 Sobolev 不等式：前者控制势的积分，后者把积分控制逐步提高到上确界控制。
 
-\subsection{二阶迹估计的主要微分不等式}
+\begin{lemma}\label{g4:lem:3103:green-l1}
+	设 \((X^n,\omega)\) 为固定紧连通、无边界的 Kähler 流形，\(\varphi\) 为实光滑函数，满足
+	\(\omega+(\mathrm i/2)\partial\bar\partial\varphi>0\) 及 \(\sup_X\varphi=0\)。
+	则存在只依赖 \((X,\omega)\) 的常数 \(C_1\)，使
+	\[
+		\int_X|\varphi|\,\mathrm dV_\omega\leq C_1.
+	\]
+\end{lemma}
+\begin{proof}
+	先说明所需 Green 核的下界从何而来。第三卷定理16.1.6、命题16.1.8与16.1.9的热核、正性与质量保持以及长时间估计，给出 \(\Delta_g=\mathrm d^*\mathrm d\) 的热核 \(H(s,x,y)\)，满足
+	\[
+		H(s,x,y)\geq0,\qquad
+		\int_XH(s,x,y)\,\mathrm dV_\omega(y)=1,
+	\]
+	并且 \(H(s,x,y)-v_\omega^{-1}\) 在 \(s\geq1\) 时一致指数衰减。这里连通性保证零特征空间恰由常数组成。具体地，把热半群拆成
+	\(T_s=T_{1/2}T_{s-1}T_{1/2}\)，两端的光滑核在固定紧流形上有一致的 \(L^2\) 界；中间半群在常数的正交补上按正谱隙指数衰减，再用 Cauchy--Schwarz 不等式便得到这个核的衰减。
+
+	因此可以令
+	\[
+		G(x,y)=\int_0^\infty
+		\bigl(H(s,x,y)-v_\omega^{-1}\bigr)\,\mathrm ds.
+	\]
+	对每个固定的 \(x\)，这个积分给出 \(y\) 的可积函数。事实上，在 \(0<s<1\) 上，核差的 \(L^1\) 范数至多为 \(2\)；在 \(s\geq1\) 上使用刚才的指数衰减。由同样的估计可以交换积分，得到
+	\(\int_XG(x,y)\,\mathrm dV_\omega(y)=0\)。热核非负又给出
+	\[
+		G(x,y)\geq-C_G
+	\]
+	几乎处处成立，其中 \(C_G\) 只依赖固定背景：小时间部分的下界为 \(-v_\omega^{-1}\)，大时间部分有一致绝对值界。
+
+	对实光滑函数 \(u\)，由
+	\(T_s\Delta_gu=-\partial_s(T_su)\)，先在 \(\varepsilon\leq s\leq R\) 上积分，再令 \(\varepsilon\downarrow0\)、\(R\to\infty\)，得到
+	\[
+		u(x)-\bar u
+		=\int_XG(x,y)\Delta_gu(y)\,\mathrm dV_\omega(y),
+		\qquad
+		\bar u=\frac1{v_\omega}\int_Xu\,\mathrm dV_\omega.
+	\]
+	上述可积界和光滑 \(u\) 的有界 Laplace 值保证这些积分与极限合法。
+
+	正定性给出
+	\[
+		L_\omega\varphi
+		=\operatorname{tr}_\omega\omega_\varphi-n>-n,
+		\qquad \Delta_g\varphi<4n.
+	\]
+	在 \(\varphi\) 的最大点 \(x_0\)，利用 \(\int_X\Delta_g\varphi\,\mathrm dV_\omega=0\)，可把表示式写成
+	\[
+		-\bar\varphi
+		=\int_X\bigl(G(x_0,y)+C_G\bigr)
+		\Delta_g\varphi(y)\,\mathrm dV_\omega(y)
+		\leq4nC_Gv_\omega.
+	\]
+	因 \(\varphi\leq0\)，左侧乘 \(v_\omega\) 就是 \(\|\varphi\|_{L^1}\)。整个论证只使用固定背景与 \(\omega_\varphi>0\)，没有使用未知度量的迹估计。
+\end{proof}
+
+为了从 \(L^1\) 走到 \(L^\infty\)，将两个体积形式之差分解成一个二阶微分乘以正形式。这个分解使分部积分得到的梯度项有确定符号。
+
+\begin{proposition}\label{g4:prop:3103:c0}
+	设 \((X^n,\omega)\) 为固定紧连通、无边界的 Kähler 流形，实光滑函数 \(F,\varphi\) 满足
+	\(\omega_\varphi>0\)、\(\omega_\varphi^n=\mathrm e^F\omega^n\)。
+	则存在只依赖 \((X,\omega)\) 及 \(\sup_XF\) 的常数 \(C_0\)，使
+	\[
+		\operatorname{osc}_X\varphi
+		=\sup_X\varphi-\inf_X\varphi\leq C_0.
+	\]
+	特别地，若 \(\int_X\varphi\,\omega^n=0\)，则 \(\|\varphi\|_{C^0}\leq C_0\)。
+\end{proposition}
+\begin{proof}
+	先减去常数使 \(\sup_X\varphi=0\)，并置 \(u=1-\varphi\geq1\)。记
+	\[
+		\Omega_\varphi
+		=\sum_{j=0}^{n-1}\omega_\varphi^j\wedge\omega^{n-1-j}.
+	\]
+	这些形式闭，且每一项均为正的 \((n-1,n-1)\) 形式；特别地，\(\Omega_\varphi\) 包含 \(\omega^{n-1}\) 这一项。体积方程因而给出
+	\[
+		(\mathrm e^F-1)\omega^n
+		=-\frac{\mathrm i}{2}\partial\bar\partial u\wedge\Omega_\varphi.
+	\]
+	取实数 \(p\geq2\)，乘以 \(u^{p-1}\) 后分部积分，得到
+	\begin{equation}\label{g4:eq:3103:energy}
+		\begin{aligned}
+			\int_Xu^{p-1}(\mathrm e^F-1)\omega^n
+			&=(p-1)\int_Xu^{p-2}
+			\frac{\mathrm i}{2}\partial u\wedge\bar\partial u
+			\wedge\Omega_\varphi\\
+			&\geq(p-1)\int_Xu^{p-2}
+			\frac{\mathrm i}{2}\partial u\wedge\bar\partial u
+			\wedge\omega^{n-1}.
+		\end{aligned}
+	\end{equation}
+	在 \(\omega=(\mathrm i/2)\sum_j\mathrm dz^j\wedge\mathrm d\bar z^j\) 的坐标点，
+	\[
+		\frac{\mathrm i}{2}\partial v\wedge\bar\partial v\wedge\omega^{n-1}
+		=\frac{|\nabla v|_g^2}{4n}\,\omega^n.
+	\]
+	这个等式中的 \(4\) 与 \(L_\omega=-\Delta_g/4\) 一致。将它用于 \(v=u^{p/2}\)，并以
+	\(M=1+\mathrm e^{\sup_XF}\) 控制式\eqref{g4:eq:3103:energy}的左侧，得到
+	\begin{equation}\label{g4:eq:3103:power-energy}
+		\int_X|\nabla u^{p/2}|_g^2\,\mathrm dV_\omega
+		\leq \frac{np^2M}{p-1}\int_Xu^{p-1}\,\mathrm dV_\omega
+		\leq C p\int_Xu^p\,\mathrm dV_\omega.
+	\end{equation}
+	最后一步使用 \(u\geq1\) 和 \(p\geq2\)。
+
+	第三卷定理11.3.9的紧流形 Sobolev 嵌入用于实维数 \(2n\)，给出某个固定 \(\beta>1\) 及常数 \(C_S\)，使
+	\[
+		\|v\|_{L^{2\beta}}^2
+		\leq C_S\bigl(\|\nabla v\|_{L^2}^2+\|v\|_{L^2}^2\bigr).
+	\]
+	当 \(n\geq2\) 时可取 \(\beta=n/(n-1)\)；当 \(n=1\) 时使用该节的临界嵌入，固定取 \(\beta=2\)。所以两种维数都由式\eqref{g4:eq:3103:power-energy}得到
+	\[
+		\|u\|_{L^{p\beta}}\leq(Cp)^{1/p}\|u\|_{L^p},
+		\qquad p\geq2.
+	\]
+	依次令 \(p_j=2\beta^j\)，便有
+	\[
+		\|u\|_{L^{p_{N+1}}}
+		\leq\prod_{j=0}^N(Cp_j)^{1/p_j}\,\|u\|_{L^2}.
+	\]
+	因为 \(\sum_jp_j^{-1}<\infty\) 且
+	\(\sum_j(\log p_j)/p_j<\infty\)，右侧的乘积有与 \(N\) 无关的上界。令 \(N\to\infty\)，得到
+	\[
+		\|u\|_\infty\leq C_*\|u\|_{L^2}.
+	\]
+	再由
+	\(\|u\|_{L^2}^2\leq\|u\|_\infty\|u\|_{L^1}\)，约去一个 \(\|u\|_\infty^{1/2}\)，得到
+	\[
+		\|u\|_\infty\leq C_*^2\|u\|_{L^1}.
+	\]
+	\Cref{g4:lem:3103:green-l1}控制右侧，故 \(-\inf_X\varphi\) 一致有界。
+	上述逐次提高积分指数的方法称为\term[moserdiedai]{Moser 迭代}[Moser iteration]。
+	最后，势加常数不改变振幅；零均值规范使 \(\inf_X\varphi\leq0\leq\sup_X\varphi\)，所以它的上确界范数也由同一振幅控制。
+\end{proof}
+
+\subsection{度量迹的二阶估计}
 \label{g4:subsec:3103:02}
-待撰写
+现在可以让最大值原理同时看到势和度量。记正特征值为
+\(\lambda_1,\ldots,\lambda_n\)，即在背景正交坐标下 \(h_\varphi\) 的特征值，并设
+\[
+	S=\operatorname{tr}_\omega\omega_\varphi=\sum_j\lambda_j,
+	\qquad
+	\Theta=\operatorname{tr}_{\omega_\varphi}\omega=\sum_j\lambda_j^{-1}.
+\]
+方程给出 \(\prod_j\lambda_j=\mathrm e^F\)。要控制 \(S\)，先求 \(L_\varphi\log S\) 的下界；对数产生的负梯度项恰好能由行列式二次求导产生的正项吸收。
+
+\begin{lemma}\label{g4:lem:3103:trace-differential}
+	设 \((X^n,\omega)\) 为固定紧 Kähler 流形，实光滑函数 \(\varphi,F\) 满足
+	\(\omega_\varphi>0\)、\(\omega_\varphi^n=\mathrm e^F\omega^n\)。
+	则存在只依赖背景曲率的常数 \(B\geq0\)，使
+	\begin{equation}\label{g4:eq:3103:trace-differential}
+		L_\varphi\log S
+		\geq\frac{L_\omega F}{S}-B\Theta.
+	\end{equation}
+\end{lemma}
+\begin{proof}
+	固定一点。由\cref{g4:prop:1703:normal-coordinates}取全纯坐标，再作酉变换，使该点
+	\[
+		h_{i\bar j}=\delta_{ij},\qquad
+		\partial h=0,\qquad
+		h'_{i\bar j}=(h_\varphi)_{i\bar j}=\lambda_i\delta_{ij}.
+	\]
+	以下等式都在该点计算。背景曲率记为
+	\(R_{i\bar i k\bar k}=-\partial_i\partial_{\bar i}h_{k\bar k}\)。
+	求逆矩阵的二阶导数给出
+	\[
+		L_\varphi S
+		=\sum_{i,k}\frac{\lambda_k}{\lambda_i}R_{i\bar i k\bar k}
+		+\sum_{i,k}\frac1{\lambda_i}
+		\partial_i\partial_{\bar i}h'_{k\bar k}.
+	\]
+	Kähler 条件使 \(h'\) 局部为势的复 Hessian，故
+	\(\partial_i\partial_{\bar i}h'_{k\bar k}
+	=\partial_k\partial_{\bar k}h'_{i\bar i}\)。
+	另一方面，对
+	\(\log\det h'=F+\log\det h\) 求两次导数，得到
+	\[
+		\sum_i\frac1{\lambda_i}\partial_k\partial_{\bar k}h'_{i\bar i}
+		=F_{k\bar k}+(\log\det h)_{k\bar k}
+		+\sum_{i,j}\frac{|\partial_kh'_{i\bar j}|^2}{\lambda_i\lambda_j}.
+	\]
+	在正规坐标中
+	\((\log\det h)_{k\bar k}=-\sum_iR_{k\bar k i\bar i}\)。
+	令
+	\[
+		P=\sum_{i,j,k}
+		\frac{|\partial_kh'_{i\bar j}|^2}{\lambda_i\lambda_j}\geq0,
+	\]
+	便有
+	\begin{equation}\label{g4:eq:3103:trace-identity}
+		L_\varphi S
+		=L_\omega F+P+
+		\sum_{i,k}R_{i\bar i k\bar k}
+		\left(\frac{\lambda_k}{\lambda_i}-1\right).
+	\end{equation}
+
+	由 Kähler 曲率对称性，把末项中的 \(i,k\) 配对，可将它写成
+	\[
+		\sum_{i<k}R_{i\bar i k\bar k}
+		\left(\frac{\lambda_k}{\lambda_i}
+		+\frac{\lambda_i}{\lambda_k}-2\right).
+	\]
+	括号非负。取 \(B\geq0\)，使背景所有正交复基中的
+	\(R_{i\bar i k\bar k}\geq-B\)，于是这个和不小于
+	\[
+		-B(S\Theta-n^2)\geq-BS\Theta.
+	\]
+	这样的 \(B\) 存在，因为背景固定而 \(X\) 紧。
+
+	还需处理对数的梯度项。由加权 Cauchy--Schwarz 不等式，
+	\[
+		|\partial_kS|^2
+		=\left|\sum_i\partial_kh'_{i\bar i}\right|^2
+		\leq S\sum_i\frac{|\partial_kh'_{i\bar i}|^2}{\lambda_i}.
+	\]
+	利用 \(\partial_kh'_{i\bar i}=\partial_ih'_{k\bar i}\)，乘以 \(\lambda_k^{-1}\) 后求和，右侧出现的项均包含在 \(SP\) 中。因此
+	\[
+		|\partial S|_{h'}^2
+		=\sum_k\frac{|\partial_kS|^2}{\lambda_k}\leq SP.
+	\]
+	将此式和式\eqref{g4:eq:3103:trace-identity}代入
+	\[
+		L_\varphi\log S
+		=\frac{L_\varphi S}{S}
+		-\frac{|\partial S|_{h'}^2}{S^2}
+	\]
+	即得所需下界。
+\end{proof}
+
+\begin{proposition}\label{g4:prop:3103:metric-bound}
+	设 \((X^n,\omega)\) 为固定紧连通、无边界的 Kähler 流形，实光滑解满足
+	\(\omega_\varphi>0\)、\(\omega_\varphi^n=\mathrm e^F\omega^n\)。
+	若
+	\[
+		\|F\|_{C^0}\leq K_0,\qquad L_\omega F\geq-K_2,
+	\]
+	则存在 \(C\geq1\)，只依赖 \((X,\omega),K_0,K_2\)，使
+	\begin{equation}\label{g4:eq:3103:metric-equivalence}
+		C^{-1}\omega\leq\omega_\varphi\leq C\omega.
+	\end{equation}
+\end{proposition}
+\begin{proof}
+	算术--几何平均不等式给出 \(S\geq n\mathrm e^{F/n}\)，故
+	\((L_\omega F)/S\geq-C'\)，其中 \(C'\) 只依赖 \(n,K_0,K_2\)。
+	取 \(A=B+1\)，令
+	\[
+		Q=\log S-A\varphi.
+	\]
+	因为 \(L_\varphi\varphi=n-\Theta\)，\cref{g4:lem:3103:trace-differential}给出
+	\[
+		L_\varphi Q\geq\Theta-An-C'.
+	\]
+	在 \(Q\) 的最大点 \(x_0\)，左侧非正，从而
+	\(\Theta(x_0)\leq An+C'\)。行列式方程于是给出
+	\[
+		\lambda_j(x_0)
+		=\mathrm e^{F(x_0)}\prod_{k\ne j}\lambda_k(x_0)^{-1}
+		\leq \mathrm e^{K_0}\Theta(x_0)^{n-1},
+	\]
+	所以 \(S(x_0)\leq C''\)。再由 \(Q(x)\leq Q(x_0)\)，得到
+	\[
+		S(x)\leq C''\exp\bigl(A(\varphi(x)-\varphi(x_0))\bigr)
+		\leq C''\mathrm e^{A\operatorname{osc}_X\varphi}.
+	\]
+	\Cref{g4:prop:3103:c0}控制最后的振幅，故所有 \(\lambda_j\) 有一致上界 \(C_+\)。
+	随后利用 \(\prod_j\lambda_j=\mathrm e^F\geq\mathrm e^{-K_0}\)，有
+	\[
+		\lambda_j\geq\frac{\mathrm e^{-K_0}}{C_+^{n-1}}.
+	\]
+	这就是双边度量控制。证明先使用固定背景的 \(L^1\) 与 Sobolev 估计取得 \(C^0\) 界，再取得迹界；其中没有使用待估度量的 Sobolev 常数。
+\end{proof}
 
 \subsection{高阶正则性与自举}
 \label{g4:subsec:3103:03}
-待撰写
+度量的双边界使线性化算子一致椭圆，但尚未给出其系数的 Hölder 连续模。这里所控制的是复 Hessian；它也不等同于全部实二阶导数。因此，进入 Schauder 自举之前，需要一个直接以复 Hessian 的迹为假设的非线性正则性结果。
+
+\ProseParagraphBreak
+
+\term[evanskrylovneiguji]{Evans--Krylov 内估计}[Evans--Krylov interior estimate]\footnote{埃文斯（Lawrence Craig Evans，1949年生），美国数学家，研究非线性偏微分方程、变分问题与最优控制。克雷洛夫（\OriginalName{Николай Владимирович Крылов}，Nicolai Vladimirovich Krylov，1941年生），俄罗斯数学家，研究随机控制与非线性偏微分方程。二人分别建立了完全非线性一致椭圆方程的二阶 Hölder 正则性结果。}
+利用一致椭圆性和算子的凹性取得二阶导数的 Hölder 控制。本节采用的复 Monge--Ampère 版本如下；其准确依据是\cite[定理1.1，第939页]{Wang2012ComplexMongeAmpere}。
+
+\begin{theorem}[复 Monge--Ampère 内部正则性]\label{g4:thm:3103:complex-holder}
+	设 \(B_1\subset\mathbb C^n\) 为单位球，\(0<\alpha<1\)。
+	设实函数 \(u\in C^2(B_1)\) 多重次调和，并满足
+	\[
+		\det(u_{j\bar k})=f,\qquad
+		f^{1/n}\in C^\alpha(B_1),\qquad
+		f^{1/n}\geq\lambda>0.
+	\]
+	若 Euclid 实 Laplace 算子满足
+	\[
+		\Delta_{\mathrm{Eucl}}u
+		=4\sum_ju_{j\bar j}\leq\Lambda,
+	\]
+	则存在 \(\beta\in(0,\alpha)\)，只依赖 \(n,\alpha,\lambda,\Lambda\)，使
+	\[
+		\|u\|_{C^{2,\beta}(B_{1/2})}\leq C.
+	\]
+	这里 \(C\) 只依赖
+	\(n,\alpha,\lambda,\Lambda,\|f\|_{C^\alpha(B_1)}\) 与
+	\(\|u\|_{L^\infty(B_1)}\)。
+\end{theorem}
+
+该定理作为本节的非线性正则性输入使用。其证明将复行列式方程扩张成全部实对称矩阵上的一致椭圆凹方程，再应用实变量的 Hölder 内估计；扩张的准确陈述与证明见同文定理1.3及第3节，第940、943--945页。这一步使定理的常数依赖于复迹上界，而不要求预先控制整个实 Hessian。
+
+\begin{proposition}\label{g4:prop:3103:higher}
+	设 \((X^n,\omega)\) 为固定紧连通、无边界的 Kähler 流形。对实光滑 \(F\) 及满足
+	\[
+		\omega_\varphi>0,\qquad
+		\omega_\varphi^n=\mathrm e^F\omega^n,\qquad
+		\int_X\varphi\,\omega^n=0
+	\]
+	的实光滑解，若 \(F\) 的各阶导数有给定上界，则 \(\varphi\) 的各阶导数也有只依赖这些数据和背景的上界。更具体地，固定 \(\|F\|_{C^2}\) 的上界后，可以选取统一的 \(0<\beta<1\)；对每个整数 \(m\geq0\)，有
+	\[
+		\|\varphi\|_{C^{m+2,\beta}}\leq C_m,
+	\]
+	其中 \(C_m\) 可取为只依赖 \((X,\omega),m\) 与 \(\|F\|_{C^{m+2}}\) 的常数。
+\end{proposition}
+\begin{proof}
+	取有限个全纯坐标球，并给每个球保留一个稍大的同类邻域。由\cref{g4:prop:1701:local-potential}，在各大球上选取固定实光滑势 \(\psi\)，使
+	\(\omega=(\mathrm i/2)\partial\bar\partial\psi\)。
+	令 \(u=\psi+\varphi\)，则
+	\[
+		u_{j\bar k}=h_{\varphi,j\bar k},\qquad
+		\det(u_{j\bar k})=f=\mathrm e^F\det h.
+	\]
+	\Cref{g4:prop:3103:c0,g4:prop:3103:metric-bound}给出 \(u\) 的上确界范数、\(\Delta_{\mathrm{Eucl}}u\) 的上界及 \(f\) 的正下界。固定坐标球上的背景系数有界；例如取 \(\alpha=1/2\)，\(F\) 的 \(C^2\) 界也控制 \(f^{1/n}\) 与 \(f\) 的 \(C^\alpha\) 范数。
+	对坐标球作固定缩放后，\cref{g4:thm:3103:complex-holder}因此给出各较小球上的统一 \(C^{2,\beta}\) 界。有限覆盖把它合成全局的 \(C^{2,\beta}\) 界。
+
+	接下来才使用线性 Schauder 估计。记
+	\(a^{j\bar k}=h_\varphi^{j\bar k}\) 及 \(G=F+\log\det h\)。
+	对任意实坐标 \(x^a\)，微分 \(\log\det(u_{j\bar k})=G\)，得到
+	\begin{equation}\label{g4:eq:3103:differentiated}
+		a^{j\bar k}\partial_j\partial_{\bar k}(\partial_a u)
+		=\partial_aG.
+	\end{equation}
+	双边度量界给出一致椭圆性，刚得到的 \(C^{2,\beta}\) 界使 \(a^{j\bar k}\) 有统一的 \(C^\beta\) 范数。将复算子写成实坐标算子后，其主系数仍为一致正定的实对称矩阵，因而第三卷定理12.5.5的内部 Schauder 估计适用。它把式\eqref{g4:eq:3103:differentiated}的解 \(\partial_a u\) 控制在更小球的 \(C^{2,\beta}\) 中，得到 \(u\) 的 \(C^{3,\beta}\) 界。
+
+	反复求导时，把最高阶未知项保留为
+	\(a^{j\bar k}\partial_j\partial_{\bar k}(D^ru)\)；其余项都是已控制的较低阶导数、逆矩阵系数及 \(D^rG\) 的有限乘积。第三卷推论12.5.6的高阶 Schauder 自举于是逐阶给出所需界。每个固定阶数只需有限次缩小坐标球，最初预留的邻域及有限覆盖保证全局常数仍只依赖所列数据。
+\end{proof}
+
+沿式\eqref{g4:eq:3102:continuity-path}的路径，
+\(F_t=tF+c_t\) 的各阶空间导数在 \(0\leq t\leq1\) 上一致有界；常数 \(c_t\) 也有界，因为
+\(\mathrm e^{-\|F\|_\infty}V\leq\int_X\mathrm e^{tF}\omega^n
+\leq\mathrm e^{\|F\|_\infty}V\)。
+因此上述估计都是关于参数的一致估计。
+
+\begin{corollary}\label{g4:cor:3103:closedness}
+	对式\eqref{g4:eq:3102:continuity-path}，存在光滑正定零均值解的参数集合在 \([0,1]\) 中闭。
+\end{corollary}
+\begin{proof}
+	设可解参数 \(t_\nu\to t_\infty\)，对应规范化解为 \(\varphi_\nu\)。
+	\Cref{g4:prop:3103:higher}给出所有阶数的一致界。
+	在有限坐标覆盖上逐阶使用 Arzelà--Ascoli 定理，再作对角选取，得到一个子列在每个 \(C^k\) 范数下收敛于光滑函数 \(\varphi_\infty\)。
+	\Cref{g4:prop:3103:metric-bound}的正下界与参数无关，故
+	\(\omega_{\varphi_\infty}\geq C^{-1}\omega>0\)。
+	势的二阶收敛允许在体积方程中取极限；零阶收敛也保留积分为零。于是 \(\varphi_\infty\) 是参数 \(t_\infty\) 处所需的解。
+\end{proof}
 
 \subsection{非塌缩和退化边界}
 \label{g4:subsec:3103:04}
-待撰写
+双边度量界还有直接的几何含义。若 \(g_\varphi\) 与 \(g\) 是相应实度量，式\eqref{g4:eq:3103:metric-equivalence}意味着
+\[
+	C^{-1}g\leq g_\varphi\leq Cg,\qquad
+	C^{-1/2}d_g\leq d_{g_\varphi}\leq C^{1/2}d_g.
+\]
+因而直径有统一上界，且
+\[
+	B_g(x,r/\sqrt C)\subset B_{g_\varphi}(x,r),\qquad
+	\mathrm dV_{\omega_\varphi}\geq C^{-n}\mathrm dV_\omega.
+\]
+固定光滑紧背景的有限坐标覆盖给出 \(r_0,c_0>0\)，使其半径不超过 \(r_0\) 的小球体积至少为 \(c_0r^{2n}\)。所以缩小 \(r_0\) 后，
+\begin{equation}\label{g4:eq:3103:noncollapse}
+	\operatorname{Vol}_{\omega_\varphi}
+	\bigl(B_{g_\varphi}(x,r)\bigr)\geq c\,r^{2n},
+	\qquad 0<r\leq r_0,
+\end{equation}
+其中 \(c>0\) 对满足同一组数据界的解一致。这就是这里使用的\term[feitansuo]{非塌缩}[noncollapsing]：固定小尺度上，度量球的体积不会相对于相同维数的 Euclid 球趋于零。
 
-\subsection{各估计的证明或外引位置逐项列明}
+\ProseParagraphBreak
+
+这些结论涉及固定 Kähler 类、固定背景以及右端函数的给定界。改变 Kähler 类时，即使总容积与 Ricci 形式都固定，也可以发生截然不同的现象。
+
+\begin{example}\label{g4:exm:3103:fixed-volume-degeneration}
+	取固定复环面
+	\[
+		X=E\times E,\qquad E=\mathbb C/(\mathbb Z+\mathrm i\mathbb Z),
+	\]
+	并对 \(0<\varepsilon\leq1\) 定义平坦 Kähler 形式
+	\[
+		\omega_\varepsilon
+		=\frac{\mathrm i}{2}\left(
+		\varepsilon\,\mathrm dz^1\wedge\mathrm d\bar z^1+
+		\varepsilon^{-1}\,\mathrm dz^2\wedge\mathrm d\bar z^2
+		\right).
+	\]
+	其行列式恒为 \(1\)，故
+	\[
+		\omega_\varepsilon^2=\omega_1^2,\qquad
+		\int_X\frac{\omega_\varepsilon^2}{2}=1,\qquad
+		\rho_{\omega_\varepsilon}=0.
+	\]
+	第一因子的最短闭测地线长为 \(\sqrt\varepsilon\)，第二因子的相应长度为 \(\varepsilon^{-1/2}\)。因此注入半径为
+	\(\sqrt\varepsilon/2\)，而直径至少为 \(1/(2\sqrt\varepsilon)\)。
+
+	固定 \(r=1/4\)。当 \(\varepsilon\) 足够小时，第二因子中半径 \(r\) 的球仍是 Euclid 圆盘。积度量的 \(r\) 球包含于“整个第一因子乘第二因子的 \(r\) 球”，从而
+	\[
+		\operatorname{Vol}_{\omega_\varepsilon}
+		\bigl(B_{\omega_\varepsilon}(x,r)\bigr)
+		\leq\varepsilon\pi r^2\longrightarrow0.
+	\]
+	这里总容积不变，但在这个固定尺度上没有式\eqref{g4:eq:3103:noncollapse}的一致正下界。
+
+	与前面估计的区别可由周期直接看出：
+	\[
+		\int_{E\times\{0\}}\omega_\varepsilon=\varepsilon,\qquad
+		\int_{\{0\}\times E}\omega_\varepsilon=\varepsilon^{-1}.
+	\]
+	所以 \([\omega_\varepsilon]\) 随参数改变，\(\omega_\varepsilon\) 不能写成固定 \(\omega_1\) 加一个整体势的 \((\mathrm i/2)\partial\bar\partial\)。
+	相对于 \(\omega_1\)，它的两个特征值正是 \(\varepsilon,\varepsilon^{-1}\)：容积方程控制乘积，固定类中的势估计才进一步排除了这种特征值分离。
+\end{example}
+
+在 Kähler 锥边界附近取变化的背景时，背景 Sobolev 常数、Green 核的下界或与正定形式的比较常数可能失去统一控制。上面的环面族展示的是改变类时的退化；它不属于本节固定背景的连续路径。研究边界上的奇异度量或塌缩极限，需要另外控制这些随背景变化的量。
+
+\subsection{连续方法中的估计汇总}
 \label{g4:subsec:3103:05}
-待撰写
+闭性实际使用的估计及其依据列在下表。表中的背景常数均针对一个固定的 \((X,\omega)\)；右端数据沿连续路径变化时，取其参数一致上界。
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}p{0.17\linewidth}p{0.35\linewidth}X@{}}
+	\toprule
+	所得控制&所需数据与作用&证明或外引位置\\
+	\midrule
+	归一化势的 \(L^1\) 界&
+	背景热核、正谱隙及 \(\omega_\varphi>0\)&
+	\Cref{g4:lem:3103:green-l1}由第三卷第16.1节的热核结果构造有下界的 Green 核。\\
+	\addlinespace
+	势的 \(C^0\) 界&
+	上一项、固定背景的 Sobolev 常数及 \(\sup F\)&
+	\Cref{g4:prop:3103:c0}证明能量不等式与迭代；Sobolev 不等式取第三卷第11.3节。\\
+	\addlinespace
+	双边度量界&
+	势的振幅、\(\|F\|_{C^0}\)、\(L_\omega F\) 下界及背景曲率&
+	\Cref{g4:lem:3103:trace-differential,g4:prop:3103:metric-bound}给出局部计算和最大值论证。\\
+	\addlinespace
+	\(C^{2,\beta}\) 界&
+	势的 \(C^0\) 界、复迹上界、行列式正下界及右端的 Hölder 界&
+	\Cref{g4:thm:3103:complex-holder}采用\cite[定理1.1，第939页]{Wang2012ComplexMongeAmpere}。\\
+	\addlinespace
+	全部高阶界&
+	上一项、一致椭圆性及右端各阶导数界&
+	\Cref{g4:prop:3103:higher}微分方程后调用第三卷第12.5节的 Schauder 估计与自举。\\
+	\bottomrule
+\end{tabularx}
+\end{center}
+
+先验估计的作用可以由两个最后的操作概括：统一高阶界给出收敛子列，统一正定下界使极限仍留在 Kähler 度量中。\Cref{g4:cor:3103:closedness}已经逐项核对方程与规范在极限中保留。结合上一节的开放性及 \(t=0\) 时的解 \(\varphi=0\)，便可把连续路径推进到 \(t=1\)；其中非线性二阶 Hölder 正则性的证明由表中明确列出的外部定理承担。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

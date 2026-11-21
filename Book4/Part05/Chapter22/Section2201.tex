@@ -1,7 +1,7 @@
 % !TeX root = ../../Book4.tex
 % 纲要标题：### 22.1 Cauchy–Riemann 型方程
 % 纲要位置：几何学计划纲要.md，第 4373 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：完整初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
@@ -15,21 +15,195 @@
 \section{Cauchy–Riemann 型方程}
 \label{g4:sec:2201}
 
-待撰写
+在复流形之间，全纯映射的微分保持复数乘法。这个条件只用到源、目标切空间中的复结构，因此即使目标没有全纯坐标，它仍然是一条有意义的微分方程。本节先说明该方程与辛面积的关系，再计算其线性化。局部分析只要求光滑概复结构；辛形式负责提供正面积和整体能量控制。
 
 \subsection{相容或驯服概复结构}
 \label{g4:subsec:2201:01}
-待撰写
+沿用\cref{g4:def:0703:almost-complex}，概复结构也称几乎复结构：它是实偶维流形上满足 \(J^2=-I\) 的光滑丛自同态。本章的目标 \(M\) 实维数记为 \(2n\)，\(n\ge1\)。在源端固定黎曼曲面 \((\Sigma,j)\)，允许在讨论边界条件时有光滑边界。所有局部微分计算均在内部进行。
+
+\begin{definition}\label{g4:def:2201:tame}
+	设 \((M,\omega)\) 是辛流形。若概复结构 \(J\) 满足 \(\omega(v,Jv)>0\) 对每个非零切向量成立，就称 \(J\) 被 \(\omega\)\term[xunfu]{驯服}[tamed almost complex structure]。若它还满足 \(\omega(Jv,Jw)=\omega(v,w)\)，则称其与 \(\omega\) 相容。
+\end{definition}
+
+相容的情形已在第七章构造。\cref{g4:thm:0703:bundle-existence,g4:thm:0703:global-contractibility}分别给出整体存在性和相容选择空间的可缩性。因此辛流形总能选取本章需要的 \(J\)，并不需要目标先有可积复结构。驯服条件较弱，但仍使每条 \(J\)-复直线成为正向辛平面。
+
+\begin{proposition}\label{g4:prop:2201:tame-metric}
+	设光滑概复结构 \(J\) 被辛形式 \(\omega\) 驯服。则
+	\[
+		g_J(v,w)=\frac12\bigl(\omega(v,Jw)+\omega(w,Jv)\bigr)
+	\]
+	是光滑的 \(J\)-不变黎曼度量。其基本二形式为
+	\[
+		\omega_J(v,w)=g_J(Jv,w)
+		=\frac12\bigl(\omega(v,w)+\omega(Jv,Jw)\bigr).
+	\]
+	\(J\) 与 \(\omega\) 相容当且仅当 \(\omega_J=\omega\)；一般 \(\omega_J\) 未必闭。
+\end{proposition}
+\begin{proof}
+	公式使 \(g_J\) 对称，且 \(g_J(v,v)=\omega(v,Jv)>0\)。由反对称性与 \(J^2=-I\)，
+	\[
+		g_J(Jv,Jw)
+		=-\frac12\bigl(\omega(Jv,w)+\omega(Jw,v)\bigr)
+		=g_J(v,w).
+	\]
+	把第一个变量换成 \(Jv\) 即得 \(\omega_J\) 的公式。该式等于 \(\omega\) 恰好表示 \(\omega\) 为 \(J\)-不变形式；加上已知的正性，就是相容条件。闭性涉及 \(J\) 的导数，不能由逐点平均自动得到。
+\end{proof}
+
+\begin{example}\label{g4:exm:2201:tame-not-compatible}
+	在 \(\mathbb C^2\) 上取标准 \(J_0\)，坐标为 \((x_1,y_1,x_2,y_2)\)，并令
+	\[
+		\omega_\varepsilon
+		=\mathrm dx_1\wedge\mathrm dy_1+\mathrm dx_2\wedge\mathrm dy_2
+		+\varepsilon(\mathrm dx_1\wedge\mathrm dx_2-\mathrm dy_1\wedge\mathrm dy_2).
+	\]
+	括号内的形式 \(\beta\) 满足 \(\beta(J_0v,J_0w)=-\beta(v,w)\)，因而 \(\beta(v,J_0v)=0\)。所以 \(\omega_\varepsilon(v,J_0v)=|v|^2\)，它对每个实数 \(\varepsilon\) 都非退化且驯服 \(J_0\)；系数为常数还保证它闭。当 \(\varepsilon\ne0\) 时它不为 \(J_0\)-不变形式，所以不与 \(J_0\) 相容。此时 \(g_{J_0}\) 仍是标准 Euclid 度量，\(\omega_{J_0}\) 只是上式的前两项。
+\end{example}
+
+本章的 Fredholm 分析对任意光滑 \(J\) 成立。需要能量正性时再指定驯服形式，需要任意映射的精确能量恒等式时则同时说明所用相容度量。
 
 \subsection{非线性方程和能量—面积关系}
 \label{g4:subsec:2201:02}
-待撰写
+\begin{definition}\label{g4:def:2201:pseudoholomorphic}
+	设 \((\Sigma,j)\) 为黎曼曲面，\((M,J)\) 为概复流形。对光滑映射 \(u:\Sigma\to M\)，定义
+	\begin{equation}\label{g4:eq:2201:nonlinear-cr}
+		\bar\partial_Ju=\frac12\bigl(\mathrm du+J(u)\circ\mathrm du\circ j\bigr).
+	\end{equation}
+	它是取值于 \(u^*\mathrm TM\) 的反线性一形式，即 \((\bar\partial_Ju)\circ j=-J(u)\bar\partial_Ju\)。满足 \(\bar\partial_Ju=0\) 的映射称为\term[weiquanchunquxian]{伪全纯曲线}[pseudoholomorphic curve]，也称 \(J\)-全纯曲线。
+\end{definition}
+
+这里“曲线”指一个从实二维源出发的映射，并不预设其像为嵌入子流形。方程等价于 \(\mathrm du\circ j=J\circ\mathrm du\)，故非零微分的实秩为二；其余点为临界点。后者的局部结构将在下一节证明。用 \(W^{1,p}\)、\(p>2\)，的连续代表代替光滑映射时，同一公式几乎处处有意义；满足它的映射称为弱解。
+
+\ProseParagraphBreak
+
+在 \(\Sigma\) 上取与 \(j\) 相容的度量 \(h\)，定义 \(E_g(u)=\tfrac12\int_\Sigma|\mathrm du|_{h,g}^2\,\mathrm dA_h\)。二维源上，这个积分不随 \(h\) 的共形倍变而改变：逆度量缩放与面积元缩放相消。
+
+\begin{proposition}\label{g4:prop:2201:energy-identity}
+	设 \((\Sigma,j,h)\) 是带相容度量的黎曼曲面，\(J\) 与辛流形 \((M,\omega)\) 相容，\(g=\omega(\cdot,J\cdot)\)。对能量有限的光滑映射，或使下列积分有限的 \(W^{1,2}\) 映射，有
+	\begin{equation}\label{g4:eq:2201:energy-area}
+		E_g(u)=\int_\Sigma u^*\omega
+		+\int_\Sigma|\bar\partial_Ju|_{h,g}^2\,\mathrm dA_h.
+	\end{equation}
+	若只要求 \(J\) 被 \(\omega\) 驯服，并使用\cref{g4:prop:2201:tame-metric}的度量，则每条 \(J\)-全纯曲线仍满足
+	\[
+		E_{g_J}(u)=\int_\Sigma u^*\omega=\operatorname{Area}_{g_J}(u).
+	\]
+	面积按映射的面积密度积分，因而保留重覆盖的次数。连通源上的非恒定曲线具有严格正能量。
+\end{proposition}
+\begin{proof}
+	在一点取正向正交基 \((e,je)\)，记 \(a=\mathrm du(e)\)、\(b=\mathrm du(je)\)。反线性性给出
+	\[
+		|\bar\partial_Ju|^2=\frac12|a+Jb|^2
+		=\frac12(|a|^2+|b|^2)-\omega(a,b).
+	\]
+	其中交叉项用了 \(g(a,Jb)=-\omega(a,b)\)。这就是第一式的逐点形式；对 Sobolev 映射，同一代数计算几乎处处成立。
+
+	若 \(u\) 为 \(J\)-全纯，则 \(b=Ja\)。无论是否相容，\(g_J\) 的 \(J\)-不变性都给出 \(|a|=|b|\) 及 \(g_J(a,b)=0\)，所以能量密度和面积密度均为 \(|a|^2=\omega(a,Ja)\)。积分即得结论。在临界点两密度都为零。能量为零使 \(\mathrm du=0\)，源连通时映射恒定；反向显然。
+\end{proof}
+
+因此闭曲面上代表同一类 \(A=u_*[\Sigma]\) 的曲线满足 \(E(u)=\langle[\omega],A\rangle\)。这是以后紧性论证的能量输入。它本身没有控制能量在哪些点集中，也没有给出去奇点或收敛子列；这些分析由下一章完成。
+
+\begin{corollary}\label{g4:cor:2201:exact-target}
+	若 \(\omega=\mathrm d\lambda\) 是驯服 \(J\) 的恰当辛形式，则从闭连通黎曼曲面到 \(M\) 的 \(J\)-全纯曲线均为常映射。
+\end{corollary}
+\begin{proof}
+	Stokes 公式给 \(E(u)=\int_\Sigma\mathrm d(u^*\lambda)=0\)，再用前一命题。
+\end{proof}
+
+例如标准 \(\mathbb C^n\) 中没有非恒定的闭 \(J_0\)-全纯曲线，但圆盘 \(z\mapsto(z^k,0,\ldots,0)\) 可以非恒定；后者的边界积分一般不为零。对正向圆盘 \(\mathbb D\) 取标准面积形式时，该映射的能量为 \(k\pi\)，可由 \(\int_0^{2\pi}\int_0^1 k^2r^{2k-2}r\,\mathrm dr\,\mathrm d\theta\) 直接计算。
 
 \subsection{局部坐标表达及主部}
 \label{g4:subsec:2201:03}
-待撰写
+在源的全纯坐标 \(z=s+\mathrm it\) 中，\(j\partial_s=\partial_t\)。在目标的任意实坐标中把 \(J\) 写成矩阵，就得到
+
+\begin{proposition}\label{g4:prop:2201:local-equation}
+	映射 \(u\) 为 \(J\)-全纯，当且仅当其每个局部表达满足
+	\begin{equation}\label{g4:eq:2201:coordinate-cr}
+		u_s+J(u)u_t=0.
+	\end{equation}
+	在目标一点可选实线性坐标使 \(J(0)=J_0\)，其中 \(J_0\) 为标准复结构。在充分小的目标邻域内，\(I-JJ_0\) 可逆，且方程等价于
+	\begin{equation}\label{g4:eq:2201:small-perturbation}
+		u_{\bar z}+Q(u)u_z=0,\qquad
+		Q(y)=(I-J(y)J_0)^{-1}(I+J(y)J_0),\qquad Q(0)=0.
+	\end{equation}
+	这里 \(u_z=(u_s-J_0u_t)/2\)、\(u_{\bar z}=(u_s+J_0u_t)/2\)，\(Q\) 按实线性算子作用。
+\end{proposition}
+\begin{proof}
+	\eqref{g4:eq:2201:nonlinear-cr}在 \(\partial_s\) 上的值是左侧的一半，它在 \(\partial_t\) 上的值由反线性性决定，故第一项成立。任选复基即可把 \(J\) 在指定点化为 \(J_0\)。此时 \(I-JJ_0\) 在该点等于 \(2I\)，因而在小邻域可逆。将 \(u_s=u_z+u_{\bar z}\)、\(u_t=J_0(u_z-u_{\bar z})\) 代回，得到
+	\[
+		(I-JJ_0)u_{\bar z}+(I+JJ_0)u_z=0,
+	\]
+	即为所列等价式。
+\end{proof}
+
+目标坐标只是实坐标；\(J(0)=J_0\) 不表示整个邻域中 \(J=J_0\)。\(Q\) 在小邻域内的一致范数可以很小，其导数却不因此消失。正则性证明正要同时使用这种主部小扰动和 \(J(u)\) 随未知映射变化的结构，不能预先把弱解中的系数当成光滑函数。
+
+\ProseParagraphBreak
+
+对一个已给定的光滑映射 \(u\)，局部变化 \(u+\varepsilon\xi\) 的一阶项为
+	\[
+		\xi_s+J(u)\xi_t+(\mathrm dJ(u)[\xi])u_t.
+	\]
+最后一项虽然含有 \(u\) 的导数，却不含 \(\xi\) 的导数，故属于线性算子的零阶项。下一小节将这一表达写成与目标坐标无关的形式。
 
 \subsection{线性化与联络选择}
 \label{g4:subsec:2201:04}
-待撰写
+在目标 \(M\) 上取无挠光滑联络 \(\nabla\)，例如任一辅助黎曼度量的 Levi-Civita 联络。给定沿 \(u\) 的截面 \(\xi\)，用一条变化 \(u_\tau\) 实现 \(\partial_\tau u_\tau|_0=\xi\)，并沿变化对向量取协变导数。
+
+\begin{proposition}\label{g4:prop:2201:linearization}
+	设 \(u:(\Sigma,j)\to(M,J)\) 为光滑 \(J\)-全纯映射。其非线性 Cauchy--Riemann 截面在零点 \(u\) 处的垂直微分为
+	\begin{equation}\label{g4:eq:2201:linearization}
+		D_u\xi=\frac12\bigl(\nabla\xi+J(u)\nabla\xi\circ j
+		+(\nabla_\xi J)\mathrm du\circ j\bigr).
+	\end{equation}\symidx{\(D_u\)：伪全纯曲线方程在零点的实线性化}
+	它从 \(\Gamma(u^*\mathrm TM)\) 映到 \(\Omega^{0,1}(\Sigma,u^*\mathrm TM)\)，与无挠联络的选择无关。对任意实值光滑函数 \(f\)，有
+	\begin{equation}\label{g4:eq:2201:real-leibniz}
+		D_u(f\xi)=fD_u\xi
+		+\frac12\bigl(\mathrm df\otimes\xi+(\mathrm df\circ j)\otimes J\xi\bigr).
+	\end{equation}
+\end{proposition}
+\begin{proof}
+	因联络无挠，\(\nabla_\tau\mathrm du_\tau(v)|_0=\nabla_v\xi\)。对\eqref{g4:eq:2201:nonlinear-cr}逐项求导，便得所列公式。对任意 \(u_\tau\)，其截面满足 \((\bar\partial_Ju_\tau)\circ j=-J(u_\tau)\bar\partial_Ju_\tau\)。在 \(\bar\partial_Ju=0\) 处求导，含 \(\nabla_\xi J\) 乘原截面的项消失，于是 \((D_u\xi)\circ j=-JD_u\xi\)，证明其目标确为反线性形式。
+
+	若另一无挠联络为 \(\nabla'_XY=\nabla_XY+A(X,Y)\)，则 \(A\) 对称，并且
+	\[
+		(\nabla'_\xi J)w=(\nabla_\xi J)w+A(\xi,Jw)-JA(\xi,w).
+	\]
+	代入\eqref{g4:eq:2201:linearization}，差值在 \(v\) 上为
+	\[
+		\frac12A\bigl(\xi,\mathrm du(v)+J\mathrm du(jv)\bigr)=0.
+	\]
+	所以零点处的微分典范地确定。最后，将 \(f\xi\) 代入并用联络乘法法则，只有 \(\nabla(f\xi)\) 产生 \(\mathrm df\)，这就给出\eqref{g4:eq:2201:real-leibniz}。
+\end{proof}
+
+\begin{definition}\label{g4:def:2201:real-cr-operator}
+	设 \(E\to(\Sigma,j)\) 为光滑复向量丛，纤维复结构记为 \(J_E\)。满足\eqref{g4:eq:2201:real-leibniz}中对应实函数 Leibniz 公式的一阶实线性微分算子
+	\[
+		D:\Gamma(E)\longrightarrow\Omega^{0,1}(\Sigma,E)
+	\]
+	称为实线性\term[CRxingsuanzi]{Cauchy--Riemann 型算子}[Cauchy--Riemann type operator]。若还复线性，则称复线性 Cauchy--Riemann 型算子。
+\end{definition}
+
+任取保持 \(J_E\) 的复联络，\(\nabla^{0,1}=\tfrac12(\nabla+J_E\nabla\circ j)\) 就是复线性的例子。两个实线性 Cauchy--Riemann 型算子之差满足 \((D-D')(f\xi)=f(D-D')\xi\)，故为零阶丛同态。在复标架中，任意此类算子局部可写为
+\[
+	D\xi=\bigl(\partial_{\bar z}\xi+A(z)\xi+B(z)\bar\xi\bigr)\,\mathrm d\bar z.
+\]
+\(B\) 正是允许反线性零阶项的部分。它一般不为零，因而本章核、余核与指数默认按实维数理解。
+
+\begin{proposition}\label{g4:prop:2201:cr-symbol}
+	实线性 Cauchy--Riemann 型算子 \(D\) 为一阶实椭圆算子。若 \(0\ne\eta\in T_z^*\Sigma\)，则其不带 Fourier 因子 \(\mathrm i\) 的主符号为
+	\[
+		\sigma_D(\eta)\xi
+		=\frac12\bigl(\eta\otimes\xi+(\eta\circ j)\otimes J_E\xi\bigr),
+	\]
+	它是 \(E_z\to\Omega_z^{0,1}(E)\) 的实线性同构。
+\end{proposition}
+\begin{proof}
+	主符号由实函数 Leibniz 公式读出。取全纯坐标，并将反线性形式通过在 \(\partial_s\) 上求值识别为 \(E_z\)。若 \(\eta=a\,\mathrm ds+b\,\mathrm dt\)，符号成为 \((aI+bJ_E)/2\)。其逆为
+	\[
+		\frac{2(aI-bJ_E)}{a^2+b^2},
+	\]
+	因为 \(J_E^2=-I\)。故每个非零余切向量处的符号可逆，正是椭圆性。第三卷使用带 Fourier 因子的符号时，多出的非零标量不改变这一判断。
+\end{proof}
+
+在非零点附近表示 \(\bar\partial_J\) 的微分，需要先识别随 \(u\) 变化的目标纤维；在零点处，不同识别的差乘以原截面，因而消失。第三节将用这一事实把上述计算落实为 Banach 丛截面的导数。至此我们已得到方程、面积和椭圆主部，尚未假设核维数恒定或线性化满射。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

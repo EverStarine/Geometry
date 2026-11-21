@@ -1,7 +1,7 @@
 % !TeX root = ../../Book5.tex
-% 纲要标题：### 9.1 正则局部环的基本结构
+% 纲要标题：### 9.1 正则局部环的结构
 % 纲要位置：几何学计划纲要.md，第 5347 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
@@ -12,24 +12,212 @@
 % 
 % 纲要内容结束
 
-\section{正则局部环的基本结构}
+\section{正则局部环的结构}
 \label{g5:sec:0901}
 
-待撰写
+第五章用 \(\dim A=\dim_k\mathfrak m/\mathfrak m^2\) 定义正则局部环：局部维数与一阶独立方向数恰好相等。这个数值等式为何能排除零因子，又为何能控制全部高阶项，需要进一步证明。本节从参数系的维数估计出发，先证明极小生成元逐个取商仍保持正则，再证明正则局部环为整环。由此得到的正则序列将伴随分次环识别为多项式环，也为下一节的有限自由消解提供具体构造。
 
 \subsection{参数系和伴随分次}
 \label{g5:subsec:0901:01}
-待撰写
+
+设 \((A,\mathfrak m,k)\) 为非零 Noether 局部环，\(d=\dim A\)。第三章的\cref{g5:thm:system-of-parameters}说明：使生成理想根式等于 \(\mathfrak m\) 所需的最少元素数是 \(d\)。参数系 \(a_1,\ldots,a_d\) 因而能把闭点截出有限长度，但生成的理想通常只包含某个 \(\mathfrak m^N\)，未必等于 \(\mathfrak m\)。例如在 \(k[t]_{(t)}\) 中，\(t^2\) 是参数，却不是极大理想的生成元。
+
+\ProseParagraphBreak
+
+对任意有限生成理想 \(I=(a_1,\ldots,a_r)\)，\cref{g5:prop:rees-associated-graded}给出分次满射
+\[
+	(A/I)[X_1,\ldots,X_r]\twoheadrightarrow\operatorname{gr}_I(A),
+	\qquad X_i\longmapsto a_i+I^2.
+\]
+满性只使用理想幂由生成元乘积张成。要证明单射，就要排除这些乘积之间额外的最低次关系。第八章的正则序列恰好提供一种逐阶消去关系的方法。
+
+\begin{proposition}\label{g5:prop:regular-sequence-associated-graded}
+	设 \((A,\mathfrak m)\) 为非零 Noether 局部环，\(a_1,\ldots,a_r\in\mathfrak m\) 为 \(A\) 正则序列，\(I=(a_1,\ldots,a_r)\)。则自然映射是分次环同构
+	\[
+		(A/I)[X_1,\ldots,X_r]\xrightarrow{\ \sim\ }
+		\operatorname{gr}_I(A),\qquad
+		X_i\longmapsto a_i+I^2.
+	\]
+	特别地，每个 \(I^n/I^{n+1}\) 都是自由 \(A/I\) 模，其基由总次数为 \(n\) 的生成元单项式给出。
+\end{proposition}
+\begin{proof}
+	对 \(r\) 归纳。\(r=0\) 时 \(I=0\)，两边都为集中于零次的 \(A\)。设 \(r>0\)，记
+	\[
+		J=(a_1,\ldots,a_{r-1}),\qquad x=a_r,\qquad I=J+(x).
+	\]
+	归纳假设使每个 \(J^q/J^{q+1}\) 都是自由 \(A/J\) 模。因为 \(x\) 在 \(A/J\) 上不是零因子，它在这些层上也不是零因子。因此对每个 \(q\geq1\)，
+	\begin{equation}\label{g5:eq:regular-power-colon}
+		(J^q:x)=J^q.
+	\end{equation}
+	具体地，若 \(xb\in J^q\)，先模去 \(J\) 得到 \(b\in J\)；再在 \(J/J^2\) 中消去 \(x\)，得到 \(b\in J^2\)，如此逐层推进到 \(b\in J^q\)。若 \(J=0\)，同一结论就是 \(x\) 在 \(A\) 上非零因子。
+
+	由 \(I^{n+1}=J^{n+1}+xI^n\)，还可推出
+	\[
+		(I^{n+1}:x)=I^n\qquad(n\geq0).
+	\]
+	若 \(xb\in I^{n+1}\)，写 \(xb=c+xe\)，其中 \(c\in J^{n+1}\)、\(e\in I^n\)。于是 \(x(b-e)\in J^{n+1}\)，由\eqref{g5:eq:regular-power-colon}得到 \(b-e\in J^{n+1}\subseteq I^n\)，故 \(b\in I^n\)。相反包含直接成立。
+
+	记 \(x^*=x+I^2\)。刚才的等式说明 \(x^*\) 在 \(\operatorname{gr}_I(A)\) 上不是零因子。它还给出
+	\[
+		(x)\cap I^n=xI^{n-1}\qquad(n\geq1).
+	\]
+	逐次计算取商映射的核，因而得到
+	\[
+		\operatorname{gr}_I(A)/(x^*)
+		\cong\operatorname{gr}_{I/(x)}(A/(x)).
+	\]
+	例如次数 \(n\geq1\) 的核为
+	\(\bigl((x)\cap I^n+I^{n+1}\bigr)/I^{n+1}\)，恰为 \(x^*\) 乘第 \(n-1\) 层的像；次数零则直接为 \(A/I\)。
+
+	由\cref{g5:cor:regular-sequence-permutation}，局部 Noether 环中位于极大理想内的正则序列可以换序。因此先除去 \(x\) 后，\(a_1,\ldots,a_{r-1}\) 的像仍为正则序列。归纳假设给出
+	\[
+		\operatorname{gr}_I(A)/(x^*)
+		\cong(A/I)[X_1,\ldots,X_{r-1}].
+	\]
+	最后考虑原自然满射的齐次核元素 \(F\)。模去 \(X_r\) 后，上述同构说明 \(F\) 可被 \(X_r\) 整除，写 \(F=X_rG\)。因 \(x^*\) 不是零因子，\(G\) 也属于核。每次次数下降一，而零次映射是 \(A/I\) 的恒等映射，故归纳得到 \(F=0\)。核是齐次理想，所以整个核为零。
+\end{proof}
+
+证明中先让 \(x\) 在 \(A/J\) 上单射，再把单射性传到 \(A/J^q\)，最后传到 \(I\) 的伴随分次。这说明正则序列不仅控制一次取商，也控制所有理想幂。相关结论见\cite[第16节，定理16.2，第125--126页]{Matsumura1989}；此处使用局部情形已经证明的可换序性组织归纳。
 
 \subsection{维数与极小生成元}
 \label{g5:subsec:0901:02}
-待撰写
+
+记
+\[
+	e=\operatorname{edim}A=\dim_k(\mathfrak m/\mathfrak m^2).
+\]
+由 Nakayama 引理，\(e\) 是极大理想的最少生成元数。\cref{g5:prop:dimension-embedding-bound}给出 \(d\leq e\)。回顾\cref{g5:def:regular-local-ring}，正则局部环就是满足 \(d=e\) 的非零 Noether 局部环。这个定义没有预先假设环为整环，也没有假设极大理想的生成元为正则序列。
+
+\begin{definition}\label{g5:def:regular-system-parameters}
+	设 \((A,\mathfrak m,k)\) 为维数 \(d\) 的正则局部环。极大理想 \(\mathfrak m\) 的一组 \(d\) 个生成元称为一组\term[zhengzecanshuxi]{正则参数系}[regular system of parameters]。等价地，它们在 \(\mathfrak m/\mathfrak m^2\) 中的像是一组 \(k\) 基。
+\end{definition}
+
+定义中的等价性正是 Nakayama 引理；“正则参数系”中的正则序列性质将在下一小节证明。先看一个仅用维数与生成元数就能得到的取商结论。
+
+\begin{proposition}\label{g5:prop:regular-parameter-quotient}
+	设 \((A,\mathfrak m,k)\) 为维数 \(d\) 的正则局部环，\(x_1,\ldots,x_s\in\mathfrak m\) 的像在 \(\mathfrak m/\mathfrak m^2\) 中线性无关。则
+	\[
+		A/(x_1,\ldots,x_s)
+	\]
+	是维数 \(d-s\) 的正则局部环。特别地，任意 \(x\in\mathfrak m\setminus\mathfrak m^2\) 都给出维数下降一的正则商。
+\end{proposition}
+\begin{proof}
+	将给定像补成 \(\mathfrak m/\mathfrak m^2\) 的一组基，提升后得到 \(\mathfrak m\) 的 \(d\) 个生成元。记 \(B=A/(x_1,\ldots,x_s)\)，其极大理想为 \(\mathfrak n\)，则
+	\[
+		\mathfrak n/\mathfrak n^2
+		\cong\mathfrak m/\bigl(\mathfrak m^2+(x_1,\ldots,x_s)\bigr).
+	\]
+	因此 \(\operatorname{edim}B=d-s\)，从而 \(\dim B\leq d-s\)。
+
+	反方向，对逐次商环应用\cref{g5:lem:principal-dimension-drop}。它说明局部环加一个位于极大理想的方程，维数至多下降一，不要求这个元素事先已知为非零因子。因此
+	\[
+		d=\dim A\leq\dim B+s.
+	\]
+	两边结合得 \(\dim B=d-s=\operatorname{edim}B\)，即所求正则性。全部中间商非零，因为所除元素都在极大理想内。
+\end{proof}
+
+反过来，若 \(x_1,\ldots,x_s\in\mathfrak m\)，且商为维数 \(d-s\) 的正则局部环，则它的嵌入维数也是 \(d-s\)，上述余切空间等式迫使这 \(s\) 个像线性无关。因此“能够补成正则参数系”“一阶像线性无关”与“商正则且维数恰下降 \(s\)”在这里等价。这与\cite[第14节，定理14.2，第105--106页]{Matsumura1989}中的参数刻画一致。
+
+\ProseParagraphBreak
+
+为了证明整环性，还需要在保留非零一次项的同时避开若干素理想。剩余域可能有限，因而不能只说在有限维向量空间中取一个一般向量。以下构造直接在环内完成选择。
+
+\begin{lemma}\label{g5:lem:primitive-prime-avoidance}
+	设 \((A,\mathfrak m)\) 为非域 Noether 局部环，\(\mathfrak p_1,\ldots,\mathfrak p_t\) 为有限多个严格包含于 \(\mathfrak m\) 的素理想。则存在
+	\[
+		x\in\mathfrak m\setminus
+		\left(\mathfrak m^2\cup\bigcup_{i=1}^t\mathfrak p_i\right).
+	\]
+\end{lemma}
+\begin{proof}
+	由 Nakayama 引理及 \(\mathfrak m\ne0\)，有 \(\mathfrak m\ne\mathfrak m^2\)，先选 \(y\in\mathfrak m\setminus\mathfrak m^2\)。从给定素理想中删去被另一项包含的项，不改变它们的并；余下各项两两不可比较。
+
+	对每个 \(i\)，选 \(a_i\in\mathfrak m\setminus\mathfrak p_i\)，并对每个 \(j\ne i\) 选 \(b_{ij}\in\mathfrak p_j\setminus\mathfrak p_i\)。令
+	\[
+		c_i=a_i^2\prod_{j\ne i}b_{ij}.
+	\]
+	则 \(c_i\in\mathfrak m^2\)，且它属于每个 \(\mathfrak p_j\)（\(j\ne i\)），却不属于 \(\mathfrak p_i\)。取
+	\[
+		x=y+\sum_{\{i:y\in\mathfrak p_i\}}c_i.
+	\]
+	它与 \(y\) 模 \(\mathfrak m^2\) 同余。若 \(y\in\mathfrak p_i\)，模 \(\mathfrak p_i\) 后只剩 \(c_i\ne0\)；若 \(y\notin\mathfrak p_i\)，所有被加的项都在 \(\mathfrak p_i\) 内，所以仍不落入该素理想。没有素理想需要避开时直接取 \(x=y\)。
+\end{proof}
 
 \subsection{正则参数与非零因子}
 \label{g5:subsec:0901:03}
-待撰写
+
+现在已经知道，除去一个有非零一次项的元素后，正则局部环的数值条件继续成立。要把这样的取商接成正则序列，还要证明取商前的乘法单射。先证明更强的整环性。
+
+\begin{proposition}\label{g5:prop:regular-local-domain}
+	任意正则局部环都是整环。
+\end{proposition}
+\begin{proof}
+	设 \((A,\mathfrak m)\) 正则，记 \(d=\dim A\)，对 \(d\) 归纳。若 \(d=0\)，则 \(\mathfrak m/\mathfrak m^2=0\)，Nakayama 引理给出 \(\mathfrak m=0\)，所以 \(A\) 是域。
+
+	设 \(d>0\)。Noether 环有有限多个极小素理想，而且每个都严格包含于 \(\mathfrak m\)：若 \(\mathfrak m\) 本身极小，局部环的所有素理想就只能等于它，维数将为零。由\cref{g5:lem:primitive-prime-avoidance}，可选 \(x\in\mathfrak m\setminus\mathfrak m^2\)，同时避开所有极小素理想。由上一命题，\(A/(x)\) 为维数 \(d-1\) 的正则局部环，归纳假设使它成为整环。因此 \((x)\) 是素理想。
+
+	在 \((x)\) 下方选一个极小素理想 \(\mathfrak p\)。若 \(a\in\mathfrak p\)，由 \(\mathfrak p\subseteq(x)\) 可写 \(a=xb\)。因 \(x\notin\mathfrak p\) 且 \(\mathfrak p\) 素，有 \(b\in\mathfrak p\)。于是 \(\mathfrak p=x\mathfrak p\)。\(\mathfrak p\) 是有限生成 \(A\) 模，且 \(x\in\mathfrak m\)，Nakayama 引理迫使 \(\mathfrak p=0\)。所以零理想为素理想，\(A\) 是整环。
+\end{proof}
+
+证明把一个主素理想中的极小素理想不断除以 \(x\)，最后由有限生成性将其压成零；它没有预设因式分解性质。这个归纳也见\cite[第14节，定理14.3，第106页]{Matsumura1989}。
+
+\begin{theorem}\label{g5:thm:regular-parameters}
+	设 \((A,\mathfrak m,k)\) 为维数 \(d\) 的正则局部环，\(x_1,\ldots,x_d\) 为任意正则参数系。则它是 \(A\) 正则序列；对每个 \(0\leq s\leq d\)，
+	\[
+		A/(x_1,\ldots,x_s)
+	\]
+	是维数 \(d-s\) 的正则局部整环。特别地，\(\operatorname{depth}A=d\)。
+\end{theorem}
+\begin{proof}
+	由\cref{g5:prop:regular-parameter-quotient}，各中间商均正则，维数分别为 \(d-s\)；由\cref{g5:prop:regular-local-domain}，它们都是整环。在第 \(s-1\) 个商中，\(x_s\) 的像在极大理想模平方中非零，因此本身非零，乘法便为单射。最终商为 \(A/\mathfrak m=k\ne0\)。这恰好满足正则序列定义。
+
+	所以 \(\operatorname{depth}A\geq d\)；\cref{g5:thm:depth-dimension}又给出相反不等式，故二者相等。\(d=0\) 时序列为空，环为域，结论同样成立。
+\end{proof}
+
+\begin{theorem}\label{g5:thm:regular-associated-graded}
+	设 \((A,\mathfrak m,k)\) 为维数 \(d\) 的正则局部环，\(x_1,\ldots,x_d\) 为正则参数系。则自然分次映射是同构
+	\[
+		k[X_1,\ldots,X_d]\xrightarrow{\ \sim\ }
+		\operatorname{gr}_{\mathfrak m}(A),\qquad
+		X_i\longmapsto x_i+\mathfrak m^2.
+	\]
+	因此对全部 \(n\geq0\)，有
+	\[
+		\ell_A(A/\mathfrak m^{n+1})=\binom{n+d}{d}.
+	\]
+\end{theorem}
+\begin{proof}
+	上一结果使 \(x_1,\ldots,x_d\) 成为正则序列，且生成 \(\mathfrak m\)。应用\cref{g5:prop:regular-sequence-associated-graded}，便得到分次同构。于是各齐次层由对应次数的单项式给出 \(k\) 基。将零次到 \(n\) 次的维数相加，利用\cref{g5:prop:length-additivity}或\eqref{g5:eq:truncation-graded-length}，得到次数至多 \(n\) 的单项式数 \(\binom{n+d}{d}\)。\(d=0\) 时只有常数单项式，长度恒为一。
+\end{proof}
+
+这里的高阶独立性由参数的正则序列性质推出，参数商的维数则来自第三章逐次加方程的估计。所得分次同构和长度公式与\cite[第14节，定理14.4，第106页]{Matsumura1989}一致。它们说明正则闭点的切锥就是切空间，且保留了整个多项式环结构。
+
+\begin{example}\label{g5:exm:regular-parameters-versus-parameters}
+	在 \(A=k[u,v]_{(u,v)}\) 中，\((u,v)\) 以及 \((u+v,v+u^2)\) 都是正则参数系，因为对应一次项矩阵可逆。因此两组都为正则序列，逐次商均为正则局部环。
+
+	\((u^2,v)\) 也是参数系，并且仍为正则序列：先模去 \(u^2\) 后，乘以 \(v\) 仍单射，最后商为 \(k[u]/(u^2)\)。但它不是正则参数系，因为 \(u^2\) 的一次项为零，且 \((u^2,v)\ne(u,v)\)。最终商长度为二，记录了参数切片的厚度。
+\end{example}
 
 \subsection{局部化、完备化及整环性}
 \label{g5:subsec:0901:04}
-待撰写
+
+整环性说明正则局部环没有零因子，也因而没有多个不可约分支在这一局部环中交会。完备化会加入新的无穷展开；一般整环的完备化可能出现零因子，第七章的形式结点就是例子。正则性使这种现象不能发生。
+
+\begin{proposition}\label{g5:prop:regular-completion}
+	设 \((A,\mathfrak m)\) 为非零 Noether 局部环，\(\widehat A\) 为其极大理想进完备化。则 \(A\) 正则当且仅当 \(\widehat A\) 正则。若它们正则，则二者都是整环，且自然映射 \(A\to\widehat A\) 单射。\(A\) 的任意正则参数系在 \(\widehat A\) 中仍为正则参数系。
+\end{proposition}
+\begin{proof}
+	由\cref{g5:prop:completion-graded-comparison,g5:thm:completion-dimension}，完备化保持 Krull 维数、剩余域以及 \(\mathfrak m/\mathfrak m^2\)，并且
+	\(\widehat{\mathfrak m}=\mathfrak m\widehat A\)。所以维数等于嵌入维数这一条件在两环中等价，正则参数的基也保持。由\cref{g5:prop:regular-local-domain}，正则时两环都为整环。自然映射的核为 \(\bigcap_n\mathfrak m^n\)，由\cref{g5:thm:krull-intersection}等于零。
+\end{proof}
+
+例如 \(k[x_1,\ldots,x_d]_{(x_1,\ldots,x_d)}\) 的坐标素链给出维数至少为 \(d\)，而极大理想的 \(d\) 个生成元给出反向不等式，所以它正则。其完备化 \(k[[x_1,\ldots,x_d]]\) 也正则。整数环的局部化 \(\mathbb Z_{(p)}\) 是 DVR，维数与极大理想最少生成元数都为一，故它及其完备化 \(\mathbb Z_p\) 同样正则。这些例子既包括含域情形，也包括混合特征情形。
+
+\ProseParagraphBreak
+
+一维正则局部环恰为 DVR：正则性给出一维局部整环且极大理想主，由\cref{g5:thm:dvr-characterizations}得到 DVR；反方向，DVR 的维数与嵌入维数均为一。高维时，极大理想通常不是主理想，正则参数系用 \(d\) 个逐次非零因子承担相应作用。
+
+\ProseParagraphBreak
+
+最后还要比较 \(A\) 与各个 \(A_{\mathfrak p}\)。整环性已使这些局部化都是整环，但它们的极大理想由 \(\mathfrak p\) 产生，不能直接把 \(\mathfrak m\) 的一组参数当成它们的极小生成组。下一节的\cref{g5:thm:regular-localizations}将用有限自由消解证明：正则局部环的每个素理想局部化仍正则。其证明只调用本节已经建立的正则参数序列，不反过来参与本节的整环性或伴随分次证明。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

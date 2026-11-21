@@ -1,7 +1,7 @@
 % !TeX root = ../../Book5.tex
-% 纲要标题：### 9.6 秩一对象和奇点层次
+% 纲要标题：### 9.6 秩一反射模与奇点比较
 % 纲要位置：几何学计划纲要.md，第 5386 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
@@ -14,24 +14,241 @@
 % 
 % 纲要内容结束
 
-\section{秩一对象和奇点层次}
+\section{秩一反射模与奇点比较}
 \label{g5:sec:0906}
 
-待撰写
+高度一处的局部环给出函数的阶，但一个模在这些点自由，并不保证它在所有点自由。要准确保存这些余维一资料，可以对模取两次对偶。随后比较几个局部模型，就能看出正则、完全交、Cohen–Macaulay 与正规等条件各自排除了什么现象。最后回到基域扩张，区分局部环本身的正则性和它在基域变化下的稳定性。
 
 \subsection{高度一局部化及反射包络}
 \label{g5:subsec:0906:01}
-待撰写
+
+设 \(A\) 为 Noether 整环，\(K=\operatorname{Frac}(A)\)，\(M\) 为有限 \(A\) 模。记
+\[
+	M^*=\operatorname{Hom}_A(M,A),\qquad
+	M^{**}=\operatorname{Hom}_A(M^*,A).
+\]
+每个 \(m\in M\) 给出一个对线性函数求值的映射，因而有自然同态
+\[
+	j_M:M\longrightarrow M^{**},\qquad
+	j_M(m)(\varphi)=\varphi(m).
+\]
+对偶模有限：取有限呈示 \(A^s\to A^r\to M\to0\)，由 Hom 左正合性，\(M^*\) 是 \(A^r\to A^s\) 的核，Noether 性使它有限。于是对偶与再取对偶都仍在有限模范围内。
+
+\begin{definition}\label{g5:def:reflexive-module}
+	设 \(A\) 为 Noether 整环，\(M\) 为有限 \(A\) 模。若求值同态 \(j_M:M\to M^{**}\) 为同构，则称 \(M\) 为\term[fanshemo]{反射模}[reflexive module]。向量空间 \(M\otimes_AK\) 的维数称为 \(M\) 的秩。秩为一的反射模称为秩一反射模。
+\end{definition}
+
+\begin{lemma}\label{g5:lem:double-dual-lattice}
+	设 \(A\) 为 Noether 整环，\(M\) 为有限无挠模，\(V=M\otimes_AK\)。则 \(j_M\) 单射。把 \(M\) 及 \(M^{**}\) 看作 \(V\) 的子模后，有
+	\[
+		M^{**}=\{v\in V:\varphi(v)\in A\;\text{对所有}\;\varphi\in M^*\}.
+	\]
+	这里每个 \(\varphi\) 唯一扩张为 \(K\) 线性函数 \(V\to K\)。
+\end{lemma}
+\begin{proof}
+	无挠性使 \(M\to V\) 单射。给 \(V\) 选一组基，并给 \(M\) 选有限个生成元；把这些生成元的全部坐标清去一个共同分母，就把 \(M\) 嵌入一个有限自由模 \(A^r\)。其坐标函数属于 \(M^*\)，且能分辨每个非零元素，所以 \(j_M\) 单射。
+
+	由\cref{g5:prop:hom-localization}，有限呈示保证
+	\[
+		M^*\otimes_AK\cong V^*,\qquad
+		M^{**}\otimes_AK\cong V^{**}\cong V.
+	\]
+	因此 \(M^{**}\) 中的元素由某个 \(v\in V\) 对 \(V^*\) 的求值表示，它限制在 \(M^*\) 上的值必须属于 \(A\)。反过来，满足这一取值条件的 \(v\) 确实定义 \(M^*\to A\) 的 \(A\) 线性映射，因而属于 \(M^{**}\)。这证明等式。
+\end{proof}
+
+下面需要一个 DVR 上的有限模事实。有限无挠模可以先嵌入有限自由模，再对坐标逐个投影；每次投影的像是主理想，所以可以分裂出一个自由方向。
+
+\begin{lemma}\label{g5:lem:dvr-torsion-free-free}
+	若 \(D\) 是 DVR，则每个有限无挠 \(D\) 模都自由。
+\end{lemma}
+\begin{proof}
+	由上个证明中的清分母方法，可将该模 \(M\) 嵌入 \(D^r\)。对 \(r\) 归纳。向第一坐标的投影像为一个理想 \(J\subseteq D\)，由\cref{g5:thm:dvr-characterizations}，它为主理想。若 \(J=0\)，直接把 \(M\) 嵌入其余 \(r-1\) 个坐标。若 \(J\ne0\)，则 \(J\cong D\)，正合列 \(0\to L\to M\to J\to0\) 分裂；而 \(L\) 是 \(D^{r-1}\) 中的有限子模，归纳得其自由。因此 \(M\cong L\oplus D\) 自由。
+\end{proof}
+
+\begin{theorem}\label{g5:thm:reflexive-hull-intersection}
+	设 \(A\) 为 Noether 正规整环，\(K\) 为其分式域，\(M\) 为有限无挠 \(A\) 模。在 \(V=M\otimes_AK\) 中有
+	\[
+		M^{**}=\bigcap_{\operatorname{ht}\mathfrak p=1}M_{\mathfrak p}.
+	\]
+	并且 \(M^{**}\) 是反射模。因此 \(M\) 反射，当且仅当它等于上述交。若 \(A\) 为域，空交按整个 \(V\) 理解。
+\end{theorem}
+\begin{proof}
+	高度一处 \(A_{\mathfrak p}\) 是 DVR，由上个引理，\(M_{\mathfrak p}\) 有限自由。对偶与局部化相容，所以
+	\[
+		(M^{**})_{\mathfrak p}\cong(M_{\mathfrak p})^{**}
+		=M_{\mathfrak p}
+	\]
+	在 \(V\) 内成立，给出左边包含于右边。
+
+	反过来，若 \(v\in M_{\mathfrak p}\) 对每个高度一素理想都成立，则对任意 \(\varphi\in M^*\)，有 \(\varphi(v)\in A_{\mathfrak p}\) 对所有这些点成立。由\cref{g5:thm:normal-domain-height-one-intersection}，
+	\(\varphi(v)\in A\)。上个双对偶引理便给出 \(v\in M^{**}\)。
+
+	令 \(N=M^{**}\)。它有限无挠，且 \(N_{\mathfrak p}=M_{\mathfrak p}\) 在所有高度一处成立。将刚证明的交公式用于 \(N\)，得到
+	\[
+		N^{**}=\bigcap_{\operatorname{ht}\mathfrak p=1}N_{\mathfrak p}
+		=\bigcap_{\operatorname{ht}\mathfrak p=1}M_{\mathfrak p}=N.
+	\]
+	所以 \(N\) 反射。若 \(A\) 为域，以上结论就是有限维向量空间与双对偶的同构。
+\end{proof}
+
+在这个定理的条件下，称 \(M^{**}\) 为 \(M\) 的\term[fanshebaoluo]{反射包络}[reflexive hull]。\symidx{\(M^{**}\)：模的双对偶与反射包络}取反射包络保留所有高度一局部化，却可能在更高余维的点加入元素。商模 \(M^{**}/M\) 在泛点及所有高度一处都为零，故其支集若非空，只能落在高度至少二的点上。这里的“包络”由双对偶这一明确构造给出，不是任意增加局部截面。
+
+\begin{corollary}\label{g5:cor:height-one-prime-reflexive}
+	Noether 正规整环中的每个高度一素理想，作为模都是秩一反射模。
+\end{corollary}
+\begin{proof}
+	设该素理想为 \(P\)。它非零，故秩一。对不同于 \(P\) 的高度一素理想 \(Q\)，有 \(P_Q=A_Q\)：两者不可真包含，故可从 \(P\setminus Q\) 中取一个元素并使它可逆。于是
+	\[
+		P^{**}=\bigcap_{\operatorname{ht}Q=1}P_Q
+		=\{a\in A:a/1\in PA_P\}.
+	\]
+	最后一个集合为 \(P\)，因为 \(sa\in P\)、\(s\notin P\) 蕴含 \(a\in P\)。故 \(P=P^{**}\)。
+\end{proof}
 
 \subsection{可逆模与秩一反射模}
 \label{g5:subsec:0906:02}
-待撰写
+
+\cref{g5:def:invertible-module}中的可逆模在每个素点都局部自由且秩一；秩一反射模只由高度一处的自由模和交恢复条件控制。两者在正则局部环上相同，在一般正规局部环上可能不同。
+
+\begin{proposition}\label{g5:prop:invertible-reflexive}
+	设 \(A\) 为 Noether 正规整环。每个可逆 \(A\) 模 \(L\) 都是秩一反射模，而且求值映射给出
+	\[
+		L^*\otimes_A L\cong A.
+	\]
+	秩一反射模可逆，当且仅当它在每个极大理想处都是自由模。
+\end{proposition}
+\begin{proof}
+	可逆模为有限投射模，在每个素理想处局部化都是秩一自由模。自由模的双对偶求值同构，以及秩一自由模的张量求值同构，可以在每个局部环中直接用一组基核对。两张映射的核与余核在所有极大理想处为零，所以原映射为同构。
+
+	最后一条由\cref{g5:thm:finite-projective-local}的局部自由判据得到：Noether 环上的有限模有限呈示，而它的秩已固定为一。
+\end{proof}
+
+当一个有限秩一无挠模选定 \(M\otimes_AK\cong K\) 后，它就成为 \(K\) 中的有限子模 \(I\)，即分式理想。改变这个同构只会将 \(I\) 乘以一个非零分式。其对偶可写成
+\[
+	I^*=(A:I)=\{c\in K:cI\subseteq A\},\qquad
+	I^{**}=(A:(A:I)).
+\]
+理由是每个对偶映射在 \(K\) 上扩张为 \(K\to K\) 的线性映射，因而必为乘某个 \(c\)。若 \(I\) 可逆，求值同构对应于 \(I(A:I)=A\)。双对偶条件 \(I=(A:(A:I))\) 则不要求这个乘积等于 \(A\)。
+
+\begin{proposition}\label{g5:prop:regular-rank-one-reflexive-free}
+	正则局部环上的有限秩一反射模都是秩一自由模。
+\end{proposition}
+\begin{proof}
+	设底环为 \(A\)。由\cref{g5:thm:regular-local-ufd}，\(A\) 是 UFD，因而正规。将所给模识别为一个分式理想，并乘共同分母，化为非零理想 \(I=(a_1,\ldots,a_s)\subseteq A\)。在 UFD 中取这些生成元的最大公因子 \(g\)。
+
+	每个高度一素理想由一个素元素 \(\pi\) 生成。在 \(A_{(\pi)}\) 中，其余素元素成为单位，因此 \(I_{(\pi)}\) 由 \(\pi^{\min_j v_\pi(a_j)}\) 生成，这正等于 \(gA_{(\pi)}\)。由反射交公式及正规环的交表示，
+	\[
+		I=I^{**}=\bigcap_{\operatorname{ht}\mathfrak p=1}I_{\mathfrak p}
+		=\bigcap_{\operatorname{ht}\mathfrak p=1}gA_{\mathfrak p}=gA.
+	\]
+	所以原模自由。若 \(A\) 为域，则秩一模本身是一维向量空间，结论同样成立。
+\end{proof}
+
+这个结论针对秩一，并且要求反射性。例如二维正则局部环 \(A=k[x,y]_{(x,y)}\) 的极大理想 \(\mathfrak m=(x,y)\) 秩一且无挠，却有两个极小生成元，因而不自由。每个高度一素理想都不包含整个 \(\mathfrak m\)，所以 \(\mathfrak m_{\mathfrak p}=A_{\mathfrak p}\)，交公式给出 \(\mathfrak m^{**}=A\)。缺失的正是闭点处由反射包络补回的元素。
 
 \subsection{正规非正则和 CM 非正规模型}
 \label{g5:subsec:0906:03}
-待撰写
+
+先考察二次锥。设 \(k\) 为任意域，并令
+\[
+	A=\bigl(k[u,v,w]/(uv-w^2)\bigr)_{(u,v,w)},\qquad
+	\mathfrak m=(u,v,w)A.
+\]
+映射 \(u\mapsto s^2,\ v\mapsto t^2,\ w\mapsto st\) 把未局部化的环嵌入 \(k[s,t]\)。确实，利用 \(w^2=uv\)，每个元素唯一化到候选形式 \(f(u,v)+wg(u,v)\)；其像的两组单项式分别具有全偶数指数和全奇数指数，不会相消，故映射单射。这也证明 \(A\) 为整环，且结论不限制特征。
+
+\begin{example}\label{g5:exm:normal-quadratic-cone}
+	上面的环 \(A\) 是二维正规 Cohen–Macaulay 局部整环，但不正则。
+\end{example}
+\begin{proof}
+	环境环 \(R=k[u,v,w]_{(u,v,w)}\) 为三维正则局部环，\(uv-w^2\) 是非零因子。因此由\cref{g5:prop:cm-regular-quotient,g5:thm:depth-dimension}，商环 \(A\) 维数及深度都为二。唯一的定义方程属于环境极大理想的平方，所以 \(u,v,w\) 的像在 \(\mathfrak m/\mathfrak m^2\) 中线性无关，嵌入维数为三，故 \(A\) 不正则。
+
+	由 CM 局部化定理，\(A\) 满足 \(S_2\)。再检查 \(R_1\)。对高度一素理想 \(\mathfrak q\subset A\)，不可能同时有 \(u,v\in\mathfrak q\)，否则 \(w^2=uv\) 使 \(w\in\mathfrak q\)，从而 \(\mathfrak q=\mathfrak m\)，与高度二矛盾。设 \(u\notin\mathfrak q\)，并令 \(\mathfrak p\subset R\) 为其逆像。局部环 \(R_{\mathfrak p}\) 正则。导子 \(\partial/\partial v\) 可按商法则延伸到 \(R_{\mathfrak p}\)，并把 \((\mathfrak pR_{\mathfrak p})^2\) 映入 \(\mathfrak pR_{\mathfrak p}\)。但是
+	\[
+		\frac{\partial(uv-w^2)}{\partial v}=u\notin\mathfrak pR_{\mathfrak p}.
+	\]
+	所以 \(uv-w^2\notin(\mathfrak pR_{\mathfrak p})^2\)。由\cref{g5:prop:regular-parameter-quotient}，\(A_{\mathfrak q}=R_{\mathfrak p}/(uv-w^2)\) 正则。若 \(v\notin\mathfrak q\)，改用 \(\partial/\partial u\) 即可。高度零处为分式域，也正则。因此 \(A\) 满足 \(R_1\)，由 Serre 判据正规。
+\end{proof}
+
+这里的秩一对象也能显出奇点。理想 \(P=(u,w)A\) 满足
+\(A/P\cong k[v]_{(v)}\)，所以为素理想；严格链 \(0\subsetneq P\subsetneq\mathfrak m\) 及 \(\dim A=2\) 说明其高度一。由\cref{g5:cor:height-one-prime-reflexive}，\(P\) 是秩一反射模。可是 \(u,w\) 在 \(\mathfrak m/\mathfrak m^2\) 中独立，而 \(\mathfrak mP\subseteq\mathfrak m^2\)，所以
+\[
+	\dim_k P/\mathfrak mP=2.
+\]
+局部可逆模必须由一个元素生成，故 \(P\) 不可逆。这同时说明 \(A\) 不阶乘。
+
+\ProseParagraphBreak
+
+再看尖点
+\[
+	C=k[t^2,t^3]_{(t^2,t^3)}.
+\]
+它是一维局部整环，非零元素 \(t^2\) 是正则元，所以深度为一，\(C\) 为 CM。元素 \(t=t^3/t^2\) 在分式域中且满足首一方程 \(T^2-t^2=0\)，但 \(t\notin C\)：若 \(t=a/b\)，其中 \(a,b\in k[t^2,t^3]\)、\(b(0)\ne0\)，则 \(tb\) 的一次项系数为 \(b(0)\ne0\)，而 \(a\) 不可能有一次项。故 \(C\) 不正规。其嵌入维数为二，也不正则。这与第四章的尖点正规化一致，现在又得到了深度的判定。
+
+\ProseParagraphBreak
+
+非约化模型也可以是 CM。令 \(D=k[x,y]_{(x,y)}/(x^2)\)。它是正则环商去一个非零因子，故为一维 CM 环；其中 \(y\) 正则，而 \(\overline x\ne0\)、\(\overline x^2=0\)。它既不正规，也不正则。二次锥、尖点与双直线都由单个方程切出，但正规性和幂零结构各不相同。
+
+\begin{table}[htbp]
+	\centering
+	\caption{三个局部模型的结构比较}
+	\label{g5:tab:local-singularity-models}
+	\begin{tabular}{lccccc}
+		\toprule
+		局部环 & 维数 & 嵌入维数 & CM & 正规 & 正则\\
+		\midrule
+		二次锥 \(A\) & \(2\) & \(3\) & 是 & 是 & 否\\
+		尖点 \(C\) & \(1\) & \(2\) & 是 & 否 & 否\\
+		双直线 \(D\) & \(1\) & \(2\) & 是 & 否 & 否\\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\cref{g5:tab:local-singularity-models}中的每个判断都来自上面的计算。另有\cref{g5:exm:cm-not-complete-intersection}给出的 CM 而非完全交模型。正则局部环同时为 CM 和正规；完全交保证 CM，却不排除尖点或幂零元。正规环满足 \(S_2\)，所以二维及以下的正规局部环自动为 CM；维数更高时，\(S_2\) 只要求深度达到二，不能由这条不等式直接读出 CM 性。
 
 \subsection{几何光滑性的基域条件}
 \label{g5:subsec:0906:04}
-待撰写
+
+正则性用极大理想的生成元和 Krull 维数定义，本身不指定基域。同一个环作为不同域上的代数，所允许的系数扩张不同。第五章的几何正则性要求每次有限基域扩张后仍为正则环；下面先证明有限可分扩张为何不会破坏正则性。
+
+\begin{proposition}\label{g5:prop:separable-base-change-regular}
+	设 \(k\) 为域，\(A\) 为 Noether 正则 \(k\) 代数，\(L/k\) 为有限可分扩张。则 \(A\otimes_kL\) 是正则环。
+\end{proposition}
+\begin{proof}
+	令 \(B=A\otimes_kL\)。它是有限自由 \(A\) 模，因而 Noether 且在 \(A\) 上平坦。取 \(\mathfrak q\in\operatorname{Spec}B\)，令 \(\mathfrak p=\mathfrak q\cap A\)。局部同态 \(A_{\mathfrak p}\to B_{\mathfrak q}\) 平坦。其闭纤维是
+	\(\kappa(\mathfrak p)\otimes_kL\) 的一个素点局部化。
+
+	有限可分扩张有本原元，可写 \(L=k[T]/(h)\)，且 \(\gcd(h,h')=1\)。将系数扩张到 \(\kappa(\mathfrak p)\) 后，这个最大公因子条件仍成立，因为原来的 Bézout 等式仍成立。因此 \(h\) 在 \(\kappa(\mathfrak p)[T]\) 中分解为互异不可约多项式的乘积；中国剩余定理使闭纤维为有限个域的直积。它在任意素点的局部化都是域，故
+	\[
+		\mathfrak qB_{\mathfrak q}=\mathfrak pB_{\mathfrak q}.
+	\]
+
+	设 \(d=\dim A_{\mathfrak p}\)，取其正则参数 \(x_1,\ldots,x_d\)。它们生成 \(\mathfrak pA_{\mathfrak p}\)，所以在 \(B_{\mathfrak q}\) 中生成极大理想。平坦性使逐次乘法单射保持；末端商是刚才的非零域，所以像序列也正则。因此
+	\[
+		d\leq\operatorname{depth}B_{\mathfrak q}
+		\leq\dim B_{\mathfrak q}
+		\leq\operatorname{edim}B_{\mathfrak q}\leq d.
+	\]
+	所有不等式都是等式，\(B_{\mathfrak q}\) 正则。对全部 \(\mathfrak q\) 成立，故 \(B\) 正则。
+\end{proof}
+
+\begin{corollary}\label{g5:cor:perfect-field-geometric-regularity}
+	设 \(k\) 为完美域，\(A\) 为 Noether \(k\) 代数。则 \(A\) 正则，当且仅当 \(A\) 在 \(k\) 上几何正则。
+\end{corollary}
+\begin{proof}
+	完美域的每个有限扩张都可分，所以正则性由上一命题在全部有限扩张下保持。反方向取平凡扩张 \(k/k\)，便得到原环正则。
+\end{proof}
+
+不可分扩张的行为不同。取 \(k=\mathbb F_p(s)\)，\(L=k[\alpha]\)、\(\alpha^p=s\)。由\cref{g5:exm:inseparable-regular-point}的计算，\(L\) 是域，因而正则，但
+\[
+	L\otimes_kL\cong L[\eta]/(\eta^p)
+\]
+有非零幂零元，维数为零而嵌入维数为一。这里正则性在一次有限纯不可分扩张后消失，几何正则性不成立。
+
+\ProseParagraphBreak
+
+这个对照不表示非完美域上不能有良好的几何对象。例如 \(k[z]\) 在任意有限扩域 \(L/k\) 后成为 \(L[z]\)。后者为 PID，每个非零素点的局部环都是 DVR，泛点为域，故始终正则。第五章还指出，\(k[z]\) 在不可分闭点 \((z^p-s)\) 处仍是正则局部环；该点的剩余域扩张不可分，并不妨碍整条仿射直线的几何正则性。
+
+\ProseParagraphBreak
+
+几何正则性的有限扩域定义见\cite[第28节，第219页]{Matsumura1989}。对有限型域上代数，几何正则性与光滑性的关系将在\secref{g5:sec:1502}通过相对局部呈示及 Jacobian 判据建立。本节已经证明，在完美基域上有限扩域不再增加正则性条件；在非完美基域上则须实际检查不可分扩张。秩一模是否可逆、环是否正规，以及相对于基域是否光滑，因而分别对应模、局部环和系数变化三个层面的结构问题。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

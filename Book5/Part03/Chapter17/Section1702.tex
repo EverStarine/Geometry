@@ -1,12 +1,12 @@
 % !TeX root = ../../Book5.tex
 % 纲要标题：### 17.2 可逆层与 Picard 群
 % 纲要位置：几何学计划纲要.md，第 5701 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
 % * 除子层的构造
-% * 截面、零点和有效除子
+% * 线丛截面的零除子
 % * 可逆层与 Cartier 类
 % * 秩一反射层及除子类群
 % 
@@ -15,21 +15,351 @@
 \section{可逆层与 Picard 群}
 \label{g5:sec:1702}
 
-待撰写
+局部方程 \(f_i\) 之间相差单位，因而其倒数 \(f_i^{-1}\) 可以作为一条线丛的局部基。这样就把“每处有一个方程，但未必有整体方程”的问题变成线丛是否平凡的问题。选择倒数而不是原方程还有一个作用：有效除子 \(D\) 对应的层 \(\mathcal O_X(D)\) 允许沿 \(D\) 有受控制的极点，同时带有一个零除子恰为 \(D\) 的典范截面。正规概形上的一般 Weil 除子也能定义这样的有理函数层，但所得层可能只反射而不局部自由。
 
 \subsection{除子层的构造}
 \label{g5:subsec:1702:01}
-待撰写
 
-\subsection{截面、零点和有效除子}
+\begin{proposition}\label{g5:prop:divisor-invertible-sheaf}
+	设 \(D\) 为概形 \(X\) 上的 Cartier 除子，以 \(\{(U_i,f_i)\}\) 表示。规定
+	\[
+		\mathcal O_X(D)|_{U_i}=f_i^{-1}\mathcal O_{U_i}
+		\subseteq\mathcal K_X|_{U_i}.
+	\]
+	这些子层粘成与表示无关的可逆层，称为 \(D\) 的\term[chuziceng]{除子层}[divisor sheaf]。乘法及求值给出自然同构
+	\[
+		\mathcal O_X(D)\otimes\mathcal O_X(E)
+		\simeq\mathcal O_X(D+E),\qquad
+		\mathcal O_X(D)^\vee\simeq\mathcal O_X(-D).
+	\]
+	若 \(D\) 有效，则 \(\mathcal O_X(-D)\subseteq\mathcal O_X\) 正是其理想层。
+\end{proposition}
+\begin{proof}
+	在 \(U_i\cap U_j\) 上，\(f_i/f_j\) 为单位，故 \(f_i^{-1}\) 与 \(f_j^{-1}\) 生成 \(\mathcal K_X\) 的同一个 \(\mathcal O_X\) 子模层。子层因而粘合；改变表示或细化覆盖并不改变它。乘以 \(f_i^{-1}\) 将 \(\mathcal O_{U_i}\) 同构地送到这个子层，所以它可逆。
+
+	若 \(D,E\) 的局部方程分别为 \(f_i,g_i\)，则乘法把局部基 \(f_i^{-1}\otimes g_i^{-1}\) 送到 \((f_ig_i)^{-1}\)，因此是同构。类似地，\(f_i^{-1}\) 的对偶基对应于 \(f_i\)，给出对偶公式。这些映射来自总商层中的乘法，与换图相容。有效时，\(\mathcal O_X(-D)\) 局部为 \(f_i\mathcal O_{U_i}\)，正是定义零概形的理想。
+\end{proof}
+\symidx{\(\mathcal O_X(D)\)：除子 \(D\) 的关联层}
+
+过渡函数的方向可以直接核对。令 \(e_i=f_i^{-1}\)，则
+\[
+	e_j=\frac{f_i}{f_j}e_i.
+\]
+若截面写成 \(s=a_i e_i\)，其系数满足 \(a_i=(f_i/f_j)a_j\)。局部基与截面系数的变换方向相反，与第十三章行标架、列系数的约定一致。
+
+\begin{proposition}\label{g5:prop:cartier-divisor-order-sections}
+	设 \(X\) 为 Noether 正规整概形，Cartier 除子 \(D\) 对应 Weil 除子 \(\sum n_x[x]\)。对非空开集 \(U\subseteq X\)，有
+	\[
+		\Gamma(U,\mathcal O_X(D))
+		=
+		\{g\in K(X):\operatorname{ord}_x(g)+n_x\geq0
+		\;\text{对所有}\;x\in U\cap X^{(1)}\}.
+	\]
+	这里约定 \(\operatorname{ord}_x(0)=+\infty\)。
+\end{proposition}
+\begin{proof}
+	在 \(D\) 由 \(f_i\) 定义的仿射小图上，\(g\) 属于 \(\mathcal O_X(D)\) 当且仅当 \(gf_i\) 正则。正规整环的交公式又把这件事等价地写成
+	\(\operatorname{ord}_x(g)+\operatorname{ord}_x(f_i)\geq0\)，对图上全部余维一点成立。各图上的判据合起来就是所述公式。
+\end{proof}
+
+因此，\(D\geq0\) 时允许的极点阶由 \(D\) 的系数给出；\(\mathcal O_X(-D)\) 则要求相应的零点阶。这一符号也与第十四章例外除子的约定相容：吹起上 \(\mathcal O(-E)\) 是例外除子的理想，而不是允许沿例外除子有一阶极点的层。除子层的构造和张量公式见\cite[第II章第6节，命题6.13，第144页]{Hartshorne1977}。
+
+\subsection{线丛截面的零除子}
 \label{g5:subsec:1702:02}
-待撰写
+
+给定可逆层 \(\mathcal L\) 和截面 \(s\in\Gamma(X,\mathcal L)\)，在局部基 \(e_i\) 下写 \(s=a_i e_i\)。系数 \(a_i\) 在换基时只乘单位，故局部理想 \((a_i)\) 粘合。等价地，这个理想层是求值同态
+\[
+	\mathcal L^\vee\longrightarrow\mathcal O_X,\qquad
+	\varphi\longmapsto\varphi(s)
+\]
+的像。它定义的闭子概形称为 \(s\) 的\term[linggaixing]{零概形}[zero scheme]，记为 \(Z(s)\)。这一定义适用于任意概形，且允许零截面，其零概形就是 \(X\)。
+
+\begin{proposition}\label{g5:prop:section-effective-divisor}
+	设 \(X\) 为概形，\(\mathcal L\) 为可逆层，\(s\) 为其整体截面。以下条件等价：
+	\begin{enumerate}
+		\item \(s:\mathcal O_X\to\mathcal L\) 为单射；
+		\item \(s\) 的各局部系数都是非零因子；
+		\item \(Z(s)\) 是有效 Cartier 除子。
+	\end{enumerate}
+	条件成立时，记 \(D=Z(s)\)，则有同构 \(\mathcal L\simeq\mathcal O_X(D)\)，把 \(s\) 送到有理函数 \(1\) 所给的典范截面。并有正合列
+	\[
+		0\longrightarrow\mathcal L^\vee
+		\xrightarrow{\;\varphi\mapsto\varphi(s)\;}
+		\mathcal O_X\longrightarrow\mathcal O_D\longrightarrow0.
+	\]
+	若 \(X\) 整，则任一非零整体截面都满足这些条件。
+\end{proposition}
+\begin{proof}
+	在一组局部基下，前两条件都要求乘 \(a_i\) 的映射单射，故等价。第二条件使 \((a_i)\) 由非零因子生成，所以推出第三条件。反之，若同一理想局部也由非零因子 \(b\) 生成，写 \(a_i=ub,\ b=va_i\)，则约去 \(b\) 得 \(vu=1\)。因此 \(a_i\) 也是非零因子。
+
+	这些 \(a_i\) 给出 \(D\) 的局部方程。定义局部同构 \(e_i\mapsto a_i^{-1}\)。若 \(e_j=u_{ij}e_i\)，由 \(a_i=u_{ij}a_j\) 可见这些同构在交上相同，故粘为 \(\mathcal L\simeq\mathcal O_X(D)\)，并将 \(a_ie_i\) 送到 \(1\)。正合列局部就是
+	\[
+		0\longrightarrow A\xrightarrow{\cdot a_i}A
+		\longrightarrow A/(a_i)\longrightarrow0.
+	\]
+
+	最后，整概形上的可逆层无挠，其截面到泛点茎的映射单射：这可在每张平凡化仿射图中用整环嵌入分式域核对。非零截面在泛点非零，所以任一非空平凡化图上的系数都非零；整环中非零元素为非零因子。
+\end{proof}
+
+典范截面 \(1\) 为什么会有零点？因为在 \(\mathcal O_X(D)\) 的基 \(f_i^{-1}\) 下，它写成
+\[
+	1=f_i\cdot f_i^{-1}.
+\]
+判断截面是否为零，看的是相对于局部基的系数 \(f_i\)，不是把截面嵌入函数域后所得数字是否为零。
+
+\begin{example}\label{g5:exm:section-zero-versus-divisor}
+	在 \(X=\operatorname{Spec}k[u,v]/(uv)\) 上，平凡线丛的截面 \(u\) 非零，但被 \(v\) 杀掉。因此其零概形不是有效 Cartier 除子。它包含整个分支 \(u=0\)。这说明上一命题末句的整性不能由“截面非零”替代。
+\end{example}
+
+在整概形上还可以允许极点。可逆层 \(\mathcal L\) 的一个非零有理截面是泛点处的非零向量 \(\sigma\in\mathcal L_\eta\)。把它在局部基下写成 \(\sigma=f_i e_i\)，其中 \(f_i\in K(X)^\times\)，便得到 Cartier 除子
+\[
+	\operatorname{div}(\sigma)=\{(U_i,f_i)\}.
+\]
+换基只将 \(f_i\) 乘以单位，所以定义无关；并有 \(\mathcal L\simeq\mathcal O_X(\operatorname{div}(\sigma))\)。乘有理函数 \(g\) 后，
+\[
+	\operatorname{div}(g\sigma)
+	=\operatorname{div}(\sigma)+\operatorname{div}_C(g).
+\]
+若 \(\sigma\) 正则，这恢复前面的有效零除子；一般的有理截面则同时允许零与极点。
+
+\ProseParagraphBreak
+
+任意态射都能拉回可逆层及其截面，但拉回后的截面可能不再满足非零因子条件。例如有效除子 \(D\hookrightarrow X\) 上，定义它的典范截面拉回为零。因此把零概形称为拉回有效 Cartier 除子，必须检验拉回后的局部方程仍为非零因子；条件成立时，局部方程立即给出
+\[
+	f^*\mathcal O_X(D)\simeq\mathcal O_Y(f^*D).
+\]
+这里的限制针对除子的拉回，可逆层 \(f^*\mathcal O_X(D)\) 本身始终存在。
 
 \subsection{可逆层与 Cartier 类}
 \label{g5:subsec:1702:03}
-待撰写
+
+\begin{definition}\label{g5:def:picard-group}
+	概形 \(X\) 上可逆层的同构类，在张量积下组成的群称为\term[Picardqun]{Picard 群}[Picard group]\footnote{皮卡尔（Charles Émile Picard，1856--1941），法国数学家，研究复函数、微分方程和代数曲面上的代数函数与积分。这里的群承接代数几何中除子类与 Picard 簇的研究传统；现代可逆层的表述把这些局部方程的变换统一为张量运算。}，记为 \(\operatorname{Pic}(X)\)。单位元为 \([\mathcal O_X]\)，\([\mathcal L]\) 的逆元为 \([\mathcal L^\vee]\)。
+\end{definition}
+\symidx{\(\operatorname{Pic}(X)\)：可逆层同构类的群}
+
+第十三章已经证明对偶求值 \(\mathcal L^\vee\otimes\mathcal L\simeq\mathcal O_X\)。张量积的结合、交换同构保证在同构类上得到交换群。任意态射 \(f:Y\to X\) 都诱导群同态 \(f^*:\operatorname{Pic}(X)\to\operatorname{Pic}(Y)\)，因为拉回保持张量积和单位层。
+
+\begin{theorem}\label{g5:thm:cartier-picard}
+	对任意概形 \(X\)，映射 \(D\mapsto[\mathcal O_X(D)]\) 诱导单射
+	\[
+		\operatorname{CaCl}(X)\hookrightarrow\operatorname{Pic}(X).
+	\]
+	若 \(X\) 为整概形，则该映射为同构。特别地，若 \(X\) 为 Noether 正规整概形，则有自然单射
+	\[
+		\operatorname{Pic}(X)\hookrightarrow\operatorname{Cl}(X);
+	\]
+	若 \(X\) 还局部阶乘，则此单射为同构。
+\end{theorem}
+\begin{proof}
+	张量公式保证这是群同态。若 \(D=\operatorname{div}_C(f)\)，则 \(f^{-1}\) 为 \(\mathcal O_X(D)\) 的整体基，故它平凡。反过来，若 \(\mathcal O_X(D)\simeq\mathcal O_X\)，把 \(1\) 的像记为 \(h\in\Gamma(X,\mathcal K_X)\)。在各定义图上，\(h=u_if_i^{-1}\)，其中 \(u_i\) 为正则单位；因此 \(h\) 在总商层中可逆，且 \(h^{-1}=u_i^{-1}f_i\)。它与 \(f_i\) 定义同一个 Cartier 除子，故 \(D\) 主。对 \(D-E\) 应用这一结论得到单射。
+
+	若 \(X\) 整，任意可逆层 \(\mathcal L\) 的泛点茎是一维 \(K(X)\) 向量空间。选一个非零向量 \(\sigma\)，按上小节构造 \(D=\operatorname{div}(\sigma)\)，就有 \(\mathcal L\simeq\mathcal O_X(D)\)，从而满射。换选 \(\sigma\) 只乘以 \(K(X)^\times\) 中的元素，使 \(D\) 改变一个主除子，所以所得类不变。
+
+	最后两项分别结合上一节的 Cartier 类到 Weil 类单射，以及局部阶乘比较定理。
+\end{proof}
+
+在 Noether 正规整概形上，这些对应可以合在一个交换图中：
+\[
+	\begin{tikzcd}
+		\operatorname{CaDiv}(X)\arrow[r,hook,"c_X"]\arrow[d]
+		&\operatorname{Div}(X)\arrow[d]\\
+		\operatorname{Pic}(X)\arrow[r,hook]
+		&\operatorname{Cl}(X).
+	\end{tikzcd}
+\]
+竖向箭头分别遗忘局部方程的标定、商去主除子；两支都满射。局部阶乘时，两支横向箭头都是同构。图中左下角把可逆层按抽象同构分类，右下角还允许在高余维处不局部自由的秩一反射层，后一解释将在下面证明。
+
+\ProseParagraphBreak
+
+这个定理只遗忘局部方程的整体标定，并未遗忘相对变换。选定一个非零有理截面，才能把一条抽象线丛具体嵌入 \(\mathcal K_X\)；改变该截面便改变嵌入，但只改变一个主除子。相应结果见\cite[第II章第6节，命题6.12--6.15及推论6.16，第143--145页]{Hartshorne1977}。
+
+\begin{example}\label{g5:exm:picard-projective-line}
+	设 \(k\) 为任意域，\(X=\mathbb P^1_k\)。每个仿射图的坐标环是单变量多项式环，故 \(X\) 局部阶乘。有限点对应首一不可约多项式 \(p(t)\)，其剩余域次数为 \(d=\deg p\)。直接在 \(t\) 图和 \(s=t^{-1}\) 图计算，得到
+	\[
+		\operatorname{div}(p(t))=[p]-d[\infty].
+	\]
+	于是每个除子都线性等价于某个整数倍的 \([\infty]\)。定义
+	\[
+		\deg\Bigl(\sum_x n_x[x]\Bigr)
+		=\sum_x n_x[\kappa(x):k].
+	\]
+	若 \(f=P(t)/Q(t)\)，其有限点零极点的总次数为 \(\deg P-\deg Q\)，无穷远阶为相反数，故主除子次数为零。因此不同整数倍的 \([\infty]\) 不线性等价，得到
+	\[
+		\operatorname{Pic}(\mathbb P^1_k)
+		\simeq\operatorname{Cl}(\mathbb P^1_k)
+		\xrightarrow{\;\deg\;}\mathbb Z.
+	\]
+
+	正生成元对应第十四章的 \(\mathcal O(1)\)。确实，令 \(t=x_1/x_0\)、\(s=x_0/x_1\)。除子 \([\infty]\) 在两图上的方程可取 \(1,s\)，所以除子层的基满足 \(e_1=t e_0\)；\(\mathcal O(1)\) 的基 \(x_0,x_1\) 也满足 \(x_1=t x_0\)。故
+	\[
+		\mathcal O_{\mathbb P^1}(n[\infty])\simeq\mathcal O_{\mathbb P^1}(n).
+	\]
+	其整体截面对应在仿射直线上无极点、在无穷远极点阶至多 \(n\) 的有理函数。因此
+	\[
+		\Gamma(\mathbb P^1_k,\mathcal O(n))
+		=
+		\begin{cases}
+			k\langle1,t,\ldots,t^n\rangle,&n\geq0,\\
+			0,&n<0.
+		\end{cases}
+	\]
+	这里的等式采用上述除子层与扭转层的识别。它同时说明非平凡线丛可以有很多整体截面，却没有处处不消失的整体基。这个计算是\cite[第II章第6节，命题6.4，第132--133页；推论6.17，第145页]{Hartshorne1977}中射影空间结论的一维情形。
+\end{example}
 
 \subsection{秩一反射层及除子类群}
 \label{g5:subsec:1702:04}
-待撰写
+
+现在取 \(X\) 为 Noether 正规整概形，\(K=K(X)\)。对一个未必 Cartier 的 Weil 除子 \(D=\sum n_x[x]\)，仍可对每个非空开集规定
+\[
+	\mathcal O_X(D)(U)
+	=
+	\{g\in K:\operatorname{ord}_x(g)+n_x\geq0
+	\;\text{对所有}\;x\in U\cap X^{(1)}\}.
+\]
+空集上的截面取零。赋值不等式对加法和乘正则函数封闭，所以这给出 \(\mathcal K_X\) 的模子层：相容的局部有理函数在非空交上相同，因而粘成同一个域元素；所有不等式也可局部检查。它与 Cartier 情形的定义相同。但要把它作为凝聚层使用，必须证明无穷多个不等式所定义的模仍有限生成。
+
+\begin{lemma}\label{g5:lem:divisorial-module-finite}
+	设 \(A\) 为 Noether 正规整环，\(K=\operatorname{Frac}A\)，并给定只有有限项非零的整数族 \(n_{\mathfrak p}\)，下标遍历高度一素理想。则
+	\[
+		M_D=
+		\{g\in K:v_{\mathfrak p}(g)+n_{\mathfrak p}\geq0
+		\;\text{对所有高度一的}\;\mathfrak p\}
+	\]
+	是有限秩一反射 \(A\) 模，且
+	\[
+		(M_D)_{\mathfrak p}
+		=\pi_{\mathfrak p}^{-n_{\mathfrak p}}A_{\mathfrak p}.
+	\]
+	对任意非零 \(a\in A\)，在 \(D(a)\) 中使用同一赋值条件所得的模正是 \((M_D)_a\)。
+\end{lemma}
+\begin{proof}
+	第九章已证明每个高度一素理想 \(\mathfrak p\) 是有限秩一反射模。其对偶可写为分式理想
+	\[
+		\mathfrak p^*=(A:\mathfrak p)
+		=\{c\in K:c\mathfrak p\subseteq A\}.
+	\]
+	有限呈示的 Hom 与局部化相容，所以在 \(\mathfrak p\) 处，这个对偶为 \(\pi_{\mathfrak p}^{-1}A_{\mathfrak p}\)；在另一高度一素理想 \(\mathfrak q\) 处，\(\mathfrak p_{\mathfrak q}=A_{\mathfrak q}\)，它的对偶也等于 \(A_{\mathfrak q}\)。
+
+	用有限多个因子构造分式理想
+	\[
+		J=
+		\prod_{n_{\mathfrak p}<0}\mathfrak p^{-n_{\mathfrak p}}
+		\ \cdot\
+		\prod_{n_{\mathfrak p}>0}(\mathfrak p^*)^{n_{\mathfrak p}}
+		\subseteq K.
+	\]
+	这里负系数处的指数 \(-n_{\mathfrak p}\) 是正整数；空乘积取 \(A\)。每个因子有限，故 \(J\) 是有限非零分式理想。对高度一素理想 \(\mathfrak q\)，除下标为 \(\mathfrak q\) 的因子外，其余因子都成为单位理想。因此
+	\[
+		J_{\mathfrak q}
+		=\pi_{\mathfrak q}^{-n_{\mathfrak q}}A_{\mathfrak q}.
+	\]
+	由\cref{g5:thm:reflexive-hull-intersection}，
+	\[
+		J^{**}
+		=\bigcap_{\operatorname{ht}\mathfrak q=1}J_{\mathfrak q}
+		=M_D.
+	\]
+	同一定理说明它有限、反射，并且在高度一处局部化后仍等于 \(J_{\mathfrak q}\)。这证明前两项。
+
+	对最后一项，在 \(A_a\) 中，高度一素理想对应于不含 \(a\) 的高度一素理想；包含 \(a\) 的因子 \(\mathfrak p\) 在局部化后成为单位理想，其对偶亦然。故 \(J_a\) 正是对 \(D(a)\) 上的系数族作相同构造得到的分式理想。又因 Hom 与局部化相容，
+	\[
+		(J^{**})_a\simeq(J_a)^{**}.
+	\]
+	这就是需要的相容性。
+\end{proof}
+
+\begin{theorem}\label{g5:thm:weil-reflexive-correspondence}
+	设 \(X\) 为 Noether 正规整概形。则：
+	\begin{enumerate}
+		\item 每个 Weil 除子 \(D\) 的层 \(\mathcal O_X(D)\) 都是秩一凝聚反射层。
+		\item 每个秩一凝聚反射层都同构于某个 \(\mathcal O_X(D)\)，而
+		\[
+			\mathcal O_X(D)\simeq\mathcal O_X(E)
+			\quad\Longleftrightarrow\quad D\sim E.
+		\]
+		\item 秩一凝聚反射层的同构类在
+		\[
+			[\mathcal F]\star[\mathcal G]
+			=[(\mathcal F\otimes_{\mathcal O_X}\mathcal G)^{\vee\vee}]
+		\]
+		下组成交换群，单位元为 \([\mathcal O_X]\)，逆元为 \([\mathcal F^\vee]\)。映射
+		\[
+			\operatorname{Cl}(X)\longrightarrow
+			\{\text{秩一凝聚反射层的同构类}\},
+			\qquad [D]\longmapsto[\mathcal O_X(D)]
+		\]
+		是群同构。
+		\item \(D\) 是 Cartier 除子，当且仅当 \(\mathcal O_X(D)\) 可逆。由此，\(\operatorname{Pic}(X)\hookrightarrow\operatorname{Cl}(X)\) 对应于把可逆层看成秩一反射层。
+	\end{enumerate}
+\end{theorem}
+\begin{proof}
+	在仿射图 \(U=\operatorname{Spec}A\) 上，前一引理给出有限反射模 \(M_D\)，并证明主开上的截面是它的局部化。因此第十三章的仿射模层对应给出
+	\(\mathcal O_X(D)|_U=\widetilde{M_D}\)。所以除子层凝聚；双对偶与仿射模双对偶相容，故它反射。其泛点茎为 \(K\)，所以秩一。
+
+	反过来，设 \(\mathcal F\) 为秩一凝聚反射层。它无挠，选择 \(\mathcal F_\eta\simeq K\) 后，就把 \(\mathcal F\) 嵌入有理函数层。每个余维一点 \(x\) 处，\(\mathcal F_x\) 是 DVR 上的有限无挠秩一模，故在 \(K\) 中有唯一表达
+	\[
+		\mathcal F_x=\pi_x^{-n_x}\mathcal O_{X,x}.
+	\]
+	这些 \(n_x\) 只有有限项非零。为证此点，在一张仿射图中把 \(\mathcal F\) 对应为有限非零分式理想 \(M\)。选 \(0\ne c\in M\)，再清去有限个生成元的共同分母 \(b\ne0\)，便有
+	\[
+		cA\subseteq M\subseteq b^{-1}A.
+	\]
+	只要 \(c,b\) 在高度一处的阶都为零，\(M\) 在该处就是 \(A\) 的局部化。第九章的有限支集结论和有限仿射覆盖于是保证所需有限性。
+
+	令 \(D=\sum n_x[x]\)。反射交公式在每张仿射图上把 \(\mathcal F\) 恢复为这些余维一茎的交，故 \(\mathcal F=\mathcal O_X(D)\)，连同到 \(\mathcal K_X\) 的嵌入也相同。若改变泛点处的识别，嵌入被乘以某个 \(h\in K^\times\)，于是 \(n_x\) 变成 \(n_x-\operatorname{ord}_x(h)\)；所得除子只改变一个主除子。
+
+	更一般地，一个同构 \(\mathcal O_X(D)\to\mathcal O_X(E)\) 在泛点处必是乘某个 \(h\in K^\times\)。无挠性使它在各开集上也是同一个乘法映射。比较余维一茎，得到
+	\[
+		E=D-\operatorname{div}(h).
+	\]
+	反之，这个等式使乘 \(h\) 给出同构。由此得到第二项以及类之间的双射。
+
+	接着证明群运算的具体公式。先在一张仿射图上，将两个除子模记为 \(I,J\subseteq K\)。乘法
+	\(I\otimes_AJ\to IJ\) 的核是挠模，因为在泛点处它是一维向量空间的同构。任何到整环 \(A\) 的线性函数都杀掉这个核，所以
+	\[
+		(I\otimes_AJ)^{**}\simeq(IJ)^{**}.
+	\]
+	在高度一处，\(I_{\mathfrak p}\) 和 \(J_{\mathfrak p}\) 都由一个分式生成，乘法使生成元的阶相加。再用反射交公式，得到
+	\[
+		(\mathcal O_X(D)\otimes\mathcal O_X(E))^{\vee\vee}
+		\simeq\mathcal O_X(D+E).
+	\]
+	这里的同构在各图上都由乘法诱导，因此粘合。
+
+	对偶的公式同样可以直接检验。一个 \(c\in K\) 属于 \((A:I)\)，当且仅当 \(cI\) 在所有高度一局部环中都包含于该局部环；充分性由 \(A\) 的交公式保证。若 \(I=M_D\)，这个条件就是 \(v_{\mathfrak p}(c)\geq n_{\mathfrak p}\)。所以
+	\[
+		\mathcal O_X(D)^\vee\simeq\mathcal O_X(-D).
+	\]
+	这些公式把 \(\star\) 对应到除子加法，故结合律、交换律、单位元及逆元全部成立；不需要另行假设未经双对偶修正的张量积仍反射。
+
+	最后，Cartier 情形的可逆性已经证明。若一般的 \(\mathcal O_X(D)\) 可逆，在平凡化开集上取其基 \(g_i\in K^\times\)。余维一茎的公式给出
+	\(\operatorname{ord}_x(g_i)=-n_x\)，所以 \(g_i^{-1}\) 是 \(D\) 在该开集上的有理方程。两组基之比为单位，因此它们定义 Cartier 除子，并由比较映射的单射性唯一恢复 \(D\)。
+\end{proof}
+
+这一定理使用了完整的有限性条件。凝聚性使局部模有限生成，才能清共同分母以及使 Hom 与局部化相容；Noether 正规性使双对偶由高度一局部化的交恢复。它不是把任意无挠秩一层都当成反射层。第十三章的 \((u,v)\subset k[u,v]\) 就是无挠秩一而不反射的例子，其双对偶为整个环。
+
+\begin{example}\label{g5:exm:cone-reflexive-product}
+	回到\cref{g5:exm:cone-weil-not-cartier}的局部二次锥，令 \(P=(u,w)A\)、\(\mathfrak m=(u,v,w)A\)，记相应的素除子为 \(D=V(P)\)。由余维一局部化计算，
+	\[
+		\mathcal O_X(-D)=\widetilde P,
+		\qquad
+		P^2=(u^2,uw,w^2)=u\mathfrak m.
+	\]
+	每个高度一素理想都不包含整个 \(\mathfrak m\)，所以 \(\mathfrak m\) 在所有这些位置局部化为单位理想。反射交公式给出
+	\[
+		\mathfrak m^{**}=A,\qquad
+		(P\otimes_AP)^{**}=(P^2)^{**}=uA\simeq A.
+	\]
+	可是 \(P^2=u\mathfrak m\ne uA\)，因为 \(\mathfrak m\ne A\)。普通乘积遗留了锥顶处的缺失，取双对偶才补回它。类群中因此有 \(2[D]=0\)，而 \([D]\ne0\)：若其类为零，素理想 \(P\) 将由一个元素生成，与前面的二生成元计算矛盾。
+
+	局部谱上的可逆层都平凡。确实，平凡化开覆盖中有一个开集包含唯一闭点，而这样的开集就是整个谱。因此此例 \(\operatorname{Pic}(X)=0\)，但 \(\operatorname{Cl}(X)\) 含非零的二阶元素。
+\end{example}
+
+还有一个便于使用的延伸结论。若开浸入 \(j:U\hookrightarrow X\) 的补集不含余维一点，则对每个 Weil 除子 \(D\)，有
+\[
+	\mathcal O_X(D)
+	\simeq j_*\mathcal O_U(D|_U).
+\]
+确实，对任一非空开集 \(V\subseteq X\)，两侧的截面都由同一函数域中的元素及同一组余维一不等式给出。于是秩一反射层由这样的 \(U\) 上的限制唯一恢复。可逆性却未必随之延伸：二次锥的 \(P\) 所对应层在去掉锥顶后可逆，在锥顶处仍只反射。这说明除子类群记录的余维一资料与 Picard 群要求的处处局部自由，具有不同的适用范围。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

@@ -8,7 +8,7 @@
 % * 挠率的坐标无关定义
 % * 无挠性和坐标标架
 % * 第一结构方程
-% * 平行标架的坐标实现
+% * 平行标架的坐标化与无挠性
 % 
 % 纲要内容结束
 
@@ -84,8 +84,6 @@
 	仍满足联络的两条函数乘法规则。利用 \(T^\nabla(Y,X)=-T^\nabla(X,Y)\)，差公式给出 \(T^{\nabla^0}=T^\nabla-\tfrac12T^\nabla-\tfrac12T^\nabla=0\)。若 \(\nabla\) 已无挠，则 \(\nabla+B\) 无挠当且仅当 \(B(X)Y=B(Y)X\)，这正是 \(\mathrm{T}M\) 值二阶协变张量的对称性。联络之差的唯一性和仿射性质已由\cref{g1:prop:connection-affine-space}给出，限制到该对称子空间即得结论。
 \end{proof}
 
-这个构造只解决无挠性。即使原联络保持某个度量，减去一半挠率后也未必继续保持它；章末习题将给出直接计算。我们应当把无挠性、度量相容性和平坦性分别检查。
-
 \begin{example}\label{g1:exm:torsion-free-curved}
 	在 \(\mathbb R^2\) 的坐标标架 \((\partial_x,\partial_y)\) 中规定
 	\[
@@ -111,6 +109,42 @@
 \end{example}
 
 后一个例子还能说明“把联络矩阵变成零”和“找到使所有坐标向量场平行的坐标”不同。它已有整体平行标架，但该标架的 Lie 括号不为零，不能成为坐标标架。
+
+\ProseParagraphBreak
+
+减去一半挠率会消去挠率，但可能改变联络对度量的作用，\cref{g1:ex:torsion-correction-breaks-metric}给出了一个算例。若切丛上已经给定度量，能否同时满足度量相容和无挠两个条件？度量相容给出内积的微分，三次轮换其中的向量场，再用无挠性换序，就能从这些等式中解出协变导数。
+
+\ProseParagraphBreak
+
+给定光滑黎曼度量，与它相容的唯一无挠联络称为\term[levicivitalianluo]{Levi-Civita 联络}[Levi-Civita connection]\footnote{列维-奇维塔（Tullio Levi-Civita，1873--1941），意大利数学家，发展了绝对微分学与张量分析，对微分几何有重要贡献。这里的名称对应由度量唯一确定的无挠联络，联系他以平行移动表达内在几何的工作。}。下面同时建立存在性、唯一性和直接计算的公式。
+
+\begin{theorem}[Levi-Civita 定理]\label{g1:thm:levi-civita}
+	设 \(M\) 为有限维、Hausdorff、第二可数的光滑流形，允许有边界，\(g\) 为 \(M\) 上的光滑黎曼度量。则切丛 \(\mathrm{T}M\) 上存在唯一与 \(g\) 相容且无挠的光滑联络 \(\nabla^g\)。
+\end{theorem}
+\begin{proof}
+	设这样的联络 \(\nabla\) 已经存在。把度量相容等式 \(X(g(Y,Z))=g(\nabla_XY,Z)+g(Y,\nabla_XZ)\) 对 \(X,Y,Z\) 循环写三次，取前两式之和减第三式。将 \(\nabla_YX\) 换成 \(\nabla_XY-[X,Y]\)，并用 \(\nabla_XZ-\nabla_ZX=[X,Z]\)、\(\nabla_YZ-\nabla_ZY=[Y,Z]\)，得到\term[koszulgongshi]{Koszul 公式}[Koszul formula]\footnote{科斯居尔（Jean-Louis Koszul，1921--2018），法国数学家，研究 Lie 代数上同调与微分几何，其工作也产生了同调代数中的 Koszul 复形。这个公式直接用度量及向量场括号恢复联络，联系其在微分几何中采用的不依赖坐标的代数写法。}。
+	\begin{equation}\label{g1:eq:koszul-formula}
+		\begin{aligned}
+			2g(\nabla_XY,Z)={}&X(g(Y,Z))+Y(g(Z,X))-Z(g(X,Y))\\
+			&-g(X,[Y,Z])+g(Y,[Z,X])+g(Z,[X,Y]).
+		\end{aligned}
+	\end{equation}
+	右侧由度量和三个向量场决定。若两个联络都满足所需条件，它们对每个 \(X,Y\) 给出的协变导数与任意 \(Z\) 的配对都相同，故二者相等。这个唯一性论证在任意开集上都成立。
+
+	为构造联络，在坐标图中记 \(g_{ij}=g(\partial_i,\partial_j)\)，\((g^{ij})=(g_{ij})^{-1}\)。坐标向量场的括号为零，因此从\eqref{g1:eq:koszul-formula}取出候选系数
+	\[
+		\Gamma^k_{ij}=\tfrac12\sum_\ell g^{k\ell}
+		(\partial_i g_{j\ell}+\partial_j g_{i\ell}-\partial_\ell g_{ij}).
+	\]
+	规定 \(\nabla_{\partial_i}\partial_j=\sum_k\Gamma^k_{ij}\partial_k\)，再按方向输入的函数线性和截面输入的 Leibniz 法则延拓。这是一组光滑局部联络系数，边界坐标中也光滑到边界，因为 \((g_{ij})\) 在每点正定，求逆和求导都可在局部光滑延拓中进行。系数对 \(i,j\) 对称，故联络无挠。将系数与 \(g\) 配对得到
+	\[
+		g(\nabla_{\partial_i}\partial_j,\partial_k)
+		+g(\partial_j,\nabla_{\partial_i}\partial_k)=\partial_i g_{jk}.
+	\]
+	等式来自两组系数中的 \(\partial_j g_{ik}\) 和 \(\partial_k g_{ij}\) 项相消。度量的协变微分是张量，故在坐标标架上为零便处处为零。所得局部联络均与同一 \(g\) 相容且无挠，由已证的局部唯一性在交叠处相等，于是粘合成全局联络。
+\end{proof}
+
+当 \(M\) 是度量曲面时，上述坐标系数就是\cref{g1:prop:surface-connection-properties}之后由度量导出的 Christoffel 系数。对 Euclid 空间中的浸入曲面，切向投影给出的联络已证明保持诱导度量且无挠，所以它也是该诱导度量的 Levi-Civita 联络。第九章用这个联络作平行移动；现在可在任意维数中从度量出发作同一构造。若给定非零挠率，\cref{g1:ex:metric-connection-determined-by-torsion}说明如何相对于 \(\nabla^g\) 恢复相应的度量联络。
 
 \subsection{第一结构方程}
 \label{g1:subsec:1504:03}
@@ -176,7 +210,11 @@
 
 这里的“第一”恒等式把挠率与曲率联系起来；上一节证明的 \(\mathrm{D}_{\operatorname{End}}R=0\) 通常称为第二 Bianchi 恒等式，它对任意向量丛联络成立，并不要求无挠。对有挠率的切丛联络，不能直接套用\eqref{g1:eq:torsion-free-cyclic-curvature}，必须保留\eqref{g1:eq:first-bianchi-identity}的左侧。
 
-\subsection{平行标架的坐标实现}
+\ProseParagraphBreak
+
+\subsecref{g1:subsec:C01:02}可与本节对读：从正交标架的联络矩阵算挠率与曲率，再在三维模型中逐项核验第二 Bianchi 恒等式。
+
+\subsection{平行标架的坐标化与无挠性}
 \label{g1:subsec:1504:04}
 
 挠率构造中的特殊数据，是 \(\mathrm{T}M\) 的纤维正好就是底空间的切向量空间。因此存在无需选择的 \(\mathrm{T}M\) 值一形式 \(X\mapsto X\)，也能对两个切丛截面取 Lie 括号。一般向量丛 \(E\) 的纤维可能是余切空间、张量空间，或者与切向量没有自然关系的向量空间；既没有默认的映射 \(\mathrm{T}M\to E\)，也没有默认的截面 Lie 括号。仅给 \(E\) 一个联络，便没有相应的规范挠率。

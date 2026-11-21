@@ -1,7 +1,7 @@
-% !TeX root = ../../Book5.tex
+﻿% !TeX root = ../../Book5.tex
 % 纲要标题：### 21.4 几何连通纤维
 % 纲要位置：几何学计划纲要.md，第 5899 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
@@ -18,25 +18,251 @@
 \section{几何连通纤维}
 \label{g5:sec:2104}
 
-待撰写
+上一节得到的因子分解满足 \(\mathcal O_Z\simeq h_*\mathcal O_X\)。这意味着底上的函数已经包含第一段态射所能提供的全部整体函数，却还没有直接说明每条纤维是否连通。取纤维通常不与零次直像交换，所以不能把这个等式直接张量剩余域来作结论。
+
+\ProseParagraphBreak
+
+一个不连通纤维上可以定义在一部分恒为一、在另一部分恒为零的函数。这个特殊函数满足 \(e^2=e\)，并且能唯一延伸到纤维的每一阶无穷小邻域。形式函数定理把这些相容的函数送入底点局部环的完备化，而局部环中没有非平凡幂等元。先沿这一步得到普通连通性，再处理剩余域扩张，就能完成 Stein 分解的几何部分。
 
 \subsection{纤维幂等元与连通分解}
 \label{g5:subsec:2104:01}
-待撰写
+
+\begin{proposition}\label{g5:prop:clopen-idempotents}
+	对任意概形 \(W\)，整体函数环 \(\Gamma(W,\mathcal O_W)\) 的幂等元与 \(|W|\) 的开闭子集自然一一对应。幂等元 \(e\) 对应
+	\[
+		U_e=\{w\in W:e_w=1\}.
+	\]
+	若 \(W\ne\varnothing\)，则 \(W\) 连通，当且仅当这个环的幂等元只有 \(0,1\)。
+\end{proposition}
+\begin{proof}
+	在局部环中，\(e(1-e)=0\) 且 \(e+(1-e)=1\)，所以两者至少有一个是单位。这迫使 \(e\) 等于零或一。若 \(e_w=1\)，则截面 \(1-e\) 在 \(w\) 的某个邻域上为零；若 \(e_w=0\)，同理 \(e\) 在某邻域上为零。因此 \(U_e\) 及其补集都是开集。
+
+	反过来，给定开闭子集 \(U\)，在 \(U\) 上取常数截面 \(1\)，在 \(W\setminus U\) 上取 \(0\)。由于这两开集不相交，层的粘合公理给出唯一的整体截面 \(e_U\)，且 \(e_U^2=e_U\)。两个构造在每个茎上互逆，因而整体互逆。最后，非空空间不连通恰好表示它有一个既非空又非全体的开闭子集。
+\end{proof}
+
+这项判别不要求 \(W\) 仿射，也不要求 \(W\) 约化。若 \(W\) Noether，它的连通分量只有有限个并且都是开闭的：不可约分量有限，每个连通分量是其中若干个的并，故这些连通分量与其补集都闭。这时相应的两两正交幂等元给出
+\[
+	\Gamma(W,\mathcal O_W)
+	\simeq\prod_i\Gamma(W_i,\mathcal O_{W_i}).
+\]
+这种乘积分解记录连通分量，环中其余的幂零元则可以记录每一分量内部的增厚。
+
+\begin{definition}\label{g5:def:geometrically-connected}
+	设 \(W\) 是域 \(k\) 上的概形。若对每个域扩张 \(K/k\)，概形 \(W_K\) 都连通，则称 \(W\) \term[jiheliantong]{几何连通}[geometrically connected]。若态射的每条纤维作为相应剩余域上的概形都几何连通，就称该态射具有几何连通纤维。
+\end{definition}
+
+本章所用的纤维在剩余域上固有。对这种对象，只检验一个代数闭包已经足够，下面给出这项事实的证明。
+
+\begin{lemma}\label{g5:lem:proper-geometric-connected-test}
+	设 \(W\ne\varnothing\) 为域 \(k\) 上的固有概形，\(\bar k\) 为一个代数闭包。则 \(W\) 几何连通，当且仅当 \(W_{\bar k}\) 连通。
+\end{lemma}
+\begin{proof}
+	只需证反向。由\cref{g5:thm:proper-cohomology-finite,g5:thm:flat-cohomology-base-change}，
+	\[
+		C=\Gamma(W_{\bar k},\mathcal O_{W_{\bar k}})
+	\]
+	是有限维 \(\bar k\) 代数，且它的形成与继续扩域交换。连通性说明 \(C\) 没有非平凡幂等元。有限维代数为 Artin 环，其谱是有限离散集，见\cref{g5:thm:artinian-zero-dimension}；再用上命题，\(\operatorname{Spec}C\) 必只有一点。因此 \(C\) 是局部环，其极大理想 \(\mathfrak n\) 幂零，剩余域是 \(\bar k\) 的有限扩张，故就是 \(\bar k\)。
+
+	对任意扩域 \(\Omega/\bar k\)，理想 \(\mathfrak n\otimes_{\bar k}\Omega\) 在 \(C\otimes_{\bar k}\Omega\) 中仍幂零，商环为 \(\Omega\)。所以这个环仍局部，没有非平凡幂等元。由平坦换底和上命题，\(W_\Omega\) 连通。
+
+	现在给定任意 \(K/k\)，取 \(K\) 的一个代数闭包 \(\Omega\)。其中所有在 \(k\) 上代数的元素组成 \(k\) 的一个代数闭包，可与所选的 \(\bar k\) 作 \(k\) 同构，故上一段说明 \(W_\Omega\) 连通。投影 \(W_\Omega\to W_K\) 是域扩张的基变换，忠实平坦且满射；连通空间的连续像连通，所以 \(W_K\) 连通。域扩张也保持非空性，结论成立。
+\end{proof}
+
+例如 \(\operatorname{Spec}\mathbb C\) 作为实概形连通，但扩域到 \(\mathbb C\) 后，因 \(\mathbb C\otimes_{\mathbb R}\mathbb C\simeq\mathbb C\times\mathbb C\)，它分成两个点。这个现象说明，纤维的连通性还需要经过扩域检验。
 
 \subsection{形式邻域中的幂等元提升}
 \label{g5:subsec:2104:02}
-待撰写
+
+幂零增厚会改变函数环，却不会改变开闭子集。这使幂等元比一般函数更容易提升。
+
+\begin{lemma}\label{g5:lem:nilpotent-idempotent-lifting}
+	设 \(j:W_0\hookrightarrow W\) 为由幂零拟凝聚理想层定义的闭浸入。限制映射在幂等元集合之间给出双射
+	\[
+		\operatorname{Idem}\Gamma(W,\mathcal O_W)
+		\xrightarrow{\;\sim\;}
+		\operatorname{Idem}\Gamma(W_0,\mathcal O_{W_0}).
+	\]
+	这里 \(\operatorname{Idem}B=\{e\in B:e^2=e\}\)。特别地，幂等元可以唯一提升；不要求整体截面映射本身满射。
+\end{lemma}
+\begin{proof}
+	在每张仿射图上，幂零理想包含在全部素理想中，所以闭浸入诱导底空间的同胚 \(|W_0|\simeq|W|\)。两边的开闭子集由此一一对应。应用\cref{g5:prop:clopen-idempotents}，在相应子集上取 \(1\)、在补集上取 \(0\)，就得到唯一提升。构造与限制相容，故得到的双射正是题中的限制映射。
+\end{proof}
+
+设 \((A,\mathfrak m,k)\) 为 Noether 局部环，\(h:X\to\operatorname{Spec}A\) 固有，记
+\[
+	X_n=X\times_A\operatorname{Spec}(A/\mathfrak m^n),
+	\qquad n\ge1.
+\]
+这些概形都以闭纤维 \(X_1\) 为底空间。由上引理，\(X_1\) 上的幂等元 \(e_1\) 有唯一的提升 \(e_n\) 到每个 \(X_n\)。唯一性保证 \(e_{n+1}|_{X_n}=e_n\)，所以
+\[
+	e=(e_n)_n\in\varprojlim_n\Gamma(X_n,\mathcal O_{X_n})
+\]
+仍为幂等元。若 \(e_1\ne0,1\)，则 \(e\ne0,1\)，因为逆极限到第一层的投影把它送回 \(e_1\)。
+
+\begin{proposition}\label{g5:prop:proper-functions-connected-fiber}
+	设 \(Z\) 为局部 Noether 概形，\(h:X\to Z\) 固有，并且由 \(h\) 给出的结构同态 \(\mathcal O_Z\to h_*\mathcal O_X\) 为同构。则 \(h\) 满射，每条纤维非空且连通。
+\end{proposition}
+\begin{proof}
+	先证满射。固有性使 \(h(X)\) 闭。若有 \(z\notin h(X)\)，取开邻域 \(V=Z\setminus h(X)\)，则 \(h^{-1}(V)=\varnothing\)。于是 \((h_*\mathcal O_X)|_V=0\)，与 \(\mathcal O_V\) 在点 \(z\) 的非零局部环矛盾。
+
+	固定 \(z\in Z\)，令 \(A=\mathcal O_{Z,z}\)。由形式函数定理的零次比较式\eqref{g5:eq:formal-functions-structure-ring}，有
+	\[
+		\widehat A
+		=\widehat{(h_*\mathcal O_X)_z}
+		\xrightarrow{\;\sim\;}
+		\varprojlim_n\Gamma
+			\bigl(X\times_Z\operatorname{Spec}(A/\mathfrak m_z^n),
+										\mathcal O\bigr).
+	\]
+	这里是环同构：其各阶比较由函数的限制与商映射构成，保持乘法和单位，所以取极限所得的模同构也保持环结构。
+
+	完备化 \(\widehat A\) 仍为局部环。直接说，一个元素若模 \(\mathfrak m_z\) 非零，它在每个局部商环 \(A/\mathfrak m_z^n\) 中都可逆；这些逆元唯一且相容，故给出它在 \(\widehat A\) 中的逆。模 \(\mathfrak m_z\) 为零的元素则不可能可逆。因此 \(\widehat A\) 只有 \(0,1\) 两个幂等元。若纤维 \(X_z\) 不连通，\cref{g5:prop:clopen-idempotents}给出一个非平凡幂等元 \(e_1\)，其唯一的相容提升会在右侧产生非平凡幂等元，与左侧局部性矛盾。
+\end{proof}
+
+射影情形的这一论证见\cite[第III章第11节，推论11.3及证明，第279--280页]{Hartshorne1977}；固有情形见\cite[第III章第4.3节，推论4.3.2，第131页]{Grothendieck1961EGAIII1}。它使用全部无穷小邻域的相容截面，而没有断言 \((h_*\mathcal O_X)\otimes\kappa(z)\to H^0(X_z,\mathcal O_{X_z})\) 一定为同构。
 
 \subsection{严格局部化及几何连通性}
 \label{g5:subsec:2104:03}
-待撰写
+
+要把普通纤维换成几何纤维，必须允许改变剩余域。第十五章的严格 Hensel 化把一个指定点附近的平展邻域汇集起来，并使剩余域成为可分闭域，见\cref{g5:thm:strict-henselization-universal}。对当前的连通性问题，可以把所需换底分成有限步，每一步都明确保留 Noether 性和平坦性。
+
+\begin{lemma}\label{g5:lem:finite-residue-extension-lift}
+	设 \((A,\mathfrak m,k)\) 为 Noether 局部环，\(L/k\) 为有限域扩张。存在有限自由且忠实平坦的局部 \(A\) 代数 \(A'\)，其极大理想为 \(\mathfrak mA'\)，并有指定的剩余域同构 \(A'/\mathfrak mA'\simeq L\)。特别地，\(A'\) 仍 Noether。
+\end{lemma}
+\begin{proof}
+	先设 \(L=k(\alpha)\)，并取 \(\alpha\) 的首一最小多项式 \(\bar F\in k[T]\)。把其系数任意提升到 \(A\)，得到首一多项式 \(F\)，令
+	\[
+		A'=A[T]/(F).
+	\]
+	首一除法表明 \(A'\) 是秩为 \(\deg F>0\) 的自由 \(A\) 模，因此忠实平坦且有限。每个极大理想在整扩张 \(A\subset A'\) 下都收缩为 \(A\) 的极大理想 \(\mathfrak m\)，而 \(A'/\mathfrak mA'=k[T]/(\bar F)=L\) 是域，所以 \(A'\) 只有极大理想 \(\mathfrak mA'\)。有限代数又保证它 Noether。
+
+	一般的有限扩张可写成有限塔 \(k\subset k(\alpha_1)\subset\cdots\subset k(\alpha_1,\ldots,\alpha_r)=L\)。对每一步在前一步所得的局部环上重复这个构造。有限自由扩张的复合仍有限自由，极大理想逐步由原来的 \(\mathfrak m\) 扩张，剩余域也逐步变为指定的域。此构造不要求扩张可分。
+\end{proof}
+
+可分扩张时，可取一个本原元，且 \(\bar F'(\alpha)\ne0\)。上面局部环中的 \(F'\) 因剩余值非零而为单位，所以这一步实际上是平展的。这正是严格局部化中用于扩大剩余域的有限平展邻域。
+
+\begin{theorem}\label{g5:thm:proper-functions-connected-fibers}
+	设 \(Z\) 为局部 Noether 概形，\(h:X\to Z\) 为固有态射。若结构同态 \(\mathcal O_Z\to h_*\mathcal O_X\) 为同构，则 \(h\) 的纤维非空且几何连通。
+\end{theorem}
+\begin{proof}
+	固定 \(z\in Z\)，令 \(A=\mathcal O_{Z,z}\)、\(k=\kappa(z)\)。局部化 \(\operatorname{Spec}A\to Z\) 平坦，由\cref{g5:thm:flat-cohomology-base-change}，换底后的结构层直像仍是 \(\mathcal O_{\operatorname{Spec}A}\)。对任意有限扩张 \(L/k\)，取上引理中的局部环 \(A'\)。再次平坦换底，得到
+	\[
+		(h_{A'})_*\mathcal O_{X_{A'}}\simeq\mathcal O_{\operatorname{Spec}A'}.
+	\]
+	态射 \(h_{A'}\) 仍固有，底仍 Noether，所以\cref{g5:prop:proper-functions-connected-fiber}适用。它在唯一闭点的纤维正是 \(X_z\times_k L\)，因此这条纤维非空且连通。
+
+	现在取代数闭包 \(\bar k/k\)。若 \(X_z\times_k\bar k\) 不连通，就有一个非平凡幂等元
+	\[
+		e\in\Gamma(X_z\times_k\bar k,\mathcal O)
+				=\Gamma(X_z,\mathcal O_{X_z})\otimes_k\bar k.
+	\]
+	后一个等式仍来自平坦基变换。\(e\) 是有限个纯张量的和，其系数落在某个有限扩张 \(L/k\) 中。由于从 \(L\) 到 \(\bar k\) 张量为忠实平坦，原来的张量环单射到扩域后的张量环，所以 \(e^2=e\) 已经在这个有限层上成立，且 \(e\) 既不为零也不为一。于是 \(X_z\times_kL\) 不连通，与上一段矛盾。因此代数闭包上的纤维连通；由\cref{g5:lem:proper-geometric-connected-test}，它在任意扩域后仍连通。非空性已由上一命题及域扩张的忠实平坦性得到。
+\end{proof}
+
+上面的证明也说明，几何连通性不需要 \(h\) 平坦。这里用的平坦性属于两次底变换，而结构层在底上可能不平坦。固有版本的几何连通性加强见\cite[第III章第4.3节，注4.3.4，第131--132页]{Grothendieck1961EGAIII1}。
+
+\ProseParagraphBreak
+
+纯不可分扩域本身不会把一个连通分量分开。具体地，若 \(L/k\) 为纯不可分代数扩张，则对任意 \(k\) 概形 \(W\)，投影 \(W_L\to W\) 在底空间上为同胚。只需在仿射图 \(W=\operatorname{Spec}B\) 上核对：特征为 \(p>0\) 时，环 \(B\otimes_kL\) 整于 \(B\)，且对其中任一元素 \(u\)，总有某个 \(r\ge0\) 使 \(u^{p^r}\in B\)。因此一个素理想是否包含 \(u\)，完全由它在 \(B\) 中的收缩是否包含 \(u^{p^r}\) 决定，所以收缩映射是单射。由整扩张的素理想上方存在性，它也是满射，整态射又闭，故为同胚。任意进一步换底后同一计算仍成立。特征零时纯不可分扩张只有恒等扩张。由此，先扩到可分闭包再扩到代数闭包不会改变底空间的连通性，这与严格局部化的检验相符。
+
+\begin{corollary}\label{g5:cor:stein-fiber-components}
+	设 \(S\) 局部 Noether，\(f:X\to S\) 固有，并取\cref{g5:thm:stein-finite-factorization}的分解 \(X\xrightarrow{h}Z\xrightarrow{g}S\)。则 \(h\) 具有非空几何连通纤维。对每个 \(s\in S\)，\(Z_s\) 的点与 \(X_s\) 的连通分量自然一一对应。
+\end{corollary}
+\begin{proof}
+	有限态射的源 \(Z\) 仍局部 Noether，而上一节已证 \(h\) 固有及 \(\mathcal O_Z\simeq h_*\mathcal O_X\)，所以主定理给出第一项。
+
+	写 \(Z_s=\operatorname{Spec}B\)，其中 \(B\) 是有限维 \(\kappa(s)\) 代数。其谱有限离散，按点的开闭分解把 \(B\) 写成有限个非零 Artin 局部环的乘积 \(B=\prod_i B_i\)。令 \(z_i\) 为第 \(i\) 块的点。\(X_s\) 相应分为互不相交的开闭子概形
+	\[
+		W_i=X\times_Z\operatorname{Spec}B_i.
+	\]
+	\(B_i\) 的极大理想幂零，所以 \(X_{z_i}\hookrightarrow W_i\) 是幂零闭浸入，底空间相同。第一项说明 \(X_{z_i}\) 非空且连通，因此各 \(W_i\) 非空且连通。它们正好是 \(X_s\) 的全部连通分量，对应由 \(h\) 唯一确定。
+\end{proof}
+
+由\cref{g5:thm:stein-finite-factorization,g5:thm:proper-functions-connected-fibers}得到的典范分解称为\term[Steinfenjie]{Stein 分解}[Stein factorization]。对几何底点作同一分解，有限几何纤维的点同样给出原几何纤维的连通分量。每个局部 Artin 块贡献一个点，而它对代数维数的贡献还取决于块的长度及剩余域的次数。普通纤维的对应亦见\cite[第III章第4.3节，推论4.3.3，第131页]{Grothendieck1961EGAIII1}。
 
 \subsection{Stein 分解的唯一性}
 \label{g5:subsec:2104:04}
-待撰写
+
+有限中间概形由一个明确的代数层构造。唯一性应保留这个代数层条件，而不能只保留纤维的拓扑性质。
+
+\begin{theorem}\label{g5:thm:stein-factorization-unique}
+	设 \(S\) 局部 Noether，\(f:X\to S\) 固有，记
+	\[
+		Z=\operatorname{Spec}_S(f_*\mathcal O_X),\qquad
+		f=g\circ h
+	\]
+	为上一节的典范分解。若另有分解 \(f=g'\circ h'\)，其中 \(g':Z'\to S\) 有限，且结构同态 \(\mathcal O_{Z'}\to h'_*\mathcal O_X\) 为同构，则存在唯一的 \(S\) 同构 \(\alpha:Z'\to Z\)，使 \(\alpha\circ h'=h\)。
+\end{theorem}
+\begin{proof}
+	把给定的结构层同构沿 \(g'\) 作直像，得到拟凝聚 \(\mathcal O_S\) 代数的同构
+	\[
+		g'_*\mathcal O_{Z'}
+			\xrightarrow{\;\sim\;}g'_*h'_*\mathcal O_X
+			=f_*\mathcal O_X.
+	\]
+	有限态射仿射，由\cref{g5:cor:affine-relative-spec-equivalence}，这个同构的逆唯一对应一个 \(S\) 同构 \(\alpha:Z'\to Z\)。将它与 \(h'\) 复合，拉回函数所得的代数层同态正是 \(f_*\mathcal O_X\to f_*\mathcal O_X\) 的恒等映射。因此由相对谱泛性质\cref{g5:thm:relative-spec-universal}，有 \(\alpha h'=h\)。
+
+	若另一个 \(S\) 同构也满足此式，则其函数拉回同态与 \(g'_*\mathcal O_{Z'}\to f_*\mathcal O_X\) 复合仍为恒等。后一同态是同构，所以它必是已经确定的逆同态。仿射反变等价遂给出唯一性。
+\end{proof}
+
+事实上，任取一个仿射 \(S\) 概形 \(T=\operatorname{Spec}_S\mathcal B\)，相对谱泛性质把 \(X\to T\) 对应于 \(\mathcal B\to f_*\mathcal O_X\)，也就对应于唯一的 \(Z\to T\)。因此 \(h:X\to Z\) 保留了所有映到仿射 \(S\) 概形的态射；有限中间概形的唯一性是这一性质在上述结构层条件下的应用。
+
+\begin{example}\label{g5:exm:connected-finite-factorization-not-unique}
+	取 \(k=\mathbb F_p(s)\)、\(L=k(a)\)，其中 \(a^p=s\)。因为 \(s\notin k^p\)，有 \([L:k]=p\)。有限态射 \(f:\operatorname{Spec}L\to\operatorname{Spec}k\) 具有非空几何连通纤维：扩到代数闭包后，其环为
+	\[
+		L\otimes_k\bar k\simeq\bar k[T]/((T-a_0)^p),
+		\qquad a_0^p=s,
+	\]
+	只有一个点。因而下面两种分解都具有“第一段固有且几何连通，第二段有限”的性质：
+	\[
+		\begin{aligned}
+			\operatorname{Spec}L&\xrightarrow{\mathrm{id}}\operatorname{Spec}L
+					\xrightarrow{f}\operatorname{Spec}k,\\
+			\operatorname{Spec}L&\xrightarrow{f}\operatorname{Spec}k
+					\xrightarrow{\mathrm{id}}\operatorname{Spec}k.
+		\end{aligned}
+	\]
+	两个中间概形不可能在 \(k\) 上同构，因为函数环的 \(k\) 维数分别为 \(p\) 和一。第一种是典范 Stein 分解；第二种的第一段满足 \(f_*\mathcal O_{\operatorname{Spec}L}=L\ne k\)，所以不满足唯一性定理的结构层条件。源与靶都是正规整概形，这也不能补回缺失的条件。
+\end{example}
 
 \subsection{正规性和有限双有理特例}
 \label{g5:subsec:2104:05}
-待撰写
+
+双有理性使整体函数可以放进同一个函数域，正规性则用来排除其中新增的整元素。先看源正规对中间概形的影响。
+
+\begin{proposition}\label{g5:prop:normal-source-stein-normal}
+	设 \(X,S\) 为局部 Noether 整概形，\(f:X\to S\) 固有且支配。若 \(X\) 正规，则其 Stein 中间概形 \(Z=\operatorname{Spec}_S(f_*\mathcal O_X)\) 也正规且整。
+\end{proposition}
+\begin{proof}
+	对非空仿射开集 \(U=\operatorname{Spec}A\subseteq S\)，令 \(W=f^{-1}(U)\)、\(B=\Gamma(W,\mathcal O_X)\)。支配性使 \(W\) 非空，它是正规整概形。因此 \(B\) 通过在泛型点取值嵌入 \(K(X)\)，是整环；固有凝聚直像又保证它为有限 \(A\) 模。
+
+	我们核对 \(B\) 整闭。若 \(\xi\in\operatorname{Frac}B\subseteq K(X)\) 整于 \(B\)，则同一首一方程在每个 \(\mathcal O_{X,x}\)（\(x\in W\)）上成立。正规性给出 \(\xi\in\mathcal O_{X,x}\)。一个有理函数在 \(W\) 每个点的局部环中都正则，就给出 \(W\) 的整体正则函数：逐点取代表它的邻域截面，在交上它们代表同一个有理函数，整性保证截面相等，故可粘合。因此 \(\xi\in B\)。
+
+	所以 \(Z\) 的这些仿射图 \(\operatorname{Spec}B\) 都正规且整。又由\cref{g5:cor:stein-fiber-components}，\(h:X\to Z\) 满射，故 \(Z\) 是不可约空间 \(X\) 的连续像；结合各图约化，得到 \(Z\) 整。
+\end{proof}
+
+\begin{corollary}\label{g5:cor:proper-birational-connected-fibers}
+	设 \(X,Y\) 为局部 Noether 整概形，\(Y\) 正规，\(f:X\to Y\) 固有且双有理。则结构同态
+	\[
+		\mathcal O_Y\xrightarrow{\;\sim\;}f_*\mathcal O_X
+	\]
+	为同构，且 \(f\) 的每条纤维非空、几何连通。这里不要求 \(X\) 正规。
+\end{corollary}
+\begin{proof}
+	取非空仿射开集 \(U=\operatorname{Spec}A\subseteq Y\)，令 \(B=\Gamma(f^{-1}(U),\mathcal O_X)\)。双有理性和源的整性给出
+	\[
+		A\subseteq B\subseteq K(X)=K(Y)=\operatorname{Frac}A.
+	\]
+	固有有限性说明 \(B\) 是有限 \(A\) 模，因而每个元素都整于 \(A\)。正规整概形的仿射坐标环整闭，所以 \(B\subseteq A\)，从而 \(B=A\)。这些同构都是原结构同态的限制，因此在开集交上相容，得到所述代数层同构。再应用\cref{g5:thm:proper-functions-connected-fibers}即可。
+\end{proof}
+
+这一结论的射影版本见\cite[第III章第11节，推论11.4，第280页]{Hartshorne1977}。如果 \(f\) 还有限，那么它本身就是同构：在每张仿射靶图上，有限态射写为 \(\operatorname{Spec}B\to\operatorname{Spec}A\)，刚才的整闭性论证直接给出 \(B=A\)。这恢复了\cref{g5:prop:finite-birational-normal-target}的环论判别。固有双有理而不有限时，几何连通纤维可以是正维的；连通性并没有把整条例外曲线压缩成一个约化点。
+
+\ProseParagraphBreak
+
+正规靶的条件不能删除。设 \(\operatorname{char}k\ne2\)，取结点曲线
+\[
+	C=\operatorname{Spec}k[x,y]/(y^2-x^2(x+1)).
+\]
+由\cref{g5:exm:node-conductor}，它的正规化为 \(\mathbb A^1_k\to C\)，其中 \(x=t^2-1\)、\(y=t(t^2-1)\)。这是有限、从而固有的双有理态射，源正规；但在结点 \((x,y)\) 上方的纤维环为 \(k[t]/(t^2-1)\simeq k\times k\)，纤维有两个连通分量。源正规用于保证 Stein 中间概形正规，靶正规则用于使有限双有理中间部分消失，它们在证明中承担不同作用。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

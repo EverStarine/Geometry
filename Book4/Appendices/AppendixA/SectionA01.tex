@@ -1,0 +1,290 @@
+% !TeX root = ../../Book4.tex
+% 正文状态：初稿；尚未正式审核。
+
+\section{Stein 空间的判据}
+\label{g4:sec:A01}
+
+局部复坐标中的全纯函数很多，能在整个流形上定义的全纯函数却可能很少。例如在紧连通复流形上，全纯函数由最大模原理必为常数。因此，要用函数描述一个非紧复流形，既须问全局函数能否辨认不同点和切方向，又须问这些函数能否控制点向无穷远或缺失边界的逃逸。Stein 条件将这两类要求放在同一个定义中；严格多重次调和穷竭则把它们转化为一个实函数的正性与紧性条件。
+
+\subsection{全纯凸性和可分性}
+\label{g4:subsec:A01:01}
+
+在实线性空间中，凸包由线性函数的上界描述。复流形没有预先给定的全局线性坐标，但可以让所有全纯函数参与同一类比较。以下 \(\mathcal O(X)\) 表示复流形 \(X\) 上的全局全纯函数环。
+
+\begin{definition}\label{g4:def:A01:holomorphic-hull}
+	设 \(X\) 为 Hausdorff、第二可数的复流形，\(K\subset X\) 为非空紧集。集合
+	\begin{equation}\label{g4:eq:A01:holomorphic-hull}
+		\widehat K_{\mathcal O(X)}
+		=\left\{x\in X:
+		|f(x)|\le\sup_{y\in K}|f(y)|
+		\;\text{对每个}\;f\in\mathcal O(X)\;\text{成立}\right\}
+	\end{equation}
+	称为 \(K\) 在 \(X\) 中的\term[quanchuntubao]{全纯凸包}[holomorphic hull]。
+	若 \(\widehat K_{\mathcal O(X)}=K\)，称 \(K\) 为
+	\term[quanchuntuji]{全纯凸集}[holomorphically convex set]。
+	若每个非空紧集 \(K\subset X\) 的全纯凸包均紧，则称 \(X\) 为
+	\term[quanchuntuliuxing]{全纯凸}[holomorphically convex]的。
+\end{definition}
+\symidx{\(\widehat K_{\mathcal O(X)}\)：紧集在复流形中的全纯凸包}
+
+凸包中的点，是仅凭所有全纯函数在 \(K\) 上的模上界仍无法排除的点。由连续性，式\eqref{g4:eq:A01:holomorphic-hull}是闭集的交，所以凸包总在 \(X\) 中闭；全纯凸性要求的额外内容是紧性。在非紧空间里，闭性并不能防止凸包向缺失边界累积。
+
+\ProseParagraphBreak
+
+定义立即给出 \(K\subset\widehat K_{\mathcal O(X)}\)，以及
+\[
+	K\subset L
+	\quad\Longrightarrow\quad
+	\widehat K_{\mathcal O(X)}\subset\widehat L_{\mathcal O(X)}.
+\]
+若 \(\widehat K_{\mathcal O(X)}\) 紧，则它本身全纯凸。事实上，对每个全纯 \(f\)，有
+\[
+	\sup_{\widehat K_{\mathcal O(X)}}|f|=\sup_K|f|;
+\]
+再取一次凸包就没有增加新的不等式或新的点。另一方面，若 \(x\notin\widehat K_{\mathcal O(X)}\)，则存在一个全纯函数 \(f\) 满足
+\[
+	|f(x)|>\sup_K|f|.
+\]
+这说明凸包之外的点确实能被某个全局函数从 \(K\) 中分离出来。
+
+\begin{definition}\label{g4:def:A01:stein-manifold}
+	设 \(X\) 为复维数 \(n\) 的 Hausdorff、第二可数复流形。若满足以下三条条件，则称 \(X\) 为
+	\term[Steinliuxing]{Stein 流形}[Stein manifold]：
+	\begin{enumerate}
+		\item \(X\) 全纯凸；
+		\item 对任意不同的 \(x,y\in X\)，存在 \(f\in\mathcal O(X)\)，使 \(f(x)\ne f(y)\)；
+		\item 对每个 \(x\in X\)，存在 \(f_1,\ldots,f_n\in\mathcal O(X)\)，使
+		\[
+			\mathrm df_1|_x,\ldots,\mathrm df_n|_x
+			\quad\text{在}\;\mathrm T_x^{*\,1,0}X\;\text{中线性无关。}
+		\]
+	\end{enumerate}
+	第二条称为\term[quanchunkefenxing]{全纯可分性}[holomorphic separability]。
+\end{definition}
+\footnote{施坦（Friedrich Karl Stein，1913--2000），德国数学家，研究多复变函数与复空间，以全纯凸性和全局函数研究复流形的整体结构。这里的 Stein 条件要求有足够多的整体全纯函数分离点并控制全纯凸包，联系其以整体函数研究复空间的方法。此处是 Karl Stein，与调和分析中的 Elias Stein 不同。}
+
+第三条由全纯逆映射定理等价于：\(f=(f_1,\ldots,f_n)\) 在 \(x\) 的某个邻域上给出全纯坐标。它要求坐标函数可以延伸到整个 \(X\)，同时允许为不同的点选择不同的一组函数。第二条分离两个点，第三条分离一个点处的切方向；二者不能仅凭“流形已有局部坐标”来验证。
+
+\ProseParagraphBreak
+
+这里采用的是 \cite[定义5.1.3，第116页]{Hormander1990SCV} 的经典三条件表述。其中可数性已由第二可数流形约定保证：可取可数个相对紧坐标邻域覆盖 \(X\)，其有限并的闭包给出可数紧穷竭。把局部坐标条件明确写出，也使后面讨论奇异复空间时能够指出需要替换哪一项。
+
+\begin{proposition}\label{g4:prop:A01:closed-submanifold}
+	设 \(X\) 为 Stein 流形，\(Y\subset X\) 为闭的光滑复子流形，则 \(Y\) 按诱导复结构也是 Stein 流形。
+\end{proposition}
+\begin{proof}
+	先控制凸包。对非空紧集 \(K\subset Y\)，每个 \(f\in\mathcal O(X)\) 的限制都在 \(\mathcal O(Y)\) 中，因此
+	\[
+		\widehat K_{\mathcal O(Y)}
+		\subset Y\cap\widehat K_{\mathcal O(X)}.
+	\]
+	右端因 \(Y\) 闭、\(\widehat K_{\mathcal O(X)}\) 紧而紧；左端在 \(Y\) 中闭，故也紧。这里仅使用限制函数，不必预先证明 \(Y\) 上的全纯函数能延拓到 \(X\)。
+
+	\(X\) 上分离两个点的函数限制到 \(Y\)，仍分离这两个点。若 \(y\in Y\)、\(\dim_{\mathbb C}Y=m\)，取由全局函数 \(f_1,\ldots,f_n\) 给出的 \(X\) 的局部坐标。微分
+	\[
+		\mathrm d(f_1,\ldots,f_n)|_{\mathrm T_y^{1,0}Y}
+		:\mathrm T_y^{1,0}Y\longrightarrow\mathbb C^n
+	\]
+	单射，所以其矩阵有一个非零的 \(m\) 阶子式。选出相应的 \(m\) 个坐标函数，它们在 \(Y\) 上的限制便满足第三条条件。
+\end{proof}
+
+紧性同时说明全纯可分性的作用。设 \(X\) 为紧连通复流形，\(f\in\mathcal O(X)\)。连续函数 \(|f|\) 取得最大值，在取得最大值的坐标球中沿复直线使用一元最大模原理，可知 \(f\) 在一个邻域中为常数；连通性与恒等定理使它在整个 \(X\) 上为常数。因此，正维数紧连通复流形虽然全纯凸，却不全纯可分，也就不是 Stein 流形。
+
+\subsection{严格 psh 穷竭}
+\label{g4:subsec:A01:02}
+
+全纯凸性同时涉及所有全纯函数，直接检验未必容易。第十四章的 Levi 形式提供了另一种描述：在复流形上对实光滑函数 \(\rho\) 取局部复 Hessian
+\[
+	\mathcal L_\rho(x;v,\bar v)
+	=\sum_{j,k=1}^n
+	\frac{\partial^2\rho}{\partial z_j\partial\bar z_k}(x)
+	v_j\bar v_k.
+\]
+\Cref{g4:prop:1405:levi-criterion}的全纯换坐标公式保证，这个 Hermitian 型及其正定性不依赖坐标。因而严格 psh 函数的定义同样适用于复流形。
+
+\ProseParagraphBreak
+
+连续函数 \(\rho:X\to\mathbb R\) 是穷竭函数，仍指每个闭次水平集
+\[
+	K_c=\{x\in X:\rho(x)\le c\}
+\]
+都紧。这与每个开次水平集 \(\{\rho<c\}\) 相对紧等价：一个方向用
+\(\overline{\{\rho<c\}}\subset K_c\)，另一个方向用
+\(K_c\subset\{\rho<c+1\}\) 及 \(K_c\) 的闭性。特别地，\(\rho\) 有全局下界：取一个非空 \(K_c\)，它上的最小值同时控制 \(K_c\) 内外的函数值。
+
+\begin{theorem}[Stein 流形的穷竭判据]\label{g4:thm:A01:stein-exhaustion}
+	设 \(X\) 为 Hausdorff、第二可数的有限维复流形。则以下两项等价：
+	\begin{enumerate}
+		\item \(X\) 是 Stein 流形；
+		\item 存在实光滑严格 psh 函数 \(\rho\in C^\infty(X,\mathbb R)\)，使
+		\(\{\rho\le c\}\) 对每个 \(c\in\mathbb R\) 都紧。
+	\end{enumerate}
+\end{theorem}
+
+本附录把这项整体判据作为外部定理使用，精确版本见
+\cite[定理5.1.6，第117--118页；定理5.2.10，第127--129页]{Hormander1990SCV}。
+前一个定理从全纯凸性和全局坐标函数构造严格 psh 穷竭；后一个定理用带权 \(\bar\partial\) 求解与全纯逼近，从穷竭恢复全纯凸性、点分离及局部坐标。本节以下算例直接验证相应条件；\secref{g4:sec:A03}再说明其中求解与分离的分析机制。
+
+\ProseParagraphBreak
+
+严格性与穷竭性承担不同任务。在每个复坐标球中，\(|z|^2\) 都严格 psh，所以局部严格 psh 势的存在对所有复流形都成立。即使一个函数在整个 \(X\) 上严格 psh，它也可能在点逃离每个紧集时仍有界。穷竭条件恰好排除了这类逃逸：若 \((x_\nu)\) 最终离开 \(X\) 的每个紧集，则 \(\rho(x_\nu)\to+\infty\)。否则存在实数 \(c\) 和无穷子列落在同一紧集 \(K_c\) 中，与该逃逸条件矛盾。
+
+\begin{proposition}\label{g4:prop:A01:proper-immersion-exhaustion}
+	设 \(X\) 为 Hausdorff、第二可数复流形，
+	\(F=(f_1,\ldots,f_N):X\to\mathbb C^N\) 为固有全纯浸入。
+	这里固有是指每个紧集的逆像都紧。
+	则
+	\[
+		\rho=\sum_{j=1}^N|f_j|^2
+	\]
+	是光滑严格 psh 穷竭函数，因此 \(X\) 是 Stein 流形。
+\end{proposition}
+\begin{proof}
+	对 \(v\in\mathrm T_x^{1,0}X\)，全纯性给出
+	\[
+		\mathcal L_\rho(x;v,\bar v)
+		=\sum_{j=1}^N|\mathrm df_j|_x(v)|^2
+		=|\mathrm dF_x(v)|^2.
+	\]
+	浸入条件使右端对每个非零 \(v\) 为正。若 \(c\ge0\)，则
+	\(\{\rho\le c\}=F^{-1}(\overline B_{\sqrt c}(0))\)，由固有性为紧集；若 \(c<0\)，该集合为空。因此满足\cref{g4:thm:A01:stein-exhaustion}的第二项。
+\end{proof}
+
+这个计算还解释了为什么全纯函数的平方模经常出现在穷竭的构造中：微分的平方模给出 Levi 正性，函数值的增长控制紧性。若把 \(\rho\) 换成光滑凸增函数 \(\chi\) 与它的复合，则
+\[
+	\mathcal L_{\chi\circ\rho}(v,\bar v)
+	=\chi'(\rho)\mathcal L_\rho(v,\bar v)
+	+\chi''(\rho)|\partial\rho(v)|^2.
+\]
+在 \(\chi'>0\)、\(\chi''\ge0\) 且 \(\chi(t)\to+\infty\) 时，严格 psh 性和穷竭性都保留。这样可以调整穷竭函数的增长速度，为后面的带权估计选择权函数。
+
+\subsection{仿射簇、域及非 Stein 模型}
+\label{g4:subsec:A01:03}
+
+先从定义检验最基本的空间。对于 \(\mathbb C^n\) 中的非空紧集 \(K\)，坐标函数给出
+\[
+	\widehat K_{\mathcal O(\mathbb C^n)}
+	\subset\prod_{j=1}^n
+	\left\{|z_j|\le\sup_K|z_j|\right\}.
+\]
+右端紧，左端闭，故 \(\mathbb C^n\) 全纯凸。坐标函数既分离点，又在每点给出坐标，所以 \(\mathbb C^n\) 是 Stein 流形。与此对应，\(\rho(z)=|z|^2\) 的 Levi 矩阵是单位矩阵，闭次水平集是闭球。
+
+\begin{example}[穿孔平面]\label{g4:exm:A01:cstar}
+	在 \(\mathbb C^*=\mathbb C\setminus\{0\}\) 上，两个全纯函数 \(z\) 和 \(z^{-1}\) 分别控制无穷远与穿孔处。对非空紧集 \(K\subset\mathbb C^*\)，设
+	\[
+		r=\min_K|z|>0,\qquad R=\max_K|z|.
+	\]
+	它的全纯凸包包含于紧圆环 \(\{r\le|z|\le R\}\)，因而紧。函数 \(z\) 本身又分离点并给出局部坐标，所以 \(\mathbb C^*\) 是 Stein 流形。
+
+	相应的严格 psh 穷竭可以写成
+	\[
+		\rho(z)=|z|^2+|z|^{-2},\qquad
+		\frac{\partial^2\rho}{\partial z\partial\bar z}
+		=1+|z|^{-4}>0.
+	\]
+	它在 \(z\to0\) 和 \(|z|\to\infty\) 时都趋于 \(+\infty\)。
+	只保留 \(|z|^2\) 就会失去对穿孔处的控制。
+\end{example}
+
+\begin{example}[闭光滑仿射簇]\label{g4:exm:A01:smooth-affine}
+	设 \(Y\subset\mathbb C^N\) 是由有限个复多项式的共同零点给出的光滑复仿射簇，赋予其解析复流形结构。它在 \(\mathbb C^N\) 中闭，因此由
+	\cref{g4:prop:A01:closed-submanifold}是 Stein 流形。
+	这一结论也适用于任意闭的光滑复解析子流形，并不要求定义方程为多项式。
+
+	把嵌入记为 \(\iota:Y\hookrightarrow\mathbb C^N\)，
+	\(\rho=|\iota|^2\) 的 Levi 形式为
+	\[
+		\mathcal L_\rho(y;v,\bar v)=|\mathrm d\iota_y(v)|^2>0
+		\qquad(v\ne0).
+	\]
+	闭性使 \(Y\cap\overline B_R(0)\) 紧，所以 \(\rho\) 也是穷竭。这是同一结论的函数计算。
+	例如光滑仿射曲线
+	\[
+		Y=\{(z,w)\in\mathbb C^2:zw=1\}
+	\]
+	由 \(z\mapsto(z,z^{-1})\) 与 \(\mathbb C^*\) 双全纯；
+	环境平方范数恰好拉回为前例的 \(|z|^2+|z|^{-2}\)。
+\end{example}
+
+闭子流形论证中的“闭”有具体作用：它使有界的闭次水平集仍留在子流形内。若子流形是某个更大流形的开子集，则环境平方范数可能忽略新出现的边界。对于存在奇点的仿射簇，光滑流形定义中的切空间与局部坐标也需要更换；\subsecref{g4:subsec:A03:03}将使用复空间及其结构层来表述相应结论。
+
+\ProseParagraphBreak
+
+对区域 \(\Omega\subset\mathbb C^n\)，坐标函数已经满足分离点与局部坐标两项，因此它是否 Stein 完全取决于全纯凸性。严格 psh 穷竭给出可算的充分条件。例如单位球上取
+\[
+	\rho(z)=-\log(1-|z|^2),
+\]
+则
+\[
+	\mathcal L_\rho(z;v,\bar v)
+	=\frac{|v|^2}{1-|z|^2}
+	+\frac{\left|\sum_j\bar z_jv_j\right|^2}
+	{(1-|z|^2)^2}>0
+	\qquad(v\ne0).
+\]
+函数在球面边界趋于 \(+\infty\)，故单位球 Stein。单位多圆盘则可取光滑函数
+\[
+	\rho(z)=\sum_{j=1}^n-\log(1-|z_j|^2).
+\]
+其 Levi 矩阵为对角阵，对角元是
+\((1-|z_j|^2)^{-2}>0\)；各项非负且任一坐标趋向边界时相应项趋于无穷，故它也是穷竭函数。
+
+\begin{proposition}\label{g4:prop:A01:plane-domain}
+	每个非空区域 \(\Omega\subset\mathbb C\) 都是 Stein 流形。
+\end{proposition}
+\begin{proof}
+	只须验证全纯凸性。设 \(K\subset\Omega\) 非空紧。函数 \(z\) 使
+	\(\widehat K_{\mathcal O(\Omega)}\) 在 \(\mathbb C\) 中有界。
+	若其闭包含有一点 \(a\in\mathbb C\setminus\Omega\)，则存在凸包中的点列 \(z_\nu\to a\)。
+	函数 \(f(z)=(z-a)^{-1}\) 在 \(\Omega\) 上全纯，而
+	\[
+		|f(z_\nu)|\longrightarrow+\infty,\qquad
+		\sup_K|f|<\infty,
+	\]
+	与凸包不等式矛盾。因此该凸包的 Euclid 闭包包含于 \(\Omega\)；
+	又因凸包在 \(\Omega\) 中闭，所以它在 \(\mathbb C\) 中闭且有界，因而紧。
+\end{proof}
+
+高维情形的关键变化是，紧洞可能无法成为任何全纯函数的真正奇异集合。下面的反例把 Hartogs 延拓与全纯凸包直接联系起来。
+
+\begin{example}[高维复空间中的穿孔]\label{g4:exm:A01:punctured-space}
+	设 \(n\ge2\)，\(X=\mathbb C^n\setminus\{0\}\)，并取紧球面
+	\(K=\{|z|=1\}\subset X\)。则
+	\begin{equation}\label{g4:eq:A01:sphere-hull}
+		\widehat K_{\mathcal O(X)}
+		=\{z\in\mathbb C^n:0<|z|\le1\}.
+	\end{equation}
+	因此 \(X\) 不是 Stein 流形。
+\end{example}
+\begin{proof}
+	对任意 \(f\in\mathcal O(X)\)，应用
+	\cref{g4:thm:1401:hartogs-extension}，取
+	\(\Omega=\mathbb C^n\)、被去掉的紧集为 \(\{0\}\)；
+	因 \(n\ge2\) 且 \(X\) 连通，\(f\) 唯一延拓为整函数 \(\widetilde f\)。
+	若 \(0<|z|\le1\)，令 \(e=z/|z|\)，则一元全纯函数
+	\(\zeta\mapsto\widetilde f(\zeta e)\) 在闭单位圆盘上的最大模位于圆周，而该圆周落在 \(K\) 中。因此
+	\[
+		|f(z)|\le\sup_{|\zeta|=1}|\widetilde f(\zeta e)|
+		\le\sup_K|f|,
+	\]
+	证明式\eqref{g4:eq:A01:sphere-hull}右端包含于左端。
+
+	若 \(|a|>1\)，取复线性函数
+	\[
+		\ell_a(z)=\frac1{|a|}\sum_{j=1}^n\bar a_jz_j.
+	\]
+	由 Cauchy--Schwarz 不等式，\(\sup_K|\ell_a|=1\)，而
+	\(\ell_a(a)=|a|>1\)，故 \(a\) 不在凸包内。这证明反向包含。
+
+	点列 \(z_\nu=(1/\nu,0,\ldots,0)\) 属于上述凸包，但在 \(X\) 中没有收敛子列：
+	它在 \(\mathbb C^n\) 中的唯一极限是被删去的原点。
+	流形可度量，紧集上的每个点列都有收敛子列，所以该凸包不紧，\(X\) 不全纯凸。
+\end{proof}
+
+在这个反例中，坐标函数仍分离点并给出局部坐标，\(|z|^2\) 也仍是全局严格 psh 函数。失效的是全纯凸性以及严格 psh 函数的穷竭条件：\(\{|z|^2\le1\}\cap X\) 在穿孔处失去紧性。由\cref{g4:thm:A01:stein-exhaustion}，任何其他光滑严格 psh 函数也不能同时成为 \(X\) 的穷竭函数。与 \(\mathbb C^*\) 相比，复维数至少为二时，Hartogs 延拓阻止了用一个全纯函数在孤立穿孔处制造极点。
+
+\ProseParagraphBreak
+
+非紧性本身也不保证有足够的全纯函数。例如
+\(X=\mathbb C\times\mathbb P^1\) 非紧，但每个 \(f\in\mathcal O(X)\) 限制到
+\(\{z\}\times\mathbb P^1\) 后，都是紧连通 Riemann 曲面上的常数。因此同一纤维中的两个不同点无法由全局全纯函数分离，\(X\) 不是 Stein 流形。穿孔空间展示了全纯凸性的障碍，这个乘积则展示了全纯可分性的障碍；判断一个模型时需要分别检查这些具体条件。

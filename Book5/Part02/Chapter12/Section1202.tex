@@ -1,14 +1,14 @@
 % !TeX root = ../../Book5.tex
 % 纲要标题：### 12.2 固有态射和赋值判据
 % 纲要位置：几何学计划纲要.md，第 5479 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
 % * 有限型、分离与普遍闭
 % * 赋值环及延拓图
-% * 存在性和唯一性的不同部分
-% * Noether 主版本的赋值判据证明
+% * 赋值判据中的存在性与唯一性
+% * Noether 情形的赋值判据
 % * 有限态射的固有性
 % 
 % 纲要内容结束
@@ -16,25 +16,199 @@
 \section{固有态射和赋值判据}
 \label{g5:sec:1202}
 
-待撰写
+考虑一个随参数变化的点。如果已经给出了参数的一般位置及该处的点，当参数特化时，原来的点是否还能延拓？在仿射直线上，取值 \(1/t\) 的点就不能延拓到 \(t=0\)。上一节的双原点直线展示了另一种现象，同一个一般位置可以有两个不同的延拓。赋值判据分别用延拓的存在性和唯一性刻画这两种现象。
 
 \subsection{有限型、分离与普遍闭}
 \label{g5:subsec:1202:01}
-待撰写
+
+对仿射直线到一点的结构态射，任一闭集的像只有空集和全空间两种可能。要使“闭集的像仍闭”能够反映几何性质，就要允许参数在任意概形上变化。
+
+\begin{definition}\label{g5:def:proper-morphism}
+	设 \(f:X\to Y\) 为概形态射。若对每个态射 \(Y'\to Y\)，投影
+	\[
+		f_{Y'}:X\times_Y Y'\longrightarrow Y'
+	\]
+	都把底层拓扑空间的闭集映为闭集，则称 \(f\) 为\term[pubianbitaishe]{普遍闭态射}[universally closed morphism]。若 \(f\) 有限型、分离且普遍闭，则称 \(f\) 为\term[guyoutaishe]{固有态射}[proper morphism]。
+\end{definition}
+
+例如，对 \(k\) 上的仿射直线作基变换 \(\mathbb A^1_k\to\operatorname{Spec}k\)，得到投影
+\[
+	\operatorname{Spec}k[t,u]\longrightarrow\operatorname{Spec}k[t].
+\]
+闭子集 \(V(tu-1)\) 的像是主开集 \(D(t)\)，这是因为其坐标环为 \(k[t,t^{-1}]\)。该像含泛型点而不含原点，故不闭。因此 \(\mathbb A^1_k\to\operatorname{Spec}k\) 分离且有限型，但不固有。定义与这个例子见\cite[第II章第4节，定义及例4.6.1，第100页]{Hartshorne1977}。
+
+\begin{proposition}\label{g5:prop:proper-stability}
+	固有态射在任意基变换和复合下保持，且固有性可以在靶开覆盖上检验。
+\end{proposition}
+\begin{proof}
+	有限型和分离的这些性质分别由\cref{g5:thm:finiteness-stability,g5:prop:separated-stability}给出。对普遍闭性，基变换后再作基变换等于沿复合态射作一次基变换。对 \(X\to Y\to Z\) 及 \(Z'\to Z\)，复合的基变换分解为
+	\[
+		X\times_Z Z'\longrightarrow Y\times_Z Z'\longrightarrow Z'.
+	\]
+	若两原态射普遍闭，则这两箭头都是闭映射，故复合也闭。最后，若在 \(Y\) 的一组开覆盖上普遍闭，则在任意 \(Y'\to Y\) 下，把这组开集拉回 \(Y'\)。任一闭集的像在各覆盖成员内是闭集，所以在整个 \(Y'\) 内闭。反向由基变换稳定性成立。
+\end{proof}
 
 \subsection{赋值环及延拓图}
 \label{g5:subsec:1202:02}
-待撰写
 
-\subsection{存在性和唯一性的不同部分}
+第四章用离散赋值环记录曲线在一个点的消失阶。对一般概形的特化，测试环可以有更复杂的素理想链。我们仅使用其中的一条代数性质，即一个非零分式与其逆元至少有一个属于测试环。
+
+\begin{definition}\label{g5:def:valuation-ring-domination}
+	设 \(K\) 是域。若含幺子环 \(R\subseteq K\) 满足对每个 \(u\in K^\times\) 都有 \(u\in R\) 或 \(u^{-1}\in R\)，则称 \(R\) 为 \(K\) 的\term[fuzhihuan]{赋值环}[valuation ring]。允许 \(R=K\)。设 \((A,\mathfrak m)\)、\((B,\mathfrak n)\) 为同一域中的局部子环。若 \(A\subseteq B\) 且 \(\mathfrak n\cap A=\mathfrak m\)，则称 \(B\) \term[jubuhuanzhipei]{支配}[domination] \(A\)。
+\end{definition}
+
+赋值环 \(R\) 的分式域就是 \(K\)。对任意两个非零元素 \(a,b\in R\)，比较 \(a/b,b/a\) 可知主理想 \((a),(b)\) 按包含关系可比。故两个非单位的和仍属于其中某个真主理想，乘以环中元素后也仍是非单位。非单位构成理想，它就是唯一极大理想 \(\mathfrak m_R\)。特别地，
+\[
+	u\in K^\times\setminus R\quad\Longrightarrow\quad
+	u^{-1}\in\mathfrak m_R .
+\]
+
+\begin{lemma}\label{g5:lem:valuation-domination}
+	设 \(K\) 为域，\((A,\mathfrak m)\) 为 \(K\) 的一个局部子环。存在 \(K\) 的赋值环 \(R\) 支配 \(A\)。若 \(R\) 已是 \(K\) 的赋值环，而 \(K\) 中的局部子环 \(C\) 支配 \(R\)，则 \(C=R\)。
+\end{lemma}
+\begin{proof}
+	在 \(K\) 的含 \(A\) 子环中，考虑满足 \(1\notin\mathfrak mB\) 的 \(B\)。这些环包含 \(A\)，每条全序链的并仍满足这个条件，因为表达 \(1\in\mathfrak mB\) 只用有限多个元素。由 Zorn 引理可取极大者 \(R\)。选包含 \(\mathfrak mR\) 的极大理想 \(\mathfrak n\)。局部化 \(R_{\mathfrak n}\subseteq K\) 仍满足相同条件，极大性迫使 \(R=R_{\mathfrak n}\)。又因 \(\mathfrak n\cap A\) 是包含 \(\mathfrak m\) 的真理想，故二者相等。于是 \(R\) 支配 \(A\)。
+
+	现证它为赋值环。设 \(u\in K^\times\)，若 \(u\notin R\)，则 \(1\in\mathfrak mR[u]\)。移去常数项，再除以 \(R\) 的一个单位，得
+	\[
+		1=b_1u+\cdots+b_nu^n,\qquad b_i\in\mathfrak n .
+	\]
+	在所有这样的表达中令 \(n\) 最小。若 \(u^{-1}\) 也不在 \(R\)，同理有最小长度的表达
+	\[
+		1=c_1u^{-1}+\cdots+c_mu^{-m},\qquad c_j\in\mathfrak n.
+	\]
+	若 \(n\ge m\)，将第二个等式乘以 \(b_nu^n\)，代回第一个等式的最后一项。所得多项式次数至多 \(n-1\)，系数仍在 \(\mathfrak n\)。可能出现的常数项也在 \(\mathfrak n\) 中，移到左边后是单位，再除以它便与 \(n\) 的最小性矛盾。若 \(m>n\)，交换 \(u\) 与 \(u^{-1}\) 的角色得到同样的矛盾。因此至少一个属于 \(R\)。
+
+	最后，若某个 \(u\in C\setminus R\)，则 \(u^{-1}\in\mathfrak m_R\subseteq\mathfrak m_C\)，同时 \(u\in C\) 使 \(u^{-1}\) 在 \(C\) 中可逆，矛盾。故 \(C=R\)。
+\end{proof}
+
+前一引理允许 \(\operatorname{Frac}A\) 真包含于 \(K\)。实现基底上一次特化时，这个自由度能容纳源点额外的剩余域扩张。支配引理的环论证明见\cite[第10节，定理10.1、10.2，第71--73页]{Matsumura1989}。它也能检验一个元素是否整。
+
+\begin{corollary}\label{g5:cor:integral-closure-valuation-intersection}
+	设 \(K\) 为域，\(A\subseteq K\) 为含幺子环。\(A\) 在 \(K\) 中的整闭包等于所有包含 \(A\) 的 \(K\) 的赋值环的交。
+\end{corollary}
+\begin{proof}
+	先证赋值环 \(R\) 整闭。若 \(u\in K\setminus R\) 在 \(R\) 上满足次数 \(n\) 的首一方程，则 \(u^{-1}\in\mathfrak m_R\)。将方程除以 \(u^n\)，可得 \(1\in\mathfrak m_R\)，矛盾。所以每个包含 \(A\) 的赋值环均包含 \(A\) 在 \(K\) 中的全部整元。
+
+	反过来，若 \(u\in K\) 在 \(A\) 上不整，则 \(u\ne0\)，并且 \(u^{-1}A[u^{-1}]\) 是真理想。否则可写成 \(1=\sum_{j=1}^n a_j u^{-j}\)，乘以 \(u^n\) 即为首一方程。取包含该理想的极大理想 \(\mathfrak p\)，由支配引理选取 \(K\) 的赋值环 \(R\) 支配 \(A[u^{-1}]_{\mathfrak p}\)。此时 \(A\subseteq R\) 而 \(u^{-1}\in\mathfrak m_R\)，故 \(u\notin R\)。这证明反向包含，参见\cite[第10节，定理10.3、10.4，第73页]{Matsumura1989}。
+\end{proof}
+
+对概形态射 \(f:X\to Y\)，给定 \(K\) 的赋值环 \(R\)，考虑实线组成的交换图
+\begin{equation}\label{g5:eq:valuative-test-diagram}
+	\begin{tikzcd}[column sep=large,row sep=large]
+		\operatorname{Spec}K\arrow[r,"a"]\arrow[d,"j"']&
+			X\arrow[d,"f"]\\
+		\operatorname{Spec}R\arrow[r,"b"']\arrow[ur,dashed,"h"]&
+			Y .
+	\end{tikzcd}
+\end{equation}
+这里 \(j\) 由 \(R\hookrightarrow K\) 诱导，它的像是泛型点 \(\eta=(0)\)。延拓就是一个使 \(h j=a\)、\(f h=b\) 的态射 \(h\)。闭点 \(s=\mathfrak m_R\) 是 \(\eta\) 的特化。一般赋值环的谱还可以有中间素点，图中的虚线必须定义在整个谱上。
+
+\begin{lemma}\label{g5:lem:valuation-realizes-specialization}
+	设 \(W\) 为概形，\(w_0\in\overline{\{w_1\}}\)，并指定域嵌入 \(\kappa(w_1)\hookrightarrow K\)。存在 \(K\) 的赋值环 \(R\) 及态射 \(\operatorname{Spec}R\to W\)，使闭点映到 \(w_0\)，泛型点的态射恰由 \(w_1\) 和指定的域嵌入给出。
+\end{lemma}
+\begin{proof}
+	选 \(w_0\) 的仿射开邻域 \(\operatorname{Spec}A\)。它也含 \(w_1\)，设相应素理想为 \(\mathfrak p\subseteq\mathfrak q\)，其中 \(\mathfrak p\) 对应 \(w_1\)。局部整环
+	\[
+		D=(A/\mathfrak p)_{\mathfrak q/\mathfrak p}
+		\subseteq\operatorname{Frac}(A/\mathfrak p)=\kappa(w_1)
+		\subseteq K
+	\]
+	受某个 \(K\) 的赋值环 \(R\) 支配。复合 \(A\to D\to R\) 将 \(\mathfrak m_R\) 收缩为 \(\mathfrak q\)，而 \(A\to R\to K\) 的核为 \(\mathfrak p\)，诱导的剩余域嵌入正是给定者。对应的谱态射满足结论。
+\end{proof}
+
+\subsection{赋值判据中的存在性与唯一性}
 \label{g5:subsec:1202:03}
-待撰写
 
-\subsection{Noether 主版本的赋值判据证明}
+当 \(X=\mathbb A^1_k\)、\(Y=\operatorname{Spec}k\) 时，\(K\) 值点由一个 \(c\in K\) 指定。延拓等价于在 \(R\) 中找到一个映到 \(c\) 的元素。只有 \(c\in R\) 时才能延拓，且延拓时只有一种可能。例如取 \(R=k[t]_{(t)}\) 和 \(c=t^{-1}\) 即无解。上一节的双原点例中，泛型点取公共坐标 \(t\)。分别通过两份图延拓时，闭点有两个不同的像。
+
+\ProseParagraphBreak
+
+要从这样的测试推出闭性，必须知道闭包中的点如何由特化得到。一般点集的闭包可以严格大于其中各点闭包的并。但对拟紧态射的闭集像，一次特化已经足够。
+
+\begin{lemma}\label{g5:lem:qc-image-specialization}
+	设 \(g:E\to B\) 为拟紧概形态射，\(F\subseteq E\) 为底层空间的闭集。若 \(b_0\in\overline{g(F)}\)，则存在 \(e\in F\) 使 \(b_0\in\overline{\{g(e)\}}\)。因而 \(g(F)\) 闭当且仅当它对特化封闭。
+\end{lemma}
+\begin{proof}
+	取 \(b_0\) 的仿射开邻域 \(V=\operatorname{Spec}A\)。由于 \(g\) 拟紧，\(g^{-1}(V)\) 可由有限个仿射开集 \(U_i=\operatorname{Spec}B_i\) 覆盖，写 \(F\cap U_i=V_{B_i}(J_i)\)。\(g(F)\cap V\) 是这些集合的像的有限并，而 \(b_0\) 在其闭包中，故 \(b_0\) 落在其中一个像的闭包中。令 \(C=B_i/J_i\)，\(\mathfrak p\subseteq A\) 对应 \(b_0\)。由\cref{g5:prop:spectrum-image-closure}，有 \(\ker(A\to C)\subseteq\mathfrak p\)。
+
+	令 \(S=A\setminus\mathfrak p\)。环 \(S^{-1}C\) 非零，否则某个 \(s\in S\) 在 \(C\) 中为零，与核的包含关系矛盾。取这个非零环的一个素理想。它在 \(C\) 中的收缩给出 \(e\in F\cap U_i\)，在 \(A\) 中的收缩 \(\mathfrak p'\) 避开 \(S\)，所以 \(\mathfrak p'\subseteq\mathfrak p\)。这就是说 \(g(e)\) 特化到 \(b_0\)。闭集必包含其中各点的全部特化。若 \(g(F)\) 对特化封闭，则上证所得的 \(b_0\) 属于 \(g(F)\)，所以 \(g(F)\) 包含自己的闭包。
+\end{proof}
+
+\begin{proposition}\label{g5:prop:valuative-separatedness}
+	设 \(f:X\to Y\) 为概形态射。若 \(f\) 分离，则对每个赋值测试图 \eqref{g5:eq:valuative-test-diagram}，延拓至多一个。反过来，若 \(\Delta_f\) 拟紧，且每份这种图的延拓至多一个，则 \(f\) 分离。
+\end{proposition}
+\begin{proof}
+	若 \(f\) 分离，给定两条延拓 \(h_1,h_2\)，沿 \((h_1,h_2):\operatorname{Spec}R\to X\times_Y X\) 拉回闭对角，得到 \(\operatorname{Spec}R\) 中的闭子概形，表示 \(h_1,h_2\) 的等化子。由\cref{g5:prop:closed-immersion-affine-criterion}，它是某个 \(\operatorname{Spec}(R/I)\)。两延拓在 \(\operatorname{Spec}K\) 上相等，故 \(R\to K\) 杀掉 \(I\)。由于这是单射，必有 \(I=0\)，故 \(h_1=h_2\)。这里得到的是态射的等式，包含对函数的拉回。
+
+	反过来，令 \(P=X\times_Y X\)。由\cref{g5:thm:diagonal-immersion}，只须证明 \(\Delta_f(X)\) 闭。由于 \(\Delta_f\) 拟紧，前一引理将问题化为证明这个像对特化封闭。取 \(\xi_1\in\Delta_f(X)\) 及其特化 \(\xi_0\in P\)，令 \(K=\kappa(\xi_1)\)。由于对角是浸入，它诱导对应点间的剩余域同构，故 \(\operatorname{Spec}K\to P\) 经过对角。用\cref{g5:lem:valuation-realizes-specialization}在域 \(K\) 内实现这次特化，得到 \(h:\operatorname{Spec}R\to P\)。它与 \(P\) 的两个投影复合，给出到 \(X\) 的两条态射。它们到 \(Y\) 的复合相等，且在 \(\operatorname{Spec}K\) 上相等。由所假设的唯一性，这两条态射在整个 \(\operatorname{Spec}R\) 上相等，故纤维积的泛性质迫使 \(h\) 经过 \(\Delta_f\)。特别地，闭点的像 \(\xi_0\in\Delta_f(X)\)，得证。
+\end{proof}
+
+
+分离性判断的是延拓若存在是否唯一。下一步从一个泛型点在基变换后的闭包出发，寻找确实存在的延拓。
+
+\subsection{Noether 情形的赋值判据}
 \label{g5:subsec:1202:04}
-待撰写
+
+\begin{proposition}\label{g5:prop:valuative-universally-closed}
+	设 \(f:X\to Y\) 为概形态射。若 \(f\) 普遍闭，则对每个域 \(K\)、每个 \(K\) 的赋值环 \(R\)，以及\eqref{g5:eq:valuative-test-diagram}中的每组 \(a,b\)，至少存在一条延拓 \(h\)。反过来，若 \(f\) 拟紧且对所有这些图都存在延拓，则 \(f\) 普遍闭。
+\end{proposition}
+\begin{proof}
+	先证由普遍闭性得到延拓。记 \(T=\operatorname{Spec}R\)，其闭点为 \(s\)，泛型点为 \(\eta\)。由 \(a\) 和 \(j:\operatorname{Spec}K\to T\) 得到
+	\[
+		a_T:\operatorname{Spec}K\longrightarrow X_T=X\times_Y T .
+	\]
+	设其像为 \(z\)，\(g:X_T\to T\) 为投影。于是 \(g(z)=\eta\)。由普遍闭性，\(g(\overline{\{z\}})\) 是含 \(\eta\) 的闭集，从而是整个 \(T\)。故存在 \(z_0\in\overline{\{z\}}\) 满足 \(g(z_0)=s\)。
+
+	在 \(X_T\) 中取 \(z_0\) 的仿射开邻域 \(U=\operatorname{Spec}B\)，它也含 \(z\)。记 \(z,z_0\) 对应的素理想为 \(\mathfrak p\subseteq\mathfrak q\)，令
+	\[
+		D=(B/\mathfrak p)_{\mathfrak q/\mathfrak p}
+		\ \subseteq\ \kappa(z)
+		\ \lhook\joinrel\longrightarrow\ K ,
+	\]
+	最右边的嵌入来自 \(a_T\)。投影给出同态 \(R\to B\to D\)，其与 \(D\hookrightarrow K\) 的复合是原包含 \(R\hookrightarrow K\)，因为 \(g a_T=j\)。所以在域 \(K\) 内可以把 \(R\) 识别为 \(D\) 的子环。并且 \(\mathfrak m_D\cap R=\mathfrak m_R\)，因为 \(g(z_0)=s\)。这说明 \(D\) 支配赋值环 \(R\)。由\cref{g5:lem:valuation-domination}的极大性部分，\(D=R\)。
+
+	现在 \(B\to D=R\) 给出一个态射 \(T\to U\subseteq X_T\)。它在泛型点上就是 \(a_T\)，因为 \(B\to D\hookrightarrow K\) 是定义 \(a_T\) 的同态。它与 \(g\) 的复合是 \(\operatorname{id}_T\)，因为 \(R\to B\to D=R\) 是恒等同态。再投影到 \(X\)，便得到原图的延拓。整个构造始终使用给定的 \(K\)。
+
+	反过来，设 \(f\) 拟紧，且所有赋值图均可延拓。任取基变换 \(Y'\to Y\)，记 \(X'=X\times_Y Y'\)、\(g:X'\to Y'\)。给定 \(g\) 的一份赋值图，先投影成 \(f\) 的图，得到延拓 \(T\to X\)。它与原图中指定的 \(T\to Y'\) 在 \(Y\) 上相容，因而唯一给出 \(T\to X'\)。这个新态射在泛型点与原态射有相同的两个投影，故确实延拓了原态射。这证明存在性条件传到每个 \(g\)。
+
+	给定闭集 \(F\subseteq X'\)。由\cref{g5:thm:finiteness-stability}，\(g\) 拟紧，因此由\cref{g5:lem:qc-image-specialization}，只须验证 \(g(F)\) 对特化封闭。取 \(z\in F\)，令 \(y_1=g(z)\)，并任取它的特化 \(y_0\)。令 \(K=\kappa(z)\)，域嵌入 \(\kappa(y_1)\hookrightarrow K\) 由 \(g\) 给出。对 \(Y'\) 应用\cref{g5:lem:valuation-realizes-specialization}，得到该域内的赋值环 \(R\) 及 \(b':\operatorname{Spec}R\to Y'\)。此态射的闭点像为 \(y_0\)，泛型点态射正是
+	\(\operatorname{Spec}\kappa(z)\to X'\xrightarrow{g}Y'\)。
+	由刚证的存在性，它与 \(z\) 所给的 \(\operatorname{Spec}K\to X'\) 延拓为 \(h':\operatorname{Spec}R\to X'\)。闭集 \((h')^{-1}(F)\) 含泛型点，所以是全谱。特别地，闭点映入 \(F\)，且在 \(Y'\) 上的像为 \(y_0\)。故 \(y_0\in g(F)\)，从而 \(g(F)\) 闭。这里 \(Y'\) 任意，而控制闭集像只用到了换底后仍成立的拟紧性。
+\end{proof}
+
+\begin{theorem}[固有性的赋值判据]\label{g5:thm:valuative-properness}
+	设 \(X\) 为 Noether 概形，\(Y\) 为任意概形，\(f:X\to Y\) 为有限型态射。则 \(f\) 固有，当且仅当对每个域 \(K\)、每个分式域为 \(K\) 的赋值环 \(R\)，以及每组交换的实线态射 \eqref{g5:eq:valuative-test-diagram}，都存在唯一的虚线态射 \(\operatorname{Spec}R\to X\) 使两个三角形交换。
+\end{theorem}
+\begin{proof}
+	由有限型性，\(f\) 拟紧。Noether 概形 \(X\) 的底层空间是 Noether 空间，所以它的每个开集都拟紧。特别地，\(\Delta_f\) 下任何拟紧开集的逆像都是 \(X\) 的开集，从而拟紧。因此 \(\Delta_f\) 拟紧。由\cref{g5:prop:valuative-separatedness}，分离性等价于每份图至多有一个延拓。由\cref{g5:prop:valuative-universally-closed}，普遍闭性等价于每份图至少有一个延拓。与已经具备的有限型性合并即得结论。
+\end{proof}
+
+整个证明中，源的 Noether 条件用来保证对角拟紧。因此，同一判据对任意有限型且拟分离的态射也成立。赋值环本身仍可以不是 Noether 环，普遍闭性仍对所有基变换检验。两条赋值判据及将特化实现为赋值图的方法可对照\cite[第II章第4节，定理4.3、引理4.4--4.5，第97--99页，定理4.7，第101--102页]{Hartshorne1977}。
 
 \subsection{有限态射的固有性}
 \label{g5:subsec:1202:05}
-待撰写
+
+有限态射上，存在性可以从元素满足的首一方程看出来。更直接地，整扩张的素理想提升给出闭集的像，模有限性再保证基变换后仍能使用这一计算。
+
+\begin{theorem}\label{g5:thm:finite-morphism-proper}
+	任意有限概形态射 \(f:X\to Y\) 都是固有态射。
+\end{theorem}
+\begin{proof}
+	在任意靶仿射开集 \(V=\operatorname{Spec}A\) 上，逆像为 \(\operatorname{Spec}B\)，其中 \(B\) 是有限 \(A\) 模。模生成元也生成代数，故 \(f\) 有限型。对角在 \(V\) 上对应满射 \(B\otimes_A B\to B\)、\(b\otimes b'\mapsto bb'\)，所以 \(f\) 分离。
+
+	先证明有限态射闭。对闭集 \(F\subseteq X\)，设 \(F\cap f^{-1}(V)=V_B(J)\)，并记 \(I=\ker(A\to B/J)\)。若 \(B/J\ne0\)，包含 \(A/I\hookrightarrow B/J\) 是有限整扩张。由\cref{g5:thm:lying-over}，\(A/I\) 的每个素理想都有上方素理想，因此
+	\[
+		f(F)\cap V
+		=\operatorname{im}(\operatorname{Spec}(B/J)\to\operatorname{Spec}A)
+		=V_A(I).
+	\]
+	若 \(B/J=0\)，则 \(I=A\)，该公式两侧都为空集。于是闭性在靶的仿射开覆盖上成立，故 \(f(F)\) 闭。由\cref{g5:thm:finiteness-stability}，任意基变换后的态射仍有限，亦即每次基变换后仍闭。这就证明了普遍闭性和固有性。
+\end{proof}
+
+在赋值图中还可直接看到这个结论。取 \(b(s)\) 的仿射邻域 \(V=\operatorname{Spec}A\)，其中 \(s\) 为 \(\operatorname{Spec}R\) 的闭点。包含局部环谱闭点的开集必为全谱，因为它包含一个由单位定义的主开邻域，所以 \(b\) 经过 \(V\)。于是整份图由相容的同态 \(A\to R\)、\(B\to K\) 给出，其中 \(B\) 为有限 \(A\) 代数。每个 \(u\in B\) 的像满足系数在 \(R\) 中的首一方程，而赋值环整闭，故该像属于 \(R\)。于是 \(B\to K\) 唯一地经过 \(R\)，这就是延拓。有限态射的固有性亦见\cite[第II章，习题4.1，第105页]{Hartshorne1977}。
+
+\ProseParagraphBreak
+
+闭浸入在仿射靶上由商环给出，商环由 \(1\) 作为模生成，所以闭浸入固有。另一方面，\(\operatorname{Spec}k[t,t^{-1}]\to\operatorname{Spec}k[t]\) 的各纤维至多一个点，它是拟有限态射，像 \(D(t)\) 却不闭。要理解拟有限与有限之间的距离，还须考察一个拟有限概形能否作为开子概形放入某个有限概形中。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

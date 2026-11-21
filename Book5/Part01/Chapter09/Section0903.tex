@@ -1,40 +1,313 @@
 % !TeX root = ../../Book5.tex
-% 纲要标题：### 9.3 Cohen–Macaulay 与完全交
+% 纲要标题：### 9.3 Cohen–Macaulay 环与完全交环
 % 纲要位置：几何学计划纲要.md，第 5361 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
 % * 参数系和正则序列
 % * 商去正则元素及局部化
-% * 正则蕴含 CM
+% * 正则局部环的 Cohen–Macaulay 性
 % * 完全交及 Koszul 消解
-% * CM 而非完全交的模型
+% * 非完全交的 Cohen–Macaulay 环
 % 
 % 纲要内容结束
 
-\section{Cohen–Macaulay 与完全交}
+\section{Cohen–Macaulay 环与完全交环}
 \label{g5:sec:0903}
 
-待撰写
+参数系把一个局部空间切到零维，正则序列则要求每次取商都不杀死非零元素。第三章和第八章分别用这两种操作刻画了维数与深度，并证明深度不超过维数。当两者相等时，任意参数系都会成为正则序列；这使切片的维数变化和局部化后的结构都更容易控制。
+
+\ProseParagraphBreak
+
+这里先在有限模上讨论，因为关联素理想和 Ext 消失能够准确指出参数失去正则性的原因。随后回到局部环：正则环、正则序列商和完全交给出一批深度达到维数的对象，但这些类并不相同。
 
 \subsection{参数系和正则序列}
 \label{g5:subsec:0903:01}
-待撰写
+
+\begin{definition}\label{g5:def:cohen-macaulay-module}
+	设 \((A,\mathfrak m)\) 为 Noether 局部环，\(M\) 为非零有限生成 \(A\) 模。如果
+	\[
+		\operatorname{depth}_A M=\dim_A M,
+	\]
+	则称 \(M\) 为 \term[CohenMacaulaymo]{Cohen–Macaulay 模}[Cohen--Macaulay module]，简称 CM 模。当 \(M=A\) 时，称 \(A\) 为 \term[CohenMacaulayhuan]{Cohen–Macaulay 环}[Cohen--Macaulay ring]\footnote{科恩（Irvin Sol Cohen，1917--1955），美国数学家，研究完备局部环的结构和理想理论。麦考莱（Francis Sowerby Macaulay，1862--1937），英国数学家，研究多项式理想、准素分解及代数曲线。这里以深度等于维数定义环，承接 Macaulay 的多项式理想理论与 Cohen 的局部环结构理论，并非两人共同提出的一个定理。}。
+	另约定零模为 CM 模；这一约定不把 \(\operatorname{depth}0=\infty\) 与 \(\dim0=-\infty\) 写成相等。
+\end{definition}
+
+上述定义中的维数是 \(\dim A/\operatorname{Ann}_A M\)。记 \(d=\dim_A M\)。若 \(x_1,\ldots,x_d\in\mathfrak m\) 满足
+\[
+	\operatorname{Supp}\bigl(M/(x_1,\ldots,x_d)M\bigr)=\{\mathfrak m\}.
+\]
+则称它们为 \(M\) 的参数系。由\cref{g5:prop:support-annihilator,g5:lem:regular-element-support-drop}中的支集公式，这等价于
+\[
+	\sqrt{\operatorname{Ann}_A M+(x_1,\ldots,x_d)}=\mathfrak m.
+\]
+因此，对 \(A/\operatorname{Ann}_A M\) 应用\cref{g5:thm:system-of-parameters}，就得到模参数系的存在性，以及切到有限长度至少需要 \(d\) 个元素。这里的支集取商公式不要求这些元素正则。
+
+\ProseParagraphBreak
+
+要证明任意参数系在 CM 模上正则，需要排除它的第一个元素落在某个关联素理想中。下面的 Ext 消失估计把关联素理想的维数与深度联系起来；证明方法见\cite[第17节，定理17.1--17.2，第133--134页]{Matsumura1989}。
+
+\begin{lemma}\label{g5:lem:depth-ext-support-bound}
+	设 \((A,\mathfrak m)\) 为 Noether 局部环，\(M,N\) 为非零有限生成 \(A\) 模。则
+	\[
+		\operatorname{Ext}^i_A(N,M)=0
+		\qquad\text{当}\;0\leq i<\operatorname{depth}_A M-\dim_A N.
+	\]
+	特别地，对每个 \(\mathfrak p\in\operatorname{Ass}_A M\)，有
+	\[
+		\operatorname{depth}_A M\leq\dim A/\mathfrak p.
+	\]
+\end{lemma}
+\begin{proof}
+	记 \(t=\operatorname{depth}_A M\)。首先，每个 \(\operatorname{Ext}^i_A(N,M)\) 都有限生成：由\cref{g5:prop:free-resolution-exists}，可用每项有限秩的自由消解计算；得到的 Hom 复形每项有限生成，其核与商仍有限生成。这个有限性将在最后使用 Nakayama 引理。
+
+	对 \(r=\dim_A N\) 归纳。若 \(r=0\)，则 \(N\) 有有限长度。事实上，\(A/\operatorname{Ann}N\) 为零维 Noether 局部环，由\cref{g5:thm:artinian-zero-dimension}有有限长度，而 \(N\) 是它的有限模。\(N\) 的组成因子都为 \(k=A/\mathfrak m\)。由深度的 Ext 刻画，\(\operatorname{Ext}^i_A(k,M)=0\) 对 \(i<t\) 成立；沿组成列反复使用第一变量的 Ext 长正合列，就得到 \(N\) 的同样消失。
+
+	设 \(r>0\)。由\cref{g5:thm:prime-filtration}，\(N\) 有组成商为 \(A/\mathfrak p\) 的有限素滤过，每个商的支集包含在 \(\operatorname{Supp}N\) 中。维数小于 \(r\) 的商已由归纳处理。长正合列于是把问题归结为
+	\[
+		N=A/\mathfrak p,\qquad \dim A/\mathfrak p=r.
+	\]
+	选 \(x\in\mathfrak m\setminus\mathfrak p\)。因 \(A/\mathfrak p\) 为整环，存在短正合列
+	\[
+		0\longrightarrow N\xrightarrow{x}N
+		\longrightarrow N'=A/(\mathfrak p,x)\longrightarrow0.
+	\]
+	\(x\) 为 \(N\) 正则元，故 \(\dim N'\leq r-1\)，且 \(N'\ne0\)。对 \(i<t-r\)，归纳假设使 \(\operatorname{Ext}^i_A(N',M)\) 与 \(\operatorname{Ext}^{i+1}_A(N',M)\) 都为零。长正合列给出同构
+	\[
+		\operatorname{Ext}^i_A(N,M)\xrightarrow{x}
+		\operatorname{Ext}^i_A(N,M).
+	\]
+	这里诱导映射就是标量乘以 \(x\)，由\cref{g5:prop:ext-annihilator}可知。因为 \(x\in\mathfrak m\)，Nakayama 引理迫使这个有限模为零。
+
+	最后，\(\mathfrak p\in\operatorname{Ass}M\) 给出单射 \(A/\mathfrak p\hookrightarrow M\)，所以 \(\operatorname{Hom}_A(A/\mathfrak p,M)\ne0\)。将刚证的消失界用于 \(N=A/\mathfrak p\)，便得第二个断言。
+\end{proof}
+
+\begin{corollary}\label{g5:cor:cm-associated-equidimensional}
+	设 \((A,\mathfrak m)\) 为 Noether 局部环，\(M\ne0\) 为有限生成 CM 模，\(d=\dim_A M\)。则对每个 \(\mathfrak p\in\operatorname{Ass}_A M\)，都有
+	\[
+		\dim A/\mathfrak p=d.
+	\]
+	此外，\(\operatorname{Ass}_A M\) 恰为 \(\operatorname{Supp}_A M\) 的全部极小元。
+\end{corollary}
+\begin{proof}
+	前一引理给出 \(\dim A/\mathfrak p\geq\operatorname{depth}M=d\)，而 \(\mathfrak p\in\operatorname{Supp}M\) 给出相反不等式。若存在支集素理想 \(\mathfrak q\subsetneq\mathfrak p\)，将 \(\mathfrak q\) 接在一条从 \(\mathfrak p\) 到 \(\mathfrak m\) 的长为 \(d\) 的素链前面，得到 \(\dim A/\mathfrak q\geq d+1\)，与支集维数为 \(d\) 矛盾。故每个关联素理想都极小；反向包含是\cref{g5:cor:minimal-support-associated}。
+\end{proof}
+
+\begin{theorem}\label{g5:thm:cm-parameters}
+	设 \((A,\mathfrak m)\) 为 Noether 局部环，\(M\ne0\) 为有限生成 \(A\) 模，\(d=\dim_A M\)。下列条件等价：
+	\begin{equivalences}
+		\item \(M\) 为 CM 模；
+		\item \(M\) 有一组参数系是 \(M\) 正则序列；
+		\item \(M\) 的每一组参数系，按给定次序，都是 \(M\) 正则序列。
+	\end{equivalences}
+\end{theorem}
+\begin{proof}
+	参数系存在，故第三条件蕴含第二条件。第二条件给出 \(\operatorname{depth}M\geq d\)，再用深度不超过支集维数，得到第一条件。
+
+	设 \(M\) 为 CM 模，对 \(d\) 归纳。\(d=0\) 时参数系为空序列，结论成立。设 \(d>0\)，取任意参数系 \(x_1,\ldots,x_d\)。若 \(x_1\) 是零因子，则由\cref{g5:thm:zero-divisors-associated}，它属于某个 \(\mathfrak p\in\operatorname{Ass}M\)。前一推论给出 \(\dim A/\mathfrak p=d\)。但在局部环 \(A/\mathfrak p\) 中，\(x_2,\ldots,x_d\) 的像已生成以 \(\mathfrak m/\mathfrak p\) 为根式的理想：这是因为 \(\operatorname{Ann}M\subseteq\mathfrak p\)、\(x_1\in\mathfrak p\)，且全组参数的根式条件成立。这与维数为 \(d\) 的局部环至少需要 \(d\) 个参数矛盾。
+
+	所以 \(x_1\) 为 \(M\) 正则元。由\cref{g5:cor:regular-depth-drop,g5:thm:depth-dimension}，
+	\[
+		\operatorname{depth}(M/x_1M)=d-1
+		=\dim(M/x_1M).
+	\]
+	因此 \(M/x_1M\) 为 CM 模；余下 \(x_2,\ldots,x_d\) 是它的一组参数系。归纳假设使余下序列正则，连同 \(x_1\) 得到原序列正则。
+\end{proof}
+
+环的参数系判别见\cite[第17节，定理17.4及其后的说明，第135--136页]{Matsumura1989}。例如一维 Noether 局部整环中，任意非零极大理想元素都是正则元，故深度和维数都为一；这样的环都为 CM 环，尚不要求整闭。
 
 \subsection{商去正则元素及局部化}
 \label{g5:subsec:0903:02}
-待撰写
 
-\subsection{正则蕴含 CM}
+正则取商使深度和支集维数同时下降一。因此 CM 性在这类切片前后等价；局部化则需要确认新的闭点不会出现较短的极大正则序列。
+
+\begin{proposition}\label{g5:prop:cm-regular-quotient}
+	设 \((A,\mathfrak m)\) 为 Noether 局部环，\(M\ne0\) 为有限生成 \(A\) 模，\(x_1,\ldots,x_r\in\mathfrak m\) 为 \(M\) 正则序列。则
+	\[
+		M\;\text{为 CM 模}
+		\quad\Longleftrightarrow\quad
+		M/(x_1,\ldots,x_r)M\;\text{为 CM 模}.
+	\]
+	商模的深度与维数既可相对于 \(A\) 计算，也可相对于 \(A/(x_1,\ldots,x_r)\) 计算。
+\end{proposition}
+\begin{proof}
+	由\cref{g5:cor:regular-depth-drop,g5:thm:depth-dimension}，商模非零，而且深度、维数分别等于原来的值减去 \(r\)，所以两者相等在取商前后等价。商环中的正则序列与其在 \(A\) 中的提升具有同样的作用，故深度相同；商环素谱与包含被商理想的素理想之间的对应保持支集素链，所以维数也相同。
+\end{proof}
+
+\begin{theorem}\label{g5:thm:cm-localization}
+	设 \((A,\mathfrak m)\) 为 Noether 局部环，\(M\) 为有限生成 CM 模。对每个 \(\mathfrak p\in\operatorname{Supp}_A M\)，\(M_{\mathfrak p}\) 都是 \(A_{\mathfrak p}\) 上的非零 CM 模。
+\end{theorem}
+\begin{proof}
+	对 \(d=\dim_A M\) 归纳；零模的支集为空。若 \(\mathfrak p\) 为支集的极小元，则局部支集只有 \(\mathfrak pA_{\mathfrak p}\)，维数为零。由深度不超过维数，局部模为 CM 模。这也处理了 \(d=0\) 的情形。
+
+	现设 \(\mathfrak p\) 不是极小支集素理想。由\cref{g5:cor:cm-associated-equidimensional}，所有关联素理想都是极小支集素理想。于是 \(\mathfrak p\) 不包含于其中任何一个：若 \(\mathfrak p\subseteq\mathfrak q\) 且 \(\mathfrak q\) 极小，则两者同为支集素理想会迫使相等。利用有限素理想避开，选取
+	\[
+		x\in\mathfrak p\setminus
+		\bigcup_{\mathfrak q\in\operatorname{Ass}_A M}\mathfrak q.
+	\]
+	于是 \(x\) 为 \(M\) 正则元。由前一命题，\(M'=M/xM\) 为维数 \(d-1\) 的 CM 模。
+
+	局部化保持乘以 \(x\) 的单射；又 \(x/1\in\mathfrak pA_{\mathfrak p}\)，Nakayama 引理保证
+	\[
+		M'_{\mathfrak p}=M_{\mathfrak p}/xM_{\mathfrak p}\ne0.
+	\]
+	故可对 \(M'\) 使用归纳假设，得到 \(M'_{\mathfrak p}\) 为 CM 模。最后在局部环 \(A_{\mathfrak p}\) 上对正则元 \(x/1\) 使用前一命题的反向，得到 \(M_{\mathfrak p}\) 为 CM 模。
+\end{proof}
+
+这个论证利用的是 CM 模没有嵌入关联素理想，以及正则取商后仍为 CM 模；相应结论见\cite[第17节，定理17.3，第134--135页]{Matsumura1989}。对一般 Noether 环 \(A\)，若所有 \(A_{\mathfrak m}\)、\(\mathfrak m\) 极大，都为 CM 局部环，就称 \(A\) 为 CM 环。上个定理表明，这等价于每个素局部环都为 CM 环，也保证任意局部化仍为 CM 环。有限模可用同样方式作整体定义。
+
+\ProseParagraphBreak
+
+因而 CM 模满足第八章定义的全部 \(S_r\) 条件：每个支集素点处的深度都等于局部支集维数。反过来，若有限模满足全部 \(S_r\)，在各素点取 \(r\) 不小于相应局部维数，即得 CM 性；这里不要求存在一个统一控制所有素点维数的有限整数。
+
+\begin{proposition}\label{g5:prop:cm-completion}
+	设 \((A,\mathfrak m)\) 为非零 Noether 局部环，\(\widehat A\) 为其 \(\mathfrak m\) 进完备化。则 \(A\) 为 CM 环，当且仅当 \(\widehat A\) 为 CM 环。
+\end{proposition}
+\begin{proof}
+	取 \(A\) 的一组参数系 \(x_1,\ldots,x_d\)。存在 \(N\) 使
+	\[
+		\mathfrak m^N\subseteq(x_1,\ldots,x_d)\subseteq\mathfrak m.
+	\]
+	由\cref{g5:thm:completion-faithful,g5:thm:completion-dimension}，\(\widehat A\) 为局部环，极大理想是 \(\mathfrak m\widehat A\)，维数仍为 \(d\)，且 \(A\to\widehat A\) 忠实平坦。扩张上述理想包含，说明同一组元素在 \(\widehat A\) 中也是参数系。
+
+	若 \(A\) 为 CM 环，参数系正则。逐项将乘法单射张量 \(\widehat A\)，平坦性保证单射仍成立；商模与张量相容，末端商由忠实性保持非零。因此这组参数在 \(\widehat A\) 上正则，得到 \(\widehat A\) 为 CM 环。
+
+	反过来，若 \(\widehat A\) 为 CM 环，这组参数在 \(\widehat A\) 上正则。每一步乘法映射的核张量后为零，由忠实平坦检测即知原核为零。各次商非零又可由 Nakayama 引理得到，因此原参数系为 \(A\) 正则序列，\(A\) 为 CM 环。
+\end{proof}
+
+\subsection{正则局部环的 Cohen–Macaulay 性}
 \label{g5:subsec:0903:03}
-待撰写
+
+正则局部环的极大理想可以用恰好 \(\dim A\) 个元素生成。\secref{g5:sec:0901}已证明，任意这样的极小生成组都是正则序列。因此这组最小的一阶坐标同时给出了达到维数的正则序列。
+
+\begin{corollary}\label{g5:cor:regular-cohen-macaulay}
+	每个非零 Noether 正则局部环都是 CM 环。特别地，若 \((A,\mathfrak m)\) 为维数 \(d\) 的正则局部环，则每一组参数系都是 \(A\) 正则序列。
+\end{corollary}
+\begin{proof}
+	由\cref{g5:thm:regular-parameters}，\(\mathfrak m\) 的一个极小生成组给出长度 \(d\) 的正则序列，故 \(\operatorname{depth}A\geq d\)。与深度不超过维数合并，得到相等。再用\cref{g5:thm:cm-parameters}即可。
+\end{proof}
+
+这一结论对应\cite[第17节，定理17.8，第137页]{Matsumura1989}。对任意域 \(k\)，在 \(A=k[x,y]_{(x,y)}\) 中，\(x,y\) 是正则参数；\(x^2,y^3\) 也是参数系，因而也是正则序列。后者的商为
+\[
+	A/(x^2,y^3)\cong k[x,y]/(x^2,y^3),
+\]
+其 \(k\) 基可取 \(1,x,y,xy,y^2,xy^2\)，长度为 \(6\)。正则序列控制逐步取商的单射性，并不要求最终切片是约化点。
+
+\ProseParagraphBreak
+
+CM 性也不要求原环正则。例如，对任意域 \(k\)，尖点局部环 \(k[t^2,t^3]_{(t^2,t^3)}\) 是一维整环，所以是 CM 环；其极大理想模平方有两个线性独立的类 \(t^2,t^3\)，故嵌入维数为二，因而不正则。参数系能稳定地逐次切片，与极大理想是否只需最少的维数个生成元，是不同的要求。
 
 \subsection{完全交及 Koszul 消解}
 \label{g5:subsec:0903:04}
-待撰写
 
-\subsection{CM 而非完全交的模型}
+如果在一个正则局部环中用正则序列写出方程，商环的维数按方程数下降，关系又由 Koszul 复形给出。为了让“完全交”成为局部环自身的性质，采用完成环的定义；它不预先选择某个多项式环境。
+
+\begin{definition}\label{g5:def:complete-intersection-local}
+	设 \((A,\mathfrak m)\) 为非零 Noether 局部环。若存在完备正则局部环 \((S,\mathfrak n)\) 及其中的正则序列 \(f_1,\ldots,f_c\in\mathfrak n\)，使
+	\[
+		\widehat A\cong S/(f_1,\ldots,f_c),
+	\]
+	则称 \(A\) 为完全交局部环，简称 CI 环。\termidx[wanquanjiao]{完全交}允许 \(c=0\)，此时右侧为 \(S\)。
+\end{definition}
+
+这里采用的定义与\cite[第21节，定理21.2(iii)，第171页]{Matsumura1989}给出的完全交刻画一致。对于已经给出的正则环境呈示，可以直接判断方程是否正则；下面同时说明这一判断为何符合完成环定义。
+
+\begin{theorem}\label{g5:thm:complete-intersection-cm}
+	设 \((S,\mathfrak n,k)\) 为非零 Noether 正则局部环，\(d=\dim S\)，且 \(f_1,\ldots,f_c\in\mathfrak n\) 为 \(S\) 正则序列。令 \(A=S/(f_1,\ldots,f_c)\)。则：
+	\begin{enumerate}
+		\item \(A\) 为完全交 CM 局部环，且 \(\dim A=d-c\)；
+		\item 增广的 Koszul 复形 \(K_\bullet(\mathbf f;S)\to A\) 是长度 \(c\) 的极小自由消解，其第 \(i\) 项的秩为 \(\binom ci\)，并且
+		\[
+			\operatorname{Tor}_i^S(k,A)\cong k^{\binom ci}
+			\quad(0\leq i\leq c),\qquad
+			\operatorname{pd}_S A=c.
+		\]
+	\end{enumerate}
+	此外，按\cref{g5:def:complete-intersection-local}定义的每个完全交局部环都是 CM 环。
+\end{theorem}
+\begin{proof}
+	\(S\) 为 CM 环，正则取商保持 CM 性并使维数减去 \(c\)，所以 \(A\) 为维数 \(d-c\) 的 CM 局部环。由\cref{g5:thm:regular-koszul-acyclic}，\(K_\bullet(\mathbf f;S)\) 的正次数同调为零，零次同调为 \(A\)，故给出所述自由消解。其微分矩阵的元素是各 \(f_j\) 的正负号倍数，都属于 \(\mathfrak n\)，所以是极小消解。张量 \(k\) 后微分全为零，得到各个 Tor；这里可以消解第二变量，是\cref{g5:prop:tor-balanced}的结论。最高的 \(\operatorname{Tor}_c^S(k,A)\cong k\) 非零，故投射维数不能小于 \(c\)，消解本身又给出上界 \(c\)。
+
+	还需核对 \(A\) 满足完成环定义。由\cref{g5:prop:regular-completion}，\(\widehat S\) 仍为正则局部环；平坦性保证 \(\mathbf f\) 在 \(\widehat S\) 上仍为正则序列。由有限模完备化的商同构\cref{g5:prop:completion-quotient}，
+	\[
+		\widehat A\cong\widehat S/(f_1,\ldots,f_c)\widehat S.
+	\]
+	这里 \(A\) 的极大理想进滤过正是 \(S\) 的 \(\mathfrak n\) 进滤过所诱导的滤过。因此得到定义要求的完备正则环境。
+
+	最后，对任意完全交局部环 \(B\)，其完成环按定义是上述正则序列商，故为 CM 环。\cref{g5:prop:cm-completion}于是给出 \(B\) 为 CM 环。
+\end{proof}
+
+消解中的底环是 \(S\)：上式计算的是 \(\operatorname{pd}_S A\)。若把商环 \(A\) 作为底环，其剩余域的自由消解一般会继续到无限多项，例如第八章已经计算的双数环。
+
+\ProseParagraphBreak
+
+单个非零非单位 \(f\) 在正则局部整环 \(S\) 中是正则元，故超曲面 \(S/(f)\) 都是完全交 CM 环。两个方程则需要检查第二个方程在第一个商环中是否仍为非零因子。例如在 \(k[x,y]_{(x,y)}\) 中，\(x^2,y^3\) 是正则序列；而 \(x^2,xy\) 不是，因为模 \(x^2\) 后非零的 \(x\) 被 \(xy\) 杀死。
+
+\begin{corollary}\label{g5:cor:ci-regular-quotient}
+	设 \((A,\mathfrak m)\) 为完全交局部环，\(a_1,\ldots,a_r\in\mathfrak m\) 为 \(A\) 正则序列。则 \(A/(a_1,\ldots,a_r)\) 仍为完全交局部环。
+\end{corollary}
+\begin{proof}
+	完成后，\(\mathbf a\) 仍为 \(\widehat A\) 正则序列。写
+	\(\widehat A=S/(f_1,\ldots,f_c)\)，并把各 \(a_i\) 的像提升为 \(b_i\in\mathfrak n_S\)。正则序列的逐次定义说明
+	\(f_1,\ldots,f_c,b_1,\ldots,b_r\) 为 \(S\) 正则序列。商同构给出
+	\[
+		\widehat{A/(\mathbf a)}
+		\cong S/(\mathbf f,\mathbf b),
+	\]
+	这就是所需的完全交呈示。
+\end{proof}
+
+\subsection{非完全交的 Cohen–Macaulay 环}
 \label{g5:subsec:0903:05}
-待撰写
+
+一个零维 Noether 局部环的深度必为零，因而自动为 CM 环。完全交却仍对它的乘法和消解施加限制。下面用被极大理想零化的子空间区分两者，这个检验不依赖选定的方程呈示。
+
+\begin{lemma}\label{g5:lem:artin-ci-socle}
+	设 \((T,\mathfrak m,k)\) 为非零零维 Noether 完全交局部环。则
+	\[
+		\operatorname{Soc}(T)
+		\coloneqq\{a\in T:\mathfrak m a=0\}
+	\]
+	作为 \(k\) 向量空间的维数等于一。
+\end{lemma}
+\begin{proof}
+	零维 Noether 局部环的极大理想幂零，故 \(T\) 已完备。按完全交定义，可写 \(T=S/(f_1,\ldots,f_c)\)，其中 \((S,\mathfrak n,k)\) 为完备正则局部环，\(\mathbf f\) 正则。维数公式
+	\(\dim T=\dim S-c=0\) 给出 \(c=d=\dim S\)。
+
+	用 \(\mathbf f\) 的 Koszul 消解计算前一定理中的最高 Tor，得到
+	\[
+		\operatorname{Tor}_d^S(k,T)\cong k.
+	\]
+	另一方面，取 \(\mathfrak n\) 的极小生成组 \(u_1,\ldots,u_d\)。它是正则序列，所以 \(K_\bullet(\mathbf u;S)\) 消解 \(k\)。张量 \(T\) 后，其最高非零项为 \(T\)，从这一项出发的微分各分量是乘以 \(\pm\overline u_i\)，且没有更高次边界。于是
+	\[
+		\operatorname{Tor}_d^S(k,T)
+		\cong\{a\in T:\overline u_i a=0\ \text{对所有}\;i\}
+		=\operatorname{Soc}(T).
+	\]
+	两种 Tor 计算由\cref{g5:prop:tor-balanced}相同，证明所求维数。当 \(d=0\) 时 \(S=T=k\)，上述等式也成立。
+\end{proof}
+
+\begin{example}\label{g5:exm:cm-not-complete-intersection}
+	设 \(k\) 为任意域，
+	\[
+		T=k[x,y]/(x,y)^2.
+	\]
+	它以 \(1,\overline x,\overline y\) 为 \(k\) 基，只有一个极大理想
+	\(\mathfrak m=(\overline x,\overline y)\)，且 \(\mathfrak m^2=0\)。所以 \(\dim T=\operatorname{depth}T=0\)，\(T\) 为 CM 环。若
+	\(a=a_0+a_1\overline x+a_2\overline y\)，则
+	\[
+		\overline x a=a_0\overline x,\qquad
+		\overline y a=a_0\overline y.
+	\]
+	因此 \(\operatorname{Soc}(T)=\mathfrak m\)，维数为二。前一引理说明 \(T\) 不是完全交局部环。这排除了任意完备正则局部环中的正则序列呈示。
+
+	还可把这个厚点沿一个参数延伸。令
+	\[
+		B=\bigl(k[x,y,z]/(x,y)^2\bigr)_{(x,y,z)}.
+	\]
+	商去幂零根 \((\overline x,\overline y)\) 后得到 \(k[z]_{(z)}\)，故 \(\dim B=1\)。取局部化前的环，它是以 \(1,\overline x,\overline y\) 为基的自由 \(k[z]\) 模，所以乘以 \(z\) 单射；局部化后仍单射。于是 \(z\) 是 \(B\) 正则元，且 \(B/zB\cong T\)。由\cref{g5:prop:cm-regular-quotient}，\(B\) 为一维 CM 环。若它为完全交环，\cref{g5:cor:ci-regular-quotient}会使 \(T\) 也为完全交环，矛盾。
+\end{example}
+
+正则局部环要求一阶生成元数达到维数；完全交要求在正则环境中有正则方程；CM 性则要求正则序列长度达到支集维数。上述厚点及其一维延伸表明，最后一个条件允许比完全交更丰富的关系。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

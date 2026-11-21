@@ -1,12 +1,12 @@
 % !TeX root = ../../Book5.tex
-% 纲要标题：### 10.4 点函子和相对观点
+% 纲要标题：### 10.4 概形的点函子
 % 纲要位置：几何学计划纲要.md，第 5423 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
 % * T 值点及函数的拉回
-% * Yoneda 的所需形式
+% * Yoneda 引理
 % * 从双数点到切空间
 % * 同一底层空间上的不同概形结构
 % 
@@ -14,24 +14,281 @@
 % 
 % 纲要内容结束
 
-\section{点函子和相对观点}
+\section{概形的点函子}
 \label{g5:sec:1004}
 
-待撰写
+一份方程在不同环中可以有不同类型的解。在域中求解得到普通的域值点，在双数环中求解还记录一阶变化，在一般环中求解则可以描述随参数变化的一族解。概形的态射把这些求解过程放在同一个定义中：用一个概形 \(T\) 测试 \(X\)，就是给出 \(T\to X\)。重要的不只是每个测试对象所得的集合，还包括更换测试对象时解怎样拉回。
 
 \subsection{T 值点及函数的拉回}
 \label{g5:subsec:1004:01}
-待撰写
 
-\subsection{Yoneda 的所需形式}
+先固定底概形 \(S\)。一个 \(S\) 上的概形是配有结构态射 \(p_X:X\to S\) 的概形；两个这样的对象之间的 \(S\) 态射 \(f:X\to Y\) 要求 \(p_Yf=p_X\)。这些对象和态射组成范畴 \(\operatorname{Sch}/S\)。例如 \(S=\operatorname{Spec}k\) 时，仿射对象的结构态射对应一个指定的 \(k\) 代数结构，\(S\) 态射在环的一侧就是保持这些常数的同态。
+
+\begin{definition}\label{g5:def:functor-of-points}
+	设 \(S\) 为概形，\(X,T\) 为 \(S\) 上的概形。一个 \(S\) 态射 \(x:T\to X\) 称为 \(X\) 的一个 \(T\) 值点，记
+	\[
+		X(T)=h_X(T)=\operatorname{Hom}_S(T,X).
+	\]
+	对 \(S\) 态射 \(u:T'\to T\)，规定 \(u^*x=x\circ u\)。由此得到反变函子
+	\[
+		h_X:(\operatorname{Sch}/S)^{\mathrm{op}}
+		\longrightarrow\operatorname{Sets},
+	\]
+	称为 \(X\) 的\term[dianhanzi]{点函子}[functor of points]。
+\end{definition}
+\symidx{\(h_X(T)=X(T)\)：概形的 \(T\) 值点集合}
+
+反变的含义在这里就是复合的方向：\(u:T'\to T\) 将 \(T\) 值点变成 \(T'\) 值点，并有 \((u\circ v)^*=v^*u^*\)。另一方面，一个目标态射 \(f:X\to Y\) 对每个 \(T\) 给出 \(X(T)\to Y(T)\)、\(x\mapsto f\circ x\)，并且
+\[
+	f\circ(x\circ u)=(f\circ x)\circ u.
+\]
+这种与所有拉回相容的逐对象映射，称为两个函子之间的\term[ziranbianhuan]{自然变换}[natural transformation]。其相容性比每个集合上各选一张映射强得多。
+
+\begin{proposition}\label{g5:prop:affine-valued-points}
+	设 \(R\) 为交换含幺环，\(A\) 为 \(R\) 代数，\(T\) 为 \(\operatorname{Spec}R\) 上的概形。则有自然双射
+	\[
+		(\operatorname{Spec}A)(T)
+		\cong\operatorname{Hom}_{R\text{-}\mathrm{alg}}
+		\bigl(A,\Gamma(T,\mathcal O_T)\bigr).
+	\]
+	特别地，令 \(\mathbb A_R^n=\operatorname{Spec}R[t_1,\ldots,t_n]\)，则
+	\[
+		\mathbb A_R^n(T)\cong\Gamma(T,\mathcal O_T)^n.
+	\]
+	若 \(A=R[t_1,\ldots,t_n]/I\)，右侧相应为使 \(I\) 中全部多项式取值为零的 \(n\) 元截面组。
+\end{proposition}
+\begin{proof}
+	由\cref{g5:thm:affine-target-adjunction}，概形态射 \(T\to\operatorname{Spec}A\) 对应环同态 \(A\to\Gamma(T,\mathcal O_T)\)。它与给定的 \(R\) 结构相容，当且仅当这张环同态保持 \(R\) 中的常数，因为两条到 \(\operatorname{Spec}R\) 的复合也由同一对应检测。多项式环同态由各个 \(t_i\) 的像唯一确定，且它经过 \(A\) 的条件恰为杀死 \(I\)。自然性来自环同态与概形态射两侧的复合相容性。
+\end{proof}
+
+因而一个整体函数可以看作到仿射直线的态射。若 \(a\in\Gamma(X,\mathcal O_X)\)，其对应态射为 \(a:X\to\mathbb A_R^1\)；在 \(T\) 值点 \(x:T\to X\) 上的“值”是
+\[
+	a(x)=x^\sharp(a)\in\Gamma(T,\mathcal O_T),
+\]
+它仍是一份截面。只有 \(T\) 是一个域的谱时，取值才落在那个域中。上述一般仿射目标对应可参看\cite[第II章，第2节，习题2.4，第79页]{Hartshorne1977}；本书已在正文给出证明。
+
+\begin{proposition}\label{g5:prop:field-valued-scheme-points}
+	设 \(X\) 为概形，\(K\) 为域。给出一个态射 \(\operatorname{Spec}K\to X\)，等价于给出一点 \(x\in X\) 及一个域嵌入 \(\kappa(x)\to K\)。若 \(X\) 在域 \(k\) 上且 \(K/k\) 已指定，则 \(k\) 态射对应其中与 \(k\) 结构相容的嵌入。
+\end{proposition}
+\begin{proof}
+	域的谱只有一点。若其像为 \(x\)，茎映射是局部环同态 \(\mathcal O_{X,x}\to K\)，故极大理想的逆像是 \(\mathfrak m_x\)。它因此唯一分解为
+	\[
+		\mathcal O_{X,x}\longrightarrow\kappa(x)
+		\lhook\joinrel\longrightarrow K.
+	\]
+	反过来，选 \(x\) 的仿射邻域 \(U=\operatorname{Spec}A\)，令 \(\mathfrak p\) 对应 \(x\)。给定的嵌入产生
+	\[
+		A\longrightarrow A_{\mathfrak p}
+		\longrightarrow\kappa(\mathfrak p)\longrightarrow K,
+	\]
+	其核为 \(\mathfrak p\)，所以诱导态射的像确为 \(x\)。不同仿射邻域在交中可再选一个仿射邻域；两份构造限制后由同一局部环同态给出，故相同。唯一性也在这样的邻域中由仿射反变对应得到。相对版本只须在环同态中保留 \(k\) 线性条件。
+\end{proof}
+
+这个描述见\cite[第II章，第2节，习题2.7，第80页]{Hartshorne1977}。它允许域值点落在非闭点上：包含 \(k[t]\hookrightarrow k(t)\) 所诱导的 \(\operatorname{Spec}k(t)\to\mathbb A_k^1\) 落在泛型点 \((0)\)。相反，\(k\) 值点落在剩余域为 \(k\) 的点上。点及其剩余域嵌入共同决定态射，仅记录底层空间中的像会丢失后一份数据。
+
+\subsection{Yoneda 引理}
 \label{g5:subsec:1004:02}
-待撰写
+
+为了从点函子恢复概形，要说明一组与所有测试态射相容的映射为何来自唯一的几何态射。最直接的检验对象就是概形自身：恒等态射把“任意测试点”的兼容信息集中到一个元素上。这一论证称为\term[Yonedayinli]{Yoneda 引理}[Yoneda lemma]。\footnote{\OriginalHanName{米田信夫}（\OriginalHanName{よねだ のぶお}，Nobuo Yoneda，1930--1996），日本数学家，研究同调代数与范畴论，也从事计算机科学研究。这里把可表函子之间的自然变换恢复为原对象上的态射，联系其以函子及自然性组织同调代数的观点。}
+
+\begin{theorem}[Yoneda 引理]\label{g5:thm:yoneda-points}
+	设 \(\mathcal C\) 为各态射类均为集合的范畴，\(X\in\mathcal C\)，\(F:\mathcal C^{\mathrm{op}}\to\operatorname{Sets}\) 为反变函子。记 \(h_X(T)=\operatorname{Hom}_{\mathcal C}(T,X)\)。则在 \(X\) 的恒等态射处求值给出双射
+	\[
+		\operatorname{Nat}(h_X,F)\longrightarrow F(X),
+		\qquad \eta\longmapsto\eta_X(\mathrm{id}_X).
+	\]
+\end{theorem}
+\begin{proof}
+	给定 \(\xi\in F(X)\)，对每个 \(T\) 定义
+	\[
+		\eta^\xi_T:h_X(T)\longrightarrow F(T),\qquad
+		a\longmapsto F(a)(\xi).
+	\]
+	若 \(u:T'\to T\)，则反变性给出
+	\[
+		F(u)\bigl(\eta^\xi_T(a)\bigr)
+		=F(u)F(a)(\xi)
+		=F(a\circ u)(\xi)
+		=\eta^\xi_{T'}(a\circ u).
+	\]
+	所以这是一组自然变换，且 \(\eta^\xi_X(\mathrm{id}_X)=\xi\)。
+
+	反过来，若 \(\eta:h_X\to F\) 自然，对任意 \(a:T\to X\)，把自然性用于箭头 \(a\) 和元素 \(\mathrm{id}_X\in h_X(X)\)，得到
+	\[
+		\eta_T(a)=F(a)\bigl(\eta_X(\mathrm{id}_X)\bigr).
+	\]
+	因此 \(\eta\) 必为从 \(\xi=\eta_X(\mathrm{id}_X)\) 构造的 \(\eta^\xi\)。两种操作互逆。
+\end{proof}
+
+\begin{corollary}\label{g5:cor:points-fully-faithful}
+	设 \(X,Y\) 为 \(S\) 上的概形。则
+	\[
+		\operatorname{Hom}_S(X,Y)
+		\xrightarrow{\ \sim\ }\operatorname{Nat}(h_X,h_Y),
+		\qquad f\longmapsto(a\longmapsto f\circ a).
+	\]
+	特别地，点函子之间的自然同构唯一来自一个概形同构。
+\end{corollary}
+\begin{proof}
+	将定理用于 \(\mathcal C=\operatorname{Sch}/S\)、\(F=h_Y\)，其右端就是 \(h_Y(X)=\operatorname{Hom}_S(X,Y)\)。若自然变换有逆，将该逆也恢复成态射；两种复合对应恒等自然变换，唯一性于是使两种态射复合均为恒等。
+\end{proof}
+
+若一个反变函子 \(F\) 与 \(h_X\) 自然同构，就称 \(F\) 由 \(X\) 表示，或称 \(F\) 为\term[kebiaohanzi]{可表函子}[representable functor]。所给同构对应一个元素 \(\xi\in F(X)\)；每个 \(\zeta\in F(T)\) 都由唯一的 \(a:T\to X\) 写成 \(F(a)(\xi)\)。因此 \(\xi\) 是这个求解问题的通用元素。例如整体截面函子由 \(\mathbb A_R^1\) 表示，通用元素正是坐标 \(t\)。这里的唯一性是保留所给表示及通用元素的唯一同构，并非说表示对象没有自同构。
+
+\begin{proposition}\label{g5:prop:affine-tests-suffice}
+	设 \(S\) 为概形。将 \(S\) 概形的点函子只限制在底层为仿射概形的 \(S\) 概形上，仍能唯一恢复概形之间的态射：这些受限点函子之间的每个自然变换都来自唯一的 \(S\) 态射。
+\end{proposition}
+\begin{proof}
+	设 \(\eta:h_X\to h_Y\) 是受限函子之间的自然变换。取 \(X\) 的仿射开覆盖 \(\{U_i\}\)，包含态射 \(j_i:U_i\to X\) 是 \(h_X(U_i)\) 中的元素，令
+	\[
+		f_i=\eta_{U_i}(j_i):U_i\longrightarrow Y.
+	\]
+	对交集 \(U_i\cap U_j\) 的任意仿射开子集 \(W\)，将自然性用于 \(W\to U_i\) 及 \(W\to U_j\)，可知两份 \(f_i,f_j\) 在 \(W\) 上相等。这样的 \(W\) 覆盖交集，故它们在整个交集上一致。由态射粘合得到唯一的 \(f:X\to Y\)。
+
+	还要证明 \(f\) 在任意仿射测试对象上实现原变换。设 \(a:T\to X\)，其中 \(T\) 仿射；用仿射开集 \(V_\lambda\) 细化覆盖 \(\{a^{-1}(U_i)\}\)。在各个 \(V_\lambda\) 上，\(a\) 经过某个 \(U_i\)。先对 \(V_\lambda\to U_i\) 应用自然性，再对 \(V_\lambda\hookrightarrow T\) 应用自然性，得到
+	\[
+		(f\circ a)|_{V_\lambda}
+		=\eta_T(a)|_{V_\lambda}.
+	\]
+	态射在源的开覆盖上可检测相等，故 \(f\circ a=\eta_T(a)\)。任何实现 \(\eta\) 的态射在 \(U_i\) 上都必须等于 \(f_i\)，所以唯一。
+\end{proof}
+
+这说明可以用全部 \(R\) 代数及其同态来测试 \(\operatorname{Spec}R\) 上的概形：令 \(X(B)=X(\operatorname{Spec}B)\)，它对 \(R\) 代数 \(B\) 是协变的。只保留所有 \(X(B)\) 的集合而删去同态诱导的映射，便无法使用上述恢复论证。对于非仿射 \(X\)，证明还实际使用了仿射开覆盖与态射粘合。
 
 \subsection{从双数点到切空间}
 \label{g5:subsec:1004:03}
-待撰写
+
+点函子使第五章的双数计算成为概形中的一个局部构造。设 \(X\) 为域 \(k\) 上的概形，固定一个 \(K/k\) 值点 \(x:\operatorname{Spec}K\to X\)。令
+\[
+	D_K=\operatorname{Spec}K[\varepsilon]/(\varepsilon^2).
+\]
+商同态 \(K[\varepsilon]/(\varepsilon^2)\to K\) 给出闭浸入 \(\operatorname{Spec}K\hookrightarrow D_K\)。定义
+\[
+	\mathrm T_x(X/k)
+	=\{\widetilde x\in X(D_K):
+	\widetilde x|_{\operatorname{Spec}K}=x\}.
+\]
+这里 \(X(D_K)\) 中的态射均在 \(k\) 上；\(K\) 及原点 \(x\) 是固定数据。
+
+\begin{proposition}\label{g5:prop:scheme-dual-tangent}
+	设 \(X\) 为域 \(k\) 上的概形，\(K/k\) 为域扩张，\(x:\operatorname{Spec}K\to X\) 为 \(k\) 态射。取包含其像的仿射开集 \(U=\operatorname{Spec}A\)，仍以 \(x:A\to K\) 记相应同态，则
+	\[
+		\mathrm T_x(X/k)
+		\cong\operatorname{Der}_k(A,K)
+		\cong\operatorname{Hom}_K
+		(\Omega_{A/k}\otimes_{A,x}K,K).
+	\]
+	这些对应在缩小仿射邻域时相容，因而给出不依赖邻域的 \(K\) 向量空间结构。若 \(x\) 是 \(k\) 有理点，则还有
+	\[
+		\mathrm T_x(X/k)
+		\cong\operatorname{Hom}_k
+		(\mathfrak m_x/\mathfrak m_x^2,k).
+	\]
+\end{proposition}
+\begin{proof}
+	\(D_K\) 的底层空间只有一点，其闭子概形 \(\operatorname{Spec}K\) 已包含这个点。故任意提升 \(\widetilde x\) 的像都在 \(U\) 内，且唯一经过开子概形 \(U\)。仿射反变对应于是把提升识别为 \(k\) 代数同态
+	\[
+		A\longrightarrow K[\varepsilon]/(\varepsilon^2),
+		\qquad a\longmapsto x(a)+\varepsilon D(a).
+	\]
+	比较乘法中的一次项，条件恰为
+	\(D(ab)=x(a)D(b)+x(b)D(a)\)，并要求 \(D\) 在 \(k\) 上为零。这正是\cref{g5:prop:tangent-derivations}中的计算，微分模的泛性质给出第二项同构。
+
+	若缩小到包含像点的主开集 \(D(s)\)，则 \(x(s)\ne0\)，\(x(s)+\varepsilon D(s)\) 可逆。导子唯一延伸到局部化，公式为
+	\[
+		D(a/s)=\frac{D(a)}{x(s)}
+		-\frac{x(a)D(s)}{x(s)^2}.
+	\]
+	这个公式对导子线性。两个仿射邻域的交可再用主开邻域比较，故各处的向量空间结构相同。有理点的最后一项由\cref{g5:thm:rational-cotangent-space}应用于 \(A\) 得到；其中的局部环就是 \(\mathcal O_{X,x}\)。
+\end{proof}
+
+有理点处的结果与\cite[第II章，第2节，习题2.8，第80页]{Hartshorne1977}一致。若 \(f:X\to Y\) 为 \(k\) 态射，复合双数点给出线性映射
+\[
+	\mathrm d f_x:\mathrm T_x(X/k)\longrightarrow
+	\mathrm T_{f(x)}(Y/k).
+\]
+在仿射坐标中它把导子 \(D\) 送到 \(D\circ f^\sharp\)；在两个 \(k\) 有理点处，它是局部余切映射的对偶。公式立即给出恒等映射及复合的链式法则。
+
+\begin{example}\label{g5:exm:scheme-tangent-nilpotence}
+	令 \(X=\operatorname{Spec}k[u,v]/(u^2,uv)\)，取原点 \(o\)。一个以 \(o\) 为底点的双数点写成
+	\[
+		u\longmapsto a\varepsilon,\qquad
+		v\longmapsto b\varepsilon.
+	\]
+	两条关系都自动成立，所以 \(\mathrm T_o(X/k)\cong k^2\)。在 \(v=c\ne0\)、\(u=0\) 的 \(k\) 值点附近，\(v\) 可逆，关系 \(uv=0\) 迫使 \(u=0\)，局部概形就是直线的一部分，其切空间为一维。底层空间在原点也仍是一条直线；额外切方向来自支撑在原点的幂零结构。
+\end{example}
+
+非有理点仍需保留相对基域的信息。例如 \(\mathbb A_k^1\) 的泛型点取 \(K=k(t)\)。其局部环是域，\(\mathfrak m/\mathfrak m^2=0\)，而同态
+\[
+	t\longmapsto t+a\varepsilon,\qquad a\in k(t),
+\]
+给出一维的相对双数切空间。第五章的\cref{g5:prop:residue-cotangent-tail}解释了差别：剩余域本身也可对 \(k\) 有非零导子。因而局部环的内在切空间与指定域值点的相对双数切空间须连同各自条件使用。
 
 \subsection{同一底层空间上的不同概形结构}
 \label{g5:subsec:1004:04}
-待撰写
+
+环的素谱只能检测幂零元全部消失后的理想关系。结构层则保留这些元素及其乘法，点函子又能通过含幂零元的测试环读取它们。先把“去掉幂零元”写成一个与局部化相容的构造。
+
+\ProseParagraphBreak
+回顾\cref{g5:def:reduced-scheme}，约化性要求每个局部环都没有非零幂零元。
+
+\ProseParagraphBreak
+这个条件等价于每个仿射开集 \(\operatorname{Spec}A\subseteq X\) 的坐标环 \(A\) 都约化。一个方向由约化环的局部化仍约化得到。反方向，若 \(a\in A\) 幂零，则它在所有 \(A_{\mathfrak p}\) 中都为零；由局部检测，\(a=0\)。同一理由还说明，约化概形任意开集上的截面环都是约化环。
+
+\begin{proposition}\label{g5:prop:scheme-reduction}
+	每个概形 \(X\) 都有一个约化概形 \(X_{\mathrm{red}}\)\symidx{\(X_{\mathrm{red}}\)：概形的约化概形} 及闭浸入
+	\[
+		i:X_{\mathrm{red}}\longrightarrow X,
+	\]
+	其底层连续映射为同胚；在仿射开集 \(\operatorname{Spec}A\subseteq X\) 上，它由商同态 \(A\to A/\sqrt{(0)}\) 给出。任意约化概形 \(T\) 到 \(X\) 的态射，都唯一经过 \(i\)。
+\end{proposition}
+\begin{proof}
+	对开集 \(U\subseteq X\)，令 \(\mathcal N(U)\) 为所有满足“每个芽 \(s_x\) 都幂零”的截面 \(s\in\mathcal O_X(U)\)。这给出理想层：条件可在开覆盖上检测，并在限制、相加和乘以任意截面后保持。它的茎恰为 \(\mathcal O_{X,x}\) 的幂零根。事实上，若 \(s_x^n=0\)，缩小代表邻域便有 \(s^n=0\)，这份代表在该邻域的每一点都幂零。
+
+	将预层 \(U\mapsto\mathcal O_X(U)/\mathcal N(U)\) 层化，得到环层 \(\mathcal O_{\mathrm{red}}\)。其茎为
+	\[
+		\mathcal O_{\mathrm{red},x}
+		\cong\mathcal O_{X,x}/\sqrt{(0)}.
+	\]
+	这里商预层的芽就是芽的商：一个代表的类在右侧为零，当且仅当在某个更小邻域上属于 \(\mathcal N\)；层化又保持全部茎。于是 \((|X|,\mathcal O_{\mathrm{red}})\) 为局部环空间。
+
+	在仿射开集 \(U=\operatorname{Spec}A\) 上，考虑 \(j:\operatorname{Spec}(A/\sqrt{(0)})\to U\)。它在拓扑上是同胚。幂零根与局部化相容：
+	\[
+		S^{-1}\sqrt{(0)_A}=\sqrt{(0)_{S^{-1}A}}.
+	\]
+	一边的包含直接成立。若 \(a/s\) 在局部化中幂零，则存在 \(t\in S\) 使 \(ta^n=0\)；此时 \(ta\) 幂零，而 \(a/s=(ta)/(ts)\)，得到另一包含。因此 \(j\) 的茎映射是
+	\[
+		A_{\mathfrak p}\longrightarrow
+		A_{\mathfrak p}/\sqrt{(0)_{A_{\mathfrak p}}}.
+	\]
+	它的层映射杀死 \(\mathcal N|_U\)，经商预层及层化诱导
+	\(\mathcal O_{\mathrm{red}}|_U\to j_*\mathcal O_{\operatorname{Spec}(A/\sqrt{(0)})}\)。
+	这张映射在每个茎上为同构，故为层同构。于是 \((|X|,\mathcal O_{\mathrm{red}})\) 在每个这样的开集上都是仿射概形，确实给出 \(X_{\mathrm{red}}\)。其茎约化，且自然映射 \(i\) 在茎上为满射、在拓扑上为同胚，所以为闭浸入。
+
+	设 \(T\) 约化，\(f:T\to X\)。一份 \(\mathcal N(U)\) 中的截面拉回后，每个芽仍幂零，因 \(\mathcal O_T\) 的茎约化而全为零，故该拉回截面为零。因此 \(f^\sharp\) 经商预层及层化唯一分解为
+	\(\mathcal O_{\mathrm{red}}\to f_*\mathcal O_T\)。
+	在各个茎上，局部同态 \(\mathcal O_{X,x}\to\mathcal O_{T,t}\) 经幂零根的商分解后仍局部。这就得到 \(T\to X_{\mathrm{red}}\)，其复合为 \(f\)。拓扑映射由 \(i\) 的同胚性确定，层映射的唯一性由商及层化的泛性质确定。
+\end{proof}
+
+取 \(T=\operatorname{Spec}K\)，便知 \(X_{\mathrm{red}}\to X\) 在全部域值点上给出双射，而且这些双射与域嵌入相容。域是约化环，因此这些测试自动杀死幂零信息。点函子恢复概形的定理则允许更一般的测试对象。
+
+\begin{example}\label{g5:exm:fat-points-higher-tests}
+	设 \(k\) 为域，\(X_n=\operatorname{Spec}k[t]/(t^n)\)、\(n\geq2\)。每个 \(X_n\) 都只有一个底层点；对任意域扩张 \(K/k\)，\(X_n(K)\) 也只有一个元素。各 \(X_n\) 的有理点切空间均为一维，因为极大理想模平方由 \(t\) 的类生成。
+
+	这些概形仍互不同构：其整体环作为 \(k\) 向量空间的维数为 \(n\)。更具体地，取
+	\(T=\operatorname{Spec}k[\delta]/(\delta^3)\)。赋值 \(t\mapsto\delta\) 给出 \(T\to X_3\)，却不能给出 \(T\to X_2\)，因为 \(\delta^2\ne0\)。所以域值点与一阶切空间都相同，仍不足以恢复高阶幂零结构。
+\end{example}
+
+\begin{example}\label{g5:exm:relative-squaring-structure}
+	同一个概形 \(X=\operatorname{Spec}k[u]\) 可以带有不同的 \(\operatorname{Spec}k[t]\) 结构，例如
+	\[
+		t\longmapsto u,\qquad t\longmapsto u^2.
+	\]
+	前者在任意 \(k[t]\) 代数 \(B\) 上只有一个相对点：\(u\) 的像被迫等于指定的 \(t_B\)。后者的相对点则是满足 \(b^2=t_B\) 的 \(b\in B\)。
+
+	这两份相对结构不同构。若有保持底的 \(k\) 概形同构，其对应的 \(k[u]\) 自同构必须把 \(u\) 或 \(u^2\) 送到另一项。多项式环的一元自同构只能把 \(u\) 送到 \(au+b\)、\(a\ne0\)：它与逆自同构的次数相乘为一。这样的代换不可能把一次多项式变成二次多项式。因此底层概形相同，指定的结构态射仍能改变相对求解问题。
+\end{example}
+
+局部环记录一点附近的函数，结构层规定这些函数如何限制和粘合，点函子则记录它们在各类测试对象上的求值。前两节构造的仿射对象及沿开集粘合，保证这些描述属于同一概形。下一章将在这一基础上构造纤维积，使“同时满足两份结构态射”也成为一个具体概形。
+
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

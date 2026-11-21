@@ -1,35 +1,202 @@
 % !TeX root = ../../Book5.tex
-% 纲要标题：### 16.3 景、覆盖与层化
+% 纲要标题：### 16.3 概形上的景与层化
 % 纲要位置：几何学计划纲要.md，第 5650 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
 % * 覆盖族和预拓扑
-% * Zariski、平展、fppf、fpqc 的条件
+% * Zariski、平展、fppf 与 fpqc 覆盖
 % * 表示函子的层性质
 % * 层化改变朴素商函子的方式
 % 
 % 纲要内容结束
 
-\section{景、覆盖与层化}
+\section{概形上的景与层化}
 \label{g5:sec:1603}
 
-待撰写
+一个方程的根可能不在原环中，却在忠实平坦扩张中存在。若把这种扩张也视为覆盖，就必须重新解释“两个局部截面在重叠处相同”：重叠不再是开集的交，而是纤维积。本节将这个解释写成层条件，并证明概形的点函子满足它。所用的关键事实是函数可以忠实平坦下降，以及相容的开集也能下降；这两件事都不要求先构造一般概形的下降对象。
 
 \subsection{覆盖族和预拓扑}
 \label{g5:subsec:1603:01}
-待撰写
 
-\subsection{Zariski、平展、fppf、fpqc 的条件}
+\begin{definition}\label{g5:def:site-pretopology}
+	设范畴 \(\mathcal C\) 有纤维积。在每个对象 \(T\) 上指定一些以 \(T\) 为共同靶的态射族 \(\{T_i\to T\}_{i\in I}\)，称为覆盖族。如果同构构成覆盖、覆盖在任意基变换下仍为覆盖，且两级覆盖的全部复合仍为覆盖，就称这些族给出一个\term[yutuopu]{预拓扑}[pretopology]。配备这一覆盖结构的范畴称为\term[jing]{景}[site]。
+\end{definition}
+
+这里的“两级覆盖”是指 \(\{T_i\to T\}_i\) 为覆盖，并且对每个 \(i\)，\(\{T_{ij}\to T_i\}_j\) 为覆盖，所要求的新覆盖为 \(\{T_{ij}\to T\}_{i,j}\)。若一个族中的每条箭头都经过另一族中的某条箭头，就称前者细化后者。两个覆盖有由 \(T_i\times_T T'_j\) 给出的共同细化。空对象的空族也允许作为覆盖。
+
+\ProseParagraphBreak
+
+上述族生成一个 Grothendieck 拓扑\footnote{格罗滕迪克（Alexander Grothendieck，1928--2014），生于德国、长期在法国工作的数学家，发展了概形、下降与层上同调等代数几何基础。这里以覆盖态射代替开子集的做法联系其对拓扑与层概念的推广。}：一个以 \(T\) 为靶、对预复合封闭的箭头集合称为筛；若它包含某个覆盖族，就指定它为覆盖筛。由基变换与复合公理，这些筛满足拓扑的拉回和传递性条件。使用覆盖族或其生成的覆盖筛，得到同一个层条件。本节固定一个集合论宇宙，只考虑其中的概形和集合索引的族；函子与层化的集合构造在更大的宇宙中进行。这样下面“全部覆盖”的取值仍是集合。覆盖族与筛的关系可参阅\cite[第II章第1节，说明1.14，第55--56页]{Milne1980Etale}。
+
+\begin{definition}\label{g5:def:site-sheaf}
+	设 \(\mathcal C\) 为景。集合值预层是反变函子 \(F:\mathcal C^{\mathrm{op}}\to\mathrm{Set}\)。若对每个覆盖 \(\{T_i\to T\}\)，下面是等化图，就称 \(F\) 为这个景上的层：
+	\[
+		F(T)\longrightarrow\prod_iF(T_i)
+		\rightrightarrows\prod_{i,j}F(T_i\times_TT_j).
+	\]
+	两支箭头分别由两个投影给出。若只要求第一支箭头单射，称 \(F\) 为分离预层。
+\end{definition}
+
+等化图要求每个相容族恰有一个整体截面。即使覆盖只有一条箭头 \(T'\to T\)，条件仍包含 \(T'\times_TT'\) 上两次拉回的比较；它不是对任意 \(F(T')\) 中元素无条件作下降。对空覆盖，层条件要求 \(F(\varnothing)\) 为单点。本文使用大的概形景：对象是固定基底 \(S\) 上的全部测试概形，态射是 \(S\) 态射。只取 \(S\) 的开子概形得到小 Zariski 景，只取平展 \(S\) 概形得到小平展景；同样的覆盖条件在这些范畴内使用。
+
+\subsection{Zariski、平展、fppf 与 fpqc 覆盖}
 \label{g5:subsec:1603:02}
-待撰写
+
+\begin{definition}\label{g5:def:scheme-cover-topologies}
+	在 \(S\) 概形范畴中，取以下四种覆盖族 \(\{f_i:T_i\to T\}\)。
+	\begin{enumerate}
+		\item Zariski 覆盖：各 \(f_i\) 为开浸入，且像的并为 \(T\)。
+		\item \term[pingzhanfugai]{平展覆盖}[étale covering]：各 \(f_i\) 平展，且联合满射。
+		\item \term[fppffugai]{fppf 覆盖}[fppf covering]：各 \(f_i\) 平坦且局部有限呈示，且联合满射。
+		\item \term[fpqcfugai]{fpqc 覆盖}[fpqc covering]：各 \(f_i\) 平坦，并且对每个仿射开集 \(V\subseteq T\)，存在有限多个拟紧开集 \(W_a\subseteq T_{i(a)}\)，满足 \(f_{i(a)}(W_a)\subseteq V\) 及 \(\bigcup_a f_{i(a)}(W_a)=V\)。
+	\end{enumerate}
+\end{definition}
+
+缩写 fppf 来自“忠实平坦且有限呈示”，fpqc 来自“忠实平坦且拟紧”的法语名称。对族使用上面的局部条件：fppf 的每条箭头只要求局部有限呈示；fpqc 的整个族不必有限，\(\coprod_iT_i\to T\) 也不必拟紧。一个忠实平坦拟紧态射总给出 fpqc 覆盖；每个仿射底开都可以把定义中的有限多个拟紧开集再用有限多个仿射开集覆盖，因此 fpqc 条件等价于在每张仿射底图上存在有限个仿射源开集共同覆盖它。这时它们的不交并仍仿射，给出一个忠实平坦环扩张。
+
+\ProseParagraphBreak
+
+比较后面三种覆盖时，需要任意基底上的开映射结论。第十一章的 Noether 版本可以用有限呈示推广，而且无须预先下降平坦性。
+
+\begin{proposition}\label{g5:prop:flat-lfp-open}
+	平坦且局部有限呈示的概形态射是开映射。
+\end{proposition}
+\begin{proof}
+	只须在仿射图上证明：有限呈示平坦代数 \(A\to B\) 的谱像在 \(\operatorname{Spec}A\) 中开。把有限呈示中的全部系数放入有限型 \(\mathbb Z\) 子代数 \(A_0\subseteq A\)，得到有限呈示 \(A_0\) 代数 \(B_0\)，使 \(B=B_0\otimes_{A_0}A\)。\cref{g5:thm:chevalley-constructible}说明 \(\operatorname{Spec}B_0\) 的像是 Noether 空间 \(\operatorname{Spec}A_0\) 中的构造集。可将这个像写成有限个
+	\[
+		D(a)\cap V(b_1,\ldots,b_m)
+	\]
+	的并。因为域扩张忠实平坦，纤维非空在剩余域扩张前后等价。因此 \(\operatorname{Spec}B\) 的像恰为上述像的原像，在 \(\operatorname{Spec}A\) 中仍有这种有限表达；其补集 \(E\) 也有这种表达。
+
+	每个 \(D(a)\cap V(b_1,\ldots,b_m)\) 是仿射概形 \(\operatorname{Spec}(A/(b_1,\ldots,b_m))_a\) 的像。所以 \(E\) 是一个拟紧概形态射的像：取有限个这样的仿射概形的不交并即可。平坦同态满足\cref{g5:lem:flat-going-down}，故 \(\operatorname{Spec}B\) 的像对一般化封闭，\(E\) 对特化封闭。\cref{g5:lem:qc-image-specialization}于是说明 \(E\) 闭，所求像开。对任意源开集再取这样的仿射图，其像是开集的并，结论成立。
+\end{proof}
+
+\begin{proposition}\label{g5:prop:cover-pretopologies}
+	上述四种覆盖各自构成预拓扑，并且每个 Zariski 覆盖都是平展覆盖，每个平展覆盖都是 fppf 覆盖，每个 fppf 覆盖都是 fpqc 覆盖。
+\end{proposition}
+\begin{proof}
+	开浸入、平展以及“平坦且局部有限呈示”都对复合与任意基变换稳定。联合满射也对基变换稳定：一个纤维中的点在扩域后仍有上方点，因为非零域上的非零代数经扩域仍非零。它对复合稳定。因此前三类满足公理。
+
+	对 fpqc 覆盖，先取底的一张仿射图及定义中的有限个仿射源开集。基变换后，在新底上取映入该图的仿射开集；这些源开集的基变换仍仿射，并共同满射。一般新底仿射图由有限个这样的仿射开集覆盖，合并有限组选择即可。对两级 fpqc 覆盖，先在底仿射图上取有限个仿射源开集，再在其中每个仿射开集上用第二级覆盖选有限个仿射开集；全部复合仍给有限个拟紧开集共同满射。各箭头的平坦性保持，故 fpqc 覆盖也满足公理。
+
+	前两个包含来自开浸入平展以及平展态射平坦且局部有限呈示。对 fppf 覆盖，给底的仿射开集 \(V\)，取各 \(f_i^{-1}(V)\) 的仿射开覆盖。上一命题使每个仿射源开集的像在 \(V\) 中开。这些像覆盖拟紧空间 \(V\)，故可选有限多个，正好满足 fpqc 条件。
+\end{proof}
+
+\begin{example}\label{g5:exm:flat-surjective-family-not-fpqc}
+	取无限域 \(k\) 及 \(T=\operatorname{Spec}k[t]\)。族
+	\[
+		\{\operatorname{Spec}\mathcal O_{T,x}\longrightarrow T\}_{x\in T}
+	\]
+	由平坦态射组成并联合满射，却不是 fpqc 覆盖。每个局部谱的像只含对应的闭点及泛点，或只含泛点；有限多个源开集的像不可能覆盖 \(T\) 的无限多个闭点。
+
+	这个族也不把 \(T\) 的拓扑恢复为商拓扑。泛点集合 \(\{\eta\}\) 在 \(T\) 中不开，但其在每个闭点局部谱中的原像是开集：若闭点由不可约多项式 \(p(t)\) 给出，这个原像就是 \(D(p)\)。在泛点局部谱中的原像为整个空间。因此联合满射不能替代 fpqc 定义中的局部拟紧性。
+\end{example}
 
 \subsection{表示函子的层性质}
 \label{g5:subsec:1603:03}
-待撰写
+
+先把上一例中失效的拓扑性质恢复，再处理正则函数。后面的证明将按这两项分别构造态射的底空间映射与结构层映射。
+
+\begin{proposition}\label{g5:prop:fpqc-submersive}
+	设 \(\{f_i:T_i\to T\}\) 为 fpqc 覆盖。子集 \(U\subseteq T\) 开，当且仅当对每个 \(i\)，\(f_i^{-1}(U)\) 在 \(T_i\) 中开。此结论在任意基变换后仍成立。若开集 \(U_i\subseteq T_i\) 满足
+	\[
+		p_1^{-1}(U_i)=p_2^{-1}(U_j)
+		\quad\text{在}\;T_i\times_TT_j\;\text{中成立},
+	\]
+	则存在唯一开集 \(U\subseteq T\)，其在每个 \(T_i\) 中的原像为 \(U_i\)。
+\end{proposition}
+\begin{proof}
+	先设 \(q:W\to V\) 忠实平坦且拟紧，且 \(F=q^{-1}(E)\) 是闭集。证明 \(E=q(F)\) 对特化封闭。若 \(v\in E\) 特化到 \(v_0\)，任选 \(w_0\) 位于 \(v_0\) 上方。平坦的局部同态及 going-down 给出 \(w_0\) 的一个一般化 \(w\)，位于 \(v\) 上方。由于 \(F\) 是整个 \(E\) 的原像，\(w\in F\)；闭性使 \(w_0\in F\)，所以 \(v_0\in E\)。\cref{g5:lem:qc-image-specialization}说明 \(E\) 闭。取补集得到开集的商拓扑判据。
+
+	对一般 fpqc 族，在每张仿射底图 \(V\) 上选有限个仿射源开集；它们的不交并 \(W\to V\) 忠实平坦拟紧。前段说明待检测的子集与 \(V\) 的交开，故它在 \(T\) 中开。基变换后仍为 fpqc 覆盖，因而结论普遍成立。
+
+	最后，相同底点上的任意两点 \(t_i,t_j\) 可以在 \(T_i\times_TT_j\) 中找到共同上方点。这是因为 \(\kappa(t_i)\otimes_{\kappa(t)}\kappa(t_j)\ne0\)，取其素理想即可。相容性因此保证一个纤维中的点要么全部属于所给开集，要么全部不属于。于是令 \(U=\bigcup_i f_i(U_i)\)，便有 \(f_i^{-1}(U)=U_i\)。商拓扑判据使 \(U\) 开，联合满射保证唯一性。
+\end{proof}
+
+忠实平坦拟紧态射的商拓扑与开集下降分别是\cite[第VIII讲，推论4.3--4.4，第161页]{Grothendieck2003SGA1}。它们不声称每个源开集的像都开。例如对整曲线 \(T\)，态射 \(T\amalg\operatorname{Spec}k(T)\to T\) 忠实平坦拟紧，但第二个分支的像只是泛点，通常不是开集。
+
+\begin{lemma}\label{g5:lem:fpqc-functions-equalizer}
+	对每个 fpqc 覆盖 \(\{T_i\to T\}\)，有环的等化图
+	\[
+		\Gamma(T,\mathcal O_T)\longrightarrow
+		\prod_i\Gamma(T_i,\mathcal O_{T_i})
+		\rightrightarrows
+		\prod_{i,j}\Gamma(T_i\times_TT_j,\mathcal O).
+	\]
+\end{lemma}
+\begin{proof}
+	当 \(T=\operatorname{Spec}A\) 且覆盖由一个忠实平坦仿射态射 \(\operatorname{Spec}B\to T\) 给出时，这正是\cref{g5:thm:faithful-flat-equalizer}用于模 \(A\) 的结论。
+
+	仍设 \(T\) 仿射，对一般覆盖选有限个仿射源开集，其不交并为 \(V=\operatorname{Spec}B\)，其中 \(A\to B\) 忠实平坦。给定相容函数族，限制到 \(V\) 后由前段唯一下降为 \(a\in A\)。对任意 \(T_i\) 的仿射开集 \(W\)，\(W\times_TV\to W\) 是忠实平坦仿射态射。在其上，\(a\) 的拉回与给定函数相同；环同态 \(\Gamma(W,\mathcal O)\to\Gamma(W\times_TV,\mathcal O)\) 单射，所以它们在 \(W\) 上相同。这证明恢复了原族的全部函数。唯一性也由 \(A\hookrightarrow B\) 得到。
+
+	一般 \(T\) 取仿射开覆盖。各图上的下降函数在交上经原覆盖拉回相等，再对交的仿射开集使用前段的唯一性，故彼此相等。结构层的 Zariski 粘合得到所求整体函数。
+\end{proof}
+
+\begin{theorem}\label{g5:thm:representable-fpqc-sheaf}
+	设 \(S\) 为概形，\(Z\) 为任意 \(S\) 概形。可表函子
+	\[
+		h_Z(T)=\operatorname{Hom}_S(T,Z)
+	\]
+	是 fpqc 层，因而也是 fppf、平展及 Zariski 层。
+\end{theorem}
+\begin{proof}
+	先不指定基底，证明概形态射可以下降。唯一性如下：若两个态射 \(u,v:T\to Z\) 在覆盖上相同，联合满射使其底空间映射相同。在每个点附近将共同像放入 \(Z\) 的一张仿射图，再将源缩小到两映射均落入该图的开集。由\cref{g5:thm:affine-target-adjunction}，比较这两个态射只须比较其在整体函数上的环同态。上一引理的单射性给出相等。因此 \(u=v\)。
+
+	现在给相容态射 \(u_i:T_i\to Z\)。由上一命题证明中关于纤维积点的观察，它们在同一底点上的取值一致，给出集合映射 \(u:T\to Z\)。每个目标开集的原像经覆盖拉回为开集，商拓扑判据使 \(u\) 连续。对仿射图 \(V=\operatorname{Spec}R\subseteq Z\)，令 \(T_V=u^{-1}(V)\)。在 \(T_V\) 的拉回覆盖上，\(u_i\) 给出相容环同态
+	\[
+		R\longrightarrow\Gamma(T_i\times_TT_V,\mathcal O).
+	\]
+	函数等化图使它们唯一下降为 \(R\to\Gamma(T_V,\mathcal O)\)，仿射靶伴随由此给出 \(T_V\to V\)。其拉回是原有态射，故底空间映射也正是 \(u|_{T_V}\)。各图构造的态射在交上由已证唯一性相同，因此粘合为 \(u:T\to Z\)。最后若 \(u_i\) 都是 \(S\) 态射，\(u\) 与结构映射到 \(S\) 的相容性也在覆盖上成立，由同一个唯一性结论在 \(T\) 上成立。
+\end{proof}
+
+这个性质称为拓扑的\term[cidianfanxing]{次典范性}[subcanonicality]：每个可表预层都是层。上述证明只下降给定目标中的态射，还没有断言任意带下降数据的概形都能下降。正式的态射下降表述见\cite[第VIII讲，定理5.2及推论5.3，第165页]{Grothendieck2003SGA1}；平展和有限呈示平坦覆盖上的层表述亦见\cite[第II章第1节，说明1.12，第54页]{Milne1980Etale}。
 
 \subsection{层化改变朴素商函子的方式}
 \label{g5:subsec:1603:04}
-待撰写
+
+一个预层可能把局部相同的截面保留为不同元素，也可能缺少由局部截面拼成的整体元素。层化同时处理这两个问题。这里沿用第十章层化的泛性质，但用覆盖与纤维积代替点的邻域。
+
+\begin{theorem}\label{g5:thm:site-sheafification}
+	设 \(\mathcal C\) 为带预拓扑的景，\(F\) 为集合值预层。存在层 \(F^{\mathrm a}\)\symidx{\(F^{\mathrm a}\)：景上预层 \(F\) 的层化}及自然映射 \(\eta:F\to F^{\mathrm a}\)，使对每个层 \(H\)，复合 \(\eta\) 给出双射
+	\[
+		\operatorname{Hom}(F^{\mathrm a},H)
+		\cong\operatorname{Hom}(F,H).
+	\]
+	它还满足以下两个具体条件：\(F^{\mathrm a}(T)\) 中每个截面在某个覆盖上来自 \(F\)；两个 \(F(T)\) 中元素的像相同，当且仅当它们在某个覆盖上相同。
+\end{theorem}
+\begin{proof}
+	定义 \(F^+(T)\)\symidx{\(F^+\)：景上预层的加号构造}。一个代表由覆盖 \(\{T_i\to T\}\) 及相容族 \(s_i\in F(T_i)\) 组成。两个代表等价，是指存在共同覆盖细化，使对应截面的拉回相同。覆盖的纤维积与复合公理保证等价关系的传递性：把两次比较所用的细化再取纤维积，便在同一覆盖上比较三个代表。沿 \(T'\to T\) 拉回覆盖与截面给出 \(F^+\) 的限制映射，且保持等价。恒等覆盖给出 \(F\to F^+\)。按定义，两个 \(F(T)\) 中元素在 \(F^+(T)\) 中相等，恰好表示它们在某个覆盖上相等。
+
+	\(F^+\) 总是分离的。若两个代表在覆盖 \(\{U_a\to T\}\) 上给出同一 \(F^+\) 截面，就在每个 \(U_a\) 上再选一个使原代表相等的共同细化。合并这些两级覆盖，得到 \(T\) 的一个覆盖，在其上两个原代表相同。因此它们本已定义同一个 \(F^+(T)\) 元素。
+
+	若 \(F\) 分离，则 \(F^+\) 是层。给定 \(T_i\) 上相容的 \(F^+\) 截面，分别用覆盖 \(T_{ia}\to T_i\) 上的 \(F\) 截面 \(s_{ia}\) 表示。在 \(T_{ia}\times_TT_{jb}\) 上，这两个 \(F\) 截面的 \(F^+\) 像相同，所以它们在某个覆盖上相同；\(F\) 的分离性使它们已经在整个该纤维积上相同。因此全部 \(s_{ia}\) 是复合覆盖上的相容族，定义了所求整体 \(F^+\) 截面。唯一性由前段给出。
+
+	令 \(F^{\mathrm a}=F^{++}\)，则它是层。其截面先局部来自 \(F^+\)，再局部来自 \(F\)，两级覆盖合并后给出第一个具体条件。由于 \(F^+\) 分离，\(F^+\to F^{++}\) 单射；结合第一段即得第二个具体条件。最后，任何 \(F\to H\) 将相容族送为 \(H\) 中的相容族，可唯一粘合为 \(H(T)\) 中元素。这定义 \(F^+\to H\)，再迭代得到 \(F^{\mathrm a}\to H\)。每个截面局部来自 \(F\)，故这个延拓也唯一，泛性质成立。
+\end{proof}
+
+\[
+	\begin{tikzcd}[column sep=large]
+		F \arrow[r,"\eta"] \arrow[dr] & F^{\mathrm a} \arrow[d,dashed,"\exists!"]\\
+		& H
+	\end{tikzcd}
+\]
+这里的箭头是自然变换，\(H\) 是层。覆盖上的相容族构造与一般层化定理可对照\cite[第II章第2节，定理2.11及其第二个证明，第61--62页]{Milne1980Etale}；上面把集合值情形所需的分离性和粘合步骤一并写出。
+
+\begin{example}\label{g5:exm:power-map-sheaf-quotient}
+	固定基底 \(S\) 及整数 \(n\ge1\)。令 \(\mathbb G_m(T)=\Gamma(T,\mathcal O_T)^\times\)，并令 \(\mu_n(T)\) 为其中满足 \(u^n=1\) 的单位。乘法给出作用，朴素轨道预层为
+	\[
+		Q(T)=\mathbb G_m(T)/\mu_n(T).
+	\]
+	幂映射 \(u\mapsto u^n\) 诱导 \(Q\to\mathbb G_m\)，且在每个 \(T\) 上单射：两个单位的 \(n\) 次幂相等，恰好表示它们的比属于 \(\mu_n(T)\)。
+
+	这个映射的 fppf 层化是同构 \(Q^{\mathrm a}\cong\mathbb G_m\)。事实上，在仿射图 \(T=\operatorname{Spec}A\) 上，对任意 \(a\in A^\times\)，取
+	\[
+		A'=A[z]/(z^n-a).
+	\]
+	它作为 \(A\) 模自由，基为 \(1,z,\ldots,z^{n-1}\)，故忠实平坦且有限呈示；\(z\) 为单位，并满足 \(z^n=a\)。所以每个 \(\mathbb G_m\) 截面都在 fppf 覆盖上来自 \(Q\)。不同局部原像的比是 \(n\) 次单位根，因而它们的 \(Q\) 类相同。用层化定理的局部表示与局部相等，得到双射。一般 \(T\) 再取仿射覆盖即可。
+
+	例如 \(S=T=\operatorname{Spec}\mathbb R\)、\(n=2\) 时，\(Q(T)\to\mathbb R^\times\) 的像只有正实数；\(-1\) 由覆盖 \(\operatorname{Spec}\mathbb C\to\operatorname{Spec}\mathbb R\) 上的平方根补进层化。层化并未在 \(\mathbb R\) 中创造平方根，而是把可局部表示、且轨道相容的资料作为整体截面。若 \(n\) 在底上可逆，上述开方覆盖还是平展覆盖；不作这个假设时，fppf 覆盖仍然适用。
+\end{example}
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

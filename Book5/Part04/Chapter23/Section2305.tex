@@ -1,42 +1,133 @@
 % !TeX root = ../../Book5.tex
-% 纲要标题：### 23.5 Riemann–Roch 及线性系
+% 纲要标题：### 23.5 Riemann–Roch 定理与线性系
 % 纲要位置：几何学计划纲要.md，第 5992 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
 % * 点处修改与 Euler 数
 % * Riemann–Roch 公式的推导
-% * 高次数有效性、无基点及嵌入
+% * 高次数线性系
 % * 典范类和亏格
-% * 特殊除子与 Clifford 型结论的所选证明
+% * 特殊除子与 Clifford 不等式
 % 
 % ---
 % 
 % 纲要内容结束
 
-\section{Riemann–Roch 及线性系}
+\section{Riemann–Roch 定理与线性系}
 \label{g5:sec:2305}
 
-待撰写
+在一个闭点多允许一阶极点，能多出几个整体截面？局部商的维数容易知道，但其中给定的主部未必能在整条曲线上实现。长正合列把没有实现的部分送入一次上同调。因此，先计算零次与一次上同调维数之差，再用曲线对偶辨认一次项，就能同时看清极点条件和整体微分对截面的影响。
 
 \subsection{点处修改与 Euler 数}
 \label{g5:subsec:2305:01}
-待撰写
+设 \(C\) 是域 \(k\) 上的光滑射影几何整曲线。对线丛 \(L\)，记 \(h^i(L)=\dim_kH^i(C,L)\)，并记 \(\chi(L)=h^0(L)-h^1(L)\)。这两个空间由固有凝聚上同调的有限性而有限维；主部消解只有两项，所以更高次上同调为零。定义 \(C\) 的\term[kuige]{亏格}[genus]为 \(g=h^1(\mathcal O_C)\)。由\cref{g5:prop:curve-constant-functions}，\(h^0(\mathcal O_C)=1\)，故 \(\chi(\mathcal O_C)=1-g\)。
+\symidx{\(g\)：光滑射影几何整曲线的亏格}
+
+\begin{proposition}\label{g5:prop:curve-euler-degree}
+	设 \(C\) 为域 \(k\) 上亏格为 \(g\) 的光滑射影几何整曲线，\(D\) 为 \(C\) 上的除子。则
+	\[
+		\chi(\mathcal O_C(D))=1-g+\deg D .
+	\]
+\end{proposition}
+\begin{proof}
+	设 \(x\) 为闭点。\Cref{g5:prop:curve-point-modification}给出的商层 \(\mathcal O_C(D+x)/\mathcal O_C(D)\) 支撑在 \(x\)，其截面是 \(\kappa(x)\) 上的一维空间。它没有正次数上同调。因此，长正合列的维数交错和给出
+	\[
+		\chi(\mathcal O_C(D+x))-\chi(\mathcal O_C(D))=[\kappa(x):k].
+	\]
+	把 \(D\) 换成 \(D-x\)，就得到减去一个点时的变化。从零除子出发，将 \(D=\sum_x n_xx\) 的有限多个点按重数加上或减去，累计变化恰是 \(\sum_x n_x[\kappa(x):k]\)。
+\end{proof}
+
+例如从 \(\mathcal O_C\) 改到 \(\mathcal O_C(x)\) 时，若 \([\kappa(x):k]=2\)，则 Euler 数增加二。若给定的两个局部系数中只有一个方向能实现为整体截面的主部，那么 \(h^0\) 增加一，\(h^1\) 减少一。只看 \(h^0\) 的变化不足以读出点的次数。
 
 \subsection{Riemann–Roch 公式的推导}
 \label{g5:subsec:2305:02}
-待撰写
+取非零有理微分 \(\eta\)，记 \(K_C=\operatorname{div}(\eta)\)。光滑性使 \(\omega_C=\Omega^1_{C/k}\) 为线丛，因而它在泛点是一维函数域空间，确实可以选取这样的 \(\eta\)。改选 \(f\eta\) 会给 \(K_C\) 加上主除子 \(\operatorname{div}(f)\)。由除子与线丛的对应，\(\mathcal O_C(K_C)\simeq\omega_C\)。称 \(K_C\) 为\term[dianfanchuzi]{典范除子}[canonical divisor]，它的线性等价类由曲线决定。
+\symidx{\(K_C\)：曲线上的典范除子}
 
-\subsection{高次数有效性、无基点及嵌入}
+\begin{theorem}[Riemann--Roch 定理]\label{g5:thm:curve-riemann-roch}
+	设 \(C\) 是任意域 \(k\) 上亏格为 \(g\) 的光滑射影几何整曲线，\(K_C\) 为典范除子。对 \(C\) 上每个除子 \(D\)，写 \(\ell(D)=\dim_k H^0(C,\mathcal O_C(D))\)。则
+	\[
+		\ell(D)-\ell(K_C-D)=\deg D+1-g .
+	\]
+\end{theorem}
+\begin{proof}
+	对线丛 \(L=\mathcal O_C(D)\) 应用\cref{g5:thm:curve-serre-duality}。配对的另一因子是 \(H^0(C,\omega_C\otimes L^{-1})=H^0(C,\mathcal O_C(K_C-D))\)，故 \(h^1(L)=\ell(K_C-D)\)。将它代入\cref{g5:prop:curve-euler-degree}，即得等式。由于任意线丛都能从非零有理截面的除子得到，同一证明给出线丛形式
+	\[
+		h^0(L)-h^0(\omega_C\otimes L^{-1})=\deg L+1-g .
+	\]
+\end{proof}
+
+\term[RiemannRochdingli]{Riemann--Roch 定理}[Riemann--Roch theorem]\footnote{黎曼（Georg Friedrich Bernhard Riemann，1826--1866）与罗赫（Gustav Roch，1839--1866）均为德国数学家。黎曼研究具有给定极点条件的亚纯函数，罗赫在其维数估计中辨认出由微分贡献的修正项。}中的修正项 \(\ell(K_C-D)\) 可以直接理解为有理微分 \(\alpha\) 满足 \(\operatorname{div}(\alpha)\ge D\) 所成空间的维数。的确，将 \(\alpha\) 写成 \(f\eta\)，这个条件等价于 \(\operatorname{div}(f)+K_C-D\ge0\)。取 \(D=0\) 和 \(D=K_C\)，依次得到
+\[
+	\ell(K_C)=g,\qquad \deg K_C=2g-2 .
+\]
+下一小节将用这两个数值判定什么时候修正项消失。经典除子形式及逐点计算 Euler 数的证明可对照\cite[第IV章第1节，定理1.3，第295--296页]{Hartshorne1977}。
+
+\subsection{高次数线性系}
 \label{g5:subsec:2305:03}
-待撰写
+非零整体截面给出一个有效零除子，其次数等于线丛的次数。因此负次数线丛没有非零截面；次数零的线丛只要有一个非零截面，该截面便处处不消失，从而平凡化线丛。结合 \(\deg\omega_C=2g-2\)，就能用次数排除对偶空间中的截面。
+
+\begin{corollary}\label{g5:cor:curve-high-degree}
+	设 \(L\) 是任意域 \(k\) 上光滑射影几何整曲线 \(C\) 的线丛，记 \(d=\deg L\)、\(g=h^1(\mathcal O_C)\)。
+	\begin{enumerate}
+		\item 若 \(d\ge g\)，则 \(L\) 有非零的 \(k\) 上整体截面。若 \(d>2g-2\)，则 \(H^1(C,L)=0\) 且 \(h^0(L)=d+1-g\)。
+		\item 若 \(d\ge2g\)，则 \(L\) 由整体截面生成。
+		\item 若 \(d\ge2g+1\)，则 \(L\) 很充足，其完备线性系给出闭浸入 \(C\hookrightarrow\mathbb P(H^0(C,L))\)。
+	\end{enumerate}
+\end{corollary}
+\begin{proof}
+	由 Riemann--Roch，\(h^0(L)\ge d+1-g\)。当 \(d\ge g\) 时，右端至少为一。当 \(d>2g-2\) 时，\(\omega_C\otimes L^{-1}\) 的次数为负，故其零次上同调为零。曲线对偶给出所述消失，再次代入公式便得精确维数。
+
+	为检验生成与嵌入，将 \(k\) 扩到代数闭包 \(\bar k\)，以下加横线表示相应换底。由\cref{g5:thm:flat-cohomology-base-change}，整体截面、一阶上同调都与扩域交换，故亏格及 Euler 数保持不变。对 \(C\) 和 \(\bar C\) 分别使用 \(\deg L=\chi(L)-\chi(\mathcal O_C)\)，可知 \(\deg\bar L=d\)。
+
+	在 \(\bar C\) 上，长度为 \(r=1\) 或 \(2\) 的闭子概形 \(Z\) 是次数为 \(r\) 的有效除子。事实上，光滑曲线的闭点局部环是离散赋值环，余长为 \(a\) 的理想必是极大理想的 \(a\) 次幂。由短正合列
+	\[
+		0\longrightarrow\bar L(-Z)\longrightarrow\bar L
+		\longrightarrow\bar L|_Z\longrightarrow0
+	\]
+	可知，只要 \(d-r>2g-2\)，限制 \(H^0(\bar C,\bar L)\to H^0(Z,\bar L|_Z)\) 就满射。取 \(r=1\)，当 \(d\ge2g\) 时每个闭点都能取到非零值，评价映射的凝聚余核没有闭支撑点，故为零。原域上的评价映射张量 \(\bar k\) 后就是此映射；忠实平坦性使它在 \(k\) 上也满射。
+
+	取 \(r=2\)。在 \(d\ge2g+1\) 时，截面既能分离两点，又能在同一点指定一阶项。\Cref{g5:thm:length-two-embedding-criterion}说明 \(\bar L\) 的完备线性系定义闭浸入。为看清原域上的结论，记由原评价映射给出的态射为 \(\varphi\)。它的换底就是刚才的闭浸入。态射 \(\varphi\) 固有，且其纤维都零维或为空，因为对任一纤维扩张剩余域后即可在这个闭浸入的纤维中检验维数。由\cref{g5:prop:quasi-finite-fiber-criterion,g5:thm:proper-quasifinite-finite}，\(\varphi\) 有限。在任一仿射靶图上设环映射为 \(A\to B\)，换底到 \(\bar k\) 后它满射，故其余核由忠实平坦性为零。因此原来的 \(\varphi\) 也是闭浸入。
+\end{proof}
+
+这里的“有效”指线丛的类含有在 \(k\) 上定义的有效除子。它的支撑可以包含次数大于一的闭点。按\secref{g5:sec:1703}的一维商约定，若 \(V=H^0(C,L)\ne0\)，则截面方向在 \(\mathbb P(V^\vee)\) 中参数化有效除子，而无基点线性系将曲线映到 \(\mathbb P(V)\)。关于两点及二重点检验与上述两个次数界，可对照\cite[第IV章第3节，命题3.1及推论3.2，第307--308页]{Hartshorne1977}。
 
 \subsection{典范类和亏格}
 \label{g5:subsec:2305:04}
-待撰写
+亏格既是 \(H^1(\mathcal O_C)\) 的维数，也是整体正则微分的个数，即 \(h^0(\omega_C)\)。后一种理解还让我们能问一个逐点的问题：所有正则微分会不会同时在某个几何点消失？
 
-\subsection{特殊除子与 Clifford 型结论的所选证明}
+\begin{proposition}\label{g5:prop:curve-canonical-basepoints}
+	设 \(C\) 是域 \(k\) 上亏格为 \(g\) 的光滑射影几何整曲线。若 \(g=0\)，则 \(C\) 没有非零整体正则微分。若 \(g\ge1\)，则 \(\omega_C\) 由整体正则微分生成；在 \(g=1\) 时，\(\omega_C\simeq\mathcal O_C\)。
+\end{proposition}
+\begin{proof}
+	\(g=0\) 直接由 \(h^0(\omega_C)=g\) 得到。\(g=1\) 时，\(\omega_C\) 次数为零且有非零整体截面，所以每个这样的截面都是平凡化。
+
+	现设 \(g\ge2\)，扩到 \(\bar k\) 检验评价映射。任取几何曲线的闭点 \(p\)，有 \(\ell(p)=1\)。否则非常数函数 \(f\in L(p)\) 必有极点，因为整体正则函数都是常数。于是 \(f\) 的极除子恰为 \(p\)，按\secref{g5:sec:2301}的纤维次数公式，\(f:\bar C\to\mathbb P^1_{\bar k}\) 是次数一的有限态射。它是到正规整曲线的有限双有理态射，故为同构。这将迫使 \(g=h^1(\mathbb P^1,\mathcal O)=0\)，矛盾。将 \(D=p\) 代入 Riemann--Roch，得 \(\ell(K_{\bar C}-p)=g-1\)。因此在 \(p\) 消失是一项独立条件，评价到 \(\omega_{\bar C}|_p\) 满射。在所有闭点上检验并下降，便知 \(\omega_C\) 由整体截面生成。
+\end{proof}
+
+例如在一条带 \(k\) 有理点 \(p\) 的亏格一曲线上，有 \(h^0(\mathcal O_C(p))=1\)。唯一的截面方向给出零除子 \(p\)，所以此线丛有基点。再允许一阶极点，\(\mathcal O_C(2p)\) 无基点且有两个线性无关截面，定义到射影直线的态射。这个态射不能是闭浸入，因为射影直线中唯一的一维约化闭子概形就是整条直线。由此可见，无基点与很充足的次数界确实可能相差一。
+
+\subsection{特殊除子与 Clifford 不等式}
 \label{g5:subsec:2305:05}
-待撰写
+称 \(D\) 为\term[teshuchuzi]{特殊除子}[special divisor]，若 \(h^1(\mathcal O_C(D))>0\)，即 \(\ell(K_C-D)>0\)。当 \(D\) 和 \(K_C-D\) 都有截面时，Riemann--Roch 只给出两个空间维数之差。要分别限制这两个维数，可以把它们的截面相乘，每个乘积都成为一个整体正则微分。
+
+\begin{theorem}[Clifford 不等式]\label{g5:thm:curve-clifford}
+	设 \(C\) 是域 \(k\) 上光滑射影几何整曲线，\(D\) 是其上满足 \(\ell(D)>0\) 且 \(\ell(K_C-D)>0\) 的除子。则
+	\[
+		\dim|D|=\ell(D)-1\ \le\ \frac{\deg D}{2}.
+	\]
+\end{theorem}
+\begin{proof}
+	扩到代数闭包不改变所涉截面空间的维数和除子次数。记 \(V=H^0(\mathcal O(D))\)、\(W=H^0(\omega(-D))\)，其维数分别为 \(a,b\)。考察乘法 \(V\otimes W\to H^0(\omega)\)。若能在像中找出 \(a+b-1\) 个线性无关的微分，就有 \(a+b-1\le g\)。
+
+	取一个闭点 \(p\)，在它附近分别平凡化两个线丛，用在 \(p\) 的消失阶过滤 \(V,W\)。对每个 \(j\ge0\)，阶至少为 \(j\) 的截面模去阶至少为 \(j+1\) 的截面，嵌入由参数的 \(j\) 次项系数给出的一维空间。各层的交为零，因为在离散赋值环中，每个非零截面的阶有限。故可取 \(V\) 的基 \(s_1,\ldots,s_a\) 及 \(W\) 的基 \(t_1,\ldots,t_b\)，使各自的消失阶严格递增。下面 \(a+b-1\) 个乘积的消失阶也严格递增：
+	\[
+		s_1t_1,\ s_2t_1,\ \ldots,\ s_at_1,\ s_at_2,\ \ldots,\ s_at_b .
+	\]
+	其中的非平凡线性组合在最低阶处只有一项能贡献非零系数，故这些微分线性无关。现在 \(a+b\le g+1\)，而 Riemann--Roch 给出 \(a-b=\deg D+1-g\)。两式相加，得到 \(2a\le\deg D+2\)。
+\end{proof}
+
+\term[Cliffordbudengshi]{Clifford 不等式}[Clifford's inequality]\footnote{克利福德（William Kingdon Clifford，1845--1879），英国数学家，研究几何与代数的联系。曲线论中以他命名的定理给出特殊线性系的维数上界；这里与 Clifford 代数所指的是同一人。}适用于 \(D\) 线性等价于有效除子且为特殊除子的范围。因此 \(0\le\deg D\le2g-2\)。若 \(g\ge1\)，两端分别可由 \(D=0\) 与 \(D=K_C\) 取到，且都是等号。中间次数也可能有等号。例如若 \(C\) 有一个次数二的态射 \(f:C\to\mathbb P^1_k\)，对 \(1\le m\le g-1\) 取 \(L=f^*\mathcal O(m)\)。拉回给出至少 \(m+1\) 个线性无关截面，而 \(\deg L=2m\)。由 Riemann--Roch，\(h^1(L)\ge g-m>0\)，所以 Clifford 不等式又给出 \(h^0(L)\le m+1\)。关于代数闭域上不等式及其等号分类，可参阅\cite[第IV章第5节，定理5.4，第343--344页]{Hartshorne1977}。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

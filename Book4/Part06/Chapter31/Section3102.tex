@@ -1,13 +1,13 @@
 % !TeX root = ../../Book4.tex
 % 纲要标题：### 31.2 线性化与唯一性
 % 纲要位置：几何学计划纲要.md，第 4776 行。
-% 正文状态：未撰写；本文件目前是框架。
+% 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
 % * 方程线性化的 Laplace 算子
 % * 积分约束和规范化
-% * 最大值或积分法的唯一性
+% * 积分法与解的唯一性
 % * 连续方法的开放性
 % 
 % 纲要内容结束
@@ -15,21 +15,268 @@
 \section{线性化与唯一性}
 \label{g4:sec:3102}
 
-待撰写
+行列式方程是非线性的，但它在一个正定解附近的一阶变化相当简单：对矩阵求逆后取复 Hessian 的迹，就得到该解所定义度量的 Laplace 算子。这个算子有常数核，其像又满足零积分条件。先把这两个一维方向处理清楚，才能应用隐函数定理；同样的正定性与分部积分还会保证解的唯一性。
 
 \subsection{方程线性化的 Laplace 算子}
 \label{g4:subsec:3102:01}
-待撰写
+对固定紧连通 Kähler 流形 \((X,\omega)\)，在正定势的开集上记
+\[
+	\mathcal M(\varphi)=\log\frac{\omega_\varphi^n}{\omega^n}.
+\]
+取实光滑函数 \(u\)，并令 \(h_s=h_\varphi+s(u_{j\bar k})\)。
+矩阵恒等式
+\(\dfrac{\mathrm d}{\mathrm ds}\log\det h_s
+=\operatorname{tr}(h_s^{-1}\dot h_s)\)
+给出如下线性化。
+
+\begin{proposition}\label{g4:prop:3102:linearization}
+	设 \((X,\omega)\) 为紧连通 Kähler 流形，\(\omega_\varphi>0\)。
+	则
+	\begin{equation}\label{g4:eq:3102:linearization}
+		\mathrm D\mathcal M_\varphi(u)=L_\varphi u,\qquad
+		L_\varphi u=\sum_{j,k}h_\varphi^{j\bar k}
+		\frac{\partial^2u}{\partial z^j\partial\bar z^k}.
+	\end{equation}\symidx{\(\mathcal M(\varphi),L_\varphi\)：复 Monge--Ampère 对数体积算子及其线性化}
+	这里逆系数按迹收缩记号使用。若
+	\(\Delta_{g_\varphi}=\mathrm d^*\mathrm d\) 为非负的实 Laplace 算子，则
+	\[
+		L_\varphi=-\frac14\Delta_{g_\varphi}.
+	\]
+	对实光滑函数 \(u,v\)，有
+	\begin{equation}\label{g4:eq:3102:integration}
+		\int_XuL_\varphi v\,\omega_\varphi^n
+		=-\frac14\int_X
+		\langle\mathrm du,\mathrm dv\rangle_{g_\varphi}\,\omega_\varphi^n.
+	\end{equation}
+	因此 \(L_\varphi\) 的核恰为常数，且其作用结果关于 \(\omega_\varphi^n\) 的积分为零。
+\end{proposition}
+\begin{proof}
+	矩阵求导式证明第一项。在一点取 Kähler 正规坐标，使
+	\(h_\varphi=I\) 且其一阶导数为零；此时
+	\[
+		L_\varphi=\sum_j\partial_{z^j}\partial_{\bar z^j}
+		=\frac14\sum_j
+		(\partial_{x^j}^2+\partial_{y^j}^2).
+	\]
+	本卷实度量在该点为
+	\(\sum_j((\mathrm dx^j)^2+(\mathrm dy^j)^2)\)，其非负 Laplace 算子是右侧的负四倍。两边都是整体定义的算子，所以该关系处处成立。闭流形上的分部积分遂给出式\eqref{g4:eq:3102:integration}；使用 \(\omega_\varphi^n\) 而非黎曼体积，只是两边同乘常数 \(n!\)。
+
+	取 \(u=v\) 且 \(L_\varphi u=0\)，得到 \(\mathrm du=0\)；
+	连通性使 \(u\) 为常数。再令 \(u=1\)，即得零积分条件。
+\end{proof}
+
+正定性使 \(L_\varphi\) 椭圆，而且在实函数的局部极大点有
+\(L_\varphi u\le0\)。这里特意用 \(L\) 记这个非正谱的算子，以免把它与第三卷的非负 \(\Delta\) 混淆。在正定矩阵上再求导，还得到
+\begin{equation}\label{g4:eq:3102:concavity}
+	\mathrm D^2\mathcal M_\varphi(u,u)
+	=-\operatorname{tr}
+	\bigl(h_\varphi^{-1}(u_{j\bar k})
+	h_\varphi^{-1}(u_{j\bar k})\bigr)\le0.
+\end{equation}
+事实上，把中间矩阵共轭为
+\(h_\varphi^{-1/2}(u_{j\bar k})h_\varphi^{-1/2}\)，它是 Hermitian 矩阵；
+其平方迹等于实特征值平方之和。这个凹性将参与后面的二阶正则性理论。
 
 \subsection{积分约束和规范化}
 \label{g4:subsec:3102:02}
-待撰写
+固定体积的条件在线性化中也可以直接看见。若
+\(\omega_{\varphi_s}^n=e^{F_s}\omega^n\)，微分后有
+\[
+	L_{\varphi_s}\dot\varphi_s=\dot F_s,\qquad
+	\int_X\dot F_s\,\omega_{\varphi_s}^n=0.
+\]
+后一等式正是
+\(\dfrac{\mathrm d}{\mathrm ds}\int_Xe^{F_s}\omega^n=0\)。
+右端所需的均值使用未知度量的体积；势的规范则可以一直使用固定背景的体积。二者没有必要取相同的积分测度。
 
-\subsection{最大值或积分法的唯一性}
+\begin{proposition}\label{g4:prop:3102:poisson}
+	设 \((X,\omega_\varphi)\) 为光滑紧连通 Kähler 流形，
+	\(k\ge0\) 为整数、\(0<\alpha<1\)。方程
+	\(L_\varphi u=f\)、\(f\in C^{k,\alpha}(X,\mathbb R)\)
+	可解当且仅当
+	\[
+		\int_X f\,\omega_\varphi^n=0.
+	\]
+	加入 \(\int_Xu\,\omega^n=0\) 后，解唯一，属于 \(C^{k+2,\alpha}\)，并满足
+	\[
+		\|u\|_{C^{k+2,\alpha}}\le C\|f\|_{C^{k,\alpha}}.
+	\]
+	此处 \(\omega\) 是任意固定的光滑正背景，常数可依赖它和固定的 \(\omega_\varphi\)。
+\end{proposition}
+\begin{proof}
+	必要性已由分部积分得到。对充分性，用第三卷定理13.3.1的 Green 算子，令
+	\(P=\Delta_{g_\varphi}\)。其核由上个命题恰为常数，因此对零均值 \(f\)，
+	\[
+		u_0=-4G_Pf
+	\]
+	满足 \(L_\varphi u_0=f\)。先得到弱解；局部系数光滑，且复算子写成实坐标后有正定的标量主部，故第三卷推论12.5.7的分布解正则性给出 \(u_0\in C^{k+2,\alpha}\)。第三卷定理12.5.5及推论12.5.6的 Schauder 估计再在有限张坐标图上给出全局范数界。最后减去关于 \(\omega^n\) 的均值，得到所需规范。
+
+	解释有界逆中的零阶项如何去掉。有限图上的 Schauder 估计先给
+	\(\|u\|_{C^{k+2,\alpha}}\le C(\|f\|_{C^{k,\alpha}}+\|u\|_{C^0})\)。
+	若零均值解的 \(C^0\) 范数不能被 \(\|f\|_{C^{k,\alpha}}\) 控制，
+	可把一列解除以各自的 \(C^0\) 范数，使其范数为 \(1\)，而右端趋于零。
+	上述估计给出统一 \(C^{k+2,\alpha}\) 界；紧嵌入提供一个 \(C^2\) 收敛子列。
+	其极限满足 \(L_\varphi u=0\)、背景均值为零，却有 \(C^0\) 范数 \(1\)，与常数核矛盾。
+	这证明估计。唯一性也由常数核及规范立即得到。
+\end{proof}
+
+这项结论还解释了复维数一的情形。在紧黎曼曲面上，
+\[
+	\omega_\varphi=e^F\omega
+	\quad\Longleftrightarrow\quad
+	L_0\varphi=e^F-1.
+\]
+体积约束恰是右端均值为零，Poisson 方程可解；所得
+\(\omega_\varphi=e^F\omega>0\) 自动正定。因此在复维数一，
+指定体积的方程由线性理论已经解决。高维中的困难来自行列式对不同方向特征值的耦合。
+
+\subsection{积分法与解的唯一性}
 \label{g4:subsec:3102:03}
-待撰写
+两个正定势之间的线段仍然正定，这允许比较两个解的行列式。下面直接对顶次形式作分部积分，证明固定体积形式时解的唯一性。
+
+\begin{theorem}\label{g4:thm:3102:uniqueness}
+	设 \((X,\omega)\) 为紧连通 Kähler \(n\) 维流形，
+	\(\varphi,\psi\) 为实光滑函数，且
+	\(\omega_\varphi,\omega_\psi>0\)。
+	若 \(\omega_\varphi^n=\omega_\psi^n\)，则 \(\varphi-\psi\) 为常数。
+	特别地，加入固定背景的零均值规范后，两势相等。
+\end{theorem}
+\begin{proof}
+	置 \(u=\varphi-\psi\)，并记闭 \((n-1,n-1)\) 形式
+	\[
+		T=\sum_{j=0}^{n-1}\omega_\varphi^j\wedge\omega_\psi^{n-1-j}.
+	\]
+	由幂的差的分解，
+	\[
+		\omega_\varphi^n-\omega_\psi^n
+		=\frac{\mathrm i}{2}\partial\bar\partial u\wedge T.
+	\]
+	乘以 \(u\) 并积分；Stokes 定理与 \(\mathrm dT=0\) 给出
+	\[
+		0=\int_Xu\frac{\mathrm i}{2}\partial\bar\partial u\wedge T
+		=-\int_X\frac{\mathrm i}{2}\partial u\wedge\bar\partial u\wedge T.
+	\]
+	正定 \((1,1)\) 形式的混合外积均为正；特别是 \(T\) 中含
+	\(\omega_\psi^{n-1}\)，并有
+	\[
+		\frac{\mathrm i}{2}\partial u\wedge\bar\partial u\wedge
+		\omega_\psi^{n-1}
+		=\frac{|\partial u|_{h_\psi}^2}{n}\,\omega_\psi^n\ge0.
+	\]
+	当 \(n=1\) 时，这里 \(T=1\)，同一等式仍成立。
+	所以积分为零迫使 \(\partial u=0\)，实值性再给 \(\mathrm du=0\)。
+	紧连通性使 \(u\) 为常数，零均值规范随后使常数为零。
+\end{proof}
+
+\begin{corollary}\label{g4:cor:3102:ricci-uniqueness}
+	紧连通 Kähler 流形上，同一 Kähler 类中具有同一个 Ricci 形式的 Kähler 度量至多一个。
+\end{corollary}
+\begin{proof}
+	设两形式为 \(\omega_\varphi,\omega_\psi\)。
+	由\cref{g4:prop:3101:ricci-local}，其体积比的对数满足
+	\(\partial\bar\partial\log(\omega_\varphi^n/\omega_\psi^n)=0\)，
+	故该比值为正常数。同类形式总体积相等，因此该常数为 \(1\)。
+	上个定理给出两势只差常数，故两个度量形式相同。
+\end{proof}
+
+唯一性在这里固定了复结构、Kähler 类和目标 Ricci 形式。稍后的正曲率
+Kähler--Einstein 方程把目标写成未知形式的倍数，不能直接代入这一推论。
 
 \subsection{连续方法的开放性}
 \label{g4:subsec:3102:04}
-待撰写
+现在设 \(F\in C^\infty(X,\mathbb R)\) 满足
+\(\int_Xe^F\omega^n=V\)。为连接已知解与目标方程，取
+\begin{equation}\label{g4:eq:3102:continuity-path}
+	F_t=tF+c_t,\qquad
+	c_t=\log\frac{V}{\int_Xe^{tF}\omega^n},\qquad 0\le t\le1,
+\end{equation}
+并考察 \(\omega_\varphi^n=e^{F_t}\omega^n\)。
+这样每个右端均有总体积 \(V\)，而 \(F_0=0\)、\(F_1=F\)；
+\(t=0\) 的规范化解就是 \(\varphi=0\)。
+
+\ProseParagraphBreak
+
+为了在固定 Banach 空间中工作，记背景均值
+\[
+	\langle v\rangle_\omega=\frac1V\int_Xv\,\omega^n,\qquad
+	P_\omega v=v-\langle v\rangle_\omega.
+\]
+固定 \(k\ge2\)、\(0<\alpha<1\)，令
+\[
+	\begin{aligned}
+		E&=\{u\in C^{k+2,\alpha}(X,\mathbb R):\langle u\rangle_\omega=0\},\\
+		B&=\{v\in C^{k,\alpha}(X,\mathbb R):\langle v\rangle_\omega=0\},\\
+		U&=\{\varphi\in E:\omega_\varphi>0\}.
+	\end{aligned}
+\]
+正定性在 \(C^2\) 拓扑中为开条件，故 \(U\) 是 \(E\) 的开集。定义
+\[
+	\mathcal F:U\longrightarrow B,\qquad
+	\mathcal F(\varphi)=P_\omega\mathcal M(\varphi).
+\]
+在每个固定的正定势附近，矩阵的特征值有统一正下界；矩阵求逆、行列式和对数因而作用为 Hölder 空间上的光滑映射。这也可由 Hölder 乘积估计与有限维函数的链式求导逐阶验证。故 \(\mathcal F\) 光滑，其导数为
+\[
+	\mathrm D\mathcal F_\varphi(u)=P_\omega L_\varphi u.
+\]
+
+\begin{lemma}\label{g4:lem:3102:projected-laplacian}
+	在一个光滑正定势 \(\varphi\) 处，上述算子
+	\[
+		P_\omega L_\varphi:E\longrightarrow B
+	\]
+	为有界线性同构。
+\end{lemma}
+\begin{proof}
+	若 \(P_\omega L_\varphi u=0\)，则 \(L_\varphi u\) 为常数；
+	关于 \(\omega_\varphi^n\) 积分得此常数为零。
+	于是 \(u\) 为常数，再由背景零均值条件得 \(u=0\)。
+
+	给定 \(v\in B\)，取
+	\[
+		a=-\frac1V\int_Xv\,\omega_\varphi^n.
+	\]
+	因 \(\int_X\omega_\varphi^n=V\)，右端 \(v+a\) 关于
+	\(\omega_\varphi^n\) 的积分为零。
+	\cref{g4:prop:3102:poisson}给出唯一背景均值为零的解
+	\(L_\varphi u=v+a\)。于是 \(P_\omega L_\varphi u=v\)，证明满射；
+	该命题的估计及 \(a\) 对 \(v\) 的连续依赖还给出逆算子的有界性。
+\end{proof}
+
+\begin{proposition}\label{g4:prop:3102:openness}
+	设 \((X,\omega)\) 为紧连通 Kähler 流形，\(F_t\) 由
+	式\eqref{g4:eq:3102:continuity-path}给出。若在 \(t_0\in[0,1]\) 处有光滑规范化正定解
+	\(\varphi_0\)，则每个充分接近 \(t_0\) 的 \(t\in[0,1]\) 也有唯一的光滑规范化正定解。
+\end{proposition}
+\begin{proof}
+	考虑固定空间上的方程
+	\[
+		\mathcal F(\varphi)=tP_\omega F.
+	\]
+	其关于 \(\varphi\) 的导数在 \((t_0,\varphi_0)\) 处由上个引理可逆。
+	应用第三卷推论13.5.5的带参数隐函数定理，在 \(t_0\) 的邻域中得到
+	\(C^{k+2,\alpha}\) 正定解 \(\varphi(t)\)。
+	所解等式表示
+	\(\log(\omega_{\varphi(t)}^n/\omega^n)=tF+a(t)\)，
+	其中 \(a(t)\) 不依赖空间变量。积分后，固定总体积使
+	\(a(t)=c_t\)，所以确实解出了原来的体积方程。
+
+	还须恢复光滑性。局部对
+	\(\log\det(h+\varphi_{j\bar k})=F_t+\log\det h\)
+	沿实坐标方向 \(x^a\) 求导，得到
+	\[
+		L_\varphi(\partial_a\varphi)
+		=\partial_a(F_t+\log\det h)
+		-\operatorname{tr}(h_\varphi^{-1}\partial_a h).
+	\]
+	当前 \(\varphi\in C^{k+2,\alpha}\) 使系数和右端至少为 \(C^{k,\alpha}\)，
+	且算子在较小坐标图中一致椭圆。
+	第三卷第12.5节的高阶 Schauder 估计使
+	\(\partial_a\varphi\in C^{k+2,\alpha}\)，从而 \(\varphi\in C^{k+3,\alpha}\)。
+	缩小图并迭代即得所有阶正则性；有限坐标覆盖给出整体光滑性。
+	唯一性由\cref{g4:thm:3102:uniqueness}保证。
+\end{proof}
+
+因此可解参数的集合包含 \(0\)，并在 \([0,1]\) 中相对开。
+要从一个小邻域推进到整个区间，还需证明可解集合闭。
+这要求在一列参数趋近端点时，势函数不会失去有界性，度量不会失去正定性，且足够多的导数保持控制。下一节将把这三项要求分别落实为估计。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。
