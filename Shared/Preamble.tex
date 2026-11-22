@@ -254,6 +254,49 @@
 \newcommand{\crefmiddleconjunction}{、}
 \newcommand{\creflastconjunction}{和}
 
+% 双向脚注：正文标记保留 hyperref 的前向链接，页脚编号链接回同一标记。
+% 使用不随章重置的 Hfootnote 标识，避免不同章的同号脚注互相串跳。
+\makeatletter
+\patchcmd{\@footnotemark}{\@makefnmark}{%
+  \Hy@raisedlink{%
+    \hyper@anchorstart{GeometryFootnoteBack.\Hy@footnote@currentHref}%
+    \hyper@anchorend}%
+  \@makefnmark
+}{}{\PackageError{geometry}{Cannot create footnote return targets}%
+  {Check the hyperref footnote implementation.}}
+% XeTeX 用独立矩形链接，并暂停编号处的范围扫描，避免跨页正文链接覆盖编号。
+% 原编号只排一次；盒寄存器的赋值限于脚注插入组，保留字形与间距。
+\newbox\Geometry@FootnoteMarkBox
+\pretocmd{\@makefntext}{%
+  \let\Geometry@OriginalFootnoteMark\@makefnmark
+  \def\@makefnmark{%
+    \setbox\Geometry@FootnoteMarkBox=\hbox{%
+      \Hy@colorlink\@linkcolor
+      \Geometry@OriginalFootnoteMark
+      \Hy@endcolorlink}%
+    \protected@edef\Geometry@FootnoteReturnTarget{%
+      GeometryFootnoteBack.\Hy@footnote@currentHref}%
+    \Hy@pstringdef\Geometry@FootnoteReturnTarget{%
+      \expandafter\HyperDestNameFilter\expandafter{%
+        \Geometry@FootnoteReturnTarget}}%
+    \@pdfm@mark{nolink}%
+    \@pdfm@mark{%
+      ann width \the\wd\Geometry@FootnoteMarkBox\space
+      height \the\ht\Geometry@FootnoteMarkBox\space
+      depth \the\dp\Geometry@FootnoteMarkBox\space
+      << /Type/Annot /Subtype/Link
+        \ifHy@pdfa /F 4\fi
+        \Hy@setpdfborder
+        \Hy@setpdfhighlight
+        \ifx\@linkbordercolor\relax\else /C[\@linkbordercolor]\fi
+        /A<< /S/GoTo /D(\Geometry@FootnoteReturnTarget)
+          \Hy@href@nextactionraw >> >>}%
+    \box\Geometry@FootnoteMarkBox
+    \@pdfm@mark{link}}%
+}{}{\PackageError{geometry}{Cannot link footnote numbers back to the text}%
+  {Check the footnote text formatter.}}
+\makeatother
+
 % CTeX 2.5.10 的标题前缀宏带一个参数，而 TeX Live 2025 中 cleveref
 % 仍按普通前缀宏展开它们，会把节号写成含 \endcsname 的损坏元数据。
 % 改为恒等包装后，CTeX 传入的标题编号保持不变，\ref 与 \cref 均可正常工作。
