@@ -6,7 +6,7 @@
 % 纲要内容开始
 % 
 % * 挠率的坐标无关定义
-% * 无挠性和坐标标架
+% * 无挠联络
 % * 第一结构方程
 % * 平行标架的坐标化与无挠性
 % 
@@ -15,26 +15,26 @@
 \section{切丛联络与挠率}
 \label{g1:sec:1504}
 
-一般向量丛的联络接受一个切向量方向和一个丛截面，输出同一丛的截面。对切丛，方向场和被微分的截面恰好都是向量场，因而可以交换二者，还可以把结果与 Lie 括号比较。这种额外的比较产生挠率。曲率考察同一向量连续经过两次协变微分后的差别；挠率则从一次协变微分出发，比较方向与被微分向量的交换。
+一般向量丛的联络用方向场 \(X\) 对截面 \(s\) 作协变微分，得到同一丛的截面 \(\nabla_Xs\)。在切丛上，\(s\) 本身也是向量场，因而可以比较 \(\nabla_XY\) 和 \(\nabla_YX\)。二者之差与 Lie 括号 \([X,Y]\) 相差多少？这个差就是挠率。曲率涉及两次协变微分的次序，挠率则只涉及一次协变微分。
 
 \ProseParagraphBreak
 
-本节 \(\nabla\) 是 \(\mathrm{T}M\) 上的光滑联络，\(M\) 有限维、Hausdorff、第二可数，允许边界。涉及坐标向量场的局部可实现性时，将明确限制在内点。度量不是挠率定义所需的数据，以下也不默认联络保持任何度量。
+本节的流形 \(M\) 有限维、Hausdorff、第二可数，允许有边界，\(\nabla\) 是 \(\mathrm{T}M\) 上的光滑联络。在边界图内，向量场的 Lie 括号仍用\eqref{g1:eq:lie-bracket-coordinates}计算。由\cref{g1:prop:boundary-smooth-derivative}，坐标分量的偏导数与光滑延拓的选择无关。括号的坐标变换律在内部成立，由连续性也成立于边界。
 
 \subsection{挠率的坐标无关定义}
 \label{g1:subsec:1504:01}
 
-在 Euclid 空间的通常导数下，\(\partial_XY-\partial_YX=[X,Y]\)。因此，直接把 \(\nabla_XY-\nabla_YX\) 当成偏离 Euclid 情形的量并不合适：即使使用通常导数，只要所选方向场不交换，它也可能不为零。应当先减去由方向场本身造成的 Lie 括号。
+在 Euclid 空间中，记通常的方向导数为 \(\partial_XY\)。按坐标展开便有 \(\partial_XY-\partial_YX=[X,Y]\)。例如 \(X=\partial_x\)、\(Y=x\partial_y\) 时，两项相减得到 \(\partial_y\)。可见即使使用通常的导数，交换两个向量场也可能产生非零的差。要看联络对这个差有何影响，就要减去 Lie 括号。
 
-\begin{definition}[挠率]\label{g1:def:torsion}\symidx{\(T^\nabla\)：切丛联络的挠率}
+\begin{definition}\label{g1:def:torsion}\symidx{\(T^\nabla\)：切丛联络的挠率}
 	设 \(M\) 为可带边界的光滑流形，\(\nabla\) 为切丛 \(\mathrm TM\) 上的光滑联络。对 \(M\) 上的光滑向量场 \(X,Y\)，联络 \(\nabla\) 的\term[naolv]{挠率}[torsion]定义为
 	\begin{equation}\label{g1:eq:torsion-definition}
 		T^\nabla(X,Y)=\nabla_XY-\nabla_YX-[X,Y].
 	\end{equation}
-	若 \(T^\nabla=0\)，称 \(\nabla\) 为\term[wunaolianluo]{无挠联络}[torsion-free connection]。下文不致混淆时简记为 \(T\)。
+	不致混淆时，将 \(T^\nabla\) 简记为 \(T\)。若 \(T^\nabla=0\)，称 \(\nabla\) 为\term[wunaolianluo]{无挠联络}[torsion-free connection]。
 \end{definition}
 
-\chapref{g1:ch:07}也用“挠率”表示空间曲线的标量 \(\tau\)，它描述 Frenet 标架的转动。这里的 \(T\) 是切丛联络的二输入张量，二者的定义和所需数据不同，不能因中文名称相同便代入同一个公式。
+\cref{g1:def:frenet-frame}中的空间曲线挠率 \(\tau\) 是沿曲线定义的标量，描述 Frenet 标架的转动。切丛联络的挠率 \(T\) 则作用在两个向量场上，取值仍为向量场。虽然定义式中有导数，\(T(X,Y)\) 在一点的值却只由 \(X,Y\) 在该点的值决定。
 
 \begin{proposition}\label{g1:prop:torsion-tensorial}
 	设 \(M\) 为可带边界的光滑流形，\(\nabla\) 为 \(\mathrm{T}M\) 上的光滑线性联络，\(T\) 为其挠率。则 \(T\) 是一个光滑的切丛值二形式，即 \(T\in\Omega^2(M;\mathrm{T}M)\)。在任意局部标架 \((e_i)\) 中，若
@@ -48,40 +48,51 @@
 	\end{equation}
 \end{proposition}
 \begin{proof}
-	由定义，\(T\) 实双线性且反对称。用\eqref{g1:eq:lie-bracket-product}中的 \([fX,Y]=f[X,Y]-Y(f)X\)，得到
+	由定义，\(T\) 实双线性且反对称。任取光滑向量场 \(X,Y\) 和光滑函数 \(f\)，由\eqref{g1:eq:lie-bracket-product}中的 \([fX,Y]=f[X,Y]-Y(f)X\)，得到
 	\begin{align*}
 		T(fX,Y)
 		&=f\nabla_XY-\nabla_Y(fX)-[fX,Y]\\
 		&=f\nabla_XY-Y(f)X-f\nabla_YX-f[X,Y]+Y(f)X\\
 		&=fT(X,Y).
 	\end{align*}
-	反对称性随后给出第二个输入的函数线性。因此在局部标架中展开 \(X,Y\)，结果只依赖它们在求值点的分量；各分量又光滑，故为光滑张量。把两个输入取成 \(e_i,e_j\)，直接代入定义便得分量公式。边界处同样的局部延拓计算成立。
+	由反对称性，\(T(X,fY)=-T(fY,X)=fT(X,Y)\)。在局部标架中写 \(X=\sum_iX^ie_i\)、\(Y=\sum_jY^je_j\)，就有
+	\[
+		T(X,Y)=\sum_{i,j}X^iY^jT(e_i,e_j).
+	\]
+	右侧在每点只用到 \(X,Y\) 的分量值。把标架向量场代入\eqref{g1:eq:torsion-definition}便得\eqref{g1:eq:torsion-frame-components}。这些分量光滑，所以 \(T\) 是光滑的切丛值二形式。
 \end{proof}
 
-在\secref{g1:sec:0803}中，曲面的诱导联络已经满足 \(\nabla_XY-\nabla_YX=[X,Y]\)，见\cref{g1:prop:surface-connection-properties}。现在可以把该性质简洁地表述为“曲面的诱导联络无挠”。这不是所有切丛联络自动具有的性质。
+例如，由\cref{g1:prop:surface-connection-properties}，浸入曲面的诱导联络满足 \(\nabla_XY-\nabla_YX=[X,Y]\)，因而无挠。
 
-\subsection{无挠性和坐标标架}
+\subsection{无挠联络}
 \label{g1:subsec:1504:02}
 
 坐标标架满足 \([\partial_i,\partial_j]=0\)，所以\eqref{g1:eq:torsion-frame-components}化为
 \[
 	T(\partial_i,\partial_j)=\sum_k(\Gamma^k_{ij}-\Gamma^k_{ji})\partial_k.
 \]
-于是无挠性等价于每个坐标图中 \(\Gamma^k_{ij}=\Gamma^k_{ji}\)。这里两个下指标分别表示微分方向和被微分向量；只有在坐标标架中，才能不加修正地使用这条对称性判据。一般标架中的正确判据是 \(\Gamma^k_{ij}-\Gamma^k_{ji}=c^k_{ij}\)。
+因此，联络在坐标图内无挠当且仅当 \(\Gamma^k_{ij}=\Gamma^k_{ji}\) 对所有 \(i,j,k\) 成立。这里两个下指标依次表示微分方向和被微分向量。在一般标架中，则要检验 \(\Gamma^k_{ij}-\Gamma^k_{ji}=c^k_{ij}\)。只有标架向量场两两交换，这个条件才简化为两个下指标的对称性。
 
 \begin{proposition}\label{g1:prop:torsion-free-affine-space}
-	设 \(M\) 为有限维、Hausdorff、第二可数的光滑流形，允许有边界。则 \(\mathrm{T}M\) 上存在无挠光滑联络。对任意两个光滑切丛联络 \(\nabla,\nabla'\)，若 \(\nabla' =\nabla+B\)，其中 \(B\in\Omega^1(M;\operatorname{End}(\mathrm{T}M))\)，则
+	设 \(M\) 为有限维、Hausdorff、第二可数的光滑流形，允许有边界。则 \(\mathrm{T}M\) 上存在无挠光滑联络。设 \(\nabla,\nabla'\) 为任意两个光滑切丛联络，\(B=\nabla'-\nabla\in\Omega^1(M;\operatorname{End}(\mathrm{T}M))\)。对任意光滑向量场 \(X,Y\)，有
 	\begin{equation}\label{g1:eq:torsion-difference}
 		T^{\nabla'}(X,Y)=T^\nabla(X,Y)+B(X)Y-B(Y)X.
 	\end{equation}
 	无挠联络组成一个仿射空间，其平移向量空间为 \(\Gamma(\operatorname{Sym}^2\mathrm{T}^*M\otimes \mathrm{T}M)\)。
 \end{proposition}
 \begin{proof}
-	将 \(\nabla'\) 代入挠率定义，Lie 括号项相消，就得到差公式。由\cref{g1:thm:connection-existence}，先任选一个切丛联络 \(\nabla\)。其挠率已经证明为张量，所以
+	将 \(\nabla'_XY=\nabla_XY+B(X)Y\) 及交换 \(X,Y\) 后的等式代入挠率定义，即得\eqref{g1:eq:torsion-difference}。由\cref{g1:thm:connection-existence}先取一个切丛联络 \(\nabla\)。因为 \(T^\nabla\) 是张量，令 \(B(X)Y=-\tfrac12T^\nabla(X,Y)\) 就得到一个自同态值一形式。由\cref{g1:prop:connection-affine-space}，
 	\[
 		\nabla^0_XY=\nabla_XY-\tfrac12T^\nabla(X,Y)
 	\]
-	仍满足联络的两条函数乘法规则。利用 \(T^\nabla(Y,X)=-T^\nabla(X,Y)\)，差公式给出 \(T^{\nabla^0}=T^\nabla-\tfrac12T^\nabla-\tfrac12T^\nabla=0\)。若 \(\nabla\) 已无挠，则 \(\nabla+B\) 无挠当且仅当 \(B(X)Y=B(Y)X\)，这正是 \(\mathrm{T}M\) 值二阶协变张量的对称性。联络之差的唯一性和仿射性质已由\cref{g1:prop:connection-affine-space}给出，限制到该对称子空间即得结论。
+	仍为联络。代入差公式，得
+	\[
+		T^{\nabla^0}(X,Y)=T^\nabla(X,Y)
+		-\tfrac12 T^\nabla(X,Y)+\tfrac12 T^\nabla(Y,X)=0.
+	\]
+	最后一个等号用到了挠率的反对称性。
+
+	固定这个无挠联络 \(\nabla^0\)。每个切丛联络唯一写成 \(\nabla^0+B\)，由差公式，它无挠当且仅当 \(B(X)Y=B(Y)X\)。这正是说 \((X,Y)\mapsto B(X)Y\) 是取值于切丛的对称双线性张量场，故得所述仿射空间。
 \end{proof}
 
 \begin{example}\label{g1:exm:torsion-free-curved}
@@ -92,7 +103,7 @@
 		=\nabla_{\partial_x}\partial_y
 		=\nabla_{\partial_y}\partial_x=0.
 	\]
-	各 \(\Gamma^k_{ij}\) 对 \(i,j\) 对称，所以 \(T=0\)。然而
+	两个下指标交换时，联络系数不变，所以 \(T=0\)。对任意向量场 \(X\)，有 \(\nabla_X\partial_x=0\)、\(\nabla_X\partial_y=x\,\mathrm{d}y(X)\partial_x\)，联络矩阵只有第一行第二列可能非零。因此 \(A\wedge A=0\)，由\eqref{g1:eq:curvature-matrix}得
 	\[
 		A=\begin{pmatrix}0&x\,\mathrm{d}y\\0&0\end{pmatrix},\qquad
 		F=\mathrm{d}A+A\wedge A=\begin{pmatrix}0&\mathrm{d}x\wedge\mathrm{d}y\\0&0\end{pmatrix}.
@@ -101,82 +112,119 @@
 \end{example}
 
 \begin{example}\label{g1:exm:flat-with-torsion}
-	仍在 \(\mathbb R^2\)，取处处线性无关的向量场 \(e_1=\partial_x\)、\(e_2=e^x\partial_y\)，规定 \(\nabla_Xe_i=0\) 对所有 \(X\) 成立。对 \(Y=y^1e_1+y^2e_2\)，这具体表示 \(\nabla_XY=X(y^1)e_1+X(y^2)e_2\)，因而确实定义联络。该标架中 \(A=0\)，故 \(F=0\)。但
+	仍在 \(\mathbb R^2\) 上，取标架 \(e_1=\partial_x\)、\(e_2=e^x\partial_y\)，规定对所有光滑向量场 \(X\) 都有 \(\nabla_Xe_1=\nabla_Xe_2=0\)。这就确定了一个联络，因为对任意光滑函数 \(u^1,u^2\)，可令
 	\[
-		[e_1,e_2]=e_2,\qquad T(e_1,e_2)=-e_2\ne0.
+		\nabla_X(u^1e_1+u^2e_2)=X(u^1)e_1+X(u^2)e_2.
 	\]
-	若取 \(g=\mathrm{d}x^2+e^{-2x}\mathrm{d}y^2\)，则 \(e_1,e_2\) 为正交规范标架，平行移动保持其分量，因而保持 \(g\)。这同时给出平坦、保持度量而有挠率的联络。
+	在这组标架中 \(A=0\)，故 \(F=0\)。另一方面，
+	\[
+		[e_1,e_2]=(\partial_x e^x)\partial_y=e_2,\qquad T(e_1,e_2)=-e_2\ne0.
+	\]
+	取 \(g=\mathrm{d}x^2+e^{-2x}\mathrm{d}y^2\)，则 \(e_1,e_2\) 为 \(g\) 的正交规范标架。平行移动保持向量在这个标架中的分量，因而保持内积。由\cref{g1:prop:metric-parallel-transport}，这是一个平坦、与 \(g\) 相容却有非零挠率的联络。
 \end{example}
 
-后一个例子还能说明“把联络矩阵变成零”和“找到使所有坐标向量场平行的坐标”不同。它已有整体平行标架，但该标架的 Lie 括号不为零，不能成为坐标标架。
+在\cref{g1:exm:flat-with-torsion}中，已有使联络矩阵为零的整体标架，但它的两个向量场不交换，不能成为坐标向量场。能否换一组坐标，使联络系数都为零？若有这样的坐标，\eqref{g1:eq:torsion-frame-components}就会给出 \(T=0\)，与 \(T(e_1,e_2)=-e_2\) 矛盾。
 
 \ProseParagraphBreak
 
-减去一半挠率会消去挠率，但可能改变联络对度量的作用，\cref{g1:ex:torsion-correction-breaks-metric}给出了一个算例。若切丛上已经给定度量，能否同时满足度量相容和无挠两个条件？度量相容给出内积的微分，三次轮换其中的向量场，再用无挠性换序，就能从这些等式中解出协变导数。
+从任意切丛联络减去一半挠率都能得到无挠联络，但这样做可能破坏度量相容性，见\cref{g1:ex:torsion-correction-breaks-metric}。给定一个 Riemann 度量，能否同时满足度量相容和无挠两个条件？在曲面上，\cref{g1:prop:surface-connection-properties}已经给出了肯定的答案。下面证明一般维数的结论。
 
-\ProseParagraphBreak
-
-给定光滑黎曼度量，与它相容的唯一无挠联络称为\term[levicivitalianluo]{Levi-Civita 联络}[Levi-Civita connection]\footnote{列维-奇维塔（Tullio Levi-Civita，1873--1941），意大利数学家，发展了绝对微分学与张量分析，对微分几何有重要贡献。这里的名称对应由度量唯一确定的无挠联络，联系他以平行移动表达内在几何的工作。}。下面同时建立存在性、唯一性和直接计算的公式。
-
-\begin{theorem}[Levi-Civita 定理]\label{g1:thm:levi-civita}
-	设 \(M\) 为有限维、Hausdorff、第二可数的光滑流形，允许有边界，\(g\) 为 \(M\) 上的光滑黎曼度量。则切丛 \(\mathrm{T}M\) 上存在唯一与 \(g\) 相容且无挠的光滑联络 \(\nabla^g\)。
-\end{theorem}
-\begin{proof}
-	设这样的联络 \(\nabla\) 已经存在。把度量相容等式 \(X(g(Y,Z))=g(\nabla_XY,Z)+g(Y,\nabla_XZ)\) 对 \(X,Y,Z\) 循环写三次，取前两式之和减第三式。将 \(\nabla_YX\) 换成 \(\nabla_XY-[X,Y]\)，并用 \(\nabla_XZ-\nabla_ZX=[X,Z]\)、\(\nabla_YZ-\nabla_ZY=[Y,Z]\)，得到\term[koszulgongshi]{Koszul 公式}[Koszul formula]\footnote{科斯居尔（Jean-Louis Koszul，1921--2018），法国数学家，研究 Lie 代数上同调与微分几何，其工作也产生了同调代数中的 Koszul 复形。这个公式直接用度量及向量场括号恢复联络，联系其在微分几何中采用的不依赖坐标的代数写法。}。
+\begin{theoremdefinition}[Levi-Civita]\label{g1:thm:levi-civita}
+	设 \(M\) 为有限维、Hausdorff、第二可数的光滑流形，允许有边界，\(g\) 为 \(M\) 上的 Riemann 度量。则切丛 \(\mathrm{T}M\) 上存在唯一与 \(g\) 相容且无挠的光滑联络 \(\nabla^g\)，称为 \(g\) 的 Levi-Civita 联络。简记 \(\nabla=\nabla^g\)。对任意光滑向量场 \(X,Y,Z\)，有\term[koszulgongshi]{Koszul 公式}[Koszul formula]\footnote{科斯居尔（Jean-Louis Koszul，1921--2018），法国数学家，研究 Lie 代数上同调与微分几何，其工作也产生了同调代数中的 Koszul 复形。这里以他命名的公式用内积和向量场的括号表示联络，体现了他在微分几何中采用的无坐标写法。}
 	\begin{equation}\label{g1:eq:koszul-formula}
 		\begin{aligned}
 			2g(\nabla_XY,Z)={}&X(g(Y,Z))+Y(g(Z,X))-Z(g(X,Y))\\
 			&-g(X,[Y,Z])+g(Y,[Z,X])+g(Z,[X,Y]).
 		\end{aligned}
 	\end{equation}
-	右侧由度量和三个向量场决定。若两个联络都满足所需条件，它们对每个 \(X,Y\) 给出的协变导数与任意 \(Z\) 的配对都相同，故二者相等。这个唯一性论证在任意开集上都成立。
+\end{theoremdefinition}
+\begin{proof}
+	若 \(\dim M=0\)，切丛为零丛，唯一的联络为零，公式两边也为零。以下设 \(\dim M\ge1\)。先设 \(\nabla\) 与 \(g\) 相容且无挠。为了求出 \(\nabla_XY\)，考虑它与任意向量场 \(Z\) 的内积。由\cref{g1:def:metric-connection}，将 \(X,Y,Z\) 循环换位，有
+	\[
+		\begin{aligned}
+			X(g(Y,Z))&=g(\nabla_XY,Z)+g(Y,\nabla_XZ),\\
+			Y(g(Z,X))&=g(\nabla_YZ,X)+g(Z,\nabla_YX),\\
+			Z(g(X,Y))&=g(\nabla_ZX,Y)+g(X,\nabla_ZY).
+		\end{aligned}
+	\]
+	把前两式相加再减去第三式，右端成为
+	\[
+		g(\nabla_XY+\nabla_YX,Z)
+		+g(Y,\nabla_XZ-\nabla_ZX)
+		+g(X,\nabla_YZ-\nabla_ZY).
+	\]
+	由无挠性，第一项中的和为 \(2\nabla_XY-[X,Y]\)，后两项中的差分别为 \([X,Z]\)、\([Y,Z]\)。移项即得\eqref{g1:eq:koszul-formula}。该式右端只用到 \(g,X,Y,Z\)。由于 \(g\) 非退化，而 \(Z\) 在每点可取任意值，\(\nabla_XY\) 唯一确定。这个论证在任意开集上都成立。
 
-	为构造联络，在坐标图中记 \(g_{ij}=g(\partial_i,\partial_j)\)，\((g^{ij})=(g_{ij})^{-1}\)。坐标向量场的括号为零，因此从\eqref{g1:eq:koszul-formula}取出候选系数
+	再证存在性。在坐标图中记 \(g_{ij}=g(\partial_i,\partial_j)\)，\((g^{ij})=(g_{ij})^{-1}\)。在\eqref{g1:eq:koszul-formula}中取 \(X=\partial_i\)、\(Y=\partial_j\)、\(Z=\partial_\ell\)，因坐标向量场两两交换，候选系数必须满足
+	\[
+		2\sum_k\Gamma^k_{ij}g_{k\ell}
+		=\partial_i g_{j\ell}+\partial_j g_{i\ell}-\partial_\ell g_{ij}.
+	\]
+	用逆矩阵解出
 	\[
 		\Gamma^k_{ij}=\tfrac12\sum_\ell g^{k\ell}
 		(\partial_i g_{j\ell}+\partial_j g_{i\ell}-\partial_\ell g_{ij}).
 	\]
-	规定 \(\nabla_{\partial_i}\partial_j=\sum_k\Gamma^k_{ij}\partial_k\)，再按方向输入的函数线性和截面输入的 Leibniz 法则延拓。这是一组光滑局部联络系数，边界坐标中也光滑到边界，因为 \((g_{ij})\) 在每点正定，求逆和求导都可在局部光滑延拓中进行。系数对 \(i,j\) 对称，故联络无挠。将系数与 \(g\) 配对得到
+	由\cref{g1:prop:connection-local-data}，规定 \(\nabla_{\partial_i}\partial_j=\sum_k\Gamma^k_{ij}\partial_k\) 即唯一确定一个光滑局部联络。在边界图中，度量矩阵的光滑延拓在边界点处可逆，缩小邻域后仍可逆，故求逆、求导所得系数同样光滑至边界。
+
+	系数对 \(i,j\) 对称，故该联络无挠。为验证度量相容性，把刚才的系数代回，得
 	\[
-		g(\nabla_{\partial_i}\partial_j,\partial_k)
-		+g(\partial_j,\nabla_{\partial_i}\partial_k)=\partial_i g_{jk}.
+		\begin{aligned}
+			2g(\nabla_{\partial_i}\partial_j,\partial_k)
+			&=\partial_i g_{jk}+\partial_j g_{ik}-\partial_k g_{ij},\\
+			2g(\partial_j,\nabla_{\partial_i}\partial_k)
+			&=\partial_i g_{kj}+\partial_k g_{ij}-\partial_j g_{ik}.
+		\end{aligned}
 	\]
-	等式来自两组系数中的 \(\partial_j g_{ik}\) 和 \(\partial_k g_{ij}\) 项相消。度量的协变微分是张量，故在坐标标架上为零便处处为零。所得局部联络均与同一 \(g\) 相容且无挠，由已证的局部唯一性在交叠处相等，于是粘合成全局联络。
+	两式相加，右侧只剩 \(2\partial_i g_{jk}\)。由\eqref{g1:eq:connection-bilinear-form}，这说明 \((\nabla_{\partial_i}g)(\partial_j,\partial_k)=0\)。由于 \(\nabla g\) 是张量，在坐标标架上为零便处处为零。各局部联络都与同一度量相容且无挠，由局部唯一性，它们在图的交叠处相等，因而粘合成整体联络。
 \end{proof}
 
-当 \(M\) 是度量曲面时，上述坐标系数就是\cref{g1:prop:surface-connection-properties}之后由度量导出的 Christoffel 系数。对 Euclid 空间中的浸入曲面，切向投影给出的联络已证明保持诱导度量且无挠，所以它也是该诱导度量的 Levi-Civita 联络。\chapref{g1:ch:09}用这个联络作平行移动；现在可在任意维数中从度量出发作同一构造。若给定非零挠率，\cref{g1:ex:metric-connection-determined-by-torsion}说明如何相对于 \(\nabla^g\) 恢复相应的度量联络。
+在曲面上，上述坐标公式正是\eqref{g1:eq:christoffel-metric}。对 Euclid 空间中的浸入曲面，切向投影给出的联络保持诱导度量且无挠，由唯一性，它就是\secref{g1:sec:0901}用来作平行移动的 Levi-Civita 联络。若将无挠条件改成指定挠率，\cref{g1:ex:metric-connection-determined-by-torsion}说明怎样从 \(\nabla^g\) 出发构造相应的度量联络。
 
 \subsection{第一结构方程}
 \label{g1:subsec:1504:03}
 
-设 \(e=(e_1,\ldots,e_n)\) 是切丛局部行标架，\(\theta=(\theta^1,\ldots,\theta^n)^{\mathsf T}\) 是对偶余标架的列，满足 \(\theta^i(e_j)=\delta^i_j\)。这样每个向量场都可写成 \(X=e\theta(X)\)。令 \(\nabla e=eA\)，并将挠率写成 \(T(X,Y)=e\Theta(X,Y)\)，其中 \(\Theta\) 是二形式列。
+在局部行标架 \(e=(e_1,\ldots,e_n)\) 中，每个向量场 \(X\) 的分量列是 \(\theta(X)\)，其中 \(\theta=(\theta^1,\ldots,\theta^n)^{\mathsf T}\) 由对偶余标架排成，满足 \(\theta^i(e_j)=\delta^i_j\)。为计算挠率，可以先对 \(Y=e\theta(Y)\) 求协变导数，再利用 \(\theta\) 的外微分把交换 \(X,Y\) 后的差与 Lie 括号合在一起。
 
 \begin{proposition}[第一结构方程]\label{g1:prop:first-structure-equation}
-	设 \(M\) 为可带边界的光滑 \(n\) 维流形，\(\nabla\) 为其光滑切丛联络，\(T\) 为挠率。在开集 \(U\) 上取光滑行标架 \(e=(e_1,\ldots,e_n)\) 及对偶余标架列 \(\theta\)，令 \(\nabla e=eA\)，并以 \(T(X,Y)=e\Theta(X,Y)\) 定义挠率分量列 \(\Theta\)。则
+	设 \(M\) 为可带边界的光滑 \(n\) 维流形，\(\nabla\) 为其光滑切丛联络，\(T\) 为挠率。在开集 \(U\subseteq M\) 上取光滑行标架 \(e=(e_1,\ldots,e_n)\) 及对偶余标架列 \(\theta\)。由 \(\nabla e=eA\) 和 \(T=e\Theta\) 分别定义联络矩阵 \(A\) 和挠率二形式列 \(\Theta\)。则
 	\begin{equation}\label{g1:eq:first-structure-equation}
 		\Theta=\mathrm{d}\theta+A\wedge\theta.
 	\end{equation}
 	若 \(g:U\to\operatorname{GL}(n,\mathbb R)\) 光滑，且换标架为 \(e'=eg\)，则 \(\theta'=g^{-1}\theta\)、\(\Theta'=g^{-1}\Theta\)。因而右侧虽由局部形式组成，却表示同一个整体切丛值二形式。
 \end{proposition}
 \begin{proof}
-	联络的局部表达给出
+	任取 \(U\) 上的光滑向量场 \(X,Y\)。由\eqref{g1:eq:connection-local-form}，
 	\[
 		\nabla_XY=e\bigl(X(\theta(Y))+A(X)\theta(Y)\bigr).
 	\]
-	交换 \(X,Y\) 并减去 \([X,Y]=e\theta([X,Y])\)，分量成为
+	减去交换 \(X,Y\) 后的式子，再减去 \([X,Y]=e\theta([X,Y])\)，挠率的分量列为
 	\[
 		X(\theta(Y))-Y(\theta(X))-\theta([X,Y])
 		+A(X)\theta(Y)-A(Y)\theta(X).
 	\]
 	由\eqref{g1:eq:exterior-one-form-evaluation}，前三项正是 \(\mathrm{d}\theta(X,Y)\)；后两项正是 \((A\wedge\theta)(X,Y)\)。这证明第一结构方程。
 
-	由 \(X=e\theta(X)=eg\theta'(X)\) 得 \(\theta'=g^{-1}\theta\)，由 \(T=e\Theta=eg\Theta'\) 得 \(\Theta'=g^{-1}\Theta\)。也可以使用\eqref{g1:eq:connection-frame-change}直接验算：\(\mathrm{d}(g^{-1})\wedge\theta\) 与联络变换中的 \(g^{-1}\mathrm{d}g\wedge g^{-1}\theta\) 恰好抵消，留下 \(g^{-1}(\mathrm{d}\theta+A\wedge\theta)\)。
+	由 \(X=e\theta(X)=eg\theta'(X)\) 得 \(\theta'=g^{-1}\theta\)，由 \(T=e\Theta=eg\Theta'\) 得 \(\Theta'=g^{-1}\Theta\)。还可用\eqref{g1:eq:connection-frame-change}直接验算。对 \(g^{-1}g=I\) 求导得 \(\mathrm{d}(g^{-1})=-g^{-1}(\mathrm{d}g)g^{-1}\)，故
+	\[
+		\begin{aligned}
+			\mathrm{d}\theta'&=g^{-1}\mathrm{d}\theta
+			-(g^{-1}\mathrm{d}g)\wedge(g^{-1}\theta),\\
+			A'\wedge\theta'&=g^{-1}(A\wedge\theta)
+			+(g^{-1}\mathrm{d}g)\wedge(g^{-1}\theta).
+		\end{aligned}
+	\]
+	两式相加，含 \(\mathrm{d}g\) 的项恰好抵消。
 \end{proof}
 
-现在有两条结构方程：第一条 \(\Theta=\mathrm{d}\theta+A\wedge\theta\) 描述挠率，第二条 \(F=\mathrm{d}A+A\wedge A\) 描述曲率。第一条需要切丛自带的余标架；第二条对任意向量丛成立。在坐标标架中 \(\theta^i=\mathrm{d}x^i\)，所以 \(\mathrm{d}\theta=0\)，无挠性变成 \(A\wedge\theta=0\)。一般标架下不能漏掉 \(\mathrm{d}\theta\)。
+第一结构方程\eqref{g1:eq:first-structure-equation}描述切丛联络的挠率，第二结构方程\eqref{g1:eq:curvature-matrix}描述任意向量丛联络的曲率。在坐标标架中 \(\theta^i=\mathrm{d}x^i\)，所以 \(\mathrm{d}\theta=0\)，无挠性等价于 \(A\wedge\theta=0\)。下面用极坐标说明，一般标架下的 \(\mathrm{d}\theta\) 不能省去。
 
 \begin{example}\label{g1:exm:polar-torsion-cancellation}
-	在极坐标局部区域 \(r>0\) 中，Euclid 平面的正交规范标架为 \(e_1=\partial_r\)、\(e_2=r^{-1}\partial_\varphi\)，其对偶列为 \(\theta=(\mathrm{d}r,r\,\mathrm{d}\varphi)^{\mathsf T}\)。把二者写成笛卡儿分量，\(e_1=(\cos\varphi,\sin\varphi)\)、\(e_2=(-\sin\varphi,\cos\varphi)\)。直接微分得到通常 Euclid 联络的矩阵
+	在 Euclid 平面的一张极坐标图 \((r,\varphi)\) 中，\(r>0\)。取正交规范标架 \(e_1=\partial_r\)、\(e_2=r^{-1}\partial_\varphi\)，其对偶列为 \(\theta=(\mathrm{d}r,r\,\mathrm{d}\varphi)^{\mathsf T}\)。将标架向量写成直角坐标分量，得
+	\[
+		e_1=(\cos\varphi,\sin\varphi),\qquad e_2=(-\sin\varphi,\cos\varphi).
+	\]
+	用 Euclid 联络对这些分量求导，得 \(\nabla_{\partial_\varphi}e_1=e_2\)、\(\nabla_{\partial_\varphi}e_2=-e_1\)，两个径向导数都为零。按列排列这些系数，得到联络矩阵
 	\[
 		A=\begin{pmatrix}0&-\mathrm{d}\varphi\\\mathrm{d}\varphi&0\end{pmatrix}.
 	\]
@@ -185,11 +233,18 @@
 		\mathrm{d}\theta=\begin{pmatrix}0\\\mathrm{d}r\wedge\mathrm{d}\varphi\end{pmatrix},\qquad
 		A\wedge\theta=\begin{pmatrix}0\\-\mathrm{d}r\wedge\mathrm{d}\varphi\end{pmatrix}.
 	\]
-	两项抵消，\(\Theta=0\)。虽然 \([e_1,e_2]=-r^{-1}e_2\ne0\)，联络仍无挠；标架的不交换性已被 \(\nabla_{e_1}e_2-\nabla_{e_2}e_1\) 准确补偿。这里 \(\mathrm{d}A=0\)、\(A\wedge A=0\)，故曲率也为零。
+	两项抵消，故 \(\Theta=0\)。直接计算也有
+	\[
+		\nabla_{e_1}e_2-\nabla_{e_2}e_1=-r^{-1}e_2
+		=[\partial_r,r^{-1}\partial_\varphi]=[e_1,e_2].
+	\]
+	这里标架向量场不交换，联络却无挠。又因 \(\mathrm{d}A=0\) 且 \(\mathrm{d}\varphi\wedge\mathrm{d}\varphi=0\)，曲率矩阵也为零。
 \end{example}
 
+对第一结构方程再作一次外协变微分，左边出现挠率的外协变微分，右边则出现曲率。
+
 \begin{proposition}[第一 Bianchi 恒等式]\label{g1:prop:first-bianchi-identity}
-	设 \(M\) 为可带边界的光滑流形，\(\nabla\) 为其光滑切丛联络，\(T,R\) 分别为挠率与曲率。任取光滑局部行标架 \(e\) 及对偶余标架列 \(\theta\)，以 \(\nabla e=eA\)、\(T(X,Y)=e\Theta(X,Y)\)、\(R(X,Y)(eu)=eF(X,Y)u\) 定义 \(A,\Theta,F\)。则
+	设 \(M\) 为可带边界的光滑 \(n\) 维流形，\(\nabla\) 为其光滑切丛联络，\(T,R\) 分别为挠率与曲率。任取局部光滑行标架 \(e\) 及对偶余标架列 \(\theta\)，令 \(\nabla e=eA\)、\(T=e\Theta\)，并记 \(R\) 在标架 \(e\) 中的二形式矩阵为 \(F\)，即对任意局部光滑向量场 \(X,Y\) 及分量列 \(u\) 有 \(R(X,Y)(eu)=eF(X,Y)u\)。则
 	\begin{equation}\label{g1:eq:first-bianchi-identity}
 		\mathrm{d}\Theta+A\wedge\Theta=F\wedge\theta.
 	\end{equation}
@@ -199,45 +254,65 @@
 	\end{equation}
 \end{proposition}
 \begin{proof}
-	恒等映射 \(\operatorname{Id}_{\mathrm{T}M}\) 可看成一个切丛值一形式，它在 \(X\) 上取值 \(X\)，在标架 \(e\) 中的分量正是 \(\theta\)。第一结构方程说明 \(\mathrm{D}\operatorname{Id}_{\mathrm{T}M}=T\)。对它再作一次外协变微分，\cref{g1:thm:curvature-structure-equation}中的 \(\mathrm{D}^2\eta=F\wedge\eta\) 给出 \(\mathrm{D}T=R\wedge\operatorname{Id}_{\mathrm{T}M}\)，其分量就是\eqref{g1:eq:first-bianchi-identity}。
+	在每个点 \(p\)，恒等映射把 \(v\in\mathrm{T}_pM\) 送到 \(v\) 本身。把它看成切丛值一形式 \(\eta\)，即 \(\eta(X)=X\)，由 \(X=e\theta(X)\) 得 \(\eta=e\theta\)。记 \(\mathrm{D}=\mathrm{d}_\nabla\) 为切丛值形式的外协变微分。由\eqref{g1:eq:exterior-covariant-local}及第一结构方程，
+	\[
+		\mathrm{D}\eta=e(\mathrm{d}\theta+A\wedge\theta)=e\Theta=T.
+	\]
+	再由\cref{g1:thm:curvature-structure-equation}，有 \(\mathrm{D}T=\mathrm{D}^2\eta=R\wedge\eta\)。取两边在 \(e\) 中的分量就得到\eqref{g1:eq:first-bianchi-identity}。
 
-	若 \(T=0\)，左侧为零。右侧在 \(X,Y,Z\) 上的值为
+	若 \(T=0\)，则 \(R\wedge\eta=0\)。这一切丛值三形式在 \(X,Y,Z\) 上的值为
 	\[
 		R(X,Y)Z-R(X,Z)Y+R(Y,Z)X.
 	\]
-	这是二形式与一形式楔积的三个保序项；用 \(R(X,Z)=-R(Z,X)\)，便得到循环恒等式。
+	展开楔积时，依次将第三、第二、第一向量留给一形式，所得符号依次为正、负、正；用 \(R(X,Z)=-R(Z,X)\)，便得到循环恒等式。
 \end{proof}
 
-这里的“第一”恒等式把挠率与曲率联系起来；\cref{g1:thm:bianchi-identity}证明的 \(\mathrm{D}_{\operatorname{End}}R=0\) 通常称为第二 Bianchi 恒等式，它对任意向量丛联络成立，并不要求无挠。对有挠率的切丛联络，不能直接套用\eqref{g1:eq:torsion-free-cyclic-curvature}，必须保留\eqref{g1:eq:first-bianchi-identity}的左侧。
-
-\ProseParagraphBreak
-
-\subsecref{g1:subsec:C01:02}可与本节对读：从正交标架的联络矩阵算挠率与曲率，再在三维模型中逐项核验第二 Bianchi 恒等式。
+第一 Bianchi 恒等式把挠率与曲率联系起来。有挠率时，\eqref{g1:eq:torsion-free-cyclic-curvature}中三个曲率项之和等于 \((\mathrm{D}T)(X,Y,Z)\)。第二 Bianchi 恒等式 \(\mathrm{D}_{\operatorname{End}}R=0\) 则对任意向量丛联络成立，见\cref{g1:thm:bianchi-identity}。\subsecref{g1:subsec:C01:02}给出了从正交标架的联络矩阵计算挠率和曲率的例子，并在三维模型中逐项核验第二 Bianchi 恒等式。
 
 \subsection{平行标架的坐标化与无挠性}
 \label{g1:subsec:1504:04}
 
-挠率构造中的特殊数据，是 \(\mathrm{T}M\) 的纤维正好就是底空间的切向量空间。因此存在无需选择的 \(\mathrm{T}M\) 值一形式 \(X\mapsto X\)，也能对两个切丛截面取 Lie 括号。一般向量丛 \(E\) 的纤维可能是余切空间、张量空间，或者与切向量没有自然关系的向量空间；既没有默认的映射 \(\mathrm{T}M\to E\)，也没有默认的截面 Lie 括号。仅给 \(E\) 一个联络，便没有相应的规范挠率。
+对一般的向量丛 \(E\to M\)，若要照此构造挠率，须先选一个 \(E\) 值一形式，即丛同态 \(\mathrm{T}M\to E\)。仅有 \(E\) 上的联络并未指定这样的对应。切丛则有天然的恒等映射，因而 \(T=\mathrm{D}\eta\) 完全由联络决定。
 
 \ProseParagraphBreak
 
-如果另行给出 \(E\) 值一形式 \(\eta\)，当然可以构造 \(\mathrm{D}\eta\)。但这是依赖 \(\eta\) 的额外对象，不能只由联络决定。切丛的情形恰好有一个天然选择 \(\eta=\operatorname{Id}_{\mathrm{T}M}\)，才使 \(\mathrm{D}\eta\) 成为联络自身的挠率。
+现在假设已经找到一组平行标架，即标架向量场沿每个方向的协变导数全为零。在这组标架中 \(A=0\)，第一结构方程就化为 \(\Theta=\mathrm{d}\theta\)。若联络无挠，对偶余标架中的每个一形式都闭。它们的局部原函数能否用作坐标？
 
 \begin{proposition}\label{g1:prop:parallel-coordinate-frame}
-	设 \(M\) 为光滑 \(n\) 维流形，\(U\subseteq\operatorname{Int}M\) 为开集，\(\nabla\) 为 \(\mathrm{T}U\) 上的光滑线性联络，\(e_1,\ldots,e_n\) 是相对于 \(\nabla\) 的光滑平行标架，即 \(\nabla_Xe_i=0\) 对所有向量场 \(X\) 成立。则下列条件等价：联络在 \(U\) 上无挠；\([e_i,e_j]=0\) 对所有 \(i,j\) 成立；每点附近都有坐标 \((y^1,\ldots,y^n)\) 使 \(e_i=\partial/\partial y^i\)。
+	设 \(M\) 为可带边界的光滑 \(n\) 维流形，\(U\subseteq\operatorname{Int}M\) 为开集，\(\nabla\) 为 \(\mathrm{T}U\) 上的光滑联络。设 \(e_1,\ldots,e_n\) 是 \(U\) 上的光滑平行标架，即对任意光滑向量场 \(X\) 和每个 \(i\) 都有 \(\nabla_Xe_i=0\)。下列条件等价。
+	\begin{enumerate}
+		\item \(\nabla\) 在 \(U\) 上无挠。
+		\item 对所有 \(i,j\) 都有 \([e_i,e_j]=0\)。
+		\item \(U\) 中每点附近都有坐标 \((y^1,\ldots,y^n)\)，使得 \(e_i=\partial/\partial y^i\) 对所有 \(i\) 都成立。
+	\end{enumerate}
 \end{proposition}
 \begin{proof}
-	平行性使 \(T(e_i,e_j)=-[e_i,e_j]\)，而挠率是张量，因此前两个条件等价。坐标向量场两两交换，所以第三个条件蕴含第二个。
+	当 \(n=0\) 时，标架和坐标组都是空的，三项都成立。以下设 \(n\ge1\)。平行性给出 \(T(e_i,e_j)=-[e_i,e_j]\)，而挠率是张量，故前两项等价。坐标向量场两两交换，所以第三项蕴含第二项。
 
-	现设括号全部为零，取对偶余标架 \(\theta^i\)。由于 \(\theta^i(e_j)=\delta^i_j\) 是常数，外微分的一形式公式给出
+	现设括号全部为零，取对偶余标架 \(\theta^1,\ldots,\theta^n\)。由于 \(\theta^i(e_j)=\delta^i_j\) 是常数，\eqref{g1:eq:exterior-one-form-evaluation}给出
 	\[
 		\mathrm{d}\theta^i(e_j,e_k)=-\theta^i([e_j,e_k])=0.
 	\]
-	这些向量场张成切空间，故 \(\mathrm{d}\theta^i=0\)。由\cref{g1:cor:local-exactness}，在每个内点的足够小共同邻域上存在光滑函数 \(y^i\)，使 \(\theta^i=\mathrm{d}y^i\)。提醒这里调用的是正次闭形式的局部恰当性，无须这些一形式在整个 \(U\) 上恰当。映射 \(y=(y^1,\ldots,y^n)\) 的微分由余标架组成，处处可逆。\cref{g1:thm:inverse-function}于是给出局部坐标，且 \(\mathrm{d}y^i(e_j)=\delta^i_j\) 强制 \(e_j=\partial/\partial y^j\)。
+	标架向量在每点张成切空间，故 \(\mathrm{d}\theta^i=0\)。固定 \(p\in U\)，由\cref{g1:cor:local-exactness}，每个 \(\theta^i\) 都在 \(p\) 的某个邻域内有光滑原函数 \(y^i\)。在这些邻域的交上令 \(y=(y^1,\ldots,y^n)\)，则
+	\[
+		\mathrm{d}y^i(e_j)=\theta^i(e_j)=\delta^i_j.
+	\]
+	因此 \(\mathrm{d}y_p\) 将给定标架送到标准基，因而可逆。由\cref{g1:thm:inverse-function}，再缩小邻域后，\(y\) 就是局部坐标。由上式，\(e_j=\partial/\partial y^j\)。这里用到的只是局部原函数，不要求 \(\theta^i\) 在整个 \(U\) 上恰当。
 \end{proof}
 
-下一节将证明，曲率为零恰好允许在足够小的邻域中构造平行标架。与此命题结合，便得到流形内部的结论：平坦且无挠的切丛联络局部可以用联络系数全为零的坐标表示。曲率消失负责产生平行标架，挠率消失负责使这个标架来自坐标。\cref{g1:exm:flat-with-torsion}说明第二步确有独立条件。
+下一节的\cref{g1:thm:flat-parallel-frame}将证明，联络平坦当且仅当每点附近存在平行标架。结合\cref{g1:prop:parallel-coordinate-frame}便知，在流形内部，平坦且无挠的切丛联络在每点附近都有使联络系数全为零的坐标。反过来，在这样的坐标中，\eqref{g1:eq:curvature-matrix}和\eqref{g1:eq:torsion-frame-components}分别给出曲率和挠率都为零。
 
 \ProseParagraphBreak
 
-边界处须保留区别。闭余标架仍有局部原函数，它们也给出到 Euclid 空间的局部光滑嵌入，但像的边界未必是一个坐标超平面，不能因此断言它们构成标准半空间型边界坐标。例如，Euclid 平面中闭圆盘的通常联络平坦且无挠；若新坐标也使联络系数为零，则逆坐标映射的所有二阶导数都为零，因而它必须局部为仿射映射，而仿射变换不能把圆弧变成直线。因而上面的坐标实现命题特意陈述在内点，边界邻域的平行标架则不受这个限制。
+在边界点附近，闭余标架仍有局部原函数，见\cref{g1:cor:local-exactness}。把这些函数在边界图中光滑延拓到 Euclid 开集。由于延拓的微分在该点可逆，逆函数定理仍给出一个局部微分同胚。限制回半空间后，得到一个局部光滑嵌入，但它未必把边界映到坐标超平面上。要成为标准半空间坐标，还须满足这个边界条件，见\cref{g1:prop:boundary-local-inverse}。
+
+\ProseParagraphBreak
+
+例如，闭圆盘上的 Euclid 联络平坦且无挠，两个常值坐标向量场在边界也构成平行标架。假设某个边界点附近有一组半空间坐标 \(y^1,y^2\)，使所有联络系数为零。把逆坐标映射写成平面值函数 \(x=x(y)\)，则坐标向量场的直角坐标分量为 \(\partial_{y^j}x\)。由 Euclid 联络的定义，
+\[
+	0=\nabla_{\partial_{y^i}}\partial_{y^j}
+	\quad\Longrightarrow\quad
+	\partial_{y^i}\partial_{y^j}x=0
+	\qquad(1\le i,j\le2).
+\]
+缩小到一个半球邻域，\(x\) 在连通的内部导数恒定，故为仿射映射，由连续性在边界上也如此。于是半球的平直边界段被映成直线段，却又必须落在圆周上，矛盾。

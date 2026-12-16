@@ -15,25 +15,33 @@
 \section{不变积分与双不变度量}
 \label{g1:sec:1901}
 
-在一般连通 Lie 群中，一个元素可以写成有限个指数的乘积，却未必是单个指数。紧群上的长度提供了进一步的控制：若能找到从单位元到给定元素的最短曲线，并证明这条曲线来自单参数子群，就能把有限乘积改为一个指数。为此，我们需要一个与左右平移同时相容的度量。本节先把\chapref{g1:ch:17}的紧群积分用于伴随表示，再从指数微分公式出发建立所需的最短曲线论证。
+由\cref{g1:prop:exponentials-generate-identity-component}，连通 Lie 群中的每个元素都是有限个指数的乘积。它能否写成单个指数？\cref{g1:ex:non-surjective-exponential}说明连通性本身还不够。本节将证明，若群还紧，答案就是肯定的。我们先用不变积分构造一个同时被左右平移保持的度量，再证明从单位元出发的测地线都是单参数子群。这样，只要能找到从单位元到指定元素的最短测地线，就能把该元素写成一个指数。
 
 \subsection{紧 Lie 群体积的归一化}
 \label{g1:subsec:1901:01}
-设 \(G\) 为有限维实紧 Lie 群，\(\mathfrak g=\mathrm{T}_eG\)。由\cref{g1:thm:compact-group-integration}，\(G\) 上有唯一的归一化左不变正密度 \(\mu_G\)，它也在右平移和取逆下不变。归一化取整个群的总量 \(\mu_G(G)=1\)。即使 \(G\) 不连通，紧性也保证它只有有限个开连通分支，而左平移互换这些分支，所以每个分支的归一化体积相同。
+
+设 \(G\) 为有限维实紧 Lie 群，\(\mathfrak g=\mathrm{T}_eG\)。由\cref{g1:thm:compact-group-integration}，在 \(\mathfrak g\) 上取任一正密度，将它左平移到各点，得到左不变正密度 \(\nu\)。由于 \(G\) 紧，有 \(0<\int_G\nu<\infty\)。于是
+\[
+	\mu_G=\frac{\nu}{\int_G\nu}
+\]
+是 \(G\) 上唯一的归一化左不变正密度，它在右平移和取逆下也不变。即使 \(G\) 不连通，单位连通分支 \(G^0\) 仍是开子群。它的左陪集都是连通分支，构成 \(G\) 的不交开覆盖，由紧性知只有有限个。若共有 \(m\) 个分支，由左平移不变性，各分支的归一化体积都是 \(1/m\)。
 
 \begin{example}\label{g1:exm:normalized-volume-torus}
-	在 \(T^r=(S^1)^r\) 上，用角坐标 \(z_j=e^{\mathrm{i}t_j}\) 表示积分，则
+	在 \(T^r=(S^1)^r\) 上用角参数 \(z_j=e^{\mathrm{i}t_j}\)。对连续函数 \(f:T^r\to\mathbb R\)，有
 	\[
 		\int_{T^r}f\,\mathrm{d}\mu_{T^r}
 		=\frac1{(2\pi)^r}\int_{[0,2\pi]^r}
 		f(e^{\mathrm{i}t_1},\ldots,e^{\mathrm{i}t_r})\,\mathrm{d}t_1\cdots\mathrm{d}t_r.
 	\]
-	任一常系数正定内积给出的体积密度只是角坐标密度的正常数倍，故归一化后都得到这一积分。相反，加法群 \(\mathbb R^r\) 在 \(r>0\) 时的左不变正密度总量无限，不能作此归一化。归一化积分的存在与任意长度单位的选择是不同问题。
+	事实上，群平移在角参数中是加上常数，所以角坐标的标准密度左不变。上式中的参数立方体只在边界处重复表示环面上的点，边界对积分没有贡献。总量为 \((2\pi)^r\)，除以它就得到归一化积分。任一常系数正定内积给出的体积密度只是这个密度的正常数倍，故归一化后得到同一积分。
+
+	在加法群 \(\mathbb R^r\) 上，左不变正密度必为标准密度的正常数倍。若 \(r>0\)，可放下任意多个两两不交的单位立方体，每个立方体的体积都等于同一正数，故总量无限，无法作同样的归一化。
 \end{example}
 
 \subsection{左右不变性与平均}
 \label{g1:subsec:1901:02}
-对紧群的线性作用，\cref{g1:prop:averaged-invariant-inner-product}给出了平均内积。这里把作用取为共轭在单位元处的微分；由于使用整个紧群的右不变积分，平均后的内积也被单位分支以外的元素保持。
+
+\cref{g1:prop:averaged-invariant-inner-product}对紧群的任意有限维表示构造了不变内积。这里把它用于伴随表示。先允许用一个紧子群作平均，以便看清哪些元素保持所得内积。
 
 \begin{proposition}\label{g1:prop:compact-representation-inner-product}
 	设 \(G\) 为有限维实 Lie 群，\(K\subseteq G\) 为紧 Lie 子群，\(\mu_K\) 为其归一化不变密度。对 \(\mathfrak g=\mathrm{T}_eG\) 上任意正定内积 \(b\)，平均
@@ -44,39 +52,40 @@
 	是 \(\operatorname{Ad}(K)\) 不变的正定内积，称为相对于 \(K\) 的\term[bansui-bubian-neiji]{伴随不变内积}[Ad-invariant inner product]。
 \end{proposition}
 \begin{proof}
-	\(\operatorname{Ad}|_K\) 是紧 Lie 群 \(K\) 在实向量空间 \(\mathfrak g\) 上的光滑表示，故直接应用\cref{g1:prop:averaged-invariant-inner-product}。
+	由\cref{g1:prop:adjoint-representation}，\(\operatorname{Ad}|_K\) 是紧 Lie 群 \(K\) 在 \(\mathfrak g\) 上的光滑表示，故可用\cref{g1:prop:averaged-invariant-inner-product}。具体地，若 \(X\ne0\)，则 \(\operatorname{Ad}_kX\ne0\)，故 \(\langle X,X\rangle\) 是严格正函数的积分。对任意 \(a\in K\)，将两个输入换成 \(\operatorname{Ad}_aX,\operatorname{Ad}_aY\)，被积函数中的 \(k\) 就换成 \(ka\)。由\eqref{g1:eq:compact-group-integral-invariance}的右不变性，积分不变。
 \end{proof}
 
 \subsection{伴随不变内积和双不变度量}
 \label{g1:subsec:1901:03}
-左平移能把任意 \(\mathfrak g\) 上的内积延拓成左不变度量，但右平移会在单位元数据上引入共轭。伴随不变性恰好使这两种要求相容。
 
-\begin{proposition}\label{g1:prop:bi-invariant-metric}
-	设 \(G\) 为有限维实 Lie 群，\(\mathfrak g=\mathrm{T}_eG\)，\(\langle\ ,\ \rangle\) 为 \(\mathfrak g\) 上的正定内积。定义
+用左平移把单位元处的内积搬到各点，就得到左不变度量。右平移之后再把切向量移回单位元，会多出一个伴随变换。这正是要在单位元处取伴随不变内积的原因。
+
+\begin{theoremdefinition}\label{g1:prop:bi-invariant-metric}
+	设 \(G\) 为有限维实 Lie 群，\(\mathfrak g=\mathrm{T}_eG\)，\(\langle\ ,\ \rangle\) 为 \(\mathfrak g\) 上的正定内积。对 \(g\in G\)、\(v,w\in\mathrm T_gG\)，定义
 	\[
 		h_g(v,w)=\left\langle\mathrm{d}(L_{g^{-1}})_gv,
 		\mathrm{d}(L_{g^{-1}})_gw\right\rangle.
 	\]
-	则 \(h\) 是光滑左不变 Riemann 度量；它同时右不变，当且仅当该内积 \(\operatorname{Ad}(G)\) 不变。每个紧 Lie 群因而具有\term[shuangbubian-duliang]{双不变度量}[bi-invariant metric]。若 \(G\) 连通，则伴随不变性又等价于
+	则 \(h\) 是光滑左不变 Riemann 度量。若它还右不变，就称它为\term[shuangbubian-duliang]{双不变度量}[bi-invariant metric]。这个条件成立当且仅当单位元处的内积为 \(\operatorname{Ad}(G)\) 不变的。特别地，每个紧 Lie 群都有双不变度量。若 \(G\) 连通，则伴随不变性又等价于
 	\begin{equation}\label{g1:eq:ad-skew-inner-product}
 		\langle[Z,X],Y\rangle+\langle X,[Z,Y]\rangle=0
 		\qquad(X,Y,Z\in\mathfrak g).
 	\end{equation}
-\end{proposition}
+\end{theoremdefinition}
 \begin{proof}
-	平移微分光滑且可逆，故上式光滑、正定。\(L_{(ag)^{-1}}\circ L_a=L_{g^{-1}}\) 说明左不变性。另一方面，在 \(g\) 处求微分有
+	平移的微分光滑且可逆，故 \(h\) 光滑、正定。由 \(L_{(ag)^{-1}}\circ L_a=L_{g^{-1}}\) 得 \(L_a^*h=h\)。再看右平移。把任意 \(b\in G\) 代入，有 \((ga)^{-1}ba=a^{-1}(g^{-1}b)a\)，即 \(L_{(ga)^{-1}}\circ R_a=C_{a^{-1}}\circ L_{g^{-1}}\)。在 \(b=g\) 处求微分，得到
 	\[
 		\mathrm{d}(L_{(ga)^{-1}})_{ga}\circ\mathrm{d}(R_a)_g
 		=\operatorname{Ad}_{a^{-1}}\circ\mathrm{d}(L_{g^{-1}})_g.
 	\]
-	因此右平移保持 \(h\) 恰好等价于所有 \(\operatorname{Ad}_{a^{-1}}\) 保持单位元内积；由于取逆遍历 \(G\)，这就是所述条件。紧群情形在\cref{g1:prop:compact-representation-inner-product}中取 \(K=G\)。
+	因为 \(\mathrm d(L_{g^{-1}})_g\) 是到 \(\mathfrak g\) 的线性同构，\(R_a^*h=h\) 当且仅当 \(\operatorname{Ad}_{a^{-1}}\) 保持单位元内积。当 \(a\) 遍历 \(G\) 时，\(a^{-1}\) 也遍历 \(G\)，故得到所述等价性。紧群情形在\cref{g1:prop:compact-representation-inner-product}中取 \(K=G\) 即可。
 
-	若内积伴随不变，对 \(a=\exp_G(tZ)\) 在 \(t=0\) 求导，并用\cref{g1:prop:adjoint-differential-bracket}中已证的 \(\operatorname{ad}_ZX=[Z,X]\)，得到\eqref{g1:eq:ad-skew-inner-product}。反之，该式说明每个 \(\operatorname{ad}_Z\) 是斜伴随算子，于是
+	若内积伴随不变，则 \(\langle\operatorname{Ad}_{\exp_G(tZ)}X,\operatorname{Ad}_{\exp_G(tZ)}Y\rangle\) 与 \(t\) 无关。在 \(t=0\) 处求导，并用\cref{g1:prop:adjoint-differential-bracket}，就得到\eqref{g1:eq:ad-skew-inner-product}。这一方向不需要 \(G\) 连通。反过来，若\eqref{g1:eq:ad-skew-inner-product}成立，则 \(\operatorname{ad}_Z\) 是斜伴随算子。将 \(X,Y\) 分别换为 \(e^{t\operatorname{ad}_Z}X,e^{t\operatorname{ad}_Z}Y\)，得到
 	\[
 		\frac{\mathrm{d}}{\mathrm{d}t}
 		\langle e^{t\operatorname{ad}_Z}X,e^{t\operatorname{ad}_Z}Y\rangle=0.
 	\]
-	\cref{g1:prop:exponential-naturality}给出 \(\operatorname{Ad}_{\exp_G(tZ)}=e^{t\operatorname{ad}_Z}\)，所以每个指数的伴随作用保持内积。\cref{g1:prop:exponentials-generate-identity-component}说明连通 \(G\) 的每个元素是有限个指数的乘积；正交变换的乘积仍正交，故得到整个 \(G\) 的伴随不变性。
+	由\cref{g1:prop:exponential-naturality}，\(\operatorname{Ad}_{\exp_G(tZ)}=e^{t\operatorname{ad}_Z}\)，故每个指数的伴随作用都保持内积。正交变换的乘积仍正交，因此由\cref{g1:prop:exponentials-generate-identity-component}，这一不变性对整个单位连通分支成立。若 \(G\) 连通，便得到 \(\operatorname{Ad}(G)\) 不变性。
 \end{proof}
 
 \begin{example}\label{g1:exm:unitary-trace-metric}
@@ -84,30 +93,40 @@
 	\[
 		\langle X,Y\rangle=-\operatorname{Re}\operatorname{tr}(XY).
 	\]
-	它对称，且 \(\langle X,X\rangle=\operatorname{tr}(X^*X)>0\) 对 \(X\ne0\) 成立。由迹的循环性质，酉共轭保持它，故它给出 \(\operatorname{U}(n)\) 的双不变度量，也可限制到其 Lie 子群。并非每个左不变度量都双不变。例如在满足 \([H,E]=E\) 的二维仿射 Lie 代数上，\eqref{g1:eq:ad-skew-inner-product}若成立，就有 \(2\langle E,E\rangle=0\)，与正定性矛盾。
+	由迹的循环性质，这个实双线性型对称，且在酉共轭下不变。又因 \(X^*=-X\)，有 \(\langle X,X\rangle=\operatorname{tr}(X^*X)=\sum_{i,j}|X_{ij}|^2\)，故内积正定。于是它给出 \(\operatorname{U}(n)\) 的双不变度量。将度量拉回到任一 Lie 子群，左右平移仍保持它。
+
+	有些 Lie 群则根本没有双不变度量。例如，实直线上的保向仿射变换 \(x\mapsto ax+b\)（\(a>0\)）组成矩阵群
+	\[
+		G=\left\{\begin{pmatrix}a&b\\0&1\end{pmatrix}:a>0,\ b\in\mathbb R\right\}.
+	\]
+	参数 \((a,b)\) 给出光滑坐标。分别沿两个参数方向在单位元求导，得到 Lie 代数的一组基
+	\[
+		H=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+		E=\begin{pmatrix}0&1\\0&0\end{pmatrix}.
+	\]
+	包含映射是 Lie 群同态，故由\cref{g1:prop:lie-homomorphism-differential}，\([H,E]=HE-EH=E\)。若有双不变度量，在\eqref{g1:eq:ad-skew-inner-product}中取 \(Z=H\)、\(X=Y=E\)，就得到 \(2\langle E,E\rangle=0\)，与正定性矛盾。
 \end{example}
 
-双不变性使 Levi--Civita 联络在左不变标架中的系数可以直接用 Lie 括号表示。利用这些系数，测地线方程可化为单位元切空间中的常速度方程。
+双不变性使 Levi-Civita 联络在左不变标架中的系数可以直接用 Lie 括号表示。下面用这些系数说明，测地线的速度用左平移送回单位元后保持不变。
 
 \begin{proposition}\label{g1:prop:bi-invariant-geodesics}
-	记 \(\mathfrak g=\mathrm T_eG\) 为 Lie 代数，\(X^L_g=\mathrm d(L_g)_eX\) 为 \(X\in\mathfrak g\) 的左不变延拓，\(\exp_G\) 为 Lie 群的指数映射。
-	设 \(G\) 为有限维实 Lie 群，配备双不变 Riemann 度量 \(h\)。其 Levi--Civita 联络 \(\nabla\) 在左不变向量场上满足
+	设 \(G\) 为有限维实 Lie 群，配备双不变 Riemann 度量 \(h\)。记 \(\mathfrak g=\mathrm T_eG\)，\(X^L_g=\mathrm d(L_g)_eX\) 为 \(X\in\mathfrak g\) 的左不变延拓，\(\exp_G\) 为 Lie 群的指数映射。度量 \(h\) 的 Levi-Civita 联络 \(\nabla\) 在左不变向量场上满足
 	\begin{equation}\label{g1:eq:bi-invariant-connection}
 		\nabla_{X^L}Y^L=\tfrac12[X,Y]^L.
 	\end{equation}
-	其测地线，即满足 \(\nabla_{\dot\gamma}\dot\gamma=0\) 的曲线，恰为
+	\(G\) 上的测地线，即满足 \(\nabla_{\dot\gamma}\dot\gamma=0\) 的曲线，恰为
 	\[
 		\gamma(t)=g\exp_G(tX),\qquad g\in G,\ X\in\mathfrak g,
 	\]
-	或这些曲线的区间限制，参数起点可任意平移。
+	也可平移参数的原点或只取其中一段。
 \end{proposition}
 \begin{proof}
-	由\cref{g1:thm:levi-civita}，\(h\) 决定唯一的无挠度量联络。对左不变场 \(X^L,Y^L,Z^L\)，两两内积均为常数，Koszul 公式\eqref{g1:eq:koszul-formula}只剩括号项：
+	由\cref{g1:thm:levi-civita}，\(h\) 决定唯一的无挠度量联络。记单位元处的内积为 \(\langle\ ,\ \rangle\)。左不变场 \(X^L,Y^L,Z^L\) 的两两内积是常数，故 Koszul 公式\eqref{g1:eq:koszul-formula}只剩括号项，
 	\[
 		2h(\nabla_{X^L}Y^L,Z^L)
 		=\langle[X,Y],Z\rangle-\langle[Y,Z],X\rangle+\langle[Z,X],Y\rangle.
 	\]
-	由双不变性，单位元处的内积伴随不变；微分得到\eqref{g1:eq:ad-skew-inner-product}。于是 \(\langle[X,Y],Z\rangle\) 对三个变量交替，循环置换保持其值。右侧三项合为 \(\langle[X,Y],Z\rangle\)，而 \(Z^L\) 在每一点可取任意切向量，故得到\eqref{g1:eq:bi-invariant-connection}。
+	由双不变性，单位元处的内积伴随不变，故\eqref{g1:eq:ad-skew-inner-product}成立。因此 \(\langle[X,Y],Z\rangle=-\langle[X,Z],Y\rangle\)，而交换 \(X,Y\) 也使符号改变。这个三线性型交替，循环置换保持其值。故等式右端三项合为 \(\langle[X,Y],Z\rangle\)。由于 \(Z^L\) 在每点可取任意切向量，得到\eqref{g1:eq:bi-invariant-connection}。
 
 	取整体左不变标架 \((E_i)\)，沿曲线写 \(\dot\gamma=\sum_i u_iE_i\)，并记左平移回单位元的速度为 \(u(t)=\sum_i u_i(t)E_i(e)\)。\cref{g1:def:along-curve-covariant-derivative}的沿曲线公式及\eqref{g1:eq:bi-invariant-connection}给出
 	\[
@@ -115,120 +134,140 @@
 		=\sum_i u_i'E_i+\tfrac12\sum_{i,j}u_iu_j[E_i,E_j]
 		=\sum_i u_i'E_i.
 	\]
-	最后一项因系数对称、括号反对称而抵消。所以测地线条件恰为 \(u'=0\)。设常值为 \(X\)，则曲线满足左不变场 \(X^L\) 的方程，\cref{g1:thm:lie-exponential}的存在唯一性给出 \(g\exp_G(tX)\)，并保证它对所有实参数有定义。
+	双重求和中 \(u_iu_j\) 对称而 \([E_i,E_j]\) 反对称，故该项为零。因此测地线条件等价于 \(u'=0\)。设 \(u(t)=X\)，则曲线满足左不变场 \(X^L\) 的方程。由\cref{g1:thm:lie-exponential}，初值为 \(\gamma(0)=g\) 的最大解为 \(g\exp_G(tX)\)，定义在整个实轴上。反过来，这条曲线的速度在左不变标架下的分量恒定，故它是测地线。
 \end{proof}
 
 \subsection{紧连通 Lie 群的指数映射满射性}
 \label{g1:subsec:1901:04}
-测地线方程给出了每个初速度对应的曲线，却还没有说明它能否到达指定终点，也没有说明它是否最短。我们先证明短指数弧最短，再用紧性选择一条没有角点的最短折线。以下 \(G\) 配备双不变度量，\(|X|=\sqrt{\langle X,X\rangle}\) 表示单位元处的范数，\(|\dot c(t)|=\sqrt{h_{c(t)}(\dot c(t),\dot c(t))}\) 表示曲线的速度。分段 \(C^1\) 曲线 \(c:[a,b]\to G\) 的长度定义为
+
+测地线方程给出了每个初速度对应的曲线，却还没有说明它能否到达指定终点，也没有说明它是否最短。我们先证明短指数弧最短，再用紧性找到最短的分片测地线，并证明各段在接点处的速度相同。以下 \(G\) 配备双不变度量，\(|X|=\sqrt{\langle X,X\rangle}\) 表示单位元处的范数，\(|\dot c(t)|=\sqrt{h_{c(t)}(\dot c(t),\dot c(t))}\) 表示曲线的速率。分片 \(C^1\) 曲线 \(c:[a,b]\to G\) 的长度定义为
 \[
 	L(c)=\int_a^b|\dot c(t)|\,\mathrm{d}t,
 \]
-积分在各光滑段计算后相加。
+其中积分在各 \(C^1\) 段上计算后相加。
 
 \begin{lemma}\label{g1:lem:compact-group-radial-estimate}
-	设 \(G\) 为有限维实 Lie 群，具有双不变度量。在 \(\mathfrak g\) 中可取 \(r>0\)，使 \(\exp_G\) 在包含闭球 \(\overline B(0,2r)\) 的邻域上为到其像的微分同胚。记其局部逆为 \(\log\)。若 \(|X|<r\)，则从 \(e\) 到 \(\exp_GX\) 的任意分段 \(C^1\) 曲线长度至少为 \(|X|\)，而 \(t\mapsto\exp_G(tX)\)、\(0\le t\le1\)，的长度等于 \(|X|\)。从 \(e\) 到 \(G\setminus\exp_GB(0,r)\) 的任意此类曲线长度至少为 \(r\)。
+	设 \(G\) 为有限维实 Lie 群，具有双不变度量。在带有单位元内积的 \(\mathfrak g=\mathrm T_eG\) 中可取 \(r>0\)，使 \(\exp_G\) 在包含闭球 \(\overline B(0,2r)\) 的邻域上为到其像的微分同胚。记其局部逆为 \(\log\)。若 \(|X|<r\)，则从 \(e\) 到 \(\exp_GX\) 的任意分片 \(C^1\) 曲线长度至少为 \(|X|\)，而曲线 \(t\mapsto\exp_G(tX)\) 在 \([0,1]\) 上的长度等于 \(|X|\)。从 \(e\) 到 \(G\setminus\exp_GB(0,r)\) 的任意此类曲线长度至少为 \(r\)。
 \end{lemma}
 \begin{proof}
-	\cref{g1:prop:exponential-local-diffeomorphism}保证指数在零点附近可逆；取足够小的 \(r\) 即满足球的要求。\cref{g1:prop:lie-exponential-differential}说明，\((\mathrm{d}\exp_G)_ZY\) 左平移回单位元后等于
+	由\cref{g1:prop:exponential-local-diffeomorphism}，指数映射在零点的某个邻域上为到其像的微分同胚。取 \(r>0\) 使 \(\overline B(0,2r)\) 包含在这个邻域中。由\cref{g1:prop:lie-exponential-differential}，\((\mathrm{d}\exp_G)_ZY\) 左平移回单位元后等于
 	\[
 		J_ZY=\int_0^1e^{-s\operatorname{ad}_Z}Y\,\mathrm{d}s.
 	\]
-	伴随不变性使被积算子正交，而 \(e^{s\operatorname{ad}_Z}Z=Z\)，所以
+	由\cref{g1:prop:exponential-naturality}，\(e^{-s\operatorname{ad}_Z}=\operatorname{Ad}_{\exp_G(-sZ)}\)，故被积算子正交。又因 \([Z,Z]=0\)，它固定 \(Z\)。所以 \(\langle e^{-s\operatorname{ad}_Z}Y,Z\rangle=\langle Y,Z\rangle\)，积分便得
 	\begin{equation}\label{g1:eq:compact-group-radial-pairing}
 		J_ZZ=Z,\qquad \langle J_ZY,Z\rangle=\langle Y,Z\rangle.
 	\end{equation}
-	这就是说，指数的微分保持径向速度，并把垂直于径向的向量仍送到垂直方向；它不声称所有方向的长度都保持。
+	这说明指数映射的微分保持径向速度，并把垂直于径向的向量仍送到垂直方向。下文只需这两条性质。
 
-	若曲线留在该指数坐标域中，写成 \(c(t)=\exp_GZ(t)\)，则速度范数为 \(|J_{Z(t)}Z'(t)|\)。为了允许曲线经过 \(e\)，对 \(\varepsilon>0\) 考虑光滑径向函数 \(r_\varepsilon(t)=\sqrt{|Z(t)|^2+\varepsilon^2}\)。由\eqref{g1:eq:compact-group-radial-pairing}与 Cauchy--Schwarz 不等式，
+	若曲线留在该指数坐标域中，写成 \(c(t)=\exp_GZ(t)\)，则速度范数为 \(|J_{Z(t)}Z'(t)|\)。为了允许曲线经过 \(e\)，用光滑函数 \(Z\mapsto\sqrt{|Z|^2+\varepsilon^2}\)（\(\varepsilon>0\)）代替 \(|Z|\)，于是 \(r_\varepsilon(t)=\sqrt{|Z(t)|^2+\varepsilon^2}\) 在曲线的每个 \(C^1\) 段上都可求导。由\eqref{g1:eq:compact-group-radial-pairing}与 Cauchy--Schwarz 不等式，
 	\[
 		|r_\varepsilon'(t)|
 		=\frac{|\langle Z(t),J_{Z(t)}Z'(t)\rangle|}
 		{\sqrt{|Z(t)|^2+\varepsilon^2}}
 		\le |\dot c(t)|.
 	\]
-	在各光滑段积分、相加后令 \(\varepsilon\to0\)，得到
+	在各 \(C^1\) 段积分，相加后得到 \(|r_\varepsilon(b)-r_\varepsilon(a)|\leq L(c)\)。再令 \(\varepsilon\to0\)，得到
 	\[
 		\bigl||Z(b)|-|Z(a)|\bigr|\le L(c|_{[a,b]}).
 	\]
 	因此，从 \(e\) 出发而留在指数球内的曲线，其长度至少是终点的径向距离。
 
-	还要排除先离开坐标域再绕回来的竞争曲线。若曲线从 \(e\) 首次离开 \(\exp_GB(0,r)\)，其首次到达的边界点形如 \(\exp_GZ\)、\(|Z|=r\)：这是因为闭球在较大的指数坐标域内，指数把闭球的边界准确映到该邻域的边界。前段曲线留在闭指数球内，上述估计给出其长度至少为 \(r\)。故当终点为 \(\exp_GX\)、\(|X|<r\) 时，任何离开指数球的竞争曲线都比 \(|X|\) 长；未离开的曲线则受径向估计控制。径向曲线的左平凡化速度恒为 \(X\)，长度正好 \(|X|\)，于是达到下界。
+	若 \(c:[a,b]\to G\) 从 \(e\) 出发且不全在 \(U=\exp_G B(0,r)\) 内，则 \(c^{-1}(G\setminus U)\) 是非空闭集，有最小时刻 \(\tau>a\)。由连续性，\(c(\tau)\in\partial U\)。闭球 \(\overline B(0,r)\) 的像紧，因而在 \(G\) 中闭，它包含 \(\overline U\) 且仍在较大的指数坐标域内。在该坐标域中，\(U\) 对应于半径为 \(r\) 的开球，故 \(|\log c(\tau)|=r\)。把上述估计用于 \(c|_{[a,\tau]}\)，得到 \(L(c)\geq r\)。
+
+	因此当终点为 \(\exp_GX\)、\(|X|<r\) 时，任何离开 \(U\) 的曲线长度都严格大于 \(|X|\)，其余曲线的长度由径向估计也至少为 \(|X|\)。由\cref{g1:thm:lie-exponential}，径向曲线 \(t\mapsto\exp_G(tX)\) 的速度左平移回单位元后恒为 \(X\)，所以它在 \([0,1]\) 上的长度正好为 \(|X|\)。
 \end{proof}
 
-这个局部估计也让我们能够严格使用全群的距离。设 \(G\) 连通，定义
+现在假设 \(G\) 连通。对 \(p,q\in G\)，定义
 \[
 	d(p,q)=\inf_c L(c),
 \]
-其中 \(c:[a,b]\to G\) 遍历从 \(p\) 到 \(q\) 的分段 \(C^1\) 曲线。任意两点可由此类曲线连接：从一点可达的点集是开集，其补集也开，因为坐标小球内的直线像给出光滑连接；连通性排除了两个非空开集的分离。因此下确界有限。反向参数化与拼接分别给出对称性及三角不等式，左右平移保持长度，因而也保持 \(d\)。径向估计进一步给出
+其中 \(c:[a,b]\to G\) 遍历从 \(p\) 到 \(q\) 的分片 \(C^1\) 曲线。坐标小球内的任意两点可用坐标中的直线段连接。因此从 \(p\) 可达的点集及其补集都是开集。由连通性，每个 \(q\) 都可达，故 \(d(p,q)\) 有限。反向参数化给出对称性。将两条首尾相接的曲线拼起来，长度相加，分别对两条曲线的长度取下确界，就得到三角不等式。左右平移保持长度，因而也保持 \(d\)。
+
+\ProseParagraphBreak
+
+记 \(B_d(e,r)=\{y\in G:d(e,y)<r\}\)。取\cref{g1:lem:compact-group-radial-estimate}中的 \(r\)，则
 \begin{equation}\label{g1:eq:compact-group-local-distance}
 	d(e,\exp_GX)=|X|\quad(|X|<r),\qquad
 	B_d(e,r)=\exp_GB(0,r).
 \end{equation}
-其中第二式的反向包含用到了离开指数球至少花费长度 \(r\)。在更小半径重复同一估计，说明 \(d\) 正定且其开球给出原流形拓扑；左平移将结论搬到每一点。所以 \(d\) 确实是与原拓扑相容的距离。三角不等式还给出
+第一式由短指数弧达到长度下界而得，它还说明 \(\exp_GB(0,r)\subseteq B_d(e,r)\)。若 \(y\notin\exp_GB(0,r)\)，则所有从 \(e\) 到 \(y\) 的曲线长度都至少为 \(r\)，故 \(d(e,y)\ge r\)。这就给出了另一方向的包含。
+
+\ProseParagraphBreak
+
+上述等式对所有较小半径同样成立。若 \(p\ne q\)，可取 \(0<r'\le r\) 使 \(p^{-1}q\notin\exp_G B(0,r')\)，于是 \(d(p,q)=d(e,p^{-1}q)\ge r'>0\)。因此 \(d\) 是距离。又因这些小球在指数坐标中就是普通开球，它们构成 \(e\) 在原流形拓扑下的邻域基。左平移给出其余各点的邻域基，故 \(d\) 诱导原流形拓扑。三角不等式还给出
 \[
 	|d(p,q)-d(p',q')|\le d(p,p')+d(q,q'),
 \]
 故 \(d\) 在 \(G\times G\) 上连续。
 
 \begin{theorem}\label{g1:thm:compact-exp-surjective}
-	设 \(G\) 为有限维实紧连通 Lie 群，并配备任一双不变 Riemann 度量。对任意 \(p,q\in G\)，存在 \(X\in\mathfrak g\)，使
+	设 \(G\) 为有限维实紧连通 Lie 群，配备任一双不变 Riemann 度量，\(d\) 为相应的长度距离。对任意 \(p,q\in G\)，存在 \(X\in\mathfrak g=\mathrm T_eG\)，使
 	\[
 		\gamma(t)=p\exp_G(tX),\qquad 0\le t\le1,
 	\]
 	连接 \(p,q\)，并且 \(L(\gamma)=|X|=d(p,q)\)。特别地，\(\exp_G:\mathfrak g\to G\) 满射。
 \end{theorem}
 \begin{proof}
-	若 \(G\) 为单点，结论取 \(X=0\) 即得。以下设维数正。证明的难点是：一般的极小化曲线列可能没有足够好的导数收敛。我们只选择有限个中间点，把极小化化成紧空间上的连续函数问题，再利用局部指数弧消去所有角点。
+	若 \(p=q\)，取 \(X=0\) 即可。以下设 \(p\ne q\)。为了避免直接对一列长度趋于下确界的曲线取极限，我们只选择有限个中间点，在紧空间上极小化相邻点间的平方距离之和。然后用短指数弧连接这些点，再逐个移动中间点，证明相邻两弧在接点处的速度必须一致。
 
-	因为 \(d\) 连续而 \(G\times G\) 紧，其最大值 \(D\) 有限。取上一个引理中的 \(r>0\)，再取整数 \(N\ge2\) 满足 \(D/\sqrt N<r\)。固定 \(x_0=p\)、\(x_N=q\)，在紧空间 \(G^{N-1}\) 上定义
+	因为 \(d\) 连续而 \(G\times G\) 紧，其最大值 \(D\) 有限。取\cref{g1:lem:compact-group-radial-estimate}中的 \(r>0\)，再取整数 \(N\ge2\) 满足 \(D/\sqrt N<r\)。固定 \(x_0=p\)、\(x_N=q\)，在紧空间 \(G^{N-1}\) 上定义
 	\[
 		E_N(x_1,\ldots,x_{N-1})
 		=N\sum_{i=0}^{N-1}d(x_i,x_{i+1})^2.
 	\]
-	它连续，故有最小值 \(m\)。系数 \(N\) 对应把每一段安排在长度为 \(1/N\) 的参数区间上；最小化平方距离和，会同时惩罚过长的单段。
+	它连续，故有最小值 \(m\)。系数 \(N\) 使我们能直接把 \(E_N\) 与曲线长度的平方比较。
 
-	我们先证 \(m\le d(p,q)^2\)。任取长度 \(L>0\) 的连接曲线，沿其累计弧长选取 \(N+1\) 个点，使相邻两点之间的弧长均为 \(L/N\)。累计弧长是从 \(0\) 到 \(L\) 的连续非减函数，因此即使原曲线有静止段，这些点也能按参数顺序选出。相邻两点的距离至多为 \(L/N\)，于是这个点组满足 \(E_N\le L^2\)。取长度趋于 \(d(p,q)\) 的曲线列，便有 \(m\le d(p,q)^2\)；若 \(p=q\)，也可直接取所有点等于 \(p\)。
+	我们先证 \(m\le d(p,q)^2\)。任取一条由 \(p\) 到 \(q\) 的分片 \(C^1\) 曲线，记其长度为 \(L\)。沿曲线选取 \(N+1\) 个点，把它分成弧长都为 \(L/N\) 的 \(N\) 段。累计弧长是从 \(0\) 到 \(L\) 的连续非减函数，因此即使曲线有静止段，这些点也能按参数顺序选出。相邻两点的距离至多为 \(L/N\)，于是这个点组满足 \(m\le E_N\le N^2(L/N)^2=L^2\)。对 \(L\) 取下确界即得所需不等式。
 
 	选定一个极小点组 \((x_i)\)。每段距离都满足
 	\[
 		d(x_i,x_{i+1})\le\sqrt{m/N}\le D/\sqrt N<r.
 	\]
-	所以\eqref{g1:eq:compact-group-local-distance}允许定义唯一的短向量
+	由左不变性及\eqref{g1:eq:compact-group-local-distance}，\(x_i^{-1}x_{i+1}\) 属于 \(\exp_GB(0,r)\)，故可在 \(B(0,r)\) 中唯一确定
 	\[
 		X_i=\log(x_i^{-1}x_{i+1}),\qquad
 		|X_i|=d(x_i,x_{i+1}).
 	\]
-	把短指数弧 \(x_i\exp_G(sX_i)\)、\(0\le s\le1\)，依次拼接，其长度为 \(\sum_i|X_i|\)。Cauchy--Schwarz 不等式及距离的定义给出
+	依次拼接短指数弧 \(s\mapsto x_i\exp_G(sX_i)\)（\(0\le s\le1\)），所得曲线的长度为 \(\sum_i|X_i|\)。由距离的定义和 Cauchy--Schwarz 不等式，
 	\[
 		d(p,q)\le\sum_i|X_i|
 		\le\sqrt{N\sum_i|X_i|^2}=\sqrt m\le d(p,q).
 	\]
-	因此所有不等式都取等，折线已达到全局最短长度。但若只停在这一步，仍未说明折线在接点处光滑。
+	因此所有不等式都取等，拼成的曲线已达到全局最短长度。还需证明它在接点处光滑。
 
-	为消去角点，先计算局部平方距离的一阶变化。在 \(\exp_GB(0,r)\) 上令 \(F(y)=\tfrac12|\log y|^2\)。若 \(y(t)=\exp_GZ(t)\)，其左平凡化速度为 \(v=\mathrm{d}(L_{y^{-1}})_y\dot y=J_ZZ'\)，由\eqref{g1:eq:compact-group-radial-pairing}有
+	先计算平方距离的局部变化。由\eqref{g1:eq:compact-group-local-distance}，在 \(\exp_GB(0,r)\) 上，\(F(y)=\tfrac12d(e,y)^2=\tfrac12|\log y|^2\) 光滑，在 \(y=e\) 处也是如此。若 \(y(t)=\exp_GZ(t)\) 是此开集内的光滑曲线，将速度左平移回单位元，得到 \(v=\mathrm{d}(L_{y^{-1}})_y\dot y=J_ZZ'\)。由\eqref{g1:eq:compact-group-radial-pairing}，
 	\begin{equation}\label{g1:eq:compact-group-distance-variation}
 		\frac{\mathrm{d}}{\mathrm{d}t}F(y(t))
 		=\langle Z,Z'\rangle=\langle Z,v\rangle.
 	\end{equation}
-	固定 \(1\le i\le N-1\)，把中间点改成 \(x_i(t)=x_i\exp_G(tV)\)，其中 \(V\in\mathfrak g\) 任意。其余点不动。由于相邻距离严格小于 \(r\)，小 \(t\) 时相关平方距离仍有光滑的上述表达。对前一段，左平移后为
+	固定 \(1\le i\le N-1\)，把中间点改成 \(x_i(t)=x_i\exp_G(tV)\)，其中 \(V\in\mathfrak g\) 任意，其余点保持不动。由于相邻距离严格小于 \(r\)，由连续性，充分小的 \(|t|\) 仍使这两段的距离小于 \(r\)。对前一段，由左不变性，\(\tfrac12d(x_{i-1},x_i(t))^2=F(y(t))\)，其中
 	\[
-		x_{i-1}^{-1}x_i(t)=\exp_G(X_{i-1})\exp_G(tV),
+		y(t)=x_{i-1}^{-1}x_i(t)=\exp_G(X_{i-1})\exp_G(tV).
 	\]
-	在 \(t=0\) 的左平凡化速度为 \(V\)，所以半平方距离的导数为 \(\langle X_{i-1},V\rangle\)。对后一段先用距离的对称性，再左平移成
+	这条曲线在 \(t=0\) 处的速度左平移回单位元后为 \(V\)，所以由\eqref{g1:eq:compact-group-distance-variation}，前一段的半平方距离在 \(t=0\) 处的导数为 \(\langle X_{i-1},V\rangle\)。对后一段先用对称性，把 \(x_{i+1}\) 作为起点，再左平移，得到
 	\[
 		x_{i+1}^{-1}x_i(t)=\exp_G(-X_i)\exp_G(tV).
 	\]
-	其半平方距离导数为 \(-\langle X_i,V\rangle\)。极小点的一阶导数为零，因此
+	由于 \(-X_i\in B(0,r)\)，上式在 \(t=0\) 处的对数就是 \(-X_i\)，而速度左平移回单位元后仍为 \(V\)。故后一段的半平方距离导数为 \(-\langle X_i,V\rangle\)。沿这个变动，\(E_N\) 在 \(t=0\) 取极小值，因此
 	\[
 		0=\left.\frac{\mathrm{d}}{\mathrm{d}t}\right|_{t=0}E_N
 		=2N\langle X_{i-1}-X_i,V\rangle
 		\qquad(V\in\mathfrak g).
 	\]
-	内积非退化，故 \(X_{i-1}=X_i\)。所有短向量于是等于同一个 \(Y\)，从而 \(x_i=p\exp_G(iY)\)。此前的折线以每段相同的时间 \(1/N\) 参数化，恰好成为一条光滑曲线 \(p\exp_G(tNY)\)。令 \(X=NY\)，由\cref{g1:prop:bi-invariant-geodesics}它是测地线，而已经证明的长度等式给出 \(|X|=d(p,q)\)。最后取 \(p=e\)、\(q\) 任意，便有 \(q=\exp_GX\)。
+	内积非退化，故 \(X_{i-1}=X_i\)。所有短向量于是等于同一个 \(Y\)，从而 \(x_i=p\exp_G(iY)\)。把每段安排在长度为 \(1/N\) 的参数区间上。由单参数子群的乘法律，
+	\[
+		x_i\exp_G((Nt-i)Y)=p\exp_G(tNY)
+		\qquad \left(\frac{i}{N}\le t\le\frac{i+1}{N}\right).
+	\]
+	因此整条曲线就是 \(t\mapsto p\exp_G(tX)\)，其中 \(X=NY\)。由\cref{g1:prop:bi-invariant-geodesics}，这是光滑的测地线，其长度为 \(|X|=N|Y|=d(p,q)\)。最后取 \(p=e\)、\(q\) 任意，便有 \(q=\exp_GX\)。
 \end{proof}
 
 \begin{remark}\label{g1:rem:compact-exponential-boundaries}
-	紧性在证明中提供有限直径和有限点组极小值，双不变性则提供径向配对及相接速度的统一表达。结论不包括指数单射，也不说每条测地线段都最短：在标准圆周群上，\(t\mapsto e^{\mathrm{i}t\theta}\)、\(0\le t\le1\)，若 \(|\theta|>\pi\)，便可换一条更短的圆弧。若紧群不连通，指数的像只能落在 \(G^0\)，因为 \(t\mapsto\exp_G(tX)\) 把每个指数连到 \(e\)；\cref{g1:thm:compact-exp-surjective}应用于紧连通的 \(G^0\)，说明指数的像恰为 \(G^0\)。
+	紧性保证直径有限，且 \(E_N\) 能取到最小值。双不变性则给出径向配对公式，使我们能在单位元的切空间中比较接点两侧的速度。
+
+	指数映射仍可能不单射，测地线段也未必都最短。在标准圆周群上，\(t\mapsto e^{\mathrm{i}t\theta}\)（\(0\le t\le1\)）的长度为 \(|\theta|\)。若 \(|\theta|>\pi\)，取与 \(\theta\) 模 \(2\pi\) 同余的 \(\theta'\in[-\pi,\pi]\) 就得到端点相同的更短圆弧。
+
+	若紧群 \(G\) 不连通，路径 \(t\mapsto\exp_G(tX)\) 说明指数的像包含于 \(G^0\)。由于 \(G^0\) 是闭的连通分支，故它紧。它又是开子群，因而具有与 \(G\) 相同的 Lie 代数和指数映射。对 \(G^0\) 应用\cref{g1:thm:compact-exp-surjective}，可知 \(\exp_G\) 的像恰为 \(G^0\)。
 \end{remark}
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

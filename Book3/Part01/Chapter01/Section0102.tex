@@ -6,31 +6,31 @@
 % 纲要内容开始
 % 
 % * 度量相容与无挠性
-% * Koszul 公式的推导
+% * Koszul 公式
 % * Levi-Civita 联络的构造
-% * 联络的存在唯一性与 Christoffel 符号
+% * Levi-Civita 联络的唯一性与坐标公式
 % 
 % 纲要内容结束
 
 \section{Levi-Civita 定理}
 \label{g3:sec:0102}
 
-度量使同一切空间中的向量可以比较长度和夹角。要对向量场求导，还须比较不同点的切空间。坐标分量的普通导数会随坐标改变，因为坐标基向量本身也在变化；联络给导数补上这部分变化。现在的问题是：给定度量以后，能否选出一种与长度相容、又保留普通微分交换规则的联络？
+度量给出了每个切空间中的内积。要沿曲线对向量场求导，还需比较不同点的切向量。若坐标基随点变化，即使向量场的坐标分量恒定，它也可能在转动。联络把基的变化计入导数。仅要求这种导数满足内积的乘积法则，能否唯一地确定它？
 
 \subsection{度量相容与无挠性}
 \label{g3:subsec:0102:01}
 
-先恢复第一卷第15.1节的联络定义。在光滑流形 \(M\) 上，一个切丛联络是实双线性运算 \((X,Y)\mapsto\nabla_XY\)，并满足
+先回顾第一卷第15章的定义 15.1.1。记 \(\mathfrak X(M)\) 为 \(M\) 上的光滑向量场空间。一个\term[qieconglianluo]{切丛联络}[connection on the tangent bundle]是实双线性运算 \(\mathfrak X(M)\times\mathfrak X(M)\to\mathfrak X(M)\)，记作 \((X,Y)\mapsto\nabla_XY\)，满足
 \begin{equation}\label{g3:eq:connection-rules}
 	\nabla_{fX}Y=f\nabla_XY,\qquad
 	\nabla_X(fY)=X(f)Y+f\nabla_XY,
 	\qquad f\in C^\infty(M).
 \end{equation}
-第一个输入是求导方向，所以只依赖该方向在当前点的值；第二个输入是待微分的向量场，所以必须保留其分量的导数。第一卷命题15.1.2“联络的局部性”说明，对有限维、Hausdorff、第二可数光滑流形上的有限秩光滑丛，联络可唯一限制到任意开集，且在方向输入上只依赖点值。切丛满足这些条件；下文使用局部向量场时均取这种限制。
+按第一卷第15章的命题 15.1.2，有限秩光滑向量丛的联络在有限维、Hausdorff、第二可数的光滑底流形上可唯一限制到任意开集，底流形允许有边界。切丛满足这些条件。对局部向量场 \(X,Y\)，\((\nabla_XY)_p\) 对求导方向只依赖 \(X_p\)，所以也写作 \(\nabla_{X_p}Y\)。对被求导的 \(Y\) 则须保留其分量的导数，这是式\eqref{g3:eq:connection-rules}中两条规则的区别。
 % 跨卷依赖：g1:def:bundle-connection，g1:prop:connection-locality。
 
 \begin{definition}\label{g3:def:metric-torsion-conditions}
-	设 \((M,g)\) 为光滑黎曼流形，\(\nabla\) 为其切丛联络。若对任意光滑向量场 \(X,Y,Z\)，有
+	设 \((M,g)\) 为光滑黎曼流形，允许有边界。设 \(\nabla\) 为其切丛联络。若对任意局部光滑向量场 \(X,Y,Z\)，有
 	\begin{equation}\label{g3:eq:metric-compatibility}
 		X\bigl(g(Y,Z)\bigr)=g(\nabla_XY,Z)+g(Y,\nabla_XZ),
 	\end{equation}
@@ -41,15 +41,23 @@
 	若 \(T^\nabla=0\)，则称 \(\nabla\) \term[wunao]{无挠}[torsion free]。
 \end{definition}
 
-相容条件把内积的求导写成乘积规则。第一卷命题15.2.9“度量相容与平行移动”说明，对带光滑正定丛度量的有限秩实向量丛，这等价于沿每条有限分片光滑路径的平行移动保持内积。应用于切丛时，沿光滑曲线的平行向量场满足 \(\mathrm{D}_tV=\mathrm{D}_tW=0\)，于是 \(\dfrac{\mathrm{d}}{\mathrm{d}t}g(V,W)=g(\mathrm{D}_tV,W)+g(V,\mathrm{D}_tW)=0\)。无挠条件则比较交换两个向量场后的导数：Euclid 空间的普通导数满足 \(\mathrm{D}_XY-\mathrm{D}_YX=[X,Y]\)，式\eqref{g3:eq:torsion-definition}度量的正是对这条恒等式的偏离。这里的挠率是向量值二形式，与空间曲线的标量挠率不同。
+第一卷第15章的命题 15.2.9 说明，对于带光滑正定丛度量的有限秩实光滑向量丛，度量相容等价于沿每条有限分片光滑路径的平行移动保持内积。例如在切丛上，记 \(\mathrm D_t\) 为沿光滑曲线的协变导数。若联络与度量相容，\(V,W\) 是沿该曲线的平行向量场，则 \(\mathrm D_tV=\mathrm D_tW=0\)，所以
+\[
+	\frac{\mathrm d}{\mathrm dt}g(V,W)
+	=g(\mathrm D_tV,W)+g(V,\mathrm D_tW)=0.
+\]
+
+\ProseParagraphBreak
+
+无挠性来自另一个要求。在 Euclid 空间中，普通导数满足 \(\mathrm D_XY-\mathrm D_YX=[X,Y]\)。特别地，坐标向量场两两交换，交换求导方向和被求导的坐标向量场便得到相同的结果。式\eqref{g3:eq:torsion-definition}衡量一般联络偏离这条恒等式的程度。这里的挠率与空间曲线的标量挠率不同。下面验证它是一个切向量值二形式。
 % 跨卷依赖：g1:prop:metric-parallel-transport。
 
 \begin{proposition}\label{g3:prop:connection-difference-conditions}
-	设 \((M,g)\) 为光滑黎曼流形，\(\nabla,\widehat\nabla\) 为光滑切丛联络，令
+	设 \((M,g)\) 为光滑黎曼流形，允许有边界。设 \(\nabla,\widehat\nabla\) 为光滑切丛联络，令
 	\[
 		A(X,Y)=\widehat\nabla_XY-\nabla_XY.
 	\]
-	则 \(A\) 对两个输入都为 \(C^\infty(M)\) 线性，挠率 \(T^\nabla\) 也对两个输入都为 \(C^\infty(M)\) 线性。若 \(\nabla\) 已与 \(g\) 相容，则 \(\widehat\nabla\) 与 \(g\) 相容当且仅当
+	则 \(A\) 和 \(T^\nabla\) 对两个输入都为 \(C^\infty(M)\) 线性。若 \(\nabla\) 已与 \(g\) 相容，则 \(\widehat\nabla\) 与 \(g\) 相容当且仅当对任意光滑向量场 \(X,Y,Z\) 有
 	\[
 		g(A(X,Y),Z)+g(Y,A(X,Z))=0.
 	\]
@@ -62,15 +70,15 @@
 		=f\nabla_XY-Y(f)X-f\nabla_YX-f[X,Y]+Y(f)X
 		=fT^\nabla(X,Y).
 	\]
-	第二个输入的函数线性再由反对称性得到。最后，将 \(\widehat\nabla=\nabla+A\) 代入相容条件和挠率定义，分别作差，即得后两项。
+	第二个输入的函数线性再由反对称性得到。在局部标架中展开 \(X,Y\)，它们的分量都能提到 \(A\) 和 \(T^\nabla\) 外面，所以这两个运算都只依赖输入的点值，且 \(T^\nabla\) 交替。将 \(\widehat\nabla=\nabla+A\) 代入式\eqref{g3:eq:metric-compatibility}，右端的增量恰为 \(g(A(X,Y),Z)+g(Y,A(X,Z))\)。同样，\(T^{\widehat\nabla}(X,Y)-T^\nabla(X,Y)=A(X,Y)-A(Y,X)\)。由此得到两个等价条件。
 \end{proof}
 
 \begin{example}\label{g3:exm:compatibility-torsion-independent}
-	在 Euclid 平面上，记 \(g_0=\mathrm{d}x^2+\mathrm{d}y^2\)，\(\mathrm{D}\) 为通常导数，\(J\partial_x=\partial_y\)、\(J\partial_y=-\partial_x\)。定义
+	在 Euclid 平面上，令 \(g_0=\mathrm{d}x^2+\mathrm{d}y^2\)。普通导数 \(\mathrm D\) 与 \(g_0\) 相容且无挠。给它加上任意光滑的切向量值双线性张量，式\eqref{g3:eq:connection-rules}仍成立。取四分之一周旋转 \(J\partial_x=\partial_y\)、\(J\partial_y=-\partial_x\)，定义
 	\[
 		\nabla^a_XY=\mathrm{D}_XY+\mathrm{d}x(X)JY.
 	\]
-	由于 \(J\) 关于 \(g_0\) 反对称，上一个命题说明 \(\nabla^a\) 与 \(g_0\) 相容；但
+	固定 \(X\) 时，新增的线性映射 \(\mathrm dx(X)J\) 关于 \(g_0\) 反对称，故由\cref{g3:prop:connection-difference-conditions}，\(\nabla^a\) 与 \(g_0\) 相容。但
 	\[
 		T^{\nabla^a}(\partial_x,\partial_y)=J\partial_y=-\partial_x\ne0.
 	\]
@@ -80,29 +88,33 @@
 	\]
 	新增项关于 \(X,Y\) 对称，故 \(\nabla^b\) 无挠。然而 \(\nabla^b_{\partial_x}\partial_x=\partial_x\)，所以
 	\[
-		\partial_xg_0(\partial_x,\partial_x)=0,
+		\partial_x\bigl(g_0(\partial_x,\partial_x)\bigr)=0,
 		\qquad
 		2g_0(\nabla^b_{\partial_x}\partial_x,\partial_x)=2.
 	\]
-	它不与 \(g_0\) 相容。两项要求分别约束联络，必须同时使用才能选出本节所求的联络。
+	这违反了度量相容条件。因此仅要求度量相容或仅要求无挠，都不能唯一确定联络。
 \end{example}
 
-\subsection{Koszul 公式的推导}
+\subsection{Koszul 公式}
 \label{g3:subsec:0102:02}
 
-假设相容且无挠的联络已经存在，先求出它必定满足的公式。对 \(X,Y,Z\) 循环使用度量相容性，得到
+现在同时要求度量相容与无挠。要确定 \(\nabla_XY\)，可以先求它与任意 \(Z\) 的内积。将度量相容条件中的 \(X,Y,Z\) 循环置换，得到
 \begin{align*}
 	Xg(Y,Z)&=g(\nabla_XY,Z)+g(Y,\nabla_XZ),\\
 	Yg(Z,X)&=g(\nabla_YZ,X)+g(Z,\nabla_YX),\\
 	Zg(X,Y)&=g(\nabla_ZX,Y)+g(X,\nabla_ZY).
 \end{align*}
-将前两式相加再减去第三式。无挠性给出
+第一式含有要找的 \(g(\nabla_XY,Z)\)，第二式中的 \(g(Z,\nabla_YX)\) 也可以用它表示。把这两式相加，余下的两项都涉及对 \(Z\) 的求导。减去第三式，就能利用无挠性把它们配成 Lie 括号，因为
 \[
 	\nabla_YX=\nabla_XY-[X,Y],\qquad
 	\nabla_XZ-\nabla_ZX=[X,Z],\qquad
 	\nabla_YZ-\nabla_ZY=[Y,Z].
 \]
-代入后，所有未知导数合成 \(2g(\nabla_XY,Z)\)，得到\term[koszulgongshi]{Koszul 公式}[Koszul formula]\footnote{科斯居尔（Jean-Louis Koszul，1921--2018），法国数学家，研究 Lie 代数上同调、齐性空间和微分几何，其工作也产生了同调代数中的 Koszul 复形。这里的公式只用度量、方向导数及向量场括号恢复联络，采用了其几何研究中的不依赖坐标的代数表达。}：
+因此前两式之和减去第三式等于
+\[
+	2g(\nabla_XY,Z)-g(Z,[X,Y])+g(Y,[X,Z])+g(X,[Y,Z]).
+\]
+移项，并用 \([X,Z]=-[Z,X]\)，便得到\term[koszulgongshi]{Koszul 公式}[Koszul formula]\footnote{科斯居尔（Jean-Louis Koszul，1921--2018），法国数学家，研究 Lie 代数上同调、齐性空间和微分几何。以他命名的这一公式直接用度量与向量场的运算刻画联络，不必选定坐标。}
 \begin{equation}\label{g3:eq:koszul-formula}
 	\begin{aligned}
 		2g(\nabla_XY,Z)
@@ -110,15 +122,15 @@
 		&-g(X,[Y,Z])+g(Y,[Z,X])+g(Z,[X,Y]).
 	\end{aligned}
 \end{equation}
-右侧只含给定的度量、向量场及其括号。固定 \(X,Y\) 后，若知道 \(g(\nabla_XY,Z)\) 对所有 \(Z\) 的值，正定内积便唯一确定 \(\nabla_XY\)。因此唯一性已经蕴含在此公式中；存在性还须确认右侧确实定义联络。
+固定 \(X,Y\) 后，若知道 \(g(\nabla_XY,Z)\) 对所有 \(Z\) 的值，非退化内积便唯一确定 \(\nabla_XY\)。这已经给出唯一性。要证明存在性，还须由右侧构造一个满足联络规则的运算，并验证它与度量相容且无挠。
 
 \subsection{Levi-Civita 联络的构造}
 \label{g3:subsec:0102:03}
 
-把式\eqref{g3:eq:koszul-formula}右侧的一半记为 \(B(X,Y,Z)\)。其中单项含有 \(Z\) 的导数，但这些导数必须相消，才能使 \(Z\mapsto B(X,Y,Z)\) 是一点处的线性泛函。这是从公式恢复向量的关键。
+把式\eqref{g3:eq:koszul-formula}右侧的一半记为 \(B(X,Y,Z)\)。右侧的方向导数和 Lie 括号都可能涉及 \(Z\) 的导数，而左侧关于 \(Z\) 在点 \(p\) 只依赖 \(Z_p\)。要从公式恢复向量，第一步就是检查 \(Z\) 的导数能否完全相消。
 
 \begin{lemma}\label{g3:lem:koszul-construction}
-	设 \((M,g)\) 为有限维、Hausdorff、第二可数、无边界的光滑黎曼流形，对任意光滑向量场 \(X,Y,Z\)，将式\eqref{g3:eq:koszul-formula}右侧的一半记为 \(B(X,Y,Z)\)。则对光滑实函数 \(f\in C^\infty(M)\) 有
+	设 \((M,g)\) 为有限维、Hausdorff、第二可数的光滑黎曼流形，允许有边界。对任意光滑向量场 \(X,Y,Z\)，将式\eqref{g3:eq:koszul-formula}右侧的一半记为 \(B(X,Y,Z)\)。则对任意 \(f\in C^\infty(M)\) 有
 	\begin{align*}
 		B(fX,Y,Z)&=fB(X,Y,Z),\\
 		B(X,fY,Z)&=fB(X,Y,Z)+X(f)g(Y,Z),\\
@@ -142,18 +154,19 @@
 	\]
 	这证明了三条规则。
 
-	在任一坐标区域写 \(Z=Z^i\partial_i\)。第三条规则说明
+	由于 \(B\) 只涉及局部运算，三条规则在任意开集上都成立。在坐标域内写 \(Z=Z^i\partial_i\)。第三条规则和可加性说明
 	\[
 		B(X,Y,Z)=Z^iB(X,Y,\partial_i),
 	\]
-	所以它是光滑一形式对 \(Z\) 的求值。利用度量的音乐同构，定义
+	所以 \(B(X,Y,\,\cdot\,)\) 是光滑一形式。由式\eqref{g3:eq:musical-coordinates}的升指标公式，定义
 	\[
 		\nabla_XY
+		=\bigl(B(X,Y,\,\cdot\,)\bigr)^{\sharp_g}
 		=g^{ij}B(X,Y,\partial_i)\partial_j.
 	\]
-	它光滑且满足规定的内积等式。不同坐标给出的向量与任意 \(Z\) 都有同一内积，因而相同，故各局部定义粘合为整体运算。第一、第二条规则以及正定性分别给出式\eqref{g3:eq:connection-rules}中的两个等式；实双线性直接来自 \(B\) 的表达式。
+	这样定义的 \(\nabla_XY\) 光滑且满足规定的内积等式。不同坐标给出的向量与任意 \(Z\) 都有同一内积，因而相同，故各局部定义粘合为整体运算。第一条规则给出 \(\nabla_{fX}Y=f\nabla_XY\)，第二条给出 \(\nabla_X(fY)=X(f)Y+f\nabla_XY\)。两式均由与任意 \(Z\) 的内积相等推出，因为度量非退化。实双线性直接来自 \(B\) 的表达式。
 
-	还须验证原来要求的两个几何性质。把 \(B\) 的六项表达式分别交换第二、第三个输入后相加，可得
+	还须验证两个几何性质。将 \(B\) 的六项表达式与交换第二、第三个输入后的表达式相加，得到
 	\[
 		B(X,Y,Z)+B(X,Z,Y)=Xg(Y,Z).
 	\]
@@ -161,61 +174,66 @@
 	\[
 		B(X,Y,Z)-B(Y,X,Z)=g([X,Y],Z).
 	\]
-	这说明 \(g(\nabla_XY-\nabla_YX-[X,Y],Z)=0\) 对所有 \(Z\) 成立，故挠率为零。
+	这时度量导数全部抵消，\(2B\) 的括号项相减后只剩 \(2g(Z,[X,Y])\)。所以 \(g(\nabla_XY-\nabla_YX-[X,Y],Z)=0\) 对所有 \(Z\) 成立，即挠率为零。
 \end{proof}
 
-这一构造无需先选一个背景联络再作修正。度量把右侧的一形式变成向量，而公式的函数线性保证局部定义彼此相容。它也说明，联络取决于度量的一阶变化，单独知道一个点上的内积还不足以算出附近向量场的协变导数。
+若坐标域遇到边界，在半空间坐标中作同样的计算即可。光滑函数在边界处的偏导数由内部偏导数连续延拓得到，以上恒等式因而也在边界上成立。
 
-\subsection{联络的存在唯一性与 Christoffel 符号}
+\subsection{Levi-Civita 联络的唯一性与坐标公式}
 \label{g3:subsec:0102:04}
 
-现在可以将上述推导与构造合为黎曼几何的基本存在唯一性定理。所得联络称为\term[levicivitalianluo]{Levi-Civita 联络}[Levi-Civita connection]。\footnote{列维-奇维塔（Tullio Levi-Civita，1873--1941），意大利数学家，对绝对微分学、张量分析及微分几何作出重要贡献。其平行移动观点把不同点的切向量比较内在化；本节的度量相容且无挠联络是这一观点的标准联络。}
+Koszul 公式一方面是度量相容且无挠的必要条件，另一方面又给出了满足这两个条件的联络。
 
+\begin{theoremdefinition}[Levi-Civita]\label{g3:thm:levi-civita}
 \termidx[Levi Civita dingli]{Levi-Civita 定理}
 \foreignidx{Levi-Civita theorem}
-\begin{theorem}[Levi-Civita 定理]\label{g3:thm:levi-civita}
-	设 \(M\) 为有限维、Hausdorff、第二可数、无边界的光滑流形，\(g\) 为其光滑黎曼度量。则 \(\mathrm{T}M\) 上存在唯一与 \(g\) 相容且无挠的光滑联络。它由 Koszul 公式\eqref{g3:eq:koszul-formula}确定。
-\end{theorem}
+	设 \(M\) 为有限维、Hausdorff、第二可数的光滑流形，允许有边界，\(g\) 为其光滑黎曼度量。则 \(\mathrm{T}M\) 上存在唯一与 \(g\) 相容且无挠的光滑联络，称为 \(g\) 的\term[levicivitalianluo]{Levi-Civita 联络}[Levi-Civita connection]\footnote{列维-奇维塔（Tullio Levi-Civita，1873--1941），意大利数学家，研究绝对微分学、张量分析及微分几何。他用平行移动比较黎曼流形不同点的切向量，这一联络给出了相应的协变导数。}。它由 Koszul 公式\eqref{g3:eq:koszul-formula}确定。
+\end{theoremdefinition}
 \symidx{\(\nabla\)：黎曼度量的 Levi-Civita 联络}
 \begin{proof}
 	\cref{g3:lem:koszul-construction}给出存在性。任一相容且无挠的联络均满足式\eqref{g3:eq:koszul-formula}，而非退化内积唯一确定左侧的 \(\nabla_XY\)，所以联络唯一。
 \end{proof}
 
-在局部坐标 \((x^1,\ldots,x^n)\) 中，以
+在局部坐标 \((x^1,\ldots,x^n)\) 中，记 \(\partial_i=\partial/\partial x^i\)，以
 \[
 	\nabla_{\partial_i}\partial_j=\Gamma^k_{ij}\partial_k
 \]
-定义\term[christoffelfuhao]{Christoffel 符号}[Christoffel symbols]\footnote{克里斯托费尔（Elwin Bruno Christoffel，1829--1900），德国数学家，研究微分形式的变换、不变量和复分析，其工作推动了协变微分与张量分析的发展。这些符号记录坐标标架协变求导的系数，联系其二次微分形式的变换研究。}。由于坐标向量场两两交换，Koszul 公式简化为
+定义\term[christoffelfuhao]{Christoffel 符号}[Christoffel symbols]\footnote{克里斯托费尔（Elwin Bruno Christoffel，1829--1900），德国数学家，研究不变量与复分析。他在研究二次微分形式的坐标变换时引入了这些符号，推动了协变微分与张量分析的发展。}。在 \(\Gamma^k_{ij}\) 中，\(i\) 记录求导方向，\(j\) 记录被求导的基向量，\(k\) 记录结果的分量。将 \(X=\partial_i,Y=\partial_j,Z=\partial_\ell\) 代入 Koszul 公式，三个括号都为零，所以
 \[
 	2g_{k\ell}\Gamma^k_{ij}=\partial_i g_{j\ell}+\partial_jg_{i\ell}-\partial_\ell g_{ij}.
 \]
-用逆矩阵升起指标，得到
+两边乘以 \(g^{m\ell}\) 并对 \(\ell\) 求和，再把自由指标 \(m\) 改记为 \(k\)，得到
 \begin{equation}\label{g3:eq:christoffel-metric}
 	\Gamma^k_{ij}
 	=\frac12g^{k\ell}
 	\bigl(\partial_i g_{j\ell}+\partial_jg_{i\ell}-\partial_\ell g_{ij}\bigr).
 \end{equation}
 \symidx{\(\Gamma^k_{ij}\)：Levi-Civita 联络的坐标系数}
-因此任意向量场的协变导数为
+若 \(X=X^i\partial_i\)、\(Y=Y^j\partial_j\)，由式\eqref{g3:eq:connection-rules}对 \(Y\) 的系数和基向量分别求导，得到
 \begin{equation}\label{g3:eq:coordinate-covariant-derivative}
 	\nabla_XY
 	=\left(X^i\partial_iY^k+\Gamma^k_{ij}X^iY^j\right)\partial_k.
 \end{equation}
-下指标 \(i,j\) 的对称性表达无挠条件；相容性则等价于
+因为 \([\partial_i,\partial_j]=0\)，无挠性恰好等价于 \(\Gamma^k_{ij}=\Gamma^k_{ji}\)。度量相容性在坐标基上则写为
 \[
 	\partial_i g_{jk}=\Gamma^\ell_{ij}g_{\ell k}+\Gamma^\ell_{ik}g_{j\ell}.
 \]
 
 \begin{example}\label{g3:exm:polar-christoffel}
-	在 Euclid 平面的极坐标局部区域 \(r>0\) 中，\(g=\mathrm{d}r^2+r^2\mathrm{d}\varphi^2\)。度量矩阵为 \(\operatorname{diag}(1,r^2)\)，只有 \(\partial_rg_{\varphi\varphi}=2r\) 非零。由式\eqref{g3:eq:christoffel-metric}，非零系数恰为
+	回到\cref{g3:exm:polar-metric-operators}的 Euclid 平面，把极角改记为 \(\varphi\)。在 \(r>0\) 的极坐标图中，\(g=\mathrm{d}r^2+r^2\mathrm{d}\varphi^2\)。度量矩阵为 \(\operatorname{diag}(1,r^2)\)，其逆为 \(\operatorname{diag}(1,r^{-2})\)。各分量的一阶偏导数中只有 \(\partial_rg_{\varphi\varphi}=2r\) 非零。它在式\eqref{g3:eq:christoffel-metric}中分别出现在负项和两个正项，故非零系数恰为
 	\[
-		\Gamma^r_{\varphi\varphi}=-r,\qquad
-		\Gamma^\varphi_{r\varphi}=\Gamma^\varphi_{\varphi r}=\frac1r.
+		\Gamma^r_{\varphi\varphi}=-\tfrac12(2r)=-r,\qquad
+		\Gamma^\varphi_{r\varphi}=\Gamma^\varphi_{\varphi r}=\tfrac12 r^{-2}(2r)=\frac1r.
 	\]
-	于是 \(\nabla_{\partial_\varphi}\partial_\varphi=-r\partial_r\)。沿半径固定的圆周，坐标向量 \(\partial_\varphi\) 的方向不断改变，这个导数正好指向圆心。在笛卡儿坐标中，同一联络的全部系数为零；非零系数可以来自坐标基的变化。
+	于是 \(\nabla_{\partial_\varphi}\partial_\varphi=-r\partial_r\)。利用 \(x=r\cos\varphi,\ y=r\sin\varphi\) 可以直接核验这个结果。在直角坐标中，度量矩阵恒为单位矩阵，故联络系数全为零，而 \(\partial_\varphi=-y\partial_x+x\partial_y\)。因此
+	\[
+		\nabla_{\partial_\varphi}\partial_\varphi
+		=-x\partial_x-y\partial_y=-r\partial_r.
+	\]
+	极坐标中的非零系数反映了坐标基的变化。
 \end{example}
 
-Christoffel 符号不按张量规律变换。若改用坐标 \(y^a\)，将 \(\partial_{y^b}=(\partial x^i/\partial y^b)\partial_{x^i}\) 代入式\eqref{g3:eq:coordinate-covariant-derivative}，可得
+这个例子还说明 Christoffel 符号不按张量规律变换，否则它们在一套坐标中全为零，就应在任意坐标中全为零。若改用坐标 \(y^a\)，将 \(\partial_{y^b}=(\partial x^i/\partial y^b)\partial_{x^i}\) 代入式\eqref{g3:eq:coordinate-covariant-derivative}，再用 \(\partial_{x^k}=(\partial y^a/\partial x^k)\partial_{y^a}\) 改写结果，得到
 \[
 	\widetilde\Gamma^a_{bc}
 	=\frac{\partial y^a}{\partial x^k}
@@ -224,10 +242,14 @@ Christoffel 符号不按张量规律变换。若改用坐标 \(y^a\)，将 \(\pa
 		+\frac{\partial^2x^k}{\partial y^b\partial y^c}
 	\right).
 \]
-第二阶坐标导数来自对基向量变化的求导。两个联络作差时该项抵消，与\cref{g3:prop:connection-difference-conditions}中的张量性一致。
+二阶坐标导数来自对基向量分量 \(\partial x^k/\partial y^c\) 的求导。两个联络作差时，这一项恰好抵消，与\cref{g3:prop:connection-difference-conditions}中的张量性一致。
+
+\ProseParagraphBreak
+
+对固定的向量场 \(X\)，在点 \(p\) 处，\(v\mapsto\nabla_vX\) 是切空间 \(\mathrm T_pM\) 的线性自映射。它的迹在 Euclid 直角坐标中就是各分量沿相应坐标方向的偏导数之和。在一般度量下，这个迹是否也等于用体积密度定义的散度？
 
 \begin{proposition}\label{g3:prop:divergence-connection-trace}
-	设 \((M,g)\) 为有限维、无边界的光滑黎曼流形，\(\nabla\) 为 Levi-Civita 联络，\(X\) 为光滑向量场。由黎曼密度 \(\mu_g\) 定义的散度满足
+	设 \((M,g)\) 是 \(n\) 维光滑黎曼流形，允许有边界。设 \(\nabla\) 是 \(g\) 的 Levi-Civita 联络，\(X\) 是光滑向量场。由黎曼密度 \(\mu_g\) 定义的散度满足
 	\[
 		\operatorname{div}_gX
 		=\operatorname{tr}\bigl(v\mapsto\nabla_vX\bigr)
@@ -236,17 +258,21 @@ Christoffel 符号不按张量规律变换。若改用坐标 \(y^a\)，将 \(\pa
 	其中 \((e_a)\) 是任一局部正交单位标架。
 \end{proposition}
 \begin{proof}
-	在坐标标架中，这个线性映射的迹为 \(\partial_iX^i+\Gamma^i_{ij}X^j\)。将式\eqref{g3:eq:christoffel-metric}中的指标收缩，交换求和哑指标，第一项与第三项抵消，得到
+	由式\eqref{g3:eq:coordinate-covariant-derivative}，\(v\mapsto\nabla_vX\) 在坐标标架中的矩阵为 \((\partial_iX^k+\Gamma^k_{ij}X^j)_{k,i}\)，迹为 \(\partial_iX^i+\Gamma^i_{ij}X^j\)。在式\eqref{g3:eq:christoffel-metric}中令 \(k=i\) 并求和。由于 \(g^{i\ell}=g^{\ell i}\)，交换求和指标 \(i,\ell\) 可见第一项与第三项抵消，得到
 	\[
 		\Gamma^i_{ij}=\frac12g^{i\ell}\partial_jg_{i\ell}
 		=\partial_j\log\sqrt{\det(g_{ab})}.
 	\]
-	最后一个等式来自行列式求导公式 \(\partial_j\det G=(\det G)\operatorname{tr}(G^{-1}\partial_jG)\)。故令 \(\rho=\sqrt{\det(g_{ab})}\)，有
+	最后一个等式来自行列式求导公式 \(\partial_j\det G=(\det G)\operatorname{tr}(G^{-1}\partial_jG)\)，其中 \(G=(g_{ab})\)。令 \(\rho=\sqrt{\det(g_{ab})}\)，有
 	\[
 		\partial_iX^i+\Gamma^i_{ij}X^j
 		=\rho^{-1}\partial_i(\rho X^i),
 	\]
-	这正是\secref{g3:sec:0101}中由 \(\mathcal L_X\mu_g\) 得到的散度。迹与所选基无关，在正交单位标架中便成为所写的内积之和。
+	这正是式\eqref{g3:eq:divergence-coordinate}给出的散度。若有边界，由\cref{g3:prop:divergence-coordinate}，这一等式光滑延伸到边界。迹与所选基无关，在正交单位标架中第 \(a\) 个对角元就是 \(g(\nabla_{e_a}X,e_a)\)，故得到所述求和式。
 \end{proof}
 
-于是梯度再作协变微分后取迹，得到 \(\operatorname{div}_g\operatorname{grad}_g f\)。本书采用的非负 Laplace 算子是它的相反数，即 \(\Delta_g f=-\operatorname{tr}(v\mapsto\nabla_v\operatorname{grad}_g f)\)。密度给出的积分公式与联络给出的微分公式由此接合。
+最后取 \(X=\operatorname{grad}_g f\)。按式\eqref{g3:eq:laplace-beltrami}的非负号约定，梯度的协变导数取迹后还要加负号，即
+\[
+	\Delta_g f=-\operatorname{div}_g\operatorname{grad}_g f
+	=-\operatorname{tr}\bigl(v\mapsto\nabla_v\operatorname{grad}_g f\bigr).
+\]

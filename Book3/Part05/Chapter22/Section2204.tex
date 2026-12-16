@@ -5,60 +5,63 @@
 
 % 纲要内容开始
 % 
-% * 立方网格与逐维径向投影
+% * 立方网格上的径向投影
 % * 质量控制和边界相容
 % * 多面体逼近及误差填充
-% * 网格尺度和统一常数
+% * 一致的多面体逼近
 % 
 % 纲要内容结束
 
 \section{Federer–Fleming 变形定理}
 \label{g3:sec:2204}
-把一条曲线移到细网格上，误差可以由移动时扫过的带状区域填充。对高维流，困难在于同时控制面积和边界：径向投影在中心附近会放大质量，而投影到一个面上的流也未必具有常数重数。本节分别处理这两个问题。先选择质量分布较稀疏的投影中心，再用面内的 BV 估计把变动密度替换为常数。所证版本对应\cite[第29节，定理29.1、推论29.3及证明，第163--177页]{Simon1983}，以下展开所需构造与估计。
+把一条闭曲线移到细网格上，原曲线与网格曲线之差是移动时扫过的带状区域的边界。若曲线有端点，还要计入端点走过的路径。对高维流，要同时控制流及其边界的质量。径向投影在中心附近会放大质量，投影到一个面上的流也未必具有常数重数。我们先选择使奇性集附近质量足够小的投影中心，再用面内的 BV 估计把变动密度替换为常数。下面按本章的质量范数证明紧支正规流的变形定理，可对照\cite[第29节，定理29.1、推论29.3及证明，第163--177页]{Simon1983}。
 
-\subsection{立方网格与逐维径向投影}
+\subsection{立方网格上的径向投影}
 \label{g3:subsec:2204:01}
-固定环境 \(\mathbb R^n\) 和边长 \(h>0\)。以 \(h\mathbb Z^n\) 为顶点的闭立方体及其各维面组成网格；记 \(\mathcal Q_h^j\) 为所有 \(j\) 维面，\(\mathcal S_h^j\) 为它们的并。每个面选择一次坐标取向，\([F]\) 表示沿该取向积分的流；同伦中的 \([0,1]\) 同样表示取正向的区间流。这里网格的位置固定，随后改变的是立方体内部的投影中心。
+固定环境 \(\mathbb R^n\) 和边长 \(h>0\)。立方体 \(hz+[0,h]^n\)（\(z\in\mathbb Z^n\)）及其各维闭面组成网格。记 \(\mathcal Q_h^j\) 为所有 \(j\) 维闭面的族，\(\mathcal S_h^j\) 为所有维数至多 \(j\) 的闭面的并，称为 \(j\) 维骨架。每个面 \(F\) 固定一种坐标取向，\([F]\) 表示沿该取向积分的流。网格的位置固定，随后改变的是立方体内部的投影中心。
 
 \ProseParagraphBreak
-取一个 \(j\) 维立方体 \(F\)，并在其中央半边长子立方体中选择 \(a_F\)。从 \(a_F\) 出发沿射线把 \(x\ne a_F\) 送到 \(\partial F\)，得到径向映射 \(r_F\)。它在边界上为恒等，在每个投向指定侧面的区域内有显式分式表达，因此
+设 \(F\) 为 \(j\) 维面，\(1\le j\le n\)。在与 \(F\) 同心、边长为 \(h/2\) 的子立方体内选取 \(a_F\)。从 \(a_F\) 出发沿射线把 \(x\in F\setminus\{a_F\}\) 送到 \(\partial F\)，得到径向映射 \(r_F\)。它固定边界上的点。在投向任一指定侧面的分片内部，位移和面内导数满足
 \[
 	|r_F(x)-x|\le\sqrt j\,h,\qquad
 	|\mathrm Dr_F(x)|\le \frac{C_jh}{|x-a_F|}.
 \]
-例如被击中的面为 \(x_i=b\) 时，
+位移界在整个定义域上都成立，因为像点和原像点同在 \(F\) 内。若射线首先到达的侧面位于 \(x_i=b\) 上，则
 \[
 	r_F(x)=a_F+\frac{b-(a_F)_i}{x_i-(a_F)_i}(x-a_F).
 \]
-在该区域内，分母的绝对值与 \(|x-a_F|\) 可用只依赖维数的常数比较；对上式求导即得估计。
+由 \(|b-(a_F)_i|\ge h/4\) 和 \(|r_F(x)-a_F|\le\sqrt j\,h\) 得 \(|x_i-(a_F)_i|\ge |x-a_F|/(4\sqrt j)\)。对上式求导即得所需估计。各分片是以 \(a_F\) 为顶点、以相应侧面为底的棱锥，交界处的公式给出同一个像点。
 
 \begin{lemma}\label{g3:lem:cubical-radial-retraction}
-	记 \(\mathcal S_h^k\) 为标准立方网格 \(h\mathbb Z^n\) 中所有不超过 \(k\) 维闭面的并。
 	设 \(0\le k<n\)、\(h>0\)，\(a\in(h/4,3h/4)^n\)。令
 	\[
 	\Sigma_a=\bigcup_{\substack{I\subset\{1,\ldots,n\}\\|I|=k+1}}
 	\{x:x_i-a_i\in h\mathbb Z\;\text{对每个}\;i\in I\}.
 	\]
 	则存在局部 Lipschitz 映射
-	\(r:\mathbb R^n\setminus\Sigma_a\to\mathcal S_h^k\)，在 \(\mathcal S_h^k\) 上为恒等，每个立方体映入自身，并且
+	\(r:\mathbb R^n\setminus\Sigma_a\to\mathcal S_h^k\)，在 \(\mathcal S_h^k\) 上为恒等，将每个网格立方体内的点映回该立方体，并且
 	\begin{equation}\label{g3:eq:cubical-radial-bound}
 	|r(x)-x|\le\sqrt n\,h,\qquad
 	\operatorname{Lip}_{\mathrm{loc}}r(x)\le
 	\frac{C_{n,k}h}{\operatorname{dist}(x,\Sigma_a)}.
 	\end{equation}
-	局部 Lipschitz 常数的估计允许把右边乘一个固定的维数常数。
+	这里 \(\operatorname{Lip}_{\mathrm{loc}}r(x)\) 是 \(r\) 在 \(x\) 的各邻域上的 Lipschitz 常数的下确界。
 \end{lemma}
 \begin{proof}
-	在基本立方体 \([0,h]^n\) 内，先从 \(a\) 径向投到 \((n-1)\) 骨架，再在各 \((n-1)\) 面上，从 \(a\) 的正交投影继续向该面的边界投影。如此下降，直到到达 \(k\) 骨架。各步在较低维边界上固定不动，所以相邻面上的定义相容。平移同一构造便定义整个网格上的映射。
+	在基本立方体 \([0,h]^n\) 内，先从 \(a\) 径向投到 \((n-1)\) 维骨架，再在各 \((n-1)\) 维面上，从 \(a\) 的正交投影继续向该面的边界投影。如此下降，直至到达 \(k\) 维骨架。各步在较低维边界上固定不动，所以相邻面上的定义相容。相邻立方体内按同一向量 \(a\) 选出的投影中心在公共面上的正交投影相同，故可将这一构造按 \(h\mathbb Z^n\) 平移到整个网格。
 
-	每一步可能遇到的投影中心，以及此前径向映射下这些中心的原像，都包含于所列 \(\Sigma_a\)：在一个面内，中心的全部自由坐标等于对应 \(a_i\)；在下降到 \(k\) 维之前，至少还剩 \(k+1\) 个这样的坐标条件。因而在 \(\Sigma_a\) 外构造有定义。
+	回到基本立方体。在每步所用的面内，投影中心的全部自由坐标都等于对应的 \(a_i\)。一次射线投影保持该面中的固定坐标不变，并把每个自由坐标与 \(a_i\) 的差乘以同一个正因子。若投影结果落在下一面的投影中心，那么下一面中仍自由的坐标在先前各步也都自由，且其差在最后为零。由此逆推，它们在投影前就等于相应的 \(a_i\)。在到达 \(k\) 维骨架前，投影中心至少具有 \(k+1\) 个自由坐标。因此投影中心及其可能的原像均属于 \(\Sigma_a\)，在 \(\Sigma_a\) 外各步均有定义。
 
-	还须避免把逐步导数估计粗糙相乘而得到过强的奇性。下面对立方体维数归纳，证明总映射只有距离的一次倒数。对维数 \(k+1\)，这就是一次径向投影估计。假设更低维情况已证，令第一步把 \(x\) 送到面 \(F\) 内的 \(y\)，写
+	逐步相乘导数界似乎会出现距离倒数的高次幂。关键在于，第一步把点推向边界时，也按相同比例放大了面内自由坐标相对于中心的偏差。在基本立方体中记
+	\[
+	\Sigma=\bigcup_{|I|=k+1}\{x:x_i=a_i\ (i\in I)\}.
+	\]
+	先只用这些经过 \(a\) 的坐标仿射子空间，对立方体维数归纳证明局部 Lipschitz 界 \(Ch/\operatorname{dist}(x,\Sigma)\)。维数为 \(k+1\) 时，\(\Sigma=\{a\}\)，只需一次径向投影。设维数更低的情形已证，令第一步把 \(x\) 送到某个余维一面 \(F\) 上的 \(y\)，写
 	\[
 	y-a=\lambda(x-a),\qquad
 	\lambda=\frac{|y-a|}{|x-a|},\qquad |y-a|\ge h/4.
 	\]
-	以 \(\pi_F\) 记到 \(F\) 的仿射正交投影，\(a_F=\pi_F(a)\)。面内余下步骤的奇性集是经过 \(a_F\) 的有限个坐标仿射子空间的并，记为 \(\Sigma_F\)。这些空间的法向圆柱均包含于基本立方体所用的奇性集 \(\Sigma\)。于是
+	记 \(\pi_F\) 为到 \(F\) 所在仿射平面的正交投影，\(a_F=\pi_F(a)\)。在该平面内，用自由坐标及 \(a_F\) 同样定义 \(\Sigma_F\)。由于 \(\pi_F^{-1}(\Sigma_F)\subset\Sigma\)，而 \(y-a_F=\lambda(\pi_F(x)-a_F)\)，有
 	\[
 	\begin{aligned}
 	\operatorname{dist}(y,\Sigma_F)
@@ -67,35 +70,41 @@
 	\end{aligned}
 	\]
 	归纳假设给出余下映射在 \(y\) 附近的 Lipschitz 常数至多
-	\(Ch/\operatorname{dist}(y,\Sigma_F)\)。乘以第一步的 \(Ch/|x-a|\)，再用 \(|y-a|\ge h/4\)，便得到 \(Ch/\operatorname{dist}(x,\Sigma)\)。全局 \(\Sigma_a\) 包含该局部奇性集，所以也得到式\eqref{g3:eq:cubical-radial-bound}。在各分片交界处，映射连续且片数有限；沿线段逐片求和给出同样的局部 Lipschitz 估计。各步留在原立方体中，故位移不超过其直径。
+	\(Ch/\operatorname{dist}(y,\Sigma_F)\)。乘以第一步的 \(Ch/|x-a|\)，再用 \(\lambda|x-a|=|y-a|\ge h/4\)，便得到 \(Ch/\operatorname{dist}(x,\Sigma)\)。
+
+	在各投影分片的交界处，可取以 \(x\) 为中心、半径小于 \(\operatorname{dist}(x,\Sigma)/2\) 的小球。小球与立方体交集内的任意线段可按第一步投向的侧面分为有限段，因为相应棱锥均为凸集。在每段上用同一侧面的公式和归纳估计，利用线段的紧性分段相加即得同阶的 Lipschitz 界。这也适用于归纳的起始情形。最后，\(\Sigma_a\) 包含 \(\Sigma\) 及其各网格平移，跨立方体的线段可再按立方体分段，故式\eqref{g3:eq:cubical-radial-bound}成立。各步留在原立方体中，位移至多为其直径。
 \end{proof}
 
-奇性集不是任意选取的。下一条估计使流在其小邻域内的质量衰减得足够快，抵消径向投影的导数增长。
+奇性集 \(\Sigma_a\) 由余维 \(k+1\) 的仿射平面组成。下面选择 \(a\)，使两项给定测度在这些平面的 \(\rho\) 邻域内都至多占总质量的 \(C(\rho/h)^{k+1}\)。这个幂次比推前 \(k\) 维流时出现的奇性阶数多一。
 
 \begin{lemma}\label{g3:lem:deformation-good-center}
-	设 \(0\le k<n\)，\(\mu_1,\mu_2\) 为 \(\mathbb R^n\) 上有限非负 Radon 测度，\(h>0\)。存在 \(a\in(h/4,3h/4)^n\)，使 \(\Sigma_a=\bigcup_{|I|=k+1}\{x:x_i-a_i\in h\mathbb Z\ (i\in I)\}\) 满足，对 \(i=1,2\) 及 \(0<\rho<h\)，
+	设 \(0\le k<n\)，\(\mu_1,\mu_2\) 为 \(\mathbb R^n\) 上有限非负 Radon 测度，\(h>0\)。存在 \(a\in(h/4,3h/4)^n\)，使\cref{g3:lem:cubical-radial-retraction}中的 \(\Sigma_a\) 对 \(i=1,2\) 和所有 \(0<\rho<h\) 均满足
 	\begin{equation}\label{g3:eq:good-center-tube}
 	\mu_i\{x:\operatorname{dist}(x,\Sigma_a)<\rho\}
 	\le C_{n,k}(\rho/h)^{k+1}\mu_i(\mathbb R^n).
 	\end{equation}
 \end{lemma}
 \begin{proof}
-	零测度无须限制中心。对非零 \(\mu\) 及一个大小为 \(k+1\) 的坐标集合 \(I\)，将 \(\mu\) 按这些坐标投影，再模去 \(h\mathbb Z^{k+1}\)，得到边长 \(h\) 的平坦环面上的测度 \(\nu_I\)。其总质量为 \(\mu(\mathbb R^n)\)。将满足
+	零测度无须限制中心。对非零 \(\mu\) 及一个大小为 \(k+1\) 的坐标集合 \(I\)，将 \(\mu\) 按这些坐标投影，再模去 \(h\mathbb Z^{k+1}\)，得到边长 \(h\) 的平坦环面上的测度 \(\nu_I\)。其总质量为 \(\mu(\mathbb R^n)\)。给定 \(A>0\)，将满足
 	\[
-	\nu_I(B_\rho(b))>A(\rho/h)^{k+1}\mu(\mathbb R^n)
+	\nu_I(\overline B_\rho(b))>A(\rho/h)^{k+1}\mu(\mathbb R^n)
 	\quad\text{对某个}\;0<\rho<h/10
 	\]
-	的 \(b\) 称为坏点。五倍球覆盖引理给出两两不交的坏球，其五倍球覆盖所有坏点。把各球的不等式相加，得到坏点集合的 \((k+1)\) 维体积至多 \(C_{n,k}h^{k+1}/A\)。这里可先处理有限子族，再用外正则性与可数覆盖取极限；环面上的小球在有限张坐标图内就是 Euclid 球。
+	的 \(b\) 称为坏点。对这些闭球应用\cref{g3:lem:five-ball-covering}，选出至多可数个两两不相交的闭球 \(\overline B_{\rho_j}(b_j)\)，使其五倍球覆盖所有坏点。由于原球两两不相交，
+	\[
+	A h^{-k-1}\mu(\mathbb R^n)\sum_j\rho_j^{k+1}
+	\le\sum_j\nu_I(\overline B_{\rho_j}(b_j))\le\mu(\mathbb R^n).
+	\]
+	故五倍球之并的体积至多为 \(C_{n,k}\sum_j\rho_j^{k+1}\le C_{n,k}h^{k+1}/A\)。
 
-	将坏点集合沿其余坐标拉回中央子立方体，所占 \(n\) 维体积至多 \(C_{n,k}h^n/A\)。对有限个 \(I\) 和两项测度取并，选择仅依赖 \(n,k\) 的充分大 \(A\)，坏点总体积便小于中央子立方体的体积。取其外的 \(a\)。距 \(\Sigma_a\) 小于 \(\rho\) 的点必属于至少一个坐标投影逆像球，故把相应良好估计相加即得 \(\rho<h/10\) 时的结论。其余半径用总质量估计，并增大维数常数即可。
+	将这些五倍球之并沿其余坐标拉回中央子立方体，所占 \(n\) 维体积至多 \(C_{n,k}h^n/A\)。对有限个 \(I\) 和两项测度取并，选择仅依赖 \(n,k\) 的充分大 \(A\)，所排除部分的总体积便小于中央子立方体的体积。在中央子立方体内取未被排除的 \(a\)。距 \(\Sigma_a\) 小于 \(\rho\) 的点必有一组坐标 \(I\)，使它与 \(a\) 在相应环面上的投影相距小于 \(\rho\)，故把相应良好估计相加即得 \(\rho<h/10\) 时的结论。其余半径用总质量估计，并增大维数常数即可。
 \end{proof}
 
 \subsection{质量控制和边界相容}
 \label{g3:subsec:2204:02}
-将上条引理同时用于 \(\|T\|\) 与 \(\|\partial T\|\)。选择中心时同时照顾这两项测度，正是后续边界估计仍能成立的原因。
+对 \(\|T\|\) 与 \(\|\partial T\|\) 选用同一个中心，才能用同一映射同时控制流和边界。尽管奇性集本身不带质量，流的支集仍可能与它相交。我们先删去奇性集的一个邻域，再估计删去这部分所产生的新边界。
 
 \begin{proposition}\label{g3:prop:deformation-to-skeleton}
-	下式 \(\mathcal S_h^k\) 表示网格 \(h\mathbb Z^n\) 的 \(k\) 维骨架。
 	设 \(0\le k<n\)，\(T\in\mathcal N_k(\mathbb R^n)\) 紧支，\(h>0\)。存在紧支正规流 \(Q,R_0,S_0\)，其维数依次为 \(k,k+1,k\)，满足
 	\[
 	T-Q=\partial R_0+S_0,\qquad
@@ -110,64 +119,94 @@
 	\mathbf M(S_0)&\le Ch\mathbf M(\partial T).
 	\end{aligned}
 	\end{equation}
-	\(Q,R_0\) 支于 \(\operatorname{spt}T\) 的 \(\sqrt n h\) 邻域，\(\partial Q,S_0\) 支于 \(\operatorname{spt}\partial T\) 的同样邻域。若 \(T\) 为整数流，则 \(Q,R_0,S_0\) 均为整数流。常数 \(C\) 只依赖 \(n,k\)。
+	\(Q,R_0\) 的支集含于 \(\operatorname{spt}T\) 的 \(\sqrt n h\) 闭邻域，\(\partial Q,S_0\) 的支集含于 \(\operatorname{spt}\partial T\) 的相应闭邻域。若 \(T\) 为整数流，则 \(Q,R_0,S_0\) 均为整数流。常数 \(C\) 只依赖 \(n,k\)。
 \end{proposition}
 \begin{proof}
-	记 \(d(x)=\operatorname{dist}(x,\Sigma_a)\)，其中 \(a\) 按\cref{g3:lem:deformation-good-center}选取；令 \(r\) 为相应径向映射。对 \(\mu=\|T\|\) 或 \(\|\partial T\|\)，式\eqref{g3:eq:good-center-tube}与二进环带求和给出，对 \(0\le q\le k\)，
+	将\cref{g3:lem:deformation-good-center}用于 \(\|T\|\) 和 \(\|\partial T\|\)，记所得中心为 \(a\)，\(d(x)=\operatorname{dist}(x,\Sigma_a)\)，令 \(r\) 为\cref{g3:lem:cubical-radial-retraction}给出的映射。对这两项测度中的任一项 \(\mu\)，由式\eqref{g3:eq:good-center-tube}令 \(\rho\downarrow0\)，得 \(\mu(\Sigma_a)=0\)。进一步，当 \(0<\rho<h\)、\(0\le q\le k\) 时，有
 	\begin{equation}\label{g3:eq:radial-weight-tail}
 	\int_{\{0<d<\rho\}}(h/d)^q\,\mathrm d\mu
 	\le C(\rho/h)^{k+1-q}\mu(\mathbb R^n).
 	\end{equation}
 	事实上，第 \(j\) 个环带 \(2^{-j-1}\rho\le d<2^{-j}\rho\) 的贡献至多
-	\(C(h/(2^{-j-1}\rho))^q(2^{-j}\rho/h)^{k+1}\mu(\mathbb R^n)\)，其比值为 \(2^{-(k+1-q)}<1\)。特别地，\(\mu(\Sigma_a)=0\)，而完整加权积分至多为 \(C\mu(\mathbb R^n)\)。
+	\(C(h/(2^{-j-1}\rho))^q(2^{-j}\rho/h)^{k+1}\mu(\mathbb R^n)\)。从 \(j=0\) 起把这些上界相加，公比为 \(2^{-(k+1-q)}<1\)，即得所需估计。令 \(\rho\uparrow h\)，并注意到 \(d\ge h\) 时权重不超过一，便知完整加权积分至多为 \(C\mu(\mathbb R^n)\)。
 
-	先假设 \(k\ge1\)。切片质量估计\eqref{g3:eq:normal-slice-mass}允许在每个二进区间 \((\rho/2,\rho)\) 内选取良好半径 \(t\)，使
+	先设 \(k\ge1\)。因 \(d\) 是 \(1\)-Lipschitz 函数，由式\eqref{g3:eq:normal-slice-mass}和\eqref{g3:eq:good-center-tube}，
 	\[
-	\mathbf M\langle T,d,t\rangle
+	\int_{\rho/2}^{\rho}\mathbf M(\langle T,d,t\rangle)\,\mathrm dt
+	\le\|T\|(\{d<\rho\})\le C(\rho/h)^{k+1}\mathbf M(T).
+	\]
+	在此区间内，切片质量不超过其平均值两倍的 \(t\) 占至少一半测度。这些 \(t\) 满足
+	\[
+	\mathbf M(\langle T,d,t\rangle)
 	\le C\rho^k h^{-k-1}\mathbf M(T).
 	\]
-	同时避开所有限制、切片与整数性结论的零测例外集，取这样的一列 \(t_j\downarrow0\)。写
-	\(T_j=T\llcorner\{d>t_j\}\)，由切片定义与 \(\partial T\) 的限制公式，
+	还要求 \(T\) 和 \(\partial T\) 的截断保持正规，且 \(\|T\|+\|\partial T\|\) 在 \(\{d=t\}\) 上无质量。若 \(T\) 为整数流，再要求截断和切片保持整数性。由\cref{g3:thm:normal-current-slicing,g3:thm:integer-current-slicing}和测度的有限性，这些附加条件只排除零测集。对 \(\rho=2^{-j}h\)（\(j\ge1\)）依次选取这样的 \(t_j\in(\rho/2,\rho)\)，则 \(t_j\downarrow0\)。记
 	\[
-	\partial T_j=(\partial T)\llcorner\{d>t_j\}-\langle T,d,t_j\rangle.
+	T_j=T\llcorner\{d>t_j\},\quad
+	B_j=(\partial T)\llcorner\{d>t_j\},\quad
+	L_j=\langle T,d,t_j\rangle.
 	\]
-	将 \(r\) 和线性同伦
-	\(H(s,x)=(1-s)x+sr(x)\) 用于这些支集远离 \(\Sigma_a\) 的正规流。推前只需要映射在支集邻域 Lipschitz，可先延拓再使用\cref{g3:prop:current-homotopy}。
+	从 \(T\) 中减去下水平截断，按式\eqref{g3:eq:current-slice-definition}得到
+	\[
+	\partial T_j=B_j-L_j.
+	\]
+	在这些紧支正规流的支集附近，\(r\) 和线性同伦
+	\(H(s,x)=(1-s)x+sr(x)\) 均为 Lipschitz 映射。由\cref{g3:thm:normal-lipschitz-pushforward}，可将它们延拓后取推前，结果与延拓无关。
 
-	位移至多为 \(\sqrt n h\)，故推前的 \(q\) 维质量放大因子至多为 \(C(h/d)^q\)，而同伦作用于 \(q\) 维流时的质量放大因子至多为 \(Ch(h/d)^q\)。在 \(d\) 远离零的部分可以把 \(h/d\) 换成 \(1+h/d\)，不改变以下估计。式\eqref{g3:eq:radial-weight-tail}因此说明，下列三列均在质量范数中收敛：
+	任取 \(k+1\) 个坐标，各移动至多 \(h/2\) 即可到达 \(\Sigma_a\)，故 \(d\le\sqrt{k+1}\,h/2\)。由式\eqref{g3:eq:cubical-radial-bound}，\(r\) 和 \(H(s,\cdot)\) 的局部 Lipschitz 常数均不超过 \(1+Ch/d\le C'h/d\)，同伦的时间速度至多为 \(\sqrt n\,h\)。由式\eqref{g3:eq:current-weighted-pushforward}和\eqref{g3:eq:current-weighted-homotopy}，对 \(q\) 维流，估计推前质量和同伦扫过的质量所用的权重分别为 \(C(h/d)^q\) 和 \(Ch(h/d)^q\)。记 \(I=\lBrack0,1\rBrack\)，我们证明下列四个极限在质量范数中存在。
 	\[
 	\begin{aligned}
-	Q&=\lim_j r_\#T_j,\\
-	R_0&=-\lim_j H_\#([0,1]\times T_j),\\
-	S_0&=-\lim_j H_\#([0,1]\times
-	((\partial T)\llcorner\{d>t_j\})).
+	Q&=\lim_j r_\#T_j,&
+	B&=\lim_j r_\#B_j,\\
+	R_0&=-\lim_j H_\#(I\times T_j),&
+	S_0&=-\lim_j H_\#(I\times B_j).
 	\end{aligned}
 	\]
-	例如两个不同删管尺度之间的 \(r_\#T\) 差，由 \(q=k\) 的尾估计控制为 \(C\rho\mathbf M(T)/h\)；相应同伦差至多为 \(C\rho\mathbf M(T)\)。有限质量流空间是有限维向量测度的完备空间，所以这些极限存在。
-
-	还须处理删管所产生的边界。对上述切片，由 \(d=t_j\) 上的局部 Lipschitz 界，
+	若 \(i>j\)，可在两组支集附近用同一延拓。差 \(T_i-T_j\) 只涉及 \(t_i<d\le t_j\) 的部分，且水平集 \(d=t_j\) 不带质量。用式\eqref{g3:eq:radial-weight-tail}中 \(q=k\) 和 \(q=k-1\) 的估计，分别得到
 	\[
 	\begin{aligned}
-	\mathbf M(r_\#\langle T,d,t_j\rangle)
+	\mathbf M(r_\#T_i-r_\#T_j)&\le C(t_j/h)\mathbf M(T),\\
+	\mathbf M(r_\#B_i-r_\#B_j)&\le C(t_j/h)^2\mathbf M(\partial T).
+	\end{aligned}
+	\]
+	相应同伦差的质量界还多一个因子 \(h\)。四列都是质量范数 Cauchy 列，有限向量测度空间的完备性保证极限存在。
+
+	新产生的边界 \(L_j\) 支于 \(d=t_j\)，且 \(\mathbf M(L_j)\le Ct_j^kh^{-k-1}\mathbf M(T)\)。代入 \(q=k-1\) 的权重，得到
+	\[
+	\begin{aligned}
+	\mathbf M(r_\#L_j)
 	&\le C(t_j/h^2)\mathbf M(T)\longrightarrow0,\\
-	\mathbf M(H_\#([0,1]\times\langle T,d,t_j\rangle))
+	\mathbf M(H_\#(I\times L_j))
 	&\le C(t_j/h)\mathbf M(T)\longrightarrow0.
 	\end{aligned}
 	\]
-	第一式使用切片维数 \(k-1\)，第二式再乘位移尺度 \(h\)。同伦恒等式取极限便得 \(T-Q=\partial R_0+S_0\)；边界推前公式同时给出
+	由推前与边界相容及同伦公式\eqref{g3:eq:current-homotopy}，
 	\[
-	\partial Q=\lim_j r_\#((\partial T)\llcorner\{d>t_j\}).
+	\begin{aligned}
+	\partial(r_\#T_j)&=r_\#B_j-r_\#L_j,\\
+	T_j-r_\#T_j&=-\partial H_\#(I\times T_j)
+	-H_\#(I\times B_j)+H_\#(I\times L_j).
+	\end{aligned}
 	\]
-	用完整加权积分分别估计各极限，得到式\eqref{g3:eq:skeleton-deformation-bounds}。\(\partial S_0=\partial T-\partial Q\)，且 \(\partial R_0=T-Q-S_0\)，所以三个流均正规。支集控制来自每个点和它的同伦轨迹都留在原立方体内。
+	由于 \(\|T\|(\Sigma_a)=0\)，\(T_j\) 在质量范数中趋于 \(T\)。对测试形式取极限，边界算子在弱收敛下连续，故
+	\[
+	\partial Q=B,\qquad T-Q=\partial R_0+S_0.
+	\]
+	用完整加权积分分别估计四个极限，得到式\eqref{g3:eq:skeleton-deformation-bounds}。又有 \(\partial S_0=\partial T-B\)、\(\partial R_0=T-Q-S_0\)，所以三个流均正规。\(r\) 取值于闭的 \(k\) 维骨架，每个点及其同伦轨迹都留在原立方体内。因此形成 \(Q,R_0\) 的各项均支于 \(\operatorname{spt}T\) 的指定闭邻域，形成 \(B,S_0\) 的各项也满足相应的支集界，取极限后这些包含关系仍成立。
 
-	若 \(T\) 为整数流，良好限制和切片由\cref{g3:thm:integer-current-slicing}仍为整数流；Lipschitz 推前及乘积保持整数可整流性。上述三个质量范数极限由\cref{g3:lem:integer-rectifiable-mass-closure}仍整数可整流，边界公式再给出它们的边界也整数可整流。这里用到的是质量范数下的闭合性。
+	若 \(T\) 为整数流，\cref{g3:prop:integer-current-operations}保证四列中的各项都是整数流。由\cref{g3:lem:integer-rectifiable-mass-closure}，四个极限都整数可整流。特别是 \(B=\partial Q\) 整数可整流，再用 \(\partial R_0\) 和 \(\partial S_0\) 的公式便得到三个流均为整数流。
 
-	当 \(k=0\) 时，\(\partial T=0\)，不需要切片项。对有限测度的限制直接定义 \(Q=r_\#T\) 与 \(R_0=-H_\#([0,1]\times T)\)，式\eqref{g3:eq:radial-weight-tail}在 \(q=0\) 时保证删管极限存在，零维同伦公式给出 \(T-Q=\partial R_0\)。取 \(S_0=0\) 即得全部结论；整数零维流是有限个带整数系数点，其每个点只沿一条线段移动。
+	当 \(k=0\) 时，\(T\) 是有限有符号测度，\(\partial T=0\)。对 \(\|T\|\) 几乎每个 \(x\)，\(r(x)\) 有定义。将点质量 \(\delta_x\) 移到 \(r(x)\)，并以 \(T\) 为权对有向线段积分，令
+	\[
+	Q=\int\delta_{r(x)}\,\mathrm dT(x),\qquad
+	R_0=-\int\lBrack x,r(x)\rBrack\,\mathrm dT(x),\qquad S_0=0.
+	\]
+	这两个积分按对测试形式的作用定义。线段长至多为 \(\sqrt n\,h\)，边界为 \(\delta_{r(x)}-\delta_x\)，故有相应质量和支集界，且 \(\partial R_0=T-Q\)。对于整数零维流，这里只涉及有限个带整数系数的点和线段。
 \end{proof}
 
 \subsection{多面体逼近及误差填充}
 \label{g3:subsec:2204:03}
-支于 \(k\) 骨架还不等于多面体流。一个面内仍可能有随位置变化的密度；其变化由面内的边界质量控制。下面先建立所需的 BV 估计。
+支集含于 \(k\) 维骨架的正规流在每个 \(k\) 维面内的密度仍可能随位置变化。要得到多面体流，需要把密度换成常数，又要在整数重数情形下保留整数性。平均值未必是整数，中位数却可以选为整数。下面用面内的变差控制这一替换引起的误差。
 
 \begin{lemma}\label{g3:lem:cube-median-bv}
 	设 \(k\ge1\)，\(F\subset\mathbb R^k\) 为边长 \(h\) 的开立方体，\(u\in BV(F)\)。存在实数中位数 \(b\)，满足
@@ -186,15 +225,26 @@
 	最后一行将 \(u-b\) 在 \(F\) 外补零。若 \(u\) 几乎处处取整数值，\(b\) 可选为整数。
 \end{lemma}
 \begin{proof}
-	分布函数给出中位数；整数值情形选取累计分布首次达到一半的整数即可。若 \(b>0\)，至少一半点上 \(|u|\ge b\)；若 \(b<0\)，至少一半点上 \(|u|\ge-b\)。这证明第一行。
+	取 \(b=\inf\{t:\mathcal L^k\{u\le t\}\ge |F|/2\}\)。因 \(u\) 几乎处处有限，\(b\) 有限。令 \(t\) 从两侧趋于 \(b\)，由测度对单调集合列的连续性得到两个中位数条件。若 \(u\) 几乎处处取整数值，\(b\) 就是累计分布首次达到或超过一半的整数。无论 \(b\) 取何符号，至少有一半的点满足 \(|u|\ge|b|\)，这证明第一行。
 
-	对光滑 \(v\)，在立方体内逐个坐标连接两点，对每条坐标线用微积分基本定理，再对两点积分，得到
+	选取平行于立方体各棱的坐标轴。对定义于 \(\overline F\) 邻域的光滑 \(v\)，依次替换各坐标，用折线在立方体内连接两点。对每段用微积分基本定理，再对两点积分，得到
 	\[
-	\int_F|v-v_F|\le C_kh\int_F|\nabla v|,
-	\qquad v_F=|F|^{-1}\int_Fv.
+	\int_F|v-v_F|\le\frac1{|F|}\int_{F\times F}|v(x)-v(y)|\,\mathrm dx\,\mathrm dy
+	\le C_kh\int_F|\nabla v|,
 	\]
-	例如每次只替换一个坐标，其差由该坐标方向导数在长度 \(h\) 的区间上积分控制；对其余坐标积分并把 \(k\) 项相加，即得此式。该式也适用于 BV 函数：以立方体中心为中心先作比率 \(1-\delta\) 的内缩，再作小尺度卷积，得到定义于闭立方体邻域的光滑函数。内缩后的变差不超过
-	\((1-\delta)^{1-k}|Du|(F)\)，函数在 \(L^1\) 中趋于 \(u\)；随后选取卷积尺度并用下半连续性，就得到保持总变差的光滑逼近。
+	其中 \(v_F=|F|^{-1}\int_Fv\)。事实上，在第 \(i\) 段上用整条坐标线在 \(F\) 内的 \(|\partial_i v|\) 积分控制两端函数值的差。此上界只依赖其余 \(k-1\) 个坐标，对 \(x,y\) 中未用到的 \(k+1\) 个坐标积分给出因子 \(h^{k+1}\)，再除以 \(|F|=h^k\) 即可。
+
+	为把这个估计用于 \(u\in BV(F)\)，记 \(z\) 为立方体中心，取 \(0<\delta<1/2\)，令
+	\[
+	F_\delta=z+(1-\delta)^{-1}(F-z),\qquad
+	u^\delta(x)=u(z+(1-\delta)(x-z)).
+	\]
+	在 \(F_\delta\) 上将变差的对偶公式换元，\(|Du^\delta|(F_\delta)=(1-\delta)^{1-k}|Du|(F)\)。先用连续紧支函数在 \(L^1(F)\) 中逼近 \(u\)，再用换元因子 \((1-\delta)^{-k}\le 2^k\) 控制逼近误差，得 \(u^\delta\to u\) 于 \(L^1(F)\)。由\cref{g3:lem:bv-local-mollification}，可取小于 \(\overline F\) 到 \(\partial F_\delta\) 距离的卷积半径，得到在 \(\overline F\) 邻域光滑的 \(v_\delta\)，满足
+	\[
+	\|v_\delta-u^\delta\|_{L^1(F)}<\delta,\qquad
+	\int_F|\nabla v_\delta|\le (1-\delta)^{1-k}|Du|(F).
+	\]
+	令 \(\delta\downarrow0\)，由变差下半连续性得到 \(v_\delta\) 严格收敛于 \(u\)，故上述平均值估计对 \(u\) 也成立。
 
 	中位数使函数 \(c\mapsto\int_F|u-c|\) 取得最小值。具体地，若 \(c>b\)，在 \(u\le b\) 的至少一半点上绝对值增加 \(c-b\)，其余点上至多减少 \(c-b\)；\(c<b\) 同理。因此
 	\(\int_F|u-b|\le\int_F|u-u_F|\)，证明第二行。
@@ -210,7 +260,7 @@
 	|D(v\chi_F)|(\mathbb R^k)
 	\le C_k\left(h^{-1}\int_F|v|+\int_F|\nabla v|\right).
 	\]
-	用上一段构造的严格光滑逼近处理 \(u-b\)，在全空间使用变差下半连续性，得到同一补零估计。结合第二行即为第三行。
+	用前面构造的光滑严格逼近处理 \(u-b\)，在全空间使用变差下半连续性，得到同一补零估计。结合第二行即为第三行。
 \end{proof}
 
 \termidx[Federer Fleming bianxing dingli]{Federer--Fleming 变形定理}
@@ -220,7 +270,7 @@
 	\[
 	P=\sum_{F\in\mathcal Q_h^k}b_F[F]
 	\]
-	及紧支正规流 \(R\in\mathcal N_{k+1}(\mathbb R^n)\)、\(S\in\mathcal N_k(\mathbb R^n)\)，使
+	及紧支正规流 \(R\in\mathcal N_{k+1}(\mathbb R^n)\)、\(S\in\mathcal N_k(\mathbb R^n)\)（约定 \(\mathcal N_{n+1}(\mathbb R^n)=\{0\}\)），使
 	\begin{equation}\label{g3:eq:deformation-decomposition}
 	T-P=\partial R+S
 	\end{equation}
@@ -233,23 +283,23 @@
 	\mathbf M(S)&\le Ch\mathbf M(\partial T).
 	\end{aligned}
 	\end{equation}
-	常数 \(C=C(n,k)\) 与 \(T,h\) 无关；\(P,R\) 支于 \(\operatorname{spt}T\) 的 \(2\sqrt n h\) 邻域，\(\partial P,S\) 支于 \(\operatorname{spt}\partial T\) 的同样邻域。若 \(T\in\mathcal I_k(\mathbb R^n)\)，则所有 \(b_F\in\mathbb Z\)，且 \(R,S\) 也是整数流。特别地，\(\partial T=0\) 时可取 \(S=0\) 并有 \(\partial P=0\)。
+	常数 \(C=C(n,k)\) 与 \(T,h\) 无关。\(P,R\) 的支集含于 \(\operatorname{spt}T\) 的 \(2\sqrt n h\) 闭邻域，\(\partial P,S\) 的支集含于 \(\operatorname{spt}\partial T\) 的相应闭邻域。若 \(T\in\mathcal I_k(\mathbb R^n)\)，则各系数 \(b_F\) 都是整数，且 \(R,S\) 也是整数流。特别地，\(\partial T=0\) 时可取 \(S=0\) 并有 \(\partial P=0\)。
 \end{theorem}
 \begin{proof}
-	当 \(k<n\) 时，先用\cref{g3:prop:deformation-to-skeleton}得到 \(Q,R_0,S_0\)。当 \(k=n\) 时，取 \(Q=T\)、\(R_0=S_0=0\)；全空间本来就是 \(n\) 骨架。若 \(k=0\)，\(Q\) 已经是顶点上的有限线性组合，直接令 \(P=Q\)、\(R=R_0\)、\(S=0\) 即可。以下设 \(k\ge1\)。
+	当 \(k<n\) 时，先用\cref{g3:prop:deformation-to-skeleton}得到 \(Q,R_0,S_0\)。当 \(k=n\) 时，取 \(Q=T\)、\(R_0=S_0=0\)，因为全空间就是 \(n\) 维骨架。若 \(k=0\)，\(Q\) 紧支且支于离散的顶点集，因而是有限个点流的线性组合，直接令 \(P=Q\)、\(R=R_0\)、\(S=0\) 即可。以下设 \(k\ge1\)。
 
-	对每个 \(k\) 面 \(F\)，在其相对内部 \(F^\circ\) 的小邻域中，\(Q\) 只支于该面的仿射平面。由\cref{g3:prop:normal-plane-bv}，
+	对每个 \(k\) 维面 \(F\)，从 \(\mathbb R^n\) 中去掉 \(\partial F\) 和所有其他 \(k\) 维闭面，得到包含 \(F^\circ\) 的开集，开性来自网格的局部有限性。在这个开集内，\(Q\) 的支集含于 \(F^\circ\)。用等距坐标将 \(F\) 所在的仿射平面等同于 \(\mathbb R^k\)，由\cref{g3:prop:normal-plane-bv}及 \(Q,\partial Q\) 的质量有限性，得到
 	\[
 	Q\llcorner F^\circ=u_F[F],\qquad u_F\in BV(F^\circ),
 	\]
 	并且
 	\[
 	\int_{F^\circ}|u_F|=\|Q\|(F^\circ),\qquad
-	|Du_F|(F^\circ)\le\|\partial Q\|(F^\circ).
+	|Du_F|(F^\circ)=\|\partial Q\|(F^\circ).
 	\]
-	\cref{g3:lem:normal-current-no-lower-skeleton}说明 \(Q\) 不给低维骨架质量，故这些面内表示相加就是全部 \(Q\)。只有有限个面与 \(\operatorname{spt}Q\) 相交。
+	这里 \(u_F[F]\) 表示把面内密度在面外补零所得的流。只有有限个面与 \(\operatorname{spt}Q\) 相交，由\cref{g3:lem:normal-current-no-lower-skeleton}，\(Q\) 在这些面的低维边界上不带质量，故 \(Q=\sum_Fu_F[F]\)。
 
-	在每个面选取\cref{g3:lem:cube-median-bv}的中位数 \(b_F\)，令 \(P=\sum_Fb_F[F]\)。中位数第一条估计给出
+	在每个面上按\cref{g3:lem:cube-median-bv}为 \(u_F\) 选取中位数 \(b_F\)，令 \(P=\sum_Fb_F[F]\)。式\eqref{g3:eq:cube-median-estimates}的第一行给出
 	\[
 	\mathbf M(P)=\sum_F|b_F|h^k\le2\mathbf M(Q).
 	\]
@@ -258,25 +308,27 @@
 	\mathbf M(Q-P)\le Ch\mathbf M(\partial Q),\qquad
 	\mathbf M(\partial(Q-P))\le C\mathbf M(\partial Q).
 	\end{equation}
-	在第二式中，每个面上的 \((u_F-b_F)[F]\) 都先补零，故它在面边界上的跳跃也已包括；相邻面抵消只能减小求和后的质量。由 \(\partial P=\partial Q-\partial(Q-P)\)，再得 \(\mathbf M(\partial P)\le C\mathbf M(\partial Q)\)。
+	第二式要计入每个面上 \((u_F-b_F)[F]\) 的边界。把 \(u_F-b_F\) 在面外补零，由式\eqref{g3:eq:cube-median-estimates}的第三行，所得函数在整个仿射平面上属于 BV。按\cref{g3:prop:normal-plane-bv}证明中的分部积分，边界质量等于这个函数的全变差，已包含面边缘处的跳跃。相邻面的边界若有抵消，求和后的质量只会更小。由 \(\partial P=\partial Q-\partial(Q-P)\)，再得 \(\mathbf M(\partial P)\le C\mathbf M(\partial Q)\)。
 
 	现在取
 	\[
 	R=R_0,\qquad S=S_0+(Q-P).
 	\]
-	代入 \(T-Q=\partial R_0+S_0\) 即得分解，前述估计与式\eqref{g3:eq:skeleton-deformation-bounds}给出全部质量界。若面内 \(|Du_F|\) 为零，\(u_F\) 几乎处处为常数，\(Q-P\) 在该面上为零。因此 \(Q-P\) 所占的面必接触 \(\operatorname{spt}\partial Q\)，其每一点距此支集至多为一个面直径。这与先前支集控制相加，给出 \(S,\partial P\) 的 \(2\sqrt n h\) 邻域界；\(P,R\) 同理。
+	代入 \(T-Q=\partial R_0+S_0\) 即得分解，前述估计与式\eqref{g3:eq:skeleton-deformation-bounds}给出全部质量界。
 
-	若 \(T\) 为整数流，\(Q,R_0,S_0\) 为整数流，\(u_F\) 几乎处处为整数，可以选取整数中位数。所以 \(P\) 及其多面体边界都是整数可整流流，\(Q-P\) 及其边界也整数可整流，所构造的 \(R,S\) 是整数流。\(\partial T=0\) 时，式\eqref{g3:eq:deformation-mass-bounds}迫使 \(S=0\)、\(\partial P=0\)。
+	若 \(b_F\ne0\)，则 \(\|Q\|(F^\circ)>0\)，故 \(F\) 接触 \(\operatorname{spt}Q\)。若 \((u_F-b_F)[F]\ne0\)，则由中位数估计 \(\|\partial Q\|(F^\circ)=|Du_F|(F^\circ)>0\)，故 \(F\) 接触 \(\operatorname{spt}\partial Q\)。每个面的直径至多为 \(\sqrt n\,h\)，所以 \(P\) 的支集中的每一点距 \(\operatorname{spt}Q\) 至多为 \(\sqrt n\,h\)，\(Q-P\) 及其边界的支集中的每一点距 \(\operatorname{spt}\partial Q\) 也至多为 \(\sqrt n\,h\)。结合 \(S\) 和 \(\partial P\) 的表达式以及第一步的支集控制，便得到所需的闭邻域界。
+
+	若 \(T\) 为整数流，\(Q,R_0,S_0\) 为整数流。在 \(F^\circ\) 上，\(u_F\) 是相对于固定面取向的带符号整数重数，故可选取整数中位数。所以 \(P\) 及其多面体边界都是整数可整流流，\(Q-P\) 及其边界也整数可整流，所构造的 \(R,S\) 是整数流。\(\partial T=0\) 时，式\eqref{g3:eq:deformation-mass-bounds}便使 \(S=0\)、\(\partial P=0\)。
 \end{proof}
 
-该分解区分两种误差：\(R\) 记录流本身移动时扫过的 \((k+1)\) 维区域，\(S\) 记录边界移动和面内密度调整造成的 \(k\) 维误差。闭流的边界没有移动，第二种误差完全消失。对一般有边界流，\(S\) 的质量随网格尺度成正比地趋零。
+分解中的 \(R\) 记录流本身移动时扫过的 \((k+1)\) 维区域，\(S\) 记录边界移动和面内密度调整造成的 \(k\) 维误差。对闭流，后一项为零。对一般紧支正规流，后一项的质量至多为 \(Ch\mathbf M(\partial T)\)。
 
-\subsection{网格尺度和统一常数}
+\subsection{一致的多面体逼近}
 \label{g3:subsec:2204:04}
-以上证明中，所有选点坏集比例、坐标投影片数和中位数估计的常数都只依赖维数。也可先在单位网格完成构造，再用伸缩 \(d_h(x)=hx\) 转回一般网格：\(j\) 维流的质量乘以 \(h^j\)，所以 \(R\) 比 \(T\) 多一个 \(h\)，\(S\) 比 \(\partial T\) 多一个 \(h\)。这说明误差估计中的尺度幂次来自维数，而不是逐个流另选的常数。
+变形定理的常数只依赖 \(n,k\)。也可先在单位网格完成构造，再用伸缩 \(d_h(x)=hx\) 转回一般网格。伸缩将 \(j\) 维流的质量乘以 \(h^j\)，所以 \(R\) 的质量界比 \(T\) 多一个因子 \(h\)，\(S\) 的质量界比 \(\partial T\) 也多一个因子 \(h\)。这样，即使不同的流需要选择不同的投影中心，仍可在同一网格上作一致的逼近。
 
 \begin{corollary}\label{g3:cor:uniform-polyhedral-flat-approximation}
-	设 \(K\subset\mathbb R^n\) 紧，\(A<\infty\)。对所有支于 \(K\) 且
+	设 \(0\le k\le n\)，\(K\subset\mathbb R^n\) 紧，\(0\le A<\infty\)。对所有支集含于 \(K\) 且
 	\(\mathbf M(T)+\mathbf M(\partial T)\le A\) 的正规 \(k\) 流，在每个固定网格尺度 \(h>0\) 上均可选取多面体流 \(P_h(T)\)，使
 	\[
 	\mathcal F(T-P_h(T))\le C_{n,k}hA.
@@ -284,15 +336,15 @@
 	当 \(h\) 固定时，这些多面体流属于同一个有限维向量空间，其系数一致有界。
 \end{corollary}
 \begin{proof}
-	将\eqref{g3:eq:deformation-decomposition}代入平坦范数的定义，得到
-	\(\mathcal F(T-P)\le\mathbf M(R)+\mathbf M(S)\le ChA\)。多面体支集包含于固定紧邻域 \(K_{2\sqrt n h}=\{x:\operatorname{dist}(x,K)\le2\sqrt n h\}\)，只涉及其中有限个网格面。各面内部不交，故
+	将式\eqref{g3:eq:deformation-decomposition}中的 \(S\) 取作余项，\(R\) 取作填充，由平坦范数的定义得到
+	\(\mathcal F(T-P)\le\mathbf M(R)+\mathbf M(S)\le ChA\)。\(P\) 的支集包含于固定紧集 \(K_{2\sqrt n h}=\{x:\operatorname{dist}(x,K)\le2\sqrt n h\}\)，只有有限个网格面与此紧集相交。各同维面的相对内部两两不相交，故
 	\(\mathbf M(P)=h^k\sum_F|b_F|\le CA\)，从而每个系数的绝对值至多为 \(CAh^{-k}\)。
 \end{proof}
 
-这条推论把一个无限维流族，在任意给定误差下放入一个有限维有界集合的邻域。下一节的紧性证明将先固定 \(h\) 处理这些有限个系数，再令 \(h\) 趋零。
+因此，对任意给定的平坦范数误差，只要选取足够小的 \(h\)，整个流族都能由同一个有限维空间里的有界集合来逼近。下一节的紧性证明将先固定 \(h\) 处理这些有限个系数，再令 \(h\) 趋零。
 
 \ProseParagraphBreak
-整数系数还给出一个不同用途：非零网格流至少占据一整份面质量。因此质量小于 \(h^k\) 的整数网格 \(k\) 流只能为零。
+若网格流的系数为整数，每个非零项的质量至少为 \(h^k\)。因此，质量小于 \(h^k\) 的整数网格 \(k\) 维流只能为零。对一个整数闭流，选择使网格近似恰好消失的尺度，变形定理就直接给出填充。
 
 \begin{corollary}\label{g3:cor:integral-cycle-isoperimetric}
 	设 \(1\le k<n\)，\(T\in\mathcal I_k(\mathbb R^n)\) 紧支且 \(\partial T=0\)。存在紧支整数 \((k+1)\) 流 \(V\)，满足
@@ -300,8 +352,8 @@
 	\partial V=T,\qquad
 	\mathbf M(V)\le C_{n,k}\mathbf M(T)^{(k+1)/k}.
 	\]
-	若 \(T\ne0\)，可使 \(V\) 支于 \(\operatorname{spt}T\) 的
-	\(C_{n,k}\mathbf M(T)^{1/k}\) 邻域。
+	若 \(T\ne0\)，可使 \(V\) 的支集含于 \(\operatorname{spt}T\) 的
+	\(C_{n,k}\mathbf M(T)^{1/k}\) 闭邻域。
 \end{corollary}
 \begin{proof}
 	\(T=0\) 时取 \(V=0\)。否则记变形定理中控制 \(\mathbf M(P)\) 的常数为 \(C_0\)，选择
@@ -312,5 +364,5 @@
 	矛盾。故 \(P=0\)。又因 \(\partial T=0\)，\(S=0\)，分解变为 \(T=\partial R\)。取 \(V=R\)，质量和支集界由变形定理立即得到。
 \end{proof}
 
-这里得到的是维数常数控制的填充估计；\chapref{g3:ch:21}为余维一集合证明的尖锐 Euclid 等周不等式还确定了最佳常数。两种估计分别服务于几何极值和一般整数流的填充。
+这里的填充估计适用于一般余维的整数闭流，给出了质量的幂次和只依赖维数的常数。\chapref{g3:ch:21}对有限周长集合证明的 Euclid 等周不等式还确定了最佳常数。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

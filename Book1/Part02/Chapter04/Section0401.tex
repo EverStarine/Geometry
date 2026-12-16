@@ -15,231 +15,304 @@
 \section{拓扑与映射的基本构造}
 \label{g1:sec:0401}
 
-在平面中判断一条曲线是否连续，可以测量点的距离；把曲线的两个端点识别后，距离公式却未必还合用。我们仍希望知道哪些点足够接近、原来的连续映射何时能通过识别后的空间。开集提供了一套能同时处理这两种情形的语言。子空间和积空间的拓扑由映入它们的映射刻画，商拓扑则由从商空间映出的映射刻画。
+把区间 \([0,1]\) 的两个端点粘成一点后，原来的距离公式 \(|s-t|\) 就不能直接用了。用 \(0\) 代表粘合点时，它到 \(1/4\) 的距离是 \(1/4\)，用 \(1\) 代表时却是 \(3/4\)。即使还没有选定新的距离，我们也可以先规定哪些集合是开集，再用开集来判断映射是否连续。例如，给定区间上的连续映射 \(f\)，在什么条件下它能在粘合后的空间上定义一个连续映射？
 
 \subsection{度量拓扑、拓扑基及连续性}
 \label{g1:subsec:0401:01}
 
-Euclid 开球有两个与具体半径无关的性质：开集的任意并仍开，有限个开集的交仍开。第二个条件只能要求有限交，例如实直线上的开区间 \((-1/m,1/m)\) 的交是单点集 \(\{0\}\)。我们把这两项性质保留下来，允许点附近的形状由问题决定。
+Euclid 空间中，任意多个开集的并和有限多个开集的交仍是开集。这里对交的个数有所限制，因为实直线上的开区间 \((-1/m,1/m)\)（\(m=1,2,\ldots\)）的交只有一个点 \(0\)，不再是开集。把这些运算性质作为公理，就可以在没有指定距离的集合上谈论开集。
 
-\begin{definition}[拓扑空间]\label{g1:def:topology}
-	设 \(X\) 为集合。若其子集族 \(\mathcal T\) 含 \(\varnothing,X\)，对任意并和有限交封闭，则称 \(\mathcal T\) 为 \(X\) 上的一个\term[tuopu]{拓扑}[topology]，称 \((X,\mathcal T)\) 为\term[tuopukongjian]{拓扑空间}[topological space]。\(\mathcal T\) 中的集合称为\term[kaiji]{开集}[open set]，开集的补集称为\term[biji]{闭集}[closed set]。若 \(N\subseteq X\) 包含一个含 \(x\) 的开集，则称 \(N\) 为 \(x\) 的\term[linyu]{邻域}[neighborhood]。
+\begin{definition}\label{g1:def:topology}
+	设 \(X\) 为集合。若其子集族 \(\mathcal T\) 包含 \(\varnothing\) 与 \(X\)，并且对任意并和有限交都封闭，则称 \(\mathcal T\) 为 \(X\) 上的一个\term[tuopu]{拓扑}[topology]，称 \((X,\mathcal T)\) 为\term[tuopukongjian]{拓扑空间}[topological space]。\(\mathcal T\) 中的成员称为\term[kaiji]{开集}[open set]，开集的补集称为\term[biji]{闭集}[closed set]。若子集 \(N\subseteq X\) 包含一个含点 \(x\) 的开集，则称 \(N\) 为 \(x\) 的\term[linyu]{邻域}[neighborhood]。
 \end{definition}
 
-邻域本身不必开；“开邻域”才同时要求开性。由补集运算，任意闭集的交和有限闭集的并仍闭。\(\varnothing\) 与 \(X\) 既开又闭，因此“开”与“闭”并非互相排斥的两种分类。一个集合也可以既不开又不闭，例如通常实直线中的 \([0,1)\)。
+邻域本身若是开集，就称为开邻域。例如在通常的实直线上，\([-1,1]\) 和 \((-1,1)\) 都是 \(0\) 的邻域，其中只有后者是开邻域。由补集的运算法则，闭集对任意交和有限并封闭。空集 \(\varnothing\) 与全空间 \(X\) 互为补集，二者既开又闭。也有子集既不开又不闭，例如通常实直线中的 \([0,1)\)。
 
 \ProseParagraphBreak
-对 \(A\subseteq X\)，所有包含于 \(A\) 的开集之并称为它的\term[neibu]{内部}[interior]，记为 \(\operatorname{Int}_X A\)；所有包含 \(A\) 的闭集之交称为它的\term[bibao]{闭包}[closure]\symidx{\(\overline A\)：子集的闭包}，记为 \(\overline A^{\,X}\)，环境明确时省去上标。它们分别是包含于 \(A\) 的最大开集和包含 \(A\) 的最小闭集。集合 \(\overline A\setminus\operatorname{Int}_X A\) 称为 \(A\) 的\term[bianjie]{边界}[boundary]\symidx{\(\partial A\)：子集的拓扑边界}\symidx{\(\operatorname{int}A\)：子集的内部}，记为 \(\partial_X A\)。这里的边界由所在空间决定；同一子集放入较小的环境，边界可能改变。
+
+对 \(A\subseteq X\)，所有包含在 \(A\) 中的开集之并称为 \(A\) 的\term[neibu]{内部}[interior]，记为 \(\operatorname{int}_X A\)。所有包含 \(A\) 的闭集之交称为 \(A\) 的\term[bibao]{闭包}[closure]\symidx{\(\overline A\)：子集的闭包}，记为 \(\overline A^{\,X}\)，环境空间明确时常省去上标。内部是包含在 \(A\) 中的最大开集，闭包是包含 \(A\) 的最小闭集。两者之差 \(\overline A\setminus\operatorname{int}_X A\) 称为 \(A\) 的\term[bianjie]{边界}[boundary]\symidx{\(\partial A\)：子集的拓扑边界}\symidx{\(\operatorname{int}A\)：子集的内部}，记为 \(\partial_X A\)。这些记号中的 \(X\) 指明了在哪个空间中取开集和闭集。
 
 \begin{proposition}\label{g1:prop:closure-neighborhood}
 	设 \(A\) 为拓扑空间 \(X\) 的子集。点 \(x\) 属于 \(\overline A\)，当且仅当 \(x\) 的每个开邻域都与 \(A\) 相交。此外，
 	\[
-		X\setminus\overline A=\operatorname{Int}_X(X\setminus A).
+		X\setminus\overline A=\operatorname{int}_X(X\setminus A).
 	\]
 \end{proposition}
 \begin{proof}
-	若 \(x\notin\overline A\)，则开集 \(X\setminus\overline A\) 是一个不交 \(A\) 的邻域。反之，若存在含 \(x\) 的开集 \(U\) 与 \(A\) 不交，则闭集 \(X\setminus U\) 包含 \(A\)，所以 \(\overline A\subseteq X\setminus U\)，特别是 \(x\notin\overline A\)。这个判据同时说明，\(x\notin\overline A\) 等价于它属于 \(X\setminus A\) 中的某个开集，给出所写等式。
+	若 \(x\notin\overline A\)，则 \(X\setminus\overline A\) 是 \(x\) 的一个与 \(A\) 不相交的开邻域。反过来，若 \(x\) 的某个开邻域 \(U\) 与 \(A\) 不相交，则闭集 \(X\setminus U\) 包含 \(A\)，故也包含 \(\overline A\)，从而 \(x\notin\overline A\)。这就证明了第一个断言。又因为 \(U\) 与 \(A\) 不相交等价于 \(U\subseteq X\setminus A\)，所以这样的开邻域存在恰好说明 \(x\in\operatorname{int}_X(X\setminus A)\)。
 \end{proof}
 
-若 \(\overline A=X\)，称 \(A\) 在 \(X\) 中\term[choumi]{稠密}[dense]。由刚才的判据，这等价于 \(A\) 与每个非空开集相交；有理数在通常实直线中稠密，就是这一条件的熟悉例子。
+当 \(\overline A=X\) 时，称 \(A\) 在 \(X\) 中\term[choumi]{稠密}[dense]。由\cref{g1:prop:closure-neighborhood}，这等价于 \(A\) 与 \(X\) 的每一个非空开集都相交。例如，通常实直线中的每个非空开集都包含一个非空开区间，其中必有有理数，故 \(\mathbb Q\) 在 \(\mathbb R\) 中稠密。
 
 \ProseParagraphBreak
-度量通过开球产生拓扑。
 
-\begin{definition}[度量及其拓扑]\label{g1:def:metric-topology}
-	设 \(X\) 为集合。若函数 \(d:X\times X\to[0,\infty)\) 对所有 \(x,y,z\in X\) 都满足
+在实直线上，判断一个集合是否开，只需看它是否在每一点附近都包含一段以该点为中心的开区间。把开区间换成开球，同样的判据就适用于一般的度量空间。
+
+\begin{definition}\label{g1:def:metric-topology}
+	设 \(X\) 为集合。若函数 \(d:X\times X\to[0,\infty)\) 对所有 \(x,y,z\in X\) 都满足正定性、对称性与三角不等式
 	\[
 		d(x,y)=0\Longleftrightarrow x=y,\qquad d(x,y)=d(y,x),\qquad d(x,z)\le d(x,y)+d(y,z),
 	\]
-	则称这个函数为\term[duliang]{度量}[metric]。记 \(B_d(x,r)=\{y:d(x,y)<r\}\)，其中 \(r>0\)。规定 \(U\subseteq X\) 开，当且仅当每个 \(x\in U\) 都有 \(r>0\) 使 \(B_d(x,r)\subseteq U\)；所得拓扑称为 \(d\) 的\term[duliangtuopu]{度量拓扑}[metric topology]。
+	则称 \(d\) 为 \(X\) 上的\term[duliang]{度量}[metric]，称 \((X,d)\) 为度量空间。对 \(x\in X\) 与 \(r>0\)，记开球 \(B_d(x,r)=\{y\in X:d(x,y)<r\}\)。规定 \(U\subseteq X\) 是开集，当且仅当对每个 \(x\in U\) 都存在 \(r>0\) 使 \(B_d(x,r)\subseteq U\)。所得拓扑称为 \(d\) 诱导的\term[duliangtuopu]{度量拓扑}[metric topology]。
 \end{definition}
 
-这确实给出拓扑：并集中的点已经落在某一个成员中，可沿用该成员提供的球；有限交中的点可取有限个正半径的最小值。每个球本身也开，因为若 \(y\in B_d(x,r)\)，则三角不等式给出
+空集与 \(X\) 都满足上述条件。若一点属于若干开集的并，它就属于其中某个开集，在这个开集中选取开球即可。若一点属于有限个开集的交，可以在各个开集中以此点为中心选取开球，再取这些半径的最小值。这个最小值仍为正，相应的开球就包含在交集中。可见上述规定确实给出拓扑。每个开球 \(B_d(x,r)\) 本身也是开集，因为对 \(y\in B_d(x,r)\)，三角不等式给出
 \[
 	B_d\bigl(y,r-d(x,y)\bigr)\subseteq B_d(x,r).
 \]
-前三章使用的 Euclid 距离就是这个定义的例子。另一个例子是离散度量：不同点的距离都取 \(1\)。此时每个单点都是半径 \(1/2\) 的球，所有子集都开；这一拓扑称为\term[lisantuopu]{离散拓扑}[discrete topology]。在另一端，只有 \(\varnothing,X\) 开的拓扑称为\term[pingfantuopu]{平凡拓扑}[indiscrete topology]。当 \(X\) 至少有两个点时，平凡拓扑不能来自度量，因为度量总能用足够小的球区分不同点。
+Euclid 距离在 \(\mathbb R^n\) 上诱导通常的拓扑。若在集合 \(X\) 上规定 \(d(x,x)=0\)，不同两点之间的距离恒为 \(1\)，就得到离散度量。这时 \(B_d(x,1/2)=\{x\}\)，所以每个单点集都是开集。每个子集都是单点集的并，因而也都是开集，这样的拓扑称为\term[lisantuopu]{离散拓扑}[discrete topology]。
+
+\ProseParagraphBreak
+
+另一个极端是只取 \(\varnothing\) 与 \(X\) 为开集，这样的拓扑称为\term[pingfantuopu]{平凡拓扑}[indiscrete topology]。若 \(X\) 中有不同的两点 \(x,y\)，则任何度量 \(d\) 都给出一个包含 \(x\) 而不包含 \(y\) 的开球 \(B_d(x,d(x,y))\)，因而不能诱导平凡拓扑。
 
 \begin{definition}\label{g1:def:topological-basis}
-	设 \(X\) 为拓扑空间，\(\mathcal B\) 是它的一族开集。若对任意开集 \(U\) 和 \(x\in U\)，都存在 \(B\in\mathcal B\) 使 \(x\in B\subseteq U\)，则称这族开集为一个\term[tuopuji]{拓扑基}[topological basis]。等价地，每个开集都是若干基元素的并。
+	设 \(X\) 为拓扑空间，\(\mathcal B\) 是它的一族开集。若对任意开集 \(U\subseteq X\) 及其中任意一点 \(x\in U\)，都存在 \(B\in\mathcal B\) 使 \(x\in B\subseteq U\)，则称这族开集为该拓扑的一个\term[tuopuji]{拓扑基}[topological basis]。等价地，\(X\) 中的每个开集都等于若干基元素的并。
 \end{definition}
 
-基把“检查所有开集”缩减为“检查一批足够小的开集”。度量空间的全体开球构成基；实直线中有理端点的开区间也构成基，因为每个开区间内部的点都能夹在两个合适的有理数之间。
+度量空间的全体开球构成度量拓扑的一组基。实直线上的开区间还可以只取端点为有理数的那些。事实上，若开集 \(U\) 含有 \(x\)，先取 \(a<x<b\) 使 \((a,b)\subseteq U\)，再取有理数 \(p,q\) 使 \(a<p<x<q<b\)，就有 \(x\in(p,q)\subseteq U\)。反过来，若先给出一族子集，怎样判断它们能否作为某个拓扑的基？
 
 \begin{proposition}\label{g1:prop:basis-test}
-	设 \(\mathcal B\) 为集合 \(X\) 的子集族。它是某个拓扑的基，当且仅当它覆盖 \(X\)，并且对任意 \(B_1,B_2\in\mathcal B\) 及 \(x\in B_1\cap B_2\)，存在 \(B_3\in\mathcal B\) 使 \(x\in B_3\subseteq B_1\cap B_2\)。此时全体基元素的并组成唯一的相应拓扑。
+	设 \(\mathcal B\) 为集合 \(X\) 的一族子集。它是某个拓扑的基，当且仅当它覆盖 \(X\)，并且对任意 \(B_1,B_2\in\mathcal B\) 及 \(x\in B_1\cap B_2\)，总存在 \(B_3\in\mathcal B\) 使 \(x\in B_3\subseteq B_1\cap B_2\)。此时基元素的任意并（包括空并）组成唯一的相应拓扑。
 \end{proposition}
 \begin{proof}
-	若已经是拓扑基，覆盖性质来自开集 \(X\)，交集条件来自开集 \(B_1\cap B_2\)。反过来，把所有基元素的并组成的集合族记为 \(\mathcal T\)。空并是 \(\varnothing\)，覆盖条件给出 \(X\in\mathcal T\)，任意并显然仍在 \(\mathcal T\) 中。若 \(x\in U\cap V\)，其中 \(U,V\in\mathcal T\)，可先找含 \(x\) 的基元素 \(B_1\subseteq U\)、\(B_2\subseteq V\)，再由假设找到 \(B_3\subseteq U\cap V\)。因此 \(U\cap V\) 也是基元素的并。有限交由归纳得到，故 \(\mathcal T\) 为拓扑，且 \(\mathcal B\) 是它的基。任何以 \(\mathcal B\) 为基的拓扑都必须由这些并组成，所以唯一。
+	若 \(\mathcal B\) 是某个拓扑的基，则把基的定义分别用于开集 \(X\) 和 \(B_1\cap B_2\)，就得到覆盖条件和交集条件。
+
+	反过来，设这两个条件成立，令 \(\mathcal T\) 由 \(\mathcal B\) 中元素的任意并组成。空并给出 \(\varnothing\in\mathcal T\)，覆盖条件给出 \(X\in\mathcal T\)，而并集的并仍是基元素的并。为验证有限交封闭性，只需证明 \(U,V\in\mathcal T\) 时 \(U\cap V\in\mathcal T\)。对 \(x\in U\cap V\)，按 \(\mathcal T\) 的定义可选取 \(B_1,B_2\in\mathcal B\) 使 \(x\in B_1\subseteq U\) 且 \(x\in B_2\subseteq V\)。由交集条件，存在 \(B_3\in\mathcal B\) 使
+	\[
+		x\in B_3\subseteq B_1\cap B_2\subseteq U\cap V.
+	\]
+	因此 \(U\cap V\) 是其中所含基元素的并，属于 \(\mathcal T\)。这就证明了 \(\mathcal T\) 是拓扑，且以 \(\mathcal B\) 为基。任何以 \(\mathcal B\) 为基的拓扑，其开集也恰为基元素的任意并，故只能是 \(\mathcal T\)。
 \end{proof}
 
 \begin{definition}\label{g1:def:continuous-map}
-	设 \(f:X\to Y\) 为拓扑空间之间的映射。若每个开集 \(V\subseteq Y\) 的原像 \(f^{-1}(V)\) 都在 \(X\) 中开，则称其为\term[lianxuyingshe]{连续映射}[continuous map]。
+	设 \(f:X\to Y\) 为拓扑空间之间的映射。若 \(Y\) 中每个开集 \(V\) 的原像 \(f^{-1}(V)\) 都在 \(X\) 中是开集，则称 \(f\) 为\term[lianxuyingshe]{连续映射}[continuous map]。
 \end{definition}
 
-这个定义也可只在目标的一组基上检验，因为原像保持任意并。它等价于闭集的原像闭；还等价于逐点条件：对每个 \(x\in X\) 及 \(f(x)\) 的开邻域 \(V\)，存在 \(x\) 的开邻域 \(U\)，使 \(f(U)\subseteq V\)。确实，连续时可取 \(U=f^{-1}(V)\)；反之，各点提供的 \(U\) 把 \(f^{-1}(V)\) 表成开集的并。在度量空间中把 \(V\) 取为 \(\varepsilon\)-球，并在 \(U\) 中取一个 \(\delta\)-球，就恢复了分析学中的 \(\varepsilon\)--\(\delta\) 条件。
+检验连续性时只需考察目标空间一组基中各元素的原像，因为每个开集都是基元素的并，而原像运算与任意并交换。由 \(f^{-1}(Y\setminus S)=X\setminus f^{-1}(S)\) 还可知，\(f\) 连续等价于 \(Y\) 中每个闭集的原像都在 \(X\) 中闭。
 
 \ProseParagraphBreak
-在一般拓扑空间中，给定序列 \((x_m)\)。如果 \(x\) 的每个开邻域都包含该序列从某一项起的全部项，就称该序列\term[shoulian]{收敛}[converge]于 \(x\)，记为 \(x_m\to x\)。连续映射保持这种收敛：若 \(x_m\to x\)，则对 \(f(x)\) 的每个开邻域 \(V\)，连续性使 \(f^{-1}(V)\) 成为 \(x\) 的开邻域，因而最终 \(x_m\in f^{-1}(V)\)，即最终 \(f(x_m)\in V\)。所以 \(f(x_m)\to f(x)\)。
+
+也可以逐点检验连续性。对每个 \(x\in X\) 和 \(f(x)\) 的每个开邻域 \(V\)，要求存在 \(x\) 的开邻域 \(U\) 使 \(f(U)\subseteq V\)。若 \(f\) 连续，取 \(U=f^{-1}(V)\) 即可。反过来，若这一条件成立，则对任意开集 \(V\subseteq Y\)，每个 \(x\in f^{-1}(V)\) 都有开邻域 \(U_x\subseteq f^{-1}(V)\)。于是 \(f^{-1}(V)=\bigcup_{x\in f^{-1}(V)}U_x\) 是开集，故 \(f\) 连续。
 
 \ProseParagraphBreak
-恒等映射连续，两个连续映射的复合连续，因为 \((g\circ f)^{-1}(V)=f^{-1}(g^{-1}(V))\)。但一般连续映射不把开集映成开集：常值映射 \(\mathbb R\to\mathbb R\) 已是反例。把每个开集都映成开集的映射称为\term[kaiyingshe]{开映射}[open map]；类似定义\term[biyingshe]{闭映射}[closed map]。连续性检验的是原像，开映射、闭映射检验的是像，三个条件不能混用。
+
+当 \((X,d_X),(Y,d_Y)\) 是度量空间时，每个开邻域都包含以相应点为中心的开球，故只需对每个 \(\varepsilon>0\) 找到 \(\delta>0\)，使 \(f(B_{d_X}(x,\delta))\subseteq B_{d_Y}(f(x),\varepsilon)\)。这就是分析学中的 \(\varepsilon\)--\(\delta\) 条件。
+
+\ProseParagraphBreak
+
+设 \((x_m)\) 是拓扑空间 \(X\) 中的序列。若 \(x\in X\) 的每个开邻域都包含该序列从某一项开始的全部项，就称该序列\term[shoulian]{收敛}[converge]于 \(x\)，记为 \(x_m\to x\)。若 \(f:X\to Y\) 连续且 \(x_m\to x\)，则 \(f(x_m)\to f(x)\)。事实上，对 \(f(x)\) 的任意开邻域 \(V\)，\(f^{-1}(V)\) 是 \(x\) 的开邻域，故从某项起 \(x_m\in f^{-1}(V)\)，即 \(f(x_m)\in V\)。
+
+\ProseParagraphBreak
+
+恒等映射连续，因为每个开集的原像就是它自身。由 \((g\circ f)^{-1}(V)=f^{-1}(g^{-1}(V))\) 可知，连续映射的复合仍然连续。
+
+\ProseParagraphBreak
+
+若映射把定义域的每个开集都映成目标空间中的开集，就称它为\term[kaiyingshe]{开映射}[open map]。若它把每个闭集都映成闭集，就称它为\term[biyingshe]{闭映射}[closed map]。连续性只对原像提出要求。例如，常值映射 \(\mathbb R\to\mathbb R\) 连续，却把非空开区间映到一个单点集。连续映射也未必是闭映射，例如 \(x\mapsto e^x\) 把闭集 \(\mathbb R\) 映到 \(\mathbb R\) 中的非闭集 \((0,\infty)\)。
 
 \begin{definition}\label{g1:def:homeomorphism}
-	设 \(X,Y\) 为拓扑空间。双射 \(f:X\to Y\) 若与逆映射 \(f^{-1}:Y\to X\) 都连续，则称为\term[tongpei]{同胚}[homeomorphism]。存在同胚的两个空间称为同胚的，记为 \(X\cong Y\)。
+	设 \(X,Y\) 为拓扑空间。双射 \(f:X\to Y\) 若自身与逆映射 \(f^{-1}:Y\to X\) 都连续，则称为\term[tongpei]{同胚}[homeomorphism]。如果两个空间之间存在同胚，则称它们是同胚的，记为 \(X\cong Y\)。
 \end{definition}
 
-对连续双射，逆映射连续等价于原映射开，也等价于原映射闭。理由是，逆映射对于集合的原像正是原映射对于该集合的像。因而证明一个显式双射是同胚时，既可以写出逆映射并检查连续性，也可以证明开性或闭性。
+设 \(f:X\to Y\) 是双射。对 \(S\subseteq X\)，\(S\) 在逆映射 \(f^{-1}\) 下的原像恰好是 \(f(S)\)。因此，逆映射连续等价于 \(f\) 是开映射，用闭集检验连续性又知这等价于 \(f\) 是闭映射。若已知 \(f\) 是连续双射，要证明它是同胚，只需再证明它是开映射或闭映射。
 
 \subsection{子空间、积空间与映射的泛性质}
 \label{g1:subsec:0401:02}
 
-圆周 \(S^1=\{(x,y)\in\mathbb R^2:x^2+y^2=1\}\) 上的开集通常不是平面开集：一小段圆弧在平面内没有面积，却应当是圆周上的开集。若把对象放在一个已有空间中，就应把环境的开集限制到这个对象上。
+在单位圆周 \(S^1=\{(x,y)\in\mathbb R^2:x^2+y^2=1\}\) 上，去掉两个端点的一小段圆弧应当是开集。它不包含任何平面开圆盘，却可以写成圆周与一个平面开圆盘的交。这提示我们把环境空间的开集限制到子集上。
 
 \ProseParagraphBreak
-设 \(A\subseteq X\)。集合族 \(\{A\cap U:U\subseteq X\text{ 开}\}\) 在 \(A\) 上组成拓扑，称为\term[zikongjiantuopu]{子空间拓扑}[subspace topology]。公理直接来自交集与并、交运算的相容性。这个定义还说明：子空间 \(A\) 中的闭集恰为 \(A\cap F\)，其中 \(F\) 在 \(X\) 中闭。例如 \([0,1)\) 在子空间 \([0,1]\) 中开，因为它等于 \([0,1]\cap(-1,1)\)；它并不在 \(\mathbb R\) 中开。
+
+设 \(X\) 为拓扑空间，\(A\subseteq X\)。所有形如 \(A\cap U\) 的集合（其中 \(U\) 在 \(X\) 中开）构成 \(A\) 上的\term[zikongjiantuopu]{子空间拓扑}[subspace topology]。事实上，取 \(U=\varnothing,X\) 分别得到 \(\varnothing,A\)，而与 \(A\) 相交的运算保持任意并和有限交。由 \(A\setminus(A\cap U)=A\cap(X\setminus U)\)，子空间 \(A\) 中的闭集恰好形如 \(A\cap F\)，其中 \(F\) 在 \(X\) 中闭。
+
+\ProseParagraphBreak
+
+例如，\([0,1)\) 在 \(\mathbb R\) 中不是开集，在子空间 \([0,1]\) 中却是开集，因为它等于 \([0,1]\cap(-1,1)\)。同一个集合的边界也随之改变。在 \(\mathbb R\) 中它的边界是 \(\{0,1\}\)，在 \([0,1]\) 中它的闭包仍是 \([0,1]\)，但 \(0\) 已是内点，边界只剩 \(\{1\}\)。
 
 \begin{proposition}\label{g1:prop:subspace-universal}
-	设 \(A\subseteq X\) 带子空间拓扑，\(i:A\hookrightarrow X\) 为包含映射。对任意拓扑空间 \(Z\) 及集合映射 \(f:Z\to A\)，\(f\) 连续当且仅当 \(i\circ f\) 连续。
+	设 \(X\) 是拓扑空间，\(A\subseteq X\) 带子空间拓扑，\(i:A\hookrightarrow X\) 为包含映射。对任意拓扑空间 \(Z\) 及映射 \(f:Z\to A\)，\(f\) 连续当且仅当 \(i\circ f\) 连续。
 \end{proposition}
 \begin{proof}
-	包含映射连续，因为 \(i^{-1}(U)=A\cap U\)。所以 \(f\) 连续时复合连续。反过来，若 \(i\circ f\) 连续，则对 \(A\) 中开集 \(A\cap U\)，有 \(f^{-1}(A\cap U)=(i\circ f)^{-1}(U)\)，故原像开。
+	对 \(X\) 的开集 \(U\)，\(i^{-1}(U)=A\cap U\) 在 \(A\) 中开，故 \(i\) 连续。当 \(f\) 连续时，复合 \(i\circ f\) 也连续。反过来，若 \(i\circ f\) 连续，则 \(A\) 中任意开集 \(A\cap U\)（\(U\) 在 \(X\) 中开）的原像 \(f^{-1}(A\cap U)=(i\circ f)^{-1}(U)\) 在 \(Z\) 中开，从而 \(f\) 连续。
 \end{proof}
 
-这一性质把子空间拓扑与映射的目标联系起来：给定连续映射 \(g:Z\to X\)，若它的像包含于 \(A\)，就存在唯一的连续映射 \(f:Z\to A\) 使下图交换。
+由包含映射的连续性，连续映射 \(h:X\to Y\) 在 \(A\) 上的限制 \(h|_A=h\circ i\) 也连续。\cref{g1:prop:subspace-universal}还说明可以缩小目标空间。给定连续映射 \(g:Z\to X\)，只要 \(g(Z)\subseteq A\)，就存在唯一的连续映射 \(f:Z\to A\) 使 \(i\circ f=g\)。下图用两条从 \(Z\) 到 \(X\) 的路径表示这一等式，这时称图是交换的。
 \[
 	\begin{tikzcd}[column sep=large,row sep=large]
 		& A \arrow[d,hook,"i"] \\
 		Z \arrow[ur,dashed,"f"] \arrow[r,"g"'] & X
 	\end{tikzcd}
 \]
-这里“唯一”来自集合映射的取值已经被 \(g\) 决定；拓扑保证这个唯一的映射连续。这类用存在唯一映射来刻画构造的性质称为\term[fanxingzhi]{泛性质}[universal property]。
+等式 \(i\circ f=g\) 要求每个 \(z\in Z\) 都满足 \(f(z)=g(z)\)，这就唯一确定了 \(f\)，而\cref{g1:prop:subspace-universal}保证了它的连续性。像这样用满足指定条件的映射的存在性和唯一性来刻画一种构造，称为给出它的\term[fanxingzhi]{泛性质}[universal property]。
 
 \ProseParagraphBreak
-积空间处理的是把几个量同时记录下来。对拓扑空间 \(X,Y\)，全体开矩形 \(U\times V\) 满足\cref{g1:prop:basis-test}，由它们生成的拓扑称为 \(X\times Y\) 的\term[jituopu]{积拓扑}[product topology]。有限个空间的积同样以 \(\prod_{i=1}^mU_i\) 为基。对任意指标集 \(I\)，积 \(\prod_{i\in I}X_i\) 的基本开集则规定为
+
+若想把两个连续映射 \(f_1:Z\to X\)、\(f_2:Z\to Y\) 合成一个连续映射 \(z\mapsto(f_1(z),f_2(z))\)，自然会考虑开矩形 \(U\times V\)，其中 \(U\) 在 \(X\) 中开，\(V\) 在 \(Y\) 中开。它的原像恰为开集 \(f_1^{-1}(U)\cap f_2^{-1}(V)\)。全体开矩形覆盖 \(X\times Y\)，而且
+\[
+	(U_1\times V_1)\cap(U_2\times V_2)=(U_1\cap U_2)\times(V_1\cap V_2)
+\]
+仍是开矩形。由\cref{g1:prop:basis-test}，它们构成一组基，所得拓扑称为 \(X\times Y\) 的\term[jituopu]{积拓扑}[product topology]。
+
+\ProseParagraphBreak
+
+同样，有限个空间的积以所有开集的乘积 \(\prod_{i=1}^m U_i\) 为基。推广到任意一族拓扑空间 \((X_i)_{i\in I}\) 时，为使原像仍是有限个开集的交，规定 \(\prod_{i\in I}X_i\) 的积拓扑由下列基本开集生成
 \begin{equation}\label{g1:eq:product-basic-open}
 	\bigcap_{i\in F}\pi_i^{-1}(U_i),\qquad F\subseteq I\;\text{有限},\quad U_i\subseteq X_i\;\text{开},
 \end{equation}
-其中 \(\pi_i\) 是第 \(i\) 个坐标投影。也就是说，一次只限制有限个坐标，其余坐标任取。交两个这样的集合仍只限制有限个坐标，所以确实给出一组基。
+其中 \(\pi_i((x_j)_{j\in I})=x_i\) 为第 \(i\) 个坐标投影。每个基本开集只限制有限多个坐标，其余坐标可以自由取值。取 \(F=\varnothing\) 得到整个乘积。两个这样的集合相交，所限制的坐标至多是原来两个有限指标集的并，在同一坐标上的限制取交即可。由\cref{g1:prop:basis-test}，这些集合确实构成一组基。
 
 \begin{proposition}\label{g1:prop:product-universal}
-	设 \(I\) 为指标集，\((X_i)_{i\in I}\) 为拓扑空间族，\(Z\) 为拓扑空间，积空间取积拓扑，\(\pi_i:\prod_{j\in I}X_j\to X_i\) 为坐标投影。映射 \(f:Z\to\prod_iX_i\) 连续，当且仅当每个坐标映射 \(f_i=\pi_i\circ f\) 连续。因此给定连续映射族 \(f_i:Z\to X_i\)，存在唯一的连续映射 \(f\) 满足 \(\pi_i\circ f=f_i\)。
+	设 \(I\) 为指标集，\((X_i)_{i\in I}\) 为一族拓扑空间，\(Z\) 为拓扑空间，积空间取积拓扑，\(\pi_i:\prod_{j\in I}X_j\to X_i\) 为坐标投影。映射 \(f:Z\to\prod_{i\in I}X_i\) 连续，当且仅当每个坐标分量映射 \(f_i=\pi_i\circ f\) 都连续。特别地，给定任意一族连续映射 \(f_i:Z\to X_i\)，存在唯一连续映射 \(f\) 满足 \(\pi_i\circ f=f_i\)。
 \end{proposition}
 \begin{proof}
-	投影 \(\pi_i\) 连续，因为 \(\pi_i^{-1}(U_i)\) 是基本开集。故 \(f\) 连续时各坐标连续。反过来，对\eqref{g1:eq:product-basic-open}中的基本开集，其原像为有限交 \(\bigcap_{i\in F}f_i^{-1}(U_i)\)，所以开。存在唯一的集合映射由 \(f(z)=(f_i(z))_i\) 给出，刚才的判据保证连续。
+	在式\eqref{g1:eq:product-basic-open}中取 \(F=\{i\}\)，可知开集 \(U_i\) 的原像 \(\pi_i^{-1}(U_i)\) 是基本开集，故每个投影 \(\pi_i\) 都连续。若 \(f\) 连续，则各 \(f_i=\pi_i\circ f\) 都连续。
+
+	反过来，若各 \(f_i\) 都连续，则式\eqref{g1:eq:product-basic-open}中的基本开集在 \(f\) 下的原像为 \(\bigcap_{i\in F}f_i^{-1}(U_i)\)，是有限个开集的交，因而在 \(Z\) 中开。只需在基上检验连续性，故 \(f\) 连续。给定各个 \(f_i\) 后，等式 \(\pi_i\circ f=f_i\) 唯一确定了 \(f(z)=(f_i(z))_{i\in I}\)，这就得到最后一个断言。
 \end{proof}
 
-有限积的图示为
+当只有两个因子时，积空间的泛性质可用下图表示。
 \[
 	\begin{tikzcd}[column sep=large,row sep=large]
 		& Z \arrow[dl,"f_1"'] \arrow[d,dashed,"f"] \arrow[dr,"f_2"] & \\
 		X_1 & X_1\times X_2 \arrow[l,"\pi_1"] \arrow[r,"\pi_2"'] & X_2 .
 	\end{tikzcd}
 \]
-如果在无限积中允许每个坐标都受一个开集限制，所得的是通常更细的盒拓扑，逐坐标连续就不再够用。例如 \(t\mapsto(t,t,\ldots)\) 从 \(\mathbb R\) 到 \(\mathbb R^{\mathbb N}\) 的所有坐标都连续，而集合 \(\prod_{n\ge1}(-1/n,1/n)\) 的原像是不开的 \(\{0\}\)。这个集合在盒拓扑中开，在积拓扑中并不开：任何含零序列的基本开集只限制有限个坐标，不能保证其余坐标满足所写不等式。
+若在无限积中以所有开集的乘积为基，就得到盒拓扑。此时逐坐标连续未必推出整体连续。例如，对角映射 \(\Delta:\mathbb R\to\mathbb R^{\mathbb N}\) 定义为 \(\Delta(t)=(t,t,\ldots)\)。它的各个坐标分量都是恒等映射，所以取积拓扑时 \(\Delta\) 连续。若取盒拓扑，则集合 \(W=\prod_{n\ge1}(-1/n,1/n)\) 是开集，而
+\[
+	\Delta^{-1}(W)=\bigcap_{n\ge1}(-1/n,1/n)=\{0\}
+\]
+在 \(\mathbb R\) 中不开，故 \(\Delta\) 不连续。在积拓扑中，\(W\) 确实不是开集。任一含零序列的基本开集都留有不受限制的坐标，把这个坐标改为 \(1\) 就得到该基本开集中不属于 \(W\) 的点。
 
 \ProseParagraphBreak
-有限个度量空间 \((X_i,d_i)\) 的积拓扑由度量
+
+对有限个度量空间 \((X_i,d_i)\)（\(1\le i\le m\)，\(m\ge1\)），积拓扑也可以用距离描述。在乘积上取最大值度量
 \[
-	D(x,y)=\max_{1\le i\le m}d_i(x_i,y_i)
+	D(x,y)=\max_{1\le i\le m}d_i(x_i,y_i).
 \]
-产生。三角不等式逐坐标成立，再取最大值即可；\(D\)-球是相同半径的开球之积，而每个含 \(x\) 的基本开矩形都包含某个这样的球。因此有限积既能用坐标也能用距离来理解。连续映射在子集上的限制仍连续，这由包含映射连续和复合连续立即得到。
+它的正定性和对称性由各 \(d_i\) 的相应性质得到。对每个 \(i\) 都有
+\[
+	d_i(x_i,z_i)\le d_i(x_i,y_i)+d_i(y_i,z_i)\le D(x,y)+D(y,z),
+\]
+对左端取最大值就得到 \(D\) 的三角不等式。由定义，\(B_D(x,r)=\prod_{i=1}^m B_{d_i}(x_i,r)\) 是积拓扑的开集。反过来，若 \(x\in\prod_{i=1}^m U_i\)，其中 \(U_i\) 在 \(X_i\) 中开，就可逐个选取 \(r_i>0\) 使 \(B_{d_i}(x_i,r_i)\subseteq U_i\)。取 \(r=\min_i r_i>0\) 得 \(B_D(x,r)\subseteq\prod_{i=1}^m U_i\)。这说明每个基本开矩形在 \(D\) 诱导的拓扑中也开，两个拓扑相同。
 
 \subsection{商拓扑、粘合及商映射的检验}
 \label{g1:subsec:0401:03}
 
-现在把问题倒过来。若 \(q:X\to Y\) 已经规定哪些点要合并，如何给 \(Y\) 选拓扑？目标是使“合并后的一块区域开”能够在原来的空间中检查。这块区域的原像同时包含其中每个商点的全部代表，开性因而应在整个原像上检验。
+子空间和积空间的泛性质都涉及映入新空间的映射。粘合时，我们关心怎样从粘合后的空间映出。设满射 \(q:X\to Y\) 把要粘在一起的点送到同一点。若 \(h:Y\to Z\)，则 \(Z\) 中集合 \(V\) 在 \(h\circ q\) 下的原像就是 \(q^{-1}(h^{-1}(V))\)。要用 \(h\circ q\) 的连续性来判定 \(h\) 的连续性，自然会想到用 \(q\) 的原像来判定 \(Y\) 中集合的开性。
 
-\begin{definition}[商拓扑与商映射]\label{g1:def:quotient-map}
-	设 \(q:X\to Y\) 为从拓扑空间到集合的满射。规定
+\begin{definition}\label{g1:def:quotient-map}
+	设 \(X\) 为拓扑空间，\(Y\) 为集合，\(q:X\to Y\) 为满射。由条件
 	\[
-		U\subseteq Y\;\text{开}\quad\Longleftrightarrow\quad q^{-1}(U)\subseteq X\;\text{开},
+		U\subseteq Y\;\text{开}\quad\Longleftrightarrow\quad q^{-1}(U)\subseteq X\;\text{开}
 	\]
-	得到的拓扑称为由 \(q\) 给出的\term[shangtuopu]{商拓扑}[quotient topology]。若 \(Y\) 已有拓扑，且满射 \(q\) 满足这个等价关系，则称 \(q\) 为\term[shangyingshe]{商映射}[quotient map]。当 \(Y=X/{\sim}\) 是等价类的集合且 \(q(x)=[x]\) 时，所得空间称为\term[shangkongjian]{商空间}[quotient space]。
+	规定的拓扑称为由 \(q\) 给出的\term[shangtuopu]{商拓扑}[quotient topology]。若 \(Y\) 已有拓扑，且对每个 \(U\subseteq Y\) 上述等价关系都成立，则称 \(q\) 为\term[shangyingshe]{商映射}[quotient map]。特别地，给定 \(X\) 上的等价关系 \(\sim\)，令 \(Y=X/{\sim}\) 为等价类的集合，\(q(x)=[x]\) 为自然投影，配以该商拓扑的 \(Y\) 称为\term[shangkongjian]{商空间}[quotient space]。
 \end{definition}
 
-原像保持任意并和有限交，故\cref{g1:def:quotient-map}确实满足拓扑公理。商映射必连续；进一步说，商拓扑是使 \(q\) 连续的最细拓扑，因为任何这样的拓扑中的开集都必须有开原像。若 \(A\subseteq X\) 是一些完整等价类的并，即 \(q^{-1}(q(A))=A\)，称它为\term[baoheji]{饱和集}[saturated set]。商空间的开集与原空间的饱和开集一一对应。
+空集与 \(Y\) 的原像分别为 \(\varnothing\) 与 \(X\)，且原像运算保持任意并和有限交，所以\cref{g1:def:quotient-map}确实给出了拓扑。商映射按定义连续。任何使 \(q\) 连续的拓扑，其开集在 \(q\) 下的原像都必须在 \(X\) 中开，因而这些开集全都属于商拓扑。这就是说，商拓扑是使 \(q\) 连续的最细拓扑。
+
+\ProseParagraphBreak
+
+对 \(y\in Y\)，称 \(q^{-1}(\{y\})\) 为 \(q\) 在 \(y\) 上的纤维。若 \(A\subseteq X\) 是若干纤维的并，即 \(q^{-1}(q(A))=A\)，则称 \(A\) 为关于 \(q\) 的\term[baoheji]{饱和集}[saturated set]。当 \(q\) 是商映射时，\(Y\) 中的开集与 \(X\) 中的饱和开集一一对应。事实上，开集 \(U\subseteq Y\) 的原像是饱和开集，且满射性保证 \(q(q^{-1}(U))=U\)。反过来，饱和开集 \(A\) 的像 \(q(A)\) 是开集，因为它的原像正是 \(A\)。
 
 \begin{proposition}\label{g1:prop:quotient-descent}
-	设 \(q:X\to Y\) 为商映射，\(Z\) 为拓扑空间。集合映射 \(h:Y\to Z\) 连续，当且仅当 \(h\circ q\) 连续。特别地，若连续映射 \(f:X\to Z\) 在 \(q\) 的每个纤维上取常值，则存在唯一连续映射 \(\bar f:Y\to Z\)，使 \(f=\bar f\circ q\)。
+	设 \(q:X\to Y\) 为商映射，\(Z\) 为拓扑空间。集合映射 \(h:Y\to Z\) 连续，当且仅当复合映射 \(h\circ q\) 连续。特别地，若连续映射 \(f:X\to Z\) 在 \(q\) 的每个纤维上都取常值，则存在唯一的连续映射 \(\bar f:Y\to Z\)，使 \(f=\bar f\circ q\)。
 \end{proposition}
 \begin{proof}
-	一个方向来自复合连续。另一个方向中，对 \(Z\) 的开集 \(V\)，等式
+	如果 \(h\) 连续，由于 \(q\) 也连续，复合 \(h\circ q\) 自然连续。反过来，若 \(h\circ q\) 连续，对 \(Z\) 中任意开集 \(V\)，利用恒等式
 	\[
 		q^{-1}\bigl(h^{-1}(V)\bigr)=(h\circ q)^{-1}(V)
 	\]
-	说明左侧开，再由商映射的判据得到 \(h^{-1}(V)\) 开。若 \(f\) 在纤维上常值，就可定义 \(\bar f(y)=f(x)\)，其中任选 \(q(x)=y\)；纤维上的常值性使选择无关，满射性保证定义处处成立且唯一，连续性由刚证的判据得到。
+	可知左端在 \(X\) 中是开集，再按商映射的定义立即推出 \(h^{-1}(V)\) 在 \(Y\) 中是开集，故 \(h\) 连续。
+
+	现设 \(f:X\to Z\) 连续且在每个纤维上取常值。对 \(y\in Y\)，由满射性可取 \(x\in X\) 使 \(q(x)=y\)。令 \(\bar f(y)=f(x)\)，纤维上的常值性保证此值与 \(x\) 的选取无关。这样就有 \(\bar f\circ q=f\)，且任何满足此等式的映射在 \(y\) 处都只能取值 \(f(x)\)，故 \(\bar f\) 唯一。由前半部分知 \(\bar f\) 连续。
 \end{proof}
 
-下降的图示为
+商空间的泛性质可用下图表示。
 \[
 	\begin{tikzcd}[column sep=large,row sep=large]
 		X \arrow[r,"f"] \arrow[d,two heads,"q"'] & Z \\
 		Y \arrow[ur,dashed,"\bar f"'] &
 	\end{tikzcd}
 \]
-它把构造分成两个实质条件：纤维常值保证映射良定义，商拓扑保证连续。
+以本节开头的区间为例，设 \(Y\) 是把 \([0,1]\) 的两个端点粘成一点所得的商空间，\(q:[0,1]\to Y\) 是自然投影。连续映射 \(f:[0,1]\to Z\) 能写成 \(f=\bar f\circ q\) 的必要条件是 \(f(0)=f(1)\)。由于其余纤维都是单点集，\cref{g1:prop:quotient-descent}说明这一条件也足以保证存在唯一的连续映射 \(\bar f:Y\to Z\)。
 
 \begin{proposition}\label{g1:prop:quotient-tests}
-	连续满射 \(q:X\to Y\) 若为开映射或闭映射，则为商映射。若 \(q\) 是商映射，\(U\subseteq Y\) 开，则限制 \(q:q^{-1}(U)\to U\) 仍为商映射。
+	设 \(X,Y\) 为拓扑空间。若连续满射 \(q:X\to Y\) 是开映射或闭映射，则 \(q\) 是商映射。此外，若 \(q\) 是商映射且 \(U\subseteq Y\) 为开集，则限制映射 \(q|_{q^{-1}(U)}:q^{-1}(U)\to U\) 仍为商映射，两端都取子空间拓扑。
 \end{proposition}
 \begin{proof}
-	只需补证“原像开蕴含目标开”。若 \(q\) 开且 \(q^{-1}(V)\) 开，满射性给出 \(V=q(q^{-1}(V))\) 开。若 \(q\) 闭，则 \(q^{-1}(Y\setminus V)\) 闭，其像 \(Y\setminus V\) 闭，所以 \(V\) 开。
+	由 \(q\) 的连续性，只需证明若 \(V\subseteq Y\) 的原像 \(q^{-1}(V)\) 在 \(X\) 中开，则 \(V\) 在 \(Y\) 中开。若 \(q\) 是开映射，由满射性知 \(V=q(q^{-1}(V))\) 是开集。若 \(q\) 是闭映射，则闭集 \(q^{-1}(Y\setminus V)=X\setminus q^{-1}(V)\) 的像 \(Y\setminus V\) 在 \(Y\) 中闭，仍得 \(V\) 开。
 
-	对限制的结论，\(q^{-1}(U)\) 在 \(X\) 中开。若 \(V\subseteq U\) 的原像在 \(q^{-1}(U)\) 中开，它也在 \(X\) 中开，故 \(V\) 在 \(Y\) 中开，因而在 \(U\) 中开；相反方向由限制连续得到。
+	再设 \(q\) 是商映射，\(U\) 在 \(Y\) 中开。限制映射仍是满射，由\cref{g1:prop:subspace-universal}知它连续。若 \(V\subseteq U\) 在该限制映射下的原像 \(q^{-1}(V)\) 在 \(q^{-1}(U)\) 中开，则它是 \(q^{-1}(U)\) 与 \(X\) 中某个开集的交。由于 \(q^{-1}(U)\) 在 \(X\) 中开，\(q^{-1}(V)\) 也在 \(X\) 中开。由 \(q\) 是商映射知 \(V\) 在 \(Y\) 中开，因而也在 \(U\) 中开。
 \end{proof}
 
-开映射和闭映射只是充分条件。实际工作中也可以直接找一组饱和开集来描述商拓扑。连续满射保证“目标开蕴含原像开”，商映射还要求反方向成立。例如把带离散拓扑的 \(\mathbb R\) 恒等映到带通常拓扑的 \(\mathbb R\)，是连续满射，却不是商映射。
+检验连续满射是否为商映射时，可以利用\cref{g1:prop:quotient-tests}，也可以直接检验饱和开集的像是否开。单凭连续性和满射性还不够。例如，从带离散拓扑的 \(\mathbb R\) 到带通常拓扑的 \(\mathbb R\) 的恒等映射是连续满射，因为任何子集的原像都开。但单点集 \(\{0\}\) 在目标空间中不开，尽管它的原像开，所以这不是商映射。
 
 \ProseParagraphBreak
-粘合是商构造的一个常见来源。给定空间 \(X,Y\)，先取它们的\term[bujiaobing]{不交并}[disjoint union] \(X\sqcup Y\)：点保留来自哪一份的标签，一个集合开当且仅当它与每一份的交开。给定 \(A\subseteq X\) 及连续映射 \(a:A\to Y\)，再取由关系 \(x\sim a(x)\)（\(x\in A\)）生成的等价关系，得到粘合空间 \(X\cup_aY\)。这里“生成”包括传递性所迫使的所有识别；若 \(a\) 非单射，\(A\) 中不同的点也可能合并。根据下降判据，给定连续映射 \(f_X:X\to Z\)、\(f_Y:Y\to Z\)，它们恰在
+
+要沿着一个映射把拓扑空间 \(X,Y\) 粘在一起，先取它们的\term[bujiaobing]{不交并}[disjoint union] \(X\sqcup Y\)。即使 \(X,Y\) 原有公共点，也把来自两个空间的副本分开，分别用 \(X\times\{0\}\) 与 \(Y\times\{1\}\) 表示。仍把这两个副本记作 \(X,Y\)。规定 \(U\subseteq X\sqcup Y\) 开，当且仅当 \(U\cap X\) 在 \(X\) 中开且 \(U\cap Y\) 在 \(Y\) 中开。
+
+\ProseParagraphBreak
+
+设 \(A\subseteq X\) 带子空间拓扑，\(a:A\to Y\) 为连续映射。在 \(X\sqcup Y\) 上取包含所有关系 \(x\sim a(x)\)（\(x\in A\)）的最小等价关系，所得商空间称为粘合空间，记为 \(X\cup_aY\)。若 \(a(x_1)=a(x_2)\)，则 \(x_1\sim a(x_1)=a(x_2)\sim x_2\)，所以 \(A\) 中的不同点也可能粘成一点。
+
+\ProseParagraphBreak
+
+给定拓扑空间 \(Z\) 和连续映射 \(f_X:X\to Z\)、\(f_Y:Y\to Z\)，它们在不交并上确定一个连续映射，因为任一开集的原像在两个副本上分别是开集。这个映射在每个等价类上为常值，当且仅当它在每一对 \(x,a(x)\) 上取值相同。由\cref{g1:prop:quotient-descent}，两映射能粘成唯一的连续映射 \(X\cup_aY\to Z\) 的充要条件就是
 \[
-	f_X|_A=f_Y\circ a
+	f_X|_A=f_Y\circ a.
 \]
-时粘成唯一连续映射 \(X\cup_aY\to Z\)。这条等式就是粘合处必须满足的相容条件。
 
-\ProseParagraphBreak
-另一个方向是：一个空间已经由若干子空间覆盖，能否从各片上的连续性推出整体连续性？需要对覆盖加条件。
+若空间 \(X\) 已由若干子空间覆盖，怎样把各个子空间上的连续映射粘成 \(X\) 上的连续映射？除了在重叠部分取值一致，还要考虑覆盖满足什么条件。
 
 \begin{proposition}\label{g1:prop:gluing-lemma}
-	设 \(X=\bigcup_{\alpha\in I}A_\alpha\)，且每个 \(A_\alpha\) 带子空间拓扑。假设或者所有 \(A_\alpha\) 都在 \(X\) 中开，或者 \(I\) 有限且所有 \(A_\alpha\) 都在 \(X\) 中闭。若连续映射 \(f_\alpha:A_\alpha\to Y\) 在交集上两两相同，则它们定义唯一连续映射 \(f:X\to Y\)。
+	设 \(X,Y\) 为拓扑空间，\(X=\bigcup_{\alpha\in I}A_\alpha\)，各 \(A_\alpha\) 带子空间拓扑。假设各 \(A_\alpha\) 都在 \(X\) 中开，或者 \(I\) 有限且各 \(A_\alpha\) 都在 \(X\) 中闭。若连续映射 \(f_\alpha:A_\alpha\to Y\) 在任意两片的交集 \(A_\alpha\cap A_\beta\) 上取值一致，则存在唯一连续映射 \(f:X\to Y\) 使 \(f|_{A_\alpha}=f_\alpha\) 对所有 \(\alpha\in I\) 成立。
 \end{proposition}
 \begin{proof}
-	交集上的相等性使 \(f(x)=f_\alpha(x)\) 与所选覆盖成员无关，覆盖性保证处处有定义，也给出唯一性。开覆盖情形，对开集 \(V\subseteq Y\)，每个 \(f_\alpha^{-1}(V)\) 在 \(A_\alpha\) 中开，因 \(A_\alpha\) 在 \(X\) 中开，它也在 \(X\) 中开；这些集合的并是 \(f^{-1}(V)\)，所以开。有限闭覆盖情形改用闭集 \(F\subseteq Y\)：\(f_\alpha^{-1}(F)\) 在 \(A_\alpha\) 中闭，因 \(A_\alpha\) 在 \(X\) 中闭，它也在 \(X\) 中闭；有限并 \(f^{-1}(F)\) 仍闭，故 \(f\) 连续。
+	对 \(x\in X\)，选取包含 \(x\) 的 \(A_\alpha\)，令 \(f(x)=f_\alpha(x)\)。由交集上的相容条件，这个值与 \(\alpha\) 的选取无关。这样就得到了唯一满足各限制条件的映射 \(f\)。
+
+	若各 \(A_\alpha\) 都在 \(X\) 中开，则对 \(Y\) 中任意开集 \(V\)，每个 \(f_\alpha^{-1}(V)\) 在子空间 \(A_\alpha\) 中开，因而也在 \(X\) 中开。于是 \(f^{-1}(V)=\bigcup_{\alpha\in I}f_\alpha^{-1}(V)\) 是开集，故 \(f\) 连续。
+
+	若 \(I\) 有限且各 \(A_\alpha\) 都在 \(X\) 中闭，则对 \(Y\) 中任意闭集 \(F\)，每个 \(f_\alpha^{-1}(F)\) 在 \(A_\alpha\) 中闭，因而也在 \(X\) 中闭。于是 \(f^{-1}(F)=\bigcup_{\alpha\in I}f_\alpha^{-1}(F)\) 是有限个闭集的并，仍是闭集，故 \(f\) 连续。
 \end{proof}
 
-例如 \(|x|\) 由两个闭半轴上的公式 \(-x\)、\(x\) 粘成，它们在交点 \(0\) 处一致。有限闭覆盖的“有限”不能删去，因为闭集的任意并不一定闭；习题给出各片均有非空区间的具体反例。后面局部有限覆盖所起的作用之一，正是恢复这种闭集并的控制。
+例如，绝对值函数由闭半轴 \((-\infty,0]\) 上的 \(-x\) 与 \([0,\infty)\) 上的 \(x\) 粘合而成，两个表达式在 \(0\) 处取值相同。对闭覆盖，有限性不能直接去掉。例如，用全体单点集覆盖 \(\mathbb R\) 时，每个实函数在各片上的限制都连续，函数本身却未必连续。\cref{g1:ex:infinite-closed-pasting}给出一个只用可数多个闭集的反例。后面的\cref{g1:lem:locally-finite-closures}将说明，若闭集族局部有限，它们的并仍是闭集。
 
 \subsection{同胚不变量与商空间的反例}
 \label{g1:subsec:0401:04}
 
-同胚只保留由开集表达的结构。距离、角度、面积不在其中，例如 \(x\mapsto2x\) 是 \(\mathbb R^n\) 的同胚，却改变长度。与此相对，能否把两个不同的点放进不相交的开邻域，是只涉及开集的问题。
+同胚保持由开集结构决定的性质，一般不保持距离。例如，伸展映射 \(x\mapsto2x\) 是 \(\mathbb R^n\) 的自同胚，其逆映射为 \(y\mapsto y/2\)，但任意两点的距离都变为原来的两倍。若只问两个不同的点能否各自取到互不相交的开邻域，这个问题就完全由开集决定。
 
-\begin{definition}[Hausdorff 空间]\label{g1:def:hausdorff}
-	设 \(X\) 为拓扑空间。若任意不同的点 \(x,y\in X\) 都有不相交的开邻域 \(U\ni x\)、\(V\ni y\)，则称它为\term[Hausdorffkongjian]{Hausdorff 空间}[Hausdorff space]\footnote{豪斯多夫（Felix Hausdorff，1868--1942），德国数学家，对一般拓扑、集合论及维数理论作出重要贡献。这里的分离条件沿用他建立拓扑空间一般理论时的分离要求，现代拓扑学把这一条件单独抽出命名。}。
+\begin{definition}\label{g1:def:hausdorff}
+	设 \(X\) 为拓扑空间。若对任意两个不同的点 \(x,y\in X\)，都存在互不相交的开邻域 \(U\ni x\) 与 \(V\ni y\)，则称 \(X\) 为\term[Hausdorffkongjian]{Hausdorff 空间}[Hausdorff space]\footnote{豪斯多夫（Felix Hausdorff，1868--1942），德国数学家，对一般拓扑、集合论及维数理论作出重要贡献。这里的分离条件沿用他建立拓扑空间一般理论时的分离要求，现代拓扑学把这一条件单独抽出命名。}。
 \end{definition}
 
-度量空间都是 Hausdorff 的：若 \(d(x,y)=r>0\)，两个半径 \(r/3\) 的球若相交，三角不等式就给出 \(r<2r/3\)，矛盾。子空间继承 Hausdorff 性，因为可把两个不交的环境开邻域与子空间相交；任意积也继承这一性质，因为两个不同的点必在某一坐标不同，拉回该坐标中分离它们的两个开集即可。
+每个度量空间都是 Hausdorff 空间。对 \(x\ne y\)，记 \(r=d(x,y)>0\)。若 \(B_d(x,r/3)\) 与 \(B_d(y,r/3)\) 有公共点 \(z\)，由三角不等式就有 \(r=d(x,y)\le d(x,z)+d(z,y)<2r/3\)，矛盾。
 
 \ProseParagraphBreak
-若 \(h:X\to Y\) 为同胚且 \(X\) 为 Hausdorff 空间，则 \(Y\) 中不同两点的原像能被不交开集分离，而这两个开集在 \(h\) 下的像仍开，因此 \(Y\) 也为 Hausdorff 空间。像这样在同胚下保持的性质称为\term[tongpeibubianliang]{同胚不变量}[topological invariant]。后面引入的紧性与连通性也将给出不变量；它们有用，是因为一旦发现不变量不同，就能排除所有可能的同胚，而不必逐一尝试公式。
+
+Hausdorff 空间的每个子空间也是 Hausdorff 空间，因为把分离两点的开邻域分别与子空间相交，就得到子空间中分离这两点的开邻域。任意一族 Hausdorff 空间的积也有这一性质。对积空间中不同的两点 \(x,y\)，取 \(i\) 使 \(x_i\ne y_i\)。若 \(U,V\) 是 \(X_i\) 中分别包含 \(x_i,y_i\) 的不相交开集，则 \(\pi_i^{-1}(U),\pi_i^{-1}(V)\) 就是分别包含 \(x,y\) 的不相交开集。
+
+\ProseParagraphBreak
+
+若 \(h:X\to Y\) 是同胚且 \(X\) 是 Hausdorff 空间，对 \(Y\) 中不同的两点 \(y_1,y_2\)，可在 \(X\) 中取互不相交的开邻域分别包含 \(h^{-1}(y_1),h^{-1}(y_2)\)。它们的像是开集，因为 \(h\) 是开映射。这两个像仍然不相交，因为 \(h\) 是单射。因此 \(Y\) 也是 Hausdorff 空间。像这样在同胚下保持不变的性质称为\term[tongpeibubianliang]{同胚不变量}[topological invariant]。\secref{g1:sec:0402}将介绍的紧性与连通性也是同胚不变量。只要两个空间中恰有一个具有这样的性质，就能断定它们不同胚。
 
 \begin{example}\label{g1:exm:half-open-circle}
-	给 \([0,1)\) 通常的子空间拓扑，给 \(S^1\subseteq\mathbb C\cong\mathbb R^2\) 子空间拓扑。映射
+	分别给半开区间 \([0,1)\) 与单位圆周 \(S^1\subseteq\mathbb C\cong\mathbb R^2\) 赋予子空间拓扑，考察映射
 	\[
-		f:[0,1)\longrightarrow S^1,\qquad f(t)=e^{2\pi it}
+		f:[0,1)\longrightarrow S^1,\qquad f(t)=e^{2\pi it}.
 	\]
-	连续且为双射，但不是同胚。事实上，\([0,1/4)\) 在 \([0,1)\) 中开，而它的像包含 \(1\)，却不含任何角度为负且足够接近 \(0\) 的圆周点。每个 \(1\) 的圆周开邻域都包含这样的点，所以该像不开。因而 \(f^{-1}\) 不连续。
+	由于 \(f(t)=(\cos 2\pi t,\sin 2\pi t)\)，且每个圆周点恰有一个在 \([0,2\pi)\) 中的辐角，\(f\) 是连续双射。考察 \([0,1)\) 中 \(0\) 的开邻域 \([0,1/4)\)。它的像是从 \(1\) 逆时针到 \(i\) 的圆弧，包含 \(1\) 而不含 \(i\)。圆周上 \(1\) 的每个开邻域都包含某些形如 \(e^{-i\theta}\)（\(0<\theta<\pi/2\)）的点，因为 \(\theta\to0^+\) 时 \(e^{-i\theta}\to1\)。这些点都不在上述圆弧上，故 \(f([0,1/4))\) 不是 \(1\) 的邻域，逆映射在 \(1\) 处不连续。
 \end{example}
 
-连续双射允许把原来相距很远的端部压到相邻位置，逆映射因此可能把一个很小的邻域撕开。\cref{g1:thm:compact-bijection}给出了一个常用判据：若源空间紧、目标空间 Hausdorff，连续双射就必为同胚。
+在这个例子中，当 \(t\) 从左侧趋于 \(1\) 时，\(f(t)\) 趋于 \(f(0)\)，而 \(t\) 并不趋于 \(0\)。怎样保证连续双射的逆映射也连续？\cref{g1:thm:compact-bijection}将证明，若源空间紧且目标空间是 Hausdorff 空间，则每个连续双射都是同胚。下面的例子说明，在商空间上使用这个判据时，目标空间的 Hausdorff 性需要单独检验。
 
 \begin{example}\label{g1:exm:two-point-quotient}
-	在通常实直线中保留原点为一个等价类，把所有非零点合并为另一个等价类。商集合记为 \(\{a,b\}\)，其中 \(a=[0]\)。单点集 \(\{b\}\) 的原像是开集 \(\mathbb R\setminus\{0\}\)，而 \(\{a\}\) 的原像 \(\{0\}\) 不开，所以商拓扑恰为
+	把通常实直线上的原点单独作为一个等价类，把全体非零实数合并为另一个等价类。记商集合为 \(\{a,b\}\)，其中 \(a=[0]\)，\(b=[1]\)。在自然投影下，\(\{b\}\) 的原像是开集 \(\mathbb R\setminus\{0\}\)，而 \(\{a\}\) 的原像 \(\{0\}\) 不开。因此商拓扑恰为
 	\[
 		\{\varnothing,\{b\},\{a,b\}\}.
 	\]
-	含 \(a\) 的唯一开邻域是整个空间，因此 \(a,b\) 不能被不交开邻域分离。源空间为 Hausdorff 空间，商空间却不是。
+	包含 \(a\) 的唯一开集是整个空间，必与 \(b\) 的任意开邻域相交。可见 Hausdorff 空间的商空间未必是 Hausdorff 空间。
 \end{example}
 
-商构造把等价类配上商拓扑，不同识别方式因而可能产生不同的分离性质。环面与实射影空间的等价类可由坐标映射计算，并可用紧性判据比较模型的拓扑；双原点和有理平移商则展示分离性丢失的两种机制。
+要判断商空间中的两点能否分开，可以在原空间中寻找两个互不相交的饱和开集，分别包含相应的两个等价类。由饱和开集与商空间开集的对应，这也正是两点能用不相交开邻域分开的充要条件。\secref{g1:sec:0405}将结合环面、实射影空间、双原点直线和有理平移商，进一步讨论怎样识别商空间和检验它的分离性。

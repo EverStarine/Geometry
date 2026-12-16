@@ -1,5 +1,5 @@
 % !TeX root = ../../Book1.tex
-% 纲要标题：### 20.2 Peter–Weyl 定理的分析证明
+% 纲要标题：### 20.2 Peter–Weyl 定理
 % 纲要位置：几何学计划纲要.md，第 892 行。
 % 正文状态：初稿；尚未正式审核。
 
@@ -11,86 +11,101 @@
 % 
 %   就地建立所用紧自伴算子的谱分解引理，再把其非零特征空间用于表示分解；本章不要求先学第三卷全部椭圆谱理论。
 % 
-% * 非零特征空间的有限维不变性
+% * 非零特征值对应的酉表示
 % * 有限谱逼近与矩阵系数分离
 % * 矩阵系数的稠密性
 % * Peter–Weyl 分解与收敛
 % 
 % 纲要内容结束
 
-\section{Peter–Weyl 定理的分析证明}
+\section{Peter–Weyl 定理}
 \label{g1:sec:2002}
 
-圆周上的三角多项式既来自一维表示，也能逼近连续函数。一般紧群没有统一的角坐标，表示还可能高于一维；我们要证明，所有有限维表示的矩阵系数仍足以逼近任意连续函数。困难在于不能预先假定已经找到足够多的表示。这里反过来从函数空间出发：用平滑卷积构造紧自伴算子，其非零特征空间自动有限维并被群作用保持，由此产生所需表示。
+圆周上的三角多项式既来自一维表示，也能逼近连续函数。一般紧 Lie 群的不可约表示可能高于一维，它们的矩阵系数还能逼近任意连续函数吗？困难在于我们并不知道有哪些不可约表示。由\cref{g1:prop:finite-regular-subspace-coefficients}，只要找到足够多的有限维右平移不变光滑函数空间，就能从中得到表示和矩阵系数。为此，我们用卷积构造与右平移交换的紧自伴算子，取其非零特征值对应的特征空间。
 
 \ProseParagraphBreak
 
-本节 \(G\) 是有限维实紧 Lie 群，不要求连通；\(\mu_G\) 是\cref{g1:thm:compact-group-integration}的归一化左右不变密度，以下简写为 \(\mu\)。函数和表示空间均取复数值，内积对第一变量线性。沿用\secref{g1:sec:2001}的记号 \(\mathcal R(G)\)，表示有限维光滑表示的矩阵系数所张成的空间；有限维完全可约性使它也等于不可约酉表示系数的线性张成。
+本节 \(G\) 是有限维实紧 Lie 群，不要求连通。记 \(\mu=\mu_G\) 为\cref{g1:thm:compact-group-integration}的归一化不变密度给出的 Haar 测度，它在左右平移和取逆下不变。函数取复值，表示空间取复数域，内积对第一变量线性。沿用\cref{g1:def:representative-functions}的记号 \(\mathcal R(G)\)，表示有限维光滑表示的矩阵系数所张成的空间。由\cref{g1:prop:compact-unitarization-complete-reducibility}，它也等于不可约光滑酉表示的矩阵系数的线性张成。
 
 \subsection{紧群上的逼近单位}
 \label{g1:subsec:2002:01}
-先解释证明中要使用的函数空间。沿用\eqref{g1:eq:compact-group-function-inner-product}，在 \(C(G)\) 上取积分内积及其范数
+
+卷积要逼近的是连续函数，谱分解用的却是正交投影。为同时讨论这两个问题，在 \(C(G)=C(G,\mathbb C)\) 上除一致范数 \(\|f\|_\infty=\max_{x\in G}|f(x)|\) 外，还要用\eqref{g1:eq:compact-group-function-inner-product}中的内积及其范数
 \[
 	\langle f,h\rangle_2=\int_G f(x)\overline{h(x)}\,\mathrm{d}\mu(x),
 	\qquad \|f\|_2=\sqrt{\langle f,f\rangle_2}.
 \]
-连续非零函数在某个开集上有非零下界，正密度使该开集有正积分，所以 \(\|f\|_2=0\) 仅当 \(f=0\)。本章把这个内积空间的完备化记为 \(L^2(G)\)：元素由 \(C(G)\) 中的 \(\|\cdot\|_2\)-Cauchy 列表示，两列之差趋于零时表示同一个元素，内积取代表列内积的极限。Cauchy--Schwarz 不等式保证这个极限存在且与代表无关。逐项选取误差小于 \(2^{-j}\) 的连续近似，再作对角选择，便使完备化中的每个 Cauchy 列收敛；因此所得空间是 Hilbert 空间\footnote{希尔伯特（David Hilbert，1862--1943），德国数学家，在不变量理论、几何公理化及积分方程理论中作出重要贡献。这里的名称取自其积分方程与无穷维谱理论研究，所保留的结构是完备内积及其正交展开。}，即完备的内积空间。这个模型也与通常按密度测度定义的平方可积函数空间一致，但以下论证只使用完备化构造。\symidx{\(L^2(G)\)：紧 Lie 群上对归一化不变密度的平方可积函数空间}
+非零连续函数的绝对值在某个非空开集上有严格正的下界，而正密度赋予这个开集正测度，所以 \(\|f\|_2=0\) 只在 \(f=0\) 时成立。对这个范数作完备化，得到 \(L^2(G)\)。具体说，取 \(C(G)\) 中的 \(\|\cdot\|_2\)-Cauchy 列作为代表，两列之差按此范数趋于零时视为等价。定义
+\[
+	\langle [(f_j)],[(h_j)]\rangle_2=\lim_{j\to\infty}\langle f_j,h_j\rangle_2.
+\]
+Cauchy 列有界，结合 Cauchy--Schwarz 不等式给出的估计
+\[
+	|\langle f_j,h_j\rangle_2-\langle f_k,h_k\rangle_2|
+	\le\|f_j-f_k\|_2\|h_j\|_2+\|f_k\|_2\|h_j-h_k\|_2
+\]
+可知极限存在。用同样的估计比较等价的代表列，可知极限与代表无关。取 \(h_j=f_j\) 便得正定性。\symidx{\(L^2(G)\)：紧 Lie 群上对归一化不变密度的平方可积函数空间}
 
 \ProseParagraphBreak
 
-由 \(\mu(G)=1\) 有 \(\|f\|_2\le\|f\|_\infty\)。连续函数在 \(L^2(G)\) 中稠密是上述定义的一部分，而 \(L^2\) 元素一般没有指定的逐点值。以后对它写卷积积分时，先在连续函数上定义，再按范数连续延拓；卷积产生的连续函数则具有真实的逐点值。
+把连续函数视为常值序列，就得到 \(C(G)\) 到 \(L^2(G)\) 的等距嵌入。若 \(F=[(f_j)]\)，由 Cauchy 条件有 \(\|F-f_j\|_2=\lim_{k\to\infty}\|f_k-f_j\|_2\to0\)，故此嵌入的像稠密。若 \(F_j\) 在 \(L^2(G)\) 中构成 Cauchy 列，选 \(h_j\in C(G)\) 使 \(\|F_j-h_j\|_2<2^{-j}\)。由三角不等式，\((h_j)\) 也是 Cauchy 列，且 \(h_j\) 和 \(F_j\) 均趋于 \([(h_j)]\)。所以 \(L^2(G)\) 是完备内积空间，即\term[Hilbertkongjian]{Hilbert 空间}[Hilbert space]\footnote{希尔伯特（David Hilbert，1862--1943），德国数学家，研究不变量、几何公理化与积分方程。这里的完备内积空间与他的积分方程及谱理论研究有关。}。
 
-\begin{lemma}\label{g1:lem:compact-group-approximate-identity}
-	设 \(G\) 为有限维实紧 Lie 群，\(\mu_G\) 为 \(G\) 上满足 \(\mu_G(G)=1\) 的左右不变 Haar 测度（简记为 \(\mu\)）。存在实值光滑函数列 \(k_n\)，满足
+\ProseParagraphBreak
+
+由于 \(\mu(G)=1\)，连续函数满足 \(\|f\|_2\le\|f\|_\infty\)。一般的 \(L^2\) 元素没有指定的逐点值。下面先对连续函数定义卷积，再按范数连续延拓到 \(L^2(G)\)。要用平移后的函数值 \(f(y^{-1}x)\) 的加权平均来逼近 \(f(x)\)，就应把权重集中在单位元 \(e\) 附近，并让总权重等于 \(1\)。
+
+\begin{theoremdefinition}\label{g1:lem:compact-group-approximate-identity}
+	设 \(G\) 为有限维实紧 Lie 群，\(\mu\) 为其归一化 Haar 测度，单位元记为 \(e\)。存在实值光滑函数列 \((k_n)\)，满足
 	\[
 		k_n\ge0,\qquad \int_Gk_n\,\mathrm{d}\mu=1,
 		\qquad k_n(x^{-1})=k_n(x),
 	\]
-	且其支集收缩到单位元：每个 \(e\) 的邻域都包含充分大 \(n\) 时的 \(\operatorname{supp}k_n\)。对任意 \(f\in C(G)\)，
+	且对 \(e\) 的每个邻域 \(U\)，当 \(n\) 充分大时都有 \(\operatorname{supp}k_n\subseteq U\)。称具有这些性质的核列为一列光滑对称的\term[bijindanwei]{逼近单位}[approximate identity]。对任意这样的核列和任意 \(f\in C(G)\)，
 	\[
 		T_nf(x)=\int_G k_n(y)f(y^{-1}x)\,\mathrm{d}\mu(y)
 	\]
-	一致趋于 \(f\)，并且 \(\|T_nf\|_\infty\le\|f\|_\infty\)、\(\|T_nf\|_2\le\|f\|_2\)。因此 \(T_n\) 延拓为 \(L^2(G)\) 上的压缩算子，且 \(T_nf\to f\) 对每个 \(f\in L^2(G)\) 按 \(L^2\) 范数成立。
-\end{lemma}
+	一致趋于 \(f\)，并且 \(\|T_nf\|_\infty\le\|f\|_\infty\)、\(\|T_nf\|_2\le\|f\|_2\)。因此 \(T_n\) 延拓为 \(L^2(G)\) 上算子范数不超过 \(1\) 的线性算子，且 \(T_nf\to f\) 对每个 \(f\in L^2(G)\) 按 \(L^2\) 范数成立。
+\end{theoremdefinition}
 \begin{proof}
-	取一列收缩到 \(e\) 的对称开邻域 \(U_n=U_n^{-1}\)，例如在局部坐标小邻域与其逆像中逐次缩小。由\cref{g1:lem:smooth-bump-function}的坐标截断及零延拓，存在 \(b_n\ge0\)，在 \(e\) 附近等于 \(1\)，且支集包含于 \(U_n\)。令
+	取一列收缩到 \(e\) 的对称开邻域 \(U_n=U_n^{-1}\)，例如取一列缩小到单位元的坐标球，各自与其在求逆映射下的像相交。由\cref{g1:lem:smooth-bump-function}的坐标截断及零延拓，存在 \(b_n\ge0\)，在 \(e\) 附近等于 \(1\)，且支集包含于 \(U_n\)。令
 	\[
 		k_n(x)=\frac{b_n(x)+b_n(x^{-1})}{2\int_Gb_n\,\mathrm{d}\mu}.
 	\]
-	分母严格为正，取逆不变换元保证积分为 \(1\)，其余要求由定义成立。零维紧群为有限群，这时也可取 \(U_n=\{e\}\)，构造仍适用。
+	分母严格为正。由\eqref{g1:eq:compact-group-integral-invariance}，取逆不改变积分，所以 \(\int_Gk_n\,\mathrm d\mu=1\)。由 \(U_n\) 的对称性，\(\operatorname{supp}k_n\subseteq U_n\)。若 \(G\) 为零维紧群，则 \(G\) 有限，可直接取 \(b_n\) 为 \(\{e\}\) 的示性函数。
 
-	给定 \(\varepsilon>0\)，紧性与 \((y,x)\mapsto f(y^{-1}x)-f(x)\) 的连续性给出 \(e\) 的邻域 \(U\)，使该差对 \(y\in U\)、\(x\in G\) 一律小于 \(\varepsilon\)。确实，每个 \((e,x)\) 有这样的积邻域，有限个 \(x\) 邻域覆盖 \(G\)，再取对应 \(e\) 邻域之交即可。充分大 \(n\) 时 \(k_n\) 支于 \(U\)，所以
+	给定 \(\varepsilon>0\)，紧性与 \((y,x)\mapsto f(y^{-1}x)-f(x)\) 的连续性给出 \(e\) 的邻域 \(U\)，使该差的绝对值对 \(y\in U\)、\(x\in G\) 一律小于 \(\varepsilon\)。确实，每个 \((e,x)\) 有这样的积邻域，有限个 \(x\) 邻域覆盖 \(G\)，再取对应 \(e\) 邻域之交即可。充分大 \(n\) 时 \(k_n\) 支于 \(U\)，所以
 	\[
 		|T_nf(x)-f(x)|
 		\le\int_G k_n(y)|f(y^{-1}x)-f(x)|\,\mathrm{d}\mu(y)
 		\le\varepsilon.
 	\]
-	同理得到一致范数的压缩估计。将 Cauchy--Schwarz 不等式用于权重为 \(k_n\) 的积分，再对 \(x\) 积分，有
+	用 \(\|f\|_\infty\) 控制 \(|f(y^{-1}x)|\) 就得一致范数的估计。将 Cauchy--Schwarz 不等式用于权重为 \(k_n\) 的积分，再对 \(x\) 积分，有
 	\[
 		\|T_nf\|_2^2
 		\le\int_G\int_G k_n(y)|f(y^{-1}x)|^2\,
 		\mathrm{d}\mu(y)\,\mathrm{d}\mu(x)=\|f\|_2^2.
 	\]
-	这里被积函数连续，紧参数下的逐次积分可以交换；左不变换元使内层 \(x\) 积分等于 \(\|f\|_2^2\)。因此 \(T_n\) 唯一延拓到完备化，算子范数不超过 \(1\)。若 \(f\in L^2(G)\)，选 \(h\in C(G)\) 使 \(\|f-h\|_2<\varepsilon\)，便有
+	这里被积函数在 \(G\times G\) 上连续，可以交换两次积分。事实上，在两个因子上分别取从属于坐标覆盖的有限单位分解，逐项使用\secref{g1:sec:1403}开头的 Fubini 定理即可。交换次序后，左不变性使内层 \(x\) 积分等于 \(\|f\|_2^2\)。因此 \(T_n\) 唯一延拓到完备化，算子范数不超过 \(1\)。若 \(f\in L^2(G)\)，选 \(h\in C(G)\) 使 \(\|f-h\|_2<\varepsilon\)，便有
 	\[
 		\|T_nf-f\|_2\le2\varepsilon+\|T_nh-h\|_2.
 	\]
 	末项由一致收敛趋于零，随后令 \(\varepsilon\to0\)，得到所述强收敛。
 \end{proof}
 
-这些 \(k_n\) 称为\term[bijindanwei]{逼近单位}[approximate identity]。名称描述的是卷积趋近恒等算子；函数 \(k_n\) 本身并不趋于常数函数 \(1\)，而是把总量 \(1\) 集中到越来越小的单位元邻域。
+当 \(x\ne e\) 时，\(k_n(x)\) 最终为零。逼近恒等算子的是这些核定义的平均运算。还要求 \(k_n\) 取逆对称，是为使这些算子自伴，见\cref{g1:lem:continuous-kernel-compact}。
 
 \subsection{平滑卷积核和正则表示}
 \label{g1:subsec:2002:02}
-要把逼近与表示联系起来，需要卷积既能改善函数的正则性，又能与一侧正则作用交换。以下始终采用左卷积
+
+由\eqref{g1:eq:regular-actions-convention}，\(f(y^{-1}x)=(L_yf)(x)\)。对任意 \(k,f\in C(G)\)，以 \(k(y)\) 为权对左平移作积分，得到\term[zuojuanji]{左卷积}[left convolution]
 \begin{equation}\label{g1:eq:left-convolution-kernel}
-	T_kf(x)=\int_Gk(y)f(y^{-1}x)\,\mathrm{d}\mu(y)
+	T_kf(x)=(k*f)(x)=\int_Gk(y)f(y^{-1}x)\,\mathrm{d}\mu(y)
 	=\int_Gk(xz^{-1})f(z)\,\mathrm{d}\mu(z).
 \end{equation}
-第二式由 \(z=y^{-1}x\) 换元得到，使用左右不变性及取逆不变性。它把作用于 \(f\) 的平移改写为作用于核的平移，便于对输出求导。
+第二个积分由 \(z=y^{-1}x\) 换元得到。此时 \(y=xz^{-1}\)，由\eqref{g1:eq:compact-group-integral-invariance}，换元保持积分。第一种写法表明 \(T_k\) 与右平移交换，因为每个左平移都有这个性质。第二种写法把 \(x\) 的依赖集中在核上，求导时就不需要 \(f\) 有导数。
 
 \begin{proposition}\label{g1:prop:smoothing-convolution}
-	设 \(G\) 为有限维实紧 Lie 群，\(\mu_G\) 为 \(G\) 上满足 \(\mu_G(G)=1\) 的左右不变 Haar 测度（简记为 \(\mu\)）。对 \(k\in C(G)\)，按\eqref{g1:eq:left-convolution-kernel}的约定，对 \(f\in C(G)\) 定义
+	设 \(G\) 为有限维实紧 Lie 群，\(\mu\) 为其归一化 Haar 测度。给定 \(k\in C(G)\)，对 \(f\in C(G)\) 定义
 	\[
 		T_kf(x)=\int_G k(y)f(y^{-1}x)\,\mathrm{d}\mu(y)
 		=\int_G k(xz^{-1})f(z)\,\mathrm{d}\mu(z).
@@ -99,7 +114,11 @@
 	\begin{equation}\label{g1:eq:convolution-l2-sup-bound}
 		\|T_kf\|_\infty\le\|k\|_2\,\|f\|_2.
 	\end{equation}
-	若 \(k\) 光滑，则输出光滑；在任一闭包紧含于坐标域的坐标片上，每个多重指标 \(\alpha\) 都有常数 \(C_{k,\alpha}\)，使 \(\|\partial^\alpha T_kf\|_\infty\le C_{k,\alpha}\|f\|_2\)。此外，右正则表示 \(R_gf(x)=f(xg)\) 在 \(L^2(G)\) 上酉且强连续，并满足
+	若 \(k\) 光滑，则对每个 \(f\in L^2(G)\) 都有 \(T_kf\in C^\infty(G)\)。在任一坐标域内取紧集 \(D\)，则对每个多重指标 \(\alpha\) 都有常数 \(C_{k,\alpha,D}\)，使
+	\[
+		\max_{x\in D}|\partial^\alpha T_kf(x)|\le C_{k,\alpha,D}\|f\|_2.
+	\]
+	对任意连续核 \(k\)，右正则表示 \(R_gf(x)=f(xg)\) 延拓为 \(L^2(G)\) 上的强连续酉表示，即每个 \(R_g\) 都酉且对每个 \(f\in L^2(G)\)，\(g\mapsto R_gf\) 按 \(L^2\) 范数连续。并且
 	\[
 		T_kR_g=R_gT_k\qquad(g\in G).
 	\]
@@ -107,14 +126,22 @@
 \begin{proof}
 	对连续 \(f\)，在第二个积分中用 Cauchy--Schwarz 不等式。函数 \(z\mapsto k(xz^{-1})\) 的 \(L^2\) 范数等于 \(\|k\|_2\)，由此得到\eqref{g1:eq:convolution-l2-sup-bound}。随 \(x\) 变化，该核在一致范数、因而也在 \(L^2\) 范数中连续，所以输出连续。若连续函数列在 \(L^2\) 中趋于 \(f\)，其卷积由此估计一致 Cauchy；\(C(G)\) 对一致范数完备，故得到唯一的连续输出及同一估计。
 
-	若 \(k\) 光滑，在 \(x\) 的坐标小片上，核 \(k(xz^{-1})\) 的每阶坐标导数随 \((x,z)\) 连续，在闭坐标片乘紧群上有界。微积分基本定理使核的差商在 \(z\) 上一致趋于相应导数，因而也在 \(L^2\) 中趋于该导数。与固定 \(f\in L^2\) 配对是连续线性运算，所以可以反复对核求导，得到
+	若 \(k\) 光滑，则核 \(K_x(z)=k(xz^{-1})\) 对 \(x\) 的各阶坐标导数随 \((x,z)\) 连续，在 \(D\times G\) 上有界。由微积分基本定理，在 \(x\) 的小坐标球内取差商，差商随步长趋于零对 \(z\in G\) 一致趋于相应的导数，因而也按 \(L^2\) 范数收敛。由于
+	\[
+		T_kf(x)=\langle f,\overline{K_x}\rangle_2,
+	\]
+	对固定 \(f\in L^2(G)\)，右侧是 \(K_x\) 的连续线性泛函。依次求导得到
 	\[
 		\partial_x^\alpha T_kf(x)
 		=\int_G\partial_x^\alpha\bigl(k(xz^{-1})\bigr)f(z)\,\mathrm{d}\mu(z).
 	\]
 	对一般 \(f\)，右侧仍按连续延拓理解。Cauchy--Schwarz 不等式及核导数的紧集界给出所需估计，也给出每阶导数的连续性。
 
-	\cref{g1:prop:regular-representations}已在 \(C(G)\) 上验证 \(R_gR_h=R_{gh}\) 及积分内积不变，所以 \(R_g\) 唯一酉延拓到 \(L^2\)。对连续 \(f\)，紧性给出 \(\|R_gf-f\|_\infty\to0\)（\(g\to e\)）；对一般 \(f\) 用连续近似和酉性，得到 \(\|R_gf-f\|_2\to0\)。群律把单位元处的结论移到任意 \(g\)，这正是强连续性。最后直接计算
+	\cref{g1:prop:regular-representations}已在 \(C(G)\) 上验证 \(R_gR_h=R_{gh}\) 及积分内积不变，所以 \(R_g\) 唯一酉延拓到 \(L^2\)。对连续 \(f\)，紧性给出 \(\|R_gf-f\|_\infty\to0\)（\(g\to e\)）。对一般的 \(f\in L^2(G)\) 和任意 \(h\in C(G)\)，有
+	\[
+		\|R_gf-f\|_2\le2\|f-h\|_2+\|R_gh-h\|_\infty.
+	\]
+	先取 \(h\) 使第一项任意小，再令 \(g\to e\)，就得到 \(\|R_gf-f\|_2\to0\)。群律把单位元处的结论移到任意 \(g\)，这正是强连续性。最后对连续函数直接计算
 	\[
 		T_kR_gf(x)=\int_Gk(y)f(y^{-1}xg)\,\mathrm{d}\mu(y)
 		=R_gT_kf(x).
@@ -122,26 +149,31 @@
 	连续函数的稠密性将等式延拓到 \(L^2\)。
 \end{proof}
 
-\cref{g1:lem:compact-group-approximate-identity}与\cref{g1:prop:smoothing-convolution}合起来说明 \(C^\infty(G)\) 在 \(C(G)\) 中一致稠密，也在 \(L^2(G)\) 中稠密：对连续 \(f\)，\(T_nf\) 就是所需的光滑近似。\(T_k\) 与右正则作用交换；一般核并不使它与左正则作用交换。
+由\cref{g1:lem:compact-group-approximate-identity,g1:prop:smoothing-convolution}，\(T_nf\) 总是光滑的。当 \(f\) 连续时，\(T_nf\) 一致趋于 \(f\)。当 \(f\in L^2(G)\) 时，\(T_nf\) 按 \(L^2\) 范数趋于 \(f\)。所以 \(C^\infty(G)\) 在这两个空间中分别稠密。这里左右两侧有区别。例如在非交换有限群上，若 \(k\) 只在 \(a\) 处非零，且 \(k(a)=|G|\)，则 \(T_k=L_a\)。若 \(a\) 不在中心，选 \(g\) 使 \(ag\ne ga\)，就有 \(T_kL_g=L_{ag}\ne L_{ga}=L_gT_k\)。
 
 \subsection{卷积算子与紧自伴谱分解}
 \label{g1:subsec:2002:03}
-若一个有界线性算子把任意有界序列映为具有收敛子列的序列，则称它为\term[jinsuanzi]{紧算子}[compact operator]。有限秩算子具有这个性质，因为有界像留在有限维空间内。与有限维矩阵相比，紧算子仍可能有无限多个非零特征值，但这些特征值只能趋向零。我们先把平滑卷积放入这个范围，再证明准确需要的谱结论。
+
+在无限维 Hilbert 空间中，单位球面上的连续实函数未必取得最大值。要像处理自伴矩阵那样寻找特征向量，得先解决极值序列的收敛问题。若赋范空间之间的有界线性算子把任意有界序列映为具有收敛子列的序列，就称它为\term[jinsuanzi]{紧算子}[compact operator]。有界的有限秩算子就是紧算子，因为其像落在有限维空间内。下面用有限秩算子逼近连续核积分算子，证明后者也紧。
 
 \begin{lemma}\label{g1:lem:continuous-kernel-compact}
-	设 \(G\) 为有限维实紧 Lie 群，\(\mu_G\) 为 \(G\) 上满足 \(\mu_G(G)=1\) 的左右不变 Haar 测度（简记为 \(\mu\)），\(K\in C(G\times G)\)。积分算子
+	设 \(G\) 为有限维实紧 Lie 群，\(\mu\) 为其归一化 Haar 测度，\(K\in C(G\times G)\)。对 \(f\in C(G)\) 令
 	\[
 		Af(x)=\int_GK(x,z)f(z)\,\mathrm{d}\mu(z)
 	\]
-	延拓为 \(L^2(G)\) 上的紧算子。若 \(K(x,z)=\overline{K(z,x)}\)，则它自伴，即 \(\langle Af,h\rangle_2=\langle f,Ah\rangle_2\)。特别地，对实值光滑函数 \(k_n\) 且 \(k_n(x^{-1})=k_n(x)\)，令 \(T_nf(x)=\int_G k_n(y)f(y^{-1}x)\,\mathrm{d}\mu(y)\)，则 \(T_n\) 紧、自伴，并与所有右平移 \(R_gf(x)=f(xg)\) 交换。
+	则 \(A\) 唯一延拓为 \(L^2(G)\) 上的紧算子。若 \(K(x,z)=\overline{K(z,x)}\)，则 \(A\) 自伴，即对任意 \(f,h\in L^2(G)\) 都有 \(\langle Af,h\rangle_2=\langle f,Ah\rangle_2\)。特别地，若 \(k\in C(G)\) 满足 \(k(x^{-1})=\overline{k(x)}\)，则\eqref{g1:eq:left-convolution-kernel}定义的 \(T_k\) 紧、自伴，并与所有右平移 \(R_gf(x)=f(xg)\) 交换。
 \end{lemma}
 \begin{proof}
-	Cauchy--Schwarz 不等式给出 \(\|Af\|_2\le\|K\|_\infty\|f\|_2\)，所以算子可唯一延拓。固定 \(\varepsilon>0\)。核的紧集一致连续性给出有限个开集 \(U_j\) 和点 \(x_j\)，使它们覆盖 \(G\)，且
+	对 \(f\in C(G)\)，Cauchy--Schwarz 不等式给出
+	\[
+		|Af(x)|\le\|K(x,\cdot)\|_2\|f\|_2\le\|K\|_\infty\|f\|_2.
+	\]
+	由于 \(K\) 连续且 \(G\) 紧，\(x\mapsto K(x,\cdot)\) 按一致范数连续，故 \(Af\) 连续。由 \(\|Af\|_2\le\|Af\|_\infty\) 即得有界延拓。对给定的 \(\varepsilon>0\)，取有限个开集 \(U_j\) 覆盖 \(G\)，并在每个 \(U_j\) 中选取 \(x_j\)，使
 	\[
 		|K(x,z)-K(x_j,z)|<\varepsilon
 		\qquad(x\in U_j,\ z\in G).
 	\]
-	这里的控制对全部 \(z\) 一致；可逐点取积邻域后利用第二个因子的紧性，再用第一个因子的紧性取得有限覆盖。取从属单位分解 \(\phi_j\)，令
+	为此，对每个 \(x_j\) 先用第二个因子的紧性取得满足上述估计的邻域，再用第一个因子的紧性选取有限子覆盖。取从属单位分解 \(\phi_j\)，令
 	\[
 		K_\varepsilon(x,z)=\sum_j\phi_j(x)K(x_j,z).
 	\]
@@ -152,13 +184,13 @@
 	\]
 	的像包含于 \(\operatorname{span}\{\phi_j\}\)，是有限秩算子，且 \(\|A-A_\varepsilon\|\le\varepsilon\)。这就给出了连续核的有限秩逼近。
 
-	为说明算子范数极限仍紧，取有界序列 \(f_\ell\)、\(\|f_\ell\|_2\le M\)，并取 \(\varepsilon_j\to0\)。依次选子列使每个 \(A_{\varepsilon_j}f_\ell\) 收敛，再取对角子列。对该子列中的两项，
+	为说明算子范数极限仍紧，取有界序列 \(f_\ell\)、\(\|f_\ell\|_2\le M\)，并取 \(\varepsilon_j\to0\)。先取一个子列使 \(A_{\varepsilon_1}f_\ell\) 收敛，然后逐次从前一个子列中取更小的子列，使第 \(j\) 次所取子列经 \(A_{\varepsilon_j}\) 后收敛。取第 \(j\) 个子列的第 \(j\) 项组成对角子列；对每个固定的 \(j\)，它从第 \(j\) 项起都落在第 \(j\) 个子列中。对该子列中的两项，
 	\[
 		\|Af_\ell-Af_m\|_2
 		\le2M\varepsilon_j+
 		\|A_{\varepsilon_j}f_\ell-A_{\varepsilon_j}f_m\|_2.
 	\]
-	先取大 \(j\)，再取大 \(\ell,m\)，可见其像 Cauchy；Hilbert 空间完备性给出收敛。因此 \(A\) 紧。
+	先取充分大的 \(j\)，再取充分靠后的两项，右侧就能任意小。因此对角子列的像是 Cauchy 列，由 \(L^2(G)\) 的完备性知它收敛。
 
 	若核满足所述对称性，对连续 \(f,h\) 交换紧空间上的两次积分，就有
 	\[
@@ -167,28 +199,28 @@
 		\mathrm{d}\mu(z)\,\mathrm{d}\mu(x)
 		=\langle f,Ah\rangle_2.
 	\]
-	由有界性及稠密性，这对一般 \(L^2\) 元素也成立。\(T_n\) 的核为 \(k_n(xz^{-1})\)；它实值、取逆不变，故满足对称性。交换性已经在\cref{g1:prop:smoothing-convolution}证明。
+	由有界性及稠密性，这对一般 \(L^2\) 元素也成立。对 \(T_k\)，有 \(K(x,z)=k(xz^{-1})=\overline{k(zx^{-1})}=\overline{K(z,x)}\)。它与右平移交换已由\cref{g1:prop:smoothing-convolution}证明。特别地，逼近单位所给的每个 \(T_n\) 都紧且自伴。
 \end{proof}
 
-以下引理只使用 Hilbert 空间中的正交与紧性。它也解释为何必须保留零特征空间：紧算子的核可以无限维，只有非零特征空间必定有限维。
+紧算子的核可以是无限维的，例如把无限维 Hilbert 空间正交投影到一条直线时，凡与该直线正交的向量都映到零。对非零特征值，情况便不同了。在特征空间内，算子的作用是乘以同一个非零常数。若这里有无穷多个两两正交的单位向量，它们的像就不可能有收敛子列。
 
 \begin{lemma}\label{g1:lem:compact-selfadjoint-spectral}
-	设 \(H\) 为复 Hilbert 空间，\(A:H\to H\) 为紧自伴算子。它的非零特征值均为实数，每个对应特征空间 \(E_\lambda\) 有限维，不同特征空间正交。非零特征值至多可数；若有无限多个，把它们依绝对值非增次序列出为 \(\lambda_1,\lambda_2,\ldots\)，则 \(\lambda_j\to0\)。令 \(P_j\) 为到 \(E_{\lambda_j}\) 的正交投影，则
+	设 \(H\) 为复 Hilbert 空间，\(A:H\to H\) 为紧自伴算子。它的非零特征值均为实数，每个相应的特征空间 \(E_\lambda=\ker(A-\lambda I)\) 都有限维，不同特征空间彼此正交。将所有互异的非零特征值依绝对值非增的次序列为 \(\lambda_j\)，则这一列有限，或是趋于零的可数列。记 \(P_j\) 为到 \(E_{\lambda_j}\) 的正交投影，则
 	\[
 		H=\ker A\mathbin{\widehat\oplus}
 		\mathop{\widehat\bigoplus}_{j}E_{\lambda_j},
 		\qquad Af=\sum_j\lambda_jP_jf.
 	\]
-	直和与级数按 Hilbert 范数理解，而且 \(\sum_{j\le N}\lambda_jP_j\to A\) 按算子范数成立。若非零特征值只有有限多个，取有限和。
+	这里带帽的直和指各分量范数的平方和有限的正交和。级数按 \(H\) 的范数收敛，而且 \(\sum_{j\le N}\lambda_jP_j\) 按算子范数收敛于 \(A\)。非零特征值只有有限多个时，取全部项即可。若 \(A=0\)，相应的和为空和。
 \end{lemma}
 \begin{proof}
-	证明先寻找绝对值最大的特征值，然后在它的正交补中重复。关键是让极值序列真正收敛；这一点由紧性承担。
+	\(A=0\) 时结论直接成立。设 \(A\ne0\)。我们先寻找绝对值最大的特征值，再在相应特征空间的正交补中重复。为此要把算子范数与实值二次型 \(q(w)=\langle Aw,w\rangle\) 的极值联系起来。
 
-	先证明任意有界自伴算子都有
+	由自伴性，\(q(w)=\overline{q(w)}\)。我们先证明
 	\[
 		\|A\|=\sup_{\|u\|=1}|\langle Au,u\rangle|.
 	\]
-	记右端为 \(M\)，则 \(M\le\|A\|\)。反向，对单位向量 \(u,v\)，把 \(v\) 乘一个单位复数，使 \(\langle Au,v\rangle\) 为非负实数。记 \(q(w)=\langle Aw,w\rangle\)，自伴性使它为实数，而极化给出
+	记右端为 \(M\)。由 Cauchy--Schwarz 不等式及 \(\|A\|=\sup_{\|u\|=1}\|Au\|\)，有 \(M\le\|A\|\)，且对任意 \(w\) 都有 \(|q(w)|\le M\|w\|^2\)。反过来，给定单位向量 \(u,v\)，把 \(v\) 乘以适当的单位复数，使 \(\langle Au,v\rangle\) 为非负实数。仍把调整后的向量记为 \(v\)。展开二次型并用平行四边形恒等式，得到
 	\[
 		|\langle Au,v\rangle|
 		=\tfrac14\bigl(q(u+v)-q(u-v)\bigr)
@@ -196,119 +228,142 @@
 	\]
 	取 \(v=Au/\|Au\|\)（\(Au\ne0\) 时），得到 \(\|Au\|\le M\)，故等式成立。
 
-	现在假设 \(A\ne0\)。存在 \(\lambda\in\{\|A\|,-\|A\|\}\) 及单位向量列 \(u_n\)，使 \(\langle Au_n,u_n\rangle\to\lambda\)。于是
+	选取单位向量 \(u_n\) 使 \(|q(u_n)|\to\|A\|\)。取一个 \(q(u_n)\) 同号的子列并重新编号，便有 \(q(u_n)\to\lambda\)，其中 \(\lambda=\|A\|\) 或 \(-\|A\|\)。由于 \(\|Au_n\|\le\|A\|\)，
 	\[
 		\|(A-\lambda I)u_n\|^2
 		=\|Au_n\|^2-2\lambda\langle Au_n,u_n\rangle+\lambda^2
 		\le2\lambda^2-2\lambda\langle Au_n,u_n\rangle\longrightarrow0.
 	\]
-	紧性使 \(Au_n\) 有收敛子列；\(\lambda\ne0\) 及上式使相应 \(u_n\) 也收敛到单位向量 \(u\)，且 \(Au=\lambda u\)。因此每个非零紧自伴算子都具有绝对值等于算子范数的特征值。
+	由紧性，\(Au_n\) 有收敛子列。因为 \(\lambda\ne0\)，由
+	\[
+		u_n=\lambda^{-1}\bigl(Au_n-(A-\lambda I)u_n\bigr)
+	\]
+	可知相应的 \(u_n\) 也收敛。其极限 \(u\) 满足 \(\|u\|=1\) 及 \(Au=\lambda u\)。因此每个非零紧自伴算子都具有绝对值等于算子范数的特征值。
 
-	若 \(Au=\lambda u\)、\(u\ne0\)，则 \(\lambda\|u\|^2=\langle Au,u\rangle\) 为实数，所以 \(\lambda\) 实。若另有 \(Av=\eta v\)，自伴性给出 \((\lambda-\eta)\langle u,v\rangle=0\)，所以不同特征空间正交。非零特征空间不能无限维，否则逐次作有限维正交投影就能在其中构造一列正交单位向量 \(u_n\)；其像 \(\lambda u_n\) 两两相距 \(\sqrt2|\lambda|\)，违背紧性。同理，对每个 \(\delta>0\)，绝对值至少为 \(\delta\) 的特征值对应空间之和必为有限维；否则取一列来自这些空间的正交单位特征向量，其像也没有 Cauchy 子列。
+	若 \(Au=\lambda u\)、\(u\ne0\)，则 \(\lambda\|u\|^2=q(u)\) 为实数，所以 \(\lambda\) 为实数。若另有 \(Av=\eta v\)、\(v\ne0\)，自伴性给出 \((\lambda-\eta)\langle u,v\rangle=0\)，故不同特征空间正交。固定 \(\delta>0\)。若 \(|\lambda|\ge\delta\) 的特征值有无限多个，或其中某个特征空间为无限维，就能选出两两正交的单位特征向量 \(u_n\)，对应的特征值为 \(\eta_n\)，且 \(|\eta_n|\ge\delta\)。前一种情形从各空间各取一个即可，后一种情形在同一空间内逐次取向量并作正交化。对 \(n\ne m\)，
+	\[
+		\|Au_n-Au_m\|^2=|\eta_n|^2+|\eta_m|^2\ge2\delta^2,
+	\]
+	与紧性矛盾。取 \(\delta=1,1/2,1/3,\ldots\)，可知非零特征值至多可数，各相应特征空间都有限维。
 
-	取刚找到的极值特征值 \(\lambda_1\)，移去整个有限维空间 \(E_{\lambda_1}\)。其正交补闭且被 \(A\) 保持，因为对 \(v\perp E_{\lambda_1}\)、\(u\in E_{\lambda_1}\)，有 \(\langle Av,u\rangle=\langle v,Au\rangle=0\)。限制算子仍紧、自伴。若限制非零，便在其中选 \(\lambda_2\)，继续此过程。它或者有限步后留下零算子，或者产生无限个特征空间。后一情形中 \(|\lambda_j|\) 非增；前段的 \(\delta\) 论证说明 \(\lambda_j\to0\)。在前 \(N\) 个空间的正交补上，算子范数恰为下一步的 \(|\lambda_{N+1}|\)。故
+	取刚找到的极值特征值 \(\lambda_1\)，移去整个有限维空间 \(E_{\lambda_1}\)。其正交补闭且被 \(A\) 保持，因为对 \(v\perp E_{\lambda_1}\)、\(u\in E_{\lambda_1}\)，有 \(\langle Av,u\rangle=\langle v,Au\rangle=0\)。所以正交补仍是 Hilbert 空间，限制算子仍紧、自伴。若限制非零，便在其中选 \(\lambda_2\)，继续此过程。每次移去整个特征空间，故选出的特征值互异，且绝对值非增。
+
+	在 \(E_{\lambda_j}\) 中取标准正交基 \(e_{j,a}\)，则 \(P_jf=\sum_a\langle f,e_{j,a}\rangle e_{j,a}\)。记 \(F_N\) 为前 \(N\) 个特征空间的正交直和。差算子 \(A-\sum_{j=1}^N\lambda_jP_j\) 在 \(F_N\) 上为零，在 \(F_N^\perp\) 上就是 \(A\) 的限制。若在第 \(N\) 步后限制为零，则已有有限和等式。若过程无限继续，由前一段对 \(\delta\) 的论证知 \(\lambda_j\to0\)，而下一步选取的特征值的绝对值正是限制算子的范数，故
 	\begin{equation}\label{g1:eq:compact-spectrum-tail}
 		\left\|A-\sum_{j=1}^N\lambda_jP_j\right\|
 		=|\lambda_{N+1}|\longrightarrow0.
 	\end{equation}
 	这还说明没有遗漏非零特征值，因为遗漏的非零特征向量会留在每一个这样的正交补中，与剩余算子范数趋于零矛盾。
 
-	最后，对任意 \(f\in H\)，有限维正交投影的勾股等式给出 \(\sum_{j\le N}\|P_jf\|^2\le\|f\|^2\)。因此正交级数 \(\sum_jP_jf\) Cauchy，由完备性收敛到某个 \(v\)。余项 \(w=f-v\) 与全部 \(E_{\lambda_j}\) 正交，\eqref{g1:eq:compact-spectrum-tail}遂给出 \(Aw=0\)。反过来，若 \(Aw=0\)，则 \(\lambda_j\langle w,u\rangle=\langle w,Au\rangle=\langle Aw,u\rangle=0\)，所以 \(w\) 与全部非零特征空间正交。这证明所述正交分解及唯一性。算子级数的范数收敛已经由尾项估计给出。
+	最后，对 \(f\in H\)，勾股等式给出
+	\[
+		\sum_{j\le N}\|P_jf\|^2
+		=\|f\|^2-\Bigl\|f-\sum_{j\le N}P_jf\Bigr\|^2\le\|f\|^2.
+	\]
+	两个部分和之差的范数平方，就是相应区间内 \(\|P_jf\|^2\) 的和。因此部分和构成 Cauchy 列，由完备性收敛到某个 \(v\)。余项 \(w=f-v\) 与全部 \(E_{\lambda_j}\) 正交，所以由有限和等式或\eqref{g1:eq:compact-spectrum-tail}得 \(Aw=0\)。反过来，若 \(Aw=0\)，则对每个 \(u\in E_{\lambda_j}\) 有 \(\lambda_j\langle w,u\rangle=\langle w,Au\rangle=\langle Aw,u\rangle=0\)，故 \(w\perp E_{\lambda_j}\)。这样就得到所述正交分解，且正交性保证各个分量唯一。
 \end{proof}
 
-逼近单位中 \(k_n\ge0\) 表示对函数值作非负加权平均；它并不意味着自伴算子 \(T_n\) 的每个特征值非负。刚才的谱引理允许正、负特征值，后面的论证只需排除零值，不需要附加算子正性。
+核 \(k_n\ge0\) 保证 \(T_n\) 把非负函数映为非负函数，却不保证特征值非负。例如在二元群 \(\{e,a\}\) 上，取 \(k_1(e)=0\)、\(k_1(a)=2\)，并对 \(n\ge2\) 取 \(k_n(e)=2\)、\(k_n(a)=0\)。这是一列光滑对称的逼近单位，但 \(T_1\) 交换两个点的函数值，所以取值分别为 \(1,-1\) 的函数有特征值 \(-1\)。谱引理允许正、负特征值。
 
-\subsection{非零特征空间的有限维不变性}
+\subsection{非零特征值对应的酉表示}
 \label{g1:subsec:2002:04}
-卷积与右平移交换，因此每个特征空间都在右作用下不变。对非零特征值，特征函数又由平滑卷积得到；选取有限个求值点，就能把右平移写成随群参数光滑变化的矩阵。这样，谱引理给出的有限维空间便承载一个 Lie 群表示。
+
+卷积与右平移交换，因此每个特征空间都在右正则表示下不变。对非零特征值，特征函数又由平滑卷积得到；选取有限个求值点，就能把右平移写成随群参数光滑变化的矩阵。这样，谱引理给出的有限维空间便承载一个 Lie 群表示。
 
 \begin{proposition}\label{g1:prop:convolution-eigenspace-representation}
-	设 \(G\) 为有限维实紧 Lie 群，\(\mu_G\) 为 \(G\) 上满足 \(\mu_G(G)=1\) 的左右不变 Haar 测度（简记为 \(\mu\)），\(k\in C^\infty(G)\) 满足 \(k(x^{-1})=\overline{k(x)}\)。令 \(T_kf(x)=\int_G k(y)f(y^{-1}x)\,\mathrm{d}\mu(y)\)、\(R_gf(x)=f(xg)\)，并以 \(\mathcal R(G)\) 记有限维复光滑表示的矩阵系数的线性张成空间。若 \(\lambda\ne0\) 是 \(T_k\) 在 \(L^2(G)\) 上的特征值，则
+	设 \(G\) 为有限维实紧 Lie 群，\(\mu\) 为其归一化 Haar 测度，\(k\in C^\infty(G)\) 满足 \(k(x^{-1})=\overline{k(x)}\)。令 \(T_kf(x)=\int_G k(y)f(y^{-1}x)\,\mathrm{d}\mu(y)\)、\(R_gf(x)=f(xg)\)，并以 \(\mathcal R(G)\) 记有限维复光滑表示的矩阵系数的线性张成空间。若 \(\lambda\ne0\) 是 \(T_k\) 在 \(L^2(G)\) 上的特征值，则
 	\[
 		E_\lambda=\{f\in L^2(G):T_kf=\lambda f\}
 	\]
-	为有限维右正则不变空间，每个元素都有唯一的光滑函数代表。限制作用 \(R|_{E_\lambda}\) 是光滑酉表示；\(E_\lambda\) 中的每个函数属于 \(\mathcal R(G)\)，并能写成不可约酉表示的矩阵系数的有限线性组合。
+	是右正则表示的有限维不变子空间，每个元素都有唯一的光滑函数代表。限制作用 \(R|_{E_\lambda}\) 是光滑酉表示；\(E_\lambda\) 中的每个函数属于 \(\mathcal R(G)\)，并能写成不可约酉表示的矩阵系数的有限线性组合。
 \end{proposition}
 \begin{proof}
-	连续核引理使 \(T_k\) 紧、自伴，谱引理给出 \(E_\lambda\) 有限维。若 \(f\in E_\lambda\)，则 \(f=\lambda^{-1}T_kf\) 在 \(L^2\) 中成立，右侧由\cref{g1:prop:smoothing-convolution}为光滑函数。连续函数到 \(L^2\) 的嵌入是单射，故这个光滑代表唯一。
+	由\cref{g1:lem:continuous-kernel-compact}，\(T_k\) 紧且自伴，故\cref{g1:lem:compact-selfadjoint-spectral}给出 \(E_\lambda\) 有限维。若 \(f\in E_\lambda\)，则 \(f=\lambda^{-1}T_kf\) 在 \(L^2\) 中成立，右侧由\cref{g1:prop:smoothing-convolution}为光滑函数。连续函数到 \(L^2\) 的嵌入是单射，故这个光滑代表唯一。
 
-	因 \(T_kR_g=R_gT_k\)，有 \(T_k(R_gf)=\lambda R_gf\)，所以空间被 \(R_g\) 保持；\(R_{g^{-1}}\) 给出逆作用。积分内积被 \(R_g\) 保持，故限制表示酉。\cref{g1:prop:finite-regular-subspace-coefficients}适用于这个有限维的 \(R\) 不变光滑函数空间：该命题用有限组点评价给空间取坐标，从而证明 \(g\mapsto R_g|_{E_\lambda}\) 光滑，并且
+	由\cref{g1:prop:smoothing-convolution}，\(T_kR_g=R_gT_k\)，故 \(T_k(R_gf)=\lambda R_gf\)，所以 \(E_\lambda\) 被 \(R_g\) 保持。\(R_{g^{-1}}\) 给出逆作用。积分内积被 \(R_g\) 保持，故限制表示酉。\cref{g1:prop:finite-regular-subspace-coefficients}适用于这个有限维的 \(R\) 不变光滑函数空间。该命题用有限个点的求值定义坐标，从而证明 \(g\mapsto R_g|_{E_\lambda}\) 光滑，并且
 	\[
 		f(g)=(R_gf)(e)=\operatorname{ev}_e(R_gf).
 	\]
-	评价泛函 \(\operatorname{ev}_e\) 在有限维 \(E_\lambda\) 上是普通线性泛函，所以这正是一个矩阵系数。最后，\cref{g1:prop:compact-unitarization-complete-reducibility}把该有限维酉表示正交分解为有限个不可约子表示；将向量 \(f\) 和评价泛函限制到各分量，便得到所述有限线性组合。
+	求值泛函 \(\operatorname{ev}_e\) 在有限维 \(E_\lambda\) 上是普通线性泛函，所以这正是一个矩阵系数。最后，\cref{g1:prop:compact-unitarization-complete-reducibility}把该有限维酉表示正交分解为有限个不可约子表示。把向量 \(f\) 投影到各个直和分量，并把求值泛函限制到相应分量上，便得到所述有限线性组合。
 \end{proof}
 
-在无限维 \(L^2\) 上，点评价一般不是连续线性泛函，因此不能一开始就把整个正则表示的“系数”写成 \(f(g)\)。先平滑，再进入有限维特征空间，正好消除了这个障碍。零特征空间没有 \(f=\lambda^{-1}T_kf\) 的表达式，也就不能由同一论证获得光滑性或有限维性。
+为什么不直接在 \(L^2(G)\) 上用单位元处的求值？若 \(G\) 正维，可在单位元附近取一列值在 \([0,1]\) 中的光滑截断函数 \(b_n\)，使 \(b_n(e)=1\)，支集包含在半径趋于零的坐标球内。密度的坐标系数在固定小球的闭包上有界，所以这些球的测度趋于零，\(\|b_n\|_2\to0\)。于是单位元处的求值在 \(C(G)\) 上对 \(L^2\) 范数不连续，不能连续延拓到 \(L^2(G)\)。在有限维的 \(E_\lambda\) 上，光滑代表使求值有意义，有限维性使求值自动连续。若 \(\lambda=0\)，就无法用 \(f=\lambda^{-1}T_kf\) 得到光滑代表。
 
 \subsection{有限谱逼近与矩阵系数分离}
 \label{g1:subsec:2002:05}
-一个固定卷积算子的零空间可能很大，所产生的有限维表示也可能漏掉群中的某些运动。让核收缩到单位元，卷积就趋近恒等；这样不同点最终不能被所有产生的表示同时忽略。要把这个直觉落实到点评价，须先把谱引理中的 \(L^2\) 逼近改进为一致逼近。
+
+固定一个卷积核得到的表示可能太少。例如取 \(k=1\)，则 \(T_kf\) 恒等于 \(f\) 的平均值，非零特征值对应的空间只有常数函数。改用逼近单位 \(k_n\)，就能让 \(T_nf\) 一致趋于任意给定的连续函数 \(f\)。可是对固定的 \(n\)，谱引理只保证有限谱和在 \(L^2\) 范数下逼近 \(T_nf\)。要比较两点处的值，我们再作用一次 \(T_n\)，借助\eqref{g1:eq:convolution-l2-sup-bound}把 \(L^2\) 误差转成一致误差。
 
 \begin{lemma}\label{g1:lem:smoothed-spectral-approximation}
-	设 \(G\) 为有限维实紧 Lie 群，\(\mu_G\) 为 \(G\) 上满足 \(\mu_G(G)=1\) 的左右不变 Haar 测度（简记为 \(\mu\)），固定一个光滑实值函数 \(k_n\ge0\)，满足 \(\int_Gk_n\,\mathrm{d}\mu=1\) 及 \(k_n(x^{-1})=k_n(x)\)，以
+	设 \(G\) 为有限维实紧 Lie 群，\(\mu\) 为其归一化 Haar 测度。固定一个光滑实值函数 \(k\ge0\)，满足 \(\int_Gk\,\mathrm{d}\mu=1\) 及 \(k(x^{-1})=k(x)\)。以
 	\[
-		Tf(x)=T_nf(x)=\int_G k_n(y)f(y^{-1}x)\,\mathrm{d}\mu(y)
+		Tf(x)=\int_G k(y)f(y^{-1}x)\,\mathrm{d}\mu(y)
 	\]
-	记其卷积算子。将 \(T\) 的各个不同非零特征值列为 \(\lambda_j\)，相应特征空间的正交投影记为 \(P_j\)，并以 \(\mathcal R(G)\) 记有限维复光滑表示的矩阵系数的线性张成空间。对任意 \(f\in L^2(G)\)，有限和
+	记其卷积算子。将 \(T\) 在 \(L^2(G)\) 上互异的非零特征值按绝对值非增的次序列为 \(\lambda_j\)，相应特征空间的正交投影记为 \(P_j\)，并以 \(\mathcal R(G)\) 记有限维复光滑表示的矩阵系数的线性张成空间。对任意 \(f\in L^2(G)\)，有限和
 	\[
 		h_N=\sum_{j=1}^N\lambda_j^2P_jf
 	\]
-	属于 \(\mathcal R(G)\)，并一致收敛于 \(T^2f\)。若特征值只有有限多个，取全部项即得等式。事实上，对固定的任意阶数，\(h_N\to T^2f\) 的各阶导数也一致收敛。
+	属于 \(\mathcal R(G)\)，并一致收敛于 \(T^2f\)。若非零特征值只有有限多个，取全部项即得等式。而且，在任一坐标域的每个紧子集上，对每个固定的多重指标 \(\alpha\)，都有 \(\partial^\alpha h_N\) 一致趋于 \(\partial^\alpha(T^2f)\)。
 \end{lemma}
 \begin{proof}
-	由\cref{g1:lem:compact-selfadjoint-spectral}，
+	由\cref{g1:lem:continuous-kernel-compact}，\(T\) 紧且自伴。由\cref{g1:lem:compact-selfadjoint-spectral}，
 	\[
 		S_Nf=\sum_{j=1}^N\lambda_jP_jf\longrightarrow Tf
 	\]
 	按 \(L^2\) 范数成立。再作用一次 \(T\)，由\eqref{g1:eq:convolution-l2-sup-bound}得到
 	\begin{equation}\label{g1:eq:smoothed-spectral-sup-error}
 		\|TS_Nf-T^2f\|_\infty
-		\le\|k_n\|_2\,\|S_Nf-Tf\|_2\longrightarrow0.
+		\le\|k\|_2\,\|S_Nf-Tf\|_2\longrightarrow0.
 	\end{equation}
-	每个 \(P_jf\in E_{\lambda_j}\)，故 \(TS_Nf=h_N\)；\cref{g1:prop:convolution-eigenspace-representation}又保证每项为代表函数。因此这是一列有限矩阵系数和的一致逼近。对各阶导数，使用\cref{g1:prop:smoothing-convolution}中的相应估计代替一致范数估计即可。此处 \(n\) 固定，允许估计常数依赖该核。
+	每个 \(P_jf\in E_{\lambda_j}\)，故 \(TS_Nf=h_N\)。\cref{g1:prop:convolution-eigenspace-representation}又保证每项为代表函数。因此每个 \(h_N\) 都是有限个矩阵系数的线性组合。对各阶导数，使用\cref{g1:prop:smoothing-convolution}中的相应估计代替一致范数估计即可。这些估计中的常数可以依赖所选的核。
 \end{proof}
 
 \begin{corollary}\label{g1:cor:matrix-coefficients-separate-points}
 	设 \(G\) 为有限维实紧 Lie 群。若 \(p,q\in G\)、\(p\ne q\)，则存在有限维不可约光滑酉表示 \(\pi\)，使 \(\pi(p)\ne\pi(q)\)。
 \end{corollary}
 \begin{proof}
-	取在 \(p\) 附近等于 \(1\)、支集不含 \(q\) 的光滑截断函数 \(f\)，则 \(f(p)=1\)、\(f(q)=0\)。逼近单位的压缩估计给出
+	由\cref{g1:lem:smooth-bump-function}及坐标截断构造，取在 \(p\) 附近等于 \(1\)、支集不含 \(q\) 的光滑函数 \(f\)，则 \(f(p)=1\)、\(f(q)=0\)。取\cref{g1:lem:compact-group-approximate-identity}给出的逼近单位及算子 \(T_n\)。由该定理中的一致范数估计，
 	\[
 		\|T_n^2f-f\|_\infty
 		\le\|T_n(T_nf-f)\|_\infty+\|T_nf-f\|_\infty
 		\le2\|T_nf-f\|_\infty\longrightarrow0.
 	\]
-	先选 \(n\) 使这个误差小于 \(1/8\)，再用\cref{g1:lem:smoothed-spectral-approximation}选 \(h\in\mathcal R(G)\)，使 \(\|h-T_n^2f\|_\infty<1/8\)。于是 \(|h(p)-h(q)|>1/2\)。将 \(h\) 写成不可约系数的有限线性组合，其中至少一项在 \(p,q\) 的值不同；相应表示矩阵也不同。
+	先选 \(n\) 使这个误差小于 \(1/8\)，再用\cref{g1:lem:smoothed-spectral-approximation}选 \(h\in\mathcal R(G)\)，使 \(\|h-T_n^2f\|_\infty<1/8\)。于是 \(\|h-f\|_\infty<1/4\)，故 \(|h(p)-h(q)|>1/2\)。将 \(h\) 写成不可约系数的有限线性组合，其中至少一项在 \(p,q\) 的值不同。相应表示矩阵也不同。
 \end{proof}
 
-点分离允许随点对选择表示。本节最后会先用有限个表示检测单位元的切方向，再用点分离消除剩下的有限核。
+这个证明允许随 \(p,q\) 选择表示。在\cref{g1:cor:compact-lie-group-faithful-unitary}中，我们将先用有限个表示检测单位元的所有切方向，再用点分离消除剩下的有限核。
 
 \subsection{矩阵系数的稠密性}
 \label{g1:subsec:2002:06}
-点分离的证明其实提供了一个更强的逼近过程：先选择核使卷积靠近目标函数，再选择有限谱截断使再卷积靠近有限矩阵系数和。这个过程直接给出 Peter--Weyl 定理的一致稠密性。\footnote{彼得（Fritz Peter，1899--1949），德国数学家，与 Weyl 共同证明了紧群矩阵系数的完备性定理。}
+
+分离两点时，我们对一个特定的截断函数作了一致逼近。那里的两个误差估计对任意连续函数都成立，因此也就给出了 Peter--Weyl 定理的一致稠密性结论\footnote{彼得（Fritz Peter，1899--1949），德国数学家，与 Weyl 共同证明了紧群矩阵系数的完备性定理。}。
 
 \begin{theorem}[Peter--Weyl 一致稠密性]\label{g1:thm:peter-weyl-density}
-	设 \(G\) 为有限维实紧 Lie 群，\(\mu_G\) 为 \(G\) 上满足 \(\mu_G(G)=1\) 的左右不变 Haar 测度（简记为 \(\mu\)）。对任意 \(f\in C(G)\) 和任意 \(\varepsilon>0\)，存在有限个不可约光滑酉表示 \(\pi_1,\ldots,\pi_s\) 及其矩阵系数的线性组合 \(h\)，使
+	设 \(G\) 为有限维实紧 Lie 群，\(\mu\) 为其归一化 Haar 测度。对任意 \(f\in C(G)\) 和任意 \(\varepsilon>0\)，存在有限个不可约光滑酉表示 \(\pi_1,\ldots,\pi_s\) 及其矩阵系数的线性组合 \(h\)，使
 	\[
 		\|f-h\|_\infty<\varepsilon.
 	\]
-	等价地，\(\mathcal R(G)\) 在 \(C(G)\) 中对一致范数稠密。它也在 \(L^2(G)\) 中稠密。
+	换言之，有限维复光滑表示的矩阵系数所张成的空间 \(\mathcal R(G)\) 在 \(C(G)\) 中对一致范数稠密。它也在 \(L^2(G)\) 中稠密。
 \end{theorem}
 \begin{proof}
-	由逼近单位引理，选 \(n\) 使 \(2\|T_nf-f\|_\infty<\varepsilon/2\)，于是 \(\|T_n^2f-f\|_\infty<\varepsilon/2\)。固定这个 \(n\)，\cref{g1:lem:smoothed-spectral-approximation}给出 \(h\in\mathcal R(G)\)，使 \(\|h-T_n^2f\|_\infty<\varepsilon/2\)。三角不等式给出结论。\(\mathcal R(G)\) 中每个函数均为有限维表示的系数有限和，再用完全可约性就能使出现的表示不可约。
+	由\cref{g1:lem:compact-group-approximate-identity}，选 \(n\) 使 \(2\|T_nf-f\|_\infty<\varepsilon/2\)，如同\cref{g1:cor:matrix-coefficients-separate-points}的证明，有 \(\|T_n^2f-f\|_\infty<\varepsilon/2\)。固定这个 \(n\)，\cref{g1:lem:smoothed-spectral-approximation}给出 \(h\in\mathcal R(G)\)，使 \(\|h-T_n^2f\|_\infty<\varepsilon/2\)。三角不等式给出结论。\(\mathcal R(G)\) 中每个函数均为有限维表示的系数有限和，再用\cref{g1:prop:compact-unitarization-complete-reducibility}就能使出现的表示不可约。
 
 	对 \(f\in L^2(G)\)，先取 \(u\in C(G)\) 使 \(\|f-u\|_2<\varepsilon/2\)，再取 \(h\in\mathcal R(G)\) 使 \(\|u-h\|_\infty<\varepsilon/2\)。因为 \(\|u-h\|_2\le\|u-h\|_\infty\)，得到 \(\|f-h\|_2<\varepsilon\)，证明 \(L^2\) 稠密性。
 \end{proof}
 
-两次选择的次序不可颠倒：\(\|k_n\|_2\) 随核支集收缩可能变大，\eqref{g1:eq:smoothed-spectral-sup-error}中的常数没有统一上界。先固定足够集中的核，再把该核的谱截断误差压小，才能确保最终的一致误差。再卷积给出的有界映射 \(L^2\to C\) 将这里的 \(L^2\) 误差转成一致误差。
+这里先选 \(n\)，再选截断位置，次序很重要。当 \(G\) 正维时，\(\operatorname{supp}k_n\) 收缩到单位元，故其测度趋于零。由 Cauchy--Schwarz 不等式，
+\[
+	1=\int_G k_n\,\mathrm{d}\mu\le\mu(\operatorname{supp}k_n)^{1/2}\|k_n\|_2,
+\]
+所以 \(\|k_n\|_2\to\infty\)。这是\eqref{g1:eq:smoothed-spectral-sup-error}中将 \(L^2\) 误差转成一致误差的因子。先选 \(n\) 使 \(T_n^2f\) 足够接近 \(f\)，这个因子就固定了，此时再让谱截断误差足够小即可。
 
 \subsection{Peter–Weyl 分解与收敛}
 \label{g1:subsec:2002:07}
-现在可以把\cref{g1:thm:schur-orthogonality}的正交性与本节的稠密性合在一起。正交性告诉我们不同不可约表示的系数互不干扰；稠密性则排除了整个函数空间中仍有一块与所有系数正交的部分。
+
+由\cref{g1:prop:matrix-coefficient-biregular-model}，\(\mathcal R(G)\) 是不可约表示的系数空间的代数直和，各个直和项彼此正交。由\cref{g1:thm:peter-weyl-density}，取 \(L^2\) 闭包就得到整个 \(L^2(G)\)。现在要说明，怎样从一个给定的 \(f\) 算出它在各个直和项上的投影，又怎样由这些投影恢复 \(f\)。
 
 \begin{theorem}[Peter--Weyl 正交分解]\label{g1:thm:peter-weyl-hilbert}
-	设 \(G\) 为有限维实紧 Lie 群，\(\mu_G\) 为 \(G\) 上满足 \(\mu_G(G)=1\) 的左右不变 Haar 测度（简记为 \(\mu\)），\(\widehat G\) 表示其有限维不可约光滑酉表示的等价类，每类选一个代表 \(\pi:G\to\operatorname{U}(V_\pi)\) 及标准正交基。记 \(d_\pi=\dim_{\mathbb C}V_\pi\)、\(\pi_{ij}(g)=\langle\pi(g)e_j,e_i\rangle\)，并令
+	设 \(G\) 为有限维实紧 Lie 群，\(\mu\) 为其归一化 Haar 测度，内积对第一变量线性。记 \(\widehat G\) 为 \(G\) 的有限维复不可约光滑表示的等价类集合。每类选一个酉代表 \(\pi:G\to\operatorname{U}(V_\pi)\)，并选定 \(V_\pi\) 的标准正交基。记 \(d_\pi=\dim_{\mathbb C}V_\pi\)、\(\pi_{ij}(g)=\langle\pi(g)e_j,e_i\rangle\)，并令
 	\[
 		\mathcal H_\pi=\operatorname{span}_{\mathbb C}
 		\{\pi_{ij}:1\le i,j\le d_\pi\}.
@@ -322,7 +377,7 @@
 		f=\sum_{[\pi]\in\widehat G}d_\pi
 		\sum_{i,j=1}^{d_\pi}a_{\pi,ij}\pi_{ij}
 	\]
-	按 \(L^2\) 范数收敛，并满足 Parseval 等式\footnote{帕塞瓦尔（Marc-Antoine Parseval des Chênes，1755--1836），法国数学家，研究无穷级数与偏微分方程；以其名字命名的恒等式现用于 Fourier 分析。}：
+	按 \(L^2\) 范数收敛，并满足 Parseval 等式\footnote{帕塞瓦尔（Marc-Antoine Parseval des Chênes，1755--1836），法国数学家，研究无穷级数与偏微分方程。以其名字命名的恒等式现用于 Fourier 分析。}。
 	\begin{equation}\label{g1:eq:peter-weyl-parseval}
 		\|f\|_2^2=\sum_{[\pi]\in\widehat G}d_\pi
 		\sum_{i,j=1}^{d_\pi}|a_{\pi,ij}|^2.
@@ -337,51 +392,65 @@
 	\]
 	故各 \(\mathcal H_\pi\) 的维数为 \(d_\pi^2\)，缩放后的系数构成标准正交族。\cref{g1:thm:peter-weyl-density}说明它们的线性张成在 \(L^2\) 中稠密，因此这是完备的标准正交族。
 
-	先由 \(L^2(G)\) 的可分性证明展开项的可数性。紧流形 \(G\) 正则、第二可数，\cref{g1:thm:urysohn-metrization}给出与拓扑相容的距离 \(\delta\)。对每个正整数 \(n\)，取有限个直径小于 \(1/n\) 的开集覆盖 \(G\)，并取从属光滑单位分解 \(\phi_{n,j}\)。所有有限和 \(\sum_jq_j\phi_{n,j}\)，其中 \(q_j\in\mathbb Q+\mathrm{i}\mathbb Q\)，随 \(n\) 变化构成可数集合。它在 \(C(G)\) 中一致稠密：给定连续 \(f\)，用紧性取得一致连续性，再在各开集选一点 \(x_{n,j}\)，取 \(q_j\) 接近 \(f(x_{n,j})\)；单位分解的非负性和总和 \(1\) 便把误差控制为各开集内的振幅加有理近似误差。于是 \(L^2(G)\) 也可分，即有可数稠密子集。
+	先说明这个正交族至多可数。由\cref{g1:lem:compact-hausdorff-shrink,g1:lem:regular-normal-shrink}，紧 Hausdorff 流形 \(G\) 是正则空间。它又是第二可数的，故由\cref{g1:thm:urysohn-metrization}可取与拓扑相容的距离。对每个正整数 \(n\)，取有限个直径小于 \(1/n\) 的非空开集 \(U_{n,j}\) 覆盖 \(G\)，并由\cref{g1:thm:smooth-partition-unity}选定一组从属单位分解 \(\phi_{n,j}\)。所有形如 \(\sum_jq_j\phi_{n,j}\) 的函数，其中 \(n\) 遍历正整数、\(q_j\in\mathbb Q+\mathrm i\mathbb Q\)，构成可数集。
+
+	给定 \(f\in C(G)\)、\(\varepsilon>0\)，由一致连续性可取 \(n\) 使 \(f\) 在每个 \(U_{n,j}\) 内的振幅小于 \(\varepsilon/2\)。在其中取一点 \(x_j\)，再选 \(q_j\) 使 \(|q_j-f(x_j)|<\varepsilon/2\)。由单位分解的非负性和总和为 \(1\)，
+	\[
+		\Bigl|f(x)-\sum_jq_j\phi_{n,j}(x)\Bigr|
+		\le\sum_j\phi_{n,j}(x)|f(x)-q_j|<\varepsilon.
+	\]
+	这就得到 \(C(G)\) 中关于一致范数的可数稠密集。由 \(\|\cdot\|_2\le\|\cdot\|_\infty\) 和 \(C(G)\) 在 \(L^2(G)\) 中的稠密性，这个集合也在 \(L^2(G)\) 中稠密，即 \(L^2(G)\) 可分。
 
 	可分 Hilbert 空间的标准正交族至多可数：在可数稠密集内为每个单位向量选一个距离小于 \(1/3\) 的点，不同正交单位向量相距 \(\sqrt2\)，所以不能选到同一个点。这个单射证明系数族可数，也就证明 \(\widehat G\) 至多可数。
 
-	将规范化系数枚举为 \(u_1,u_2,\ldots\)。有限正交投影给出
+	将规范化系数枚举为 \(u_1,u_2,\ldots\)，有限族则在最后一项停止。有限正交投影给出
 	\[
 		\left\|f-\sum_{j=1}^N\langle f,u_j\rangle_2u_j\right\|_2^2
 		=\|f\|_2^2-\sum_{j=1}^N|\langle f,u_j\rangle_2|^2.
 	\]
-	右侧非负，故系数平方和有界，正交级数按范数收敛。其余项与所有 \(u_j\) 正交；由线性张成稠密，它也与自身正交，因而为零。于是得到展开和 Parseval 等式。正交级数尾项的范数平方就是尾部系数平方和，故任何重排以及按有限表示组逐步穷尽的截断，都给出同一个 \(L^2\) 极限。\eqref{g1:eq:peter-weyl-hilbert-sum}中的帽号表示允许这种平方可和的无限正交和；不带帽的代数直和只允许有限和。
+	右侧非负，故系数的绝对值平方和有限。由勾股等式，两个部分和之差的范数平方是相应区间内系数的绝对值平方和，故正交级数按范数收敛。\(f\) 减去级数的和所得的差与所有 \(u_j\) 正交。由线性张成稠密，它也与自身正交，因而为零。每项 \(\langle f,u_j\rangle_2u_j\) 在 \(u_j=\sqrt{d_\pi}\,\pi_{ab}\) 时等于 \(d_\pi a_{\pi,ab}\pi_{ab}\)，由此得到展开和 Parseval 等式。
+
+	任取 \(\varepsilon>0\)，都能选有限多个系数，使余下系数的绝对值平方和小于 \(\varepsilon^2\)。只要部分和包含选定的这些项，误差的 \(L^2\) 范数就小于 \(\varepsilon\)。因此任何重排或按有限个表示逐步穷尽的截断，都给出同一个 \(L^2\) 极限。\eqref{g1:eq:peter-weyl-hilbert-sum}中的帽号表示允许这种平方可和的无限正交和。
 
 	最后固定 \(\pi\) 及行指标 \(i\)。矩阵乘法给出
 	\[
 		R_g\pi_{ij}(x)=\pi_{ij}(xg)
 		=\sum_k\pi_{ik}(x)\pi_{kj}(g).
 	\]
-	因此映射 \(e_j\mapsto\sqrt{d_\pi}\,\pi_{ij}\) 把 \(V_\pi\) 酉等变地送到固定第 \(i\) 行的系数空间。不同的 \(i\) 对应正交子空间，合起来恰为 \(\mathcal H_\pi\)。所以 \(\mathcal H_\pi\) 是 \(d_\pi\) 个 \(\pi\) 的正交和；不同等价类的系数空间互相正交且已穷尽 \(L^2\)，给出所述重数。
+	因此映射 \(e_j\mapsto\sqrt{d_\pi}\,\pi_{ij}\) 把 \(V_\pi\) 酉等变地送到固定第 \(i\) 行的系数空间。不同的 \(i\) 对应正交子空间，合起来恰为 \(\mathcal H_\pi\)。所以 \(\mathcal H_\pi\) 是 \(d_\pi\) 个 \(\pi\) 的正交和。
+
+	到任一行空间的正交投影与 \(R_g\) 交换，因为该空间及其正交补在酉表示下都不变。由\cref{g1:lem:complex-schur}，从 \(V_\pi\) 到 \(L^2(G)\) 的交织映射在其他等价类的每个行空间上的投影都为零，故其像必在 \(\mathcal H_\pi\) 中。这证明重数恰为 \(d_\pi\)。
 \end{proof}
 
 若希望把标量系数整理成矩阵，可以定义
 \[
 	\widehat f(\pi)=\int_G f(g)\pi(g^{-1})\,\mathrm{d}\mu(g).
 \]
-\symidx{\(\widehat f(\pi)\)：紧群函数的 Fourier 矩阵}对 \(L^2\) 元素，这只是有限个连续内积泛函组成的矩阵，其第 \((j,i)\) 项为 \(a_{\pi,ij}\)。于是展开和范数公式写成
+\symidx{\(\widehat f(\pi)\)：紧群函数的 Fourier 矩阵}由于 \(\pi(g^{-1})=\pi(g)^*\)，对连续 \(f\) 有
 \[
-	f=\sum_{[\pi]}d_\pi\operatorname{tr}\bigl(\widehat f(\pi)\pi(\,\cdot\,)\bigr),
-	\qquad \|f\|_2^2=\sum_{[\pi]}d_\pi\|\widehat f(\pi)\|_{\mathrm{HS}}^2.
+	\widehat f(\pi)_{ji}
+	=\int_G f(g)\overline{\pi_{ij}(g)}\,\mathrm d\mu(g)
+	=a_{\pi,ij}.
 \]
-这里 Hilbert--Schmidt 范数的平方就是矩阵所有条目的绝对值平方和。转置的指标顺序来自 \(\pi(g^{-1})=\pi(g)^*\)，不能把它无说明地换成 \(\pi(g)\)。
+对 \(f\in L^2(G)\)，逐项按右端的连续内积泛函定义。展开矩阵乘积的迹，就能把正交展开和范数公式写成
+\[
+	\begin{aligned}
+		f&=\sum_{[\pi]\in\widehat G}d_\pi\operatorname{tr}\bigl(\widehat f(\pi)\pi(\,\cdot\,)\bigr),\\
+		\|f\|_2^2&=\sum_{[\pi]\in\widehat G}d_\pi\|\widehat f(\pi)\|_{\mathrm{HS}}^2.
+	\end{aligned}
+\]
+这里 Hilbert--Schmidt 范数的平方是矩阵所有条目的绝对值平方和。取逆还决定了卷积后的乘法次序。对 \(k,f\in C(G)\)，在\eqref{g1:eq:left-convolution-kernel}中令 \(x=yz\)，则 \(\pi(x^{-1})=\pi(z^{-1})\pi(y^{-1})\)，故 \(\widehat{k*f}(\pi)=\widehat f(\pi)\widehat k(\pi)\)，详见\cref{g1:ex:convolution-fourier-order}。
 
 \begin{example}\label{g1:ex:peter-weyl-circle}
-	对 \(S^1\)，不可约酉表示为 \(\pi_m(e^{\mathrm{i}t})=e^{\mathrm{i}mt}\)、\(m\in\mathbb Z\)。交换群的不可约复表示是一维的：每个表示矩阵都与整个表示交换，Schur 引理使它为标量，不可约性再使维数为 \(1\)。一维光滑同态拉回到 \(\mathbb R\) 后是 \(e^{\mathrm{i}at}\)，周期 \(2\pi\) 要求 \(a\in\mathbb Z\)；这里用了单参数子群的唯一性。于是\cref{g1:thm:peter-weyl-hilbert}成为
+	由\cref{g1:exm:torus-irreducible-representations}，圆周群的不可约酉表示恰为 \(\pi_m(e^{\mathrm{i}t})=e^{\mathrm{i}mt}\)、\(m\in\mathbb Z\)。每个表示矩阵都只有一个条目。取归一化积分 \(\mathrm dt/(2\pi)\)，则\cref{g1:thm:peter-weyl-hilbert}成为
 	\[
 		f=\sum_{m\in\mathbb Z}\widehat f(m)e^{\mathrm{i}mt},
 		\qquad \|f\|_2^2=\sum_{m\in\mathbb Z}|\widehat f(m)|^2,
 	\]
-	其中 \(\widehat f(m)=(2\pi)^{-1}\int_0^{2\pi}f(e^{\mathrm{i}t})e^{-\mathrm{i}mt}\,\mathrm{d}t\)。第一个等式在本定理中指 \(L^2\) 收敛；它并未给一般 \(L^2\) 函数指定逐点值。
+	其中 \(\widehat f(m)=(2\pi)^{-1}\int_0^{2\pi}f(e^{\mathrm{i}t})e^{-\mathrm{i}mt}\,\mathrm{d}t\)。一般的 \(L^2\) 元素仍按内积理解这个积分。第一个等式指 \(L^2\) 收敛。
 \end{example}
 
-对光滑函数，前面的有核逼近还能保持任意有限阶导数。取 \(\mathfrak g\) 的一组基，对应左不变场 \(X_1^L,\ldots,X_d^L\)，并令
-\[
-	p_m(f)=\max_{0\le r\le m}\ \max_{i_1,\ldots,i_r}
-	\|X_{i_1}^L\cdots X_{i_r}^Lf\|_\infty.
-\]
-\(r=0\) 项为 \(\|f\|_\infty\)；若 \(G\) 零维，则统一取 \(p_m(f)=\|f\|_\infty\)。这些半范数定义 \(C^\infty\) 收敛：每个固定阶数的导数都一致收敛。左不变场给出整体标架，坐标导数与这些场之间通过光滑系数互相表示；在有限个较小坐标片的闭包上系数有界，故这与通常坐标中的定义一致。
+若 \(f\) 光滑，还能否让有限个矩阵系数的线性组合同时逼近 \(f\) 及其导数？在群上可以用左不变向量场来度量导数的误差。它们给出整体标架，在每个坐标域内，坐标向量场和这些场可用光滑系数相互表示。反复使用乘积法则，两套不超过 \(r\) 阶的导数也可用光滑系数相互表示。取有限个小坐标片覆盖 \(G\)，使每个小片的闭包包含于相应的坐标域。在这些小片上，这些系数有界。故下述各阶半范数所描述的收敛等价于通常的 \(C^\infty\) 收敛，即各阶坐标导数在坐标域的紧子集上一致收敛。
 
 \begin{proposition}\label{g1:prop:peter-weyl-smooth-density}
 	设 \(G\) 为有限维实紧 Lie 群，固定 \(\mathfrak g=\operatorname{Lie}(G)\) 的一组基及对应的左不变向量场 \(X_1^L,\ldots,X_d^L\)。对整数 \(r\ge0\)，令
@@ -392,12 +461,22 @@
 	其中 \(k=0\) 项为 \(\|f\|_\infty\)，\(d=0\) 时只取此项。以 \(\mathcal R(G)\) 记有限维复光滑表示的矩阵系数的线性张成空间。则对任意 \(f\in C^\infty(G)\)，存在 \(h_m\in\mathcal R(G)\)，使对每个固定 \(r\)，均有 \(p_r(h_m-f)\to0\)。
 \end{proposition}
 \begin{proof}
-	左不变场的流为 \(x\mapsto x\exp_G(tX)\)。对光滑 \(f\)，在左卷积公式中沿这个流求导，紧参数积分引理允许把求导移入积分，得到 \(X^LT_nf=T_nX^Lf\)。对任意有限次复合重复此等式，逼近单位的一致收敛给出 \(p_r(T_nf-f)\to0\)。而每个导数分量上 \(T_n\) 都为一致范数压缩，故 \(p_r(T_n^2f-f)\to0\) 也成立。
+	取\cref{g1:lem:compact-group-approximate-identity}给出的逼近单位 \(k_n\)，记 \(T_n=T_{k_n}\)。由\cref{g1:thm:lie-exponential}，左不变场 \(X^L\) 的流为 \(x\mapsto x\exp_G(tX)\)。这是右平移，恰好与 \(T_n\) 交换。对光滑 \(f\)，由\cref{g1:lem:compact-parameter-integral}可把求导移入积分，得到
+	\[
+		X^L(T_nf)(x)
+		=\int_G k_n(y)(X^Lf)(y^{-1}x)\,\mathrm d\mu(y)
+		=T_n(X^Lf)(x).
+	\]
+	对任意有限次复合重复此等式。固定 \(r\)，对定义 \(p_r\) 所用的有限多个导数分别应用逼近单位的一致收敛及一致范数估计，得到
+	\[
+		p_r(T_nf-f)\longrightarrow0,\qquad
+		p_r(T_n^2f-f)\le2p_r(T_nf-f)\longrightarrow0.
+	\]
 
-	给定 \(m\)，先选 \(n\) 使 \(p_m(T_n^2f-f)<1/(2m)\)。固定此核后，\cref{g1:lem:smoothed-spectral-approximation}的各阶导数估计允许选有限谱和 \(h_m\in\mathcal R(G)\)，使 \(p_m(h_m-T_n^2f)<1/(2m)\)。于是 \(p_m(h_m-f)<1/m\)。对每个固定 \(r\)，当 \(m\ge r\) 时 \(p_r\le p_m\)，所以得到所需收敛。
+	给定正整数 \(m\)，先选 \(n\) 使 \(p_m(T_n^2f-f)<1/(2m)\)。固定此核后，\cref{g1:lem:smoothed-spectral-approximation}的各阶导数估计允许选有限谱和 \(h_m\in\mathcal R(G)\)，使 \(p_m(h_m-T_n^2f)<1/(2m)\)。于是 \(p_m(h_m-f)<1/m\)。对每个固定 \(r\)，当 \(m\ge r\) 时 \(p_r\le p_m\)，所以得到所需收敛。
 \end{proof}
 
-上述三种结论承担不同任务。正交展开直接由积分系数确定，其基本保证是 \(L^2\) 收敛；一致或光滑逼近则使用先选择平滑核、再选择谱截断的过程。\cref{g1:tab:peter-weyl-convergence}将逼近对象、构造方式与所用的范数对应起来。
+\cref{g1:tab:peter-weyl-convergence}列出三种逼近。正交展开的系数由 \(f\) 的内积确定。一致和光滑逼近则允许根据误差要求先选平滑核，再选谱截断。
 \begin{table}[htbp]
 	\centering
 	\caption{Peter--Weyl 逼近的三种收敛意义}
@@ -407,24 +486,25 @@
 		目标函数 & 近似的选择 & 本节得到的收敛\\
 		\midrule
 		\(f\in L^2(G)\) & 正交系数展开，有限项逐步穷尽 & \(L^2\) 范数收敛及 Parseval 等式\\
-		\(f\in C(G)\) & 先固定逼近单位核，再截断其非零谱并再卷积 & 函数值一致收敛\\
+		\(f\in C(G)\) & 先选核，再用有限谱和逼近 \(T_n^2f\) & 函数值一致收敛\\
 		\(f\in C^\infty(G)\) & 对逐渐增大的导数阶数作上述两次选择 & 每个固定阶数的导数一致收敛\\
 		\bottomrule
 	\end{tabularx}
 \end{table}
-一致稠密性本身不能推出任意顺序的正交部分和一致收敛，光滑逼近命题也没有对任意谱排列给出导数估计。对这类具体的求和方式，需要相应的核界或系数衰减来控制误差及其导数。
+
+一致稠密性本身不能推出任意顺序的正交部分和一致收敛。光滑逼近的证明中也专门选择了核与截断位置。若要研究指定的求和方式，还需用相应的核估计或系数衰减控制误差及其导数。
 
 \ProseParagraphBreak
 
-矩阵系数还能把抽象群放回有限维矩阵模型，这给出了\chapref{g1:ch:16}留下的矩阵实现问题在紧群情形的答案。
+\cref{g1:cor:matrix-coefficients-separate-points}允许对不同的点对选取不同的表示。能否只用有限个表示分离所有的点？它们的直和就会给出\chapref{g1:ch:16}提到的忠实矩阵表示。
 
 \begin{corollary}\label{g1:cor:compact-lie-group-faithful-unitary}
 	每个有限维实紧 Lie 群都与某个 \(\operatorname{U}(N)\) 的闭 Lie 子群光滑同构。
 \end{corollary}
 \begin{proof}
-	\cref{g1:cor:matrix-coefficients-separate-points}给出了分离群元素的有限维酉表示族。它们在单位元处的微分也分离切向量：若 \(X\) 属于这些微分的共同核，则指数自然性使 \(\exp_G(tX)\) 在所有表示下都取单位矩阵。点分离于是给出 \(\exp_G(tX)=e\) 对每个 \(t\) 成立，在 \(t=0\) 求导得 \(X=0\)。
+	\cref{g1:cor:matrix-coefficients-separate-points}给出了分离群元素的有限维酉表示族。它们在单位元处的微分也分离切向量。若 \(X\) 属于这些微分的共同核，则\eqref{g1:eq:exponential-homomorphism}使 \(\exp_G(tX)\) 在所有表示下都取单位矩阵。点分离于是给出 \(\exp_G(tX)=e\) 对每个 \(t\) 成立，在 \(t=0\) 求导得 \(X=0\)。
 
-	从一维平凡表示开始。若当前有限个表示的微分仍有非零共同核，取其中一个非零向量，并添加一个微分在该向量上非零的表示。共同核的维数严格下降，有限步后得到微分单射的直和表示 \(\Pi_0\)。其核 \(K\) 是紧群中的闭子群，由闭子群定理的 Lie 代数刻画\eqref{g1:eq:closed-subgroup-lie-algebra}和指数自然性知 \(\operatorname{Lie}(K)=0\)。故 \(K\) 紧且离散，是有限群。
+	从一维平凡表示开始。若当前有限个表示的微分仍有非零共同核，取其中一个非零向量。由上一段的切向量分离论证，可添加一个在该向量上微分非零的表示。共同核的维数严格下降，有限步后得到微分单射的直和表示 \(\Pi_0\)。其核 \(K\) 是紧群中的闭子群，由闭子群定理的 Lie 代数刻画\eqref{g1:eq:closed-subgroup-lie-algebra}和指数自然性知 \(\operatorname{Lie}(K)=0\)。故 \(K\) 紧且离散，是有限群。
 
-	对 \(K\) 的每个非单位元素，选一个将它与单位元分开的酉表示，再与 \(\Pi_0\) 作直和。所得 \(\Pi:G\to\operatorname{U}(N)\) 的核平凡，微分仍在单位元处单射。平移使它处处为浸入。紧性使 \(\Pi\) 到其像为同胚，且像在 \(\operatorname{U}(N)\) 中闭。由\cref{g1:prop:embedding-slice-characterization}，它便是到该闭 Lie 子群的光滑同构。
+	对 \(K\) 的每个非单位元素，选一个将它与单位元分开的酉表示，再与 \(\Pi_0\) 作直和。所得 \(\Pi:G\to\operatorname{U}(N)\) 的核平凡，微分仍在单位元处单射。平移使它处处为浸入。由紧性和\cref{g1:prop:compact-hausdorff-closed}，\(\Pi\) 把闭集映成闭集，故它到其像为同胚，且像在 \(\operatorname{U}(N)\) 中闭。由\cref{g1:prop:embedding-slice-characterization}，它便是到该闭 Lie 子群的光滑同构。
 \end{proof}

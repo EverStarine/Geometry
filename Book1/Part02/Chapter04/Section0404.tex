@@ -1,5 +1,5 @@
 % !TeX root = ../../Book1.tex
-% 纲要标题：### 4.4 局部有限覆盖与单位分解
+% 纲要标题：### 4.4 连续单位分解
 % 纲要位置：几何学计划纲要.md，第 259 行。
 % 正文状态：已按第四章小修意见修订，待复核。
 
@@ -12,83 +12,94 @@
 % 
 % 纲要内容结束
 
-\section{局部有限覆盖与单位分解}
+\section{连续单位分解}
 \label{g1:sec:0404}
 
-在一条直线的左侧使用一种公式、右侧使用另一种公式，如果两式在交叠处相同，就可以直接粘合。若它们各有用途，却不完全相同，又怎样平稳地过渡？一个自然想法是给两式分配非负权重，并使权重之和为 \(1\)。对于许多张局部坐标图，同样的想法要求我们同时解决三个问题：每个权重只在允许的区域起作用，各点附近只出现有限项，而且任一点至少有一个权重为正。本节用覆盖的收缩与连续截断函数逐项实现这些要求。
+在实直线上，设连续函数 \(f\) 定义在 \((-\infty,1)\) 上，连续函数 \(g\) 定义在 \((0,\infty)\) 上。若它们在 \((0,1)\) 上相等，由\cref{g1:prop:gluing-lemma}就能把它们粘成一个连续函数。若二者在某点取值不同，我们可以改问，能否在左边保留 \(f\)，在右边保留 \(g\)，在中间连续地从 \(f\) 过渡到 \(g\)？
+
+\ProseParagraphBreak
+
+例如，在 \([1/3,2/3]\) 上取 \(t=3x-1\)，用 \((1-t)f(x)+tg(x)\) 作过渡。两个权重都非负，和为 \(1\)。在左端点 \(t=0\)，在右端点 \(t=1\)，所以这段公式能与两侧的 \(f\)、\(g\) 连续地接起来。对一般开覆盖，我们也想给每个开集配一个连续权重。权重为正的地方必须能使用相应的局部函数，而开集可能有无穷多个，还要保证加权和连续。
 
 \subsection{覆盖的细化与闭集收缩}
 \label{g1:subsec:0404:01}
 
-\cref{g1:def:locally-finite-refinement}中的局部有限性说，每一点都有一个邻域，只与给定族中的有限多个集合相交。它比“每个点只属于有限多个集合”更强：前者控制了点附近的变化，后者只控制某一点上的计数。在 \(\mathbb R\) 中，令 \(c_n=2^{-n}\)、\(r_n=2^{-n-2}\)，闭区间 \([c_n-r_n,c_n+r_n]\) 两两不交，故每点至多属于一个，但原点的每个邻域都遇到无穷多个。这种聚集会使看似逐点有意义的和失去连续性。
+设每个开集 \(V_j\) 上都有一项局部数据。若每个点有一个只与有限多个 \(V_j\) 相交的开邻域，那么在这个邻域内只需处理有限项。这正是\cref{g1:def:locally-finite-refinement}中的局部有限性。若只要求每个点属于有限多个 \(V_j\)，在这个点附近可能不断出现新的项，见\cref{g1:exm:pointfinite-sum}。
 
 \ProseParagraphBreak
-已由\cref{g1:lem:locally-finite-closures}证明，局部有限族取闭包后仍局部有限，且局部有限闭集族的并为闭集。这里闭包结论中的“邻域”尤其有用：一个开集若不交某集合，也不交它的闭包。这使我们可以在同一个邻域内同时控制函数的非零区域与这些区域的边界。
 
-\begin{lemma}\label{g1:lem:cover-shrinking}
+为了让每一点至少有一个权重为正，可以在每个 \(V_j\) 内选闭集 \(F_j\)，先使相应的函数在 \(F_j\) 上等于 \(1\)，最后再把函数的和调整为 \(1\)。这样就要保证缩小后的 \(F_j\) 仍覆盖全空间。下面先把给定的开覆盖细化成局部有限开覆盖，再解决这个收缩问题。
+
+\begin{theoremdefinition}\label{g1:lem:cover-shrinking}
 	设 \(X\) 为仿紧 Hausdorff 空间。
 	\begin{enumerate}
-		\item 对任意开覆盖 \(\{U_\alpha\}_{\alpha\in A}\)，存在局部有限开覆盖 \(\{V_j\}_{j\in J}\) 及指标选择 \(\alpha(j)\)，使 \(\overline{V_j}\subseteq U_{\alpha(j)}\)。
-		\item 对任意局部有限开覆盖 \(\{V_j\}_{j\in J}\)，存在同指标闭集族 \(\{F_j\}_{j\in J}\)，满足 \(F_j\subseteq V_j\)、\(\bigcup_jF_j=X\)。这族闭集仍局部有限，允许某些 \(F_j\) 为空。
+		\item 对 \(X\) 的任意开覆盖 \(\{U_\alpha\}_{\alpha\in A}\)，存在 \(X\) 的局部有限开覆盖 \(\{V_j\}_{j\in J}\) 和映射 \(a:J\to A\)，使每个 \(j\in J\) 都满足 \(\overline{V_j}\subseteq U_{a(j)}\)。
+		\item 对 \(X\) 的任意局部有限开覆盖 \(\{V_j\}_{j\in J}\)，存在同指标的闭集族 \(\{F_j\}_{j\in J}\)，使
+		\[
+			F_j\subseteq V_j\quad(j\in J),\qquad \bigcup_{j\in J}F_j=X.
+		\]
+		这样的闭集族称为该开覆盖的一个\term[bisousuo]{闭收缩}[closed shrinking]。它仍局部有限，允许某些 \(F_j\) 为空。
 	\end{enumerate}
-\end{lemma}
+\end{theoremdefinition}
 \begin{proof}
-	由\cref{g1:thm:paracompact-normal}，\(X\) 正规，因而也正则。对每个 \(x\in X\)，先选包含它的一个 \(U_{\alpha_x}\)，再用正则性选开邻域 \(W_x\)，使
+	证明第一项。由\cref{g1:thm:paracompact-normal}，\(X\) 正规，从而正则。对每个 \(x\in X\)，选取包含它的 \(U_{\alpha_x}\)。由\cref{g1:lem:regular-normal-shrink}，存在开邻域 \(W_x\) 使
 	\[
 		x\in W_x\subseteq\overline{W_x}\subseteq U_{\alpha_x}.
 	\]
-	仿紧性给出开覆盖 \(\{W_x\}\) 的一个局部有限开细化 \(\{V_j\}\)。对每个 \(j\) 选 \(x(j)\) 使 \(V_j\subseteq W_{x(j)}\)，便有 \(\overline{V_j}\subseteq\overline{W_{x(j)}}\subseteq U_{\alpha_{x(j)}}\)，证明第一项。
+	由仿紧性，开覆盖 \(\{W_x\}_{x\in X}\) 有局部有限开细化 \(\{V_j\}_{j\in J}\)。对每个 \(j\) 选取 \(x(j)\) 使 \(V_j\subseteq W_{x(j)}\)，令 \(a(j)=\alpha_{x(j)}\)。于是 \(\overline{V_j}\subseteq\overline{W_{x(j)}}\subseteq U_{a(j)}\)。
 
-	现从第二项给定的局部有限开覆盖 \(\{V_j\}\) 出发，把第一项用于它，得到局部有限开覆盖 \(\{W_k\}_{k\in K}\)，并为每个 \(k\) 选 \(j(k)\)，使 \(\overline{W_k}\subseteq V_{j(k)}\)。按被分配到的原指标合并，令
+	再证第二项。要使缩小后的集合仍覆盖 \(X\)，先对给定的 \(\{V_j\}_{j\in J}\) 应用第一项，得到局部有限开覆盖 \(\{W_k\}_{k\in K}\) 和映射 \(k\mapsto j(k)\)，使 \(\overline{W_k}\subseteq V_{j(k)}\)。为使闭集与原来的开集一一按指标配对，令
 	\[
-		F_j=\bigcup_{k:\,j(k)=j}\overline{W_k}.
+		F_j=\bigcup_{k:\,j(k)=j}\overline{W_k}\qquad(j\in J).
 	\]
-	闭包族局部有限，故其中任何子族的并都闭；于是每个 \(F_j\) 是闭集，且 \(F_j\subseteq V_j\)。因为 \(W_k\) 覆盖 \(X\)，这些 \(F_j\) 也覆盖 \(X\)。最后，任何只遇到有限多个 \(V_j\) 的邻域，也只会遇到有限多个 \(F_j\)，故闭集族局部有限。
+	由\cref{g1:lem:locally-finite-closures}，\(\{\overline{W_k}\}_{k\in K}\) 是局部有限闭集族，任意子族的并都是闭集。因此每个 \(F_j\) 都是闭集，且 \(F_j\subseteq V_j\)。每个 \(x\in X\) 都在某个 \(W_k\) 中，因而属于 \(F_{j(k)}\)，故这些闭集覆盖 \(X\)。最后，若一个开邻域只与有限多个 \(V_j\) 相交，它也只可能与相同指标的 \(F_j\) 相交。这就证明了局部有限性。
 \end{proof}
 
-第二项称为原覆盖的一个\term[bisousuo]{闭收缩}[closed shrinking]。这里既要 \(F_j\) 留在 \(V_j\) 内，也要所有 \(F_j\) 仍覆盖空间。任意把每个开集缩小并不能保证后一点；证明通过另一个仍覆盖空间的细化，再将闭包按原指标合并，保住了覆盖性。
+例如，开区间 \(V_1=(-\infty,1)\) 和 \(V_2=(0,\infty)\) 覆盖 \(\mathbb R\)。若分别缩成 \((-\infty,1/3]\) 和 \([2/3,\infty)\)，就漏掉了中间的开区间。取 \(F_1=(-\infty,1/3]\)、\(F_2=[1/3,\infty)\) 则得到闭收缩。
 
 \subsection{连续截断函数的构造}
 \label{g1:subsec:0404:02}
 
-覆盖缩小以后，希望给闭集 \(F_j\) 上的点权重 \(1\)，并在 \(V_j\) 外将权重关掉。只规定函数在外面为零还不够：它的非零点可能一直逼近不允许进入的边界，因此需要控制非零区域的闭包。
+给定闭集 \(F\) 和包含它的开集 \(U\)，我们希望找到一个连续函数 \(\rho\)，在 \(F\) 上取 \(1\)，在 \(U\) 外取 \(0\)。还要用 \(\rho\) 去乘只在 \(U\) 内定义的函数 \(f\)，再把乘积在 \(U\) 外补成零。若 \(f\) 在边界附近无界，即使 \(\rho\) 趋于零，乘积也未必趋于零。一个能保证连续性的办法，是让 \(U\) 外的每一点都有一个开邻域，使 \(\rho\) 在这个邻域上恒为零。
 
 \begin{definition}\label{g1:def:support-cutoff}
-	设 \(X\) 为拓扑空间，\(f:X\rightarrow\mathbb R\) 为连续函数。它的\term[zhiji]{支集}[support]定义为
+	设 \(X\) 为拓扑空间，\(f:X\to\mathbb R\) 为连续函数。称 \(f\) 的非零点集在 \(X\) 中的闭包为 \(f\) 的\term[zhiji]{支集}[support]，记作
 	\[
 		\operatorname{supp}f=\overline{\{x\in X:f(x)\ne0\}}.
 	\]
-	给定 \(A\subseteq U\subseteq X\)，若连续函数 \(\rho:X\rightarrow[0,1]\) 满足 \(\rho=1\) 于 \(A\)，且 \(\operatorname{supp}\rho\subseteq U\)，则称它为在 \(A\) 上等于 \(1\)、支集位于 \(U\) 内的\term[jieduanhanshu]{截断函数}[cutoff function]。
+	设 \(A\subseteq U\subseteq X\)。若连续函数 \(\rho:X\to[0,1]\) 满足 \(\rho|_A=1\) 且 \(\operatorname{supp}\rho\subseteq U\)，就称 \(\rho\) 为在 \(A\) 上等于 \(1\)、支集包含于 \(U\) 的\term[jieduanhanshu]{截断函数}[cutoff function]。
 	\symidx{\(\operatorname{supp}f\)：函数的支集}
 \end{definition}
 
-例如 \(f(x)=\max\{1-|x|,0\}\) 的非零点集是 \((-1,1)\)，支集却是 \([-1,1]\)。所以“在 \((-1,1)\) 外等于零”并不能推出“支集包含在 \((-1,1)\) 内”。构造截断函数时，需要在闭集与允许区域的边界之间再留一层空间。
+由\cref{g1:prop:closure-neighborhood}，\(x\notin\operatorname{supp}\rho\) 当且仅当 \(\rho\) 在 \(x\) 的某个开邻域上恒为零。例如，实直线上的帐篷函数 \(\rho(x)=\max\{1-|x|,0\}\) 的非零点集是 \(U=(-1,1)\)，支集却是 \([-1,1]\)。在 \(U\) 上取 \(f(x)=1/(1-|x|)\)，则 \(\rho f\) 在 \(U\) 上恒等于 \(1\)，补零后在两个端点处都不连续。
+
+\ProseParagraphBreak
+
+要使 \(\operatorname{supp}\rho\subseteq U\)，可以先选一个开集 \(W\)，使 \(A\subseteq W\) 且 \(\overline W\subseteq U\)，再让 \(\rho\) 在 \(W\) 外取零。
 
 \begin{proposition}\label{g1:prop:continuous-cutoff}
-	以下两种情形均存在连续函数 \(\rho:X\to[0,1]\)，使 \(\rho|_A=1\)、\(\operatorname{supp}\rho\subseteq U\)；第二种情形以 \(K\) 代替 \(A\)，并可使支集紧。
+	设 \(U\) 是拓扑空间 \(X\) 的开集，\(A\subseteq U\)。在下列任一情形下，都存在连续函数 \(\rho:X\to[0,1]\)，使 \(\rho|_A=1\) 且 \(\operatorname{supp}\rho\subseteq U\)。
 	\begin{enumerate}
-		\item \(X\) 正规，\(A\) 为闭集，\(U\) 为包含 \(A\) 的开集。
-		\item \(X\) 局部紧且 Hausdorff，\(K\subseteq U\)，其中 \(K\) 紧、\(U\) 开。此时可以令 \(\rho=1\) 于 \(K\)，并使 \(\operatorname{supp}\rho\) 为包含在 \(U\) 内的紧集。
+		\item \(X\) 正规，\(A\) 在 \(X\) 中闭。
+		\item \(X\) 是局部紧 Hausdorff 空间，\(A\) 是紧集。此时还可以要求 \(\operatorname{supp}\rho\) 是紧集。
 	\end{enumerate}
 \end{proposition}
 \begin{proof}
-	第一种情形中，由正规性的闭邻域缩小形式，取开集 \(W\)，使
+	在第一种情形下，由\cref{g1:lem:regular-normal-shrink}取开集 \(W\) 使
 	\[
 		A\subseteq W\subseteq\overline W\subseteq U.
 	\]
-	对不交闭集 \(A\) 与 \(X\setminus W\) 应用\cref{g1:lem:urysohn}，得到连续 \(\rho:X\rightarrow[0,1]\)，在 \(A\) 上为 \(1\)，在 \(X\setminus W\) 上为 \(0\)。于是非零点都在 \(W\) 内，支集包含于 \(\overline W\)，进而包含于 \(U\)。
+	对不相交的闭集 \(X\setminus W\) 与 \(A\) 应用 Urysohn 引理（\cref{g1:lem:urysohn}），得到连续函数 \(\rho:X\to[0,1]\)，它在 \(X\setminus W\) 上取 \(0\)，在 \(A\) 上取 \(1\)。于是 \(\operatorname{supp}\rho\subseteq\overline W\subseteq U\)。
 
-	第二种情形若 \(K=\varnothing\)，取零函数即可。否则两次使用\cref{g1:prop:compact-neighborhood-shrink}，得到开集 \(V,W\)，使
-	\[
-		K\subseteq V\subseteq\overline V\subseteq W\subseteq\overline W\subseteq U,
-	\]
-	且 \(\overline V,\overline W\) 紧。令 \(C=\overline W\)。这是紧 Hausdorff 空间，又因每个开覆盖有有限子覆盖而仿紧，故由\cref{g1:thm:paracompact-normal}正规。在 \(C\) 中对不交闭集 \(K\) 与 \(C\setminus V\) 使用 Urysohn 引理，得到 \(\rho_C\)，分别取值 \(1\) 与 \(0\)。把它在 \(X\setminus V\) 上补成零。两个定义域 \(C\) 与 \(X\setminus V\) 是覆盖 \(X\) 的闭集，函数在交集上相同，故\cref{g1:prop:gluing-lemma}保证得到的 \(\rho\) 连续。其支集包含于紧集 \(\overline V\subseteq U\)，因此本身也紧。
+	在第二种情形下，未必知道整个 \(X\) 正规，但可以先在紧邻域上构造函数。由\cref{g1:prop:compact-neighborhood-shrink}取开集 \(W\) 使 \(A\subseteq W\subseteq\overline W\subseteq U\)，且 \(C=\overline W\) 是紧集。子空间 \(C\) 是 Hausdorff 空间，每个开覆盖都有有限子覆盖，因而仿紧。由\cref{g1:thm:paracompact-normal}，\(C\) 正规。
+
+	由\cref{g1:prop:compact-hausdorff-closed}，\(A\) 在 \(C\) 中闭。又因 \(W\) 在 \(C\) 中开，可对 \(C\) 中不相交的闭集 \(C\setminus W\) 和 \(A\) 应用\cref{g1:lem:urysohn}，得到连续函数 \(\rho_C:C\to[0,1]\)，在前者上为 \(0\)，在后者上为 \(1\)。在 \(C\) 上取 \(\rho_C\)，在 \(X\setminus W\) 上取零。这两个闭集覆盖 \(X\)，两种取法在交集 \(C\setminus W\) 上相同。由\cref{g1:prop:gluing-lemma}，所得函数 \(\rho\) 在 \(X\) 上连续。它的支集包含于 \(\overline W=C\subseteq U\)，作为紧集 \(C\) 的闭子集，由\cref{g1:prop:compact-closed-subset}知它也是紧集。
 \end{proof}
 
-这个构造还解决了一种常用的延拓问题：若函数已在紧集的一个开邻域上定义，就可把它截成全空间上的函数，同时保持紧集上的值。
+现在回到补零的问题。用截断函数乘 \(f\)，就能保留 \(f\) 在指定集合 \(A\) 上的值，同时保证乘积在 \(U\) 外补零后连续。
 
 \begin{corollary}\label{g1:cor:cutoff-extension}
-	设 \(X\) 为拓扑空间，\(U\subseteq X\) 开，\(f:U\rightarrow\mathbb R^r\) 连续。若连续 \(\rho:X\rightarrow[0,1]\) 满足 \(\operatorname{supp}\rho\subseteq U\)，则
+	设 \(X\) 为拓扑空间，\(U\subseteq X\) 为开集，\(r\ge1\) 为整数，\(f:U\to\mathbb R^r\) 连续。若连续函数 \(\rho:X\to[0,1]\) 满足 \(\operatorname{supp}\rho\subseteq U\)，则乘积 \(\rho|_U\,f\) 的零延拓
 	\[
 		\widetilde f(x)=
 		\begin{cases}
@@ -96,67 +107,80 @@
 			0,&x\notin U
 		\end{cases}
 	\]
-	为 \(X\) 上的连续函数。若 \(\rho=1\) 于 \(A\subseteq U\)，则 \(\widetilde f=f\) 于 \(A\)。
+	是全空间 \(X\) 上的连续函数。特别地，若 \(\rho|_A=1\)（其中 \(A\subseteq U\)），则 \(\widetilde f|_A=f|_A\)。
 \end{corollary}
 \begin{proof}
-	在开集 \(U\) 上，连续性来自连续函数的乘法。若 \(x\notin U\)，则 \(x\notin\operatorname{supp}\rho\)，所以它有一个与支集不交的开邻域；在此邻域中 \(\widetilde f\) 恒为零。这同时处理了 \(U\) 的边界，并不要求 \(f\) 在接近边界时有界。在 \(A\) 上，等式由 \(\rho=1\) 立即得到。
+	令 \(V=X\setminus\operatorname{supp}\rho\)。因支集是包含于 \(U\) 的闭集，\(U,V\) 是 \(X\) 的一个开覆盖。在 \(U\) 上，\(\widetilde f=\rho|_U\,f\) 连续。在 \(V\) 上，\(\widetilde f\) 恒为零，因为在 \(U\cap V\) 上有 \(\rho=0\)，在 \(X\setminus U\) 上已补零。因此由\cref{g1:prop:gluing-lemma}知 \(\widetilde f\) 在 \(X\) 上连续。若 \(\rho|_A=1\)，定义式就给出 \(\widetilde f|_A=f|_A\)。
 \end{proof}
 
-支集控制使补零位置附近有一块函数恒零的区域，因而截断后的函数在开邻域边缘也连续。
+例如，仍取 \(U=(-1,1)\) 和 \(f(x)=1/(1-|x|)\)。把原来的帐篷函数改成 \(\rho(x)=\max\{1-2|x|,0\}\)，支集就缩为 \([-1/2,1/2]\)。此时乘积在 \(1/2<|x|<1\) 上已经为零，即使 \(f\) 在两个端点附近无界，补零也保持连续。
 
 \subsection{从局部有限覆盖构造单位分解}
 \label{g1:subsec:0404:03}
 
-有了截断函数，最后一步是归一化。有限个非负数只要不全为零，就可以除以它们的和，得到总和为 \(1\) 的权重。局部有限性允许把同一操作逐点用于一个可能无限的函数族，并保证所得函数连续。
+给覆盖中的每个开集选好截断函数后，即使几个函数在同一点都取 \(1\)，也不妨碍把它们变成权重。只要总和处处为正，就可将每个函数除以这个总和。为了使归一化后的函数连续，先要使总和连续。
 
 \begin{definition}\label{g1:def:partition-of-unity}
-	设 \(\{U_\alpha\}_{\alpha\in A}\) 是拓扑空间 \(X\) 的开覆盖。对于一族连续函数 \(\{\varphi_\alpha:X\rightarrow[0,1]\}_{\alpha\in A}\)，若其支集族局部有限，且
+	设 \(\{U_\alpha\}_{\alpha\in A}\) 是拓扑空间 \(X\) 的开覆盖，\(\varphi_\alpha:X\to[0,1]\) 是连续函数（\(\alpha\in A\)）。若支集族 \(\{\operatorname{supp}\varphi_\alpha\}_{\alpha\in A}\) 局部有限，且
 	\[
-		\operatorname{supp}\varphi_\alpha\subseteq U_\alpha,\qquad
+		\operatorname{supp}\varphi_\alpha\subseteq U_\alpha\quad(\alpha\in A),\qquad
 		\sum_{\alpha\in A}\varphi_\alpha(x)=1\quad(x\in X),
 	\]
-	则称这族函数为从属于此覆盖的\term[danweifenjie]{单位分解}[partition of unity]。允许某些函数恒为零。局部有限性使每一点附近的和实际上只有有限个可能非零的项。
+	则称 \(\{\varphi_\alpha\}_{\alpha\in A}\) 为从属于该开覆盖的\term[danweifenjie]{单位分解}[partition of unity]。其中允许某些 \(\varphi_\alpha\) 恒为零。
 \end{definition}
 
+由局部有限性，每个点都有一个开邻域，在其中只有有限项可能非零。即使指标集 \(A\) 不可数，上式在这个邻域上也只是有限和。
+
 \begin{theorem}\label{g1:thm:partition-of-unity}
-	仿紧 Hausdorff 空间的每个开覆盖都有从属于它的连续单位分解。特别地，由\cref{g1:thm:lch-paracompact}，局部紧、第二可数 Hausdorff 空间满足这一结论。
+	设 \(X\) 为仿紧 Hausdorff 空间。对 \(X\) 的任意开覆盖，都存在从属于它的连续单位分解。特别地，每个局部紧、第二可数的 Hausdorff 空间都有这一性质。
 \end{theorem}
 \begin{proof}
-	记原覆盖为 \(\{U_\alpha\}\)。由\cref{g1:lem:cover-shrinking}，先取局部有限开覆盖 \(\{V_j\}\)，为各 \(j\) 选择 \(\alpha(j)\)，使 \(\overline{V_j}\subseteq U_{\alpha(j)}\)；再取覆盖 \(X\) 的闭收缩 \(F_j\subseteq V_j\)。空间正规，故\cref{g1:prop:continuous-cutoff}给出连续函数 \(\rho_j:X\rightarrow[0,1]\)，满足
+	设给定的开覆盖为 \(\{U_\alpha\}_{\alpha\in A}\)。它本身可能不局部有限，先用\cref{g1:lem:cover-shrinking}取局部有限开覆盖 \(\{V_j\}_{j\in J}\) 和映射 \(a:J\to A\)，使 \(\overline{V_j}\subseteq U_{a(j)}\)，再取 \(\{V_j\}\) 的闭收缩 \(\{F_j\}_{j\in J}\)。由\cref{g1:thm:paracompact-normal}知 \(X\) 正规。对每一对 \(F_j\subseteq V_j\)，由\cref{g1:prop:continuous-cutoff}取连续函数 \(\rho_j:X\to[0,1]\)，使
 	\[
 		\rho_j=1\;\text{于}\;F_j,\qquad \operatorname{supp}\rho_j\subseteq V_j.
 	\]
-	支集族局部有限，因为 \(V_j\) 族局部有限。所以
+	固定 \(x_0\in X\)，选取它的开邻域 \(N\)，使 \(J_0=\{j:N\cap V_j\ne\varnothing\}\) 有限。若 \(j\notin J_0\)，则 \(N\) 与 \(\operatorname{supp}\rho_j\) 不相交，故 \(\rho_j\) 在 \(N\) 上恒为零。于是总和
 	\[
-		s(x)=\sum_j\rho_j(x)
+		s(x)=\sum_{j\in J}\rho_j(x)
 	\]
-	在每一点附近都是有限个连续函数之和，从而连续。每个点属于某个 \(F_j\)，因此至少一个 \(\rho_j(x)=1\)，得到 \(s(x)\ge1\)。现在令 \(\psi_j=\rho_j/s\)。分母连续且不为零，故各 \(\psi_j\) 连续、非负，且 \(\sum_j\psi_j=1\)；它们与 \(\rho_j\) 有相同的非零点集及支集。
+	在 \(N\) 上等于有限和 \(\sum_{j\in J_0}\rho_j(x)\)。因 \(x_0\) 任意，\(s\) 在 \(X\) 上连续。又因闭集 \(F_j\) 覆盖 \(X\)，每一点至少有一项取值为 \(1\)，其余各项非负，故 \(s(x)\ge1\)。令
+	\[
+		\psi_j(x)=\frac{\rho_j(x)}{s(x)}.
+	\]
+	这些函数连续且非负，总和为 \(1\)。又因分母处处为正，\(\psi_j\) 和 \(\rho_j\) 的非零点集相同，所以 \(\operatorname{supp}\psi_j=\operatorname{supp}\rho_j\subseteq V_j\)。这就得到了从属于细化覆盖的单位分解。
 
-	这些函数目前从属于细化覆盖，还需按原覆盖的指标合并。定义
+	要得到原覆盖的权重，把分配给同一个 \(U_\alpha\) 的各项相加。对 \(\alpha\in A\)，令
 	\[
-		\varphi_\alpha=\sum_{j:\,\alpha(j)=\alpha}\psi_j.
+		\varphi_\alpha(x)=\sum_{j:\,a(j)=\alpha}\psi_j(x),
 	\]
-	局部有限性保证每个这样的和连续，也保证合并后仍局部有限：对一个只遇到有限多个 \(\operatorname{supp}\psi_j\) 的邻域，相应的原指标也只有有限多个。更具体地，非负性给出
+	空和取零。在上面的邻域 \(N\) 中，只需对 \(J_0\) 内的指标分组，故各 \(\varphi_\alpha\) 连续，非负且总和仍为 \(1\)。特别地，每个 \(\varphi_\alpha\) 的取值都在 \([0,1]\) 内。
+
+	还要验证归并后的支集条件。由各项非负，有
 	\[
-		\{\varphi_\alpha\ne0\}=\bigcup_{j:\,\alpha(j)=\alpha}\{\psi_j\ne0\}.
+		\{\varphi_\alpha\ne0\}=\bigcup_{j:\,a(j)=\alpha}\{\psi_j\ne0\}.
 	\]
-	局部有限闭集族 \(\{\operatorname{supp}\psi_j\}\) 的子族并为闭集，且包含于 \(U_\alpha\)，故
+	各 \(\psi_j\) 的支集包含于相应的 \(V_j\)，故构成局部有限族。由\cref{g1:lem:locally-finite-closures}，取闭包与这里的并可交换，因而
 	\[
 		\operatorname{supp}\varphi_\alpha
-		\subseteq\bigcup_{j:\,\alpha(j)=\alpha}\operatorname{supp}\psi_j
+		=\bigcup_{j:\,a(j)=\alpha}\operatorname{supp}\psi_j
+		\subseteq\bigcup_{j:\,a(j)=\alpha}V_j
 		\subseteq U_\alpha.
 	\]
-	最后，各点只有有限个非零项，重排与归组不改变总和，所以 \(\sum_\alpha\varphi_\alpha=1\)。每一项非负且不超过总和 \(1\)，全部要求得证。
+	由此等式，若 \(N\) 与 \(\operatorname{supp}\varphi_\alpha\) 相交，必有某个 \(j\in J_0\) 满足 \(a(j)=\alpha\)。所以 \(N\) 只与有限多个新支集相交，原覆盖的单位分解构造完毕。最后，由\cref{g1:thm:lch-paracompact}，局部紧、第二可数的 Hausdorff 空间仿紧，故可应用上述结论。
 \end{proof}
 
-证明中三项条件各承担一个任务：闭收缩保证归一化前的和处处为正，截断保证函数的支集落在允许区域内，局部有限保证求和与合并后的连续性。即使原覆盖十分冗余，分解也不必让每个指标都有非零函数；留下哪些局部数据由细化和构造决定。
+若原覆盖的某个子族已经覆盖 \(X\)，可以只对这个子族构造单位分解，再给其余指标配上零函数。若先对全部开集构造了单位分解，再把其中一个非零权重改成零，那么在该权重原先为正的点，权重之和就会小于 \(1\)。
 
 \begin{example}\label{g1:exm:hat-partition}
-	对每个整数 \(k\)，令
+	在实直线 \(\mathbb R\) 上，对每个整数 \(k\) 定义帐篷函数 \(\varphi_k\) 和开区间 \(U_k\) 为
 	\[
 		\varphi_k(x)=\max\{1-|x-k|,0\},\qquad U_k=(k-3/2,k+3/2).
 	\]
-	支集为 \([k-1,k+1]\subseteq U_k\)，这族区间局部有限。若 \(x\in[k,k+1]\)，可能非零的函数只有 \(\varphi_k(x)=k+1-x\) 和 \(\varphi_{k+1}(x)=x-k\)，它们的和为 \(1\)；在整数点其余函数也都为零。因此 \(\{\varphi_k\}\) 已经是一组单位分解，无须再归一化。\cref{g1:fig:hat-partition}画出三个相邻权重。它们连续但在峰顶有折角；后续构造光滑对象时，还要把截断函数换成光滑函数。
+	每个 \(\varphi_k\) 都连续，且 \(\operatorname{supp}\varphi_k=[k-1,k+1]\subseteq U_k\)。每个有界开区间只与有限多个这样的支集相交，故支集族局部有限。给定 \(x\in\mathbb R\)，取整数 \(k\) 使 \(k\le x<k+1\)。若 \(j\le k-1\) 或 \(j\ge k+2\)，都有 \(|x-j|\ge1\)，故 \(\varphi_j(x)=0\)。其余两项满足
+	\[
+		\varphi_k(x)+\varphi_{k+1}(x)=(k+1-x)+(x-k)=1.
+	\]
+	因此 \(\{\varphi_k\}_{k\in\mathbb Z}\) 是从属于 \(\{U_k\}_{k\in\mathbb Z}\) 的单位分解。\cref{g1:fig:hat-partition}画出了三个相邻的权重函数。这些分段线性函数在峰顶和支集的端点不可微。\cref{g1:thm:smooth-partition-unity}将说明如何在光滑流形上构造光滑的单位分解。
 \end{example}
 
 \begin{figure}[htbp]
@@ -166,62 +190,84 @@
 	\label{g1:fig:hat-partition}
 \end{figure}
 
+在\cref{g1:thm:partition-of-unity}的证明中，同一个有限指标集 \(J_0\) 适用于整个邻域 \(N\)。如果只知道每一点处的非零项有限，求和后还能保证连续吗？
+
 \begin{example}\label{g1:exm:pointfinite-sum}
-	沿用本节开头的 \(c_n=2^{-n}\)、\(r_n=2^{-n-2}\)，令
+	在实直线上取 \(c_n=2^{-n}\)、\(r_n=2^{-n-2}\)（\(n\ge1\)），定义连续函数
 	\[
 		f_n(x)=\max\{1-|x-c_n|/r_n,0\}.
 	\]
-	支集是两两不交的闭区间，因此对每个 \(x\)，和 \(f(x)=\sum_nf_n(x)\) 至多有一项非零。然而 \(f(0)=0\)，而 \(f(c_n)=1\) 且 \(c_n\to0\)，所以 \(f\) 在 \(0\) 处不连续。失败的原因并非每一点上的求和项太多，而是无穷多个非零区域聚集到同一点附近。局部有限排除的正是这种情形。
+	它的支集是 \(I_n=[3\cdot2^{-n-2},5\cdot2^{-n-2}]\)。由于 \(I_{n+1}\) 的右端点 \(5\cdot2^{-n-3}\) 小于 \(I_n\) 的左端点 \(6\cdot2^{-n-3}\)，这些支集两两不交。故 \(f(x)=\sum_{n=1}^\infty f_n(x)\) 在每点至多有一项非零。
+
+	然而，\(0\) 的每个开邻域都含有无穷多个 \(c_n\)，支集族在 \(0\) 处不局部有限。由于 \(f(0)=0\)，而 \(c_n\to0\)、\(f(c_n)=1\)，和函数 \(f\) 在 \(0\) 处不连续。沿各区间的右端点趋于 \(0\) 时，函数值却恒为零，所以 \(f\) 在 \(0\) 处连右极限也不存在。
 \end{example}
 
 \subsection{连续函数与正定双线性型的整体粘合}
 \label{g1:subsec:0404:04}
 
-把单位分解看成随位置变化的凸组合权重，就能接上\chapref{g1:ch:03}的凸性。如果局部数据属于同一个向量空间，加权平均有明确意义；如果它们还满足对凸组合封闭的条件，这个条件也能保留下来。
+回到节首的过渡公式。在每个点，单位分解给出有限个非负权重，它们的和为 \(1\)。如果各个局部函数在这个点的值都属于同一个向量空间，就可以用这些权重作凸组合。由\cref{g1:prop:convex-finite-combinations}，若局部值都在某个凸集内，加权所得的值也在其中。
 
 \begin{proposition}\label{g1:prop:weighted-gluing}
-	设 \(\{U_\alpha\}\) 是拓扑空间 \(X\) 的开覆盖，\(\{\varphi_\alpha\}\) 是从属于它的连续单位分解，且 \(f_\alpha:U_\alpha\rightarrow\mathbb R^r\) 连续。则约定每项在 \(U_\alpha\) 外为零后，
+	设 \(\{U_\alpha\}_{\alpha\in A}\) 是拓扑空间 \(X\) 的开覆盖，\(\{\varphi_\alpha\}_{\alpha\in A}\) 是从属于它的连续单位分解。设 \(r\ge1\) 为整数，对每个 \(\alpha\in A\) 给定连续映射 \(f_\alpha:U_\alpha\to\mathbb R^r\)。把乘积 \(\varphi_\alpha f_\alpha\) 在 \(U_\alpha\) 外补零，则
 	\[
-		f=\sum_\alpha\varphi_\alpha f_\alpha
+		f=\sum_{\alpha\in A}\varphi_\alpha f_\alpha
 	\]
-	为 \(X\) 上的连续函数。在每个 \(x\)，它属于所有满足 \(\varphi_\alpha(x)>0\) 的 \(f_\alpha(x)\) 的凸包。若局部函数在交叠处相同，则 \(f\) 等于它们通常粘合得到的函数；若所有局部值都落在一个固定凸集 \(C\subseteq\mathbb R^r\) 中，则 \(f(X)\subseteq C\)。
+	是 \(X\) 到 \(\mathbb R^r\) 的连续映射，且对每个 \(x\in X\)，有
+	\[
+		f(x)\in\operatorname{conv}\{f_\alpha(x):\varphi_\alpha(x)>0\}.
+	\]
+	若各 \(f_\alpha\) 在交集上相符，则 \(f|_{U_\alpha}=f_\alpha\) 对每个 \(\alpha\) 成立。若各 \(f_\alpha\) 的像都包含于同一个凸集 \(C\subseteq\mathbb R^r\)，则 \(f(X)\subseteq C\)。
 \end{proposition}
 \begin{proof}
-	由\cref{g1:cor:cutoff-extension}，每项的零延拓连续；这里该推论只使用支集包含，不要求权重在某个集合上等于 \(1\)。这些项的支集包含于 \(\operatorname{supp}\varphi_\alpha\)，因而局部有限，求和后连续。固定 \(x\)，只有有限个正权重，其和为 \(1\)，所以所得值就是所列局部值的一个有限凸组合。若这些值相同，组合仍等于共同值；若它们都属于凸集，\cref{g1:prop:convex-finite-combinations}保证组合仍在该凸集中。
+	由 \(\operatorname{supp}\varphi_\alpha\subseteq U_\alpha\) 和\cref{g1:cor:cutoff-extension}，每项补零后都连续。每个点都有一个开邻域只与有限多个权重的支集相交。在这个邻域内，其余各项恒为零，故 \(f\) 局部是有限个连续映射之和，从而连续。
+
+	固定 \(x\in X\)，令 \(I_x=\{\alpha\in A:\varphi_\alpha(x)>0\}\)。若 \(\alpha\in I_x\)，则 \(x\in\operatorname{supp}\varphi_\alpha\subseteq U_\alpha\)，故 \(f_\alpha(x)\) 有定义。由于 \(I_x\) 有限且 \(\sum_{\alpha\in I_x}\varphi_\alpha(x)=1\)，
+	\[
+		f(x)=\sum_{\alpha\in I_x}\varphi_\alpha(x)f_\alpha(x)
+	\]
+	是这些局部值的凸组合。若各映射在交集上相符，且 \(x\in U_\beta\)，则和式中的每个 \(f_\alpha(x)\) 都等于 \(f_\beta(x)\)，故 \(f(x)=f_\beta(x)\)。若各局部值都在 \(C\) 内，则由 \(C\) 的凸性知 \(f(x)\in C\)。
 \end{proof}
 
-两份局部数据不相同时，加权粘合在交叠处给出它们的过渡值。若数据在交叠处本来一致，\cref{g1:prop:gluing-lemma}已足够；单位分解更重要的用途，是把未必一致、但允许作凸组合的局部选择合成一个整体选择。
+在 \(\mathbb R^r\) 上给定若干个内积，也可以取它们的加权平均。这里要检验两件事。平均以后，非零向量与自身的内积还应严格为正。此外，若用矩阵来计算，结果应与所选的基无关。
 
 \begin{proposition}\label{g1:prop:positive-form-gluing}
-	设 \(X\) 为拓扑空间，\(\{U_\alpha\}_{\alpha\in A}\) 为其开覆盖，\(\{\varphi_\alpha:X\to[0,1]\}_{\alpha\in A}\) 为从属于此覆盖的连续单位分解，即支集族局部有限、\(\operatorname{supp}\varphi_\alpha\subseteq U_\alpha\)，且 \(\sum_{\alpha\in A}\varphi_\alpha(x)=1\)。设 \(r\) 为正整数，\(\operatorname{Sym}_r(\mathbb R)\) 表示实对称 \(r\times r\) 矩阵空间。对每个 \(\alpha\)，给定连续矩阵函数 \(G_\alpha:U_\alpha\rightarrow\operatorname{Sym}_r(\mathbb R)\)，且每个 \(G_\alpha(x)\) 正定。则逐矩阵元作零延拓求和得到
+	设 \(\{U_\alpha\}_{\alpha\in A}\) 是拓扑空间 \(X\) 的开覆盖，\(\{\varphi_\alpha\}_{\alpha\in A}\) 是从属于它的连续单位分解。设 \(r\ge1\) 为整数，\(\operatorname{Sym}_r(\mathbb R)\) 为实对称 \(r\times r\) 矩阵空间。对每个 \(\alpha\in A\)，设 \(G_\alpha:U_\alpha\to\operatorname{Sym}_r(\mathbb R)\) 连续且处处正定，各矩阵均相对于 \(\mathbb R^r\) 的同一组基给出。把每个乘积 \(\varphi_\alpha G_\alpha\) 在 \(U_\alpha\) 外补零，则
 	\[
-		G(x)=\sum_\alpha\varphi_\alpha(x)G_\alpha(x),
+		G(x)=\sum_{\alpha\in A}\varphi_\alpha(x)G_\alpha(x)
 	\]
-	它是连续的正定对称矩阵函数。其所定义的内积在连续换基下按通常的合同变换相容。
+	是 \(X\) 上连续的正定对称矩阵函数。若在点 \(x\) 处换基，记新基向量在旧基下的坐标依次组成的矩阵为 \(B(x)\)，则先换基再加权所得的矩阵为 \(B(x)^{\mathsf T}G(x)B(x)\)，表示同一个内积。
 \end{proposition}
 \begin{proof}
-	连续性由\cref{g1:prop:weighted-gluing}逐矩阵元应用得到，对称性由转置与有限求和交换得到。固定 \(x\) 及非零向量 \(v\in\mathbb R^r\)，有
+	对每个矩阵元应用\cref{g1:prop:weighted-gluing}，可知 \(G\) 连续。在每个点 \(x\)，\(G(x)\) 是有限个对称矩阵的线性组合，因而仍对称。对任意非零列向量 \(v\in\mathbb R^r\)，有
 	\[
 		v^{\mathsf T}G(x)v=\sum_{\alpha:\,\varphi_\alpha(x)>0}
 		\varphi_\alpha(x)\,v^{\mathsf T}G_\alpha(x)v>0,
 	\]
-	因为至少一个权重为正，而列出的每个二次型值都严格为正。若换基矩阵为可逆矩阵 \(A(x)\)，各局部矩阵变为 \(A^{\mathsf T}G_\alpha A\)，则
+	因为权重和为 \(1\)，上式至少有一项，且每一项中的 \(v^{\mathsf T}G_\alpha(x)v\) 都严格为正。
+
+	固定 \(x\)，简记 \(B=B(x)\)，令 \(I_x=\{\alpha\in A:\varphi_\alpha(x)>0\}\)。若两个向量在新基下的坐标为 \(v,w\)，则它们在旧基下的坐标为 \(Bv,Bw\)。因而
 	\[
-		\sum_\alpha\varphi_\alpha A^{\mathsf T}G_\alpha A
-		=A^{\mathsf T}\Bigl(\sum_\alpha\varphi_\alpha G_\alpha\Bigr)A.
+		(Bv)^{\mathsf T}G_\alpha(x)(Bw)=v^{\mathsf T}\bigl(B^{\mathsf T}G_\alpha(x)B\bigr)w.
 	\]
-	因此先换基再求和与先求和再换基给出同一双线性型。
+	各内积在新基下的矩阵取加权平均，得到
+	\[
+		\sum_{\alpha\in I_x}\varphi_\alpha(x)B^{\mathsf T}G_\alpha(x)B
+		=B^{\mathsf T}\Bigl(\sum_{\alpha\in I_x}\varphi_\alpha(x)G_\alpha(x)\Bigr)B
+		=B^{\mathsf T}G(x)B.
+	\]
+	这正是在新基下表示原来加权所得内积的矩阵。
 \end{proof}
 
-命题中的 \(G_\alpha\) 都使用同一个固定向量空间 \(\mathbb R^r\) 的坐标，证明中的换基矩阵 \(A(x)\) 因而同时作用于各项。在一般向量丛上，每一点应加权的是同一纤维上的局部双线性型。若原矩阵 \(G_\alpha\) 相对于标架 \(e_\alpha\) 写出，选定共同标架 \(e=e_\alpha C_\alpha\) 后，应先把各矩阵换成 \(C_\alpha^{\mathsf T}G_\alpha C_\alpha\)，再在标架 \(e\) 中求加权和。光滑向量丛上的整体构造见\cref{g1:thm:bundle-metric-existence}。
+如果各个内积原来用不同的基表示，就要先换到同一组基。以一维空间为例，设 \(\widetilde e=2e\)，两个内积分别满足 \(g_1(e,e)=1\) 和 \(g_2(\widetilde e,\widetilde e)=1\)。因 \(e=\widetilde e/2\)，有 \(g_2(e,e)=1/4\)。所以等权平均的内积在基 \(e\) 下的矩阵元是 \((1+1/4)/2=5/8\)。直接把两个不同基下的矩阵元 \(1\) 和 \(1\) 平均，会得出错误的结果。
 
 \ProseParagraphBreak
 
-例如，在一维空间中取基 \(e\) 和 \(\widetilde e=2e\)。若两个正定型满足 \(g_1(e,e)=g_2(\widetilde e,\widetilde e)=1\)，则 \(g_2(e,e)=1/4\)。在共同基 \(e\) 下，两者的矩阵分别为 \(1\) 和 \(1/4\)，等权平均得到 \(5/8\)。
+更一般地，设在点 \(x\) 处第 \(\alpha\) 个内积用基 \(e_\alpha\) 表示，矩阵为 \(G_\alpha\)。把基向量排成一行，若选定的公共基 \(e\) 满足 \(e=e_\alpha C_\alpha\)，则应对 \(C_\alpha^{\mathsf T}G_\alpha C_\alpha\) 作加权平均。这样只需在同一点比较各内积。即使每一点所附的向量空间随点而变，也可以逐点使用这个办法。\cref{g1:thm:bundle-metric-existence}将用它在光滑向量丛上构造度量。
 
 \ProseParagraphBreak
 
-这里的正定双线性型给同一纤维中的向量规定内积。\cref{g1:thm:urysohn-metrization}中的距离函数则接受空间中的两个点作为输入。由点态内积经过曲线长度构造距离，还要另作定义与证明。
+这里的内积 \(g_x\) 接受的是同一点 \(x\) 处的两个向量，而\cref{g1:thm:urysohn-metrization}中的度量 \(d(x,y)\) 接受的是空间中的两个点。在连通的 Riemann 流形上，要从各点的切向量内积得到两点间的距离，还需计算连接两点的分段光滑曲线的长度，再对这些长度取下确界。
 
 \ProseParagraphBreak
-最后，允许求凸组合这一条件不能省去。例如两份取值于圆周的局部函数若分别恒为 \((1,0)\) 与 \((-1,0)\)，在权重各为 \(1/2\) 的位置，它们的平均值为原点，已经离开圆周。类似地，正定型可以求和，但一般方程的解、坐标映射或几何约束未必在加权后保留。单位分解的粘合因而适用于能够在同一向量空间相加、且约束对凸组合稳定的局部数据。
+
+最后，若局部函数的取值范围不凸，加权平均就可能离开这个范围。例如在同一个开集上，两个常值函数分别取单位圆周 \(S^1\) 上的点 \((1,0)\)、\((-1,0)\)。各取权重 \(1/2\)，所得的原点不在圆周上。类似地，两个可逆矩阵 \(I\) 和 \(-I\) 的平均是零矩阵。应用\cref{g1:prop:weighted-gluing}时，需要检验所要求的性质能否由凸组合保持。

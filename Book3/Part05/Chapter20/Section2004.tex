@@ -7,19 +7,19 @@
 % 
 % * 线性投影模型
 % * 切片的测度与 Jacobian
-% * 局部分解和积分交换
-% * 光滑水平集及非光滑切片
+% * Lipschitz 映射的余面积公式
+% * 水平集的余面积公式
 % 
 % 纲要内容结束
 
 \section{余面积公式}
 \label{g3:sec:2004}
 
-面积公式把参数域上的积分送到像上；当源空间的维数更大时，像点通常对应一整片纤维，单纯计数已经不够。余面积公式把每根纤维的低维面积作为内层积分，再对像空间积分。正交投影时这就是 Fubini 定理，非线性映射则需要补上横向伸缩率，并说明秩亏点和不可微点如何参与切片。
+面积公式把参数域上的积分送到像上；当源空间的维数更大时，即使对满秩线性映射，每个像点对应的纤维也有正维数，单纯计数已经不够。\term[yu mianji gongshi]{余面积公式}[coarea formula]先在纤维上按相应维数的 Hausdorff 测度积分，再对目标点积分。正交投影时这就是 Fubini 定理，非线性映射则需要补上横向伸缩率，并说明秩亏点和不可微点如何参与切片。
 
 \ProseParagraphBreak
 
-本节固定整数 \(m\ge n\ge1\)，记 \(k=m-n\)。\(\mathcal L^j\) 表示 \(j\) 维 Lebesgue 测度，\(\mathcal H^j\) 使用\cref{g3:thm:hausdorff-lebesgue}的标准归一化；特别地，它在 \(j\) 维仿射平面上就是 Euclid 体积。\(\mathcal H^0\) 为计数测度，\(\mathbb R^0\) 由一个点组成，赋予质量一。非负积分允许为 \(+\infty\)，并约定 \(0\cdot\infty=0\)。
+本节固定整数 \(m\ge n\ge1\)，记 \(k=m-n\)。\(\mathcal L^j\) 表示 \(j\) 维 Lebesgue 测度，\(\mathcal H^j\) 按\cref{g3:def:hausdorff-measure}归一化。由\cref{g3:thm:hausdorff-lebesgue}，它在 \(j\) 维仿射平面上就是 Euclid 体积。\(\mathcal H^0\) 为计数测度，\(\mathbb R^0\) 由一个点组成，赋予质量一。非负积分允许为 \(+\infty\)，并约定 \(0\cdot\infty=0\)。
 
 \subsection{线性投影模型}
 \label{g3:subsec:2004:01}
@@ -28,7 +28,7 @@
 	\int_{\mathbb R^m}g(x)\,\mathrm dx
 	=\int_{\mathbb R^n}\left(\int_{p^{-1}(y)}g\,\mathrm d\mathcal H^k\right)\mathrm dy.
 \]
-内层测度的维数是剩下的 \(k\)，外层测度的维数是输出的 \(n\)。对于一般线性映射，应当测量它在核的正交补上把 \(n\) 维体积放大了多少。
+内层对 \(k\) 个变量积分，外层对 \(n\) 个变量积分。若 \(g\) 仅 Lebesgue 可测，Fubini 定理只保证几乎所有 \(y\) 上的内层积分有定义。以下在未定义的零测例外集上约定补零。要把这个公式推广到满秩线性映射，还要测量它在核的正交补上将 \(n\) 维体积放大了多少。
 
 \begin{definition}\label{g3:def:coarea-jacobian}
 	对线性映射 \(A:\mathbb R^m\to\mathbb R^n\)，其中 \(m\ge n\ge1\)，定义
@@ -39,7 +39,7 @@
 \end{definition}
 \symidx{\(J_n f\)：目标维数为 \(n\) 的余面积 Jacobian}
 
-按行列式乘积的子式展开，\(J_n(A)^2\) 等于 \(A\) 的所有 \(n\) 阶子式的平方和。因此 \(J_n(A)>0\) 恰当 \(\operatorname{rank}A=n\)；当 \(n=1\) 时，\(J_1f=|\nabla f|\)，当 \(n=m\) 时，\(J_mf=|\det\mathrm Df|\)。若 \(f\) 的 Lipschitz 常数为 \(L\)，则几乎处处有 \(0\le J_nf\le L^n\)。这些量由可测的导数矩阵给出，因而可测。
+按行列式乘积的子式展开，\(J_n(A)^2\) 等于 \(A\) 的所有 \(n\) 阶子式的平方和。因此 \(J_n(A)>0\) 当且仅当 \(\operatorname{rank}A=n\)。当 \(n=1\) 时，\(J_1f=|\nabla f|\)，当 \(n=m\) 时，\(J_mf=|\det\mathrm Df|\)。若 \(f\) 的 Lipschitz 常数为 \(L\)，由 \(\|\mathrm Df\|\le L\) 知 \(\mathrm Df(\mathrm Df)^{\mathsf T}\) 的特征值都在 \([0,L^2]\) 内，故 \(0\le J_nf\le L^n\)。这些量由可测的导数矩阵给出，因而可测。
 
 \begin{proposition}\label{g3:prop:linear-coarea}
 	设 \(A:\mathbb R^m\to\mathbb R^n\) 为线性映射，\(m\ge n\ge1\)、\(k=m-n\)，\(g:\mathbb R^m\to[0,+\infty]\) 为 Lebesgue 可测函数。则纤维积分几乎处处有定义且为 Lebesgue 可测函数，并有
@@ -49,17 +49,18 @@
 	\]
 \end{proposition}
 \begin{proof}
-	先设 \(A\) 满秩。在 \((\ker A)^\perp\) 与 \(\ker A\) 中分别选正交基，写成矩阵 \(V\) 与 \(U\)，则 \(Q=(V,U)\) 正交，且 \(AQ=(B,0)\)，其中 \(B=AV\) 可逆。于是 \(J_n(A)=|\det B|\)。作正交换元 \(x=Vs+Uz\)，再作 \(y=Bs\)，得到
+	先设 \(A\) 满秩。在 \((\ker A)^\perp\) 与 \(\ker A\) 中分别选正交单位基，写成矩阵 \(V\) 与 \(U\)，则 \(Q=(V,U)\) 正交，且 \(AQ=(B,0)\)，其中 \(B=AV\) 可逆。由 \(AA^{\mathsf T}=BB^{\mathsf T}\)，得到 \(J_n(A)=|\det B|\)。作正交换元 \(x=Vs+Uz\)，再作 \(y=Bs\)，得到
 	\[
 		J_n(A)\int g(x)\,\mathrm dx
 		=\int_{\mathbb R^n}\int_{\mathbb R^k}
 		g(VB^{-1}y+Uz)\,\mathrm dz\,\mathrm dy.
 	\]
-	对固定 \(y\)，映射 \(z\mapsto VB^{-1}y+Uz\) 是到纤维的等距参数化，所以内层正是所需 \(\mathcal H^k\) 积分。Fubini 定理也给出切片可测性和外层可测性。
-	若 \(\operatorname{rank}A<n\)，则 \(J_n(A)=0\)，且纤维在 \(\operatorname{im}A\) 之外为空；这个真线性子空间的 \(\mathcal L^n\) 测度为零。因此右端在几乎处处为零，对例外集上的切片积分任取零的代表，等式两端均为零。
+	对固定 \(y\)，映射 \(z\mapsto VB^{-1}y+Uz\) 是到纤维的等距参数化。Fubini 定理保证几乎所有 \(y\) 上的切片函数都可测。因此对这些 \(y\)，内层正是所需的 \(\mathcal H^k\) 积分，外层的被积函数也可测。
+
+	若 \(\operatorname{rank}A<n\)，则 \(J_n(A)=0\)，且纤维在 \(\operatorname{im}A\) 之外为空；这个真线性子空间的 \(\mathcal L^n\) 测度为零。故右端为零，左端按 \(0\cdot\infty=0\) 的约定也为零。
 \end{proof}
 
-下面的矩阵恒等式把横向伸缩与纤维内的面积联系起来，稍后会逐点应用于非线性映射。
+对非线性映射 \(f\)，我们将尝试用 \((f(x),Px)\) 作为新坐标，其中 \(P\) 补足 \(k\) 个坐标。固定 \(f(x)\)，只改变后 \(k\) 个坐标，便得到纤维的参数。下面先在线性模型中把全维换元的因子同纤维参数的面积因子联系起来。
 
 \begin{lemma}\label{g3:lem:coarea-linear-block-identity}
 	设 \(m\ge n\ge1\)、\(k=m-n\)，\(A:\mathbb R^m\to\mathbb R^n\) 满秩，\(P:\mathbb R^m\to\mathbb R^k\) 为线性映射，并且
@@ -86,11 +87,11 @@
 
 \subsection{切片的测度与 Jacobian}
 \label{g3:subsec:2004:02}
-非线性切片首先遇到一个测度问题：一个 \(m\) 维零测集可能含有整张 \(k\) 维曲面，不能在每一根纤维上直接删去。所需结论是，它在几乎所有纤维上具有零 \(k\) 维测度。先用一个不要求切片函数已知可测的覆盖估计来证明这一点。
+非线性切片首先面临一个测度问题：一个 \(m\) 维零测集可能含有整张 \(k\) 维曲面，不能在每一根纤维上直接删去。所需结论是，它在几乎所有纤维上具有零 \(k\) 维测度。先用一个不要求切片函数已知可测的覆盖估计来证明这一点。
 
 \ProseParagraphBreak
 
-对于任意非负函数 \(h\)，记 \(\int^*h\) 为其 Lebesgue 上积分，即所有满足 \(v\ge h\) 的非负可测函数 \(v\) 的积分下确界。若 \(h\) 可测，它就是普通积分。以下记 \(c_j=\omega_j/2^j\)，其中 \(c_0=1\)，并以 \(\mathcal H^j_\delta\) 表示由直径小于 \(\delta\) 的覆盖定义的 Hausdorff 近似外测度。
+对于任意非负函数 \(h\)，记 \(\int^*h\) 为其 Lebesgue \term[shang jifen]{上积分}[upper integral]，即所有满足 \(v\ge h\) 的非负可测函数 \(v\) 的积分下确界。若 \(h\) 可测，它就是普通积分。以下记 \(c_j=\omega_j/2^j\)，其中 \(c_0=1\)，并以 \(\mathcal H^j_\delta\) 表示由直径小于 \(\delta\) 的覆盖定义的 Hausdorff 近似外测度。
 
 \begin{lemma}\label{g3:lem:coarea-covering-inequality}
 	设 \(f:\mathbb R^m\to\mathbb R^n\) 的 Lipschitz 常数为 \(L\)，\(m\ge n\ge1\)、\(k=m-n\)。以下 \(C_{m,n}\) 为只依赖维数的常数，\(\int^*\) 表示非负函数的上积分。对任意集合 \(E\subset\mathbb R^m\)，有
@@ -101,7 +102,7 @@
 	特别地，若 \(\mathcal L^m(E)=0\)，则 \(\mathcal H^k(E\cap f^{-1}(y))=0\) 对几乎所有 \(y\) 成立。
 \end{lemma}
 \begin{proof}
-	先设 \(L>0\)、\(\mathcal H^m(E)<\infty\)。取覆盖 \(E\subset\bigcup_iE_i\)，其中 \(d_i=\operatorname{diam}E_i<\delta\)，并删去空的 \(E_i\)。在各 \(E_i\) 中取一点 \(x_i\)。若 \(E_i\) 与纤维 \(f^{-1}(y)\) 相交，则 \(y\) 属于闭球 \(B_i=\overline B(f(x_i),Ld_i)\)。因此
+	先设 \(L>0\)、\(\mathcal H^m(E)<\infty\)。取可数覆盖 \(E\subset\bigcup_iE_i\)，其中 \(d_i=\operatorname{diam}E_i<\delta\)，并删去空的 \(E_i\)。在各 \(E_i\) 中取一点 \(x_i\)。若 \(E_i\) 与纤维 \(f^{-1}(y)\) 相交，则 \(y\) 属于闭球 \(B_i=\overline B(f(x_i),Ld_i)\)。因此
 	\[
 		\mathcal H^k_\delta(E\cap f^{-1}(y))
 		\le c_k\sum_i d_i^k\mathbf1_{B_i}(y)=:v_\delta(y),
@@ -111,36 +112,43 @@
 		\int v_\delta\le c_k\omega_nL^n\sum_i d_i^{k+n}
 		=\frac{c_k\omega_n}{c_m}L^n\sum_i c_md_i^m.
 	\]
-	选 \(\delta_j\downarrow0\)，并对每个 \(j\) 选覆盖，使末尾的和不超过 \(\mathcal H^m(E)+1/j\)。对相应的可测函数 \(v_j\)，有
+	选 \(\delta_j\downarrow0\)，由 \(\mathcal H^m_{\delta_j}(E)\le\mathcal H^m(E)\)，可对每个 \(j\) 选相应的覆盖，使末尾的和不超过 \(\mathcal H^m(E)+1/j\)。由于左端 \(\mathcal H^k_{\delta_j}(E\cap f^{-1}(y))\) 随 \(j\) 单调增至切片外测度，对相应的可测函数 \(v_j\) 就有
 	\[
 		\mathcal H^k(E\cap f^{-1}(y))
 		\le\liminf_jv_j(y).
 	\]
-	右端可测，Fatou 引理于是证明式\eqref{g3:eq:coarea-covering-inequality}，常数可取 \(c_k\omega_n/c_m\)。若 \(\mathcal H^m(E)=\infty\)，不等式直接成立。若 \(L=0\)，映射恒定，所有非空纤维集中在一个目标点上，上积分为零，也得到结论。
+	右端可测，Fatou 引理于是证明式\eqref{g3:eq:coarea-covering-inequality}，常数可取 \(c_k\omega_n/c_m\)。若 \(L>0\) 且 \(\mathcal H^m(E)=\infty\)，不等式直接成立。若 \(L=0\)，映射恒定，所有非空纤维集中在一个目标点上，上积分为零，也得到结论。
+
 	最后使用 \(\mathcal H^m=\mathcal L^m\)。当右端为零时，任意 \(a>0\) 所对应集合 \(\{y:\mathcal H^k(E\cap f^{-1}(y))>a\}\) 的 Lebesgue 外测度为零：用积分任意小的可测上界和 Chebyshev 不等式即可。对 \(a=1/j\) 取并，得到最后的断言。
 \end{proof}
 
-这个估计尚未确定正确的 Jacobian，但它已经允许在切片中删去源空间的零测集。利用紧集逼近，就能解决可测性。
+这个估计尚未确定正确的 Jacobian，但它已经允许在几乎所有切片中删去源空间的零测集。利用紧集逼近，就能解决可测性。
 
 \begin{lemma}\label{g3:lem:coarea-slice-measurability}
 	设 \(f:\mathbb R^m\to\mathbb R^n\) 为 Lipschitz 映射，\(m\ge n\ge1\)、\(k=m-n\)。若 \(E\) 为 Lebesgue 可测集，则 \(E\cap f^{-1}(y)\) 对几乎所有 \(y\) 为 \(\mathcal H^k\) 可测集，且
 	\[
 		y\longmapsto\mathcal H^k(E\cap f^{-1}(y))
 	\]
-	在取几乎处处代表后 Lebesgue 可测。更一般地，对任意非负 Lebesgue 可测 \(g\)，它在几乎所有纤维上为 \(\mathcal H^k\) 可测函数，且 \(y\mapsto\int_{f^{-1}(y)}g\,\mathrm d\mathcal H^k\) Lebesgue 可测。
+	是 Lebesgue 可测函数（不可测切片上的集合量取外测度）。更一般地，对任意非负 Lebesgue 可测 \(g\)，它在几乎所有纤维上为 \(\mathcal H^k\) 可测函数，且 \(y\mapsto\int_{f^{-1}(y)}g\,\mathrm d\mathcal H^k\) 在内层积分未定义的例外点补零后 Lebesgue 可测。
 \end{lemma}
 \begin{proof}
-	先取紧集 \(K\)。令 \(h_\delta(y)\) 为所有覆盖 \(K\cap f^{-1}(y)\) 的有限族开集 \(U_1,\ldots,U_N\) 所对应 \(\sum_i c_k(\operatorname{diam}U_i)^k\) 的下确界，要求各直径小于 \(\delta\)；空纤维允许空覆盖。固定一族这样的开集，它在 \(y\) 附近仍覆盖纤维：否则有 \(y_j\to y\) 和 \(x_j\in K\cap f^{-1}(y_j)\) 落在全部 \(U_i\) 外，紧性给出极限点 \(x\in K\cap f^{-1}(y)\)，矛盾。因此 \(\{h_\delta<a\}\) 为开集，\(h_\delta\) 上半连续。
-	我们还需核对 \(\lim_{\delta\downarrow0}h_\delta(y)=\mathcal H^k(K\cap f^{-1}(y))\)。一边由 \(\mathcal H^k_\delta\le h_\delta\) 得到。另一边，把一个直径小于 \(\delta/2\) 的可数覆盖中的集合略微加厚为开集，使新直径仍小于 \(\delta\)，且总费用增加至多任给的 \(\eta>0\)；逐项选择增加量小于 \(\eta2^{-i}\) 即可。紧性允许选有限子覆盖，费用只会减小。因此 \(h_\delta\le\mathcal H^k_{\delta/2}+\eta\)。\(k=0\) 时，加厚不改变每项费用一，同一论证适用。由此得到所需极限和紧集情形的可测性。
+	先取紧集 \(K\)。用直径小于 \(\delta\) 的有限族开集 \(U_1,\ldots,U_N\) 覆盖 \(K\cap f^{-1}(y)\)。令 \(h_\delta(y)\) 为这些覆盖代价
+	\[
+		\sum_{i=1}^N c_k(\operatorname{diam}U_i)^k
+	\]
+	的下确界，空纤维允许空覆盖。固定一族这样的开集，它对 \(y'\) 充分接近 \(y\) 时仍覆盖 \(K\cap f^{-1}(y')\)：否则有 \(y_j\to y\) 和 \(x_j\in K\cap f^{-1}(y_j)\) 落在全部 \(U_i\) 外，紧性给出极限点 \(x\in K\cap f^{-1}(y)\)，矛盾。因此 \(\{h_\delta<a\}\) 为开集，\(h_\delta\) 上半连续。
+
+	还需核对 \(\lim_{\delta\downarrow0}h_\delta(y)=\mathcal H^k(K\cap f^{-1}(y))\)。一边由 \(\mathcal H^k_\delta\le h_\delta\) 得到。另一边，把一个直径小于 \(\delta/2\) 的可数覆盖中的非空集合略微加厚为开集，使新直径仍小于 \(\delta\)，且总代价增加至多任给的 \(\eta>0\)；逐项选择增加量小于 \(\eta2^{-i}\) 即可。紧性允许选有限子覆盖，代价只会减小。因此 \(h_\delta\le\mathcal H^k_{\delta/2}+\eta\)。\(k=0\) 时，加厚前后每项代价均为一，同一论证适用。由此得到所需极限和紧集情形的可测性。
+
 	对一般 Lebesgue 可测 \(E\)，内正则性与有界区域穷尽给出递增紧集 \(K_j\subset E\)，使 \(N=E\setminus\bigcup_jK_j\) 为 \(\mathcal L^m\) 零测集。由\cref{g3:lem:coarea-covering-inequality}，\(N\cap f^{-1}(y)\) 对几乎所有 \(y\) 为 \(\mathcal H^k\) 零测集。Hausdorff 测度的完备性说明这些 \(E\cap f^{-1}(y)\) 可测，而且
 	\[
 		\mathcal H^k(E\cap f^{-1}(y))
 		=\lim_j\mathcal H^k(K_j\cap f^{-1}(y)).
 	\]
-	这证明集合版本。最后，非负 Lebesgue 可测函数在一个 \(\mathcal L^m\) 零测集之外有 Borel 代表；它可由非负简单函数单调逼近。把刚才的零测切片结论和集合版本应用于这些函数所涉及的可数个集合，再用单调收敛，即得函数版本。
+	等式只在一个 Lebesgue 零测集上可能失效。因 Lebesgue 测度完备，左端即使在例外点仍取外测度值，也是可测函数。最后取非负 Lebesgue 可测简单函数 \(g_j\uparrow g\)。把集合版本用于这些简单函数涉及的可数个集合，同时除去所有例外的目标点。对其余 \(y\)，各 \(g_j\) 在纤维上的限制和它们的极限 \(g\) 都可测，对切片积分使用单调收敛即得函数版本。
 \end{proof}
 
-下面处理导数存在但秩不足的点。关键是它们的小球像在至少一个目标方向上很薄。源球本身仍是 \(m\) 维的；薄的是目标中的覆盖范围，这正好提供积分中消失的因子。
+下面处理导数存在但秩不足的点。关键是它们的小球像在至少一个目标方向上很薄。若导数秩为 \(q<n\)，像的覆盖盒体积是 \(O(\varepsilon^{n-q}r^n)\)，其中 \(\varepsilon^{n-q}\) 是切片积分估计里可令其趋零的因子。
 
 \begin{lemma}\label{g3:lem:coarea-critical-slices}
 	设 \(f:\mathbb R^m\to\mathbb R^n\) 为 Lipschitz 映射，\(m\ge n\ge1\)、\(k=m-n\)，并令
@@ -154,12 +162,12 @@
 	\[
 		|f(x+h)-f(x)-\mathrm Df(x)h|\le\varepsilon|h|.
 	\]
-	若 \(q=\operatorname{rank}\mathrm Df(x)\le n-1\)，在目标中选前 \(q\) 个坐标张成该导数的像，则 \(f(\overline B(x,5r))\) 包含于一个矩形盒 \(Q_{x,r}\)：其前 \(q\) 个边长不超过 \(10(L+1)r\)，其余边长不超过 \(10\varepsilon r\)。因而
+	若 \(q=\operatorname{rank}\mathrm Df(x)\le n-1\)，在目标中选择一组正交坐标，使前 \(q\) 个坐标方向张成该导数的像。由 \(\|\mathrm Df(x)\|\le L\) 和线性化误差界，像点相对于 \(f(x)\) 的前 \(q\) 个坐标至多偏离 \(5(L+\varepsilon)r\)，其余坐标只由余项产生，至多偏离 \(5\varepsilon r\)。因此 \(f(\overline B(x,5r))\) 包含于矩形盒 \(Q_{x,r}\)，前 \(q\) 个边长不超过 \(10(L+1)r\)，其余不超过 \(10\varepsilon r\)。因而
 	\begin{equation}\label{g3:eq:coarea-critical-thin-box}
 		\mathcal L^n(Q_{x,r})
 		\le10^n(L+1)^n\varepsilon r^n.
 	\end{equation}
-	使用\cref{g3:lem:five-ball-covering}，从上述闭球 \(\overline B(x,r)\) 的族中选出两两不交的 \(\overline B(x_i,r_i)\)，使 \(C_R\subset\bigcup_i\overline B(x_i,5r_i)\)。这些球的中心在 \(B(0,R)\)、半径小于一，因此
+	使用\cref{g3:lem:five-ball-covering}，从上述闭球 \(\overline B(x,r)\) 的族中选出两两不相交的 \(\overline B(x_i,r_i)\)，使 \(C_R\subset\bigcup_i\overline B(x_i,5r_i)\)。选出的原球的中心在 \(B(0,R)\)、半径小于一，因此
 	\[
 		\sum_i\omega_mr_i^m\le\mathcal L^m(B(0,R+1)).
 	\]
@@ -171,7 +179,7 @@
 	\[
 		\int v_\delta\le C(m,n,L)\varepsilon(R+1)^m.
 	\]
-	现在令 \(\delta\downarrow0\)，如\cref{g3:lem:coarea-covering-inequality}的证明那样对一列可测上界取下极限并使用 Fatou 引理，得到
+	现在固定 \(\varepsilon\) 并令 \(\delta\downarrow0\)，如\cref{g3:lem:coarea-covering-inequality}的证明那样对一列可测上界取下极限并使用 Fatou 引理，得到
 	\[
 		\int^*\mathcal H^k(C_R\cap f^{-1}(y))\,\mathrm dy
 		\le C(m,n,L)\varepsilon(R+1)^m.
@@ -179,9 +187,9 @@
 	因 \(\varepsilon\) 任意，上积分为零。最后令 \(R\) 取正整数并取可数并，就得到结论。此证明也适用于 \(k=0\)，此时每个非空覆盖片的费用为一。
 \end{proof}
 
-\subsection{局部分解和积分交换}
+\subsection{Lipschitz 映射的余面积公式}
 \label{g3:subsec:2004:03}
-剩下的是满秩可微点。在这些点附近，选出导数的一个非零 \(n\) 阶子式，并把其余源坐标补到输出后面，就得到方阵映射。它未必在整个邻域内单射，但\cref{g3:cor:full-rank-bilipschitz-pieces}使它在可数片上双 Lipschitz。这已经足够逐片换元。
+剩下的是满秩可微点。在每个这样的点，选出导数的一个非零 \(n\) 阶子式，并把其余源坐标补到输出后面，就得到源、目标都是 \(\mathbb R^m\) 且在该点微分可逆的映射。它未必在整个邻域内单射，但\cref{g3:cor:full-rank-bilipschitz-pieces}使它在可数片上双 Lipschitz。这已经足够逐片换元。
 
 \begin{lemma}\label{g3:lem:coarea-regular-pieces}
 	设 \(f:\mathbb R^m\to\mathbb R^n\) 为 Lipschitz 映射，\(m\ge n\ge1\)、\(k=m-n\)。除去一个 \(\mathcal L^m\) 零测集后，其满秩可微点集合可分为可数个互不相交的 Borel 集 \(E_j\)，使每个 \(E_j\) 对应一个坐标投影 \(P_j:\mathbb R^m\to\mathbb R^k\)，且
@@ -191,35 +199,39 @@
 	为双 Lipschitz 双射。还可要求 \(E_j\)、\(B_j\) 均为可数个紧集的并。
 \end{lemma}
 \begin{proof}
-	在满秩点选 \(\mathrm Df\) 的 \(n\) 个线性无关列，令 \(P\) 由其余 \(k\) 个源坐标组成，则 \(\mathrm D(f,P)\) 可逆。只有有限种列选择。对每个全空间 Lipschitz 映射 \(G=(f,P)\) 应用\cref{g3:cor:full-rank-bilipschitz-pieces}，再与所考虑的满秩点集合相交，便得到可数个双 Lipschitz Borel 片，覆盖这一集合。
-	在每个片与有界球的交中用内正则性选紧子集，留下的部分总测度为零。把所得全部紧集列成 \(K_1,K_2,\ldots\)，置 \(E_j=K_j\setminus\bigcup_{i<j}K_i\)，则各片互不相交，且各自仍继承所属 \(G\) 的双 Lipschitz 性。因为 \(E_j\) 是紧集 \(K_j\) 内的相对开集，它是可数个紧集的并；其连续像 \(B_j\) 也有这一性质，特别地都是 Borel 集。
+	若 \(x\) 是满秩可微点，可选 \(\mathrm Df(x)\) 的 \(n\) 个线性无关列，令 \(P\) 由其余 \(k\) 个源坐标组成。按所选列在前的次序排列，\(\mathrm D(f,P)(x)\) 为块上三角矩阵，对角块分别是可逆的 \(n\) 阶子矩阵与 \(I_k\)。对每种 \(P\)，把\cref{g3:cor:full-rank-bilipschitz-pieces}用于全空间映射 \(G=(f,P)\)。它的满秩可微点恰是使这一列选择有效的点。所有选择只有有限种，所得可数个双 Lipschitz Borel 片合起来覆盖全部满秩可微点。
+
+	在每个片与各个整数半径球的交中，依内正则性选一列紧子集，使其并集只漏掉零测集。片与球均只有可数个，故总共漏掉的点仍构成零测集。把所得全部紧集列成 \(K_1,K_2,\ldots\)，置 \(E_j=K_j\setminus\bigcup_{i<j}K_i\)，则各片互不相交，且各自仍继承所属 \(G\) 的双 Lipschitz 性。因为 \(E_j\) 是紧集 \(K_j\) 内的相对开集，它是可数个紧集的并；其连续像 \(B_j\) 也有这一性质，特别地都是 Borel 集。
 \end{proof}
 
-先在一个这样的片上证明公式。逆映射的纤维内导数将产生 \(k\) 维面积因子，而全维换元产生一个行列式；式\eqref{g3:eq:coarea-linear-block-identity}正好识别二者的乘积。
+先在一个这样的片上证明公式。逆映射的纤维内导数将产生 \(k\) 维面积因子，而全维换元产生一个行列式；式\eqref{g3:eq:coarea-linear-block-identity}正好刻画了二者的乘积。
 
 \begin{lemma}\label{g3:lem:coarea-on-bilipschitz-piece}
-	设 \(f:\mathbb R^m\to\mathbb R^n\) 为 Lipschitz 映射，\(m\ge n\ge1\)，\(k=m-n\)。设 \(E\subset\mathbb R^m\) 为可数紧集之并，存在坐标投影 \(P:\mathbb R^m\to\mathbb R^k\)，使 \((f,P)|_E\) 为到其像的双 Lipschitz 映射；这包括\cref{g3:lem:coarea-regular-pieces}中的各片。对任意非负 Lebesgue 可测函数 \(g:\mathbb R^m\to[0,\infty]\)，有
+	设 \(f:\mathbb R^m\to\mathbb R^n\) 为 Lipschitz 映射，\(m\ge n\ge1\)，\(k=m-n\)。设 \(E\subset\mathbb R^m\) 为可数个紧集的并，存在坐标投影 \(P:\mathbb R^m\to\mathbb R^k\)，使 \((f,P)|_E\) 为到其像的双 Lipschitz 映射；这包括\cref{g3:lem:coarea-regular-pieces}中的各片。对任意非负 Lebesgue 可测函数 \(g:\mathbb R^m\to[0,\infty]\)，有
 	\[
 		\int_EgJ_nf\,\mathrm dx
 		=\int_{\mathbb R^n}\left(\int_{E\cap f^{-1}(y)}g\,\mathrm d\mathcal H^k\right)\mathrm dy.
 	\]
 \end{lemma}
 \begin{proof}
-	记 \(G=(f,P)\)、\(B=G(E)\)，逆映射为 \(h:B\to E\)。用\cref{g3:prop:lipschitz-extension-density}逐坐标把 \(h\) 延拓为全空间 Lipschitz 映射 \(\widetilde h\)。由\cref{g3:cor:bilipschitz-change-variables}，对几乎所有 \(w=(y,z)\in B\)，\(x=h(w)\) 是 \(E\) 的密度点，并有
+	若 \(E=\varnothing\)，两端都为零。否则记 \(G=(f,P)\)、\(B=G(E)\)，逆映射为 \(h:B\to E\)。由于 \(B\) 是可数个紧集的并，它是 Borel 集。由\cref{g3:cor:bilipschitz-change-variables}，\(G\) 将 \(E\) 的 Lebesgue 可测子集送到可测集，故 \(g\circ h\) 在 \(B\) 上 Lebesgue 可测。把它在 \(B\) 外补零，Fubini 定理说明，对几乎所有 \(y\)，函数 \(z\mapsto g(h(y,z))\) 在 \(B_y=\{z:(y,z)\in B\}\) 上可测。
+
+	再用\cref{g3:prop:lipschitz-extension-density}将 \(h\) 延拓为全空间 Lipschitz 映射 \(\widetilde h\)。由式\eqref{g3:eq:bilipschitz-inverse-differential}和双 Lipschitz 映射保持同维零测集的性质，对几乎所有 \(w=(y,z)\in B\)，令 \(x=h(w)\)，则 \(w\) 和 \(x\) 分别是 \(B\) 和 \(E\) 的密度一点，两个延拓 \(\widetilde h,G\) 在相应点可微，并且
 	\[
 		\mathrm D\widetilde h(w)=(\mathrm DG(x))^{-1}.
 	\]
-	把零测例外集在 \(\mathbb R^n\times\mathbb R^k\) 中作 Fubini 切片。若 \(k>0\)，对几乎所有 \(y\)，在 \(B_y=\{z:(y,z)\in B\}\) 的几乎所有点，映射 \(z\mapsto\widetilde h(y,z)\) 的导数是 \(\mathrm D\widetilde h(y,z)\iota\)。在 \(B_y\) 上它恰为 \(h_y(z)=h(y,z)\)，并将 \(B_y\) 一一映到 \(E\cap f^{-1}(y)\)。由\cref{g3:cor:area-formula-subsets}的单射加权面积公式，
+	令 \(h_y(z)=h(y,z)\)（\(z\in B_y\)）。先设 \(k>0\)。再对微分公式的零测例外集使用 Fubini 定理。于是对几乎所有 \(y\)，\(g\circ h_y\) 可测，并且在 \(B_y\) 的几乎所有点，\(z\mapsto\widetilde h(y,z)\) 的导数为 \(\mathrm D\widetilde h(y,z)\iota\)，其中 \(\iota(z)=(0,z)\)。映射 \(h_y\) 是从 \(B_y\) 到 \(E\cap f^{-1}(y)\) 的双 Lipschitz 双射，逆为 \(P\) 的限制。这两个集合都是 Borel 集。由于 \(h_y\) 是同胚，它把 \(B_y\) 中的 Borel 集送到 Borel 集，又由\cref{g3:prop:hausdorff-lipschitz}把 \(\mathcal L^k\) 零测集送到 \(\mathcal H^k\) 零测集。故 \(g\circ h_y\) 的可测性保证 \(g\) 在相应纤维片上 \(\mathcal H^k\) 可测。以 \(g\circ h_y\) 为权，对 \(h_y\) 使用\cref{g3:cor:area-formula-subsets}的单射情形，得到
 	\begin{equation}\label{g3:eq:coarea-fiber-area}
 		\int_{E\cap f^{-1}(y)}g\,\mathrm d\mathcal H^k
 		=\int_{B_y}g(h(y,z))J_kh_y(z)\,\mathrm dz.
 	\end{equation}
-	这里 \(J_kh_y\) 是 \(\sqrt{\det((\mathrm D_zh_y)^{\mathsf T}\mathrm D_zh_y)}\)。面积公式允许定义域为可测子集，且导数在密度点与延拓选择无关。\(k=0\) 时，\(B_y\) 为空集或一个点，\(h_y\) 的面积因子取一，式\eqref{g3:eq:coarea-fiber-area}就是单点的计数恒等式。
-	在上述几乎所有点应用式\eqref{g3:eq:coarea-linear-block-identity}，得到
+	这里 \(J_kh_y=\sqrt{\det((\mathrm D_{B_y}h_y)^{\mathsf T}\mathrm D_{B_y}h_y)}\)。由密度定理和延拓无关性，\(\mathrm D_{B_y}h_y(z)=\mathrm D\widetilde h(y,z)\iota\) 对 \(B_y\) 中几乎所有 \(z\) 成立。若 \(k=0\)，则 \(B_y\) 为空集或单点，约定 \(J_0h_y=1\)，式\eqref{g3:eq:coarea-fiber-area}即为计数恒等式。
+
+	对几乎所有 \(y\) 及 \(B_y\) 中几乎所有 \(z\)，取 \(T=\mathrm DG(h(y,z))\)，将式\eqref{g3:eq:coarea-linear-block-identity}用于这个分块矩阵，得到
 	\[
 		J_kh_y(z)=\frac{J_nf(h(y,z))}{|\det\mathrm DG(h(y,z))|}.
 	\]
-	将这一式代回式\eqref{g3:eq:coarea-fiber-area}，在 \(y\) 上积分，并对方阵双 Lipschitz 映射 \(G\) 换元，便有
+	右端是 \(w=(y,z)\) 在 \(B\) 上的可测函数，在分母为零或微分不存在的零测例外集上补零即可。将上式代回式\eqref{g3:eq:coarea-fiber-area}，先对非负函数使用 Fubini 定理，再由式\eqref{g3:eq:bilipschitz-change-variables}对 \(G|_E\) 换元，得到
 	\[
 		\begin{aligned}
 		\int_{\mathbb R^n}\int_{E\cap f^{-1}(y)}g\,\mathrm d\mathcal H^k\,\mathrm dy
@@ -227,34 +239,37 @@
 		&=\int_Eg(x)J_nf(x)\,\mathrm dx.
 		\end{aligned}
 	\]
-	这些交换先对 Borel \(g\) 使用非负积分定理；一般 Lebesgue 可测 \(g\) 只与 Borel 代表相差于源零测集，\cref{g3:lem:coarea-covering-inequality}使相应切片差异也几乎处处为零。因此同一等式适用。
+	最后一步中，换元因子 \(|\det\mathrm D_EG(x)|\) 几乎处处等于 \(|\det\mathrm DG(x)|>0\)，恰好消去分母。
 \end{proof}
 
 \begin{theorem}[余面积公式]\label{g3:thm:lipschitz-coarea-formula}
-	设 \(f:\mathbb R^m\to\mathbb R^n\) 为 Lipschitz 映射，\(m\ge n\ge1\)，\(g:\mathbb R^m\to[0,+\infty]\) 为 Lebesgue 可测函数。则纤维积分在几乎处处意义下可测，并有
+	设 \(f:\mathbb R^m\to\mathbb R^n\) 为 Lipschitz 映射，\(m\ge n\ge1\)，\(g:\mathbb R^m\to[0,+\infty]\) 为 Lebesgue 可测函数。则对几乎所有 \(y\)，\(g\) 在 \(f^{-1}(y)\) 上 \(\mathcal H^{m-n}\) 可测，纤维积分在例外点补零后是 \(y\) 的 Lebesgue 可测函数，并有
 	\begin{equation}\label{g3:eq:lipschitz-coarea-formula}
 		\int_{\mathbb R^m}g(x)J_nf(x)\,\mathrm dx
 		=\int_{\mathbb R^n}\left(\int_{f^{-1}(y)}g(x)\,\mathrm d\mathcal H^{m-n}(x)\right)\mathrm dy.
 	\end{equation}
-	特别地，对任意 Lebesgue 可测 \(E\subset\mathbb R^m\)，可将左端限制到 \(E\)，并将右端内层限制到 \(E\cap f^{-1}(y)\)。若 \(g\) 为实值或复值，且 \(\int|g|J_nf<\infty\)，则同一公式对绝对可积的切片积分成立。
+	特别地，对任意 Lebesgue 可测 \(E\subset\mathbb R^m\)，可将左端限制到 \(E\)，并将右端内层限制到 \(E\cap f^{-1}(y)\)。若 \(g\) 为 Lebesgue 可测实值或复值函数，且 \(\int|g|J_nf<\infty\)，则 \(g\) 在几乎所有纤维上绝对可积，且同一公式成立。
 \end{theorem}
 \begin{proof}
-	由 Rademacher 定理，不可微点组成一个 \(\mathcal L^m\) 零测集。加上\cref{g3:lem:coarea-regular-pieces}中紧集分片留下的零测集，记为 \(N\)。于是
+	记 \(C\) 为秩亏可微点集，\(E_j\) 为\cref{g3:lem:coarea-regular-pieces}中互不相交的满秩片。令 \(N\) 由所有不可微点及未落入任何 \(E_j\) 的满秩可微点组成。由\cref{g3:thm:rademacher,g3:lem:coarea-regular-pieces}，\(N\) 为 \(\mathcal L^m\) 零测集。于是有不交分解
 	\[
-		\mathbb R^m=N\cup C\cup\bigcup_jE_j,
+		\mathbb R^m=N\sqcup C\sqcup\bigsqcup_jE_j.
 	\]
-	除去重叠的零测点后，各部分互不相交，其中 \(C\) 是秩亏可微点集合。左端在 \(N\) 上积分为零，在 \(C\) 上因 \(J_nf=0\) 也为零。右端方面，\cref{g3:lem:coarea-covering-inequality,g3:lem:coarea-critical-slices}分别保证 \(N\) 和 \(C\) 与几乎所有纤维的交具有零 \(\mathcal H^k\) 测度。故两端都只须对 \(E_j\) 求和。逐片应用\cref{g3:lem:coarea-on-bilipschitz-piece}，再用非负积分与可数求和交换，即得式\eqref{g3:eq:lipschitz-coarea-formula}。可测性已由\cref{g3:lem:coarea-slice-measurability}建立。
-	把 \(g\) 换成 \(g\mathbf1_E\)，得到集合限制版。对一般实值或复值函数先对 \(|g|\) 使用非负公式，得到几乎所有切片的绝对可积性，再对正负部分或实虚部使用同一等式，完成证明。
+	左端在 \(N\) 上积分为零，在 \(C\) 上因 \(J_nf=0\) 也为零。右端方面，\cref{g3:lem:coarea-covering-inequality,g3:lem:coarea-critical-slices}分别保证 \(N\) 和 \(C\) 与几乎所有纤维的交具有零 \(\mathcal H^k\) 测度。故两端都只须对 \(E_j\) 求和。逐片应用\cref{g3:lem:coarea-on-bilipschitz-piece}，再用非负积分与可数求和交换，即得式\eqref{g3:eq:lipschitz-coarea-formula}。可测性已由\cref{g3:lem:coarea-slice-measurability}建立。
+
+	把 \(g\) 换成 \(g\mathbf1_E\)，得到集合限制版。在题设绝对可积条件下，对实值或复值函数先对 \(|g|\) 使用非负公式，得到几乎所有切片的绝对可积性，再对实部和虚部各自的正、负部分使用同一等式，完成证明。
 \end{proof}
 
-\subsection{光滑水平集及非光滑切片}
+\subsection{水平集的余面积公式}
 \label{g3:subsec:2004:04}
+余面积公式同时控制水平集的测度和形状。满秩片上的逆映射给出水平集的参数，限制在有界球上使用积分公式还可控制切片的局部面积。
+
 \begin{corollary}\label{g3:cor:coarea-almost-every-slice}
 	设 \(f:\mathbb R^m\to\mathbb R^n\) 为 Lipschitz 映射，\(m\ge n\ge1\)，\(k=m-n\)。对几乎所有 \(y\)，纤维 \(f^{-1}(y)\) 除去一个 \(\mathcal H^k\) 零测集后，是可数个 \(\mathbb R^k\) 中子集的 Lipschitz 像之并，而且 \(\mathcal H^k\) 在该纤维上局部有限。\(k=0\) 时，这表示纤维在每个有界集内只有有限个点。
 \end{corollary}
 \begin{proof}
 	上述证明中的 \(E_j\cap f^{-1}(y)=h_{j,y}(B_{j,y})\) 已给出这些参数片。把每个定义域再与有界球相交，就可令每片的参数域有界；秩亏点和源零测集的切片余项几乎处处为零。
-	对正整数 \(R\)，余面积公式与 \(J_nf\le L^n\) 给出
+	记 \(L\) 为 \(f\) 的 Lipschitz 常数。对正整数 \(R\)，余面积公式与 \(J_nf\le L^n\) 给出
 	\[
 		\int_{\mathbb R^n}\mathcal H^k(B(0,R)\cap f^{-1}(y))\,\mathrm dy
 		\le L^n\mathcal L^m(B(0,R))<\infty.
@@ -266,7 +281,7 @@
 
 \ProseParagraphBreak
 
-若 \(f\) 在开集 \(\Omega\subset\mathbb R^m\) 上为 \(C^1\)，在每个满秩点选择上述补充坐标后，\cref{g3:cor:banach-implicit-parameters}的有限维情形说明局部纤维是 \(k\) 维 \(C^1\) 子流形；其切空间为 \(\ker\mathrm Df\)。因此对一个正则值 \(y\)，整个 \(f^{-1}(y)\cap\Omega\) 是 \(C^1\) 子流形。对一般 \(y\)，令 \(C=\{x\in\Omega:\operatorname{rank}\mathrm Df(x)<n\}\)，则
+若 \(f\) 在开集 \(\Omega\subset\mathbb R^m\) 上为 \(C^1\)，在每个满秩点选定 \(n\) 个线性无关的导数列，以相应的源坐标为待解变量，其余 \(k\) 个坐标为参数，\cref{g3:cor:banach-implicit-parameters}的有限维情形说明局部纤维是 \(k\) 维 \(C^1\) 子流形；其切空间为 \(\ker\mathrm Df\)。因此对一个正则值 \(y\)，整个 \(f^{-1}(y)\cap\Omega\) 是 \(C^1\) 子流形。对一般 \(y\)，令 \(C=\{x\in\Omega:\operatorname{rank}\mathrm Df(x)<n\}\)，则
 \[
 	f^{-1}(y)\cap\Omega
 	=\bigl(f^{-1}(y)\cap(\Omega\setminus C)\bigr)
@@ -275,28 +290,28 @@
 第一部分是 \(C^1\) 子流形；第二部分对几乎所有 \(y\) 具有零 \(\mathcal H^k\) 测度。这里把 \(\Omega\) 用可数个相对紧球覆盖，在每个球上 \(\mathrm Df\) 有界，故 \(f\) 为 Lipschitz；逐坐标延拓后应用前述结论，再取可数并即可。若 \(f\) 光滑，第一部分也光滑。这一层面的结论只需 \(C^1\)，不要求每个纤维都避开临界点。
 
 \begin{example}\label{g3:exm:coarea-exceptional-fiber}
-	设 \(m\ge2\)，令 \(f(x)=\max\{x_1,0\}\)。它是 \(1\)-Lipschitz，且 \(J_1f=1\) 于 \(x_1>0\)，\(J_1f=0\) 于 \(x_1<0\)。当 \(y>0\) 时，纤维是超平面 \(\{x_1=y\}\)；当 \(y<0\) 时为空；但 \(f^{-1}(0)=\{x_1\le0\}\) 含有开集，因而具有无穷的 \((m-1)\) 维 Hausdorff 测度。对任意非负可测 \(g\)，余面积公式恰为
+	设 \(m\ge2\)，令 \(f(x)=\max\{x_1,0\}\)。它是 \(1\)-Lipschitz 函数，且在 \(x_1>0\) 上有 \(J_1f=1\)，在 \(x_1<0\) 上有 \(J_1f=0\)。当 \(y>0\) 时，纤维是超平面 \(\{x_1=y\}\)；当 \(y<0\) 时为空；但 \(f^{-1}(0)=\{x_1\le0\}\) 包含一个球。在此球内取可数个互不相交且半径相同的平行 \((m-1)\) 维圆盘，可知该纤维具有无穷的 \((m-1)\) 维 Hausdorff 测度。对任意非负可测 \(g\)，余面积公式恰为
 	\[
 		\int_{\{x_1>0\}}g\,\mathrm dx
 		=\int_0^\infty\int_{\mathbb R^{m-1}}g(y,z)\,\mathrm dz\,\mathrm dy.
 	\]
-	异常纤维发生在单个目标值零处，不影响外层 Lebesgue 积分。这个例子显示秩亏区域可以有正的源体积，其像所对应的异常切片仍可在余面积积分中消失。
+	异常纤维发生在单个目标值零处，不影响外层 Lebesgue 积分。这个例子显示秩亏区域可以有正的源体积，其像所对应的异常切片仍不在余面积积分中留下贡献。
 \end{example}
 
 \begin{example}\label{g3:exm:coarea-polar-integration}
 	令 \(m\ge2\)、\(f(x)=|x|\)。在原点以外有 \(|\nabla f|=1\)，故对任意非负可测 \(g\)，
 	\[
 		\int_{\mathbb R^m}g(x)\,\mathrm dx
-		=\int_0^\infty\int_{S^{m-1}(r)}g\,\mathrm d\mathcal H^{m-1}\,\mathrm dr
+		=\int_0^\infty\int_{S_r^{m-1}}g\,\mathrm d\mathcal H^{m-1}\,\mathrm dr
 		=\int_0^\infty r^{m-1}\int_{S^{m-1}}g(r\theta)\,\mathrm d\mathcal H^{m-1}(\theta)\,\mathrm dr.
 	\]
-	第二个等号使用 Hausdorff 测度在伸缩下乘以 \(r^{m-1}\)。因此极坐标积分可理解成先对距离函数的每个水平球面积分，再对半径积分。
+	第二个等号使用 Hausdorff 测度在伸缩下乘以 \(r^{m-1}\)。因此极坐标积分也可以看成对距离函数的水平球面先作积分，再对半径积分。
 \end{example}
 
-在实际换元中，还常把 Jacobian 移到纤维积分一边。令 \(R_f=\{J_nf>0\}\)，对非负可测 \(u\) 把余面积公式用于 \(g=\mathbf1_{R_f}u/J_nf\)，就得到
+在实际换元中，还常把 Jacobian 移到纤维积分一边。令 \(R_f=\{J_nf>0\}\)。给定非负可测函数 \(u\)，在 \(R_f\) 上令 \(g=u/J_nf\)，在其余各点令 \(g=0\)。把余面积公式用于 \(g\)，就得到
 \[
 	\int_{R_f}u\,\mathrm dx
 	=\int_{\mathbb R^n}\int_{R_f\cap f^{-1}(y)}\frac{u}{J_nf}\,\mathrm d\mathcal H^k\,\mathrm dy.
 \]
-若 \(J_nf>0\) 几乎处处，左端可写成整个源空间的积分；若秩亏集合有正测度，则必须保留这个限制。线性模型和 \(C^1\) 水平集的阅读可参见\cite[第10节，式10.1--10.6，第53--56页]{Simon1983}。
+若 \(J_nf>0\) 几乎处处成立，左端可写成整个源空间的积分；若秩亏集合有正测度，直接把左端改为整个源空间的积分就可能多出 \(u\) 在该集合上的积分。线性模型和 \(C^1\) 水平集的阅读可参见\cite[第10节，式10.1--10.6，第53--56页]{Simon1983}。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

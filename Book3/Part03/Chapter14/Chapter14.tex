@@ -1,5 +1,5 @@
 % !TeX root = ../../Book3.tex
-% 纲要标题：## 第14章　椭圆边值问题与参数族
+% 纲要标题：## 第14章　椭圆边值问题及其参数依赖
 % 纲要位置：几何学计划纲要.md，第 2669 行。
 % 正文状态：初稿；尚未正式审核。
 
@@ -9,27 +9,27 @@
 % 
 % 纲要内容结束
 
-\chapter{椭圆边值问题与参数族}
+\chapter{椭圆边值问题及其参数依赖}
 \label{g3:ch:14}
 \BookChapterNumber{g3:ch:14}
 
 \begin{chapterabstract}
-	在有边界区域上，微分表达式与边界条件共同确定算子。边界既改变弱方程的测试空间，也决定哪些整体估计能够成立。本章由 Green 配对建立 Dirichlet、Neumann 与混合条件的能量解，随后用边界展平、切向差商和法向导数恢复证明光滑边界上的正则性，并构造非齐次数据所需的迹与提升。半空间衰减模型说明补条件怎样约束边界数据；所选丛值问题以 Hodge 的绝对、相对条件为核心，落实 Fredholm 可解性。最后讨论参数变化中的投影、Green 算子与统一估计，区分固定核维数的平稳求解和穿过共振值时的核跳跃。
+	在有边界区域上，微分表达式与边界条件共同确定算子。边界既改变弱方程的测试空间，也决定哪些整体估计能够成立。本章由 Green 配对建立 Dirichlet、Neumann 与混合条件的能量解，随后展平边界，用切向差商估计切向导数，再借助方程恢复法向导数，证明光滑边界上的正则性，并构造非齐次数据所需的迹与提升。在半空间中，边界主部须能确定向内部衰减的解。由此引出椭圆补条件，再以 Hodge Laplace 算子的绝对、相对边界条件为例，证明一类丛值边值问题的 Fredholm 性。最后讨论参数变化中的投影、Green 算子与统一估计，区分核维数不变时解对参数的连续依赖和穿过共振值时的核跳跃。
 \end{chapterabstract}
 
 \begin{learninggoals}
 	\begin{itemize}
-		\item 从 Green 公式辨认外共法向通量、弱测试空间及 Neumann 兼容条件的符号。
-		\item 构造非齐次 Dirichlet 提升，证明边界弱解的存在、唯一性和能量刻画。
-		\item 用切向差商取得贴边导数，再从方程恢复法向导数，完成高阶边界估计。
+		\item 从 Green 公式确定外共法向通量、弱测试空间及 Neumann 兼容条件的符号。
+		\item 构造非齐次 Dirichlet 提升，说明哪些边值问题有唯一弱解，哪些还须指定解的均值。
+		\item 用切向差商在边界附近估计含切向微分的二阶导数，再从方程恢复法向导数，完成高阶边界估计。
 		\item 说明半整数阶迹空间和边界数据提升为何与二阶正则性配套。
-		\item 计算半空间的衰减解及边界符号，检验补条件并处理绝对、相对形式边界条件。
-		\item 在固定空间中构造参数核投影与 Green 算子，核对统一常数、兼容条件与边界域识别。
+		\item 计算半空间的衰减解及边界符号，检验补条件并处理微分形式的绝对与相对边界条件。
+		\item 在固定空间中构造随参数变化的核投影与 Green 算子，核对统一常数、兼容条件及边界定义域的对应关系。
 		\item 用角点、条件交界与共振例子辨明整体正则性和参数连续性的适用范围。
 	\end{itemize}
 \end{learninggoals}
 
-在区间 \([0,1]\) 上，\(-u''=0\) 的所有解都是 \(u=ax+b\)。加入 \(u(0)=u(1)=0\)，只剩零解；改成 \(u'(0)=u'(1)=0\)，则留下全部常数。若要求 \(-u''=1\) 且两端导数为零，积分给出 \(0=1\)，因而无解。同一个内部表达式既可能唯一可解，也可能留有核或遇到兼容障碍，区别来自边界。
+在区间 \([0,1]\) 上，\(-u''=0\) 的所有解都是 \(u=ax+b\)。加入 \(u(0)=u(1)=0\)，只剩零解；改成 \(u'(0)=u'(1)=0\)，则留下全部常数。若要求 \(-u''=1\) 且两端导数为零，积分给出 \(0=1\)，因而无解。同一个内部表达式既可能唯一可解，也可能留有核或受阻于兼容条件，区别来自边界。
 
 \ProseParagraphBreak
 
@@ -37,11 +37,11 @@
 
 \ProseParagraphBreak
 
-参数问题则要求同时跟踪算子与其定义域。例如在零端点条件下，\(-u''-t u\) 作用于 \(\sin(\pi x)\) 的结果为 \((\pi^2-t)\sin(\pi x)\)。当 \(t\) 接近 \(\pi^2\) 时，这个方向上的逆越来越大；到达 \(\pi^2\) 时，它转化为核方向，并产生一个新的右端正交条件。单个参数处的椭圆估计，必须配合核、投影及边界条件的统一控制，才能用于变化的几何族。
+参数问题则要求同时跟踪算子与其定义域。例如在两端都取零值的条件下，\(-u''-t u\) 作用于 \(\sin(\pi x)\) 的结果为 \((\pi^2-t)\sin(\pi x)\)。当 \(t\) 接近 \(\pi^2\) 时，逆算子将这个方向放大 \(1/|\pi^2-t|\) 倍；到达 \(\pi^2\) 时，\(\sin(\pi x)\) 落入核中，右端必须与它正交。单个参数处的椭圆估计，必须配合核、投影及边界条件的统一控制，才能用于变化的几何族。
 
 \ProseParagraphBreak
 
-所需基础是\chapref{g3:ch:11}的迹、紧嵌入和弱紧性，\chapref{g3:ch:12}的能量存在性及内部正则性，以及\chapref{g3:ch:13}的 Fredholm 分解、紧自伴谱与 Banach 隐函数方法。本章先完成标量边界问题，再证明所选形式丛问题；最后一节在固定 Banach 空间中作有限维约化，研究解对参数的依赖。基本变分与边界正则性可对照 Brezis 第9.5—9.6节\cite[第9.5—9.6节]{Brezis2011}；一般边界伪微分方法在所选证明之后说明其所处理的对象。
+所需基础是\chapref{g3:ch:11}的迹、紧嵌入和弱紧性，\chapref{g3:ch:12}的能量方法及内部正则性，以及\chapref{g3:ch:13}的 Fredholm 分解、紧自伴谱与 Banach 隐函数方法。本章先完成标量边界问题，再研究微分形式的边值问题；最后一节在固定 Banach 空间中作有限维约化，研究解对参数的依赖。基本变分与边界正则性可对照 Brezis\cite[第9.5--9.6节]{Brezis2011}。
 
 \input{Part03/Chapter14/Section1401}
 \input{Part03/Chapter14/Section1402}
@@ -49,37 +49,37 @@
 \input{Part03/Chapter14/Section1404}
 
 \begin{chaptersummary}
-	Green 公式把内部方程与边界通量联系起来。Dirichlet 条件通过仿射迹类限制未知量及测试，Neumann 条件通过边界对偶进入右端；常数核对应逐连通分支的总通量兼容条件。混合条件仍可给出强制的弱问题，而角点与条件交界的显式解说明，弱存在性和整体二阶正则性需要分别论证。
+	Green 公式把内部方程与边界通量联系起来。给定 Dirichlet 数据时，未知函数的迹取给定值，测试函数的迹则为零。Neumann 数据通过与测试函数的迹配对进入右端；若各分支上的常函数构成核，便须逐个分支检验源项与边界通量的兼容条件。若每个分支上施加 Dirichlet 条件的边界部分都有正测度，混合问题的梯度能量仍能在测试空间上控制整个 \(H^1\) 范数，而角点与条件交界的显式解说明，弱存在性和整体二阶正则性需要分别论证。
 
 	\ProseParagraphBreak
 
-	光滑边界上的正则性先由切向差商建立，再用方程恢复法向导数。半整数阶迹与有界提升把非齐次边界数据转化为齐次问题，高阶估计记录了内部右端与两类边界数据不同的导数阶数。对于系统，衰减模型中的补条件解释了边界算子应当控制哪些方向；绝对、相对形式条件把这一结构与能量估计结合起来，得到有限维调和核、闭值域及相应的规范解。
+	光滑边界上的正则性先由切向差商建立，再用方程恢复法向导数。半整数阶迹与有界提升把非齐次边界数据转化为齐次问题，要得到 \(H^{k+2}\) 估计，内部右端取在 \(H^k\) 中，Dirichlet 数据取在 \(H^{k+3/2}\) 中，共法向导数数据则取在 \(H^{k+1/2}\) 中。对于系统，衰减模型中的补条件解释了边界算子应当控制哪些方向；微分形式的绝对与相对条件把这一结构与能量估计结合起来，得到有限维调和核、闭值域及相应的规范解。
 
 	\ProseParagraphBreak
 
-	参数依赖需要先把变化的对象识别到固定空间。Fredholm 块分解在恒定核维数下给出连续或光滑的核投影与广义逆，统一的椭圆估计再控制高阶范数。核跳跃处，有限维剩余方程记录共振与逆的发散；特征值穿零的具体模型则引出谱流所计数的现象。几何族中的拉回、密度和边界域都是这种识别的一部分。
+	参数依赖需要先把变化的对象转化到固定空间中。Fredholm 块分解在恒定核维数下给出连续或光滑的核投影与广义逆，统一的椭圆估计再控制高阶范数。核维数改变时，有限维方程可以解释共振附近逆算子的范数为何可能趋于无穷。对于端点可逆的自伴矩阵族，谱流给出特征值从负到正穿过零的净次数。几何区域也随参数变化时，还要用拉回识别各个区域上的边界条件与算子定义域。
 \end{chaptersummary}
 
 \BookExercises
 
 \begin{exercise}\label{g3:ex:interval-variable-flux}
-	设 \(a\in C^\infty([0,L];\mathbb R)\)、\(a>0\)，\(f\in L^2(0,L)\)，考虑 \(-(au')'=f\)。
+	设 \(L>0\)，\(a\in C^\infty([0,L];\mathbb R)\)、\(a>0\)，\(f\in L^2(0,L)\)，考虑 \(-(au')'=f\)。
 	\begin{enumerate}
 		\item 给定 \(u(0)=\alpha\)、\(u(L)=\beta\)，写出解的积分公式。
 		\item 若改为指定外通量 \(-a(0)u'(0)=g_0\)、\(a(L)u'(L)=g_L\)，求兼容条件及唯一零均值解。
 	\end{enumerate}
 \end{exercise}
 \begin{solution}
-	（1）令 \(F(x)=\int_0^xf(t)\,\mathrm dt\)。积分方程得到 \(a(x)u'(x)=J-F(x)\)，所以
+	1. 令 \(F(x)=\int_0^xf(t)\,\mathrm dt\)。方程给出 \((au'+F)'=0\)，故 \(a(x)u'(x)=J-F(x)\)，其中 \(J\) 为常数。再积分并代入两个端点值，得
 	\[
 		u(x)=\alpha+\int_0^x\frac{J-F(s)}{a(s)}\,\mathrm ds,\qquad
 		J=\frac{\beta-\alpha+\int_0^LF(s)/a(s)\,\mathrm ds}
 		{\int_0^L1/a(s)\,\mathrm ds}.
 	\]
-	分母为正，因此没有额外兼容条件。所得函数属于 \(H^2\)，分部积分验证弱方程和端点值。
+	分母大于零，故 \(J\) 唯一确定，无须附加兼容条件。由于 \(F\in H^1\) 且 \(1/a\) 光滑，所求 \(u\in H^2\)，在区间上分部积分即得弱方程。
 
-	（2）左端通量使 \(J=-g_0\)，右端要求 \(-g_0-F(L)=g_L\)，即
-	\(\int_0^Lf+g_0+g_L=0\)。条件成立时全部解为
+	2. 左端通量使 \(J=-g_0\)，右端要求 \(-g_0-F(L)=g_L\)，即
+	\(\int_0^Lf\,\mathrm dx+g_0+g_L=0\)。条件成立时全部解为
 	\[
 		u(x)=C-\int_0^x\frac{g_0+F(s)}{a(s)}\,\mathrm ds.
 	\]
@@ -87,11 +87,11 @@
 	\[
 		C=\frac1L\int_0^L\frac{(L-s)(g_0+F(s))}{a(s)}\,\mathrm ds.
 	\]
-	两种问题的齐次差均满足 \(a u'=\text{常数}\)。零端点值使该常数及函数同时为零；零通量只使导数为零，仍需均值确定函数常数。
+	两种问题中，任意两解之差 \(h\) 都满足 \(ah'=K\)，其中 \(K\) 为常数。若两端值为零，则 \(K\int_0^La(s)^{-1}\,\mathrm ds=h(L)-h(0)=0\)，故 \(K=0\)，进而 \(h=0\)。若外通量为零，则同样有 \(K=0\)，还须用均值条件确定常数 \(h\)。
 \end{solution}
 
 \begin{exercise}\label{g3:ex:ball-neumann-flux-sign}
-	在 Euclid 单位球 \(B^n\)、\(n\ge1\)，求 \(\Delta u=-2n\)、\(\partial_\nu u=2\) 的零均值解。用体积与边界面积直接验证兼容条件，并说明若将外通量改为零会怎样。这里 \(\Delta=-\sum_i\partial_i^2\)。
+	在 Euclid 单位球 \(B^n\) 上，取 \(n\ge1\)，求 \(\Delta u=-2n\)、\(\partial_\nu u=2\) 的零均值解。用体积与边界面积直接验证兼容条件，并说明若将外通量改为零会怎样。这里 \(\Delta=-\sum_i\partial_i^2\)。
 \end{exercise}
 \begin{solution}
 	\(u_0(x)=|x|^2\) 满足 \(\Delta u_0=-2n\)，球面上 \(\partial_\nu u_0=2\)。记单位球体积为 \(\omega_n\)，边界测度为 \(n\omega_n\)，则
@@ -103,28 +103,42 @@
 	\[
 		u(x)=|x|^2-\frac n{n+2}.
 	\]
-	\(n=1\) 时边界是两个端点，计数测度给出相同公式。若通量改成零，兼容条件的左侧为 \(-2n\omega_n\ne0\)，因而连弱解也不存在；这与内部多项式原函数是否存在无关。
+	\(n=1\) 时边界是两个端点，计数测度给出相同公式。若通量改成零，兼容条件的左侧为 \(-2n\omega_n\ne0\)，因而连弱解也不存在。
 \end{solution}
 
 \begin{exercise}\label{g3:ex:disk-dirichlet-neumann-map}
-	在单位圆盘上，给定边界数据 \(\psi(\theta)=\sum_{k\in\mathbb Z}c_ke^{\mathrm ik\theta}\)，满足 \(\sum_k(1+|k|)|c_k|^2<\infty\)。用圆盘内的调和函数计算从 Dirichlet 数据到外法向通量的映射，并证明
+	在单位圆盘上，给定边界数据 \(\psi(\theta)=\sum_{k\in\mathbb Z}c_ke^{\mathrm ik\theta}\)，满足 \(\sum_k(1+|k|)|c_k|^2<\infty\)。设 \(u\) 为以 \(\psi\) 为迹的调和函数。计算从 Dirichlet 数据到外法向通量的映射，并证明
 	\[
 		\int_{B^2}|\mathrm du|^2=2\pi\sum_k|k||c_k|^2.
 	\]
-	说明其核及通量的平均值；同时解释为什么所得通量总能作用于 \(H^{1/2}(S^1)\)，却未必属于 \(L^2(S^1)\)。
+	求该映射的核及通量的平均值，并解释为什么所得通量总能定义 \(H^{1/2}(S^1)\) 上的连续反线性泛函，却未必属于 \(L^2(S^1)\)。
 \end{exercise}
 \begin{solution}
-	先说明圆周半阶空间的 Fourier 表达。对周期函数，半阶差分积分可取 \(\int_{-\pi}^{\pi}\int_0^{2\pi}|\psi(\theta+h)-\psi(\theta)|^2|h|^{-2}\,\mathrm d\theta\mathrm dh\)。它与局部图中的半阶范数等价：小的 \(h\) 对应同图中两点的距离，大的 \(h\) 部分由 \(L^2\) 范数控制。Parseval 将该积分写成各频率平方乘以 \(2\pi\int_{-\pi}^{\pi}|e^{\mathrm ikh}-1|^2/h^2\,\mathrm dh\)。当 \(k\ne0\) 时令 \(s=|k|h\)，最后的积分与 \(|k|\) 一致可比，因为被积函数在零附近有界、在无穷远为 \(O(s^{-2})\)，且在 \([-\pi,\pi]\) 上积分严格为正。因此题设平方和正是 \(H^{1/2}(S^1)\) 的一个等价范数。
+	先说明圆周半阶空间的 Fourier 表达。由\cref{g3:lem:half-integer-localization}，\(H^{1/2}(S^1)\) 范数的平方等价于 \(L^2\) 范数的平方加上
+	\[
+		I(\psi)=\int_{-\pi}^{\pi}\int_0^{2\pi}
+		\frac{|\psi(\theta+h)-\psi(\theta)|^2}{h^2}\,\mathrm d\theta\,\mathrm dh.
+	\]
+	事实上，小的 \(|h|\) 对应同一局部图中距离为 \(|h|\) 的两点，用光滑单位分解局部化时，截断函数差为 \(O(|h|)\)，所得附加项由 \(L^2\) 范数平方控制。反过来，把局部化的函数相加，有限项的和的平方由各项平方和控制。远离 \(h=0\) 的积分也由 \(L^2\) 范数平方控制。由 Parseval 等式和非负积分换序，
+	\[
+		I(\psi)=2\pi\sum_k|c_k|^2
+		\int_{-\pi}^{\pi}\frac{|e^{\mathrm ikh}-1|^2}{h^2}\,\mathrm dh.
+	\]
+	当 \(k\ne0\) 时，令 \(s=|k|h\)，最后一个积分成为 \(|k|\int_{-|k|\pi}^{|k|\pi}|e^{\mathrm is}-1|^2s^{-2}\,\mathrm ds\)。乘 \(|k|\) 前的积分有正的统一下界和有限的统一上界，分别由在 \([-\pi,\pi]\) 及 \(\mathbb R\) 上的积分给出。因此题设平方和的平方根是 \(H^{1/2}(S^1)\) 的一个等价范数。
 
 	对有限 Fourier 和取
 	\[
 		u(r,\theta)=\sum_kc_kr^{|k|}e^{\mathrm ik\theta}.
 	\]
-	每项在原点也是光滑调和多项式。不同角频率在圆周上正交；对 \(k\ne0\)，径向和角向梯度项各贡献 \(\pi|k||c_k|^2\)，故得到题给能量等式。另外
+	每项在原点也是光滑调和多项式。不同角频率在圆周上正交。对 \(k\ne0\)，径向导数 \(\partial_ru\) 和角向导数 \(r^{-1}\partial_\theta u\) 的这一频率对能量的贡献均为
+	\[
+		2\pi k^2|c_k|^2\int_0^1r^{2|k|-1}\,\mathrm dr=\pi|k||c_k|^2.
+	\]
+	相加便得到题给能量等式。另外
 	\[
 		\|u\|_{L^2(B^2)}^2=\pi\sum_k\frac{|c_k|^2}{|k|+1}.
 	\]
-	这两个公式使部分和在 \(H^1(B^2)\) 中收敛；其迹在边界 \(L^2\) 中趋于 \(\psi\)。弱调和性由测试配对传到极限，所以这是唯一的 Dirichlet 弱解。其弱通量的 Fourier 系数为 \(|k|c_k\)，即
+	这两个公式使部分和在 \(H^1(B^2)\) 中收敛，其迹在边界 \(L^2\) 中趋于 \(\psi\)。取极限得到能量等式和弱调和方程，由\cref{g3:thm:weak-general-dirichlet}知所得极限是唯一的 Dirichlet 弱解。对有限和在 \(r=1\) 处取径向导数，各 Fourier 系数变为 \(|k|c_k\)。由于部分和及其极限都调和，\cref{g3:prop:weak-conormal-trace}的估计保证通量在迹空间的反线性对偶中收敛。因此在弱意义下，
 	\[
 		\Lambda\psi=\sum_k|k|c_ke^{\mathrm ik\theta}.
 	\]
@@ -135,7 +149,7 @@
 		\le2\pi\left(\sum_k|k||c_k|^2\right)^{1/2}
 		\left(\sum_k|k||d_k|^2\right)^{1/2}.
 	\]
-	以 \(H^{-1/2}\) 表示 \(H^{1/2}\) 的连续反线性对偶，这个估计说明 \(\Lambda:H^{1/2}\to H^{-1/2}\) 有界。零频率消失，所以通量平均值为零；核恰为常数。取 \(c_k=k^{-3/2}\) 于 \(k\ge1\)、其余为零，则边界数据满足题设，而通量的平方和为 \(\sum_{k\ge1}k^{-1}=\infty\)，故通量不属于 \(L^2\)。
+	以 \(H^{-1/2}\) 表示 \(H^{1/2}\) 的连续反线性对偶，这个估计说明 \(\Lambda:H^{1/2}\to H^{-1/2}\) 是有界算子。零频率项为零，所以通量的平均值 \((2\pi)^{-1}\langle\Lambda\psi,1\rangle\) 为零，而映射的核恰由常函数构成。对 \(k\ge1\) 取 \(c_k=k^{-3/2}\)、其余项取零，则边界数据满足题设，而通量的 Fourier 系数平方和为 \(\sum_{k\ge1}k^{-1}=\infty\)，故通量不属于 \(L^2\)。
 \end{solution}
 
 \begin{exercise}\label{g3:ex:positive-boundary-energy}
@@ -144,13 +158,22 @@
 		Q_\beta(u,v)=\int_M\langle\mathrm du,\mathrm dv\rangle\,\mu_g
 		+\beta\int_{\partial M}\gamma u\,\overline{\gamma v}\,\mu_{\partial}
 	\]
-	在 \(H^1(M)\) 上强制，并据此求解弱边值问题
+	在 \(H^1(M)\) 上具有强制性，并据此求解弱边值问题
 	\(\Delta u=f\)、\(\partial_\nu u+\beta\gamma u=g\)，其中 \(f\in L^2(M)\)、\(g\in L^2(\partial M)\)。在区间 \([0,1]\) 上找出 \(\beta<0\) 时使齐次问题出现非零解的全部常数 \(\beta\)。
 \end{exercise}
 \begin{solution}
-	若不存在强制常数，可取 \(\|u_j\|_{H^1}=1\)，而 \(\|\mathrm du_j\|_2\to0\)、\(\|\gamma u_j\|_2\to0\)。紧嵌入与弱紧性给出 \(u_j\to u\) 于 \(L^2\)、弱收敛于 \(H^1\)。因梯度范数趋零，有 \(\|u\|_2=1\)，且 \(u\) 为常数。迹的弱连续性又给出 \(\gamma u=0\)，边界非空使该常数为零，矛盾。故 \(Q_\beta\) 强制。
+	若不存在强制常数，可取 \(\|u_j\|_{H^1}=1\) 且 \(Q_\beta(u_j,u_j)\to0\)。由 \(\beta>0\) 得 \(\|\mathrm du_j\|_2\to0\)、\(\|\gamma u_j\|_2\to0\)。取在 \(L^2\) 中收敛的子列，由于微分也在 \(L^2\) 中收敛，该子列在 \(H^1\) 中收敛到 \(u\)。此时 \(\|u\|_2=1\)，且 \(\mathrm du=0\)，由连通性知 \(u\) 为常数。迹的连续性又给出 \(\gamma u=0\)，边界非空使该常数为零，矛盾。故 \(Q_\beta\) 具有强制性。
 
-	迹估计使右端 \((f,v)_2+\int_{\partial M}g\overline{\gamma v}\) 有界。Lax--Milgram 给出唯一 \(u\in H^1\)。内部测试给出 \(\Delta u=f\)；弱共法向定义给出 \(\gamma_Iu+\beta\gamma u=g\)，这就是所指定边界条件的弱含义。
+	迹估计还说明 \(Q_\beta\) 有界，且
+	\[
+		F(v)=(f,v)_2+\int_{\partial M}g\,\overline{\gamma v}\,\mu_{\partial}
+	\]
+	是 \(H^1(M)\) 上的有界反线性泛函。由\cref{g3:thm:lax-milgram}，存在唯一的 \(u\in H^1\)，使 \(Q_\beta(u,v)=F(v)\) 对每个 \(v\in H^1\) 成立。内部测试给出 \(\Delta u=f\)。将边界项移到右端，由式\eqref{g3:eq:weak-conormal-green}得
+	\[
+		(\gamma_Iu)(\psi)=\int_{\partial M}(g-\beta\gamma u)\overline\psi\,\mu_\partial
+		\qquad(\psi\in\mathcal T).
+	\]
+	这就是 \(\partial_\nu u+\beta\gamma u=g\) 的弱含义。
 
 	区间上齐次方程使 \(u(x)=a x+b\)。两端的外法向相反，故条件为
 	\[
@@ -160,70 +183,79 @@
 \end{solution}
 
 \begin{exercise}\label{g3:ex:conormal-not-normal}
-	在平面半域 \(\{(x,t):t>0\}\) 上取
+	在上半平面 \(\{(x,t):t>0\}\) 上取
 	\[
 	A=\begin{pmatrix}2&1\\1&2\end{pmatrix},\qquad
 	P=-\operatorname{div}(A\nabla).
 	\]
 	\begin{enumerate}
-		\item 对 \(u(x,t)=x-\tfrac12t\)，计算 \(Pu\)、\(\partial_\nu u\) 与 \(B_\nu u\)，其中平面边界的外法向量为 \(\nu=-e_t\)。
+		\item 对 \(u(x,t)=x-\tfrac12t\)，计算 \(Pu\)、\(\partial_\nu u\) 与 \(B_A u\)，其中外单位法向为 \(\nu=-e_t\)，\(B_Au=(A\nabla u)\cdot\nu\)。
 		\item 设 \(g\in C_c^\infty(\mathbb R)\)。构造在 \(t=0\) 附近满足
-		\(\gamma w=0\)、\(B_\nu w=g\) 的光滑函数，并说明为何一般提升时需除以 \(\nu\cdot A\nu\)。
+		\(\gamma w=0\)、\(B_A w=g\) 的光滑函数，并说明为何一般提升时需除以 \(\nu\cdot A\nu\)。
 	\end{enumerate}
 \end{exercise}
 \begin{solution}
-	线性函数的二阶导数为零，故 \(Pu=0\)。又
+	1. 线性函数的二阶导数为零，故 \(Pu=0\)。又
 	\[
 	\nabla u=(1,-\tfrac12),\qquad
 	A\nabla u=(\tfrac32,0),
 	\]
-	所以 \(\partial_\nu u=-u_t=\tfrac12\)，而 \(B_\nu u=0\)。因此齐次共法向条件并不等于齐次普通法向条件。
+	所以 \(\partial_\nu u=-u_t=\tfrac12\)，而 \(B_A u=0\)。因此齐次共法向条件并不等于齐次普通法向条件。
 
-	取 \(\eta\in C_c^\infty([0,\infty))\)，使其在零点附近为一，令
+	2. 取 \(\eta\in C_c^\infty([0,\infty))\)，使其在零点附近为一，令
 	\[
 	w(x,t)=-\tfrac12t\,g(x)\eta(t).
 	\]
 	在 \(t=0\)，\(w=0\)、\(w_x=0\)、\(w_t=-g/2\)，从而
-	\(B_\nu w=-(w_x+2w_t)=g\)。一般情形下，零迹使所有切向导数迹为零，因此边界梯度只有法向分量，且
+	\(B_A w=-(w_x+2w_t)=g\)。一般情形下，零迹使所有切向导数迹为零，因此边界梯度只有法向分量，且
 	\[
-	B_\nu w=(\nu\cdot A\nu)\partial_\nu w.
+	B_A w=(\nu\cdot A\nu)\partial_\nu w.
 	\]
-	这就要求把普通法向导数指定为 \(g/(\nu\cdot A\nu)\)。椭圆性给出分母的正下界。这里显式乘 \(t\) 的公式适用于光滑 \(g\)；要把有限正则性数据提升且只损失规定的半阶，需使用正文的 Fourier 提升。
+	这就要求把普通法向导数指定为 \(g/(\nu\cdot A\nu)\)。椭圆性给出分母的正下界。这里显式乘 \(t\) 的公式适用于光滑 \(g\)。若只知 \(g\in H^{1/2}\)，直接乘 \(t\) 不能保证二阶切向导数平方可积。这时可按\cref{g3:cor:boundary-conormal-lifting}的证明，用 Fourier 提升构造 \(H^2\) 函数。
 \end{solution}
 
 \begin{exercise}\label{g3:ex:half-order-trace-scaling}
-	在平圆柱 \(C=(\mathbb R/2\pi\mathbb Z)\times(0,1)\) 上取
-	\(v_N(x,t)=e^{iNx}e^{-Nt}\)，\(N\ge1\)。固定整数 \(q\ge1\)。
+	在平坦圆柱 \(C=(\mathbb R/2\pi\mathbb Z)\times(0,1)\) 上以 \(\gamma_0\) 表示底面 \(t=0\) 的迹。令
+	\(v_N(x,t)=e^{\mathrm iNx}e^{-Nt}\)，其中 \(N\ge1\) 为整数。固定整数 \(q\ge1\)。
 	\begin{enumerate}
-		\item 证明 \(\|v_N\|_{H^q(C)}\asymp N^{q-1/2}\)，比较其 \(t=0\) 的函数值与法向导数。
-		\item 对周期函数 \(w\in H^q(C)\) 且 \(\gamma_0w=e^{iNx}\)，证明
+		\item 证明 \(\|v_N\|_{H^q(C)}\asymp N^{q-1/2}\)，并比较 \(t=0\) 处的函数值与外法向导数分别在 \(H^{q-1/2}\)、\(H^{q-3/2}\) 中的范数。
+		\item 对周期函数 \(w\in H^q(C)\) 且 \(\gamma_0w=e^{\mathrm iNx}\)，证明
 		\(\|w\|_{H^q(C)}\ge c_qN^{q-1/2}\)。由此解释 \(H^q\) 到边界损失半阶的尺度。
 	\end{enumerate}
 \end{exercise}
 \begin{solution}
-	对 \(a+b\le q\)，
+	1. 对 \(a+b\le q\)，
 	\[
 	\|\partial_x^a\partial_t^bv_N\|_{L^2(C)}^2
 	=2\pi N^{2(a+b)}\int_0^1e^{-2Nt}\,\mathrm dt
 	=\pi N^{2(a+b)-1}(1-e^{-2N}).
 	\]
 	取总阶数 \(q\) 的项给出下界，对全部有限项求和给出上界。下边界外法向为 \(-\partial_t\)，故两个数据分别为
-	\(e^{iNx}\) 和 \(Ne^{iNx}\)。若周期 Sobolev 范数写成
-	\(\sum_j(1+j^2)^s|\widehat g_j|^2\)，它们在
-	\(H^{q-1/2}\) 与 \(H^{q-3/2}\) 中的范数均与 \(N^{q-1/2}\) 同阶；第二个比较在 \(q\ge2\) 时对应正文的联合迹定理。
-
-	为直接证明任何提升的下界，令
+	\(e^{\mathrm iNx}\) 和 \(Ne^{\mathrm iNx}\)。先说明对 \(s\ge0\) 的半整数阶有
 	\[
-	W(t)=\frac1{2\pi}\int_0^{2\pi}w(x,t)e^{-iNx}\,\mathrm dx.
+		\|e^{\mathrm iNx}\|_{H^s(S^1)}\asymp N^s.
 	\]
-	则 \(W\in H^1(0,1)\)、\(W(0)=1\)。选择固定光滑截断 \(\chi\)，使 \(\chi(0)=1\)、\(\chi=0\) 于 \(t\ge3/4\)。对 \(\chi W\) 使用一维分部积分，并以 \(N\) 配平两个因子，得
+	用弧长坐标和有限个光滑截断 \(\chi_j\) 定义圆周上的范数。对每个非零截断，Fourier 变换的平移公式给出
+	\[
+		\|\chi_j e^{\mathrm iNx}\|_{H^s(\mathbb R)}^2
+		=\int_{\mathbb R}\langle\xi+N\rangle^{2s}|\widehat{\chi_j}(\xi)|^2\,\mathrm d\xi.
+	\]
+	用 \(\langle\xi+N\rangle\le C N\langle\xi\rangle\) 得到上界。在 \(\widehat{\chi_j}\) 平方积分为正的固定有界区间上，\(\langle\xi+N\rangle\ge cN\)，所以也有同阶下界。因此当 \(q\ge2\) 时，两个数据在相应空间中的范数都与 \(N^{q-1/2}\) 同阶。
+
+	当 \(q=1\) 时，函数值的 \(H^{1/2}\) 范数与 \(N^{1/2}\) 同阶。由于 \(v_N\) 调和，按弱共法向估计，外法向导数的 \(H^{-1/2}\) 范数至多为 \(C\|v_N\|_{H^1}\)。这里将底面上的测试函数在另一边界分支取零，再用\cref{g3:prop:weak-conormal-trace}。反过来，将 \(Ne^{\mathrm iNx}\) 与 \(e^{\mathrm iNx}\) 按边界 \(L^2\) 内积配对得到 \(2\pi N\)，除以测试函数的 \(H^{1/2}\) 范数，得到下界 \(cN^{1/2}\)。一般 \(H^1\) 函数并没有这样的一阶迹。
+
+	2. 为直接证明任何提升的下界，令
+	\[
+	W(t)=\frac1{2\pi}\int_0^{2\pi}w(x,t)e^{-\mathrm iNx}\,\mathrm dx.
+	\]
+	则 \(W\in H^1(0,1)\)、\(W(0)=1\)。这是因为取第 \(N\) 个 Fourier 系数与 \(\partial_t\) 交换，端点取值与取迹也交换。先对光滑函数核对，再用 \(H^1\) 逼近和迹连续性即可。选择固定光滑截断 \(\chi\)，使 \(\chi(0)=1\) 并在 \(t\ge3/4\) 处取零。对 \(\chi W\) 使用一维分部积分，并以 \(N\) 配平两个因子，得
 	\[
 	|W(0)|^2
 	\le C\left(N\int_0^1|W|^2\,\mathrm dt
-																+N^{-1}\int_0^1|W'|^2\,\mathrm dt\right).
+		+N^{-1}\int_0^1|W'|^2\,\mathrm dt\right).
 	\]
 	乘以 \(N^{2q-1}\)，右侧由
-	\(C(N^{2q}\|W\|_2^2+N^{2q-2}\|W'\|_2^2)\) 控制。周期 Fourier 正交性说明这两项不超过常数倍
+	\(C(N^{2q}\|W\|_2^2+N^{2q-2}\|W'\|_2^2)\) 控制。由于 \((\mathrm iN)^qW\) 与 \((\mathrm iN)^{q-1}W'\) 分别是 \(\partial_x^qw\) 与 \(\partial_x^{q-1}\partial_tw\) 的第 \(N\) 个 Fourier 系数，对 \(x\) 用 Cauchy--Schwarz 不等式，再对 \(t\) 积分，可知这两项之和不超过常数倍
 	\[
 	\|\partial_x^qw\|_2^2+
 	\|\partial_x^{q-1}\partial_tw\|_2^2.
@@ -237,52 +269,52 @@
 	u(r,\theta)=\sum_{j=2}^\infty j^{-7/4}r^j\cos(j\theta).
 	\]
 	证明该级数定义一个 \(H^1(D)\) 函数，在内部调和，边界迹属于
-	\(H^1(\partial D)\)，并且是某个 \(L^2(\partial D)\) Neumann 数据的弱解；但 \(u\notin H^2(D)\)。写出该 Neumann 数据并验证兼容条件。
+	\(H^1(\partial D)\)，并且是某个 \(L^2(\partial D)\) Neumann 数据的弱解。再证明 \(u\notin H^2(D)\)。写出该 Neumann 数据并验证兼容条件。
 \end{exercise}
 \begin{solution}
-	记 \(p_j=r^j\cos(j\theta)\)。不同 \(j\) 的函数、梯度在 \(L^2(D)\) 中分别正交；梯度正交也可由分部积分及
-	\(\partial_\nu p_j=j\cos(j\theta)\) 得到。由正文算例，
+	记 \(p_j=r^j\cos(j\theta)\)。不同 \(j\) 的函数、梯度在 \(L^2(D)\) 中分别正交。前者由角变量积分得到，后者可由分部积分及
+	\(\partial_\nu p_j=j\cos(j\theta)\) 得到。由\cref{g3:exm:harmonic-boundary-growth}，
 	\[
 	\|p_j\|_2^2=\frac{\pi}{2j+2},\qquad
-	\|\nabla p_j\|_2^2=\pi j.
+	\|\mathrm D p_j\|_2^2=\pi j.
 	\]
 	因此部分和在 \(H^1(D)\) 中为 Cauchy 列，因为
 	\(\sum_{j\ge2}j^{-7/2}(j+(2j+2)^{-1})<\infty\)。
-	每个部分和调和，对内部紧支测试函数取 \(H^1\) 极限，得到 \(\Delta u=0\) 的分布等式。内部正则性给出内部光滑性。
+	每个部分和调和，对内部紧支测试函数取 \(H^1\) 极限，得到 \(\Delta u=0\) 的分布等式。由\cref{g3:cor:elliptic-smoothness}知 \(u\) 在内部光滑。
 
 	边界级数
 	\[
 	g_D(\theta)=\sum_{j=2}^\infty j^{-7/4}\cos(j\theta)
 	\]
 	在 \(H^1(\mathbb R/2\pi\mathbb Z)\) 中收敛，因为
-	\(\sum j^2j^{-7/2}=\sum j^{-3/2}<\infty\)。部分和的内部迹收敛到 \(\gamma u\)，故 \(\gamma u=g_D\)。相应外法向数据为
+	\(\sum j^2j^{-7/2}=\sum j^{-3/2}<\infty\)。由迹的连续性，部分和的边界迹在 \(L^2\) 中收敛到 \(\gamma u\)，故 \(\gamma u=g_D\)。相应外法向数据为
 	\[
 	g_N(\theta)=\sum_{j=2}^\infty j^{-3/4}\cos(j\theta)\in L^2(\partial D),
 	\]
-	其平方系数和为 \(\sum j^{-3/2}<\infty\)。对每个部分和 \(u_J\)，分部积分给出
+	其平方系数和为 \(\sum j^{-3/2}<\infty\)。对每个部分和 \(u_J\)，记外法向数据的相应部分和为 \(g_{N,J}\)，由分部积分给出
 	\[
-	\int_D\nabla u_J\cdot\overline{\nabla w}
-	=\int_{\partial D}g_{N,J}\,\overline{\gamma w}
+	\int_D\mathrm Du_J\cdot\overline{\mathrm Dw}\,\mathrm dx\,\mathrm dy
+	=\int_{\partial D}g_{N,J}\,\overline{\gamma w}\,\mathrm dS
 	\quad(w\in H^1(D)).
 	\]
-	左侧按 \(H^1\) 收敛，右侧按 \(L^2\) 与迹连续性收敛，因此 \(u\) 是该 Neumann 数据的弱解。各余弦项的积分为零，\(L^2\) 收敛保留积分，故
-	\(\int_D0+\int_{\partial D}g_N=0\)，恰为兼容条件。
+	左侧按 \(H^1\) 收敛，右侧按 \(L^2\) 与迹连续性收敛，因此 \(u\) 是该 Neumann 数据的弱解。各余弦项的积分为零，\(L^2\) 收敛保持积分，故
+	\(\int_{\partial D}g_N\,\mathrm dS=0\)，恰为内部源项为零时的兼容条件。
 
-	最后证明 \(u\notin H^2(D)\)。若 \(u\in H^2\)，则其二阶导数在较小圆盘上由逐项求导得到。对 \(0<\rho<1\)，不同 \(j\) 的二阶导数矩阵在 \(L^2(D_\rho)\) 中正交，于是
+	最后证明 \(u\notin H^2(D)\)。对固定 \(0<\rho<1\)，由因子 \(\rho^{j-2}\) 的几何衰减，级数在 \(D_\rho\) 中可逐项求两次导数。由\cref{g3:exm:harmonic-boundary-growth}，不同 \(j\) 的二阶导数对应不同的角频率 \(j-2\)，故其矩阵在 \(L^2(D_\rho)\) 中正交。把各项的平方和 \(2j^2(j-1)^2r^{2j-4}\) 积分，得
 	\[
 	\sum_{a,b=1}^2\|\partial_a\partial_bu\|_{L^2(D_\rho)}^2
 	=2\pi\sum_{j=2}^\infty j^{-7/2}j^2(j-1)\rho^{2j-2}.
 	\]
-	当 \(\rho\uparrow1\)，右侧单调趋于无穷，因为各项与 \(j^{-1/2}\) 同阶，矛盾。这里局部逐项求导由几何因子 \(\rho^j\) 保证；不同频率 \(j-2\) 的实部、虚部给出所用正交性。这个例子说明，光滑域上的光滑内部方程配以 \(L^2\) Neumann 数据，仍不足以自动推出 \(H^2\)。
+	令 \(\rho\uparrow1\)。右侧各项单调增大，其极限与 \(j^{-1/2}\) 同阶，故由单调收敛定理，右侧趋于无穷。这说明 \(u\notin H^2(D)\)。因此即使区域光滑、内部右端为零，\(L^2\) Neumann 数据仍不足以保证 \(H^2\) 正则性。
 \end{solution}
 
 \begin{exercise}\label{g3:ex:coefficient-regularity-boundary}
-	在区间 \((0,1)\) 上令
+	在区间 \((0,1)\) 上取一维系数矩阵 \(A=(a)\)，令
 	\[
 	a(t)=1+t^{5/4},\qquad
 	u(t)=\int_0^t\frac{\mathrm ds}{a(s)}.
 	\]
-	证明 \(a\) 一致正且属于 \(C^1([0,1])\)，\(u\) 满足
+	证明 \(a\) 具有正下界且属于 \(C^1([0,1])\)，\(u\) 满足
 	\(-\bigl(au'\bigr)'=0\)，边界值与共法向值均为有限的端点数据，但
 	\(u\in H^2(0,1)\setminus H^3(0,1)\)。说明这与本节的高阶正则性定理是否冲突。
 \end{exercise}
@@ -293,10 +325,10 @@
 	u'=\frac1a,\qquad au'=1,\qquad
 	u''=-\frac{a'}{a^2}.
 	\]
-	前两阶导数都连续有界，故 \(u\in H^2(0,1)\)。Dirichlet 数据为
-	\(u(0)=0\)、\(u(1)=\int_0^1a(s)^{-1}\,\mathrm ds\)；
+	前两阶导数都连续且有界，故 \(u\in H^2(0,1)\)。Dirichlet 数据为
+	\(u(0)=0\)、\(u(1)=\int_0^1a(s)^{-1}\,\mathrm ds\)。
 	外法向在左端为 \(-1\)、右端为 \(+1\)，所以共法向数据为
-	\(B_\nu u(0)=-1\)、\(B_\nu u(1)=1\)。它们的和为零，与内部源项为零相容。
+	\(B_Au(0)=-1\)、\(B_Au(1)=1\)。它们的和为零，与内部源项为零相容。
 
 	在 \(t>0\) 上，
 	\[
@@ -306,8 +338,8 @@
 	\]
 	第二项在零点附近有界，第一项的绝对值与 \(t^{-3/4}\) 同阶，其平方不可积。如果 \(u\in H^3(0,1)\)，三阶弱导数在每个内部紧区间上必须等于这个经典导数，从而必须在整个区间平方可积，矛盾。
 
-	高阶定理要求足够高阶的系数正则性；本例的
-	\(a''(t)=\tfrac5{16}t^{-3/4}\) 在边界发散，主系数不光滑。因此不存在冲突。二阶结论只用 \(W^{1,\infty}\) 主系数，本例恰好满足并取得这一结论。
+	\Cref{g3:thm:boundary-higher-regularity}要求主系数在闭包上光滑。本例中
+	\(a''(t)=\tfrac5{16}t^{-3/4}\) 在左端点附近无界，不满足这一条件。主系数仍属于 \(W^{1,\infty}\)，与二阶估计的假设相符。
 \end{solution}
 
 \begin{exercise}\label{g3:ex:complex-oblique-boundary-family}
@@ -316,14 +348,14 @@
 		P=-\partial_x^2-\partial_y^2,\qquad
 		B_a=\partial_\nu+\mathrm i a\partial_\theta.
 	\]
-	检验哪些 \(a\) 满足椭圆补条件，并确定光滑齐次问题 \(Pu=0,B_au=0\) 的核。解释为什么满足补条件仍不能推出核为零。
+	这里 \(\nu\) 为外单位法向，\(\theta\) 为正向极角。检验哪些 \(a\) 满足椭圆补条件，并确定光滑齐次问题 \(Pu=0,B_au=0\) 的核。解释为什么满足补条件仍不能推出核为零。
 \end{exercise}
 \begin{solution}
 	沿边界取正向弧长坐标 \(y\)，令 \(t\) 指向内部。对衰减模态 \(\mathrm e^{\mathrm i y\xi-|\xi|t}c\)，边界主部给出
 	\[
 		(|\xi|-a\xi)c.
 	\]
-	当 \(\xi>0\) 时系数为 \((1-a)\xi\)，当 \(\xi<0\) 时为 \(-(1+a)\xi\)。因此补条件成立当且仅当 \(a\ne1,-1\)。特别地，\(|a|>1\) 仍满足此处没有谱参数的补条件。
+	当 \(\xi>0\) 时系数为 \((1-a)\xi\)，当 \(\xi<0\) 时为 \(-(1+a)\xi\)。因此补条件成立当且仅当 \(a\notin\{-1,1\}\)。特别地，\(|a|>1\) 仍满足此处没有谱参数的补条件。
 
 	为确定核，把光滑调和函数沿圆周展开。第 \(k\ne0\) 个 Fourier 系数满足径向方程
 	\[
@@ -335,18 +367,18 @@
 		\bigl(c_k\mathrm e^{\mathrm i k\theta}
 		+d_k\mathrm e^{-\mathrm i k\theta}\bigr).
 	\]
-	光滑边界迹保证系数迅速衰减，故可在边界逐项求导。条件变成
+	对光滑边界迹的 Fourier 系数反复分部积分，得 \(c_k,d_k=O(k^{-N})\) 对任意正整数 \(N\) 成立。因而上式在 \(r=1\) 附近可逐项求导。条件变成
 	\[
 		k(1-a)c_k=0,\qquad k(1+a)d_k=0\quad(k\ge1).
 	\]
-	若 \(a\ne\pm1\)，核恰为常数；若 \(a=1\)，核为所有在闭圆盘上光滑的全纯函数；若 \(a=-1\)，核为相应的反全纯函数。后两者均无限维。补条件只检验非零切向频率，常数属于它没有排除的全局零频率。
+	若 \(a\ne\pm1\)，核恰为常数；若 \(a=1\)，核为所有在开圆盘内全纯且光滑到边界的函数；若 \(a=-1\)，核为相应的反全纯函数。后两者均无限维。补条件只检验非零切向频率，常数属于它没有排除的全局零频率。
 \end{solution}
 
 \begin{exercise}\label{g3:ex:ball-absolute-relative-harmonics}
-	设 \(B_R\subset\mathbb R^n\) 为半径 \(R>0\) 的 Euclid 球，\(n\ge2\)。用本节的边界能量恒等式，直接求出所有次数的绝对与相对调和形式空间。这里取复值形式，不调用上同调计算。
+	设 \(B_R\subset\mathbb R^n\) 为半径 \(R>0\) 的 Euclid 闭球，\(n\ge2\)。用本节的边界能量恒等式，直接求出所有次数的绝对与相对调和形式空间。这里取复值形式，不调用上同调计算。
 \end{exercise}
 \begin{solution}
-	球面外法向满足 \(S(X)=\nabla_X\nu=R^{-1}X\)，故在切向 \(p\) 次形式上
+	球面外法向满足 \(S(X)=\nabla_X\nu=R^{-1}X\)，故对 \(0\le p\le n-1\)、\(1\le q\le n\)，有
 	\[
 		S^{[p]}=\frac pR I,\qquad
 		(\operatorname{tr}S)I-S^{[q-1]}=\frac{n-q}{R}I.
@@ -367,7 +399,7 @@
 		0=\|\nabla\omega\|_2^2
 		+\frac{n-q}{R}\|\mathrm n\omega\|_{L^2(\partial B_R)}^2,
 	\]
-	再结合 \(\mathrm t\omega=0\)，同样得到零解。\(q=0\) 是零 Dirichlet 的常数函数，故也为零。\(q=n\) 时边界系数为零，只得到平行性；所有平行顶次形式是 \(c\,\mathrm dx^1\wedge\cdots\wedge\mathrm dx^n\)，并且确实满足相对条件及 \(\mathrm d\omega=\delta\omega=0\)。所以
+	再结合 \(\mathrm t\omega=0\)，同样得到零解。当 \(q=0\) 时，调和核中的函数是常函数，且边界值为零，故恒为零。\(q=n\) 时边界系数为零，只得到平行性；所有平行顶次形式是 \(c\,\mathrm dx^1\wedge\cdots\wedge\mathrm dx^n\)，并且确实满足相对条件及 \(\mathrm d\omega=\delta\omega=0\)。所以
 	\[
 		\mathcal H_{\mathrm R}^q(B_R)=0\quad(0\le q<n),\qquad
 		\mathcal H_{\mathrm R}^n(B_R)
@@ -376,7 +408,7 @@
 \end{solution}
 
 \begin{exercise}\label{g3:ex:cylinder-hodge-boundary-spectrum}
-	设 \(M=[0,L]\times(\mathbb R/2\pi\mathbb Z)\)，带乘积度量 \(\mathrm dt^2+\mathrm d\theta^2\)，\(L>0\)。对一形式 \(\omega=a\,\mathrm dt+b\,\mathrm d\theta\)，把绝对与相对条件写成 \(a,b\) 的端点条件，求两种实现的特征值及一组特征形式，并确定调和核。由此说明式\eqref{g3:eq:hodge-gaffney-estimate}中的 \(L^2\) 项一般不能直接删去。
+	设 \(M=[0,L]\times(\mathbb R/2\pi\mathbb Z)\)，带乘积度量 \(\mathrm dt^2+\mathrm d\theta^2\)，\(L>0\)。对复值一形式 \(\omega=a\,\mathrm dt+b\,\mathrm d\theta\)，把绝对与相对条件写成 \(a,b\) 的端点条件，求两种实现的特征值及一组特征形式，并确定调和核。由此说明式\eqref{g3:eq:hodge-gaffney-estimate}中的 \(L^2\) 项一般不能直接删去。
 \end{exercise}
 \begin{solution}
 	在此平坦乘积中，
@@ -402,7 +434,7 @@
 		\sin\frac{m\pi t}{L}\,\mathrm e^{\mathrm i k\theta}\,\mathrm d\theta
 		\quad(m\ge1),\qquad k\in\mathbb Z.
 	\]
-	每个所列形式对应特征值 \((m\pi/L)^2+k^2\)，重数按出现的独立形式计。\(t\) 方向的正弦、余弦系分别由区间上的奇、偶延拓及 Fourier 完备性得到，\(\theta\) 方向使用周期 Fourier 基；它们的乘积因此给出完整的正交基。除以各自的 \(L^2\) 范数便成为正交归一基。
+	每个所列形式对应特征值 \((m\pi/L)^2+k^2\)，重数按出现的独立形式计。\(t\) 方向的正弦、余弦系分别由区间上的奇、偶延拓及 Fourier 完备性得到，\(\theta\) 方向使用周期 Fourier 基；若某个分量与所有相应的乘积正交，则对每个 \(k\)，它在圆周方向的第 \(k\) 个 Fourier 系数与区间上整组正弦或余弦函数正交，故几乎处处为零。再用圆周方向的完备性就得到该分量为零。这证明了乘积系的完备性。除以各自的 \(L^2\) 范数便成为正交归一基。
 
 	零特征值要求 \(m=k=0\)，故
 	\[
@@ -413,15 +445,15 @@
 \end{solution}
 
 \begin{exercise}\label{g3:ex:robin-negative-eigenvalue}
-	给定 \(\kappa>0\)，在 \([0,L]\) 上考虑 \(Pu=-u''\)，端点条件为
+	给定 \(L>0\)、\(\kappa>0\)，在 \([0,L]\) 上考虑 \(Pu=-u''\)，端点条件为
 	\[
 		-u'(0)+\kappa u(0)=0,\qquad
 		u'(L)-\kappa u(L)=0.
 	\]
-	证明该实现自伴、下有界并具有负特征值。写出对应的能量型，说明这与绝对、相对 Hodge 实现的非负性有何关系。
+	在 \(L^2(0,L)\) 中，以满足上述条件的 \(H^2(0,L)\) 函数组成定义域。证明该实现自伴、下有界并具有负特征值。写出对应的能量型，说明这与绝对、相对 Hodge 实现的非负性有何关系。
 \end{exercise}
 \begin{solution}
-	两个端点都取自由的 Robin 分量，系数分别为 \(S(0)=\kappa\)、\(S(L)=-\kappa\)。它们是实数，故满足\cref{g3:thm:mixed-bundle-fredholm}的自伴假设；区间是光滑一维带边界流形。因此该实现自伴且下有界，并具有紧预解式。其能量型是
+	两个端点都取自由的 Robin 分量，系数分别为 \(S(0)=\kappa\)、\(S(L)=-\kappa\)。它们是实数，故满足\cref{g3:thm:mixed-bundle-fredholm}的自伴假设；区间是光滑一维带边界流形。因此该实现是下有界的自伴算子，并具有紧预解式。其能量型定义在 \(H^1(0,L)\) 上，具体为
 	\[
 		a(u,v)=\int_0^L u'\overline{v'}\,\mathrm dt
 		+\kappa u(0)\overline{v(0)}
@@ -437,15 +469,15 @@
 		+\kappa-\kappa\mathrm e^{2\kappa L}
 		=-\kappa^2\|u\|_{L^2}^2.
 	\]
-	自伴性保证特征值为实数，并不保证其为非负。Hodge 的绝对与相对实现多了一项具体恒等式：它们的能量型恰为 \(\|\mathrm d\omega\|_2^2+\|\delta\omega\|_2^2\)。非负性来自这个平方和结构，而非一般 Robin 边界条件的名称。
+	自伴性保证特征值为实数，并不保证它们非负。Hodge 的绝对与相对实现多了一项具体恒等式：它们的能量型恰为 \(\|\mathrm d\omega\|_2^2+\|\delta\omega\|_2^2\)。正是这个平方和保证了非负性。
 \end{solution}
 
 \begin{exercise}\label{g3:ex:moving-kernel-normalization}
-	在标准 Euclidean 空间 \(\mathbb R^2\) 中令
+	对 \(t\in\mathbb R\)，在标准 Euclid 空间 \(\mathbb R^2\) 中令
 	\[
 		T_t=\begin{pmatrix}1&t\\0&0\end{pmatrix},\qquad f=\binom10.
 	\]
-	求核正交投影 \(\Pi_t\)、余核正交投影 \(\Pi_t^{\mathrm c}\) 与 Green 算子 \(G_t\)。求 \(T_tu_t=f\)、\(u_t\perp\ker T_t\) 的规范解，并验证在 \(t=0\) 处，式\eqref{g3:eq:normalized-solution-derivative}中的移动投影项不能删去。
+	求到核上的正交投影 \(\Pi_t\)、到值域正交补上的正交投影 \(\Pi_t^{\mathrm c}\) 与 Green 算子 \(G_t\)。求 \(T_tu_t=f\)、\(u_t\perp\ker T_t\) 的规范解，并验证在 \(t=0\) 处，式\eqref{g3:eq:normalized-solution-derivative}中的移动投影项不能删去。
 \end{exercise}
 \begin{solution}
 	核由 \((-t,1)\) 张成，值域由 \((1,0)\) 张成，所以
@@ -458,7 +490,7 @@
 		G_t=\frac1{1+t^2}\begin{pmatrix}1&0\\t&0\end{pmatrix},
 		\qquad u_t=\frac{(1,t)}{1+t^2}.
 	\]
-	直接相乘得 \(T_tG_t=I-\Pi_t^{\mathrm c}\)、\(G_tT_t=I-\Pi_t\)，并且两个规范条件也成立。在零点有 \(u_0=(1,0)\)、\(\dot u_0=(0,1)\)，但
+	直接相乘得 \(T_tG_t=I-\Pi_t^{\mathrm c}\)、\(G_tT_t=I-\Pi_t\)，且 \(G_t\Pi_t^{\mathrm c}=\Pi_tG_t=0\)。因为 \(f\) 固定，\(\dot f=0\)。在 \(t=0\) 处有 \(u_0=(1,0)\)、\(\dot u_0=(0,1)\)，而
 	\[
 		\dot T_0u_0=0,\qquad
 		\dot\Pi_0=\begin{pmatrix}0&-1\\-1&0\end{pmatrix},\qquad
@@ -475,7 +507,7 @@
 	证明此解存在唯一且光滑依赖 \(t\)。求 \(u_0\) 与 \(w=\partial_tu_t|_{t=0}\)，并证明在 \(H^2(0,1)\) 中有 \(u_t=u_0+tw+O(t^2)\)。
 \end{exercise}
 \begin{solution}
-	主部系数 \(1+tx\ge1/2\)，且参数依赖光滑。\Cref{g3:thm:dirichlet-parameter-solution}给出存在、唯一和 \(H^2\) 中的光滑依赖。直接积分得 \(u_0=x(1-x)/2\)。写 \(P_t=P_0+tB\)，其中 \(P_0u=-u''\)、\(Bu=-(xu')'\)。导数方程为
+	主部系数 \(1+tx\ge1/2\)，且它作为 \(C^1([0,1])\) 值映射随参数光滑变化。\Cref{g3:thm:dirichlet-parameter-solution}给出解的存在性、唯一性以及在 \(H^2\) 中的光滑依赖性。直接积分得 \(u_0=x(1-x)/2\)。写 \(P_t=P_0+tB\)，其中 \(P_0u=-u''\)、\(Bu=-(xu')'\)。由式\eqref{g3:eq:dirichlet-parameter-derivative}，导数方程为
 	\[
 		-w''=-Bu_0=(xu_0')'=\tfrac12-2x,\qquad w(0)=w(1)=0.
 	\]
@@ -487,19 +519,19 @@
 	\[
 		P_tr_t=-t^2Bw,\qquad r_t\in H^2\cap H^1_0.
 	\]
-	在例如 \(|t|\le1/4\) 上，\(P_t^{-1}:L^2\to H^2\cap H^1_0\) 的范数有统一上界。因此
+	取紧参数区间 \(|t|\le1/4\)。由\cref{g3:thm:dirichlet-parameter-solution}的零边界估计，\(P_t^{-1}:L^2\to H^2\cap H^1_0\) 的算子范数在此区间上一致有界。因此
 	\(\|r_t\|_{H^2}\le Ct^2\|Bw\|_2\)，得到所需二阶余项。这也直接核对了导数方程中的符号。
 \end{solution}
 
 \begin{exercise}\label{g3:ex:moving-interval-dirichlet}
-	设 \(L(t)>0\)、\(p(t)\)、\(q(t)\) 为实值 \(C^1\) 函数。求区间 \((0,L(t))\) 上的解
+	设 \(L(t)>0\)、\(p(t)\)、\(q(t)\) 为同一开区间上的实值 \(C^1\) 函数。求区间 \((0,L(t))\) 上的解
 	\[
 		-u_t''=1,\qquad u_t(0)=p(t),\quad u_t(L(t))=q(t).
 	\]
-	用 \(x=L(t)y\) 将方程拉回 \((0,1)\)，分别写出普通拉回 \(v_t(y)=u_t(L(t)y)\) 和酉识别 \(\widehat u_t(y)=L(t)^{1/2}v_t(y)\)。求 \(\dot v_t\) 的方程与端点值，并说明为什么不能将固定 \(y\) 的参数导数当作固定 \(x\) 的参数导数。
+	用 \(x=L(t)y\) 将方程拉回 \((0,1)\)，分别写出普通拉回 \(v_t(y)=u_t(L(t)y)\) 以及保持 \(L^2\) 内积的酉变换所得的函数 \(\widehat u_t(y)=L(t)^{1/2}v_t(y)\)。求 \(\dot v_t\) 的方程与端点值，并说明为什么不能将固定 \(y\) 的参数导数当作固定 \(x\) 的参数导数。
 \end{exercise}
 \begin{solution}
-	二次积分给出
+	两次积分并代入端点条件给出
 	\[
 		u_t(x)=p(t)+\frac{q(t)-p(t)}{L(t)}x
 		+\frac{x(L(t)-x)}2,
@@ -508,21 +540,21 @@
 	\[
 		v_t(y)=p(t)+(q(t)-p(t))y+\frac{L(t)^2}2y(1-y).
 	\]
-	变换后的方程为 \(-L(t)^{-2}v_t''=1\)，端点值为 \(p(t),q(t)\)。密度由 \(\mathrm dx=L(t)\mathrm dy\) 变化，因此酉识别为
+	变换后的方程为 \(-L(t)^{-2}v_t''=1\)，端点值为 \(p(t),q(t)\)。因 \(\mathrm dx=L(t)\,\mathrm dy\)，有 \(\int_0^{L(t)}|u_t|^2\,\mathrm dx=L(t)\int_0^1|v_t|^2\,\mathrm dy\)。故式\eqref{g3:eq:geometric-unitary-identification}给出的函数为
 	\(\widehat u_t=L(t)^{1/2}v_t\)，其方程为
-	\(-L(t)^{-2}\widehat u_t''=L(t)^{1/2}\)，端点值为 \(L(t)^{1/2}p(t)\)、\(L(t)^{1/2}q(t)\)。零 Dirichlet 域始终是固定的 \(H^2(0,1)\cap H^1_0(0,1)\)。
+	\(-L(t)^{-2}\widehat u_t''=L(t)^{1/2}\)，端点值为 \(L(t)^{1/2}p(t)\)、\(L(t)^{1/2}q(t)\)。减去满足端点条件的仿射函数后，零 Dirichlet 条件给出的定义域始终是 \(H^2(0,1)\cap H^1_0(0,1)\)。
 
 	在固定 \(y\) 处微分得到
 	\[
 		\dot v_t=\dot p+ (\dot q-\dot p)y+L\dot L\,y(1-y),
 		\qquad -\dot v_t''=2L\dot L,
 	\]
-	并且 \(\dot v_t(0)=\dot p\)、\(\dot v_t(1)=\dot q\)。在可同时比较的内部点，链式法则给出
+	并且 \(\dot v_t(0)=\dot p\)、\(\dot v_t(1)=\dot q\)。固定 \(t\) 和 \(0<y<1\) 后，\(x=L(t)y\) 在邻近参数的区间内仍是内点。由链式法则，
 	\[
 		\dot v_t(y)=(\partial_tu_t)(L(t)y)
 		+u_t'(L(t)y)\dot L(t)y.
 	\]
-	第二项记录坐标点随区间伸缩而移动；忽略它会把变化区域的方程导数计算错。酉识别还需再加密度导数：
+	第二项来自点 \(L(t)y\) 的移动。例如固定 \(x\) 求导得 \(-(\partial_tu_t)''=0\)，固定 \(y\) 求导则有 \(-\dot v_t''=2L\dot L\)。对于酉变换后的函数，还须计入密度因子的导数，故
 	\(\partial_t\widehat u_t=L^{1/2}\dot v_t+\dot L\,v_t/(2L^{1/2})\)。
 \end{solution}
 
@@ -532,16 +564,16 @@
 		A(t)=\begin{pmatrix}t&\varepsilon\\\varepsilon&1\end{pmatrix},
 		\qquad -1\le t\le1.
 	\]
-	求全部零特征值时刻、相应核和交叉形式，并用两种方法计算谱流。说明耦合项如何改变交叉位置。再计算 \(B(t)=\operatorname{diag}(t^2,1)\) 的谱流，并解释为何不能对它套用非退化交叉公式。
+	求全部零特征值时刻、相应核和交叉形式，并用两种方法计算谱流。说明耦合项如何改变交叉位置。再在相同参数区间上计算 \(B(t)=\operatorname{diag}(t^2,1)\) 的谱流，并解释为何不能对它套用非退化交叉公式。
 \end{exercise}
 \begin{solution}
-	\(\det A(t)=t-\varepsilon^2\)，故唯一交叉在 \(t_0=\varepsilon^2\)。其核由 \((1,-\varepsilon)\) 张成。对单位核向量
+	\(\det A(t)=t-\varepsilon^2\)，故唯一交叉在 \(t_0=\varepsilon^2\)。由 \(0<\varepsilon<1\) 知它在参数区间内部，故端点均可逆。交叉时刻的核由 \((1,-\varepsilon)\) 张成。对单位核向量
 	\(e=(1,-\varepsilon)/\sqrt{1+\varepsilon^2}\)，有
 	\[
 		\Gamma_{t_0}(e,e)=\langle\operatorname{diag}(1,0)e,e\rangle
 		=\frac1{1+\varepsilon^2}>0.
 	\]
-	所以交叉非退化、签名为一，谱流为一。也可直接计算端点惯性：\(A(-1)\) 的行列式为负，故有一个负特征值；\(A(1)\) 的两个特征值为 \(1\pm\varepsilon>0\)，故没有负特征值。于是定义给出 \(1-0=1\)。当 \(\varepsilon=0\) 时交叉位于零，耦合将它移至 \(\varepsilon^2\)，并未改变净穿越数。
+	所以交叉形式非退化，签名为一。由\cref{g3:prop:spectral-crossing-finite}，谱流为一。也可直接计算端点惯性。\(A(-1)\) 的行列式小于零，故有一个负特征值；\(A(1)\) 的两个特征值为 \(1\pm\varepsilon>0\)，故没有负特征值。于是式\eqref{g3:eq:finite-spectral-flow}给出 \(1-0=1\)。当 \(\varepsilon=0\) 时交叉位于零，耦合将它移至 \(\varepsilon^2\)，并未改变净穿越数。
 
-	\(B(-1)=B(1)=I\)，所以 \(\operatorname{sf}(B)=0\)。在零点的核由 \((1,0)\) 张成，但 \(\dot B(0)=0\)，交叉形式退化。特征值 \(t^2\) 仅接触零后返回正侧；它不能用一阶非退化交叉的签名公式来描述，而有限维的端点定义仍然适用。
+	\(B(-1)=B(1)=I\)，所以 \(\operatorname{sf}(B)=0\)。在零点的核由 \((1,0)\) 张成，但 \(\dot B(0)=0\)，交叉形式退化。特征值 \(t^2\) 仅接触零后返回正侧；它不能用非退化交叉的签名公式来描述，而有限维的端点定义仍然适用。
 \end{solution}

@@ -6,7 +6,7 @@
 % 纲要内容开始
 % 
 % * Hessian 的内在定义
-% * Morse 引理的逐变量证明
+% * Morse 引理
 % * Morse 函数的存在与扰动
 % * 相对 Morse 逼近与边界条件
 % 
@@ -15,69 +15,75 @@
 \section{临界点及 Morse 引理}
 \label{g2:sec:1701}
 
-把山地浸入逐渐上涨的水中，水面经过普通高度时，岸线只是移动；经过谷底或山口时，水域可能多出一个分支，或把原有分支连接起来。对流形上的函数，决定这种变化的首先是临界点附近的形状。二阶导数给出最容易计算的信息，Morse 引理则说明：在非退化临界点附近，换一套光滑坐标就能把函数精确化成二次型。
+设想山谷里的水位逐渐上涨。水面经过谷底时，可能出现一片新的水域，经过山口时，两片水域可能连在一起。要判断流形上函数的次水平集在临界高度附近怎样变化，先要弄清函数在临界点附近的形状。Morse 引理表明，在非退化临界点附近，换一套光滑坐标就能把函数与临界值之差精确写成二次型。
 
 \subsection{Hessian 的内在定义}
 \label{g2:subsec:1701:01}
 
-设 \(f:M\to\mathbb R\) 光滑。临界点 \(p\) 满足 \(\mathrm df_p=0\)，所以 \(f\) 沿任何方向的一阶变化都为零。要比较不同方向的二阶变化，不能只把某张坐标图里的二阶偏导数矩阵当成天然对象：换坐标时通常会出现额外的一阶导数项。临界点条件恰好使这些项消失。
+设 \(f:M\to\mathbb R\) 光滑。临界点 \(p\) 满足 \(\mathrm df_p=0\)，所以 \(f\) 沿任何方向的一阶变化都为零。怎样比较不同方向的二阶变化？换坐标时，二阶偏导数的变换公式通常含有 \(f\) 的一阶导数。临界点条件恰好使这些项消失。
 
-\begin{proposition}\label{g2:prop:critical-hessian-intrinsic}
-	设 \(M\) 为无边界光滑流形，\(f\in C^\infty(M)\)，\(p\) 为 \(f\) 的临界点。对 \(v,w\in\mathrm T_pM\)，任取局部光滑向量场 \(V,W\)，使 \(V_p=v\)、\(W_p=w\)，则
+\begin{theoremdefinition}\label{g2:prop:critical-hessian-intrinsic}
+	设 \(M\) 为光滑 \(n\) 维流形，\(f\in C^\infty(M)\)，\(p\) 为 \(f\) 的内部临界点。对 \(v,w\in\mathrm T_pM\)，任取局部光滑向量场 \(V,W\)，使 \(V_p=v\)、\(W_p=w\)，则
 	\[
 		\operatorname{Hess}_pf(v,w)\coloneqq V(Wf)(p)
 	\]
-	与延拓的选择无关，并给出 \(\mathrm T_pM\) 上的对称双线性型。在坐标 \(x^1,\ldots,x^n\) 中，它的矩阵为 \((\partial_i\partial_jf(p))\)。
-\end{proposition}
+	与延拓的选择无关，并给出 \(\mathrm T_pM\) 上的对称双线性型，称为 \(f\) 在 \(p\) 处的\term[Hessianxing]{Hessian 型}[Hessian]。在坐标 \(x^1,\ldots,x^n\) 中，它的矩阵为 \((\partial_i\partial_jf(p))\)。
+\end{theoremdefinition}
 \begin{proof}
 	写 \(V=\sum_iV^i\partial_i\)、\(W=\sum_jW^j\partial_j\)。乘积法则给出
 	\[
 		V(Wf)(p)=\sum_{i,j}V^i(p)\partial_iW^j(p)\partial_jf(p)
 		+\sum_{i,j}V^i(p)W^j(p)\partial_i\partial_jf(p).
 	\]
-	第一项因 \(\mathrm df_p=0\) 为零，第二项只取决于 \(v,w\)，并且对它们双线性。混合偏导数相等又给出对称性。定义左端用向量场作用于函数写成，已经不依赖坐标；右端给出所述矩阵。
+	第一项因 \(\mathrm df_p=0\) 为零，第二项只取决于 \(v,w\)，并且对它们双线性。混合偏导数相等又给出对称性。左端 \(V(Wf)(p)\) 是向量场对函数的作用，不依赖坐标；右端给出 Hessian 的坐标矩阵。
 \end{proof}
 
-这个双线性型称为 \(f\) 在临界点的\term[Hessianxing]{Hessian 型}[Hessian]。若坐标变换写作 \(x=x(y)\)，则在临界点
+记 \(H_x,H_y\) 为 \(f\) 在同一点处关于 \(x,y\) 两套坐标的二阶偏导数矩阵。写 \(x=x(y)\)，记 \(J=(\partial x^i/\partial y^j)\)，\(D_y^2x^i\) 为坐标函数 \(x^i\) 关于 \(y\) 的二阶偏导数矩阵。两次应用链式法则得到
 \[
-	H_y=J^{\mathsf T}H_xJ,\qquad J=\left(\frac{\partial x^i}{\partial y^j}(p)\right).
+	H_y=J^{\mathsf T}H_xJ+\sum_i\frac{\partial f}{\partial x^i}D_y^2x^i.
 \]
-这是合同变换。因此矩阵的秩及正、负惯性指数有坐标无关的意义；矩阵的具体特征值则随坐标缩放改变。在非临界点，\(f(x)=x\) 经过局部坐标变换 \(y=x+x^2\)，其在原点的二阶导数从 \(0\) 变成 \(-2\)。这说明临界点条件在上述构造中的作用。
-
-\begin{definition}\label{g2:def:morse-critical-point}
-	设 \(f\) 为光滑 \(n\) 维流形上的实值光滑函数，\(p\) 为内部临界点。若 \(\operatorname{Hess}_pf\) 非退化，就称 \(p\) 为\term[feituohualinjiedian]{非退化临界点}[nondegenerate critical point]。该型的负惯性指数称为 \(p\) 的\term[Morsezhibiao]{Morse 指标}[Morse index]，记作 \(\lambda(p)\)。无边界流形上的光滑函数若所有临界点都非退化，就称为\term[Morsehanshu]{Morse 函数}[Morse function]。
-\end{definition}
-
-指标 \(\lambda(p)\) 等于 Hessian 在其上负定的子空间的最大维数，满足 \(0\le\lambda(p)\le n\)。它计数的是独立的下降方向。\(x^2+y^2\)、\(-x^2+y^2\)、\(-x^2-y^2\) 在原点的指标依次为 \(0,1,2\)。其中鞍点同时有上升和下降方向，不能用“极大或极小”两类描述。
+在临界点 \(p\) 处，第二项为零，故 \(H_y=J^{\mathsf T}H_xJ\)。这是合同变换，因而矩阵的秩及正、负惯性指数与坐标无关，具体特征值却可能随坐标缩放而改变。若光滑曲线 \(\gamma\) 满足 \(\gamma(0)=p\)、\(\gamma'(0)=v\)，则由同一链式法则，\((f\circ\gamma)''(0)=\operatorname{Hess}_pf(v,v)\)，因为含有曲线坐标二阶导数的项乘上了 \(f\) 的一阶导数。
 
 \ProseParagraphBreak
 
-定义允许不同临界点有相同的临界值。例如 \(\cos(2\theta)\) 是圆上的 Morse 函数，却有两个同高的极大点和两个同高的极小点。以后逐个跨越临界值时，会另外使用使临界值互异的扰动。
+在非临界点，附加项可能不为零。例如 \(f(x)=x\) 在原点的导数为 \(1\)。取局部坐标 \(y=x+x^2\)，在新坐标中反解为 \(x=y-y^2+O(y^3)\)，所以 \(f\) 在原点的二阶导数从 \(0\) 变成 \(-2\)。
 
-\subsection{Morse 引理的逐变量证明}
+\begin{definition}\label{g2:def:morse-critical-point}
+	设 \(f\) 为光滑 \(n\) 维流形 \(M\) 上的实值光滑函数，\(p\) 为内部临界点。若 \(\operatorname{Hess}_pf\) 非退化，就称 \(p\) 为\term[feituohualinjiedian]{非退化临界点}[nondegenerate critical point]。该型的负惯性指数称为 \(p\) 的\term[Morsezhibiao]{Morse 指标}[Morse index]，记作 \(\lambda(p)\)。若所有内部临界点都非退化，且 \(\mathrm df_q\ne0\) 对每个边界点 \(q\) 成立，就称 \(f\) 为\term[Morsehanshu]{Morse 函数}[Morse function]。这里的 \(\mathrm df_q\) 作用于整个 \(\mathrm T_qM\)，即使 \(f\) 在边界上为常数，它也可能非零。指定边界高度或要求函数在领圈上为线性式，是相应构造另加的条件。
+\end{definition}
+
+指标 \(\lambda(p)\) 等于 Hessian 限制为负定的切子空间的最大维数，满足 \(0\le\lambda(p)\le n\)。在这样的子空间内，沿每个非零方向的二阶变化都为负。只要求若干线性无关的方向各自具有这一性质还不够。例如对 \(-x^2+y^2\)，在原点沿 \((2,1)\) 和 \((2,-1)\) 的二阶导数都为负，沿它们的差 \((0,2)\) 却为正。这个鞍点的指标为 \(1\)，而 \(x^2+y^2\)、\(-x^2-y^2\) 在原点的指标分别为 \(0,2\)。
+
+\ProseParagraphBreak
+
+定义允许不同临界点有相同的临界值。例如圆上的函数 \(f(\theta)=\cos(2\theta)\) 有两个同高的极大点和两个同高的极小点。在这四点处，\(f''(\theta)=-4\cos(2\theta)\) 都非零，故 \(f\) 是 Morse 函数。以后要把这些临界点的高度逐一分开时，还需另作扰动。
+
+\subsection{Morse 引理}
 \label{g2:subsec:1701:02}
 
-Taylor 展开把函数写成二次项加高阶余项；对次水平集的粘合来说，精确的标准形更方便，因为可以直接沿坐标方向构造变形。下面的证明将高阶项吸收到坐标中。关键操作仍是配平方，但平方前的系数现在是光滑函数，必须同时检查所得变量确实构成坐标。
+在临界点附近，Taylor 展开把函数与临界值之差写成二次项加高阶余项。为了直接沿坐标方向构造次水平集的变形，我们要把高阶项吸收到坐标中，得到精确的标准形。关键操作仍是配平方，但平方前的系数现在是光滑函数，必须同时检查所得变量确实构成坐标。
 
-\begin{theorem}[Morse 引理]\label{g2:thm:morse-lemma}
+\begin{theorem}[Morse]\label{g2:thm:morse-lemma}
 \termidx[Morse-yinli]{Morse 引理}\foreignidx{Morse lemma}
-	设 \(M\) 为无边界光滑 \(n\) 维流形，\(f:M\to\mathbb R\) 光滑，\(p\) 为指标 \(\lambda\) 的非退化临界点。则存在以 \(p\) 为原点的光滑坐标 \((y_1,\ldots,y_n)\)，使
+	设 \(M\) 为光滑 \(n\) 维流形，\(f:M\to\mathbb R\) 光滑，\(p\) 为指标 \(\lambda\) 的内部非退化临界点。则存在以 \(p\) 为原点的光滑坐标 \((y_1,\ldots,y_n)\)，使
 	\begin{equation}\label{g2:eq:morse-normal-form}
 		f=f(p)-y_1^2-\cdots-y_\lambda^2+y_{\lambda+1}^2+\cdots+y_n^2.
 	\end{equation}
 \end{theorem}
 \begin{proof}
-	先在以 \(p\) 为原点的小凸坐标域内计算，并减去常数 \(f(p)\)。沿线段 \(t\mapsto tx\) 两次使用微积分基本定理，利用 \(f(0)=0\)、\(\mathrm df_0=0\)，得到
+	若 \(n=0\)，点 \(p\) 自成开集，空和即为 \(0\)。设 \(n\ge1\)。在以 \(p\) 为原点的小凸坐标域内计算，先减去常数 \(f(p)\)，仍将所得函数记为 \(f\)。沿线段 \(t\mapsto tx\) 两次使用微积分基本定理，利用 \(f(0)=0\)、\(\mathrm df_0=0\)，得到
 	\[
 		f(x)=\sum_{i,j=1}^n x_ix_j a_{ij}(x),\qquad
 		a_{ij}(x)=\int_0^1(1-t)\partial_i\partial_jf(tx)\,\mathrm dt.
 	\]
-	矩阵 \(A(x)=(a_{ij}(x))\) 光滑、对称，且 \(A(0)=H/2\)。先作线性坐标变换，把 \(A(0)\) 化成对角矩阵；非退化性保证每个对角元非零。
+	矩阵 \(A(x)=(a_{ij}(x))\) 光滑、对称，且 \(A(0)\) 等于原点处 Hessian 矩阵的一半。先作线性坐标变换，把 \(A(0)\) 化成对角矩阵。非退化性保证每个对角元非零。
 
-	现在消去第一变量与其余变量的混合项。缩小邻域，使 \(a_{11}\) 不变号，记其符号为 \(\varepsilon_1\)。配平方得到
+	现在消去第一变量与其余变量的混合项。缩小邻域，使 \(a_{11}\) 处处非零且不变号，记其符号为 \(\varepsilon_1\)。配平方得到
 	\[
-		f(x)=a_{11}(x)\left(x_1+\sum_{j>1}\frac{a_{1j}(x)}{a_{11}(x)}x_j\right)^2
-		+\sum_{i,j>1}x_ix_j\left(a_{ij}(x)-\frac{a_{i1}(x)a_{1j}(x)}{a_{11}(x)}\right).
+		\begin{aligned}
+			f(x)={}&a_{11}(x)\left(x_1+\sum_{j>1}\frac{a_{1j}(x)}{a_{11}(x)}x_j\right)^2\\
+			&+\sum_{i,j>1}x_ix_j\left(a_{ij}(x)-\frac{a_{i1}(x)a_{1j}(x)}{a_{11}(x)}\right).
+		\end{aligned}
 	\]
 	令
 	\[
@@ -88,13 +94,13 @@ Taylor 展开把函数写成二次项加高阶余项；对次水平集的粘合�
 	\[
 		\varepsilon_1y_1^2+\sum_{i,j>1}y_iy_j b_{ij}(y),
 	\]
-	其中 \(B(0)\) 仍是非退化对角矩阵。这里 \(b_{ij}\) 可以依赖 \(y_1\)，并不影响下一步：保持 \(y_1\) 不动，对其余变量配平方即可。
+	其中 \(b_{ij}(y)\) 是配平方后余项中的系数与逆变换 \(x=x(y)\) 的复合。由于 \(A(0)\) 为对角矩阵，对 \(i,j>1\) 有 \(b_{ij}(0)=a_{ij}(0)-a_{i1}(0)a_{1j}(0)/a_{11}(0)=a_{ij}(0)\)。若 \(n>1\)，剩余矩阵在零处仍是对角矩阵，且 \(\det B(0)=\det A(0)/a_{11}(0)\ne0\)，其中 \(B=(b_{ij})_{i,j>1}\)。虽然 \(b_{ij}\) 可以依赖 \(y_1\)，下一步只要保持 \(y_1\) 不动，已经分离出的平方项就不受影响。
 
-	更一般地，已分离出前 \(k-1\) 个平方后，余项具有 \(\sum_{i,j\ge k}z_iz_j c_{ij}(z)\) 的形式，且剩余系数矩阵在零处非退化、对角。保持前 \(k-1\) 个坐标和后 \(n-k\) 个坐标不动，只把第 \(k\) 个坐标改成
+	更一般地，已分离出前 \(k-1\) 个平方后，余项具有 \(\sum_{i,j\ge k}z_iz_j c_{ij}(z)\) 的形式，其中系数矩阵光滑、对称，在零处为非退化对角矩阵。缩小邻域使 \(c_{kk}\) 处处非零，保持其余坐标不动，只把第 \(k\) 个坐标改成
 	\[
 		\sqrt{|c_{kk}(z)|}\left(z_k+\sum_{j>k}\frac{c_{kj}(z)}{c_{kk}(z)}z_j\right).
 	\]
-	同一微分检验保证这仍是坐标变换，并分离出一个符号为 \(\operatorname{sgn}c_{kk}(0)\) 的平方。有限次之后得到 \(f=\sum_i\varepsilon_i y_i^2\)。这套坐标中的 Hessian 为 \(2\operatorname{diag}(\varepsilon_1,\ldots,\varepsilon_n)\)，合同不变性说明负号恰有 \(\lambda\) 个。重排坐标并加回 \(f(p)\)，即得公式。
+	同一微分检验保证这仍是坐标变换，并分离出一个符号为 \(\operatorname{sgn}c_{kk}(0)\) 的平方。与第一步相同，剩余系数矩阵在零处只删去首行首列，因而可继续配方。有限次之后得到 \(f=\sum_i\varepsilon_i y_i^2\)。这套坐标中的 Hessian 为 \(2\operatorname{diag}(\varepsilon_1,\ldots,\varepsilon_n)\)，合同不变性说明负号恰有 \(\lambda\) 个。重排坐标并加回 \(f(p)\)，即得公式。
 \end{proof}
 
 在标准形中，微分为 \(2\sum_i\varepsilon_i y_i\,\mathrm dy_i\)，所以原点是邻域内唯一的临界点。非退化临界点因此孤立；紧流形上的 Morse 函数只有有限个临界点，因为临界点集是闭的，而这些隔离邻域给出它的一个开覆盖，紧性提供有限子覆盖。
@@ -107,18 +113,18 @@ Taylor 展开把函数写成二次项加高阶余项；对次水平集的粘合�
 	后，取 \(u=x+y\)、\(v=y\sqrt{1+y}\)，便得到 \(f=u^2+v^2\)。变换在原点的行列式为 \(1\)，所以 \((u,v)\) 确为局部坐标。余项 \(y^3\) 进入了坐标 \(v\)，无须令它等于零或用近似舍去。
 \end{example}
 
-退化临界点可能有不同的局部行为。\(x^4+y^2\) 在原点是严格极小值，但 Hessian 有核；任何局部坐标变换都保持 Hessian 的秩，故它不能变成非退化二次型。非退化性给出了能被有限个正、负平方完全描述的那类临界点。
+退化临界点可能有不同的局部行为。例如 \(x^4+y^2\) 的原点是严格极小点，Hessian 却有非零的核。任何局部坐标变换都保持 Hessian 的秩，故这个函数不能变成非退化二次型。
 
 \subsection{Morse 函数的存在与扰动}
 \label{g2:subsec:1701:03}
 
-局部标准形很有用，还需要知道流形上能否找到这样的函数。把 \(\mathrm df\) 看成余切丛的一个截面，临界点就是它与零截面的交点。在临界点，截面沿纤维方向的导数正是 Hessian，所以非退化性等价于这个交点横截。扰动时须仍保持截面是某个函数的微分；直接对函数加入局部线性项就能做到这一点。
+能否把任一光滑函数略加改动，使每个临界点都有上述标准形？把 \(\mathrm df\) 看成余切丛的截面，临界点就是它与零截面的交点。在丛坐标中，截面写成 \(x\mapsto(x,\partial_1f(x),\ldots,\partial_nf(x))\)。在交点处，将截面的微分投到模去零截面切空间的商空间，所得映射的矩阵正是 Hessian 矩阵。因此交点横截等价于临界点非退化。任意扰动余切丛截面，所得截面未必仍是某个函数的微分。为此我们直接给函数加上局部线性项。
 
 \begin{theorem}\label{g2:thm:morse-approximation}
-	设 \(M\) 为有限维、Hausdorff、第二可数的无边界光滑流形，\(r\ge2\) 为有限整数。每个 \(f\in C^\infty(M)\) 的任意强 \(C^r\) 邻域中都有光滑 Morse 函数。若 \(M\) 紧，则 Morse 函数还构成 \(C^\infty(M)\) 中关于 \(C^2\) 拓扑的开集。
+	设 \(M\) 为有限维、Hausdorff、第二可数的无边界光滑流形，\(r\ge2\) 为有限整数。每个 \(f\in C^\infty(M)\) 的任意强 \(C^r\) 邻域中都有光滑 Morse 函数。若 \(M\) 为紧流形，则 Morse 函数还构成 \(C^\infty(M)\) 中关于 \(C^2\) 拓扑的开集。
 \end{theorem}
 \begin{proof}
-	先说明局部扰动。在坐标域 \(U\) 中取紧集 \(K\)，并选紧支于 \(U\) 的光滑函数 \(\rho\)，使其在 \(K\) 的一个邻域 \(V\) 上等于 \(1\)。令
+	记 \(n=\dim M\)。先说明局部扰动。在坐标域 \(U\) 中取紧集 \(K\)，并选紧支于 \(U\) 的光滑函数 \(\rho\)，使其在 \(K\) 的一个开邻域 \(V\subset U\) 上等于 \(1\)。令
 	\[
 		f_a=f+\rho\sum_{j=1}^n a_jx^j,\qquad a\in\mathbb R^n,
 	\]
@@ -126,52 +132,66 @@ Taylor 展开把函数写成二次项加高阶余项；对次水平集的粘合�
 	\[
 		G(a,x)=(\partial_1f(x)+a_1,\ldots,\partial_nf(x)+a_n).
 	\]
-	\(G\) 关于参数的微分为恒等矩阵，所以它是淹没。\cref{g2:thm:parametric-transversality}说明：任意小参数中都有 \(a\)，使 \(G_a\) 横截于 \(\{0\}\)。在 \(G_a=0\) 处，\(\mathrm D_xG_a\) 就是 \(f_a\) 的 Hessian，横截等价于它可逆。因此 \(f_a\) 在 \(K\) 上只有非退化临界点，且扰动在任意指定有限阶意义下随 \(a\to0\) 趋于零。
+	映射 \(G:\mathbb R^n\times V\to\mathbb R^n\) 关于参数的微分为恒等矩阵，所以它是淹没。由\cref{g2:thm:parametric-transversality}，可取任意小的参数 \(a\)，使 \(G_a\) 横截于 \(\{0\}\)。在 \(G_a(x)=0\) 处，\(\mathrm D_xG_a\) 就是 \(f_a\) 的 Hessian 矩阵，横截等价于它可逆。因此 \(f_a\) 在 \(K\) 上只有非退化临界点。又因改动都支于同一紧集 \(\operatorname{supp}\rho\)，由\cref{g2:prop:compact-support-family-continuity}，当 \(a\to0\) 时，\(f_a\) 在强 \(C^r\) 拓扑中趋于 \(f\)。
 
-	保持已经得到的非退化性需要二阶控制。对任意紧集 \(L\)，条件“\(f\) 在 \(L\) 上的全部临界点非退化”等价于微分截面 \(x\mapsto(x,\mathrm df_x)\) 在 \(L\) 上横截于余切丛的零截面。后者是闭嵌入子流形。由\cref{g2:prop:transversality-open-on-compact}，该条件对截面的 \(C^1\) 小扰动开放，也就对函数的 \(C^2\) 小扰动开放。坐标上，这分别控制非临界区域的一阶导数不变成零，以及临界点邻域内 Hessian 的可逆性。
+	保持已经得到的非退化性需要二阶控制。设 \(L\subset M\) 紧，且 \(f\) 在 \(L\) 上的所有临界点都非退化，即 \(\mathrm df\) 在 \(L\) 上横截于余切丛的零截面。零截面是闭嵌入子流形。由\cref{g2:prop:transversality-open-on-compact}，该条件对截面的 \(C^1\) 小扰动开放。由截面的坐标表达式，控制函数到二阶就能控制截面到一阶，故此条件对函数的 \(C^2\) 小扰动也开放。
 
 	若 \(M\) 紧，取有限个上述紧集 \(K_i\)，使其内部覆盖 \(M\)，依次作局部扰动。在每一步把参数取得足够小，就能保留先前紧集上的非退化性，并使总 \(C^r\) 误差小于给定界。最后的函数在所有 \(K_i\) 上满足条件，因而为 Morse 函数。刚才的紧集开放性取 \(L=M\)，也证明了紧情形的开放结论。
 
-	一般的 \(M\) 取可数、局部有限的相对紧坐标域 \(U_i\)，以及 \(K_i\subset U_i\)，使 \(\operatorname{Int}K_i\) 覆盖 \(M\)。每步扰动紧支于 \(U_i\)。对原强邻域在第 \(\ell\) 个控制块上的容差 \(\varepsilon_\ell\)，要求第 \(i\) 步在那里耗用小于 \(2^{-i-1}\varepsilon_\ell\)。第 \(i\) 步完成后，在 \(K_i\) 上选一个保持非退化性的 \(C^2\) 容差 \(\delta_i>0\)；对后来第 \(j\) 步，另要求它在覆盖 \(K_i\) 的坐标块上的 \(C^2\) 改变量小于 \(2^{-(j-i+1)}\delta_i\)。每步只遇到有限多个原控制块和有限多个先前要求，故可以同时满足。局部有限性又使每点附近只有有限次实际改变，所以极限函数光滑。误差级数保证它仍在原邻域内，并保留每个 \(K_i\) 上的非退化性。这是\cref{g2:thm:relative-transversality}证明中的逐块选择，此处每一步都通过函数的局部线性项实施。
+	若 \(M\) 非紧，按\cref{g2:thm:relative-transversality}证明中的办法，取可数、局部有限的相对紧坐标域 \(U_i\) 及紧集 \(K_i\subset U_i\)，使 \(\operatorname{Int}K_i\) 覆盖 \(M\)。从 \(f_0=f\) 开始，第 \(i\) 步对 \(f_{i-1}\) 作支集紧含于 \(U_i\) 的上述扰动，得到在 \(K_i\) 上只有非退化临界点的 \(f_i\)。要使最后得到的函数仍满足全部要求，每步须同时控制两类误差。
+
+	在给定强邻域内取一个基本邻域，记其第 \(\ell\) 个紧坐标块上的容差为 \(\varepsilon_\ell\)。要求 \(f_i-f_{i-1}\) 在该块上直至 \(r\) 阶的误差小于 \(2^{-i-1}\varepsilon_\ell\)。另在第 \(i\) 步完成后，由紧集开放性选取 \(\delta_i>0\)，使在覆盖 \(K_i\) 的有限个紧坐标块上与 \(f_i\) 的 \(C^2\) 差小于 \(\delta_i\) 的函数，在 \(K_i\) 上仍只有非退化临界点。要求每个后续步骤 \(j>i\) 在这些块上的 \(C^2\) 改变量小于 \(2^{-(j-i+1)}\delta_i\)，则以后各次改变量之和至多为 \(\delta_i/2\)。
+
+	每步的支集只与有限个原控制块相交，先前步骤留下的要求也只有有限个，故可取足够小的参数同时满足它们。由于 \(\{U_i\}\) 局部有限，每点附近的函数最终不再改变，因而得到光滑函数 \(g\)。第一类误差求和保证 \(g\) 在原邻域内，第二类误差求和保证它在每个 \(K_i\) 上只有非退化临界点，故 \(g\) 为 Morse 函数。
 \end{proof}
 
 \begin{proposition}\label{g2:prop:distinct-morse-critical-values}
-	设 \(M\) 为紧无边界光滑流形，\(f:M\to\mathbb R\) 为 Morse 函数。任意有限阶 \(C^r\) 邻域内都存在 Morse 函数 \(g\)，与 \(f\) 有完全相同的临界点和指标，且不同临界点的 \(g\) 值互异。
+	设 \(M\) 为紧光滑流形，允许带边界，\(f:M\to\mathbb R\) 为 Morse 函数。对任意有限整数 \(r\ge2\)，在 \(f\) 的任意 \(C^r\) 邻域内都存在 Morse 函数 \(g\)，与 \(f\) 有完全相同的临界点和指标，且不同临界点的 \(g\) 值互异。若给定不含临界点的闭集 \(A\subset M\)，还可使 \(g=f\) 在 \(A\) 的某个开邻域上成立。
 \end{proposition}
 \begin{proof}
-	临界点为有限个 \(p_1,\ldots,p_N\)。取两两不交的坐标邻域 \(U_i\)，以及紧支于 \(U_i\)、在 \(p_i\) 的较小邻域 \(V_i\) 上为 \(1\) 的截断函数 \(\rho_i\)。令 \(g=f+\sum_i c_i\rho_i\)。在每个 \(V_i\) 上，\(g\) 与 \(f\) 相差常数，故临界点和 Hessian 完全相同。在紧集 \(M\setminus\bigcup_iV_i\) 上，\(\mathrm df\) 处处不为零；相对于任一度量，它的范数有正下界。令全部 \(c_i\) 足够小，便使这里的 \(\mathrm dg\) 仍不为零。最后避开有限个等式 \(f(p_i)+c_i=f(p_j)+c_j\)，可使所有临界值互异。参数还可任意小，所以满足所给 \(C^r\) 要求。
+	若未给定 \(A\)，就取 \(A=\varnothing\)。临界点只有有限个，记为 \(p_1,\ldots,p_N\)。它们都在内部。取两两不交、闭包包含于 \(\operatorname{Int}M\setminus A\) 的坐标邻域 \(U_i\)，以及紧支于 \(U_i\)、在 \(p_i\) 的较小邻域 \(V_i\) 上为 \(1\) 的截断函数 \(\rho_i\)。令 \(g=f+\sum_i c_i\rho_i\)。所有改动都避开 \(A\) 和边界的某个开邻域。在每个 \(V_i\) 上，\(g\) 与 \(f\) 相差常数，故临界点和相应的 Hessian 完全相同。
+
+	在紧集 \(M\setminus\bigcup_iV_i\) 上，\(\mathrm df\) 处处不为零，相对于任一 Riemann 度量，它的范数有正下界。令全部 \(c_i\) 足够小，便使这里的 \(\mathrm dg\) 仍不为零。条件 \(f(p_i)+c_i=f(p_j)+c_j\)（\(i<j\)）在参数空间中只给出有限个超平面，这些超平面的并不含任何开球。故可取任意小的参数避开它们，既使临界值互异，又满足所给 \(C^r\) 要求。
 \end{proof}
 
-这种调整改变临界高度，却不改变局部的下降方向数。它使相邻两个正则水平之间可以只放一个临界点，正适合下一节逐次描述次水平集的变化。
+这样调节临界高度后，可以在每个临界值的两侧各取一个正则值，使两个水平之间的区域只含一个临界点。这正是下一节逐次描述次水平集变化时要用的条件。
 
 \subsection{相对 Morse 逼近与边界条件}
 \label{g2:subsec:1701:04}
 
-在粘合问题中，一部分函数已经规定好，例如边界附近要把高度直接当成领圈参数。此时扰动应避开那一部分。能保持哪些数据，取决于固定区域里原有临界点是否已经非退化。
+在粘合问题中，一部分函数已经规定好，例如边界附近要把高度直接当成领圈参数。此时扰动应避开那一部分。若固定区域内已有退化临界点，在它的邻域内保持原函数不变，就无法得到 Morse 函数。下面说明，若固定区域附近的临界点均非退化，便能作相对逼近。
 
 \begin{proposition}\label{g2:prop:relative-morse-approximation}
-	设 \(M\) 为有限维、Hausdorff、第二可数的无边界光滑流形，\(A\subset M\) 闭，\(f\in C^\infty(M)\) 在 \(A\) 的某开邻域上只有非退化临界点。则对任意有限整数 \(r\ge2\)，可在 \(f\) 的任意强 \(C^r\) 邻域内找到 Morse 函数 \(g\)，使 \(g=f\) 在 \(A\) 的某开邻域上成立。
+	设 \(M\) 为有限维、Hausdorff、第二可数的无边界光滑流形，\(A\subset M\) 为闭集，\(f\in C^\infty(M)\)。假设 \(f\) 在 \(A\) 的某开邻域内的全部临界点均非退化。则对任意有限整数 \(r\ge2\)，可在 \(f\) 的任意强 \(C^r\) 邻域内找到 Morse 函数 \(g\)，使 \(g=f\) 在 \(A\) 的某开邻域上成立。
 \end{proposition}
 \begin{proof}
-	在已满足条件的开集 \(U\) 中选 \(A\subset W\subset\overline W\subset V\subset\overline V\subset U\)。先用逐紧块的 \(C^2\) 开放性，缩小给定强邻域，使其中的函数在 \(\overline V\) 上都保持非退化性。再对 \(M\setminus V\) 取局部有限的紧坐标块及支集域，使支集均避开 \(\overline W\)。按\cref{g2:thm:morse-approximation}的局部线性扰动及误差分配逐块处理，得到在整个 \(M\) 上为 Morse 的 \(g\)。全部改动支集避开 \(\overline W\)，所以 \(g=f\) 于 \(W\)。
+	设 \(U\supset A\) 为题设的开邻域。按\cref{g2:thm:relative-transversality}证明中的开集收缩与覆盖选取方法，取开集 \(W,V\)，使
+	\[
+		A\subset W\subset\overline W\subset V\subset\overline V\subset U.
+	\]
+	用包含于 \(U\)、在 \(M\) 中局部有限的紧坐标块覆盖 \(\overline V\)。在每一块上用紧集开放性选取保持非退化性的 \(C^2\) 容差。由于 \(r\ge2\)，可将这些要求同时加入原强 \(C^r\) 邻域，保证其中的函数在 \(\overline V\) 上只有非退化临界点。
+
+	再取在 \(M\) 中局部有限且闭包避开 \(\overline W\) 的相对紧坐标域 \(U_i\)，以及紧集 \(K_i\subset U_i\)，使其内部覆盖 \(M\setminus V\)。照\cref{g2:thm:morse-approximation}的证明，在各 \(U_i\) 中加入带截断的线性项，并按缩小后的强邻域分配误差。所得函数 \(g\) 在 \(\overline V\) 和每个 \(K_i\) 上都只有非退化临界点，因而为 Morse 函数。全部改动支集避开 \(\overline W\)，故 \(g=f\) 于 \(W\)。
 \end{proof}
 
-带边界时，本章所用数据是边界为正则水平，临界点都在内部。下述构造同时适用于只有外边界的紧流形和两端高度已指定的配边。
+带边界时，本章还要求把边界的各部分指定为正则水平。若 \(f\) 在边界的一个开子集上为常数，沿边界的微分就为零，因而要使 \(\mathrm df\) 非零，必须让函数沿横穿边界的方向有非零导数。下述构造用领圈参数直接规定这一导数。
 
 \begin{proposition}\label{g2:prop:boundary-morse-function}
-	设 \(M\) 为紧光滑带边界 \(n\) 维流形，\(n\ge1\)，并把边界分成互不相交的开闭子集 \(\partial M=\partial_-M\amalg\partial_+M\)，允许其中一部分为空。给定 \(a<b\)，存在光滑函数 \(f:M\to[a,b]\) 及两侧的领圈，使
+	设 \(M\) 为紧光滑带边界 \(n\) 维流形，\(n\ge1\)，并把边界分成互不相交且在边界中既开又闭的子集 \(\partial M=\partial_-M\amalg\partial_+M\)，允许其中一部分为空。给定 \(a<b\)，存在光滑函数 \(f:M\to[a,b]\) 及两侧的领圈，使
 	\[
 		f(x,t)=a+t\quad\text{在}\;\partial_-M\;\text{的较小领圈内},\qquad
 		f(x,t)=b-t\quad\text{在}\;\partial_+M\;\text{的较小领圈内}.
 	\]
-	这里 \(t\ge0\) 指向内部。函数在内部取值于 \((a,b)\)，所有临界点非退化且临界值互异。可选择在领圈内为 \(\mathrm dt^2+g_{\partial M}\) 的 Riemann 度量；此时 \(\nabla f\) 在 \(\partial_-M\) 严格向内，在 \(\partial_+M\) 严格向外。
+	这里 \(t\ge0\) 指向内部。函数在内部取值于 \((a,b)\)，所有临界点非退化且临界值互异。给定边界上的 Riemann 度量 \(g_{\partial M}\)，可选取在较小领圈内为 \(\mathrm dt^2+g_{\partial M}\) 的 Riemann 度量。此时 \(\nabla f\) 在 \(\partial_-M\) 严格向内，在 \(\partial_+M\) 严格向外。
 \end{proposition}
 \begin{proof}
-	由\cref{g2:thm:collar-neighborhood}选择两侧互不相交的领圈，并把宽度取得小于 \((b-a)/4\)。在更小的领圈内分别规定 \(f_0=a+t\)、\(f_0=b-t\)，在领圈以外取常数 \((a+b)/2\)。用只依赖 \(t\) 的截断函数把这些表达作凸组合，得到光滑 \(f_0\)。在内部出现的各个参与值都严格介于 \(a,b\)，所以 \(a<f_0<b\)；在固定的较小领圈内，\(\mathrm df_0=\pm\mathrm dt\)，没有临界点。
+	由\cref{g2:thm:collar-neighborhood}选择两侧互不相交的领圈，并把宽度取得小于 \((b-a)/4\)。在更小的领圈内分别规定 \(f_0=a+t\)、\(f_0=b-t\)，在领圈以外取常数 \((a+b)/2\)。用只依赖 \(t\) 的截断函数把这些表达作凸组合，得到光滑 \(f_0\)。在每个内点，凸组合中系数非零的各项取值严格介于 \(a\) 与 \(b\) 之间，所以 \(a<f_0<b\)；在固定的较小领圈内，\(\mathrm df_0=\pm\mathrm dt\)，没有临界点。
 
-	对 \(\operatorname{Int}M\) 应用\cref{g2:prop:relative-morse-approximation}，固定一条更窄领圈中的全部函数值。所有实际改动可支撑在远离边界的一个紧集内；在那里 \(f_0\) 与 \(a,b\) 都有正距离。因此同时要求 \(C^0\) 误差足够小，就能保持 \(a<f<b\)。所得函数与 \(f_0\) 在边界邻域一致，故光滑延拓到 \(M\)。临界点避开固定领圈，处在紧集内，因而只有有限个。按\cref{g2:prop:distinct-morse-critical-values}的截断常数构造，在内部各临界点附近作更小的扰动，即可使临界值互异而不改变边界数据及值域。
+	取 \(\delta>0\)，使 \(0\le t\le2\delta\) 的两侧闭领圈均落在上述线性区内。对 \(\operatorname{Int}M\) 应用\cref{g2:prop:relative-morse-approximation}，取固定闭集为两侧 \(0<t\le\delta\) 的部分。它在 \(\operatorname{Int}M\) 中闭，且 \(f_0\) 在其邻域内无临界点。改动仅可能发生在从 \(M\) 去掉 \(0\le t<\delta\) 的领圈后所得的紧集上，那里 \(f_0\) 与 \(a,b\) 都有正距离。因此只要再把 \(C^0\) 误差取得足够小，就能保持内部函数值严格介于 \(a,b\) 之间。所得函数与 \(f_0\) 在边界附近一致，故光滑延拓到 \(M\)。
+
+	延拓后的函数在边界处的微分为 \(\pm\mathrm dt\)，故是 \(M\) 上的 Morse 函数。最后应用\cref{g2:prop:distinct-morse-critical-values}，固定两侧 \(0\le t\le\delta\) 的闭领圈。和上一步一样控制 \(C^0\) 误差，即可使临界值互异并保持内部函数值在 \((a,b)\) 中。
 
 	在领圈上先取乘积度量 \(\mathrm dt^2+g_{\partial M}\)，再用单位分解延拓为全局正定度量，并保持较小领圈上的度量不变。由梯度定义 \(g(\nabla f,\cdot)=\mathrm df\)，两端分别有 \(\nabla f=\partial_t\) 和 \(\nabla f=-\partial_t\)。因为 \(t\) 向内增加，这给出所需指向。
 \end{proof}
 
-特别地，取 \(\partial_-M=\varnothing\)，便得到边界为最高水平、梯度处处外向的 Morse 函数。它将用于带边界的 Poincaré--Hopf 公式。若事先要求在某邻域逐点保留一个退化临界点，Morse 逼近就无法满足；相对命题中的条件准确描述了固定数据应先具备的性质。
+特别地，若 \(\partial M\ne\varnothing\)，取 \(\partial_-M=\varnothing\)，便得到边界为最高水平、梯度在整个边界上严格外向的 Morse 函数。它将用于带边界的 Poincaré--Hopf 公式。

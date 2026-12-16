@@ -7,15 +7,15 @@
 % 
 % * 局部 BV 紧性
 % * L¹ 收敛下的变差下半连续
-% * 支集与整体紧性
-% * 有限周长集合的直接方法
+% * BV 函数的整体紧性
+% * 有限周长集的紧性应用
 % 
 % 纲要内容结束
 
 \section{紧性与下半连续性}
 \label{g3:sec:2102}
 
-变差控制了函数在平移下的平均变化，因此也控制了细小尺度上的振荡。本节把这种控制变成 \(L^1\) 紧性，再检验变差如何通过极限。对于集合，这意味着一列周长有界的边界即使越来越不光滑，仍能留下一个可测的极限集合。局部收敛与总体积的保留需要分别处理。
+变差控制了函数在平移下的平均变化，因此也控制了细小尺度上的振荡。本节把这种控制变成 \(L^1\) 紧性，再检验变差如何通过极限。对于集合，这意味着一列集合即便边界越来越不光滑，只要周长一致有界，就能选出示性函数局部收敛的子列，极限仍是集合的示性函数。局部收敛与总体积的保留需要分别处理。
 
 \subsection{局部 BV 紧性}
 \label{g3:subsec:2102:01}
@@ -39,7 +39,7 @@
 		\le |h|\int_0^1\int_{U+th}|\nabla u(y)|\,\mathrm dy\,\mathrm dt
 		\le |h|\int_V|\nabla u|.
 	\]
-	一般情形在包含上述线段族的较小开集内对 \(u\) 作卷积。由\cref{g3:lem:bv-local-mollification}，核尺度足够小时，所需梯度积分不超过 \(|Du|(V)\)。卷积在 \(U\) 及 \(U+h\) 上趋于 \(u\) 的 \(L^1\) 极限，故可以在上式中令核尺度趋零，得到平移估计。
+	一般情形在包含上述线段族且紧含于 \(V\) 的开集内对 \(u\) 作卷积。由\cref{g3:lem:bv-local-mollification}，核尺度足够小时，所需梯度积分不超过 \(|Du|(V)\)。卷积在 \(U\) 及 \(U+h\) 上都按 \(L^1\) 范数收敛到 \(u\)，故可以在上式中令核尺度趋零，得到平移估计。
 
 	又
 	\[
@@ -56,26 +56,26 @@
 	\]
 	则存在子列 \(u_{j_\ell}\) 和 \(u\in BV_{\mathrm{loc}}(\Omega)\)，使
 	\[
-		u_{j_\ell}\longrightarrow u\quad\text{于}\;L^1_{\mathrm{loc}}(\Omega).
+		u_{j_\ell}\longrightarrow u\quad\text{在}\;L^1_{\mathrm{loc}}(\Omega)\;\text{中}.
 	\]
 \end{theorem}
 \begin{proof}
-	固定 \(U\Subset V\Subset\Omega\)。先把每个 \(u_j|_V\) 在 \(V\) 外补零，仅用于构造卷积；由于我们只在远离 \(\partial V\) 的 \(U\) 上考察卷积，不需要假定这个补零函数属于 BV。对固定的小 \(\varepsilon>0\)，函数 \(u_j*\rho_\varepsilon\) 在 \(\overline U\) 上一致有界，而且
+	固定 \(U\Subset V\Subset\Omega\)。将 \(u_j|_V\) 在 \(V\) 外补零。取卷积半径小于 \(\operatorname{dist}(\overline U,\partial V)\) 时，在 \(\overline U\) 上计算的每个卷积值只用到 \(V\) 内的 \(u_j\)。对固定的小 \(\varepsilon>0\)，函数 \(u_j*\rho_\varepsilon\) 在 \(\overline U\) 上一致有界，而且
 	\[
-		\sup_j\|\nabla(u_j*\rho_\varepsilon)\|_{L^\infty(\overline U)}
+		\sup_j\|\nabla(u_j*\rho_\varepsilon)\|_{L^\infty(\mathbb R^n)}
 		\le \|\nabla\rho_\varepsilon\|_\infty
 		\sup_j\|u_j\|_{L^1(V)}<\infty.
 	\]
-	所以它们具有一致的连续模。取一个有限细网格，在各网格点对有界的函数值逐次抽子列，再用连续模控制网格之间的误差，就得到在 \(\overline U\) 上一致收敛的子列。这是此处所需的连续函数紧性论证。
+	因而这些卷积具有共同的连续模。对每个正整数 \(m\)，在紧集 \(\overline U\) 中选有限多个点，使每一点到最近选点的距离小于 \(1/m\)。全体选点可数，故可用对角法抽出一个子列，使它在每个选点上收敛。给定误差，先把 \(m\) 取得足够大，使每个函数在相距小于 \(1/m\) 的两点处的值之差不超过误差的三分之一。再让子列中的两项在这一层有限个选点处相差不到误差的三分之一，它们在整个 \(\overline U\) 上的差就小于给定误差。故子列一致收敛。
 
-	令 \(\varepsilon_k\downarrow0\)。对这些卷积依次抽子列，再取对角子列，使每个固定 \(k\) 的卷积都一致收敛。而\cref{g3:lem:bv-translation-estimate}给出与 \(j\) 无关的误差界
+	取一列足够小的半径 \(\varepsilon_k\downarrow0\)。对这些半径依次抽取子列，再取对角子列，使每个固定 \(k\) 的卷积都一致收敛。由\cref{g3:lem:bv-translation-estimate}，取 \(C=C_\rho\sup_j|Du_j|(V)\)，则对所有 \(j,k\) 都有
 	\[
 		\|u_j-u_j*\rho_{\varepsilon_k}\|_{L^1(U)}
 		\le C\varepsilon_k.
 	\]
-	给定误差，先把 \(k\) 取得足够大，再使两个子列指标足够大，三角不等式就说明原函数列在 \(L^1(U)\) 中为 Cauchy 列。因此它有 \(L^1(U)\) 极限。
+	给定误差，先把 \(k\) 取得足够大，再使两个子列指标足够大，三角不等式就说明抽出的原函数子列在 \(L^1(U)\) 中为 Cauchy 列。因此该子列在 \(L^1(U)\) 中收敛。
 
-	取可数个 \(U_i\Subset V_i\Subset\Omega\) 穷尽 \(\Omega\)，再次对角化。不同 \(U_i\) 上的极限在交集上相等，于是得到 \(u\in L^1_{\mathrm{loc}}(\Omega)\)。对任意 \(\varphi\in C_c^1(V_i;\mathbb R^n)\)、\(|\varphi|\le1\)，有
+	取 \(U_i\Subset V_i\Subset U_{i+1}\) 递增穷尽 \(\Omega\)，再次对角化。不同 \(U_i\) 上的极限在交集上相等，于是得到 \(u\in L^1_{\mathrm{loc}}(\Omega)\)。对任意 \(\varphi\in C_c^1(V_i;\mathbb R^n)\)、\(|\varphi|\le1\)，有
 	\[
 		\left|\int u\,\operatorname{div}\varphi\right|
 		=\lim_{\ell\to\infty}
@@ -85,16 +85,16 @@
 	对偶定义便给出 \(u\in BV_{\mathrm{loc}}(\Omega)\)。
 \end{proof}
 
-这一证明把紧性的两个作用分开：固定尺度的卷积有连续函数紧性，变差界使去掉卷积时的误差对整个序列一致趋零。它也说明为什么只控制 \(\|u_j\|_{L^1}\) 不够；高频振荡可能具有很小的平均值，却不能在 \(L^1\) 中收敛。局部 BV 紧性的另一种卷积表述见 \cite[第6节，定理6.3，第37--38页]{Simon1983}。
+这一证明把紧性的两个作用分开：固定尺度的卷积有连续函数紧性，变差界使去掉卷积时的误差对整个序列一致趋零。只有 \(L^1\) 有界性时，固定振幅的振荡仍可阻碍紧性。例如在 \((0,2\pi)\) 上 \(u_j(x)=\sin(jx)\) 的平均值均为零，\(L^1\) 范数一致有界。若 \(j\ne k\)，则 \(\|u_j-u_k\|_{L^2}^2=2\pi\)，又 \(|u_j-u_k|\le2\)，所以 \(\|u_j-u_k\|_{L^1}\ge\pi\)，没有 \(L^1\) 收敛子列。由于端点附近两个长度为 \(\delta\) 的区间对这个距离的贡献至多为 \(4\delta\)，在固定的 \((\delta,2\pi-\delta)\) 上取 \(0<\delta<\pi/4\)，距离仍有正下界。因此局部收敛子列也不存在。局部 BV 紧性的另一种卷积表述见\cite[第6节，定理6.3，第37--38页]{Simon1983}。
 
 \subsection{\texorpdfstring{\(L^1\) 收敛下的变差下半连续}{L¹ 收敛下的变差下半连续}}
 \label{g3:subsec:2102:02}
 \begin{theorem}\label{g3:thm:bv-lower-semicontinuity}
-	设 \(\Omega\subset\mathbb R^n\) 开，\(n\ge1\)，\(u_j,u\in L^1_{\mathrm{loc}}(\Omega)\)，且 \(u_j\to u\) 于 \(L^1_{\mathrm{loc}}(\Omega)\)。则对每个开集 \(U\subset\Omega\)，
+	设 \(\Omega\subset\mathbb R^n\) 开，\(n\ge1\)，\(u_j,u\in L^1_{\mathrm{loc}}(\Omega)\)，且 \(u_j\) 在 \(L^1_{\mathrm{loc}}(\Omega)\) 中收敛到 \(u\)。则对每个开集 \(U\subset\Omega\)，
 	\begin{equation}\label{g3:eq:bv-lower-semicontinuity}
 		|Du|(U)\le\liminf_{j\to\infty}|Du_j|(U).
 	\end{equation}
-	未必为 BV 的函数，其右左两边先按变差的对偶上确界理解，允许为无穷。若局部变差界使这些导数成为 Radon 测度，则对每个非负 \(\eta\in C_c(\Omega)\)，还有
+	当 \(u\) 或某个 \(u_j\) 的 BV 正则性尚未得到时，式中各函数的变差均按对偶上确界理解，可以为无穷。若局部变差界使这些导数成为 Radon 测度，则对每个非负 \(\eta\in C_c(\Omega)\)，还有
 	\begin{equation}\label{g3:eq:bv-weighted-lower-semicontinuity}
 		\int_\Omega\eta\,\mathrm d|Du|
 		\le\liminf_{j\to\infty}\int_\Omega\eta\,\mathrm d|Du_j|.
@@ -115,7 +115,7 @@
 \end{proof}
 
 \begin{proposition}\label{g3:prop:bv-derivative-weak-star}
-	设 \(\Omega\subset\mathbb R^n\) 开，\(u_j,u\in L^1_{\mathrm{loc}}(\Omega)\)，\(u_j\to u\) 于 \(L^1_{\mathrm{loc}}(\Omega)\)，且 \(u_j\in BV_{\mathrm{loc}}(\Omega)\) 满足 \(\sup_j|Du_j|(V)<\infty\) 对每个开集 \(V\Subset\Omega\) 成立。则 \(u\in BV_{\mathrm{loc}}(\Omega)\)，并且
+	设 \(\Omega\subset\mathbb R^n\) 开，\(u_j\in BV_{\mathrm{loc}}(\Omega)\)，\(u_j\to u\) 于 \(L^1_{\mathrm{loc}}(\Omega)\)，并且对每个开集 \(V\Subset\Omega\) 都有 \(\sup_j|Du_j|(V)<\infty\)。则 \(u\in BV_{\mathrm{loc}}(\Omega)\)，并且
 	\[
 		\int\psi\cdot\mathrm dDu_j\longrightarrow
 		\int\psi\cdot\mathrm dDu
@@ -136,9 +136,9 @@
 	正负方向的导数在弱极限中相消，取绝对值后的质量却保持为四。因而下半连续性中的不等号可以严格。
 \end{example}
 
-\subsection{支集与整体紧性}
+\subsection{BV 函数的整体紧性}
 \label{g3:subsec:2102:03}
-局部紧性不会阻止质量走向无穷远。令 \(u_j(x)=u(x-je_1)\)，其中 \(u\) 是非零紧支 BV 函数。它的 \(L^1\) 范数和变差都不变，却在每个固定紧集上最终消失。要把局部收敛提升为整体收敛，还需一个控制尾部的条件。
+局部紧性不会阻止质量走向无穷远。令 \(u_j(x)=u(x-je_1)\)，其中 \(u\) 是非零紧支 BV 函数。它的 \(L^1\) 范数和变差都不变，却最终完全移出每个固定紧集。要把局部收敛提升为整体收敛，还需一个控制尾部的条件。
 
 \begin{theorem}\label{g3:thm:bv-global-compactness}
 	设 \(u_j\in BV(\mathbb R^n)\)，\(n\ge1\)，且
@@ -164,19 +164,19 @@
 	最后由整体下半连续性得到 \(|Du|(\mathbb R^n)<\infty\)。
 \end{proof}
 
-定理中函数定义在整个 \(\mathbb R^n\) 上。如果原函数只定义在一个开集上，补零会产生边界导数，不能直接把原来的变差界当作补零后的变差界。对一般有界开集，也不能只凭域有界就从局部紧性推得整体紧性。
+定理中函数定义在整个 \(\mathbb R^n\) 上。如果原函数只定义在一个开集上，补零可能产生边界导数，不能直接把原来的变差界当作补零后的变差界。对一般有界开集，也不能只凭域有界就从局部紧性推得整体紧性。
 
 \begin{example}\label{g3:exm:bv-domain-boundary-escape}
-	设 \(n\ge1\)，在 \(\mathbb R^n\) 中以 \(e_1\) 记首个标准单位向量，取两两不交的球
+	设 \(n\ge1\)，在 \(\mathbb R^n\) 中以 \(e_1\) 记首个标准单位向量，取两两不相交的球
 	\[
 		B_j=B(2^{-j}e_1,2^{-j-3}),\qquad
 		\Omega=\bigcup_{j\ge1}B_j,\qquad
 		u_j=|B_j|^{-1}\mathbf1_{B_j}.
 	\]
-	则 \(\Omega\) 有界，\(u_j\) 在每个连通分支上为常数，所以 \(Du_j=0\) 于 \(\Omega\)，且 \(\|u_j\|_{L^1(\Omega)}=1\)。不同 \(u_i,u_j\) 的 \(L^1\) 距离却为二。任何紧集 \(K\subset\Omega\) 只遇到有限个分支，因此 \(u_j\to0\) 于 \(L^1_{\mathrm{loc}}(\Omega)\)。这里质量移向了域外的聚点零；将函数补零到全空间后，球周界上的导数质量不再有统一界。
+	则 \(\Omega\) 有界，\(u_j\) 在每个连通分支上为常数，所以在 \(\Omega\) 上 \(Du_j=0\)，且 \(\|u_j\|_{L^1(\Omega)}=1\)。不同 \(u_i,u_j\) 的 \(L^1\) 距离却为二。任何紧集 \(K\subset\Omega\) 只与有限个分支相交，因此 \(u_j\) 在 \(L^1_{\mathrm{loc}}(\Omega)\) 中收敛到 \(0\)。这里质量移向了域外的聚点零；将函数补零到全空间后，令 \(r_j=2^{-j-3}\)，球面上的导数质量为 \(n\omega_nr_j^{n-1}/|B_j|=n/r_j\)，不再有统一上界。
 \end{example}
 
-\subsection{有限周长集合的直接方法}
+\subsection{有限周长集的紧性应用}
 \label{g3:subsec:2102:04}
 \begin{definition}\label{g3:def:finite-perimeter-set}
 	设 \(\Omega\subset\mathbb R^n\) 开，\(n\ge1\)，\(E\subset\mathbb R^n\) 为 Lebesgue 可测集。若 \(\mathbf1_E\in BV_{\mathrm{loc}}(\Omega)\)，称 \(E\) 在 \(\Omega\) 中有\term[jubu youxian zhouchang]{局部有限周长}[locally finite perimeter]，并记
@@ -188,16 +188,16 @@
 \end{definition}
 \symidx{\(P(E;U)\)：集合 \(E\) 在开集 \(U\) 中的周长}
 
-这里“周长”用于任意维数，表示边界的余维一大小。定义不要求 \(|E|<\infty\)；若还要 \(\mathbf1_E\in BV(\Omega)\)，才须同时有 \(|E\cap\Omega|<\infty\)。集合按 Lebesgue 几乎处处相等来比较，零测修改不改变其周长。光滑边界与这一分布定义的对应将在下一节直接计算。
+任意维数都使用“周长”一名。\secref{g3:sec:2104}将用\cref{g3:thm:de-giorgi-structure}和一维的端点计算证明，周长是约化边界的 \(\mathcal H^{n-1}\) 测度。定义不要求 \(|E|<\infty\)；若还要 \(\mathbf1_E\in BV(\Omega)\)，才须同时有 \(|E\cap\Omega|<\infty\)。集合按 Lebesgue 几乎处处相等来比较，零测修改不改变其周长。光滑边界与这一分布定义的对应将在下一节直接计算。
 
 \begin{corollary}\label{g3:cor:finite-perimeter-compactness}
-	设 \(E_j\subset\mathbb R^n\) 在开集 \(\Omega\) 中有局部有限周长，且对每个 \(V\Subset\Omega\)，\(\sup_jP(E_j;V)<\infty\)。则可选子列和一个局部有限周长集 \(E\)，使
+	设 \(E_j\subset\mathbb R^n\) 在开集 \(\Omega\) 中有局部有限周长。若每个 \(V\Subset\Omega\) 上的周长 \(P(E_j;V)\) 关于 \(j\) 一致有界，则可选子列 \((E_{j_\ell})\) 和一个局部有限周长集 \(E\)，使
 	\[
-		\mathbf1_{E_j}\to\mathbf1_E\quad\text{于}\;L^1_{\mathrm{loc}}(\Omega),
-		\qquad P(E;U)\le\liminf_jP(E_j;U)
+		\mathbf1_{E_{j_\ell}}\to\mathbf1_E\quad\text{在}\;L^1_{\mathrm{loc}}(\Omega)\;\text{中},
+		\qquad P(E;U)\le\liminf_{\ell\to\infty}P(E_{j_\ell};U)
 	\]
-	对每个开集 \(U\subset\Omega\) 成立。若另外 \(\sup_j|E_j|<\infty\) 且
-	\(\sup_j|E_j\setminus B_R|\to0\)，则在全空间周长有界时可取整体 \(L^1\) 收敛。
+	对每个开集 \(U\subset\Omega\) 成立。若 \(\Omega=\mathbb R^n\)、\(\sup_j|E_j|<\infty\)、\(\sup_j P(E_j;\mathbb R^n)<\infty\)，且
+	\(\lim_{R\to\infty}\sup_j|E_j\setminus B_R|=0\)，则可取子列使示性函数在整个 \(\mathbb R^n\) 上 \(L^1\) 收敛。
 \end{corollary}
 \begin{proof}
 	示性函数在有界集上的 \(L^1\) 范数自动受该集体积控制，故局部紧性给出函数极限。再取几乎处处收敛子列；因为原函数只取零和一，极限也几乎处处只取这两个值，可写成 \(\mathbf1_E\)。周长不等式是变差下半连续性。整体版本直接使用\cref{g3:thm:bv-global-compactness}。
@@ -216,16 +216,16 @@
 	在 \(\mathcal A\) 中达到最小值。
 \end{theorem}
 \begin{proof}
-	取一个竞争集 \(E_0\) 并选极小化序列 \(E_j\)。因
-	\(\int_{E_j}V\ge-\|V\|_\infty v\)，能量上界给出 \(P(E_j)\) 的统一上界；示性函数的 \(L^1\) 范数均为 \(v\)，支集均包含于 \(K\)。整体紧性于是给出
-	\(\mathbf1_{E_j}\to\mathbf1_E\) 于 \(L^1(\mathbb R^n)\)。
+	选取极小化序列 \(E_j\)。竞争类非空，故泛函的下确界至多为某个竞争集的有限能量。又因
+	\(\int_{E_j}V\ge-\|V\|_\infty v\)，能量上界给出 \(P(E_j)\) 的统一上界；示性函数的 \(L^1\) 范数均为 \(v\)，本质支集均包含于 \(K\)。由整体紧性，改取子列后有
+	\(\mathbf1_{E_j}\) 在 \(L^1(\mathbb R^n)\) 中收敛到 \(\mathbf1_E\)。
 
 	这个收敛同时保持约束：
 	\[
 		|E|=v,\qquad
 		|E\setminus K|=0,\qquad |A\setminus E|=0.
 	\]
-	例如后两式分别由将 \(L^1\) 误差限制到 \(K^c\) 和 \(A\) 得到。周长下半连续，而
+	例如后两式可分别把 \(L^1\) 误差限制到 \(K^c\) 和 \(A\) 来验证。周长下半连续，而
 	\[
 		\left|\int_{E_j}V-\int_EV\right|
 		\le\|V\|_\infty\|\mathbf1_{E_j}-\mathbf1_E\|_{L^1}
@@ -237,5 +237,5 @@
 定理所极小化的是全空间周长，包含接触容器边界的部分。若改成相对周长 \(P(E;\Omega)\)，容器壁上的代价会被移除，形成另一种边界条件。这个区别从分布测试场的支集就能看出：在 \(\Omega\) 内紧支的测试场检测不到 \(\partial\Omega\) 上的跳跃。
 
 \ProseParagraphBreak
-直接方法保证一个有限周长极小者存在，还没有说明它的边界是光滑曲面。下一节先辨认分布导数所记录的法向，随后证明周长测度几乎处处由可整流边界承载。
+直接方法保证一个有限周长极小者存在，还没有说明它的边界是光滑曲面。下一节先提取分布导数所记录的法向，随后证明周长测度几乎处处由可整流边界承载。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

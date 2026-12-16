@@ -7,7 +7,7 @@
 % 
 % * 标架常微分方程的存在与正交性保持
 % * 从标架积分得到曲线
-% * 刚性变换意义下的唯一性
+% * 保定向刚性变换下的唯一性
 % * 周期数据的曲线闭合判据
 % 
 % 纲要内容结束
@@ -15,51 +15,79 @@
 \section{曲线基本定理}
 \label{g1:sec:0702}
 
-曲率与挠率是从曲线求导得到的两个函数。反过来，若只知道每一点弯曲多少、密切平面如何转动，能否恢复曲线？Frenet 方程提供了一种办法：先恢复三个随动的单位向量，再把切向量积分成位置。这里有两个需要分别回答的问题：方程是否有解，解出来的三个向量是否始终构成正交标架。Frenet 方程的斜对称系数将使内积导数为零，把初值处的正交性传到整个区间。
+\cref{g1:prop:frenet-equations}把空间曲线的三个标架向量的导数写成了这三个向量的线性组合。现在把问题倒过来。只给出弧长 \(s\) 的两个函数 \(\kappa(s)>0\) 和 \(\tau(s)\)，能否找到一条以它们为曲率和挠率的单位速率曲线？
+
+\ProseParagraphBreak
+
+先选定一点的右手单位正交标架，把 Frenet 方程中的 \(T,N,B\) 当作未知函数。若方程在整个参数区间上有解，而且解始终是右手单位正交标架，就能从指定位置出发，对第一列 \(T\) 积分，得到一条单位速率曲线。还要验证这条曲线的 Frenet 标架确实是解出的标架，才能断定它具有给定的曲率和挠率。
 
 \subsection{标架常微分方程的存在与正交性保持}
 \label{g1:subsec:0702:01}
 
-Frenet 标架所满足的是连续系数线性系统，所需结论是在整个参数区间上求出矩阵解。下面用连续函数的积分、函数级数的一致收敛和微积分基本定理证明这一结论。\secref{g1:sec:1301}将处理光滑非线性方程，分别建立最大解区间与解对初值、时间和参数的光滑依赖。以下区间均有非空内部；在区间包含的端点处，导数按单侧理解。
+标架方程的系数随弧长变化，在无界区间上甚至可能无界。我们只需在每个包含初始参数的紧子区间上作估计，再证明这些区间上得到的解彼此相容。下面的证明也适用于\cref{g1:thm:parallel-normal-frame}中构造平行法标架所用的方程。一般光滑常微分方程的局部解及其对初值、参数的光滑依赖见\secref{g1:sec:1301}。本节在区间所含的端点处均取单侧导数。
 
 \begin{lemma}
 	\label{g1:lem:linear-frame-ode}
-	设 \(I\subseteq\mathbb R\) 是具有非空内部的区间，\(s_0\in I\)，\(A\colon I\rightarrow M_m(\mathbb R)\) 连续，端点处的导数按单侧理解。对任意 \(u_0\in\mathbb R^m\)，存在唯一的 \(C^1\) 函数 \(u\colon I\rightarrow\mathbb R^m\)，满足
+	设 \(m\ge1\) 为整数，\(I\subseteq\mathbb R\) 为具有非空内部的区间，\(s_0\in I\)，\(A\colon I\to M_m(\mathbb R)\) 连续。对任意 \(u_0\in\mathbb R^m\)，初值问题
 	\[
-		u'(s)=A(s)u(s),\qquad u(s_0)=u_0.
+		u'(s)=A(s)u(s),\qquad u(s_0)=u_0
 	\]
-	特别地，连续矩阵系数方程 \(F'=FA\) 或 \(F'=AF\) 也有指定矩阵初值的唯一全区间解。
+	在整个 \(I\) 上有唯一的 \(C^1\) 解 \(u\colon I\to\mathbb R^m\)。矩阵方程 \(F'=AF\) 和 \(F'=FA\) 也各有唯一的 \(C^1\) 解满足指定初值 \(F(s_0)=F_0\)，其中 \(F_0\) 分别可取任意有 \(m\) 行或有 \(m\) 列的实矩阵。
 \end{lemma}
 
 \begin{proof}
-	把求导方程改写为积分方程
+	由微积分基本定理，初值问题的解恰好是满足下式的连续函数
 	\[
 		u(s)=u_0+\int_{s_0}^s A(t)u(t)\,\mathrm{d}t.
 	\]
-	从常向量开始逐次积分，令
+	先在右边用常向量 \(u_0\) 代替未知函数 \(u\)，再把所得的函数代回右边。每次代入都在前一次的结果上增加一项。记
 	\[
-		u_0(s)=u_0,\qquad u_{j+1}(s)=\int_{s_0}^s A(t)u_j(t)\,\mathrm{d}t.
+		v_0(s)=u_0,\qquad
+		v_{j+1}(s)=\int_{s_0}^s A(t)v_j(t)\,\mathrm{d}t
+		\qquad(j\ge0).
 	\]
-	这里 \(u_j\) 是将要相加的第 \(j\) 项，而不是第 \(j\) 次近似解。取包含 \(s_0\) 的任意紧子区间 \(J\subseteq I\)，令 \(M=\max_{t\in J}\lVert A(t)\rVert\)，范数取 Euclid 范数诱导的算子范数。反复积分并归纳可得
-	\[
-		\lVert u_j(s)\rVert\leq\lVert u_0\rVert\frac{M^j|s-s_0|^j}{j!},\qquad s\in J.
-	\]
-	当 \(s<s_0\) 时将积分反向后取绝对值，同一估计仍成立。于是级数 \(u=\sum_{j=0}^{\infty}u_j\) 在 \(J\) 上一致收敛。系数 \(A\) 有界，故可以把求和移入积分，得到上面的积分方程；被积函数连续，微积分基本定理便给出 \(u\in C^1\) 及 \(u'=Au\)。
+	这样做 \(n\) 次得到的函数就是 \(\sum_{j=0}^n v_j\)。我们来证明这列 Picard 逐次逼近收敛，且极限满足积分方程。
 
-	为证唯一性，设两解之差为 \(w\)，则 \(w(s_0)=0\) 且 \(w(s)=\int_{s_0}^s A(t)w(t)\,\mathrm{d}t\)。记 \(K=\max_J\lVert w\rVert\)，反复代入同一积分式，任意 \(j\geq0\) 均有
+	任取含 \(s_0\) 的紧子区间 \(J\subseteq I\)，用 \(\lVert\cdot\rVert\) 表示 Euclid 范数及相应的矩阵算子范数。由连续性，\(M=\max_{t\in J}\lVert A(t)\rVert\) 有限。对 \(j\ge0\)，我们断言
 	\[
-		\lVert w(s)\rVert\leq K\frac{M^j|s-s_0|^j}{j!}.
+		\lVert v_j(s)\rVert\le\lVert u_0\rVert\frac{M^j|s-s_0|^j}{j!}\qquad(s\in J).
 	\]
-	右端随 \(j\to\infty\) 趋于零，故 \(w=0\)。
+	当 \(j=0\) 时两边相等。若对 \(j\) 已成立，在估计积分时令 \(r=|t-s_0|\)。当 \(s<s_0\) 时，换元得到的负号在取范数后消去，因此两种积分方向都给出
+	\[
+		\lVert v_{j+1}(s)\rVert
+		\le \lVert u_0\rVert\frac{M^{j+1}}{j!}
+		\int_0^{|s-s_0|}r^j\,\mathrm{d}r
+		=\lVert u_0\rVert\frac{M^{j+1}|s-s_0|^{j+1}}{(j+1)!}.
+	\]
 
-	每个 \(s\in I\) 都与 \(s_0\) 同处某个这样的紧区间。上述积分项在所有区间上由同一公式定义，因此得到 \(I\) 上的同一个解；无需假定 \(I\) 有界，也不要求 \(A\) 在整个 \(I\) 上有统一上界。矩阵方程 \(F'=AF\) 对每一列应用已证结论；\(F'=FA\) 则先转置，再对每一列应用它。
+	记 \(d=\max_{s\in J}|s-s_0|\)。由于 \(\sum_{j\ge0}(Md)^j/j!\) 收敛，级数 \(u=\sum_{j\ge0}v_j\) 在 \(J\) 上一致收敛，故 \(u\) 连续。又因 \(A\) 在 \(J\) 上有界，\(\sum_{j\ge0}Av_j\) 一致收敛到 \(Au\)。逐项积分便得
+	\[
+		u_0+\int_{s_0}^s A(t)u(t)\,\mathrm{d}t
+		=u_0+\sum_{j=0}^\infty v_{j+1}(s)=u(s).
+	\]
+	被积函数连续，所以 \(u\in C^1(J)\) 且满足所给初值问题。
+
+	若 \(u,\tilde u\) 都是 \(J\) 上的解，令 \(w=u-\tilde u\)，则
+	\[
+		w(s)=\int_{s_0}^s A(t)w(t)\,\mathrm{d}t.
+	\]
+	取 \(K=\max_{t\in J}\lVert w(t)\rVert\)。从 \(\lVert w(s)\rVert\le K\) 出发，每把一个上界代入右端，就能像上面那样多积分一次。归纳得到
+	\[
+		\lVert w(s)\rVert\le K\frac{M^j|s-s_0|^j}{j!}
+		\qquad(j\ge0,\ s\in J).
+	\]
+	令 \(j\to\infty\)，右端趋于零，所以 \(w\equiv0\)。
+
+	每个 \(s\in I\) 都有一个相对于 \(I\) 的邻域，包含在某个含 \(s_0\) 的紧子区间中。上述级数的各项与区间的选取无关，因而在重叠处给出相同的解。这就在整个 \(I\) 上得到一个 \(C^1\) 解，且它在每个这样的紧子区间上都唯一。
+
+	对 \(F'=AF\)，矩阵 \(F\) 的每一列都满足刚才的向量方程。对 \(F'=FA\)，先转置成 \((F^{\mathsf T})'=A^{\mathsf T}F^{\mathsf T}\)，再对 \(F^{\mathsf T}\) 的各列应用同一结论。
 \end{proof}
 
-上述阶乘估计解释了线性方程为何不会在有限的内部参数值处突然失去解：只要系数在这一点附近连续，紧区间上的整串积分仍然收敛。端点若不属于 \(I\)，则可能出现发散。例如 \(u'=u/(1-s)\) 在 \(I=(-\infty,1)\) 上的解可能在 \(s\to1\) 时发散。
+引理保证了解在系数连续的整个区间上存在。即使区间的端点有限，解也未必能延拓到未包含的端点。例如 \(u'=u/(1-s)\) 在 \(I=(-\infty,1)\) 上的解为 \(u(s)=C/(1-s)\)。当 \(C\ne0\) 时，\(|u(s)|\) 随 \(s\to1^-\) 趋于无穷。这与引理相符，因为系数在每个紧子区间上都有界，却不能连续延拓到 \(1\)。
 
 \ProseParagraphBreak
 
-把右手正交标架写成以向量为列的矩阵 \(F=(T,N,B)\)。由\cref{g1:prop:frenet-equations}，我们要解的是
+把 Frenet 标架的三个向量按列排成矩阵 \(F=(T,N,B)\)。由\cref{g1:prop:frenet-equations}，标架方程为
 \begin{equation}
 	\label{g1:eq:frenet-matrix}
 	F'=FA,\qquad
@@ -70,209 +98,277 @@ Frenet 标架所满足的是连续系数线性系统，所需结论是在整个�
 		0&\tau(s)&0
 	\end{pmatrix}.
 \end{equation}
-第一列说 \(T'=\kappa N\)，第二列说 \(N'=-\kappa T+\tau B\)，第三列说 \(B'=-\tau N\)。矩阵 \(A\) 的各列记录导向量在当前标架中的系数，因此乘法写在右边。
+为什么 \(A\) 乘在 \(F\) 的右边？矩阵 \(A\) 的第一列是 \((0,\kappa,0)^{\mathsf T}\)，这是 \(T'\) 在当前标架下的坐标。用 \(F\) 左乘这一列，得到 \(0T+\kappa N+0B=T'\)。同理，\(FA\) 的后两列依次为 \(-\kappa T+\tau B=N'\) 和 \(-\tau N=B'\)。
 
 \ProseParagraphBreak
 
-行列式为 \(1\) 的正交矩阵组成\term[teshuzhengjiaoqun]{特殊正交群}[special orthogonal group]，这里记
+行列式为 \(1\) 的三维正交矩阵组成\term[teshuzhengjiaoqun]{特殊正交群}[special orthogonal group]
 \[
-	\operatorname{SO}(3)\coloneqq\{Q\in M_3(\mathbb R):Q^{\mathsf T}Q=I,\ \det Q=1\}.
+	\operatorname{SO}(3)\coloneqq\{Q\in M_3(\mathbb R):Q^{\mathsf T}Q=I_3,\ \det Q=1\}.
 \]
-它的列向量正好是右手正交标架。\symidx{\(\operatorname{SO}(3)\)：三维特殊正交群}
+其中 \(I_3\) 为三阶单位矩阵。\(F\) 属于这个群，恰好意味着它的三列构成右手单位正交标架。\symidx{\(\operatorname{SO}(3)\)：三维特殊正交群}
+为证明解始终具有这一性质，关键是注意到\eqref{g1:eq:frenet-matrix}中的 \(A\) 满足 \(A^{\mathsf T}=-A\)。
 
 \begin{proposition}
 	\label{g1:prop:skew-frame-orthogonality}
-	设 \(I\subseteq\mathbb R\) 为具有非空内部的区间，\(s_0\in I\)，\(A\colon I\rightarrow M_3(\mathbb R)\) 连续且 \(A^{\mathsf T}=-A\)。设 \(F:I\to M_3(\mathbb R)\) 是方程 \(F'=FA\) 的 \(C^1\) 解，端点导数按单侧理解。若其初值 \(F(s_0)\) 属于 \(\operatorname{SO}(3)\)，则 \(F(s)\in \operatorname{SO}(3)\) 对每个 \(s\in I\) 成立。
+	设 \(I\subseteq\mathbb R\) 为具有非空内部的区间，\(s_0\in I\)，\(A\colon I\rightarrow M_3(\mathbb R)\) 连续且处处斜对称（\(A^{\mathsf T}=-A\)）。设 \(F:I\to M_3(\mathbb R)\) 是方程 \(F'=FA\) 在 \(I\) 上的 \(C^1\) 解。若初值满足 \(F(s_0)\in\operatorname{SO}(3)\)，则对一切 \(s\in I\) 均有 \(F(s)\in\operatorname{SO}(3)\)。
 \end{proposition}
 
 \begin{proof}
-	\cref{g1:lem:linear-frame-ode}给出全区间的 \(C^1\) 解。直接求导可得
+	各列的内积组成矩阵 \(F^{\mathsf T}F\)，但若对它求导，会得到 \(A^{\mathsf T}F^{\mathsf T}F+F^{\mathsf T}FA\)。这两项中间的 \(F^{\mathsf T}F\) 还未知，不能直接抵消。改对 \(FF^{\mathsf T}\) 求导，便可把 \(A\) 和 \(A^{\mathsf T}\) 合在一起，得到
 	\[
-		(FF^{\mathsf T})'=FAF^{\mathsf T}+FA^{\mathsf T}F^{\mathsf T}=0.
+		(FF^{\mathsf T})'
+		=FAF^{\mathsf T}+FA^{\mathsf T}F^{\mathsf T}
+		=F(A+A^{\mathsf T})F^{\mathsf T}=0.
 	\]
-	因此 \(FF^{\mathsf T}=I\)。这使 \(F\) 可逆，且 \(F^{-1}=F^{\mathsf T}\)，从而也有 \(F^{\mathsf T}F=I\)。正交矩阵的行列式只能为 \(1\) 或 \(-1\)；它随 \(s\) 连续，而区间连通，所以只能恒等于初值 \(1\)。
+	因此 \(FF^{\mathsf T}\) 在 \(I\) 上恒等于初值 \(F(s_0)F(s_0)^{\mathsf T}=I_3\)。方阵 \(F\) 有右逆 \(F^{\mathsf T}\)，故可逆且 \(F^{-1}=F^{\mathsf T}\)。这才得到 \(F^{\mathsf T}F=I_3\)。
+
+	正交矩阵的行列式只能取 \(1\) 或 \(-1\)。又因 \(\det F\) 在区间 \(I\) 上连续，且在 \(s_0\) 处等于 \(1\)，它在整个区间上都等于 \(1\)。
 \end{proof}
 
-斜对称性恰好使长度与内积的变化抵消，因而把初值的一次正交条件传播到整个区间。
+所以，给定一个右手单位正交标架作为初值后，解出的第一列始终是单位向量，可以用来确定曲线每一点的前进方向。
 
 \subsection{从标架积分得到曲线}
 \label{g1:subsec:0702:02}
 
-现在可以把“弯曲和扭转决定形状”写成精确结论。条件 \(\kappa>0\) 保证 \(N=T'/\kappa\) 有意义；正则性条件则保证所得曲线确实具有本章用三阶导数定义的经典挠率。
+由\cref{g1:def:frenet-frame}，对 \(C^3\) 单位速率曲线，若 \(\kappa=\lVert\gamma''\rVert>0\)，则 \(\kappa\) 是 \(C^1\) 函数，\(N=\gamma''/\kappa\) 和 \(B=T\times N\) 也都是 \(C^1\) 的，故 \(\tau=-\langle B',N\rangle\) 连续。现在证明，这些必要条件足以从 \(\kappa,\tau\) 重建曲线。
 
 \begin{theorem}
 	\label{g1:thm:space-curve-fundamental}
-	设 \(I\subseteq\mathbb R\) 为具有非空内部的区间，\(\kappa\in C^1(I)\) 处处为正，\(\tau\in C^0(I)\)，端点处的导数按单侧理解。给定 \(s_0\in I\)、点 \(p_0\in\mathbb R^3\) 和右手正交标架 \((T_0,N_0,B_0)\)，存在唯一的 \(C^3\) 单位速率曲线 \(\gamma\colon I\rightarrow\mathbb R^3\)，使其曲率、挠率分别为 \(\kappa,\tau\)，并满足
+	设 \(I\subseteq\mathbb R\) 为具有非空内部的区间，\(\kappa\in C^1(I)\) 处处为正，\(\tau\in C^0(I)\)。给定 \(s_0\in I\)、\(p_0\in\mathbb R^3\) 和一组右手单位正交标架 \((T_0,N_0,B_0)\)。则存在唯一的 \(C^3\) 单位速率曲线 \(\gamma\colon I\to\mathbb R^3\)，其曲率和挠率分别为 \(\kappa,\tau\)，且位置和 Frenet 标架满足
 	\[
 		\gamma(s_0)=p_0,\qquad
 		(T,N,B)(s_0)=(T_0,N_0,B_0).
 	\]
-	这一结论称为\term[quxianjibendingli]{曲线基本定理}[fundamental theorem of space curves]。
+	这一结果称为空间曲线的\term[quxianjibendingli]{曲线基本定理}[fundamental theorem of space curves]。
 \end{theorem}
 
 \begin{proof}
-	用给定的 \(\kappa,\tau\) 组成\eqref{g1:eq:frenet-matrix}中的连续斜对称矩阵，解出初值 \(F(s_0)=(T_0,N_0,B_0)\) 的方程。由\cref{g1:prop:skew-frame-orthogonality}，三个列向量始终是右手正交单位向量。定义
+	用给定的 \(\kappa,\tau\) 组成\eqref{g1:eq:frenet-matrix}中的连续斜对称矩阵 \(A\)。由\cref{g1:lem:linear-frame-ode}，初值问题
+	\[
+		F'=FA,\qquad F(s_0)=(T_0,N_0,B_0)
+	\]
+	在 \(I\) 上有唯一的 \(C^1\) 解 \(F=(T,N,B)\)。由\cref{g1:prop:skew-frame-orthogonality}，它的列向量处处构成右手单位正交标架。要使第一列 \(T\) 成为曲线的单位切向量，同时使 \(\gamma(s_0)=p_0\)，取
 	\begin{equation}
 		\label{g1:eq:curve-frame-integral}
-		\gamma(s)=p_0+\int_{s_0}^s T(t)\,\mathrm{d}t.
+		\gamma(s)=p_0+\int_{s_0}^s T(t)\,\mathrm{d}t\qquad(s\in I).
 	\end{equation}
-	于是 \(\gamma'=T\)，速率恒为 \(1\)。又因 \(T'=\kappa N\)，且 \(\kappa,N\) 都是 \(C^1\) 函数，故 \(T\in C^2\)，从而 \(\gamma\in C^3\)。这一步用到了 \(\kappa\in C^1\)，没有用到 \(\tau\) 可微。
+	由微积分基本定理，\(\gamma'=T\)，故速率恒为 \(1\)。从 \(F\in C^1\) 直接得到的是 \(\gamma\in C^2\)。再看矩阵方程的第一列 \(T'=\kappa N\)，右端的两个因子都是 \(C^1\) 的，所以 \(T\in C^2\)，从而 \(\gamma\in C^3\)。这一步只需 \(\kappa\) 可连续求导，无须对 \(\tau\) 求导。
 
-	曲线的曲率为 \(\lVert\gamma''\rVert=\lVert\kappa N\rVert=\kappa\)。因 \(\kappa>0\)，其主法向量恰为构造中的 \(N\)，副法向量为 \(T\times N=B\)。最后 \(B'=-\tau N\)，所以其挠率 \(-\langle B',N\rangle\) 就是给定的 \(\tau\)。位置及标架的初值也由构造满足。
+	由 \(\gamma''=\kappa N\)、\(\lVert N\rVert=1\) 及 \(\kappa>0\) 得
+	\[
+		\lVert\gamma''\rVert=\kappa,\qquad
+		\frac{\gamma''}{\lVert\gamma''\rVert}=N.
+	\]
+	因此曲率是 \(\kappa\)，主法向量是 \(N\)。标架为右手标架，故副法向量 \(T\times N\) 正是 \(B\)。由方程第三列 \(B'=-\tau N\)，挠率为 \(-\langle B',N\rangle=\tau\)。这也验证了 Frenet 标架的初值。
 
-	任何满足条件的曲线，其 Frenet 标架都解同一矩阵初值问题，故由\cref{g1:lem:linear-frame-ode}与 \(F\) 相同。切向量既相同，位置初值也相同，积分式\eqref{g1:eq:curve-frame-integral}便使曲线相同。
+	若另一条曲线满足定理中的全部条件，由\cref{g1:prop:frenet-equations}，它的 Frenet 标架满足同一个矩阵初值问题，故必为 \(F\)。两条曲线的导数同为 \(T\)，在 \(s_0\) 处的位置也相同。由\eqref{g1:eq:curve-frame-integral}，两条曲线处处相等。
 \end{proof}
 
-若只给连续的正函数 \(\kappa\) 和连续的 \(\tau\)，矩阵方程仍可解，积分仍给出 \(C^2\) 曲线，其 \(N,B\) 为 \(C^1\)。要得到 \(\gamma\in C^3\) 并使用涉及 \(\gamma'''\) 的经典挠率公式，还需加强数据的正则性。相反，若数据都光滑，反复对方程求导可知标架和曲线都光滑。
+若 \(\kappa,\tau\) 都连续且 \(\kappa>0\)，但不要求 \(\kappa\) 可微，同一构造仍给出 \(C^1\) 标架和 \(C^2\) 曲线，且 \(B'=-\tau N\)。此时未必能用\cref{g1:prop:curvature-torsion-formulas}中含三阶导数的公式。例如，取 \(\kappa(s)=1+|s|\)、\(\tau(s)=0\)，重建的曲线在 \(0\) 附近不可能是 \(C^3\) 的，否则正曲率 \(\lVert\gamma''\rVert\) 应在 \(0\) 处可微。若 \(\kappa,\tau\) 都是 \(C^\infty\) 的，则从 \(F'=FA\) 逐次求导可知 \(F\) 和 \(\gamma\) 也都是 \(C^\infty\) 的。
 
 \begin{example}
 	\label{g1:exm:constant-curvature-helix}
-	给定常数 \(\kappa_0>0\)、\(\tau_0\in\mathbb R\)，令 \(\omega=(\kappa_0^2+\tau_0^2)^{1/2}\)。曲线
+	给定常曲率 \(\kappa_0>0\) 和常挠率 \(\tau_0\in\mathbb R\)，怎样找到一条相应的曲线？由\cref{g1:exm:circular-helix-invariants}，圆柱螺线 \(\alpha(t)=(a\cos t,a\sin t,bt)\) 的速率为 \(c=\sqrt{a^2+b^2}\)，所求参数应满足
+	\[
+		\frac a{c^2}=\kappa_0,\qquad
+		\frac b{c^2}=\tau_0,\qquad
+		\kappa_0^2+\tau_0^2=\frac{a^2+b^2}{c^4}=\frac1{c^2}.
+	\]
+	令 \(\omega=\sqrt{\kappa_0^2+\tau_0^2}\)，则 \(c=1/\omega\)，\(a=\kappa_0/\omega^2\)，\(b=\tau_0/\omega^2\)。取 \(s=ct\)，得到
 	\[
 		\gamma(s)=\left(
 			\frac{\kappa_0}{\omega^2}\cos(\omega s),
 			\frac{\kappa_0}{\omega^2}\sin(\omega s),
 			\frac{\tau_0}{\omega}s
-		\right)
+		\right).
 	\]
-	以单位速率运动，因为
+	直接求导可核对单位速率和挠率的符号。切向量为
 	\[
-		T=\left(-\frac{\kappa_0}{\omega}\sin(\omega s),
-		\frac{\kappa_0}{\omega}\cos(\omega s),\frac{\tau_0}{\omega}\right).
+		T(s)=\left(-\frac{\kappa_0}{\omega}\sin(\omega s),
+		\frac{\kappa_0}{\omega}\cos(\omega s),\frac{\tau_0}{\omega}\right),
+		\qquad \lVert T(s)\rVert^2=\frac{\kappa_0^2+\tau_0^2}{\omega^2}=1.
 	\]
-	求导后得到 \(T'=\kappa_0N\)，其中
+	再求导得 \(T'(s)=\kappa_0(-\cos(\omega s),-\sin(\omega s),0)\)，所以曲率是 \(\kappa_0\)，主法向量与副法向量分别为
 	\[
-		N=(-\cos(\omega s),-\sin(\omega s),0),\qquad
-		B=\left(\frac{\tau_0}{\omega}\sin(\omega s),
-		-\frac{\tau_0}{\omega}\cos(\omega s),\frac{\kappa_0}{\omega}\right).
+		\begin{aligned}
+			N(s)&=(-\cos(\omega s),-\sin(\omega s),0),\\
+			B(s)&=T(s)\times N(s)=\left(\frac{\tau_0}{\omega}\sin(\omega s),
+			-\frac{\tau_0}{\omega}\cos(\omega s),\frac{\kappa_0}{\omega}\right).
+		\end{aligned}
 	\]
-	直接计算 \(B'=-\tau_0N\)，所以曲率、挠率确为 \(\kappa_0,\tau_0\)。当 \(\tau_0=0\) 时得到半径 \(1/\kappa_0\) 的圆；当 \(\tau_0\ne0\) 时，第三坐标严格单调，得到不闭合的圆柱螺线。因而“曲率、挠率都是常数”并不蕴含闭合。
+	于是 \(B'(s)=\tau_0(\cos(\omega s),\sin(\omega s),0)=-\tau_0N(s)\)，挠率确为 \(\tau_0\)。
+
+	若 \(\tau_0=0\)，这条曲线是半径 \(1/\kappa_0\) 的圆。若 \(\tau_0\ne0\)，则第三坐标严格单调，曲线不闭合。特别地，取 \(L=2\pi/\omega\)，沿螺线走过长度 \(L\)，三个标架向量都回到原值，位置却改变了
+	\[
+		\gamma(s+L)-\gamma(s)=\left(0,0,\frac{2\pi\tau_0}{\omega^2}\right).
+	\]
+	位移的第三个分量与 \(\tau_0\) 同号。
 \end{example}
 
-平面情形还能少解一个方程。由\cref{g1:def:signed-plane-curvature}，有向曲率 \(k\) 测量切向量向左转的速率。它可以为负，也可以经过零；只要改用转角，便不用除以曲率。
+平面上有固定的逆时针旋转 \(J(x,y)=(-y,x)\)，给定单位切向量 \(T\) 就确定了左法向量 \(JT\)。由\cref{g1:def:signed-plane-curvature}，有向曲率 \(k\) 满足 \(T'=kJT\)。用切向角表示 \(T\)，只需积分 \(k\) 就能求出这个角度，即使 \(k\) 变号或在一段区间上恒为零也一样。
 
 \begin{proposition}
 	\label{g1:prop:plane-curve-reconstruction}
-	设 \(I\subseteq\mathbb R\) 为具有非空内部的区间，\(k\colon I\rightarrow\mathbb R\) 连续，端点处的导数按单侧理解。给定 \(s_0\in I\)、\(p_0\in\mathbb R^2\) 、\(\theta_0\in\mathbb R\) 及初始单位切向量 \((\cos\theta_0,\sin\theta_0)\)，令
+	设 \(I\subseteq\mathbb R\) 为具有非空内部的区间，\(k\colon I\to\mathbb R\) 连续。给定 \(s_0\in I\)、\(p_0\in\mathbb R^2\) 和 \(\theta_0\in\mathbb R\)，令
 	\[
-		\theta(s)=\theta_0+\int_{s_0}^s k(t)\,\mathrm{d}t,\qquad
-		\gamma(s)=p_0+\int_{s_0}^s(\cos\theta(t),\sin\theta(t))\,\mathrm{d}t.
+		\begin{aligned}
+			\theta(s)&=\theta_0+\int_{s_0}^s k(t)\,\mathrm{d}t,\\
+			\gamma(s)&=p_0+\int_{s_0}^s(\cos\theta(t),\sin\theta(t))\,\mathrm{d}t.
+		\end{aligned}
 	\]
-	那么 \(\gamma\) 是具有这些初值和有向曲率 \(k\) 的唯一 \(C^2\) 单位速率平面曲线。
+	则 \(\gamma\colon I\to\mathbb R^2\) 是唯一具有有向曲率 \(k\) 且满足 \(\gamma(s_0)=p_0\)、\(\gamma'(s_0)=(\cos\theta_0,\sin\theta_0)\) 的 \(C^2\) 单位速率曲线。
 \end{proposition}
 
 \begin{proof}
-	定义式给出 \(\gamma'=T=(\cos\theta,\sin\theta)\)，而
+	因 \(k\) 连续，\(\theta\) 是 \(C^1\) 函数，故 \(\gamma\in C^2\)。由积分公式，\(\gamma(s_0)=p_0\)，且 \(T=\gamma'=(\cos\theta,\sin\theta)\) 是具有指定初值的单位向量。再求导得
 	\[
-		T'=k(-\sin\theta,\cos\theta)=kJT,\qquad J(x,y)=(-y,x).
+		T'=\theta'(-\sin\theta,\cos\theta)=kJT,\qquad J(x,y)=(-y,x).
 	\]
-	故 \(\det(T,T')=k\)，曲线为 \(C^2\) 且速率为 \(1\)。反之，任意具有有向曲率 \(k\) 的单位速率曲线都满足 \(\langle T,T'\rangle=0\) 以及 \(\det(T,T')=k\)，所以 \(T'=kJT\)。这是连续系数线性方程，指定初始切向量后由\cref{g1:lem:linear-frame-ode}唯一；再指定起点便唯一确定其积分。
+	故有向曲率为 \(\det(T,T')=k\det(T,JT)=k\)。反过来，任何满足命题条件的曲线，其单位切向量都满足 \(T'=kJT\)。由\cref{g1:lem:linear-frame-ode}，这个线性方程的解由初值唯一确定。再从同一个 \(p_0\) 出发积分，就得到同一条曲线。将 \(\theta_0\) 改变 \(2\pi\) 的整数倍也不改变初始切向量。
 \end{proof}
 
-\subsection{刚性变换意义下的唯一性}
+\subsection{保定向刚性变换下的唯一性}
 \label{g1:subsec:0702:03}
 
-存在性定理指定了位置和整个标架，因而得到逐点相等的唯一性。通常说“不变量决定曲线”，并没有指定曲线在房间里的起点和朝向，此时应把平移与旋转造成的差别除去。\cref{g1:thm:isometry-affine}已经证明，Euclid 等距变换恰有形式 \(x\mapsto Qx+b\)，其中 \(Q\) 正交；保定向时还要求 \(\det Q=1\)。
+\cref{g1:thm:space-curve-fundamental}固定了曲线在 \(s_0\) 处的位置和标架。若只给定曲率与挠率，改变这些初值会怎样？由\cref{g1:thm:isometry-affine}，Euclid 等距变换具有形式 \(x\mapsto Qx+b\)，其中 \(Q\) 正交。要求它保定向，就要取 \(\det Q=1\)。我们将用 \(Q\) 对齐两个初始标架，再用平移对齐两个初始位置。
 
 \begin{proposition}
 	\label{g1:prop:curve-rigid-uniqueness}
-	设 \(I\subseteq\mathbb R\) 为具有非空内部的区间，\(\gamma_1,\gamma_2\colon I\rightarrow\mathbb R^3\) 是其上的 \(C^3\) 单位速率曲线，曲率处处为正。若它们在同一参数 \(s\) 下有相同的曲率 \(\kappa(s)\) 和挠率 \(\tau(s)\)，则存在唯一的保定向 Euclid 等距变换 \(x\mapsto Qx+b\)，使
+	设 \(I\subseteq\mathbb R\) 为具有非空内部的区间，\(\gamma_1,\gamma_2\colon I\to\mathbb R^3\) 是 \(C^3\) 单位速率曲线，曲率处处为正。若它们在同一参数 \(s\) 下有相同的曲率 \(\kappa(s)\) 和挠率 \(\tau(s)\)，则存在唯一的保定向 Euclid 等距变换 \(x\mapsto Qx+b\)，使
 	\[
 		\gamma_2(s)=Q\gamma_1(s)+b\qquad(s\in I).
 	\]
-	平面 \(C^2\) 单位速率曲线具有相同有向曲率时，也由唯一的保定向平面等距变换联系，不要求曲率非零。
+	若 \(\gamma_1,\gamma_2\colon I\to\mathbb R^2\) 是在同一参数 \(s\) 下有相同有向曲率 \(k(s)\) 的 \(C^2\) 单位速率曲线，则同样存在唯一的保定向平面等距变换使上式成立。这里允许 \(k\) 取零值。
 \end{proposition}
 
 \begin{proof}
-	固定 \(s_0\in I\)，令两曲线的右手 Frenet 标架为 \(F_1,F_2\)，取
+	先看空间曲线。固定 \(s_0\in I\)，记两条曲线的 Frenet 标架矩阵为 \(F_1,F_2\)。要把第一组初始标架的每一列送到第二组的对应列，须有 \(QF_1(s_0)=F_2(s_0)\)。因 \(F_1(s_0)^{-1}=F_1(s_0)^{\mathsf T}\)，取
 	\[
 		Q=F_2(s_0)F_1(s_0)^{\mathsf T},\qquad
 		b=\gamma_2(s_0)-Q\gamma_1(s_0).
 	\]
-	则 \(Q\in \operatorname{SO}(3)\)。因为数据相同，\(QF_1\) 和 \(F_2\) 满足同一方程 \(F'=FA\) 及同一初值，故相等。其第一列给出 \(\gamma_2'=Q\gamma_1'\)，积分即得所需等式。
+	两个初始标架都属于 \(\operatorname{SO}(3)\)，所以 \(Q\in\operatorname{SO}(3)\)。由两条曲线的 \(\kappa,\tau\) 相同，\(F_1,F_2\) 满足同一个方程\eqref{g1:eq:frenet-matrix}。这里 \(Q\) 作用在空间向量上，须乘在标架矩阵的左边。由于 \(Q\) 为常矩阵，
+	\[
+		(QF_1)'=QF_1'=(QF_1)A,\qquad (QF_1)(s_0)=F_2(s_0).
+	\]
+	由\cref{g1:lem:linear-frame-ode}，\(QF_1=F_2\)。取第一列得 \(\gamma_2'=Q\gamma_1'\)。从 \(s_0\) 积分就得 \(\gamma_2=Q\gamma_1+b\)。
 
-	若另一个保定向刚性变换也逐参数匹配两曲线，对等式求一、二阶导数，得到它必须把 \(T_1(s_0)\)、\(N_1(s_0)\) 分别送到 \(T_2(s_0)\)、\(N_2(s_0)\)。保定向性又强制它把 \(B_1=T_1\times N_1\) 送到 \(B_2\)，因此正交部分必为 \(Q\)，平移部分再由起点确定。
+	若保定向等距变换 \(x\mapsto\widetilde Qx+\widetilde b\) 也满足 \(\gamma_2=\widetilde Q\gamma_1+\widetilde b\)，对这个等式求一阶和二阶导数，得到
+	\[
+		\widetilde Q T_1=T_2,\qquad
+		\widetilde Q(\kappa N_1)=\kappa N_2.
+	\]
+	由 \(\kappa>0\) 得 \(\widetilde QN_1=N_2\)。两组标架都为右手标架，而 \(\widetilde Q\) 保持正交性和定向，故它还必须将第三个单位向量 \(B_1\) 送到 \(B_2\)。因此 \(\widetilde QF_1(s_0)=F_2(s_0)\)，从而 \(\widetilde Q=Q\)。代入 \(s_0\) 处的位置就得 \(\widetilde b=b\)。
 
-	平面上，取唯一把初始单位切向量 \(T_1(s_0)\) 送到 \(T_2(s_0)\) 的旋转 \(Q\)，同样指定平移。旋转与 \(J\) 交换，故 \(QT_1\) 和 \(T_2\) 满足同一个方程 \(T'=kJT\) 及初值，于是曲线重合。唯一性只需初始切向量和起点。
+	在平面上，保定向正交变换将 \(T_1(s_0)\) 送到 \(T_2(s_0)\) 时，也须将 \(JT_1(s_0)\) 送到 \(JT_2(s_0)\)。这两组正向单位正交基唯一确定一个旋转 \(Q\in\operatorname{SO}(2)\)。平面旋转彼此可交换，故 \(QJ=JQ\)，于是
+	\[
+		(QT_1)'=kQJT_1=kJ(QT_1).
+	\]
+	所以 \(QT_1\) 与 \(T_2\) 满足同一方程，初值也相同，故 \(QT_1=T_2\)。再取 \(b=\gamma_2(s_0)-Q\gamma_1(s_0)\) 并积分即可。任何满足条件的保定向等距变换都要对齐这两个初始切向量和初始位置，因而只能取上述 \(Q,b\)。
 \end{proof}
 
-这里比较的是同一弧长参数下的函数。若先移动弧长原点，数据也要作相同平移；若逆转参数方向，也要先按\secref{g1:sec:0701}的变换规则重写数据。
+这里比较的是参数曲线。由\cref{g1:prop:arc-length-param}，若两次弧长参数化的原点或方向不同，应先把参数对齐。平移参数原点时，各不变量随之平移。若取 \(\widetilde\gamma(s)=\gamma(c-s)\)，则由\subsecref{g1:subsec:0701:03}中参数反向的计算，空间曲线有 \(\widetilde\kappa(s)=\kappa(c-s)\)、\(\widetilde\tau(s)=\tau(c-s)\)，平面曲线则有 \(\widetilde k(s)=-k(c-s)\)。
 
 \ProseParagraphBreak
 
-还需分清参数反向与环境反射。若 \(\widetilde\gamma=Q\gamma+b\)，其中 \(Q\in O(3)\)，则 \(\widetilde T=QT\)、\(\widetilde N=QN\)，但
+现在保持参数不变，只对环境空间施行等距变换 \(\widetilde\gamma=Q\gamma+b\)。由 \(\widetilde T=QT\) 和 \(\widetilde T'=QT'\) 得 \(\widetilde\kappa=\kappa\)，在正曲率处有 \(\widetilde N=QN\)。要计算 \(\widetilde B\)，对任意 \(w\in\mathbb R^3\) 考察
 \[
-	\widetilde B=\widetilde T\times\widetilde N=(\det Q)QB.
+	\begin{aligned}
+		\langle\widetilde T\times\widetilde N,Qw\rangle
+		&=\det(QT,QN,Qw)\\
+		&=(\det Q)\langle B,w\rangle
+		=\langle(\det Q)QB,Qw\rangle .
+	\end{aligned}
 \]
-这个叉积变换式可由 \(\langle u\times v,w\rangle=\det(u,v,w)\) 及正交矩阵的行列式直接验证。因此
+因 \(Qw\) 遍历整个空间，故 \(\widetilde B=(\det Q)QB\)。求导后得到
 \[
-	\widetilde\kappa=\kappa,\qquad
-	\widetilde\tau=-\langle\widetilde B',\widetilde N\rangle=(\det Q)\tau.
+	\widetilde\tau=-\langle\widetilde B',\widetilde N\rangle
+	=-(\det Q)\langle QB',QN\rangle=(\det Q)\tau.
 \]
-环境反射把挠率变号；空间曲线的参数反向则不把挠率变号。若允许全部 Euclid 等距变换来比较曲线，相同曲率且挠率相反的一对曲线也可以互为镜像，挠率的整体改号对应镜像。
+因此一次空间反射使挠率在所有参数处同时变号。反过来，若同一区间上两条 \(C^3\) 单位速率空间曲线的正曲率相同，挠率处处相反，先将第一条曲线关于一个固定平面反射，便可由\cref{g1:prop:curve-rigid-uniqueness}用保定向等距变换把它送到第二条曲线。复合起来就得到一个反定向等距变换。
 
 \subsection{周期数据的曲线闭合判据}
 \label{g1:subsec:0702:04}
 
-闭合要求走过一周的总位移为零，并要求参数接点处的切向量与法向量相容。标架方程的初值唯一性可以把这两项条件写成一周后的数据。
+在\cref{g1:exm:constant-curvature-helix}中，曲率、挠率处处为常数，走过一圈后标架也回到了原值，曲线却可能沿轴向移动了一段距离。一般地，若 \(\kappa,\tau\) 以 \(L\) 为周期，走过长度 \(L\) 后，标架和位置各有什么变化？这里按\cref{g1:def:regular-closed-curve}讨论参数曲线的周期性，\(L\) 不必是最小正周期。
 
 \begin{proposition}
 	\label{g1:prop:periodic-curve-closure}
-	设 \(L>0\)，\(\kappa\in C^1(\mathbb R)\) 为处处正的 \(L\) 周期函数，\(\tau\in C^0(\mathbb R)\) 也为 \(L\) 周期函数。令 \(A=\begin{psmallmatrix}0&-\kappa&0\\\kappa&0&-\tau\\0&\tau&0\end{psmallmatrix}\)，取任意 \(F(0)\in\operatorname{SO}(3)\)，以 \(F:\mathbb R\to M_3(\mathbb R)\) 解 \(F'=FA\)，即\eqref{g1:eq:frenet-matrix}。以 \(T\) 记 \(F\) 的第一列，给定 \(p_0\in\mathbb R^3\)，并令 \(\gamma(s)=p_0+\int_0^sT(t)\,\mathrm{d}t\)。则 \(\gamma\) 为 \(L\) 周期曲线，当且仅当
+	设 \(L>0\)，\(\kappa\in C^1(\mathbb R)\)、\(\tau\in C^0(\mathbb R)\) 都以 \(L\) 为周期，且 \(\kappa>0\)。给定 \(p_0\in\mathbb R^3\) 和 \(F_0\in\operatorname{SO}(3)\)，由\cref{g1:thm:space-curve-fundamental}重建单位速率曲线 \(\gamma\colon\mathbb R\to\mathbb R^3\)，使 \(\gamma(0)=p_0\)，Frenet 标架 \(F=(T,N,B)\) 满足 \(F(0)=F_0\)。则 \(\gamma\) 以 \(L\) 为周期，当且仅当
 	\begin{equation}
 		\label{g1:eq:space-closure-conditions}
 		F(L)=F(0),\qquad \int_0^L T(s)\,\mathrm{d}s=0.
 	\end{equation}
-	此时它给出 \(\mathbb R/L\mathbb Z\) 上的 \(C^3\) 正则参数曲线，但不一定单射。条件是否成立与初始位置和右手标架的选择无关。
+	条件是否成立与 \(p_0,F_0\) 的选择无关。条件成立时，\(\gamma\) 给出 \(\mathbb R/L\mathbb Z\) 上的 \(C^3\) 正则曲线，这条曲线未必单射。
 \end{proposition}
 
 \begin{proof}
-	若 \(\gamma\) 为 \(L\) 周期，则 \(\gamma'\)、\(\gamma''\) 也为 \(L\) 周期。由 \(T=\gamma'\)、\(N=\gamma''/\kappa\) 以及 \(B=T\times N\)，可知 \(F(L)=F(0)\)；积分条件就是 \(\gamma(L)-\gamma(0)=0\)。
+	若 \(\gamma(s+L)=\gamma(s)\) 对所有 \(s\) 成立，则 \(\gamma'\)、\(\gamma''\) 也以 \(L\) 为周期。由 \(T=\gamma'\)、\(N=\gamma''/\kappa\) 和 \(B=T\times N\)，三个标架向量都以 \(L\) 为周期，故 \(F(L)=F(0)\)。又有 \(\int_0^L T(s)\,\mathrm{d}s=\gamma(L)-\gamma(0)=0\)。
 
-	反过来，由系数的周期性，函数 \(F(s+L)\) 和 \(F(s)\) 解同一矩阵方程。它们在 \(s=0\) 的值相同，唯一性便给出 \(F(s+L)=F(s)\) 对所有 \(s\) 成立。特别地 \(T\) 周期，故函数 \(\int_s^{s+L}T(t)\,\mathrm{d}t\) 的导数为 \(T(s+L)-T(s)=0\)，它恒等于 \(\int_0^L T(t)\,\mathrm{d}t=0\)。于是 \(\gamma(s+L)=\gamma(s)\)。
+	反过来，先只用标架条件 \(F(L)=F(0)\)。令 \(A\) 为\eqref{g1:eq:frenet-matrix}中的系数矩阵，\(G(s)=F(s+L)\)。由于 \(A(s+L)=A(s)\)，有
+	\[
+		G'(s)=F(s+L)A(s+L)=G(s)A(s),\qquad G(0)=F(0).
+	\]
+	由\cref{g1:lem:linear-frame-ode}得 \(G=F\)。特别地，\(T(s+L)=T(s)\)，所以位移 \(D(s)=\gamma(s+L)-\gamma(s)\) 满足
+	\[
+		D'(s)=T(s+L)-T(s)=0.
+	\]
+	因此 \(D(s)\) 恒等于 \(D(0)=\int_0^L T(t)\,\mathrm{d}t\)。再用位移条件便得 \(D(s)=0\)，即 \(\gamma\) 以 \(L\) 为周期。
 
-	周期的 \(C^3\) 函数可通过商映射 \(\mathbb R\to\mathbb R/L\mathbb Z\) 下降：在每个长度小于 \(L\) 的坐标弧内用原函数表示，重叠处只差整数倍 \(L\) 的参数平移，因而各阶导数相容；速率仍为 \(1\)。改变初始位置只平移曲线，改变右手标架则使所有 \(F,T\) 同时左乘一个固定的 \(Q\in \operatorname{SO}(3)\)。这些操作都不改变\eqref{g1:eq:space-closure-conditions}中的两个等式是否成立。
+	改变初值后，设新的初始标架为 \(\widehat F_0\)，取 \(R=\widehat F_0F_0^{\mathsf T}\)。由\cref{g1:prop:curve-rigid-uniqueness}的证明，新标架为 \(RF\)，新位移为 \(RD\)。因为 \(R\) 可逆，且平移不影响标架和位移，两个条件是否成立均不变。
+
+	最后，由 \([s]\mapsto\gamma(s)\) 可在 \(\mathbb R/L\mathbb Z\) 上定义一条曲线。每个长度小于 \(L\) 的开区间都可作相应圆弧的参数区间。在重叠处，参数局部只相差 \(L\) 的整数倍，故函数值及前三阶导数相合，速率仍为 \(1\)。
 \end{proof}
 
-为看清周期性实际给出的内容，令 \(Q=F(L)F(0)^{\mathsf T}\)。即使 \(Q\ne I\)，方程唯一性仍然给出 \(F(s+L)=QF(s)\)。进一步积分得到
+即使标架没有复原，周期数据仍然保证每一段与后一段之间有相同的刚性变换。令 \(Q=F(L)F(0)^{\mathsf T}\)。由 \(QF(0)=F(L)\)，\(QF(s)\) 和 \(F(s+L)\) 是同一标架方程的同初值解，故 \(F(s+L)=QF(s)\)。取第一列，从 \(0\) 到 \(s\) 积分，得到
 \[
-	\gamma(s+L)=Q\gamma(s)+\bigl(\gamma(L)-Q\gamma(0)\bigr).
+	\gamma(s+L)-\gamma(L)=Q\bigl(\gamma(s)-\gamma(0)\bigr).
 \]
-所以周期数据保证，相邻两段长度 \(L\) 的曲线之间都相差同一个刚性运动；只有满足闭合条件时，这种重复才成为逐参数的闭合。
+所以从 \(\gamma(s)\) 到 \(\gamma(s+L)\) 的刚性变换为 \(x\mapsto Qx+\gamma(L)-Q\gamma(0)\)。\eqref{g1:eq:space-closure-conditions}恰好要求 \(Q=I_3\) 且平移部分为零。
 
 \ProseParagraphBreak
 
-平面上，若 \(k\) 是连续的 \(L\) 周期函数，则\cref{g1:prop:plane-curve-reconstruction}把闭合条件化为
+在平面上，给定连续的 \(L\) 周期有向曲率 \(k\colon\mathbb R\to\mathbb R\)，取 \(\theta(s)=\theta_0+\int_0^s k(t)\,\mathrm{d}t\)。由\cref{g1:prop:plane-curve-reconstruction}重建的曲线以 \(L\) 为周期，当且仅当
 \begin{equation}
 	\label{g1:eq:plane-closure-conditions}
 	\int_0^L k(s)\,\mathrm{d}s\in2\pi\mathbb Z,\qquad
 	\int_0^L \cos\theta(s)\,\mathrm{d}s=0,\qquad
 	\int_0^L \sin\theta(s)\,\mathrm{d}s=0.
 \end{equation}
-第一个条件是切向量回到初始方向，后两个条件是位置回到起点。其充分性来自 \(T(s+L)=T(s)\) 与位移为零；必要性则由闭曲线的切向量周期和积分式得到。总转角为整周不能代替位移条件。
+事实上，\(k\) 的周期性给出
+\[
+	\theta(s+L)-\theta(s)=\int_s^{s+L}k(t)\,\mathrm{d}t=\int_0^L k(t)\,\mathrm{d}t.
+\]
+故第一个条件等价于 \(T=(\cos\theta,\sin\theta)\) 以 \(L\) 为周期。后两个条件表示 \(\gamma(L)-\gamma(0)\) 的两个分量都为零。若 \(\gamma\) 以 \(L\) 为周期，这三项自然成立。反过来，只要 \(T\) 以 \(L\) 为周期，\(\gamma(s+L)-\gamma(s)\) 就是常向量，因而在 \(s=0\) 处检查一次位移就够了。
 
 \begin{example}
 	\label{g1:exm:turning-with-displacement}
-	取 \(0<\varepsilon<1\)，先以转角 \(\theta\) 为参数，定义
+	切向量转过一周，位置是否一定复原？把切向角 \(\theta\) 作为参数，令曲线在切向量朝右时比朝左时走得更远。取 \(0<\varepsilon<1\)，规定每单位转角对应的弧长为 \(1+\varepsilon\cos\theta\)。于是
+	\[
+		r'(\theta)=(1+\varepsilon\cos\theta)(\cos\theta,\sin\theta).
+	\]
+	从 \(r(0)=(0,0)\) 出发，利用 \(\cos^2\theta=(1+\cos2\theta)/2\) 逐分量积分得
 	\[
 		r(\theta)=\left(
 			\sin\theta+\varepsilon\left(\frac{\theta}{2}+\frac{\sin2\theta}{4}\right),
 			1-\cos\theta+\frac{\varepsilon}{2}\sin^2\theta
 		\right).
 	\]
-	其导数为
+	速率 \(1+\varepsilon\cos\theta\ge1-\varepsilon>0\)，故弧长函数
 	\[
-		r'(\theta)=(1+\varepsilon\cos\theta)(\cos\theta,\sin\theta),
+		s(\theta)=\int_0^\theta(1+\varepsilon\cos u)\,\mathrm{d}u
+		=\theta+\varepsilon\sin\theta
 	\]
-	速率严格为正。弧长为 \(s=\theta+\varepsilon\sin\theta\)，这是严格递增且映满 \(\mathbb R\) 的光滑函数；令其反函数为 \(\theta(s)\)。于是 \(\gamma(s)=r(\theta(s))\) 是单位速率曲线，有向曲率
+	严格递增。又因 \(s(\theta)-\theta\) 有界，\(s\) 映满 \(\mathbb R\)。记其反函数为 \(\theta(s)\)。由链式法则，\(\gamma(s)=r(\theta(s))\) 的导数为 \((\cos\theta(s),\sin\theta(s))\)，故 \(\gamma\) 具有单位速率，其有向曲率是
 	\[
-		k(s)=\frac{1}{1+\varepsilon\cos\theta(s)}>0.
+		k(s)=\frac{\mathrm d\theta}{\mathrm ds}=\frac{1}{1+\varepsilon\cos\theta(s)}>0.
 	\]
-	由 \(s(\theta+2\pi)=s(\theta)+2\pi\)，得 \(\theta(s+2\pi)=\theta(s)+2\pi\)，故 \(k\) 以 \(L=2\pi\) 为周期，切向量也恰转一周。但是
+	由 \(s(\theta+2\pi)=s(\theta)+2\pi\) 得 \(\theta(s+2\pi)=\theta(s)+2\pi\)。故 \(k\) 以 \(L=2\pi\) 为周期，切向量也恰转过一周。然而
 	\[
 		\gamma(2\pi)-\gamma(0)=r(2\pi)-r(0)=(\pi\varepsilon,0)\ne0.
 	\]
-	因此它满足标架接合条件却不满足位移条件。把它放入 \(\mathbb R^3\) 的水平面，便同时得到 \(\kappa=k>0,\tau=0\) 的空间反例。
+	这正是\cref{g1:fig:closure-displacement}所示的情形。曲线满足\eqref{g1:eq:plane-closure-conditions}的总转角条件，沿第一坐标轴的位移却不为零。把它放在 \(\mathbb R^3\) 的水平面内，由于 \(k>0\)，有 \(\kappa=k\)、\(N=JT\)，而 \(B=(0,0,1)\) 恒定，故 \(\tau=0\)。这样也得到标架复原而位置不复原的空间曲线。
 \end{example}
 
 \begin{figure}[htbp]
@@ -282,8 +378,26 @@ Frenet 标架所满足的是连续系数线性系统，所需结论是在整个�
 	\label{g1:fig:closure-displacement}
 \end{figure}
 
-正面的例子是 \(k(s)=1/R\)、\(L=2\pi R\)，取初始切向量为 \((1,0)\)，积分得到
+反过来，位置复原也未必使切向量复原。仍以切向角 \(\theta\) 为参数，令
+\[
+	\rho(\theta)=1+a\cos\frac{4\theta}{3},\quad 0<a<1,\qquad
+	r'(\theta)=\rho(\theta)(\cos\theta,\sin\theta).
+\]
+取总转角 \(3\pi\)，使首尾切向量相反。选择系数 \(a\) 来抵消沿第二坐标轴的位移。由积化和差公式，
+\[
+	\begin{aligned}
+		\int_0^{3\pi}\cos\theta\cos\frac{4\theta}{3}\,\mathrm{d}\theta&=0,\\
+		\int_0^{3\pi}\sin\theta\cos\frac{4\theta}{3}\,\mathrm{d}\theta
+		&=\frac12\int_0^{3\pi}\left(\sin\frac{7\theta}{3}-\sin\frac{\theta}{3}\right)\,\mathrm{d}\theta\\
+		&=\frac37-3=-\frac{18}7.
+	\end{aligned}
+\]
+故 \(r(3\pi)-r(0)=(0,2-18a/7)\)。取 \(a=7/9\)，总位移就为零。由 \(\rho\ge2/9\)、\(\rho(\theta+3\pi)=\rho(\theta)\) 及 \(\int_0^{3\pi}\rho(\theta)\,\mathrm{d}\theta=3\pi\)，弧长函数 \(s(\theta)=\int_0^\theta\rho(u)\,\mathrm{d}u\) 仍有全局反函数，且 \(s(\theta+3\pi)=s(\theta)+3\pi\)。因此有向曲率 \(k(s)=1/\rho(\theta(s))\) 以 \(3\pi\) 为周期。曲线在 \(s=3\pi\) 时回到出发位置，切向量却反向，故 \(3\pi\) 不是这条参数曲线的周期。
+
+\ProseParagraphBreak
+
+最后取 \(R>0\)、\(k(s)=1/R\)、\(L=2\pi R\)，并令 \(\gamma(0)=(0,0)\)、\(\theta(0)=0\)。积分得 \(\theta(s)=s/R\)，
 \[
 	\gamma(s)=\bigl(R\sin(s/R),R(1-\cos(s/R))\bigr).
 \]
-三项闭合条件都成立，曲线恰为圆。若改用周期 \(4\pi R\)，同一公式仍满足条件，却把圆走了两遍。简单性还要求一个周期内只经过每个点一次。
+总转角为 \(2\pi\)，两个方向上的位移都为零，曲线恰好绕半径为 \(R\) 的圆周一遍。若把周期取为 \(4\pi R\)，\eqref{g1:eq:plane-closure-conditions}仍成立，但此时 \(\gamma(0)=\gamma(2\pi R)\) 对应参数圆周上的两个不同点。要得到简单闭曲线，还须检验 \(\gamma\) 在一个半开周期区间 \([0,L)\) 上单射。

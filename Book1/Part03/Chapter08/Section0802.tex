@@ -15,43 +15,52 @@
 \section{法向几何与第二基本形式}
 \label{g1:sec:0802}
 
-一张纸卷成圆柱后，小范围内的长度和角度没有改变，切平面却随着位置转动。第一基本形式记录前一种信息；要描述后一种变化，就应比较邻近点的法向量。曲线只有一个切方向，曲面在一点有整整一圈方向，因此需要一个线性算子同时记录沿各方向前进时法向量怎样变化。以下曲面均用光滑浸入 \(X:U\to\mathbb R^3\) 表示，其中 \(U\subset\mathbb R^2\) 为开集；讨论在参数邻域中进行，自交处的不同分支分别处理。
+把平纸卷成圆柱面，沿纸面量得的长度和角度都不变。可是，纸面上的单位法向量原来处处相同，现在沿圆周走时不断转动，沿母线走时却保持不变。怎样在一点处同时记录沿各个方向的法向变化？把单位法向量看作参数的函数，它的微分就给出了所需的线性映射。
+
+\ProseParagraphBreak
+
+本节用光滑浸入 \(X\colon U\to\mathbb R^3\) 表示曲面，其中 \(U\subseteq\mathbb R^2\) 为开集。以下构造都在选定的参数邻域中进行，自交处的不同分支分别处理。
 
 \subsection{Gauss 映射和形算子}
 \label{g1:subsec:0802:01}
 
-令 \(X_i=\partial X/\partial u^i\)。\cref{g1:def:surface-immersion}的正则性条件保证 \(X_1\times X_2\ne0\)，因而在每张参数片上可以选择光滑单位法向
+令 \(X_i=\partial_iX\)，其中 \(\partial_i=\partial/\partial u^i\)。由\cref{g1:def:surface-immersion}，\(X_1,X_2\) 线性无关。用\cref{g1:def:first-fundamental-form}中的记号，\(\lVert X_1\times X_2\rVert^2=EG-F^2=D>0\)。因此可取光滑单位法向场
 \[
-	n=\frac{X_1\times X_2}{\sqrt D},\qquad
-	D=EG-F^2,\quad E=\langle X_1,X_1\rangle,\quad F=\langle X_1,X_2\rangle,\quad G=\langle X_2,X_2\rangle.
+	n=\frac{X_1\times X_2}{\sqrt D}.
 \]
-也可以选相反的 \(n\)。以下先固定这一选择；曲面若不能作整体的法向选择，这些构造仍可在每张小参数片上使用。
+也可以取相反的 \(-n\)。即使整张曲面上不能连续选取单位法向，例如在 Möbius 带上，这两种选择在每张局部参数片上仍然存在。以下先固定其中一种。
 
-\begin{definition}[Gauss 映射与形算子]\label{g1:def:shape-operator}
-	设 \(U\subseteq\mathbb R^2\) 为开集，\(X:U\to\mathbb R^3\) 为光滑浸入，\(n:U\to S^2\) 为一个光滑单位法向场，记 \(X_i=\partial_iX\)、\(n_i=\partial_in\)。把每一点送到其单位法向的映射 \(n\) 称为\term[Gaussyingshe]{Gauss 映射}[Gauss map]\footnote{高斯（Carl Friedrich Gauss，1777--1855），德国数学家，在数论、微分几何与测地学等领域作出重要贡献。}。对每个参数点 \(q\in U\)，令 \(p=X(q)\)，并在这一参数分支上定义\term[xingsuanzi]{形算子}[shape operator]
+\begin{definition}\label{g1:def:shape-operator}
+	设 \(U\subseteq\mathbb R^2\) 为开集，\(X:U\to\mathbb R^3\) 为光滑浸入，\(n:U\to S^2\) 为一个光滑单位法向场，记 \(X_i=\partial_iX\)、\(n_i=\partial_in\)。把每一点送到其单位法向的映射 \(n\) 称为\term[Gaussyingshe]{Gauss 映射}[Gauss map]\footnote{高斯（Carl Friedrich Gauss，1777--1855），德国数学家，在数论、微分几何与测地学等领域作出重要贡献。}。在每个参数点 \(q\in U\) 所选定的分支上定义\term[xingsuanzi]{形算子}[shape operator]
 	\[
 		S_q:\mathrm{T}_qX\longrightarrow \mathrm{T}_qX,\qquad
 		S_q\!\left(\sum_i a^iX_i\right)=-\sum_i a^i n_i.
 	\]
-	它也记为 \(S=-\mathrm dn\)，其中用 \(\mathrm dX\) 把参数切向量与曲面切向量对应起来。
+	这里各向量均在 \(q\) 处取值。用 \(\mathrm dX_q\) 把参数向量与曲面切向量对应起来后，简记 \(S=-\mathrm dn\)。
 	\symidx{\(S\)：曲面的形算子 \(S=-\mathrm dn\)}
 \end{definition}
 
-形算子的定义使用切平面与法向量正交补的识别。\(X_1,X_2\) 线性无关，所以系数 \(a^i\) 唯一；对 \(\langle n,n\rangle=1\) 求导得到 \(\langle n_i,n\rangle=0\)，故 \(n_i\) 确实落在 \(\mathrm{T}_qX=n^\perp\) 中。Gauss 映射的微分本来取值于 \(\mathrm{T}_{n(q)}S^2\)，这里使用了这两个切平面作为 \(\mathbb R^3\) 线性子空间恰好都是 \(n^\perp\) 的事实。
+先核对这个算子的定义域和值域。浸入条件保证 \(\mathrm dX_q\colon\mathbb R^2\to\mathrm T_qX\) 是线性同构，所以每个切向量的系数 \(a^i\) 唯一。对 \(\langle n,n\rangle=1\) 求导得 \(\langle n_i,n\rangle=0\)，因此 \(\mathrm dn_q\) 取值的球面切空间 \(\mathrm T_{n(q)}S^2\) 与 \(\mathrm T_qX\) 作为 \(\mathbb R^3\) 的线性子空间都等于 \(n(q)^\perp\)。完整地写出上述对应就是
+\[
+	S_q=-\mathrm dn_q\circ(\mathrm dX_q)^{-1}\colon\mathrm T_qX\to\mathrm T_qX.
+\]
 
 \ProseParagraphBreak
 
-负号使“曲线的法向加速度”稍后直接等于形算子的二次型。它也决定了球面的符号：半径 \(R\) 的球面若取外向法向 \(n(q)=p/R\)，则 \(\mathrm dn(v)=v/R\)，所以 \(S=-I/R\)。另一约定 \(S=\mathrm dn\) 给出的主曲率与此处相差负号。
+为什么取负号？设 \(\gamma\) 是曲面上的一条光滑曲线，沿曲线对 \(\langle n,\dot\gamma\rangle=0\) 求导，得到
+\[
+	\langle\ddot\gamma,n\rangle
+	=-\langle\dot n,\dot\gamma\rangle
+	=\langle S\dot\gamma,\dot\gamma\rangle.
+\]
+这样定义的 \(S\) 能直接给出加速度在所选法向上的分量。以半径 \(R>0\)、球心为原点的球面为例，外向单位法向是 \(n=X/R\)，故 \(S(v)=-v/R\)。负号表示球面上的曲线向球心一侧弯曲。采用 \(S=\mathrm dn\) 的文献中，形算子的特征值与本书的相差一个负号。
 
-\begin{definition}[第二基本形式]\label{g1:def:second-fundamental-form}
+\begin{definition}\label{g1:def:second-fundamental-form}
 	设 \(U\subseteq\mathbb R^2\) 为开集，\(X:U\to\mathbb R^3\) 为光滑浸入，\(n\) 为光滑单位法向场，\(S=-\mathrm{d}n\) 为其形算子，并记 \(X_i=\partial_iX\)。对每个参数点 \(q\in U\) 定义
 	\[
 		\mathrm{II}_q(v,w)\coloneqq\langle S_qv,w\rangle,\qquad v,w\in \mathrm{T}_qX.
 	\]
-	这个双线性型称为\term[dierjibenxingshi]{第二基本形式}[second fundamental form]。它的对称性由下面的计算给出。在坐标中记 \(h_{ij}=\mathrm{II}(X_i,X_j)\)，于是
-	\[
-		\mathrm{II}=h_{11}(\mathrm du^1)^2+2h_{12}\,\mathrm du^1\mathrm du^2+h_{22}(\mathrm du^2)^2.
-	\]
+	这个双线性型称为\term[dierjibenxingshi]{第二基本形式}[second fundamental form]。记它在切向基 \(X_1,X_2\) 下的系数为 \(h_{ij}=\mathrm{II}(X_i,X_j)\)。
 	\symidx{\(\mathrm{II}\)：第二基本形式}
 	\symidx{\(h_{ij}\)：第二基本形式的坐标系数}
 \end{definition}
@@ -61,95 +70,146 @@
 	\begin{equation}\label{g1:eq:second-form-coefficients}
 		h_{ij}=-\langle n_i,X_j\rangle=\langle X_{ij},n\rangle.
 	\end{equation}
-	第二基本形式对称，形算子关于第一基本形式自伴，即 \(\langle Sv,w\rangle=\langle v,Sw\rangle\)。以列向量表示系数时，形算子在基 \(X_1,X_2\) 下的矩阵为
+	第二基本形式对称，相应的二次型写作
+	\[
+		\mathrm{II}=h_{11}(\mathrm du^1)^2+2h_{12}\,\mathrm du^1\mathrm du^2+h_{22}(\mathrm du^2)^2.
+	\]
+	形算子关于第一基本形式自伴，即对任意切向量 \(v,w\) 都有 \(\langle Sv,w\rangle=\langle v,Sw\rangle\)。以列向量表示坐标时，形算子在基 \(X_1,X_2\) 下的矩阵为
 	\begin{equation}\label{g1:eq:shape-matrix}
 		[S]=g^{-1}h,\qquad g=(g_{ij}),\quad h=(h_{ij}).
 	\end{equation}
-	若作光滑坐标变换 \(u=u(v)\)，令 \(A=(\partial u^i/\partial v^a)\)，并保留同一个几何法向场，则 \(\widetilde h=A^{\mathsf T}hA\)。因此 \(\mathrm{II}\) 不依赖参数的选择。
+	若作光滑坐标变换 \(u=u(v)\)，令 \(A=(\partial u^i/\partial v^a)\)，并保留同一个几何法向场，则 \(\widetilde h(v)=A(v)^{\mathsf T}h(u(v))A(v)\)。因此 \(\mathrm{II}\) 不依赖参数的选择。
 \end{proposition}
 \begin{proof}
-	对 \(\langle n,X_j\rangle=0\) 关于 \(u^i\) 求导，得到 \(\langle n_i,X_j\rangle+\langle n,X_{ij}\rangle=0\)。混合偏导相等给出 \(h_{ij}=h_{ji}\)，再由双线性性得到自伴性。若 \(S(X_j)=\sum_i S^i{}_jX_i\)，则
+	由定义，\(h_{ij}=\langle S(X_i),X_j\rangle=-\langle n_i,X_j\rangle\)。对 \(\langle n,X_j\rangle=0\) 关于 \(u^i\) 求导，得到 \(\langle n_i,X_j\rangle+\langle n,X_{ij}\rangle=0\)，故\eqref{g1:eq:second-form-coefficients}成立。由 \(X_{ij}=X_{ji}\) 得 \(h_{ij}=h_{ji}\)，因此
 	\[
-		\sum_i g_{ki}S^i{}_j=\langle X_k,S(X_j)\rangle=h_{kj}.
+		\langle Sv,w\rangle=\mathrm{II}(v,w)=\mathrm{II}(w,v)=\langle v,Sw\rangle.
 	\]
-	即 \(g[S]=h\)，而 \(g\) 正定可逆，故得\eqref{g1:eq:shape-matrix}。
 
-	对 \(\widetilde X(v)=X(u(v))\) 两次求导，有
+	将 \(S(X_j)\) 展开为 \(\sum_i S^i{}_jX_i\)，系数 \(S^i{}_j\) 构成矩阵 \([S]\) 的第 \(j\) 列。与 \(X_k\) 作内积，得
+	\[
+		\sum_i g_{ki}S^i{}_j=\langle X_k,S(X_j)\rangle=h_{jk}=h_{kj}.
+	\]
+	左端是 \(g[S]\) 的第 \(k\) 行第 \(j\) 列，所以 \(g[S]=h\)。由 \(g\) 正定可逆，左乘 \(g^{-1}\) 即得\eqref{g1:eq:shape-matrix}。
+
+	对换元后的参数 \(\widetilde X(v)=X(u(v))\) 两次求导，由链式法则得
 	\[
 		\widetilde X_{ab}=\sum_{i,j}X_{ij}A^i{}_aA^j{}_b+\sum_i X_i\frac{\partial^2u^i}{\partial v^a\partial v^b}.
 	\]
-	与 \(n\) 作内积后，第二项消失，第一项正是 \((A^{\mathsf T}hA)_{ab}\)。变换后的切向量系数代入这个式子，双线性型的值保持不变。
+	两边与 \(\widetilde n(v)=n(u(v))\) 作内积，第二项因 \(X_i\) 与 \(n\) 正交而消失，第一项给出 \(\widetilde h=A^{\mathsf T}hA\)，其中 \(h\) 在 \(u(v)\) 处取值。与\cref{g1:prop:surface-metric-change}中的换元相同，若两个切向量的新坐标列为 \(a,b\)，旧坐标列便是 \(Aa,Ab\)。于是 \(a^{\mathsf T}\widetilde h b=(Aa)^{\mathsf T}h(Ab)\)，即第二基本形式的值不变。
 \end{proof}
 
-这里的自伴性由内积 \(g\) 衡量。一般参数的 \(X_1,X_2\) 不一定正交，矩阵 \(g^{-1}h\) 因而未必等于自己的转置；直接把它当作标准内积下的对称矩阵，会混淆两个不同的内积。另一方面，若换参数后重新机械地采用叉积法向，则反向坐标变换会同时把 \(n\) 变成 \(-n\)，此时还要把 \(\mathrm{II}\) 整体变号。
+当 \(X_1,X_2\) 不是单位正交基时，自伴性在坐标中表现为 \([S]^{\mathsf T}g=g[S]\)。这是因为 \(g[S]=h\) 对称，但 \([S]\) 本身未必对称。
+
+\ProseParagraphBreak
+
+换参数时还要留意法向选择。由 \(\widetilde X_a=\sum_i X_i A^i{}_a\) 和叉积的交错双线性，
+\[
+	\widetilde X_1\times\widetilde X_2=(\det A)(X_1\times X_2).
+\]
+如果 \(\det A<0\)，在新旧坐标中都按坐标次序用叉积确定法向，就会把 \(n\) 换成 \(-n\)。这时得到的系数矩阵是 \(-A^{\mathsf T}hA\)。
 
 \begin{example}\label{g1:exm:graph-second-form}
-	对图像 \(X(u,v)=(u,v,f(u,v))\)，取向上的单位法向
+	设 \(f\) 是平面开集上的光滑函数。对图像 \(X(u,v)=(u,v,f(u,v))\)，由 \(X_u=(1,0,f_u)\)、\(X_v=(0,1,f_v)\)，可取向上的单位法向
 	\[
 		n=\frac{(-f_u,-f_v,1)}W,\qquad W=\sqrt{1+f_u^2+f_v^2}.
 	\]
-	直接求导得到
+	切向量两两作内积给出第一基本形式。又因 \(X_{ij}=(0,0,f_{ij})\)，由\eqref{g1:eq:second-form-coefficients}得 \(h_{ij}=f_{ij}/W\)。于是
 	\[
 		g=\begin{pmatrix}1+f_u^2&f_uf_v\\f_uf_v&1+f_v^2\end{pmatrix},
 		\qquad
 		h=\frac1W\begin{pmatrix}f_{uu}&f_{uv}\\f_{uv}&f_{vv}\end{pmatrix}.
 	\]
-	若 \(\mathrm df(0)=0\)，原点的切平面水平，\(g(0)=I\)，所以形算子就是 \(f\) 在原点的二阶偏导矩阵。此时
+	若原点在定义域内且 \(\mathrm df(0)=0\)，则图像在 \((0,0,f(0))\) 处的切平面水平。此时 \(W(0)=1\)、\(g(0)=I_2\)，故 \([S](0)=h(0)\) 就是 \(f\) 在原点的二阶偏导矩阵，即 Hessian 矩阵。将 \(f\) 在原点展开，以下 \(h_{ij}\) 都取在原点，得
 	\[
-		f(u,v)=f(0)+\tfrac12\bigl(h_{11}u^2+2h_{12}uv+h_{22}v^2\bigr)+o(u^2+v^2).
+		f(u,v)=f(0)+\tfrac12\bigl(h_{11}u^2+2h_{12}uv+h_{22}v^2\bigr)+o(u^2+v^2),
 	\]
-	第二基本形式给出了曲面离开切平面的二阶高度；它没有包含三阶及更高阶的信息。
+	因此图像偏离水平切平面的有向高度，其二阶项恰好是第二基本形式在位移向量上的取值的一半。
 \end{example}
 
 \subsection{主曲率与 Euler 公式}
 \label{g1:subsec:0802:02}
 
-沿同一切方向，可以画出许多不同的曲面曲线，它们的空间加速度当然未必相同。值得提取的是加速度沿曲面法向的分量，因为它只由这一方向和曲面的二阶数据决定。
+在曲面上从同一点以同一速度向量出发，可以走出许多条不同的曲线。它们的加速度可以不同，但在曲面法向上的分量相同。若只固定方向而将速度加倍，第二基本形式的二次型值就变为四倍。因此，要使这个分量只反映曲面沿给定方向的弯曲，需要先把速度归一化。
 
-\begin{proposition}\label{g1:prop:surface-normal-acceleration}
-	设 \(U\subseteq\mathbb R^2\) 为开集，\(X:U\to\mathbb R^3\) 为光滑浸入，选定光滑单位法向 \(n\)，以 \(\mathrm{II}\) 记相应第二基本形式。设 \(u:I\to U\) 为实区间上的 \(C^2\) 映射，\(\gamma=X\circ u\) 为正则曲线。则
+\begin{theoremdefinition}\label{g1:prop:surface-normal-acceleration}
+	设 \(U\subseteq\mathbb R^2\) 为开集，\(X\colon U\to\mathbb R^3\) 为光滑浸入，\(n\) 为光滑单位法向，\(\mathrm{II}\) 为相应的第二基本形式。设 \(u\colon I\to U\) 为实区间上的 \(C^2\) 映射，\(\gamma=X\circ u\) 为正则曲线。用上方的点表示对参数 \(t\) 的导数，沿曲线在 \(u(t)\) 处取 \(n,\mathrm{II}\) 的值。则
 	\[
 		\langle\ddot\gamma,n\rangle=\mathrm{II}(\dot\gamma,\dot\gamma).
 	\]
-	曲线在一点沿切方向 \(v\ne0\) 的单位速率法向加速度为
+	在参数点 \(q\) 处给定非零切向量 \(v\in\mathrm T_qX\)。若 \(u(t)=q\)，且 \(\dot\gamma(t)\) 与 \(v\) 平行，则改用弧长参数后，其加速度在 \(n(q)\) 上的分量为
 	\begin{equation}\label{g1:eq:normal-curvature-quotient}
 		k_n(v)\coloneqq\frac{\mathrm{II}(v,v)}{\langle v,v\rangle}.
 	\end{equation}
 	它称为该方向的\term[faqulv]{法曲率}[normal curvature]，与经过该点且具有这一切方向的曲线选择无关，也与把 \(v\) 乘以任意非零实数无关。
-\end{proposition}
+\end{theoremdefinition}
 \begin{proof}
-	链式法则给出
+	由链式法则，\(\dot\gamma=\sum_i X_i\dot u^i\)。再求导得到
 	\[
 		\ddot\gamma=\sum_iX_i\ddot u^i+\sum_{i,j}X_{ij}\dot u^i\dot u^j.
 	\]
-	第一项与 \(n\) 正交，第二项的法向分量由\eqref{g1:eq:second-form-coefficients}等于 \(\sum_{i,j}h_{ij}\dot u^i\dot u^j\)。按\cref{g1:prop:arc-length-param}把这条正则曲线改用弧长 \(s\)，令 \(v_0=\lVert\dot\gamma\rVert\)，则
+	第一项是切向量，与 \(n\) 正交。对第二项应用\eqref{g1:eq:second-form-coefficients}，得到
 	\[
-		\gamma''=\frac{\ddot\gamma}{v_0^2}-\frac{\dot v_0}{v_0^3}\dot\gamma.
+		\langle\ddot\gamma,n\rangle
+		=\sum_{i,j}h_{ij}\dot u^i\dot u^j
+		=\mathrm{II}(\dot\gamma,\dot\gamma).
 	\]
-	第二项仍为切向，所以 \(\langle\gamma'',n\rangle=\mathrm{II}(\dot\gamma,\dot\gamma)/v_0^2\)。二次型的分子分母在向量缩放时乘上同一个平方因子，得到其余断言。
+
+	由\cref{g1:prop:arc-length-param}，可改用弧长参数 \(s\)。令 \(v_0=\lVert\dot\gamma\rVert>0\)，则 \(\mathrm ds/\mathrm dt=v_0\)，故
+	\[
+		\frac{\mathrm d^2\gamma}{\mathrm ds^2}
+		=\frac1{v_0}\frac{\mathrm d}{\mathrm dt}\left(\frac{\dot\gamma}{v_0}\right)
+		=\frac{\ddot\gamma}{v_0^2}-\frac{\dot v_0}{v_0^3}\dot\gamma.
+	\]
+	最后一项仍与 \(n\) 正交。若 \(\dot\gamma=\lambda v\)，其中 \(\lambda\ne0\)，则
+	\[
+		\left\langle\frac{\mathrm d^2\gamma}{\mathrm ds^2},n\right\rangle
+		=\frac{\mathrm{II}(\dot\gamma,\dot\gamma)}{\lVert\dot\gamma\rVert^2}
+		=\frac{\lambda^2\mathrm{II}(v,v)}{\lambda^2\lVert v\rVert^2}=k_n(v).
+	\]
+	每个 \(v\ne0\) 都可这样实现。写 \(v=\mathrm dX_q(a)\)，在 \(U\) 内取短线段 \(u(t)=q+ta\)，则 \((X\circ u)'(0)=v\)。上式说明所得的法曲率只依赖于 \(v\) 张成的直线和选定的法向。
 \end{proof}
 
-法曲率可以为负，它不是空间曲线的非负曲率 \(\kappa\)。对单位速率曲线，\(\kappa=\lVert\gamma''\rVert\)，而 \(k_n=\langle\gamma'',n\rangle\)，故 \(|k_n|\le\kappa\)；曲线还可能在切平面内转弯。若只想观察曲面沿方向 \(v\) 怎样弯曲，就用经过 \(p\)、由 \(v,n\) 张成的平面去截曲面，得到\term[fajiexian]{法截线}[normal section]。借助\cref{g1:prop:surface-local-graph}，先把切平面写成 \(z=0\)，再把 \(v\) 作为 \(x\) 方向，曲面成为 \(z=f(x,y)\)、\(\mathrm df(p)=0\)，而法截线为 \((x,0,f(x,0))\)，因此它在 \(p\) 确实正则且沿 \(v\)。其单位速率加速度在 \(p\) 沿 \(n\)，有向大小就是 \(k_n(v)\)。
+对单位速率曲线，空间曲率为 \(\kappa=\lVert\gamma''\rVert\)，而法曲率为 \(k_n=\langle\gamma'',n\rangle\)，故 \(|k_n|\le\kappa\)。等号成立当且仅当加速度的切向分量为零。怎样选取曲线，使给定点处的加速度完全沿曲面法向？
 
-\begin{theorem}[主曲率与 Euler 公式]\label{g1:thm:euler-normal-curvature}
-	对光滑浸入曲面选定光滑单位法向，以 \(S\) 记形算子，以 \(k_n(v)=\langle Sv,v\rangle/\langle v,v\rangle\) 记非零切向量 \(v\) 的法曲率。在每一点，\(S\) 都有一组正交单位特征向量 \(e_1,e_2\)。相应实特征值 \(k_1,k_2\) 称为该点的\term[zhuqulv]{主曲率}[principal curvatures]，其特征直线称为\term[zhufangxiang]{主方向}[principal directions]。若 \(v=\cos\theta\,e_1+\sin\theta\,e_2\)，则
+\ProseParagraphBreak
+
+过 \(p=X(q)\) 作由 \(v\ne0\) 与 \(n(q)\) 张成的平面，它与所选曲面分支在 \(p\) 附近的交线称为\term[fajiexian]{法截线}[normal section]。取 \(p\) 为原点，以 \(v/\lVert v\rVert\) 和 \(n(q)\) 分别为 \(x\) 轴和 \(z\) 轴正方向。由\cref{g1:prop:surface-local-graph}，曲面局部为图像 \(z=f(x,y)\)，其中 \(f(0)=0\)、\(\mathrm df(0)=0\)。法截线可写成 \(r(x)=(x,0,f(x,0))\)，它在原点正则且切向沿 \(v\)。由
+\[
+	r'(0)=(1,0,0),\qquad r''(0)=(0,0,f_{xx}(0))
+\]
+可知速率在原点为 \(1\)，且速率的导数 \(\langle r'(0),r''(0)\rangle/\lVert r'(0)\rVert\) 为零。代入刚才的弧长换元公式，原点处的单位速率加速度仍是 \(r''(0)\)，即 \(k_n(v)n(q)\)。
+
+\begin{theoremdefinition}[主曲率与 Euler 公式]\label{g1:thm:euler-normal-curvature}
+	在光滑浸入曲面上选定光滑单位法向，记形算子为 \(S\)，非零切向量 \(v\) 的法曲率为 \(k_n(v)=\langle Sv,v\rangle/\langle v,v\rangle\)。在每一点，\(S\) 都有一组单位正交特征向量 \(e_1,e_2\)。相应实特征值 \(k_1,k_2\) 称为该点的\term[zhuqulv]{主曲率}[principal curvatures]，任一非零特征向量张成的直线称为\term[zhufangxiang]{主方向}[principal directions]。若 \(v=\cos\theta\,e_1+\sin\theta\,e_2\)，则
 	\begin{equation}\label{g1:eq:euler-normal-curvature}
 		k_n(v)=k_1\cos^2\theta+k_2\sin^2\theta.
 	\end{equation}
 	这个等式称为\term[Eulerfaqulvgongshi]{Euler 法曲率公式}[Euler's formula for normal curvature]。法曲率在所有单位方向上的最小值和最大值恰为两个主曲率。
-\end{theorem}
+\end{theoremdefinition}
 \begin{proof}
-	这里可以直接证明所需的二维自伴算子结论。函数 \(q(v)=\langle Sv,v\rangle\) 在切平面的单位圆上连续，故有最大值点 \(e_1\)。取垂直于 \(e_1\) 的单位向量 \(e_2\)，对 \(q(\cos t\,e_1+\sin t\,e_2)\) 在 \(t=0\) 求导，极值条件给出
+	先找法曲率最大的方向，再证明它是主方向。函数 \(q(v)=\langle Sv,v\rangle\) 在切平面的单位圆周上连续，由紧性可在某个单位向量 \(e_1\) 处取到最大值 \(k_1=q(e_1)\)。任取与 \(e_1\) 正交的单位向量 \(e_2\)。沿单位圆周考察 \(q(\cos t\,e_1+\sin t\,e_2)\)，它在 \(t=0\) 处取极大值。利用\cref{g1:prop:shape-self-adjoint}中的自伴性，得到
 	\[
-		0=\langle Se_2,e_1\rangle+\langle Se_1,e_2\rangle=2\langle Se_1,e_2\rangle.
+		\begin{aligned}
+			0&=\left.\frac{\mathrm d}{\mathrm dt}\right|_{t=0}q(\cos t\,e_1+\sin t\,e_2)\\
+			&=\langle Se_2,e_1\rangle+\langle Se_1,e_2\rangle=2\langle Se_1,e_2\rangle.
+		\end{aligned}
 	\]
-	故 \(Se_1=k_1e_1\)。自伴性又给出 \(\langle Se_2,e_1\rangle=0\)，所以 \(Se_2=k_2e_2\)。把 \(v\) 按这组正交单位基展开，交叉项消失，便得\eqref{g1:eq:euler-normal-curvature}。右端是 \(k_1,k_2\) 的非负加权平均，在 \(e_1,e_2\) 处取到两个端值，因此它们就是最大值与最小值。
+	所以 \(Se_1\) 在 \(e_2\) 上的分量为零，在 \(e_1\) 上的分量为 \(k_1\)，即 \(Se_1=k_1e_1\)。再由 \(\langle Se_2,e_1\rangle=\langle e_2,Se_1\rangle=0\)，可写 \(Se_2=k_2e_2\)。
+
+	对 \(v=\cos\theta\,e_1+\sin\theta\,e_2\)，有 \(Sv=k_1\cos\theta\,e_1+k_2\sin\theta\,e_2\)。与 \(v\) 作内积，交叉项由正交性消失，即得\eqref{g1:eq:euler-normal-curvature}。因 \(\cos^2\theta,\sin^2\theta\) 非负且和为 \(1\)，法曲率介于 \(k_1\) 和 \(k_2\) 之间，并在 \(e_1,e_2\) 处分别取到这两个值。
 \end{proof}
 
-主方向首先是一条无定向的直线：\(e_i\) 和 \(-e_i\) 给出同一个方向。若 \(k_1\ne k_2\)，恰有两条彼此正交的主方向；若 \(k_1=k_2\)，则 \(S=k_1I\)，每条方向都是主方向。
+向量 \(e_i\) 与 \(-e_i\) 给出同一条主方向直线。若 \(k_1\ne k_2\)，两条特征直线就是全部主方向。若 \(k_1=k_2\)，则 \(S=k_1\mathrm{id}\)，切平面中的每条直线都是主方向。
 
 \begin{example}\label{g1:exm:saddle-normal-curvature}
-	对图像 \(z=x^2-\tfrac12y^2\)，原点取向上法向，有 \(S=\operatorname{diag}(2,-1)\)，两个坐标方向就是主方向。沿单位方向 \(v=(\cos\theta,\sin\theta,0)\)，法曲率为 \(2\cos^2\theta-\sin^2\theta\)。它在两个坐标方向上分别为 \(2,-1\)，在 \(\tan^2\theta=2\) 的两条无向直线上为零。\cref{g1:fig:normal-sections}画出三种法截线；零法曲率方向在此例中对应直线，但一般只能说明法向加速度在该点为零。
+	取马鞍面 \(z=x^2-\tfrac12y^2\) 的向上单位法向。由\cref{g1:exm:graph-second-form}，原点处 \([S]=\operatorname{diag}(2,-1)\)，两个坐标方向都是主方向。沿 \(v=(\cos\theta,\sin\theta,0)\)，法曲率为 \(2\cos^2\theta-\sin^2\theta\)。它在两个坐标方向上分别取到最大值 \(2\) 和最小值 \(-1\)，在 \(\tan^2\theta=2\) 确定的两条直线上为零。
+
+	沿 \(v\) 的法截线是
+	\[
+		t\longmapsto\bigl(t\cos\theta,t\sin\theta,\tfrac12 k_n(v)t^2\bigr).
+	\]
+	在\cref{g1:fig:normal-sections}所示的三种情形中，零法曲率对应的法截线恰好是直线。若给图像的高度再加一项 \(x^3\)，原点的两种基本形式不变，法截线的高度却多出 \(t^3\cos^3\theta\)。因此即使原点的法曲率为零，法截线也可以在附近弯曲。
 \end{example}
 
 \input{Figures/Chapter08-NormalSections.tex}
@@ -157,9 +217,9 @@
 \subsection{平均曲率、Gauss 曲率及脐点}
 \label{g1:subsec:0802:03}
 
-两个主曲率交换编号时，和与积都不改变。把它们用于刻画曲面，可以避免不断选择和排列主方向。和反映两个正交方向的平均弯曲，积则区分同向弯曲、反向弯曲与二阶退化。
+交换两个主曲率的编号，它们的和与积都不变。这两个量还可以直接从形算子的矩阵读出，因而即使主方向不能唯一确定，也能顺利计算。
 
-\begin{definition}[平均曲率、Gauss 曲率与脐点]\label{g1:def:surface-curvatures}
+\begin{definition}\label{g1:def:surface-curvatures}
 	在带选定光滑单位法向的光滑浸入曲面上，令 \(S\) 为形算子，\(k_1,k_2\) 为其两个实特征值，\(\mathrm{id}\) 为切平面上的恒等算子。定义\term[pingjunqulv]{平均曲率}[mean curvature]与\term[Gaussqulv]{Gauss 曲率}[Gaussian curvature]为
 	\[
 		H\coloneqq\tfrac12\operatorname{tr}S=\tfrac12(k_1+k_2),\qquad K\coloneqq\det S=k_1k_2.
@@ -169,7 +229,7 @@
 	\symidx{\(K\)：曲面的 Gauss 曲率}
 \end{definition}
 
-这里的 \(1/2\) 属于平均曲率的约定，有些文献把主曲率之和直接叫作平均曲率。我们后续的公式均使用上面的平均值。Gauss 曲率目前是通过曲面在三维空间中的法向变化定义的；它是否也能仅由第一基本形式恢复，是下一节要证明的问题。
+本书取主曲率之和的一半作为平均曲率，另一些文献直接取和。Gauss 曲率目前是用曲面在空间中的法向变化定义的。\cref{g1:thm:theorema-egregium}将证明，仅用第一基本形式及其导数就能算出它。
 
 \begin{proposition}\label{g1:prop:surface-curvature-formulas}
 	设 \(U\subseteq\mathbb R^2\) 为开集，\(X:U\to\mathbb R^3\) 是光滑浸入，选定光滑单位法向 \(n\)。以 \(E,F,G\) 及 \(h_{ij}\) 分别记第一、第二基本形式的坐标系数，以 \(S,\mathrm{II},H,K\) 分别记形算子、第二基本形式、平均曲率及 Gauss 曲率。则
@@ -177,10 +237,10 @@
 		K=\frac{h_{11}h_{22}-h_{12}^2}{D},\qquad
 		H=\frac{Gh_{11}-2Fh_{12}+Eh_{22}}{2D},\qquad D=EG-F^2.
 	\end{equation}
-	有 \(H^2-K\ge0\)，两个主曲率是 \(H\pm\sqrt{H^2-K}\)，脐点恰由 \(H^2=K\) 刻画。把法向改为 \(-n\) 时，\(S,\mathrm{II},H\) 同时变号，两个主曲率各自变号，\(K\) 与主方向不变。
+	有 \(H^2-K\ge0\)，两个主曲率为 \(H\pm\sqrt{H^2-K}\)，脐点恰由 \(H^2=K\) 刻画。把法向改为 \(-n\) 时，\(S,\mathrm{II},H\) 同时变号，\(K\) 与主方向不变，每个主方向上的主曲率变号。
 \end{proposition}
 \begin{proof}
-	由\eqref{g1:eq:shape-matrix}，
+	由\eqref{g1:eq:shape-matrix}，将 \(g^{-1}=\frac{1}{D}\begin{psmallmatrix}G&-F\\-F&E\end{psmallmatrix}\) 与 \(h\) 相乘，算得
 	\[
 		[S]=\frac1D
 		\begin{pmatrix}
@@ -188,35 +248,55 @@
 			Eh_{12}-Fh_{11}&Eh_{22}-Fh_{12}
 		\end{pmatrix}.
 	\]
-	取行列式和迹即得\eqref{g1:eq:surface-HK-formulas}。又
+	由 \(\det S=(\det h)/(\det g)\) 和上式的半迹，得到\eqref{g1:eq:surface-HK-formulas}。形算子的特征多项式为 \(\lambda^2-2H\lambda+K\)。配方后，特征方程变为
 	\[
-		H^2-K=\tfrac14(k_1-k_2)^2,\qquad
-		\det(\lambda I-S)=\lambda^2-2H\lambda+K,
+		(\lambda-H)^2=H^2-K
+		=\left(\frac{k_1+k_2}{2}\right)^2-k_1k_2
+		=\tfrac14(k_1-k_2)^2\ge0.
 	\]
-	所以平方根为实数，二次方程的根给出主曲率，等根恰为脐点。法向翻转后 \(S=-\mathrm dn\) 变号，其余各项由定义得到；若主曲率原先按大小排序，翻转后还须交换顺序。
+	因此两个根为 \(H\pm\sqrt{H^2-K}\)，它们相等当且仅当 \(H^2=K\)。
+
+	法向反转时 \(S=-\mathrm dn\) 变为 \(-S\)。由定义，\(\mathrm{II}\) 和 \(H\) 都变号。若 \(Sv=kv\)，则 \((-S)v=-kv\)，所以特征直线不变，相应的特征值变号，乘积 \(K\) 不变。若按大小排列主曲率，反转法向后还要交换次序。
 \end{proof}
 
-例如，外向法向的半径 \(R\) 球面处处有 \(H=-1/R\)、\(K=1/R^2\)，且每一点都是脐点。平面取任一固定单位法向则有 \(S=0\)。与此不同，图像 \(z=x^3-3xy^2\) 只在原点有二阶偏导全部为零，所以原点是平点；在其余位置，二阶偏导矩阵的行列式为 \(-36(x^2+y^2)\)，由图像公式及\eqref{g1:eq:surface-HK-formulas}知 \(K<0\)。因此“一点的第二基本形式为零”不意味着附近的曲面是一张平面。
+例如，半径为 \(R\) 的球面取外向法向时，\(S=-R^{-1}\mathrm{id}\)，故处处有 \(H=-1/R\)、\(K=1/R^2\)，每一点都是脐点。平面取固定单位法向时处处有 \(S=0\)，每一点都是平点。
 
 \ProseParagraphBreak
 
-平均曲率还真的是各方向法曲率的角平均。由 Euler 公式，
+曲面也可以只有一个平点。由\cref{g1:exm:graph-second-form}，图像 \(z=f(x,y)\) 有 \(\det g=W^2\)、\(\det h=\det(\operatorname{Hess} f)/W^2\)。因此
 \[
-	\frac1{2\pi}\int_0^{2\pi}k_n(\cos\theta\,e_1+\sin\theta\,e_2)\,\mathrm d\theta
-	=\frac{k_1+k_2}2=H.
+	K=\frac{f_{xx}f_{yy}-f_{xy}^2}{(1+f_x^2+f_y^2)^2}.
 \]
-平均值为零时，各方向的弯曲可能恰好抵消，不能据此断言每个方向都不弯曲。例如\cref{g1:exm:saddle-normal-curvature}中的鞍面若改为 \(z=x^2-y^2\)，则原点 \(H=0\) 而 \(K=-4\)。
+取 \(f(x,y)=x^3-3xy^2\)，则
+\[
+	\operatorname{Hess} f=6\begin{pmatrix}x&-y\\-y&-x\end{pmatrix},
+	\qquad \det(\operatorname{Hess} f)=-36(x^2+y^2).
+\]
+所以原点是平点，其余各点均有 \(K<0\)。仅知一点的第二基本形式为零，不能断定曲面在该点附近是一块平面。
+
+\ProseParagraphBreak
+
+平均曲率还有一个几何解释。选取单位正交主方向 \(e_1,e_2\)，令 \(v_\theta=\cos\theta\,e_1+\sin\theta\,e_2\)。由于 \(\cos^2\theta\) 和 \(\sin^2\theta\) 在 \([0,2\pi]\) 上的积分都等于 \(\pi\)，对\eqref{g1:eq:euler-normal-curvature}取角平均得
+\[
+	\frac1{2\pi}\int_0^{2\pi}k_n(v_\theta)\,\mathrm d\theta
+	=\frac{\pi k_1+\pi k_2}{2\pi}=H.
+\]
+当 \(H=0\) 时，各方向上的弯曲可以相互抵消。例如在图像 \(z=x^2-y^2\) 的原点，取向上法向，两个主曲率为 \(2,-2\)，故 \(H=0\) 而 \(K=-4\)。称一张曲面为极小曲面，要求 \(H\) 在整张曲面上恒为零。
 
 \subsection{曲率线、渐近线及其退化}
 \label{g1:subsec:0802:04}
 
-一点上的方向能否沿曲面连成曲线，是另一个问题。先规定要沿哪些方向行走，再讨论方向能否光滑选取以及微分方程是否有解；这两步在脐点或曲率变号处都可能发生变化。
+在一点找到了法曲率取极值或等于零的方向，能否沿着这些方向在曲面上画出一条曲线？先要在该点附近光滑地选出所需方向，再解微分方程，使曲线在每一点都沿选定的方向前进。
 
 \begin{definition}\label{g1:def:principal-asymptotic-curves}
-	在带选定光滑单位法向的光滑浸入曲面上，以 \(S\) 记形算子，以 \(\mathrm{II}(v,w)=\langle Sv,w\rangle\) 记第二基本形式。若一条光滑正则曲线的切向量处处为形算子的特征向量，称其为\term[qulvxian]{曲率线}[line of curvature]。若非零切向量 \(v\) 满足 \(\mathrm{II}(v,v)=0\)，称它张成的无向直线为\term[jianjinfangxiang]{渐近方向}[asymptotic direction]；切向量处处为渐近方向的光滑正则曲线称为\term[jianjinxian]{渐近线}[asymptotic curve]。
+	在光滑浸入曲面上选定光滑单位法向，记形算子为 \(S\)，第二基本形式为 \(\mathrm{II}(v,w)=\langle Sv,w\rangle\)。若曲面上一条光滑正则曲线的切向量处处为 \(S\) 的特征向量，就称它为\term[qulvxian]{曲率线}[line of curvature]。若非零切向量 \(v\) 满足 \(\mathrm{II}(v,v)=0\)，则称它张成的直线为\term[jianjinfangxiang]{渐近方向}[asymptotic direction]。若曲面上一条光滑正则曲线的切向量处处张成渐近方向，就称它为\term[jianjinxian]{渐近线}[asymptotic curve]。
 \end{definition}
 
-法向翻转不改变特征方向，也不改变 \(\mathrm{II}(v,v)=0\) 的解，因此这两类曲线可以不依赖整体法向选择来讨论。曲率线要求法向变化 \(\mathrm dn(v)\) 与行进方向平行；渐近线要求曲线的法向加速度为零。两者是不同条件。
+反转法向既不改变 \(S\) 的特征方向，也不改变 \(\mathrm{II}(v,v)=0\) 的解集。沿曲率线，\(\mathrm dn(v)=-Sv\) 是切向量 \(v\) 的倍数。沿渐近线，\(\langle Sv,v\rangle=0\)，即 \(\mathrm dn(v)\) 与 \(v\) 正交。两种条件同时成立当且仅当 \(Sv=0\)。
+
+\ProseParagraphBreak
+
+在局部选定方向后，用一个非零向量场代表它。要沿这个向量场画出曲线，需要下面的初值问题有解。
 
 \begin{lemma}\label{g1:lem:surface-field-integral-curve}
 	设 \(V:U\to\mathbb R^2\) 是开集 \(U\subset\mathbb R^2\) 上的光滑向量场，\(u_0\in U\)。则在某个 \((-\varepsilon,\varepsilon)\) 上，初值问题
@@ -226,15 +306,37 @@
 	有唯一的局部光滑解。若 \(V(u_0)\ne0\)，缩小区间后该解正则。
 \end{lemma}
 \begin{proof}
-	取闭球 \(\overline B(u_0,r)\subset U\)。由于 \(V\) 及其一阶导数在闭球上有界，存在常数 \(M,L\ge0\)，使 \(\lVert V\rVert\le M\) 且 \(\lVert V(x)-V(y)\rVert\le L\lVert x-y\rVert\)。选 \(a>0\) 足够小，使 \(aM<r\)、\(q=aL<1\)。在所有取值于此闭球的连续路径 \(u:[-a,a]\to\overline B(u_0,r)\) 上定义
+	先把解限制在 \(u_0\) 附近，以便同时控制移动速率和向量场的变化。取 \(r>0\)，使闭球 \(B=\overline B(u_0,r)\) 包含在 \(U\) 内。由紧性，\(V\) 和它的导数在 \(B\) 上分别有界，记 \(\lVert V\rVert\le M\)、\(\lVert\mathrm dV\rVert\le L\)。对 \(x,y\in B\)，连接它们的线段仍在 \(B\) 内，沿线段积分得
+	\[
+		\lVert V(x)-V(y)\rVert\le L\lVert x-y\rVert.
+	\]
+	取 \(a>0\) 使 \(aM<r\)、\(q=aL<1\)。初值问题的解应满足积分方程 \(u=\mathcal Tu\)，其中对每条连续路径 \(u\colon[-a,a]\to B\)，令
 	\[
 		(\mathcal Tu)(t)=u_0+\int_0^t V(u(s))\,\mathrm ds.
 	\]
-	估计 \(aM<r\) 保证 \(\mathcal T\) 仍取值于闭球，而一致范数满足
+	由 \(\lVert(\mathcal Tu)(t)-u_0\rVert\le aM<r\)，新路径 \(\mathcal Tu\) 仍取值于 \(B\)。以 \(\lVert u\rVert_\infty=\sup_{|t|\le a}\lVert u(t)\rVert\) 表示一致范数。对任意两条这样的路径，
 	\[
-		\lVert\mathcal Tu-\mathcal Tw\rVert_\infty\le q\lVert u-w\rVert_\infty.
+		\lVert(\mathcal Tu)(t)-(\mathcal Tw)(t)\rVert
+		\le |t|L\lVert u-w\rVert_\infty\le q\lVert u-w\rVert_\infty.
 	\]
-	从常路径 \(u_0\) 迭代 \(u_{m+1}=\mathcal Tu_m\)，相邻两次的差至多按 \(q^m\) 衰减。几何级数收敛说明 \(u_m\) 一致收敛；连续路径的一致极限仍连续且取值于闭球。把极限送入积分，得到 \(u=\mathcal Tu\)，所以 \(u\) 为 \(C^1\) 且满足方程。若 \(u,w\) 都是这个积分方程的解，同一估计给出 \(\lVert u-w\rVert_\infty\le q\lVert u-w\rVert_\infty\)，因而两者相同。任意另一局部解在足够短的公共区间内也留在闭球中，这就给出局部唯一性。由 \(\dot u=V(u)\) 逐次求导，\(u\) 为光滑；最后用 \(V(u_0)\ne0\) 及连续性保证附近速度不消失。
+
+	从常路径 \(u^{(0)}(t)=u_0\) 出发，令 \(u^{(m+1)}=\mathcal Tu^{(m)}\)。反复使用上式可得
+	\[
+		\lVert u^{(m+1)}-u^{(m)}\rVert_\infty
+		\le q^m\lVert u^{(1)}-u^{(0)}\rVert_\infty.
+	\]
+	右边关于 \(m\) 的级数收敛，所以这些路径一致收敛到连续路径 \(u\)。由于 \(B\) 闭，\(u\) 也取值于 \(B\)。上面的压缩估计保证 \(\mathcal Tu^{(m)}\) 一致收敛到 \(\mathcal Tu\)，由此得 \(u=\mathcal Tu\)。由微积分基本定理，\(u\) 为 \(C^1\) 且满足所给初值问题。利用 \(\dot u=V(u)\) 和链式法则逐次求导，得 \(u\) 光滑。
+
+	若另一解 \(w\) 在 \((-a,a)\) 内到达过 \(B\) 的边界，沿正向或负向时间从 \(0\) 出发，记首次到达的时刻为 \(t_*\)。在此之前 \(\lVert\dot w\rVert\le M\)，所以
+	\[
+		r=\lVert w(t_*)-u_0\rVert\le |t_*|M<r,
+	\]
+	矛盾。故在任一公共闭区间 \([-b,b]\subset(-a,a)\) 上，两个解都留在 \(B\) 中。对这个区间用同一压缩估计得
+	\[
+		\sup_{|t|\le b}\lVert u(t)-w(t)\rVert
+		\le bL\sup_{|t|\le b}\lVert u(t)-w(t)\rVert .
+	\]
+	由 \(bL<1\) 得 \(u=w\)。取 \(\varepsilon=a\) 便得所需的存在唯一性。若 \(V(u_0)\ne0\)，由连续性在充分小的区间内 \(\dot u(t)\ne0\)，故解正则。
 \end{proof}
 
 \begin{proposition}\label{g1:prop:principal-asymptotic-lines}
@@ -246,32 +348,34 @@
 	\end{enumerate}
 \end{proposition}
 \begin{proof}
-	在非脐点附近，\(H^2-K>0\)。所以
+	先证第 1 项。由\cref{g1:prop:surface-curvature-formulas}，在非脐点有 \(H^2-K>0\)。因 \(H,K\) 光滑，缩小邻域后仍有 \(H^2-K>0\)。于是两个主曲率
 	\[
 		k_+=H+\sqrt{H^2-K},\qquad k_-=H-\sqrt{H^2-K}
 	\]
-	是光滑的不同特征值。相应的线性算子
+	都是光滑函数且处处不同。逐点选取单位特征向量未必能给出连续的选择。为此先写出只依赖于 \(S,k_+,k_-\) 的投影算子
 	\[
 		P_+=\frac{S-k_-I}{k_+-k_-},\qquad P_-=\frac{S-k_+I}{k_--k_+}
 	\]
-	分别投影到两条特征直线上。先取一个光滑切向量场 \(W\)，使 \(P_+W\) 在指定点不为零；例如把该点的一个特征向量按坐标基用常系数延伸。缩小邻域后 \(P_+W\) 始终不为零，归一化得到光滑单位特征向量场 \(e_+\)。同理得到 \(e_-\)，并可按需要调整其符号。把 \(e_+\) 在 \(X_1,X_2\) 下的系数看作 \(U\) 上的非零光滑向量场，应用\cref{g1:lem:surface-field-integral-curve}并复合 \(X\)，即得所需曲率线。另一主方向同样处理。任意沿同一方向的正则曲线，缩短后可调整方向并改用弧长，使其导数等于所选单位场；初值唯一性就给出无参数轨迹的唯一性。
+	在每一点，由\cref{g1:thm:euler-normal-curvature}可取单位正交特征向量 \(e_+,e_-\)。代入上式得 \(P_+e_+=e_+\)、\(P_+e_-=0\)，故 \(P_+\) 正交投影到 \(k_+\) 的特征直线上。同理 \(P_-\) 投影到另一条特征直线上。两个投影都光滑。
 
-	当 \(K<0\) 时，\(k_+>0>k_-\)。在上面选出的光滑正交单位场中，二次型的零方向由
-	\[
-		k_+a^2+k_-b^2=0
-	\]
-	确定，分别由两个光滑非零场
+	在指定点 \(q\) 取 \(k_+\) 的一个非零特征向量，按 \(X_1(q),X_2(q)\) 展开。保持两个系数不变，就在附近得到光滑切向量场 \(W\)。由于 \(P_+W\) 在 \(q\) 处等于原来的非零向量，缩小邻域后它处处非零，单位化得到光滑单位特征向量场 \(e_+\)。同理可选取光滑的 \(e_-\)。
+
+	写 \(e_+=\sum_i V^iX_i\)，记 \((g^{ij})=(g_{ij})^{-1}\)。由 \(V^i=\sum_j g^{ij}\langle e_+,X_j\rangle\) 可知 \(V=(V^1,V^2)\) 是参数平面上的光滑非零向量场。由\cref{g1:lem:surface-field-integral-curve}，可解 \(\dot u=V(u)\)、\(u(0)=q\)。于是 \(X\circ u\) 的速度向量是 \(e_+(u(t))\)，给出一条单位速率曲率线。沿 \(e_-\) 作同样构造，就得到另一族曲率线。
+
+	若另一条曲率线在 \(q\) 处有相同的主方向，改用弧长参数并在必要时反向，使它在该点的单位切向量等于 \(e_+(q)\)。在附近，单位切向量只能是 \(\pm e_+\) 或 \(\pm e_-\)。它与 \(e_+\) 的内积连续且只能取 \(1,0,-1\)，故在该点附近恒为 \(1\)。于是这条曲线在参数平面上的表示也满足同一初值问题，由唯一性可知两者局部重合。沿 \(e_-\) 的唯一性同理。
+
+	再证第 2 项。当 \(K<0\) 时，两个主曲率满足 \(k_+>0>k_-\)。利用上面在邻域内选出的光滑正交单位特征场 \(e_+,e_-\)，二次型 \(\mathrm{II}(v,v)=k_+a^2+k_-b^2=0\)（其中 \(v=ae_++be_-\)）的零方向恰好分别由两个光滑非零切向量场
 	\[
 		\sqrt{-k_-}\,e_++\sqrt{k_+}\,e_-,
 		\qquad
 		\sqrt{-k_-}\,e_+-\sqrt{k_+}\,e_-
 	\]
-	张成。归一化后再次应用局部积分曲线引理，得到存在与唯一性。
+	张成。事实上，非零解必有 \(a\ne0\)，且 \(b/a=\pm\sqrt{k_+/(-k_-)}\)。将这两个场分别单位化，同样可解出两族局部积分曲线。由于两条直线处处不同，连续的单位切向量在指定点附近不能从一条直线跳到另一条，也不能突然反向。具体地，若起初选中一个单位场，在该点它与其余三个单位场的距离都为正，连续性保证在充分小的邻域内仍能区分这四个选择。所以给定渐近方向后，重参数化到单位速率并选好朝向，仍可应用同一初值唯一性。
 
-	最后，在任一点用主方向正交基把 \(\mathrm{II}\) 写成 \(k_1a^2+k_2b^2\)。若两系数同号，此式对非零向量不为零；若异号，得到上面的两条直线；若恰有一个系数为零，解是一条坐标轴；若两者都为零，每个向量都是解。这证明了第三项。
+	最后证第 3 项。在单位正交主方向基下，渐近方向由 \(k_1a^2+k_2b^2=0\) 的非零解决定。若 \(K>0\)，两个系数同号且非零，便没有非零解。若 \(K<0\)，刚才已求出两条不同的直线。若 \(K=0\) 且 \(S\ne0\)，恰有一个主曲率为零，解落在相应的特征直线 \(\ker S\) 上。若 \(S=0\)，两个系数都为零，所有方向都满足条件。
 \end{proof}
 
-解一个二元二次方程就能得到上述分类，结果整理在\cref{g1:tab:asymptotic-directions}中。其中 \(K=0\) 的两行必须分开：仅凭 \(K\) 的值，无法判断零方向是一条还是所有方向。
+\cref{g1:tab:asymptotic-directions}列出了每一点的渐近方向。特别要区分最后两行。它们都有 \(K=0\)，但前一种情形只有一条渐近方向，后一种情形的每条直线都是渐近方向。
 
 \begin{table}[htbp]
 	\centering
@@ -289,8 +393,21 @@
 	\end{tabular}
 \end{table}
 
-在一整片 \(K=0,\ S\ne0\) 的区域上，零特征值与另一个特征值仍然分离，上面的投影构造同样给出一条光滑方向场及其积分曲线。但若只知道某一点 \(K=0\)，不能据此断言有渐近线穿过它。例如 \(z=x^2+y^4\) 在原点的形算子为 \(\operatorname{diag}(2,0)\)，只有 \(y\) 轴方向渐近；在 \(y\ne0\) 处却有 \(K>0\)，不存在渐近方向。若有正则渐近线通过原点，其速度必须沿 \(y\) 轴且不为零，于是附近离开原点后 \(y\ne0\)，矛盾。因此原点的渐近方向不能延续成穿过该点的渐近线。
+若在一整片开区域上 \(K=0\) 且 \(S\ne0\)，零特征值与另一个非零特征值仍然分离。此时 \(\ker S\) 是唯一的渐近方向，也是主方向。由\cref{g1:prop:principal-asymptotic-lines}的投影构造，局部可沿它画出同时为曲率线和渐近线的曲线。
 
 \ProseParagraphBreak
 
-脐点处的困难则是主方向不再分离。球面的每条正则曲线都是曲率线，经过一点和一条切向的曲线远不唯一。即使避开脐点，在一张较大的曲面上也不能从局部单位特征向量的选择自动得到全局连续选择：沿环路延伸后，向量可能反向，而它张成的直线仍相同。曲率线和渐近线的定义使用无向直线，正是为了把这种方向选择与曲线本身区别开。
+若只有一点处的数据，情形就不同了。看图像 \(z=x^2+y^4\)，取向上的法向。由\cref{g1:exm:graph-second-form}及\eqref{g1:eq:surface-HK-formulas}，
+\[
+	[S](0)=\operatorname{diag}(2,0),\qquad
+	K(x,y)=\frac{24y^2}{(1+4x^2+16y^6)^2}.
+\]
+原点的渐近方向只有 \(y\) 轴。若一条正则渐近线在 \(t=0\) 时经过原点，必有 \(\dot y(0)\ne0\)，所以充分靠近 \(0\) 的非零参数处都满足 \(y(t)\ne0\)。但这些点有 \(K>0\)，没有渐近方向，矛盾。
+
+\ProseParagraphBreak
+
+在脐点处，主方向不再唯一。例如球面上每条光滑正则曲线都是曲率线，给定一点和该点的一条切线，仍有许多条曲率线可选。
+
+\ProseParagraphBreak
+
+上述证明只在局部选取单位特征向量。若希望在更大的非脐点区域上连续选取，还要检查沿闭路绕行时的符号。绕回起点时，即使特征向量张成的直线相同，也须排除向量反向的情形。曲率线和渐近线都只要求切向量张成指定的无向直线。其中主方向是特征直线，渐近方向是第二基本形式的二次型取零的直线。在 \(K<0\) 的点，渐近方向就不是特征直线，因为此时两个特征值都非零。

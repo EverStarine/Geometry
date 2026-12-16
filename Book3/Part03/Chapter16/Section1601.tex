@@ -1,21 +1,21 @@
 % !TeX root = ../../Book3.tex
-% 纲要标题：### 16.1 热半群和谱构造
+% 纲要标题：### 16.1 热核的谱构造
 % 纲要位置：几何学计划纲要.md，第 2751 行。
 % 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
 % * Laplace 算子的热半群
-% * 热方程解与平滑作用
-% * 热核的构造与性质
-% * 最大值与质量保持
+% * 热半群的平滑作用
+% * 热核的特征展开
+% * 热流的最大值原理与质量守恒
 % 
 % 纲要内容结束
 
-\section{热半群和谱构造}
+\section{热核的谱构造}
 \label{g3:sec:1601}
 
-一个特征函数的热演化特别简单：若 \(\Delta\phi=\lambda\phi\)，则 \(e^{-t\lambda}\phi\) 满足 \(\partial_tu+\Delta u=0\)。一般初值可以按特征函数展开，因此热方程先变成各个频率独立衰减的问题。要从这个想法得到可用的热核，还须证明三件事：级数确实定义了解，正时间消除了初值的不光滑性，并且解能写成对初值的积分。本节用\chapref{g3:ch:13}的谱范数及\chapref{g3:ch:11}的嵌入完成这些步骤。
+一个特征函数的热演化特别简单。若 \(\Delta\phi=\lambda\phi\)，则 \(e^{-t\lambda}\phi\) 满足 \(\partial_tu+\Delta u=0\)。一般初值可以按特征函数展开，因此热方程先变成各个频率独立衰减的问题。要得到热核，还须证明级数确实给出热方程的解，这个解在正时间变得光滑，并且可以写成对初值的积分。本节用\chapref{g3:ch:13}的谱范数及\chapref{g3:ch:11}的嵌入完成这些步骤。
 
 \subsection{Laplace 算子的热半群}
 \label{g3:subsec:1601:01}
@@ -25,16 +25,16 @@
 	\Delta=-\operatorname{div}\operatorname{grad},\qquad
 	(\Delta f,f)_{L^2}=\|\mathrm df\|_2^2\quad(f\in C^\infty(M)).
 \]
-由\cref{g3:thm:positive-elliptic-realization,g3:thm:elliptic-discrete-spectrum}，其定义域为 \(H^2(M)\) 的实现非负自伴，并有光滑正交归一特征基。本章从 \(0\) 开始编号，按重数排列为
+由\cref{g3:thm:positive-elliptic-realization,g3:thm:elliptic-discrete-spectrum}，其以 \(H^2(M)\) 为定义域的实现是非负自伴的，并有光滑正交归一特征基。本章从 \(0\) 开始编号，按重数排列为
 \begin{equation}\label{g3:eq:heat-spectrum-enumeration}
 	\Delta\phi_j=\lambda_j\phi_j,\qquad
 	0=\lambda_0\le\lambda_1\le\cdots\longrightarrow\infty,
 	\qquad j=0,1,\ldots.
 \end{equation}
-零特征函数在每个连通分支上为常数，因为其外微分的平方积分为零。紧流形只有有限多个连通分支，所以零特征值的重数就是分支数；仅当 \(M\) 连通时才有 \(\lambda_1>0\)。由于 \(\Delta\) 保持实函数，每个特征空间可选实正交基，再复化得到所需基。以下核公式允许使用任意复正交基。
+零特征空间恰由逐分支常数函数构成。事实上，\(\Delta f=0\) 使 \(\|\mathrm df\|_2^2=0\)，反过来局部常数函数必被 \(\Delta\) 消去。连通分支构成紧流形的开覆盖，故只有有限个。零特征值的重数就是分支数，因而 \(\lambda_1>0\) 当且仅当 \(M\) 连通。由于 \(\Delta\) 保持实函数，特征函数的实部、虚部仍满足同一特征方程，故每个特征空间可先取实正交归一基，再复化。以下核公式允许使用任意复正交归一特征基。
 
 \begin{definition}\label{g3:def:heat-semigroup}
-	设 \((M,g)\) 为非空的正维光滑闭黎曼流形。令 \(\Delta=-\operatorname{div}\operatorname{grad}\)，\((\phi_j)_{j\ge0}\) 为它的 \(L^2(M,\mu_g)\) 正交归一特征基，\(\Delta\phi_j=\lambda_j\phi_j\)，特征值按重数递增排列。对 \(t\ge0\) 及 \(f\in L^2(M)\)，定义
+	设 \((M,g)\) 为非空的正维光滑闭黎曼流形。令 \(\Delta=-\operatorname{div}\operatorname{grad}\)，\((\phi_j)_{j\ge0}\) 为它的 \(L^2(M,\mu_g)\) 正交归一特征基，\(\Delta\phi_j=\lambda_j\phi_j\)，特征值按重数非降排列。对 \(t\ge0\) 及 \(f\in L^2(M)\)，定义
 	\begin{equation}\label{g3:eq:heat-semigroup-series}
 		T_tf=e^{-t\Delta}f\coloneqq
 		\sum_{j=0}^{\infty}e^{-t\lambda_j}(f,\phi_j)_{L^2}\phi_j.
@@ -43,31 +43,36 @@
 \end{definition}
 \symidx{\(T_t=e^{-t\Delta}\)：非负 Laplace 算子的热半群}
 
-因为 \(0<e^{-t\lambda_j}\le1\)，级数在 \(L^2\) 中收敛。同一特征空间上的乘数是一个标量，换正交基不改变算子，因此定义只依赖于 \(\Delta\)。这里的指数由谱展开定义，并不要求把无界算子的幂级数逐项作用于任意 \(L^2\) 函数。
+因为 \(0<e^{-t\lambda_j}\le1\)，由 Parseval 等式，级数在 \(L^2\) 中收敛。同一特征空间上的乘数是一个标量，换正交归一基不改变算子，因此定义只依赖于 \(\Delta\)。这里的指数由谱展开定义，并不要求把无界算子的幂级数逐项作用于任意 \(L^2\) 函数。
 
 \begin{proposition}\label{g3:prop:heat-semigroup-properties}
-	设 \((M,g)\) 为非空的正维光滑闭黎曼流形。令 \(\Delta=-\operatorname{div}\operatorname{grad}\)，\((\phi_j)_{j\ge0}\) 为它的 \(L^2(M,\mu_g)\) 正交归一特征基，\(\Delta\phi_j=\lambda_j\phi_j\)，特征值按重数递增排列。令 \(T_t=e^{-t\Delta}\)，则 \(T_t\) 是自伴的 \(L^2\) 压缩算子，且
+	设 \((M,g)\) 为非空的正维光滑闭黎曼流形。令 \(\Delta=-\operatorname{div}\operatorname{grad}\)，\((\phi_j)_{j\ge0}\) 为它的 \(L^2(M,\mu_g)\) 正交归一特征基，\(\Delta\phi_j=\lambda_j\phi_j\)，特征值按重数非降排列。取 \(t\ge0\)，令 \(T_t=e^{-t\Delta}\)。则 \(T_t\) 是\(L^2\) 上的自伴算子，且满足压缩估计 \(\|T_tf\|_2\le\|f\|_2\)。对任意 \(f\in L^2(M)\)，有
 	\[
 		T_0=I,\qquad T_{t+s}=T_tT_s\quad(t,s\ge0),\qquad
 		T_tf\longrightarrow f\;\text{在}\;L^2\;\text{中}\;(t\downarrow0).
 	\]
-	在 \(f\in H^2(M)\) 时，\(\dfrac{\mathrm d}{\mathrm dt}T_tf=-\Delta T_tf\)，导数在 \(t=0\) 按右导数理解。反之，若 \((T_tf-f)/t\) 在 \(L^2\) 中有极限，则 \(f\in H^2(M)\)。
+	当 \(f\in H^2(M)\) 时，\(\dfrac{\mathrm d}{\mathrm dt}T_tf=-\Delta T_tf\)，导数在 \(t=0\) 处按右导数理解。反之，若当 \(t\downarrow0\) 时 \((T_tf-f)/t\) 在 \(L^2\) 中有极限，则 \(f\in H^2(M)\)。
 \end{proposition}
 \begin{proof}
-	正交展开给出 \(\|T_tf\|_2^2=\sum_j e^{-2t\lambda_j}|(f,\phi_j)|^2\le\|f\|_2^2\)，实乘数给出自伴性，乘数相乘给出半群律。由于 \(|e^{-t\lambda_j}-1|\le1\)，对平方可和的系数列使用支配收敛，得到强连续性；半群律又把这一结论移到任意时间。
+	正交展开给出 \(\|T_tf\|_2^2=\sum_j e^{-2t\lambda_j}|(f,\phi_j)|^2\le\|f\|_2^2\)，实乘数给出自伴性，乘数相乘给出半群律。由于 \(|e^{-t\lambda_j}-1|\le1\)，对平方可和的系数列使用支配收敛，得到强连续性。当 \(0\le s\le t\) 时，半群律给出 \(\|T_tf-T_sf\|_2\le\|T_{t-s}f-f\|_2\)，故在任意时间都强连续。
 
-	若 \(f\in H^2\)，由式\eqref{g3:eq:spectral-domain}有 \(\sum_j\lambda_j^2|(f,\phi_j)|^2<\infty\)。不等式 \(|(e^{-t\lambda}-1)/t|\le\lambda\) 允许在 \(L^2\) 中对级数求右导数，得到 \(-\Delta f\)；正时间的导数同理。反之，若差商收敛于 \(h\)，逐项与 \(\phi_j\) 配对便得 \((h,\phi_j)=-\lambda_j(f,\phi_j)\)。平方和恒等式给出上述带权可和性，故 \(f\in H^2\)。
+	若 \(f\in H^2\)，由式\eqref{g3:eq:spectral-domain}有 \(\sum_j\lambda_j^2|(f,\phi_j)|^2<\infty\)。对 \(h\ne0\)、\(t,t+h\ge0\)，中值定理给出
+	\[
+		\left|\frac{e^{-(t+h)\lambda}-e^{-t\lambda}}h\right|\le\lambda
+		\qquad(\lambda\ge0).
+	\]
+	故差商在 \(L^2\) 中趋于 \(-\Delta T_tf\)，在 \(t=0\) 处取右极限。反之，若零时刻的右差商收敛于 \(w\)，逐项与 \(\phi_j\) 配对得 \((w,\phi_j)=-\lambda_j(f,\phi_j)\)。由 Parseval 等式得上述带权可和性，结合 \(f\in L^2\) 即知 \(f\in H^2\)。
 \end{proof}
 
-\subsection{热方程解与平滑作用}
+\subsection{热半群的平滑作用}
 \label{g3:subsec:1601:02}
 
 指数衰减比任意多项式增长都快，而\chapref{g3:ch:13}已将导数范数转成特征系数上的多项式权。这两件事合在一起，便能解释热方程为何立即使初值光滑。此时还不需要知道第 \(j\) 个特征值究竟增长多快。
 
 \begin{theorem}\label{g3:thm:heat-spectral-solution}
-	设 \((M,g)\) 为非空的正维光滑闭黎曼流形，\(f\in L^2(M)\)。令 \(\Delta=-\operatorname{div}\operatorname{grad}\)，\((\phi_j)_{j\ge0}\) 为它的 \(L^2(M,\mu_g)\) 正交归一特征基，\(\Delta\phi_j=\lambda_j\phi_j\)，特征值按重数递增排列。令 \(T_t=e^{-t\Delta}\)。则 \(u(t)=T_tf\) 属于 \(C([0,\infty);L^2(M))\)，在 \((0,\infty)\times M\) 上光滑，满足
+	设 \((M,g)\) 为非空的正维光滑闭黎曼流形，\(f\in L^2(M)\)。令 \(\Delta=-\operatorname{div}\operatorname{grad}\)，\((\phi_j)_{j\ge0}\) 为它的 \(L^2(M,\mu_g)\) 正交归一特征基，\(\Delta\phi_j=\lambda_j\phi_j\)，特征值按重数非降排列。令 \(T_t=e^{-t\Delta}\)。则 \(u(t)=T_tf\) 属于 \(C([0,\infty);L^2(M))\)，在 \((0,\infty)\times M\) 上光滑，满足
 	\[
-		\partial_tu+\Delta u=0,\qquad u(0)=f.
+		\partial_tu+\Delta u=0\quad(t>0),\qquad u(0)=f.
 	\]
 	它是具有上述 \(L^2\) 连续性和初值的唯一分布解。对每个整数 \(m,p\ge0\)，存在常数 \(C_{m,p}\)，使
 	\begin{equation}\label{g3:eq:heat-sobolev-smoothing}
@@ -75,21 +80,29 @@
 		\le C_{m,p}t^{-m-p}\|f\|_2,
 		\qquad 0<t\le1.
 	\end{equation}
-	若 \(f\) 光滑，则解及其任意阶空间、时间导数连续延伸至 \(t=0\)。
+	若 \(f\) 是光滑函数，则解及其任意阶空间、时间导数都可连续延拓至 \(t=0\)。
 \end{theorem}
 \begin{proof}
-	由\cref{g3:thm:elliptic-spectral-sobolev}，\(H^{2m}\) 范数等价于系数的权 \((1+\lambda_j)^{2m}\) 的平方和。对 \(0<t\le1\)，令 \(s=t\lambda\)，则
+	由\cref{g3:thm:elliptic-spectral-sobolev}，\(H^{2m}\) 范数的平方等价于带权平方和，即
+	\[
+		\|v\|_{H^{2m}}^2\asymp\sum_j(1+\lambda_j)^{2m}|(v,\phi_j)|^2.
+	\]
+	对有限特征和求 \(p\) 次时间导数，每一项的乘数变为 \((-\lambda_j)^p e^{-t\lambda_j}\)。对 \(0<t\le1\)，令 \(s=t\lambda\)，则
 	\[
 		(1+\lambda)^m\lambda^p e^{-t\lambda}
 		\le t^{-m-p}(1+s)^{m+p}e^{-s}
 		\le C_{m,p}t^{-m-p}.
 	\]
-	这给出式\eqref{g3:eq:heat-sobolev-smoothing}。在时间区间 \([\varepsilon,A]\subset(0,\infty)\) 上，给各项乘任意次 \(\lambda_j\) 后，所有 \(H^{2m}\) 级数仍一致收敛；可先在有限和上求导，再用同一估计控制尾项。选择 \(2m>r+n/2\)，由\cref{g3:cor:higher-sobolev-embedding}得到任意 \(C^r\) 空间范数中的收敛与时间可微性。因此解联合光滑，并满足热方程。强初值已由上一命题证明。
+	将上界平方，乘以 \(|(f,\phi_j)|^2\) 后求和，即得有限和的估计。固定 \(\varepsilon>0\)，在 \(t\ge\varepsilon\) 时以 \(\min\{\varepsilon,1\}\) 代替指数中的 \(t\) 仍给出上界，故从 \(j>N\) 起的导数级数在 \(H^{2m}\) 中的尾项范数一致不超过
+	\[
+		C_{m,p,\varepsilon}\Bigl(\sum_{j>N}|(f,\phi_j)|^2\Bigr)^{1/2}.
+	\]
+	右侧趋于零，故可以逐项对时间求导，有限和的估计也传到极限，得到式\eqref{g3:eq:heat-sobolev-smoothing}。对任意整数 \(r\ge0\)，选择 \(2m>r+n/2\)，由\cref{g3:cor:higher-sobolev-embedding}得到各阶时间导数级数在空间 \(C^r\) 范数中的一致收敛。因此解联合光滑，并满足热方程。初值处的 \(L^2\) 连续性已由上一命题证明。
 
 	再设 \(v\in C([0,A];L^2)\) 为同初值的分布解。取测试函数 \(\eta(t)\overline{\phi_j(x)}\)，其中 \(\eta\in C_c^\infty((0,A))\)，便知连续函数 \(v_j(t)=(v(t),\phi_j)\) 在分布意义下满足
-	\(v_j'+\lambda_jv_j=0\)。乘 \(e^{t\lambda_j}\) 后导数为零，故它为常数：一维分布导数为零的结论可由局部卷积得到，再以重叠区间上的常数相容延拓。初值确定 \(v_j(t)=e^{-t\lambda_j}(f,\phi_j)\)，完备特征基遂给出 \(v=T_tf\)。
+	\(v_j'+\lambda_jv_j=0\)。乘 \(e^{t\lambda_j}\) 后导数为零，将 \(e^{t\lambda_j}v_j\) 在每个相对紧时间子区间内与小尺度光滑紧支核卷积，所得函数的导数为零。令卷积尺度趋零，由连续性知卷积在该区间上一致收敛，故极限仍为常数。重叠区间上的两个常数必相等，所以它在整个时间区间为同一常数。初值确定 \(v_j(t)=e^{-t\lambda_j}(f,\phi_j)\)，完备特征基遂给出 \(v=T_tf\)。
 
-	若 \(f\) 光滑，则其全部谱权平方和有限。对任意 \(m,p\)，对 \(\lambda_j^p(f,\phi_j)\) 使用带权支配收敛，得 \(\partial_t^pT_tf\to(-\Delta)^pf\) 在 \(H^{2m}\) 中收敛；高阶嵌入完成最后的断言。
+	若 \(f\) 为光滑函数，则其全部谱权平方和有限。对任意 \(m,p\)，对 \(\lambda_j^p(f,\phi_j)\) 使用带权支配收敛，得 \(\partial_t^pT_tf\to(-\Delta)^pf\) 在 \(H^{2m}\) 中收敛；高阶嵌入完成最后的断言。
 \end{proof}
 
 \begin{example}\label{g3:exm:circle-heat-decay}
@@ -97,23 +110,27 @@
 	\[
 		T_tf=2+e^{-t}\cos\theta+3e^{-16t}\sin(4\theta).
 	\]
-	平均值保持不变，四倍频率的衰减率是原来的十六倍。对于一般 \(L^2\) 初值，逐频率相乘给出的仍是同一个解；刚才的定理负责保证无穷叠加在正时间成为光滑函数。
+	平均值保持不变，四倍频率的衰减率是原来的十六倍。对于一般 \(L^2\) 初值，逐频率相乘给出的仍是同一个解。由\cref{g3:thm:heat-spectral-solution}，正时间的级数和是光滑函数。
 \end{example}
 
-能量恒等式进一步说明这种衰减的方向。对 \(t>0\)，有
+能量恒等式进一步说明这种衰减的方向。对 \(t>0\)，用热方程求导，注意 \((\Delta T_tf,T_tf)\) 为实数，得到
 \begin{equation}\label{g3:eq:heat-energy-dissipation}
 	\frac{\mathrm d}{\mathrm dt}\|T_tf\|_2^2
 	=-2(\Delta T_tf,T_tf)=-2\|\mathrm dT_tf\|_2^2.
 \end{equation}
-先在 \([\varepsilon,A]\) 上积分，再令 \(\varepsilon\downarrow0\)，得到 \(\|T_Af\|_2^2+2\int_0^A\|\mathrm dT_tf\|_2^2\,\mathrm dt=\|f\|_2^2\)。初值可以没有弱一阶导数，但正时间导数能量的这一时间积分仍有限。
+先在 \([\varepsilon,A]\) 上积分，再令 \(\varepsilon\downarrow0\)。由初值处的 \(L^2\) 连续性与单调收敛定理，
+\[
+	\|T_Af\|_2^2+2\int_0^A\|\mathrm dT_tf\|_2^2\,\mathrm dt=\|f\|_2^2.
+\]
+即使 \(f\) 没有平方可积的弱一阶导数，正时间的空间导数能量对时间仍然可积。
 
-\subsection{热核的构造与性质}
+\subsection{热核的特征展开}
 \label{g3:subsec:1601:03}
 
-算子作用于整个初值函数，积分核则记录从一点到另一点的传播。把式\eqref{g3:eq:heat-semigroup-series}中的内积展开，候选核应为 \(\sum_j e^{-t\lambda_j}\phi_j(x)\overline{\phi_j(y)}\)。问题是该级数能否逐点乃至逐阶求导。以下先估计热演化后在一点取值的线性泛函，从而直接控制核级数的平方和。
+算子作用于整个初值函数，积分核则记录从一点到另一点的传播。把式\eqref{g3:eq:heat-semigroup-series}中的内积展开，候选核应为 \(\sum_j e^{-t\lambda_j}\phi_j(x)\overline{\phi_j(y)}\)。问题是该级数能否逐点乃至逐阶求导。以下先估计热演化后在一点取值的线性泛函，从而直接控制带权特征函数的平方和。
 
 \begin{lemma}\label{g3:lem:heat-evaluation-square-sum}
-	设 \((M,g)\) 为非空的正维光滑闭黎曼流形。令 \(\Delta=-\operatorname{div}\operatorname{grad}\)，\((\phi_j)_{j\ge0}\) 为它的 \(L^2(M,\mu_g)\) 正交归一特征基，\(\Delta\phi_j=\lambda_j\phi_j\)，特征值按重数递增排列。固定有限坐标覆盖，在较小坐标闭集内，对每个多重指标 \(\alpha\) 和 \(\tau>0\)，有一致估计
+	设 \((M,g)\) 为非空的正维光滑闭黎曼流形。令 \(\Delta=-\operatorname{div}\operatorname{grad}\)，\((\phi_j)_{j\ge0}\) 为它的 \(L^2(M,\mu_g)\) 正交归一特征基，\(\Delta\phi_j=\lambda_j\phi_j\)，特征值按重数非降排列。固定有限张坐标图，并在各图中取紧含于坐标域的紧子集，使这些子集仍覆盖 \(M\)。在每个这样的紧子集上，对每个多重指标 \(\alpha\) 和 \(\tau>0\)，有一致估计
 	\[
 		\sum_{j=0}^\infty e^{-2\tau\lambda_j}
 		|\partial^\alpha\phi_j(x)|^2\le C_{\alpha,\tau}.
@@ -121,11 +138,15 @@
 	常数可在 \(\tau\) 的任意紧正时间区间内统一选择。
 \end{lemma}
 \begin{proof}
-	由式\eqref{g3:eq:heat-sobolev-smoothing}及高阶嵌入，\(f\mapsto\partial^\alpha T_\tau f(x)\) 是 \(L^2\) 上的连续线性泛函，其范数一致不超过 \(C\)。在任意有限和 \(f=\sum_{j=0}^N c_j\phi_j\) 上，它等于 \(\sum_{j=0}^N c_j e^{-\tau\lambda_j}\partial^\alpha\phi_j(x)\)。在 \(\sum|c_j|^2=1\) 下取上确界，得到该有限系数列的平方和不超过 \(C^2\)。令 \(N\to\infty\) 即得结论。
+	取 \(2m>|\alpha|+n/2\)。由式\eqref{g3:eq:heat-sobolev-smoothing}及高阶嵌入，\(f\mapsto\partial^\alpha T_\tau f(x)\) 是 \(L^2\) 上的连续线性泛函。对 \(\tau\ge\tau_0>0\)，取 \(s=\min\{\tau_0,1\}\)，写 \(T_\tau=T_sT_{\tau-s}\)。后一个算子是 \(L^2\) 压缩算子，故泛函范数有与 \(x,\tau\) 无关的上界 \(C\)。在有限和 \(f=\sum_{j=0}^Nc_j\phi_j\) 上，泛函取值为 \(\sum_{j=0}^Nc_je^{-\tau\lambda_j}\partial^\alpha\phi_j(x)\)。在 \(\sum|c_j|^2=1\) 下取绝对值的上确界，得到
+	\[
+		\Bigl(\sum_{j=0}^Ne^{-2\tau\lambda_j}|\partial^\alpha\phi_j(x)|^2\Bigr)^{1/2}\le C.
+	\]
+	令 \(N\to\infty\) 即得结论。
 \end{proof}
 
-\begin{theorem}\label{g3:thm:heat-kernel-spectral}
-	设 \((M,g)\) 为非空的正维光滑闭黎曼流形。令 \(\Delta=-\operatorname{div}\operatorname{grad}\)，\((\phi_j)_{j\ge0}\) 为它的 \(L^2(M,\mu_g)\) 正交归一特征基，\(\Delta\phi_j=\lambda_j\phi_j\)，特征值按重数递增排列。令 \(T_t=e^{-t\Delta}\)。存在唯一的光滑函数 \(K\) 定义于 \((0,\infty)\times M\times M\)，使对任意 \(f\in L^2(M)\) 有
+\begin{theoremdefinition}\label{g3:thm:heat-kernel-spectral}
+	设 \((M,g)\) 为非空的正维光滑闭黎曼流形。令 \(\Delta=-\operatorname{div}\operatorname{grad}\)，\((\phi_j)_{j\ge0}\) 为它的 \(L^2(M,\mu_g)\) 正交归一特征基，\(\Delta\phi_j=\lambda_j\phi_j\)，特征值按重数非降排列。令 \(T_t=e^{-t\Delta}\)。在 \((0,\infty)\times M\times M\) 上存在唯一的光滑函数 \(K\)，使对任意 \(f\in L^2(M)\) 有
 	\begin{equation}\label{g3:eq:heat-kernel-action}
 		T_tf(x)=\int_M K(t,x,y)f(y)\,\mu_g(y).
 	\end{equation}
@@ -135,7 +156,7 @@
 		\phi_j(x)\overline{\phi_j(y)}
 	\end{equation}
 \symidx{\(K(t,x,y)\)：闭黎曼流形上的标量热核}
-	给出；任意阶空间与时间导数在 \([\varepsilon,A]\times M\times M\) 上一致收敛，其中 \(0<\varepsilon<A<\infty\)。它为实值，满足
+	给出。级数及其任意阶空间与时间导数级数在 \([\varepsilon,A]\times M\times M\) 上一致收敛，其中 \(0<\varepsilon<A<\infty\)。它为实值函数，满足
 	\begin{align}
 		K(t,x,y)&=K(t,y,x),\label{g3:eq:heat-kernel-symmetry}\\
 		K(t+s,x,y)&=\int_M K(t,x,z)K(s,z,y)\,\mu_g(z)
@@ -143,7 +164,7 @@
 		(\partial_t+\Delta_x)K&=0.
 	\end{align}
 	此函数称为 \((M,g)\) 的\term[rehe]{热核}[heat kernel]。
-\end{theorem}
+\end{theoremdefinition}
 \begin{proof}
 	固定 \(\varepsilon>0\)，取任意空间导数 \(\partial_x^\alpha,\partial_y^\beta\) 和时间导数阶数 \(p\)。对 \(t\ge\varepsilon\) 及 \(j>N\)，有
 	\[
@@ -151,7 +172,7 @@
 		\le C_{p,\varepsilon}e^{-\varepsilon\lambda_{N+1}/4}
 		e^{-\varepsilon\lambda_j/2}.
 	\]
-	因此导数级数的绝对值尾和不超过
+	这里用到 \(\lambda^p e^{-\varepsilon\lambda/4}\) 在 \([0,\infty)\) 上有界。由 Cauchy--Schwarz 不等式，导数级数的绝对值尾和不超过
 	\[
 		C_{p,\varepsilon}e^{-\varepsilon\lambda_{N+1}/4}
 		\left(\sum_{j>N}e^{-\varepsilon\lambda_j/2}
@@ -159,15 +180,15 @@
 		\left(\sum_{j>N}e^{-\varepsilon\lambda_j/2}
 		|\partial^\beta\phi_j(y)|^2\right)^{1/2}.
 	\]
-	上一引理以 \(\tau=\varepsilon/4\) 控制两个平方和，而前面的指数趋于零。于是级数及任意导数局部一致收敛，定义光滑核并允许逐项代入热方程。这一证明只用 \(\lambda_j\to\infty\)，并未预设计数函数的增长率。
+	上一引理以 \(\tau=\varepsilon/4\) 控制两个平方和，而前面的指数趋于零。于是级数及任意导数局部一致收敛，定义光滑核并允许逐项代入热方程。对特征值的增长，这里只用到 \(\lambda_j\to\infty\)。
 
 	对有限特征和，式\eqref{g3:eq:heat-kernel-action}由正交性成立。对一般 \(f\in L^2\)，有限和在 \(L^2\) 中逼近，左侧经 \(T_t:L^2\to C^0\) 连续，右侧因连续核的各行有一致有界的 \(L^2\) 范数而连续，故积分公式仍成立。若两个连续核给出同一算子，则固定 \(x\) 后其差与所有 \(L^2\) 函数积分为零；取差的复共轭作测试，知该行恒为零，得到唯一性。
 
-	交换 \(x,y\) 对级数取复共轭，得到 Hermitian 对称性。选实特征基时每项为实数，所以核实值，得到式\eqref{g3:eq:heat-kernel-symmetry}。半群律的两边分别是 \(T_{t+s}\) 与 \(T_tT_s\) 的连续核；积分可由紧性及核连续性交换次序，唯一性给出式\eqref{g3:eq:heat-kernel-semigroup}。
+	交换 \(x,y\) 并对级数取复共轭，得到 Hermitian 对称性。选实正交归一特征基时每项为实数，由核的唯一性知该核为实值函数，得到式\eqref{g3:eq:heat-kernel-symmetry}。半群律的两边分别是 \(T_{t+s}\) 与 \(T_tT_s\) 的连续核；积分可由紧性及核连续性交换次序，唯一性给出式\eqref{g3:eq:heat-kernel-semigroup}。
 \end{proof}
 
 \begin{proposition}\label{g3:prop:heat-kernel-trace}
-	设 \((M,g)\) 为非空的正维光滑闭黎曼流形。令 \(\Delta=-\operatorname{div}\operatorname{grad}\)，\((\phi_j)_{j\ge0}\) 为它的 \(L^2(M,\mu_g)\) 正交归一特征基，\(\Delta\phi_j=\lambda_j\phi_j\)，特征值按重数递增排列。令 \(T_t=e^{-t\Delta}\)，记 \(K(t,x,y)\) 为其积分核。对每个 \(t>0\)，\(T_t\) 是迹类算子，其热迹为
+	设 \((M,g)\) 为非空的正维光滑闭黎曼流形。令 \(\Delta=-\operatorname{div}\operatorname{grad}\)，\((\phi_j)_{j\ge0}\) 为它的 \(L^2(M,\mu_g)\) 正交归一特征基，\(\Delta\phi_j=\lambda_j\phi_j\)，特征值按重数非降排列。令 \(T_t=e^{-t\Delta}\)，记 \(K(t,x,y)\) 为其积分核。对每个 \(t>0\)，\(T_t\) 是\term[jilei suanzi]{迹类算子}[trace-class operator]，其\term[reji]{热迹}[heat trace]为
 	\begin{equation}\label{g3:eq:heat-kernel-trace}
 		Z(t)\coloneqq\operatorname{Tr}(T_t)
 		=\sum_{j=0}^\infty e^{-t\lambda_j}
@@ -175,46 +196,56 @@
 	\end{equation}
 \end{proposition}
 \begin{proof}
-	对正紧算子，特征值之和有限即称为迹类，该和就是迹。这里 \(T_t\) 的有限谱截断在算子范数中收敛，因为尾部乘数的上确界趋于零，所以它紧且正。上一引理取 \(\alpha=0,\tau=t/2\)，给出对角级数的一致上界；各项非负，积分与求和可由单调收敛交换，得到
+	本节只需非负紧自伴算子的情形。这样的算子若按重数计的特征值之和有限，就称为迹类算子，该和就是它的迹。这里 \(T_t\) 的乘数均为正数，故 \((T_tf,f)\ge0\)。又因 \(t>0\)，有限谱截断的算子范数误差 \(e^{-t\lambda_{N+1}}\) 趋于零，故 \(T_t\) 紧。在\cref{g3:lem:heat-evaluation-square-sum}中取 \(\alpha=0,\tau=t/2\)，得到对角级数的一致上界。各项非负，由单调收敛定理，
 	\[
 		\int_M\sum_j e^{-t\lambda_j}|\phi_j(x)|^2\,\mu_g(x)
 		=\sum_j e^{-t\lambda_j}\|\phi_j\|_2^2.
 	\]
-	左侧因 \(M\) 紧而有限，正是核在对角上的积分。这个迹与所选正交基无关：任意另一正交基 \((\psi_k)\) 都满足
+	左侧因 \(M\) 是紧流形而有限，正是核在对角上的积分。这个迹与所选正交归一基无关：任意另一正交归一基 \((\psi_k)\) 都满足
 	\(\sum_k(T_t\psi_k,\psi_k)=\sum_{k,j}e^{-t\lambda_j}|(\psi_k,\phi_j)|^2=\sum_j e^{-t\lambda_j}\)，交换非负求和并使用完备性即可。
 \end{proof}
 
-同一构造也适用于丛值问题。若 \(E\to M\) 为正秩 Hermitian 丛，\(P\) 是光滑、形式自伴、非负的二阶椭圆算子，则把上述特征函数换成特征截面，得到光滑的 \(\operatorname{Hom}(E_y,E_x)\) 值核
+同一构造也适用于丛值问题。若 \(E\to M\) 为正秩光滑 Hermitian 丛，\(P\) 是光滑、形式自伴、非负的二阶椭圆算子，则由\cref{g3:thm:elliptic-discrete-spectrum,g3:thm:elliptic-spectral-sobolev}，可取 \(P\) 的 \(L^2\) 正交归一特征截面基 \((\phi_j)\)，记对应特征值为 \(\lambda_j\)。与标量情形相同，得到光滑的 \(\operatorname{Hom}(E_y,E_x)\) 值核
 \begin{equation}\label{g3:eq:bundle-heat-kernel}
 	K_P(t,x,y)v=\sum_j e^{-t\lambda_j}\phi_j(x)
 	\langle v,\phi_j(y)\rangle_{E_y}.
 \end{equation}
-有限平凡化中对各分量应用同一取值泛函估计，即可逐项得到核级数及全部导数的收敛；对称性变为 \(K_P(t,x,y)=K_P(t,y,x)^*\)，半群公式中的乘法为纤维映射复合。积分对角上的纤维迹给出 \(\operatorname{Tr}(e^{-tP})\)。因此 Hodge Laplace 及后续平方型算子也有这一谱构造；下面的标量次序结论则依赖于函数具有大小次序。
+在有限个局部平凡化中，对各分量应用同一取值泛函估计，即得核级数及全部导数在紧正时间区间上的一致收敛。对称性变为 \(K_P(t,x,y)=K_P(t,y,x)^*\)，半群公式中的乘法为纤维映射复合。对角上的第 \(j\) 项的纤维迹为 \(e^{-t\lambda_j}|\phi_j(x)|^2\)，对 \(x\) 积分并求和即得 \(\operatorname{Tr}(e^{-tP})\)。这一构造也适用于 Hodge Laplace 算子。
 
-\subsection{最大值与质量保持}
+\subsection{热流的最大值原理与质量守恒}
 \label{g3:subsec:1601:04}
 
-对于实温度，热方程还有谱表达不直接显出的性质：最高温度不会上升，最低温度不会下降。闭流形没有边界通量，因而总热量保持不变。这些事实将使核成为一个带质量一的非负平均权。
+回到标量热方程。对实初值，可以直接比较不同位置的温度。最高温度不会上升，最低温度不会下降。闭流形没有边界通量，因而总热量保持不变。下面由此证明，标量热核为非负函数，且对任一空间变量的积分为一。
 
 \begin{proposition}\label{g3:prop:heat-maximum-mass}
-	设 \((M,g)\) 为非空的正维光滑闭黎曼流形。其标量热核满足
+	设 \((M,g)\) 为非空的正维光滑闭黎曼流形，\(T_t=e^{-t\Delta}\) 为 \(\Delta=-\operatorname{div}\operatorname{grad}\) 的热半群。其标量热核满足
 	\[
 		K(t,x,y)\ge0,\qquad
 		\int_MK(t,x,y)\,\mu_g(y)=1
 		\quad(t>0,x\in M).
 	\]
-	对实连续初值 \(f\)，有 \(\min_M f\le T_tf\le\max_M f\)，且 \(T_tf\to f\) 一致成立。对每个 \(1\le p\le\infty\)，核公式定义 \(L^p\) 压缩算子；对 \(p<\infty\) 它在 \(t=0\) 强连续。对任意 \(f\in L^1(M)\)，有 \(\int_MT_tf\,\mu_g=\int_Mf\,\mu_g\)。
+	对实连续初值 \(f\)，有 \(\min_M f\le T_tf\le\max_M f\)，且当 \(t\downarrow0\) 时 \(T_tf\to f\) 一致成立。对每个 \(1\le p\le\infty\)，核公式定义 \(L^p\) 压缩算子；对 \(p<\infty\) 它在 \(t=0\) 处强连续。对任意 \(f\in L^1(M)\)，有 \(\int_MT_tf\,\mu_g=\int_Mf\,\mu_g\)。
 \end{proposition}
 \begin{proof}
-	先设 \(f\) 为实光滑函数，\(u=T_tf\)。固定 \(A>0\) 和 \(\varepsilon>0\)，令 \(w=u-\varepsilon t\)。若 \(w\) 在 \([0,A]\times M\) 的最大值严格大于 \(\max f\)，最大点 \((t_0,x_0)\) 必有 \(t_0>0\)。在空间最大点处 \(\Delta w\ge0\)，而 \(\partial_tw(t_0,x_0)\ge0\)：内部时间点导数为零，末端时间点从左侧看导数非负。于是 \((\partial_t+\Delta)w\ge0\)，与其等于 \(-\varepsilon\) 矛盾。令 \(\varepsilon\downarrow0\) 得上界，对 \(-u\) 同理得下界。取实特征基也可见实初值保持实值。
+	先设 \(f\) 为实光滑函数，\(u=T_tf\)。由热核的实值性，\(u\) 也取实值。固定 \(A>0\) 和 \(\varepsilon>0\)，令 \(w=u-\varepsilon t\)。若 \(w\) 在 \([0,A]\times M\) 的最大值严格大于 \(\max f\)，最大点 \((t_0,x_0)\) 必有 \(t_0>0\)。在空间最大点处 \(\Delta w\ge0\)，而 \(\partial_tw(t_0,x_0)\ge0\)。在内部时间点导数为零，末端时间点从左侧看导数非负。于是 \((\partial_t+\Delta)w\ge0\)，与其等于 \(-\varepsilon\) 矛盾。令 \(\varepsilon\downarrow0\) 得上界，对 \(-u\) 同理得下界。
 
-	若在某处 \(K(t,x,y_0)<0\)，连续性给出一个 \(y_0\) 的邻域，核在其中为负。选择支撑于该邻域的非零非负光滑初值，积分公式便与刚才的非负性矛盾，故 \(K\ge0\)。由于 \(\Delta1=0\)，谱定义给出 \(T_t1=1\)，即核的行质量为一；对称性又给出列质量为一。
+	若在某处 \(K(t,x,y_0)<0\)，连续性给出一个 \(y_0\) 的邻域，核在其中为负。选择支集落在该邻域内的非零非负光滑初值，积分公式便与刚才的非负性矛盾，故 \(K\ge0\)。由于 \(\Delta1=0\)，谱定义给出 \(T_t1=1\)，即核的行质量为一；对称性又给出列质量为一。
 
-	非负质量一的积分权给出 \(|T_tf(x)|^p\le\int K(t,x,y)|f(y)|^p\,\mu_g(y)\)（\(1\le p<\infty\)），再按 \(x\) 积分即得 \(L^p\) 压缩性；\(p=\infty\) 直接估计积分。这也把算子延拓到全部 \(L^p\)，并由非负积分或绝对可积性保证公式合法。光滑函数在 \(C^0\) 中一致稠密，且对光滑初值已有 \(T_tf\to f\) 一致成立，利用压缩性即可逼近连续初值。对 \(p<\infty\) 使用 \(C^\infty\) 在 \(L^p\) 中稠密，得到强连续性。最后对 \(L^1\) 初值交换积分，并使用核的列质量一，得到总质量保持。
+	固定 \(t>0\)，因核有界且 \(M\) 体积有限，积分公式对 \(L^1\) 初值已有意义。对每个 \(x\)，\(K(t,x,y)\mu_g(y)\) 是概率测度，故 \(T_tf\) 的值在实连续初值的最大值与最小值之间。若 \(1\le p<\infty\)，由 Jensen 不等式，
+	\[
+		|T_tf(x)|^p\le\int_M K(t,x,y)|f(y)|^p\,\mu_g(y).
+	\]
+	再按 \(x\) 积分，利用列质量为一，即得 \(L^p\) 压缩性。对 \(p=\infty\) 直接在积分式中估计即可。
+
+	对光滑初值已知 \(T_tf\to f\) 一致成立。若 \(f\) 连续，取光滑逼近 \(h\)，用
+	\[
+		\|T_tf-f\|_\infty\le2\|f-h\|_\infty+\|T_th-h\|_\infty
+	\]
+	便得到一致收敛。对 \(p<\infty\)，同理用光滑函数在 \(L^p\) 中的稠密性得到强连续性。最后对 \(L^1\) 初值交换积分，并使用核的列质量为一，得到总质量保持。
 \end{proof}
 
 \begin{proposition}\label{g3:prop:heat-large-time}
-	设 \((M,g)\) 为非空的正维光滑闭黎曼流形，\(\Pi_0\) 是投影到在各连通分支上为常数的函数空间，\(\lambda_+\) 是最小正特征值。令 \(\Delta=-\operatorname{div}\operatorname{grad}\)，\((\phi_j)_{j\ge0}\) 为它的 \(L^2(M,\mu_g)\) 正交归一特征基，\(\Delta\phi_j=\lambda_j\phi_j\)，特征值按重数递增排列。令 \(T_t=e^{-t\Delta}\)，则对 \(f\in L^2(M)\)，有
+	设 \((M,g)\) 为非空的正维光滑闭黎曼流形，\(\Pi_0\) 为到逐分支常数函数空间的 \(L^2\) 正交投影，\(\lambda_+\) 是最小正特征值。令 \(\Delta=-\operatorname{div}\operatorname{grad}\)，\((\phi_j)_{j\ge0}\) 为它的 \(L^2(M,\mu_g)\) 正交归一特征基，\(\Delta\phi_j=\lambda_j\phi_j\)，特征值按重数非降排列。令 \(T_t=e^{-t\Delta}\)，则对 \(t\ge0\)、\(f\in L^2(M)\)，有
 	\[
 		\|T_tf-\Pi_0f\|_2\le e^{-\lambda_+t}\|f-\Pi_0f\|_2.
 	\]
@@ -226,7 +257,7 @@
 	在一个连通分支 \(M_a\) 上，\(\Pi_0f=\operatorname{Vol}(M_a)^{-1}\int_{M_a}f\,\mu_g\)。
 \end{proposition}
 \begin{proof}
-	去掉零特征项后，所有乘数都不超过 \(e^{-\lambda_+t}\)，平方求和得到第一式。对 \(t\ge1\) 写成 \(T_1T_{t-1}(f-\Pi_0f)\)，先用第一式，再用固定正时间的 \(L^2\to C^r\) 平滑估计，得到第二式。各分支的归一化常数函数构成零特征空间的正交基，所以投影就是逐分支平均。
+	去掉零特征项后，所有乘数都不超过 \(e^{-\lambda_+t}\)，平方求和得到第一式。对 \(t\ge1\) 将 \(T_tf-\Pi_0f\) 写成 \(T_1T_{t-1}(f-\Pi_0f)\)，先用第一式，再用固定正时间的 \(L^2\to C^r\) 平滑估计，得到第二式。各分支示性函数除以相应分支体积的平方根，便得到零特征空间的正交归一基，所以投影就是逐分支平均。
 \end{proof}
 
 热核兼有两种尺度：长时间只留下每个连通分支上的平均，短时间则集中在对角附近。下一节将直接从局部度量构造短时核，并解释曲率如何进入这种集中。

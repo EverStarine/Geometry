@@ -6,10 +6,10 @@
 % 纲要内容开始
 % 
 % * 自由消解的构造
-% * 比较定理和链同伦
+% * 消解比较定理
 % * 同调与导出函子的长正合列
 % * 维数平移和合冲模
-% * 非平坦张量的显式 Tor
+% * Ext 与 Tor 的计算
 % 
 % 纲要内容结束
 
@@ -28,10 +28,9 @@
 	\[
 		C_\bullet:\quad\cdots\longrightarrow C_{i+1}
 		\xrightarrow{\mathrm{d}_{i+1}}C_i\xrightarrow{\mathrm{d}_i}C_{i-1}
-		\longrightarrow\cdots,
-		\qquad \mathrm{d}_i \mathrm{d}_{i+1}=0.
+		\longrightarrow\cdots.
 	\]
-	若对每个 \(i\in\mathbb Z\) 都有图示的 \(\mathrm d_i\mathrm d_{i+1}=0\)，则称此序列为 \(A\) 模的\term[lianfuxing]{链复形}[chain complex]，称 \(\mathrm{d}_i\) 为微分，称
+	若对每个 \(i\in\mathbb Z\) 都有 \(\mathrm d_i\mathrm d_{i+1}=0\)，则称此序列为 \(A\) 模的\term[lianfuxing]{链复形}[chain complex]，称 \(\mathrm{d}_i\) 为微分，称
 	\[
 		Z_i(C)=\ker \mathrm{d}_i,\qquad B_i(C)=\operatorname{im}\mathrm{d}_{i+1}
 	\]
@@ -39,13 +38,13 @@
 	\[
 		H_i(C_\bullet)=Z_i(C)/B_i(C).
 	\]
-	若箭头使次数增加，即 \(\mathrm{d}^i:C^i\to C^{i+1}\)，则称为\term[shanglianfuxing]{上链复形}[cochain complex]，并定义其\term[shangtongdiaomo]{上同调模}[cohomology module]
+	若箭头使次数增加，即 \(\mathrm{d}^i:C^i\to C^{i+1}\)，且对每个 \(i\) 都有 \(\mathrm{d}^{i+1}\mathrm{d}^i=0\)，则称为\term[shanglianfuxing]{上链复形}[cochain complex]，并定义其\term[shangtongdiaomo]{上同调模}[cohomology module]
 	\[
 		H^i(C^\bullet)=\ker \mathrm{d}^i/\operatorname{im}\mathrm{d}^{i-1}.
 	\]
 \end{definition}
 
-条件 \(\mathrm{d}^2=0\) 保证边界是循环，故上述商有定义。\(H_i=0\) 正好表示复形在 \(C_i\) 处正合：所有被下一个映射消去的元素都已经来自上一项。下标与上标只是箭头方向的约定，令 \(C_i=C^{-i}\) 就能将两种记法互换。本节的消解都放在非负下标次数，其余次数的模取零。
+条件 \(\mathrm{d}^2=0\) 保证边界是循环，故上述商有定义。\(H_i=0\) 正好表示复形在 \(C_i\) 处正合：每个被 \(\mathrm d_i:C_i\to C_{i-1}\) 映为零的元素都来自 \(\mathrm d_{i+1}:C_{i+1}\to C_i\)。下标与上标只是箭头方向的约定，令 \(C_i=C^{-i}\) 就能将两种记法互换。本节的消解都放在非负下标次数，其余次数的模取零。
 
 \begin{definition}\label{g5:def:free-resolution}
 	设 \(A\) 为交换含幺环，\(M\) 为 \(A\) 模。给定正合列
@@ -67,7 +66,7 @@
 
 	重复此过程：已构造 \(\mathrm{d}_i\) 后，选自由模 \(F_{i+1}\) 满射到 \(\ker \mathrm{d}_i\)，便得到 \(\mathrm{d}_{i+1}\)。每一步都按核构造，所以相邻微分复合为零，且所得列正合。
 
-	若 \(A\) Noether 且 \(M\) 有限生成，先取有限秩 \(F_0\)。由\cref{g5:prop:noetherian-finite-modules}，它的子模 \(\ker\varepsilon\) 有限生成，故 \(F_1\) 可取有限秩；逐次重复同一论证即可。这里得到的是每一项秩有限，消解的非零项仍可能有无限多个。
+	若 \(A\) Noether 且 \(M\) 有限生成，先取有限秩 \(F_0\)。由\cref{g5:prop:noetherian-finite-modules}，它的子模 \(\ker\varepsilon\) 有限生成，故 \(F_1\) 可取有限秩；依次重复同一论证即可。这里得到的是每一项秩有限，消解的非零项仍可能有无限多个。
 \end{proof}
 
 例如，若 \(f\in A\) 不是零因子，则
@@ -79,12 +78,12 @@
 
 \ProseParagraphBreak
 
-本节也会使用投射消解。根据\cref{g5:def:projective-module}，投射性就是沿满射提升映射的性质。任意秩的自由模都具有这一性质，因为可以逐个提升基向量的像。进一步，任意投射模 \(P\) 都是某个自由模的直和项：取满射 \(F\to P\)，将 \(\operatorname{id}_P\) 提升得到分裂，便有 \(F\cong P\oplus K\)；反向结论由限制自由模的提升得到。因而投射模平坦：自由模张量对应直和，保留单射，直和项也保留这一性质。此外，\(\operatorname{Hom}_A(P,-)\) 正合，因为其左正合性已由\cref{g5:prop:hom-left-exact}证明，而右端的满性恰是投射性的提升要求。这些说明也适用于无限秩情形。自由与投射消解的构造可对照\cite[附录B，第277--278页]{Matsumura1989}。
+本节也会使用投射消解。根据\cref{g5:def:projective-module}，投射性就是沿满射提升映射的性质。自由模都具有这一性质，允许基为无限集，因为可以逐个提升基向量的像。进一步，任意投射模 \(P\) 都是某个自由模的直和项：取满射 \(F\to P\)，将 \(\operatorname{id}_P\) 提升得到分裂，便有 \(F\cong P\oplus K\)；反向结论由限制自由模的提升得到。因而投射模平坦：自由模张量对应直和，保留单射，直和项也保留这一性质。此外，\(\operatorname{Hom}_A(P,-)\) 正合，因为其左正合性已由\cref{g5:prop:hom-left-exact}证明，而右端的满性恰是投射性的提升要求。这些说明也适用于无限秩情形。自由与投射消解的构造可对照\cite[附录B，第277--278页]{Matsumura1989}。
 
-\subsection{比较定理和链同伦}
+\subsection{消解比较定理}
 \label{g5:subsec:0801:02}
 
-自由消解依赖生成元的选择。同一个模可以具有大小很不相同的消解，因此用消解计算出的对象，必须先证明不依赖这些选择。所需的比较不要求两份消解逐项同构，而是把模同态提升到各阶，并说明不同提升只相差一种在同调中消失的误差。
+自由消解依赖生成元的选择。同一个模可以具有大小很不相同的消解，因此用消解计算出的对象，必须先证明不依赖这些选择。所需的比较不要求两份消解逐项同构，而是把模同态提升到各阶，并说明不同提升之差在同调中为零。
 
 \begin{definition}\label{g5:def:chain-homotopy}
 	设 \(C_\bullet,D_\bullet\) 为交换含幺环 \(A\) 上的链复形。若同态族 \(u_i:C_i\to D_i\) 满足
@@ -102,11 +101,11 @@
 \[
 	u_i(z)-v_i(z)=\mathrm{d}_{i+1}^Dh_i(z)
 \]
-是边界。若两复形之间有链映射 \(u,v\)，使 \(vu\simeq1\)、\(uv\simeq1\)，就称它们\term[liantonglundengjia]{链同伦等价}[chain homotopy equivalence]；此时全部同调模自然同构。下面的\term[xiaojiebijiaodingli]{消解比较定理}[comparison theorem for resolutions]使这种同伦比较适用于任意模同态。
+是边界。若两个复形之间有方向相反的链映射 \(u,v\)，使 \(vu\) 与 \(uv\) 分别链同伦于各自的恒等映射，就称这两个复形\term[liantonglundengjia]{链同伦等价}[chain homotopy equivalence]；此时全部同调模自然同构。下面的\term[xiaojiebijiaodingli]{消解比较定理}[comparison theorem for resolutions]使这种同伦比较适用于任意模同态。
 
 \begin{theorem}[消解比较定理]\label{g5:thm:resolution-comparison}
 	设 \(A\) 为交换含幺环，\(P_\bullet\to M\)、\(Q_\bullet\to N\) 为投射消解，\(f:M\to N\) 为同态。则 \(f\) 可以提升为链映射 \(u:P_\bullet\to Q_\bullet\)，使
-	\(\varepsilon_Q u_0=f\varepsilon_P\)。任意两张这样的提升链同伦。特别地，同一个模的任意两份投射消解链同伦等价。
+	\(\varepsilon_Q u_0=f\varepsilon_P\)。任意两个这样的提升彼此链同伦。特别地，同一个模的任意两份投射消解链同伦等价。
 \end{theorem}
 \begin{proof}
 	先构造提升。由于 \(\varepsilon_Q:Q_0\to N\) 满射，\(P_0\) 的投射性给出 \(u_0\)。若已构造低于 \(i\) 次的映射，则 \(u_{i-1}\mathrm{d}_i^P\) 的像落在 \(\ker \mathrm{d}_{i-1}^Q\) 中；在 \(i=1\) 时，这里的核指 \(\ker\varepsilon_Q\)。目标消解正合，故
@@ -134,7 +133,7 @@
 		=(u_{i-1}-v_{i-1}-\mathrm{d}_i^Qh_{i-1})\mathrm{d}_i^P
 		=h_{i-2}\mathrm{d}_{i-1}^P\mathrm{d}_i^P=0.
 	\]
-	故 \(r_i\) 可由投射性提升到 \(Q_{i+1}\)，即 \(r_i=\mathrm{d}_{i+1}^Qh_i\)。这正是所需同伦。
+	由 \(P_i\) 的投射性，\(r_i\) 可沿 \(Q_{i+1}\twoheadrightarrow\ker\mathrm d_i^Q\) 提升，即 \(r_i=\mathrm{d}_{i+1}^Qh_i\)。这正是所需同伦。
 
 	最后，对同一个模的两份消解，分别提升恒等映射得到 \(u,v\)。复合 \(vu,uv\) 仍提升恒等映射，因而分别与各消解的恒等链映射同伦。
 \end{proof}
@@ -156,7 +155,7 @@
 \subsection{同调与导出函子的长正合列}
 \label{g5:subsec:0801:03}
 
-要将短正合列中的三个模联系起来，先处理复形层面的基本问题：逐项正合的一列复形，在同调上为什么会多出一张跨次数的连接映射。下面直接构造这个映射，并核对各处的正合性。
+要将短正合列中的三个模联系起来，先处理复形层面的基本问题：逐项正合的一列复形，在同调上为什么会多出一个跨次数的连接映射。下面直接构造这个映射，并核对各处的正合性。
 
 \begin{proposition}\label{g5:prop:complex-long-exact}
 	设 \(A\) 为交换含幺环，且
@@ -164,7 +163,7 @@
 		0\longrightarrow C'_\bullet\xrightarrow{\iota}C_\bullet
 		\xrightarrow{p}C''_\bullet\longrightarrow0
 	\]
-	是逐次短正合的链复形列。则存在自然的 \(A\) 线性连接映射
+	是逐项短正合的链复形列。则存在自然的 \(A\) 线性连接映射
 	\(\partial_i:H_i(C'')\to H_{i-1}(C')\)，使
 	\[
 		\cdots\longrightarrow H_i(C')\longrightarrow H_i(C)
@@ -175,17 +174,17 @@
 	\(H^i(C'')\to H^{i+1}(C')\)，并有同样的长正合列。这里自然性指：短正合复形列之间的交换图，诱导与所有连接映射交换的同调图。
 \end{proposition}
 \begin{proof}
-	给定循环 \(z''\in C''_i\)，取提升 \(z\in C_i\)。由于 \(p(dz)=\mathrm{d} z''=0\)，存在唯一的 \(y\in C'_{i-1}\) 使 \(dz=\iota(y)\)。又 \(\iota(dy)=\mathrm{d}^2z=0\)，由单射性得 \(dy=0\)。定义
+	给定循环 \(z''\in C''_i\)，取提升 \(z\in C_i\)。由于 \(p(\mathrm dz)=\mathrm d z''=0\)，存在唯一的 \(y\in C'_{i-1}\) 使 \(\mathrm dz=\iota(y)\)。又 \(\iota(\mathrm dy)=\mathrm d^2z=0\)，由单射性得 \(\mathrm dy=0\)。定义
 	\[
 		\partial_i[z'']=[y].
 	\]
-	若提升改成 \(z+\iota(w)\)，则 \(y\) 改成 \(y+dw\)，同调类不变。若代表改成 \(z''+dv''\)，取 \(v''\) 的提升 \(v\)，便可把 \(z\) 改成 \(z+dv\)，其微分不变。因此连接映射良定义；对提升作加法或标量乘法，立即得到其 \(A\) 线性。
+	若提升改成 \(z+\iota(w)\)，则 \(y\) 改成 \(y+\mathrm dw\)，同调类不变。若代表改成 \(z''+\mathrm dv''\)，取 \(v''\) 的提升 \(v\)，便可把 \(z\) 改成 \(z+\mathrm dv\)，其微分不变。因此连接映射明确有定义；对提升作加法或标量乘法，立即得到其 \(A\) 线性。
 
-	在 \(H_i(C)\) 处，若循环 \(z\) 的像在 \(C''\) 中是边界，写 \(p(z)=dv''\)，提升 \(v''\) 为 \(v\)。于是 \(z-dv=\iota(z')\)，且 \(z'\) 是循环，说明该类来自 \(H_i(C')\)。反向包含由 \(p\iota=0\) 给出。
+	在 \(H_i(C)\) 处，若循环 \(z\) 的像在 \(C''\) 中是边界，写 \(p(z)=\mathrm dv''\)，提升 \(v''\) 为 \(v\)。于是 \(z-\mathrm dv=\iota(z')\)，且 \(z'\) 是循环，说明该类来自 \(H_i(C')\)。反向包含由 \(p\iota=0\) 给出。
 
-	在 \(H_i(C'')\) 处，若 \(\partial_i[z'']=0\)，则刚才的 \(y=dw\)。把提升改为 \(z-\iota(w)\)，其微分为零，故 \([z'']\) 来自 \(H_i(C)\)。反过来，若能选取循环提升，连接映射当然为零。
+	在 \(H_i(C'')\) 处，若 \(\partial_i[z'']=0\)，则刚才的 \(y=\mathrm dw\)。把提升改为 \(z-\iota(w)\)，其微分为零，故 \([z'']\) 来自 \(H_i(C)\)。反过来，若能选取循环提升，连接映射当然为零。
 
-	在 \(H_{i-1}(C')\) 处，若循环 \(y\) 满足 \(\iota(y)=dz\)，则 \(p(z)\) 为循环，而且 \(\partial_i[p(z)]=[y]\)。反向包含来自连接映射构造中的同一等式。这三项证明所有位置的正合性。
+	在 \(H_{i-1}(C')\) 处，若循环 \(y\) 满足 \(\iota(y)=\mathrm dz\)，则 \(p(z)\) 为循环，而且 \(\partial_i[p(z)]=[y]\)。反向包含来自连接映射构造中的同一等式。这三项证明所有位置的正合性。
 
 	对于短正合复形列之间的交换图，把选定的 \(z'',z,y\) 送到另一列，它们仍满足同样的提升与微分等式，所以连接映射交换。这证明自然性。将上链复形按 \(C_i=C^{-i}\) 改写，便得到升次数的版本。
 \end{proof}
@@ -230,7 +229,7 @@
 		\bigl(\operatorname{Ann}_A M+\operatorname{Ann}_A N\bigr)
 		\operatorname{Ext}^i_A(M,N)=0,
 	\]
-	对 \(\operatorname{Tor}_i^A(M,N)\) 也有相同结论。特别地，若 \((A,\mathfrak m,k)\) 为局部环，则全部 \(\operatorname{Ext}^i_A(k,N)\) 与 \(\operatorname{Tor}_i^A(k,N)\) 自然为 \(k\) 向量空间。上述函子与有限直和相容；在第二变量按分量的识别下，同一模的有限直和之间由 \(A\) 系数矩阵给出的映射，诱导的映射仍由同一标量矩阵给出。
+	对 \(\operatorname{Tor}_i^A(M,N)\) 也有相同结论。特别地，若 \((A,\mathfrak m,k)\) 为局部环，则全部 \(\operatorname{Ext}^i_A(k,N)\) 与 \(\operatorname{Tor}_i^A(k,N)\) 自然为 \(k\) 向量空间。上述函子与有限直和相容；在第二变量按分量的分解下，同一模的有限直和之间由 \(A\) 系数矩阵给出的映射，诱导的映射仍由同一标量矩阵给出。
 \end{proposition}
 \begin{proof}
 	取 \(M\) 的自由消解 \(P_\bullet\)。各项乘以 \(a\) 构成链映射，并提升 \(M\) 上乘以 \(a\) 的映射。对张量与 \(\operatorname{Hom}\)，分别有
@@ -257,7 +256,7 @@
 为处理第一变量的短正合列，需要把两端消解拼成中间消解。这一构造称为\term[matiyinli]{马蹄引理}[horseshoe lemma]。
 
 \begin{lemma}[马蹄引理]\label{g5:lem:horseshoe}
-	设 \(A\) 为交换含幺环，\(0\to M'\to M\to M''\to0\) 为短正合列，且已选 \(M'\)、\(M''\) 的投射消解 \(P'_\bullet,P''_\bullet\)。则存在 \(M\) 的投射消解 \(P_\bullet\) 及增广相容的逐次分裂短正合列
+	设 \(A\) 为交换含幺环，\(0\to M'\to M\to M''\to0\) 为短正合列，且已选 \(M'\)、\(M''\) 的投射消解 \(P'_\bullet,P''_\bullet\)。则存在 \(M\) 的投射消解 \(P_\bullet\) 及增广相容的逐项分裂短正合列
 	\[
 		0\longrightarrow P'_\bullet\longrightarrow P_\bullet
 		\longrightarrow P''_\bullet\longrightarrow0,
@@ -331,7 +330,10 @@
 			\longrightarrow M''\otimes_A N\longrightarrow0.
 		\]
 		第二变量也有同样形式的长正合列，其连接映射为
-		\(\operatorname{Tor}_i^A(M,N'')\to\operatorname{Tor}_{i-1}^A(M,N')\)。
+		\[
+			\operatorname{Tor}_i^A(M,N'')\to
+			\operatorname{Tor}_{i-1}^A(M,N').
+		\]
 	\end{enumerate}
 \end{proposition}
 \begin{proof}
@@ -341,14 +343,14 @@
 		\to\operatorname{Hom}_A(P_\bullet,N)
 		\to\operatorname{Hom}_A(P_\bullet,N'')\to0
 	\]
-	逐次正合。应用\cref{g5:prop:complex-long-exact}的上链版本及零次识别，得到第一列。又每个 \(P_i\) 平坦，所以张量 \(P_\bullet\) 后也有逐次短正合的链复形列，得到 \(\operatorname{Tor}\) 对第二变量的长正合列。
+	逐项正合。应用\cref{g5:prop:complex-long-exact}的上链版本及零次同构，得到第一列。又每个 \(P_i\) 平坦，所以张量 \(P_\bullet\) 后也有逐项短正合的链复形列，得到 \(\operatorname{Tor}\) 对第二变量的长正合列。
 
-	对第一变量，取马蹄引理中的短正合消解列。它逐次分裂，故分别取 \(\operatorname{Hom}_A(-,N)\) 或张量 \(N\) 后仍逐次正合；前者反转三项次序。再用复形长正合列，就得到第二列及 \(\operatorname{Tor}\) 对第一变量的版本。
+	对第一变量，取马蹄引理中的短正合消解列。它逐项分裂，故分别取 \(\operatorname{Hom}_A(-,N)\) 或张量 \(N\) 后仍逐项正合；前者使三项次序反向。再用复形长正合列，就得到第二列及 \(\operatorname{Tor}\) 对第一变量的版本。
 
-	还需核对后一构造的自然性与选择无关性。给定两条模短正合列之间的交换图，可将它提升为马蹄消解列之间的交换图。具体地，先提升两端映射；零次中间映射在两端上的分量已经确定，增广误差落在目标的左端模中，用 \(P''_0\) 的投射性沿左端增广提升这个误差，便补足一个从 \(P''_0\) 到目标左端零次项的分量。在下一次，对已经得到的核的短正合列重复同一过程。这样逐阶得到与包含及投影交换的链映射。复形连接映射的自然性使所得长正合图交换，而比较定理保证每项同调上的映射正是已定义的模同态所诱导的映射。特别地，对原模短正合列的恒等图作此构造，说明不同马蹄选择给出的连接映射在消解的规范识别下相同。
+	还需核对后一构造的自然性与选择无关性。给定两条模短正合列之间的交换图，可将它提升为马蹄消解列之间的交换图。先提升两端映射。这给出中间映射在零次直和上的两个对角分量。与增广复合所得的误差落在目标的左端模中，且只需在 \(P''_0\) 上修正。由 \(P''_0\) 的投射性，沿目标左端的增广提升这个误差，就得到缺少的非对角分量。在下一阶，对刚得到的核的短正合列重复同一过程。这样逐阶得到与包含及投影交换的链映射。复形连接映射的自然性使所得长正合图交换，而比较定理保证每项同调上的映射正是已定义的模同态所诱导的映射。特别地，对原模短正合列的恒等图作此构造，说明不同马蹄选择给出的连接映射在消解的典范同构下相同。
 \end{proof}
 
-长正合列把\chapref{g5:ch:02}的左正合、右正合性质接续为一条完整的列。例如 \(\operatorname{Hom}_A(M,N)\to\operatorname{Hom}_A(M,N'')\) 中一个映射不能提升，其障碍落在 \(\operatorname{Ext}^1_A(M,N')\)；只有该障碍为零时，正合性才保证提升存在。
+长正合列把\chapref{g5:ch:02}的左正合、右正合性质接续为一条完整的列。例如给定 \(f:M\to N''\)，要找 \(M\to N\) 沿 \(N\to N''\) 提升 \(f\)，其障碍落在 \(\operatorname{Ext}^1_A(M,N')\)；只有该障碍为零时，正合性才保证提升存在。
 
 \ProseParagraphBreak
 
@@ -374,15 +376,15 @@
 	对全部 \(n\geq0\) 成立，且同构对保持两个微分的映射自然。
 \end{lemma}
 \begin{proof}
-	在 \(D_{p,q}\) 上展开 \(\mathrm{d}^2\)，两个交叉项的符号分别为 \((-1)^{p-1}\) 与 \((-1)^p\)，由 \(hv=vh\) 抵消，其余两项为零。因此 \(T_\bullet\) 是链复形。投影只取总次数 \(n\) 中的 \((n,0)\) 分量再取商；落到零行的竖直微分在商中为零，所以这是逐次满射的链映射。
+	在 \(D_{p,q}\) 上展开 \(\mathrm{d}^2\)，两个交叉项的符号分别为 \((-1)^{p-1}\) 与 \((-1)^p\)，由 \(hv=vh\) 抵消，其余两项为零。因此 \(T_\bullet\) 是链复形。投影只取总次数 \(n\) 中的 \((n,0)\) 分量再取商；落到零行的竖直微分在商中为零，所以这是逐项满射的链映射。
 
-	设其核复形为 \(L_\bullet\)。我们逐个消去分量，证明每个 \(L_n\) 中的循环 \(z\) 都是边界。首先，\(z\) 的 \((n,0)\) 分量属于 \(vD_{n,1}\)。选 \(w_{n,1}\)，使 \((-1)^n v w_{n,1}\) 等于这个分量，则 \(z-\mathrm{d}w_{n,1}\) 的 \((n,0)\) 分量为零。这个修正仍属于 \(L_\bullet\)，因为 \(w_{n,1}\) 的投影为零。
+	设其核复形为 \(L_\bullet\)。下面逐个消去分量，证明每个 \(L_n\) 中的循环 \(z\) 都是边界。首先，\(z\) 的 \((n,0)\) 分量属于 \(vD_{n,1}\)。选 \(w_{n,1}\)，使 \((-1)^n v w_{n,1}\) 等于这个分量，则 \(z-\mathrm{d}w_{n,1}\) 的 \((n,0)\) 分量为零。这个修正仍属于 \(L_\bullet\)，因为 \(w_{n,1}\) 的投影为零。
 
-	现在从 \(p=n-1\) 逐次下降到 \(0\)。设 \(p\) 右边的所有列已消去，当前可能非零的最右分量为 \(z_{p,n-p}\)。总微分为零，且右边的列已为零，故
+	现在令 \(p\) 从 \(n-1\) 递减到 \(0\)。设 \(p\) 右边的所有列已消去，当前可能非零的最右分量为 \(z_{p,n-p}\)。总微分为零，且右边的列已为零，故
 	\[
 		vz_{p,n-p}=0.
 	\]
-	这里 \(n-p>0\)，由该列的正次数同调消失，可以选
+	这里 \(n-p>0\)，由该列的正次数同调为零，可以选
 	\(w_{p,n-p+1}\)，使 \((-1)^p v w_{p,n-p+1}=z_{p,n-p}\)。减去其总边界，便消去这一分量，只可能在左一列产生新分量。有限次之后全部分量消去，所以 \(z\) 是这些 \(w\) 之和的边界。\(n=0\) 时仅需第一步。
 
 	于是 \(H_n(L)=0\) 对所有 \(n\) 成立。对短正合复形列 \(0\to L\to T\to X\to0\) 使用\cref{g5:prop:complex-long-exact}，即得所需同构。投影本身与给定映射交换，故同构自然。
@@ -409,7 +411,7 @@
 	\[
 		H_i(T)\cong H_i(M\otimes_A Q_\bullet).
 	\]
-	两者合成即为第一同构。交换纯张量的两个因子，再按定义计算，得到第二同构。双复形的投影及交换映射对链映射自然；比较定理保证这些识别也与消解选择相容。
+	两者合成即为第一同构。交换纯张量的两个因子，再按定义计算，得到第二同构。双复形的投影及交换映射对链映射自然；比较定理保证这些同构也与消解选择相容。
 \end{proof}
 
 \subsection{维数平移和合冲模}
@@ -433,7 +435,7 @@
 \end{definition}
 \symidx{\(\Omega^rM\)：选定消解的第 \(r\) 个合冲模}
 
-合冲模依赖消解的选择，记号中省略的是这份已经选定的消解。它们不能直接作为“唯一确定的核”使用。例如给零次自由模增添一个多余生成元时，第一次合冲模通常也会增大。下面的同构说明，正次数的同调障碍仍然受原模控制。
+合冲模依赖消解的选择，记号中省略的是这份已经选定的消解。它们不能直接作为“唯一确定的核”使用。例如把满射 \(F_0\to M\) 换成 \(F_0\oplus A\to M\)，并让新增的 \(A\) 分量映为零。原核若为 \(K\)，新核就是 \(K\oplus A\)。下面的同构说明，正次数的同调障碍仍然受原模控制。
 
 \begin{proposition}\label{g5:prop:dimension-shifting}
 	设 \(A\) 为交换含幺环，\(M,N\) 为 \(A\) 模，并选定 \(M\) 的投射消解及其合冲模。则对 \(r\geq0\)、\(i\geq1\)，有自然同构
@@ -463,7 +465,7 @@
 \end{proposition}
 \begin{proof}
 	将\cref{g5:prop:ext-tor-long-exact}用于
-	\(0\to\Omega^{r+1}M\to P_r\to\Omega^rM\to0\)。因为 \(P_r\) 投射，包含它的正次数 \(\operatorname{Ext}\) 与 \(\operatorname{Tor}\) 都消失，所以长正合列中留下同构
+	\(0\to\Omega^{r+1}M\to P_r\to\Omega^rM\to0\)。因为 \(P_r\) 投射，包含它的正次数 \(\operatorname{Ext}\) 与 \(\operatorname{Tor}\) 都为零，所以长正合列中留下同构
 	\[
 		\operatorname{Ext}^i_A(\Omega^{r+1}M,N)
 		\cong\operatorname{Ext}^{i+1}_A(\Omega^rM,N),
@@ -473,7 +475,7 @@
 		\cong\operatorname{Tor}_i^A(\Omega^{r+1}M,N)
 		\qquad(i\geq1).
 	\]
-	逐次复合便得一般结论。取 \(r=0\) 并保留零次项，得到所述两条有限正合列。自然性继承自长正合列，既适用于第二变量，也适用于选定消解之间诱导的合冲模映射。
+	依次复合便得一般结论。取 \(r=0\) 并保留零次项，得到所述两条有限正合列。自然性继承自长正合列，既适用于第二变量，也适用于选定消解之间诱导的合冲模映射。
 \end{proof}
 
 这些同构称为\term[weishupingyi]{维数平移}[dimension shifting]；这里移动的是同调次数，而不是环的 Krull 维数。尤其
@@ -582,7 +584,7 @@
 
 这个判据把\chapref{g5:ch:06}的理想张量判据改写成同调语言。一旦找到一个非零的一次 \(\operatorname{Tor}\)，就找到了张量失去单射性的实际核；而投射性的对应障碍，则是 \(\operatorname{Ext}^1\) 中不能提升或延拓的映射。
 
-\subsection{非平坦张量的显式 Tor}
+\subsection{Ext 与 Tor 的计算}
 \label{g5:subsec:0801:05}
 
 计算时先选择最短或最容易写出的消解，再写出张量后的微分。不能只看消解中自由模的秩：原来单射的乘法映射，在新的模上可能成为零映射，也可能仍是单射。
@@ -632,7 +634,7 @@
 		\longrightarrow I\otimes_A A/J
 		\longrightarrow A\otimes_A A/J.
 	\]
-	将右边两项识别为 \(I/IJ\) 与 \(A/J\)，中间映射就是
+	将右边两项等同为 \(I/IJ\) 与 \(A/J\)，中间映射就是
 	\(a+IJ\mapsto a+J\)。它的核由 \(a\in I\cap J\) 给出，故为 \((I\cap J)/IJ\)。
 \end{proof}
 
@@ -656,14 +658,14 @@
 	\[
 		\operatorname{Ext}^i_A(k,k)\cong k\qquad(i\geq0).
 	\]
-	这些结论对任意特征成立。它们证明 \(k\) 不平坦，而且不存在有限长度的投射消解：若有长度不超过 \(r\) 的消解，超过 \(r\) 次的同调就应全部消失。
+	这些结论对任意特征成立。它们证明 \(k\) 不平坦，而且不存在有限长度的投射消解：若有长度不超过 \(r\) 的消解，超过 \(r\) 次的同调就应全部为零。
 
 	一次障碍也能从一个短正合列直接看到。因为 \((\varepsilon)\cong k\) 作为 \(A\) 模，包含 \((\varepsilon)\hookrightarrow A\) 张量 \(k\) 后变成
 	\[
 		(\varepsilon)\otimes_A k\cong k
 		\longrightarrow A\otimes_A k\cong k,
 	\]
-	这个映射把 \(\varepsilon\otimes1\) 送到零。长正合列将其非零核识别为
+	这个映射把 \(\varepsilon\otimes1\) 送到零。长正合列将其非零核等同为
 	\(\operatorname{Tor}_1^A(k,k)\)。无限消解进一步表明，同样的关系在每个更高次数继续出现。
 \end{example}
 

@@ -6,7 +6,7 @@
 % 纲要内容开始
 % 
 % * 自由消解和比较同伦
-% * Ext、Tor 与循环模计算
+% * Ext 与 Tor
 % * 维数平移与 Tor 正合列
 % * 张量复形与符号约定
 % 
@@ -15,119 +15,190 @@
 \section{Ext 与 Tor 的计算}
 \label{g2:sec:0401}
 
-将整数系数改成模 \(m\) 系数，并不只是把最后得到的同调群逐项取模。例如，整数链复形 \(0\to\mathbb Z\xrightarrow{\times m}\mathbb Z\to0\) 的高一次同调为零；取模以后，微分变成零，高一次同调却成为 \(\mathbb Z/m\mathbb Z\)。原来不是圈的链，因为它的边界在新系数中消失而成为圈。另一方面，对整数链取到 \(\mathbb Z\) 的同态，也会使一个原来正合的序列失去正合性。本节建立的两个代数对象，分别记录这两种变化。
+设 \(m\ge2\) 为整数。考虑只在次数 \(1,0\) 非零的整数链复形 \(\mathbb Z\xrightarrow{\times m}\mathbb Z\)。一次链 \(1\) 的边界为 \(m\)，一次同调为零。改用模 \(m\) 系数后，微分变成零，\(1\) 的剩余类成为圈，并且生成一次同调群 \(\mathbb Z/m\mathbb Z\)。如果先算出整数同调再取模，就会漏掉这个群。
 
 \ProseParagraphBreak
 
-以下 \(R\) 是含幺交换主理想整环，模及同态均取在 \(R\) 上；整数系数对应 \(R=\mathbb Z\)，域也是允许的例子。主理想整环的条件将在“自由模的子模仍自由”处发挥作用。除非明确说明，模不要求有限生成，链复形集中在非负次数。链映射和链同伦仍采用\cref{g2:def:chain-map,g2:def:chain-homotopy}的公式，只把交换群同态换成 \(R\) 线性同态。
+同一个乘法映射还引出一个延拓问题。在子群 \(m\mathbb Z\) 上给出同态 \(mk\mapsto k\)，它能延拓为 \(\mathbb Z\to\mathbb Z\) 的同态吗？不能，因为延拓若把 \(1\) 送到整数 \(a\)，便须满足 \(ma=1\)。在这两个例子中，Tor 将给出模 \(m\) 后乘 \(m\) 的核，Ext 将给出同态从 \(\mathbb Z\) 限制到 \(m\mathbb Z\) 时的余核。
+
+\ProseParagraphBreak
+
+本节先在含幺交换环 \(R\) 上讨论自由消解和比较映射。所有 \(R\) 模都满足 \(1x=x\)，不要求有限生成。需要主理想整环时另行说明，典型例子有 \(\mathbb Z\) 和域。除非另有说明，链复形集中在非负次数。链映射和链同伦仍采用\cref{g2:def:chain-map,g2:def:chain-homotopy}的公式，只把交换群同态换成 \(R\) 线性映射。
 
 \subsection{自由消解和比较同伦}
 \label{g2:subsec:0401:01}
-先回忆自由模实际提供的便利。一个\term[ziyou mo]{自由模}[free module] \(F=\bigoplus_{i\in I}Re_i\) 中，每个元素唯一写成有限个基元的线性组合。给出 \(F\to N\) 的线性映射，只需任意指定每个 \(e_i\) 的像。因此，若 \(q:E\to N\) 满射，任意 \(a:F\to N\) 都可提升为 \(\widetilde a:F\to E\)，使 \(q\widetilde a=a\)：对每个基元选一个 \(a(e_i)\) 的原像，再线性延拓即可。特别地，短正合列 \(0\to K\to E\to F\to0\) 的末项自由时，存在一个右逆 \(F\to E\)，从而 \(E\cong K\oplus F\)。这不表示右逆已经被数据唯一指定。
+
+为计算核与余核，可以先选取模的生成元，再记录它们之间的关系。把生成元暂时当作彼此独立的符号，就得到一个\term[ziyou mo]{自由模}[free module] \(F=\bigoplus_{i\in I}Re_i\)。其中每个元素都能唯一地写成这些基元的有限线性组合。因此只要逐个指定基元的像，就能定义 \(F\) 上的线性映射。这使我们可以沿满射提升映射。
+
+\begin{lemma}\label{g2:lem:free-module-lift}
+	设 \(R\) 为含幺交换环，\(F\) 为自由 \(R\) 模，\(q:E\to N\) 为 \(R\) 模的满同态。每个 \(R\) 线性映射 \(a:F\to N\) 都有提升 \(\widetilde a:F\to E\)，即 \(q\widetilde a=a\)。特别地，若在短正合列 \(0\to K\xrightarrow{i}E\xrightarrow{q}N\to0\) 中有 \(N=F\)，则存在 \(q\) 的右逆 \(s:F\to E\)，从而 \(E\cong K\oplus F\)。
+\end{lemma}
+\begin{proof}
+	对 \(F\) 的每个基元 \(e_i\)，取 \(a(e_i)\) 的原像为 \(\widetilde a(e_i)\)，再线性延拓。所得映射满足 \(q\widetilde a=a\)。在短正合列中，提升 \(\operatorname{id}_F\) 得到 \(s\)。每个 \(x\in E\) 都有分解 \(x=(x-sqx)+sqx\)，其中 \(x-sqx\in\ker q=i(K)\)。又因 \(qs=\operatorname{id}_F\)，有 \(i(K)\cap s(F)=0\)，故 \(E=i(K)\oplus s(F)\)。右逆一般不唯一，例如任取 \(h:F\to K\)，\(s+ih\) 也是右逆。
+\end{proof}
+
+用自由模表示给定的模时，还要考虑自由模中的关系构成的子模。如果这个子模也自由，就能直接为它选基。在每个理想均由一个元素生成的整环上，这总能做到。这样的整环称为\term[zhu lixiang zhenghuan]{主理想整环}[principal ideal domain]。
 
 \begin{proposition}\label{g2:prop:pid-free-submodule}
 	设 \(R\) 为主理想整环，\(F\) 为任意秩的自由 \(R\) 模，\(N\subset F\) 为子模。则 \(N\) 也是自由 \(R\) 模。
 \end{proposition}
 \begin{proof}
-	有限秩情形可以逐个基坐标消去；任意秩需要把同一思路按一个良序进行。采用通常的选择公理，将 \(F\) 的基写为 \(\{e_\alpha:\alpha<\kappa\}\)，其中指标按良序排列。令 \(F_\alpha\) 为所有 \(e_\beta\)、\(\beta<\alpha\) 张成的子模，令 \(N_\alpha=N\cap F_\alpha\)。在加入 \(e_\alpha\) 的一步，取最后一个坐标得到映射 \(N_{\alpha+1}\to R\)，其核为 \(N_\alpha\)，像是一个理想，故可写成 \(a_\alpha R\)。
+	先想有限秩的情形。子模中各元素的最后一个坐标形成一个理想。取这个理想的生成元，并在子模中选一个具有该坐标的元素，就能用它消去其余元素的最后一个坐标。为把同一方法用于任意秩，借助选择公理将 \(F\) 的一组基良序排列，写作 \(\{e_\alpha:\alpha<\kappa\}\)，其中 \(\kappa\) 为序数。对 \(\alpha\le\kappa\)，令
+	\[
+		F_\alpha=\bigoplus_{\beta<\alpha}Re_\beta,\qquad N_\alpha=N\cap F_\alpha.
+	\]
+	在加入 \(e_\alpha\) 的一步，取 \(e_\alpha\) 坐标得到映射 \(N_{\alpha+1}\to R\)，其核为 \(N_\alpha\)，像是理想。由主理想条件，这个像可写成 \(a_\alpha R\)。
 
-	若 \(a_\alpha=0\)，这一步没有增加子模。若 \(a_\alpha\ne0\)，选 \(x_\alpha\in N_{\alpha+1}\)，使其 \(e_\alpha\) 坐标等于 \(a_\alpha\)。任意 \(x\in N_{\alpha+1}\) 的最后坐标为 \(ra_\alpha\)，所以 \(x-rx_\alpha\in N_\alpha\)。同时，\(rx_\alpha\in N_\alpha\) 蕴含 \(ra_\alpha=0\)，由整环条件得 \(r=0\)。因此
+	若 \(a_\alpha=0\)，则 \(N_{\alpha+1}=N_\alpha\)。若 \(a_\alpha\ne0\)，选 \(x_\alpha\in N_{\alpha+1}\)，使其 \(e_\alpha\) 坐标等于 \(a_\alpha\)。任意 \(x\in N_{\alpha+1}\) 的 \(e_\alpha\) 坐标为 \(ra_\alpha\)，其中 \(r\in R\)，所以 \(x-rx_\alpha\in N_\alpha\)。同时，\(rx_\alpha\in N_\alpha\) 蕴含 \(ra_\alpha=0\)，由整环条件得 \(r=0\)。因此
 	\[
 		N_{\alpha+1}=N_\alpha\oplus Rx_\alpha.
 	\]
-	在极限指标 \(\lambda\) 处，有 \(N_\lambda=\bigcup_{\alpha<\lambda}N_\alpha\)，因为一个向量只有有限个非零坐标，其支撑已被较早的某一步包含。于是逐步得到的全部非零 \(x_\alpha\) 张成 \(N\)。它们线性无关：在任何有限线性关系中，取所涉及的最大指标，考察该坐标便知其系数为零，再依次消去。故这些 \(x_\alpha\) 构成 \(N\) 的自由基。这里没有把无限秩问题假装成一张有限矩阵；有限支撑确保极限步骤不增加额外关系。
+	当 \(\lambda\le\kappa\) 为非零极限序数时，有 \(N_\lambda=\bigcup_{\alpha<\lambda}N_\alpha\)，因为一个向量只有有限个非零坐标，其支撑已被较早的某一步包含。所以从 \(N_0=0\) 开始按良序归纳，选出的全部 \(x_\alpha\) 张成 \(N_\kappa=N\)。它们线性无关：在任何有限线性关系中，取所涉及的最大指标，考察该坐标便知其系数为零，再依次消去。故这些 \(x_\alpha\) 构成 \(N\) 的自由基。
 \end{proof}
 
-现在把“用生成元表示一个模，再记录生成元之间的关系”写成链复形。对 \(R\) 模 \(M\)，可以取以 \(M\) 的全部元素为基的自由模 \(F_0\)，把对应基元送到该元素，得到满射 \(\varepsilon:F_0\to M\)。再用自由模映到 \(\ker\varepsilon\)，然后继续记录关系之间的关系，便得到以下对象。
+回到一般含幺交换环 \(R\)。选取 \(R\) 模 \(M\) 的一组生成元 \((m_i)_{i\in I}\)，必要时可取 \(M\) 的全部元素。令 \(F_0=\bigoplus_{i\in I}Re_i\)，以 \(\varepsilon(e_i)=m_i\) 定义满射 \(\varepsilon:F_0\to M\)。一个有限和 \(\sum_i a_ie_i\) 属于 \(\ker\varepsilon\)，恰好表示一条关系 \(\sum_i a_im_i=0\)。再取自由模 \(F_1\) 满射到 \(\ker\varepsilon\)，与包含复合得 \(\mathrm{d}_1:F_1\to F_0\)。照此继续，每一步都使新映射的像恰好等于前一映射的核。
 
-\begin{definition}[自由消解]\label{g2:def:free-resolution}
-	设 \(R\) 为含幺交换主理想整环，\(M\) 为 \(R\) 模。一个增广链复形
+\begin{definition}\label{g2:def:free-resolution}
+	设 \(R\) 为含幺交换环，\(M\) 为 \(R\) 模。一个增广链复形
 	\[
 		\cdots\longrightarrow F_2\xrightarrow{\mathrm{d}_2}F_1\xrightarrow{\mathrm{d}_1}F_0\xrightarrow{\varepsilon}M\longrightarrow0
 	\]
-	若处处正合且所有 \(F_i\) 自由，称为 \(M\) 的\term[ziyou xiaojie]{自由消解}[free resolution]。写 \(F_\bullet\to M\) 时保留增广；写链复形 \(F_\bullet\) 时则去掉 \(M\)，在零次之后接零，故 \(H_0(F_\bullet)\cong M\)，而 \(H_i(F_\bullet)=0\) 对 \(i>0\) 成立。
+	若处处正合且所有 \(F_i\) 都是自由模，称为 \(M\) 的\term[ziyou xiaojie]{自由消解}[free resolution]。写 \(F_\bullet\to M\) 时保留增广；写链复形 \(F_\bullet\) 时则去掉 \(M\)，令负次数的项全为零，故 \(H_0(F_\bullet)\cong M\)，而 \(H_i(F_\bullet)=0\) 对 \(i>0\) 成立。
 \end{definition}
 
-在本章的主理想整环上，\cref{g2:prop:pid-free-submodule}说明 \(\ker\varepsilon\) 已经自由，所以总可以选到只有两项的消解
+上面的构造说明每个 \(R\) 模都有自由消解。若 \(R\) 为主理想整环，则由\cref{g2:prop:pid-free-submodule}，\(\ker\varepsilon\) 本身已是自由模。取 \(F_1=\ker\varepsilon\)，以包含为微分，就有两项自由消解
 \begin{equation}\label{g2:eq:two-term-free-resolution}
 	0\longrightarrow F_1\xrightarrow{i}F_0\xrightarrow{\varepsilon}M\longrightarrow0.
 \end{equation}
-保留一般消解的定义仍有用途：几何构造给出的自由链群不一定只有两项；我们需要证明，用不同的自由表示作计算，最终结果能够自然比较。
+几何构造也可能给出较长的消解。例如，若非负自由链复形 \(C\) 在所有正次数上的同调为零，则补上商映射 \(C_0\to H_0(C)=C_0/\operatorname{im}\mathrm{d}_1\)，就得到了 \(H_0(C)\) 的自由消解。不同消解的链群可能很不一样。要说明用它们算出的结果一致，还要把模之间的同态提升到消解上。
 
 \begin{proposition}\label{g2:prop:resolution-comparison}
-	设 \(R\) 为含幺交换环，\(F_\bullet\to M\)、\(E_\bullet\to N\) 为自由 \(R\) 模消解。每个同态 \(u:M\to N\) 都有一个链映射提升 \(f:F_\bullet\to E_\bullet\)，满足 \(\varepsilon_Ef_0=u\varepsilon_F\)。任意两个这样的提升 \(f,g\) 链同伦，且可取 \(H_{-1}=0\)。特别地，同一个模的任意两个自由消解链同伦等价，所诱导的比较在链同伦意义下唯一。
+	设 \(R\) 为含幺交换环，\(M,N\) 为 \(R\) 模，\(F_\bullet\to M\)、\(E_\bullet\to N\) 为自由消解，增广分别记为 \(\varepsilon_F,\varepsilon_E\)。每个 \(R\) 线性映射 \(u:M\to N\) 都有链映射提升 \(f:F_\bullet\to E_\bullet\)，即 \(\varepsilon_Ef_0=u\varepsilon_F\)。对同一个 \(u\) 的任意两个提升 \(f,g\)，存在从 \(f\) 到 \(g\) 的链同伦 \(H\)，且 \(H_{-1}=0\)。特别地，同一个模的任意两个自由消解之间，提升恒等同态得到的链映射是链同伦等价，它的链同伦类唯一。
 \end{proposition}
 \begin{proof}
-	构造提升的困难是，每一层选取的像还必须具有已经指定的边界。正合性保证所需边界有原像，自由性则允许逐个基元选取这些原像。先利用 \(E_0\to N\) 满射，提升 \(u\varepsilon_F\) 为 \(f_0\)。若 \(f_0,\ldots,f_{n-1}\) 已构造，则 \(f_{n-1}\mathrm{d}_{F,n}\) 的像在 \(\ker\mathrm{d}_{E,n-1}\) 中；当 \(n=1\) 时将这里的 \(\mathrm{d}_{E,0}\) 理解为增广，因为
+	构造提升的困难是，每一层选取的像还必须具有已经指定的边界。正合性保证所需边界有原像，自由性则允许逐个基元选取这些原像。因 \(\varepsilon_E:E_0\to N\) 满射，由\cref{g2:lem:free-module-lift}可提升 \(u\varepsilon_F\) 为 \(f_0\)。当 \(n=1\) 时，\(f_0\mathrm d_{F,1}\) 的像落在 \(\ker\varepsilon_E\)，因为
 	\[
 		\varepsilon_Ef_0\mathrm{d}_{F,1}=u\varepsilon_F\mathrm{d}_{F,1}=0.
 	\]
-	当 \(n>1\) 时，所需等式来自 \(\mathrm{d}_Ef_{n-1}\mathrm{d}_F=f_{n-2}\mathrm{d}_F^2=0\)。由消解正合性，该核等于 \(\mathrm{d}_E(E_n)\)，故可逐个 \(F_n\) 的基元提升，得到 \(f_n\)。所构造的图为
+	当 \(n>1\) 且前面的 \(f_i\) 已构造时，\(f_{n-1}\mathrm d_{F,n}\) 的像在 \(\ker\mathrm d_{E,n-1}\) 中，因为 \(\mathrm{d}_Ef_{n-1}\mathrm{d}_F=f_{n-2}\mathrm{d}_F^2=0\)。在这两种情况下，所用的核由消解正合性都等于 \(\mathrm{d}_E(E_n)\)，故可将 \(f_{n-1}\mathrm{d}_{F,n}\) 提升为 \(f_n:F_n\to E_n\)，使 \(\mathrm{d}_{E,n}f_n=f_{n-1}\mathrm{d}_{F,n}\)。由此逐次得到交换图
 	\[
 		\begin{tikzcd}[column sep=large]
 			\cdots\arrow[r] & F_1\arrow[r,"\mathrm{d}_F"]\arrow[d,"f_1"] & F_0\arrow[r,"\varepsilon_F"]\arrow[d,"f_0"] & M\arrow[r]\arrow[d,"u"] & 0 \\
 			\cdots\arrow[r] & E_1\arrow[r,"\mathrm{d}_E"] & E_0\arrow[r,"\varepsilon_E"] & N\arrow[r] & 0 .
 		\end{tikzcd}
 	\]
-	若 \(f,g\) 提升同一个 \(u\)，则 \(g_0-f_0\) 的像在 \(\ker\varepsilon_E\) 中，故可提升为 \(H_0:F_0\to E_1\)。假定已做到 \(g_{n-1}-f_{n-1}=\mathrm{d}_EH_{n-1}+H_{n-2}\mathrm{d}_F\)，则
+	若 \(f,g\) 提升同一个 \(u\)，则 \(g_0-f_0\) 的像在 \(\ker\varepsilon_E\) 中。沿 \(\mathrm{d}_{E,1}\) 提升它，得到 \(H_0:F_0\to E_1\)，使 \(g_0-f_0=\mathrm{d}_EH_0\)。令 \(H_{-1}=0\)。对 \(n\ge1\)，若已经有 \(g_{n-1}-f_{n-1}=\mathrm{d}_EH_{n-1}+H_{n-2}\mathrm{d}_F\)，则
 	\[
-		\mathrm{d}_E(g_n-f_n-H_{n-1}\mathrm{d}_F)
-		=(g_{n-1}-f_{n-1}-\mathrm{d}_EH_{n-1})\mathrm{d}_F
-		=H_{n-2}\mathrm{d}_F^2=0.
+		\begin{aligned}
+			\mathrm{d}_E(g_n-f_n-H_{n-1}\mathrm{d}_F)
+			&=(g_{n-1}-f_{n-1}-\mathrm{d}_EH_{n-1})\mathrm{d}_F\\
+			&=H_{n-2}\mathrm{d}_F^2=0.
+		\end{aligned}
 	\]
-	所以可以把括号中的映射提升为 \(H_n:F_n\to E_{n+1}\)，得到 \(g-f=\mathrm{d}_EH+H\mathrm{d}_F\)。这里 \(H_{-1}=0\)，与\cref{g2:def:chain-homotopy}的约定一致。最后，分别提升 \(\operatorname{id}_M\) 得 \(F\to E\to F\) 与 \(E\to F\to E\)；两个复合均提升恒等模同态，故分别与恒等链映射链同伦。这就给出所需的等价及唯一性。
+	所以括号中映射的像落在 \(\ker\mathrm{d}_{E,n}=\operatorname{im}\mathrm{d}_{E,n+1}\) 中。利用 \(F_n\) 自由，再沿 \(\mathrm{d}_{E,n+1}\) 提升，得到 \(H_n:F_n\to E_{n+1}\)。这就逐次构造出满足 \(g-f=\mathrm{d}_EH+H\mathrm{d}_F\) 的链同伦。
+
+	最后设 \(M=N\)。沿两个方向提升 \(\operatorname{id}_M\)，得到 \(f:F_\bullet\to E_\bullet\) 和 \(h:E_\bullet\to F_\bullet\)。复合 \(hf\) 与 \(fh\) 都提升恒等同态，故分别与对应的恒等链映射链同伦。
 \end{proof}
 
-比较命题的证明只使用自由模的提升性质与消解正合性，因而适用于一般含幺交换环。主理想整环的条件进一步将计算所需的消解缩短到\eqref{g2:eq:two-term-free-resolution}。
+比较同伦的构造只需要自由模的提升性质与消解的正合性。若 \(R\) 是主理想整环，就能把给定的任意自由消解换成式\eqref{g2:eq:two-term-free-resolution}中的两项自由消解，而不改变链同伦类型。
 
-\subsection{Ext、Tor 与循环模计算}
+\subsection{Ext 与 Tor}
 \label{g2:subsec:0401:02}
-先把本节要施行的两个操作说清楚。记 \(\operatorname{Hom}_R(M,G)\) 为所有 \(R\) 线性映射 \(M\to G\) 组成的模；同态 \(u:M\to N\) 通过预复合给出反向映射 \(u^*:\operatorname{Hom}_R(N,G)\to\operatorname{Hom}_R(M,G)\)。而\term[zhangliangji]{张量积}[tensor product] \(M\otimes_R G\) 是由符号 \(x\otimes g\) 生成的模，对每个变量加上加法关系及关系 \(rx\otimes g=x\otimes rg=r(x\otimes g)\)。因此，任意双线性映射 \(b:M\times G\to L\) 唯一通过一个线性映射 \(\overline b:M\otimes_R G\to L\) 分解：
+
+给定含幺交换环 \(R\) 上的模 \(M,G\)，记 \(\operatorname{Hom}_R(M,G)\) 为所有 \(R\) 线性映射 \(M\to G\) 组成的模。同态 \(u:M\to N\) 通过预复合给出反向映射
+\[
+	u^*:\operatorname{Hom}_R(N,G)\to\operatorname{Hom}_R(M,G),
+	\qquad\varphi\mapsto\varphi\circ u.
+\]
+要把系数换成 \(G\)，则需要另一个保持映射方向的构造。例如把 \(\mathbb Z\) 上的乘 \(m\) 映射改成模 \(m\) 的乘法时，源和靶都换成了 \(\mathbb Z/m\mathbb Z\)。一般地，要让 \(M\) 中的元素 \(x\) 带上 \(G\) 中的系数 \(g\)，可用一个新符号 \(x\otimes g\) 记录它，并要求这个符号对两项都线性。
+
+\ProseParagraphBreak
+
+\(M\) 与 \(G\) 的\term[zhangliangji]{张量积}[tensor product] \(M\otimes_R G\) 是由这些符号生成的 \(R\) 模，要求这些符号对每个变量都可加，并且对 \(r\in R\) 满足 \(rx\otimes g=x\otimes rg=r(x\otimes g)\)。于是，给定 \(R\) 模 \(L\)，任何 \(R\) 双线性映射 \(b:M\times G\to L\) 都唯一地通过一个线性映射 \(\overline b:M\otimes_R G\to L\) 分解，如下图所示。
 \[
 	\begin{tikzcd}[column sep=large]
 		M\times G\arrow[r,"{(x,g)\mapsto x\otimes g}"]\arrow[dr,"b"'] & M\otimes_R G\arrow[d,dashed,"\exists!\,\overline b"] \\
 		& L .
 	\end{tikzcd}
 \]
-“唯一”由纯张量生成得到，“存在”由双线性使定义关系都映到零得到。这个泛性质将用于证明下列正合性。
+双线性保证 \(\overline b(x\otimes g)=b(x,g)\) 与全部定义关系相容，而这些纯张量生成整个张量积，故 \(\overline b\) 唯一。特别地，\(u:M\to N\) 诱导同向映射 \(u\otimes1:x\otimes g\mapsto u(x)\otimes g\)。当 \(R=\mathbb Z\)、\(G=\mathbb Z/m\mathbb Z\) 时，\(M\otimes_{\mathbb Z}G\cong M/mM\)。同构与逆映射分别由
+\[
+	x\otimes\overline k\longmapsto kx+mM,\qquad
+	x+mM\longmapsto x\otimes\overline1
+\]
+给出。前者不依赖整数代表 \(k\) 的选择且满足双线性。后者良定义，因为 \(mx\otimes\overline1=x\otimes\overline m=0\)。\symidx{\(\operatorname{Hom}_R(M,G)\)：模同态组成的模}\symidx{\(M\otimes_R G\)：模的张量积}
 
 \begin{proposition}\label{g2:prop:tensor-exactness}
-	设 \(R\) 为含幺交换环，\(G\) 为 \(R\) 模，\(A\xrightarrow{i}B\xrightarrow{q}D\to0\) 正合。则
+	设 \(R\) 为含幺交换环，\(G\) 为 \(R\) 模，\(A\xrightarrow{i}B\xrightarrow{q}D\to0\) 为 \(R\) 模的正合列。则以下两列正合。
 	\[
-		A\otimes_R G\xrightarrow{i\otimes1}B\otimes_R G\xrightarrow{q\otimes1}D\otimes_R G\longrightarrow0
+		\begin{gathered}
+			A\otimes_R G\xrightarrow{i\otimes1}B\otimes_R G\xrightarrow{q\otimes1}D\otimes_R G\longrightarrow0,\\
+			0\longrightarrow\operatorname{Hom}_R(D,G)\xrightarrow{q^*}\operatorname{Hom}_R(B,G)\xrightarrow{i^*}\operatorname{Hom}_R(A,G).
+		\end{gathered}
 	\]
-	正合，且 \(0\to\operatorname{Hom}_R(D,G)\to\operatorname{Hom}_R(B,G)\to\operatorname{Hom}_R(A,G)\) 正合。若 \(F\) 自由，则 \(F\otimes_R-\) 与 \(\operatorname{Hom}_R(F,-)\) 都把模的短正合列送为短正合列。
+	若 \(F\) 是自由 \(R\) 模，则 \(F\otimes_R-\) 与 \(\operatorname{Hom}_R(F,-)\) 都把模的短正合列送为短正合列。
 \end{proposition}
 \begin{proof}
-	张量后的满射性由纯张量逐个提升得到。令 \(Q=(B\otimes_R G)/\operatorname{im}(i\otimes1)\)。给 \(d\in D\) 选原像 \(b\in B\)，则 \(d\otimes g\mapsto[b\otimes g]\) 与选择无关：另一原像相差 \(i(a)\)，它在 \(Q\) 中为零。此规则双线性，故给出 \(D\otimes_R G\to Q\)，与由 \(q\otimes1\) 诱导的 \(Q\to D\otimes_R G\) 互逆。这证明中间位置正合。
+	每个纯张量 \(d\otimes g\) 都可以提升为 \(b\otimes g\)，其中 \(q(b)=d\)，故 \(q\otimes1\) 满射。因 \(qi=0\)，它诱导 \(Q=(B\otimes_R G)/\operatorname{im}(i\otimes1)\) 到 \(D\otimes_R G\) 的同态。为构造逆映射，令 \((d,g)\mapsto[b\otimes g]\in Q\)。若另取原像 \(b'\)，则 \(b'-b=i(a)\)，所以
+	\[
+		b'\otimes g-b\otimes g=(i\otimes1)(a\otimes g).
+	\]
+	于是得到与选择无关的双线性映射，它诱导的 \(D\otimes_R G\to Q\) 正是所需的逆映射。这就证明了张量积一列的正合性。
 
-	对于同态模，一个 \(B\to G\) 的映射在 \(i(A)=\ker q\) 上为零，当且仅当它唯一下降为 \(D\to G\) 的映射；由此得到所陈述的正合列。若 \(F=\bigoplus_I R\)，则 \(F\otimes_R G\cong\bigoplus_I G\)，同态逐坐标作用，直和保持短正合列。对于 \(\operatorname{Hom}_R(F,-)\)，核可逐个映射检查，末端满射则由为每个基元的像选原像得到。这里使用直和中元素具有有限支撑，以及自由基上的选择；没有附加有限秩假设。
+	对同态模，\(q\) 满射保证 \(q^*\) 是单射。一个同态 \(B\to G\) 在 \(i(A)=\ker q\) 上为零，当且仅当它能通过 \(q\) 分解为一个同态 \(D\to G\) 与 \(q\) 的复合。这正是 \(\ker i^*=\operatorname{im}q^*\)。
+
+	若 \(F=\bigoplus_{i\in I}Re_i\)，则 \(F\otimes_R G\cong\bigoplus_{i\in I}G\)。同构把 \(e_i\otimes g\) 送到第 \(i\) 个分量上的 \(g\)，逆映射把 \((g_i)\) 送到有限和 \(\sum_i e_i\otimes g_i\)。因而 \(F\otimes_R-\) 按分量保持短正合列。对 \(\operatorname{Hom}_R(F,-)\)，一个映射的像落在某个同态的核中，恰好等价于它与这个同态的复合为零，末端的满射性由\cref{g2:lem:free-module-lift}给出。
 \end{proof}
 
-注意，这里的一般张量列没有在左端补 \(0\)，一般同态列没有在右端补 \(0\)。例如 \(\mathbb Z\xrightarrow{\times m}\mathbb Z\) 是单射，但张量 \(\mathbb Z/m\mathbb Z\) 后变成零映射；而 \(2\mathbb Z\to\mathbb Z\)、\(2k\mapsto k\) 不能延拓为 \(\mathbb Z\to\mathbb Z\) 的同态。接下来的定义把这两个缺口变成可比较的群。
+即使 \(i\) 是单射，\(i\otimes1\) 也未必是单射，\(i^*\) 也未必是满射。本节开头的两个例子都来自 \(0\to m\mathbb Z\hookrightarrow\mathbb Z\to\mathbb Z/m\mathbb Z\to0\)。把 \(m\mathbb Z\) 以 \(m\) 为基识别为 \(\mathbb Z\)，则包含对应于乘 \(m\)，张量 \(\mathbb Z/m\mathbb Z\) 后就变为零映射。另一方面，到 \(\mathbb Z\) 的同态 \(mk\mapsto k\) 不在限制映射 \(i^*\) 的像中。
 
-\begin{definition}[Ext 与 Tor]\label{g2:def:ext-tor}
-	设 \(R\) 为含幺交换环，\(M,G\) 为 \(R\) 模，选自由消解 \(F_\bullet\to M\)，并去掉增广项 \(M\)。对 \(j\ge0\)，定义
+\ProseParagraphBreak
+
+现在对自由消解逐项施行这两个操作。取张量后仍得到链复形，取同态后箭头反向，微分升高一次。对后一种复形也可以取微分的核，再模去来自相邻一项的像。
+
+\begin{definition}\label{g2:def:cochain-complex}
+	设 \(R\) 为含幺交换环。若一族 \(R\) 模 \(A^j\) 和 \(R\) 线性映射 \(\delta^j:A^j\to A^{j+1}\) 对每个整数 \(j\) 都满足 \(\delta^{j+1}\delta^j=0\)，则称 \(A^\bullet=(A^j,\delta^j)\) 为\term[shanglian fuxing]{上链复形}[cochain complex]，称 \(A^j\) 的元素为 \(j\) 次\term[shanglian]{上链}[cochain]。其第 \(j\) 次上同调为
+	\[
+		H^j(A^\bullet)=\ker\delta^j/\operatorname{im}\delta^{j-1}.
+	\]
+\end{definition}
+
+上链复形间保持次数且与微分交换的同态族称为\term[shanglian yingshe]{上链映射}[cochain map]。它保持微分的核与像，因而在上同调上诱导同态。
+
+\begin{definition}\label{g2:def:ext-tor}
+	设 \(R\) 为含幺交换环，\(M,G\) 为 \(R\) 模。选取自由消解 \(F_\bullet\to M\)，去掉增广项 \(M\)。在 \(\operatorname{Hom}_R(F_\bullet,G)\) 中，第 \(j\) 次上链为 \(\varphi:F_j\to G\)，微分取 \(\delta^j\varphi=\varphi\mathrm{d}_{j+1}\)。在 \(F_\bullet\otimes_R G\) 中，第 \(j\) 次链群为 \(F_j\otimes_R G\)，微分为 \(\mathrm{d}_j\otimes1\)。对 \(j\ge0\)，定义
 	\[
 		\operatorname{Ext}_R^j(M,G)\coloneqq H^j(\operatorname{Hom}_R(F_\bullet,G)),\qquad
 		\operatorname{Tor}^R_j(M,G)\coloneqq H_j(F_\bullet\otimes_R G).
 	\]
-	上链复形的第 \(j\) 项为 \(\operatorname{Hom}_R(F_j,G)\)，其微分取 \(\delta^j\varphi=\varphi\mathrm{d}_{j+1}\)；张量后的微分为 \(\mathrm{d}_j\otimes1\)。写 \(\operatorname{Ext}_R(M,G)\)、\(\operatorname{Tor}^R(M,G)\) 时专指次数 \(1\)。这两个构造分别称为\term[Ext hanzi]{Ext 函子}[Ext functor]与\term[Tor hanzi]{Tor 函子}[Tor functor]。\symidx{\(\operatorname{Ext}_R^j(M,G)\)：自由消解取同态后的上同调}\symidx{\(\operatorname{Tor}^R_j(M,G)\)：自由消解取张量后的同调}
+	写 \(\operatorname{Ext}_R(M,G)\)、\(\operatorname{Tor}^R(M,G)\) 时专指次数 \(1\)。这两个构造分别称为\term[Ext hanzi]{Ext 函子}[Ext functor]与\term[Tor hanzi]{Tor 函子}[Tor functor]。\symidx{\(\operatorname{Ext}_R^j(M,G)\)：自由消解取同态后的上同调}\symidx{\(\operatorname{Tor}^R_j(M,G)\)：自由消解取张量后的同调}
 \end{definition}
 
-上链微分使次数上升一，且 \(\delta^{j+1}\delta^j\varphi=\varphi\mathrm{d}_{j+1}\mathrm{d}_{j+2}=0\)；因此上同调指 \(\ker\delta^j/\operatorname{im}\delta^{j-1}\)。这里去掉消解的增广项 \(M\)，以保留零次的系数信息。\cref{g2:prop:tensor-exactness}给出自然同构
+这里两个微分的平方都为零。例如，
+\[
+	\delta^{j+1}\delta^j\varphi=\varphi\mathrm{d}_{j+1}\mathrm{d}_{j+2}=0,
+\]
+而张量后的复合为 \((\mathrm{d}_j\mathrm{d}_{j+1})\otimes1=0\)。为什么要去掉增广项？由\cref{g2:prop:tensor-exactness}，对 \(F_1\to F_0\to M\to0\) 取同态后，\(\delta^0\) 的核是从 \(M\) 来的同态。取张量后，\(\mathrm{d}_1\otimes1\) 的余核是 \(M\otimes_R G\)。因此去掉增广项恰好使零次给出自然同构
 \[
 	\operatorname{Ext}_R^0(M,G)\cong\operatorname{Hom}_R(M,G),\qquad
 	\operatorname{Tor}^R_0(M,G)\cong M\otimes_R G.
 \]
 
 \begin{proposition}\label{g2:prop:ext-tor-independence}
-	设 \(R\) 为含幺交换环，\(M,G\) 为 \(R\) 模，\(j\ge0\)。由 \(M\) 的自由消解 \(F_\bullet\to M\) 定义的 \(\operatorname{Ext}_R^j(M,G)=H^j(\operatorname{Hom}_R(F_\bullet,G))\) 与 \(\operatorname{Tor}^R_j(M,G)=H_j(F_\bullet\otimes_R G)\)（\cref{g2:def:ext-tor}）在典范同构意义下与自由消解的选择无关。\(\operatorname{Ext}_R^j(-,-)\) 对第一变量反变、第二变量协变，\(\operatorname{Tor}^R_j(-,-)\) 对两个变量都协变；这些作用彼此交换。若 \(R\) 为主理想整环，则两者在 \(j\ge2\) 时均为零。
+	设 \(R\) 为含幺交换环，\(M,G\) 为 \(R\) 模，\(j\ge0\)。\cref{g2:def:ext-tor}中的 \(\operatorname{Ext}_R^j(M,G)\) 与 \(\operatorname{Tor}^R_j(M,G)\) 在典范同构意义下与 \(M\) 的自由消解的选择无关。\(\operatorname{Ext}_R^j(-,-)\) 对第一变量反变、第二变量协变，\(\operatorname{Tor}^R_j(-,-)\) 对两个变量都协变。对每个函子，由两个变量的同态分别诱导的映射彼此交换。若 \(R\) 为主理想整环，则两者在 \(j\ge2\) 时均为零。
 \end{proposition}
 \begin{proof}
-	对 \(u:M\to N\)，选\cref{g2:prop:resolution-comparison}给出的链提升 \(f:F\to E\)。张量得到 \(f\otimes1:F\otimes G\to E\otimes G\)，取同态则得到反向上链映射 \(f^*:\operatorname{Hom}_R(E,G)\to\operatorname{Hom}_R(F,G)\)。若另一提升 \(g\) 满足 \(g-f=\mathrm{d}_EH+H\mathrm{d}_F\)，张量后同一等式仍成立；对于上链，令 \(K\varphi=\varphi H\)，则逐次数有 \(g^*-f^*=\delta K+K\delta\)。在闭上链上，右端是上边界，故两提升诱导相同的上同调映射。张量的情形同\cref{g2:prop:chain-homotopy-homology}，在圈上两像之差为边界。
+	给定 \(R\) 线性映射 \(u:M\to N\)，取自由消解 \(F_\bullet\to M\) 与 \(E_\bullet\to N\)。由\cref{g2:prop:resolution-comparison}，可将 \(u\) 提升为链映射 \(f:F_\bullet\to E_\bullet\)。张量后得到同向链映射 \(f\otimes1\)，预复合给出反向上链映射 \(f^*:\operatorname{Hom}_R(E_\bullet,G)\to\operatorname{Hom}_R(F_\bullet,G)\)。
 
-	两个模同态的提升可以取为其提升的复合，恒等模同态可以提升为恒等链映射，因此得到相应的函子律。特别地，对同一个模的两个消解提升恒等同态，得到互逆的同调、上同调同构；三个消解之间的比较也满足复合律，这就是“典范”的具体含义。第二变量同态 \(G\to G'\) 直接通过张量或后复合作用，并与前述提升交换。最后，当 \(R\) 为主理想整环时，可用两项自由消解计算，其次数 \(2\) 及以上均为零，故高次 Ext 与 Tor 消失。
+	若 \(g\) 也是 \(u\) 的提升，取链同伦 \(g-f=\mathrm{d}_EH+H\mathrm{d}_F\)。张量后 \(H\otimes1\) 仍给出链同伦，所以由\cref{g2:prop:chain-homotopy-homology}，\(g\otimes1\) 与 \(f\otimes1\) 诱导相同的同调同态。对于 \(\varphi:E_j\to G\)，令 \(K^j\varphi=\varphi H_{j-1}\)，其中 \(H_{-1}=0\)，则
+	\[
+		(g^*-f^*)\varphi
+		=\varphi\mathrm{d}_{E,j+1}H_j+\varphi H_{j-1}\mathrm{d}_{F,j}
+		=K^{j+1}\delta^j\varphi+\delta^{j-1}K^j\varphi.
+	\]
+	若 \(\delta^j\varphi=0\)，则两像之差属于 \(\operatorname{im}\delta^{j-1}\)。故两提升在上同调上也诱导相同的同态。
+
+	两个模同态的复合可以用相应提升的复合来提升，恒等模同态可以提升为恒等链映射，因此得到相应的函子律。特别地，对同一个模的两个消解提升恒等同态，得到互逆的同调、上同调同构；三个消解之间的比较也满足复合律，这就是“典范”的具体含义。第二变量同态 \(G\to G'\) 直接通过张量或后复合作用，并与前述提升交换。最后，当 \(R\) 为主理想整环时，可用式\eqref{g2:eq:two-term-free-resolution}中的两项自由消解计算，其次数 \(2\) 及以上均为零，故高次 Ext 与 Tor 消失。
 \end{proof}
 
 \begin{proposition}\label{g2:prop:cyclic-ext-tor}
@@ -137,75 +208,111 @@
 		\operatorname{Tor}^R_1(R/aR,G)\cong G[a],\qquad
 		(R/aR)\otimes_R G\cong G/aG.
 	\]
-	若 \(F\) 自由，则 \(\operatorname{Ext}_R^j(F,G)=\operatorname{Tor}^R_j(F,G)=0\) 对 \(j\ge1\) 成立。对于正整数 \(m,n\)，令 \(d=\gcd(m,n)\)，则
+	若 \(F\) 是自由模，则 \(\operatorname{Ext}_R^j(F,G)=\operatorname{Tor}^R_j(F,G)=0\) 对 \(j\ge1\) 成立。对于正整数 \(m,n\)，令 \(d=\gcd(m,n)\)，则
 	\[
 		\operatorname{Ext}_{\mathbb Z}^1(\mathbb Z/m\mathbb Z,\mathbb Z/n\mathbb Z)\cong\mathbb Z/d\mathbb Z,\qquad
 		\operatorname{Tor}^{\mathbb Z}_1(\mathbb Z/m\mathbb Z,\mathbb Z/n\mathbb Z)\cong\mathbb Z/d\mathbb Z.
 	\]
 \end{proposition}
 \begin{proof}
-	用消解 \(0\to R\xrightarrow{\times a}R\to R/aR\to0\)。它的首箭头单射，因为 \(R\) 是整环且 \(a\ne0\)。取同态后得到从零次 \(G\) 到一次 \(G\) 的乘 \(a\) 映射，故一次上同调为余核 \(G/aG\)；取张量后得到从一次 \(G\) 到零次 \(G\) 的同一乘法，故一次同调为核 \(G[a]\)，零次同调为余核。系数同态与乘 \(a\) 交换，所以这些识别对 \(G\) 自然。若第一变量自由，使用仅有零次项 \(F\) 的消解即可。
+	用消解 \(0\to R\xrightarrow{\times a}R\to R/aR\to0\)。其中乘 \(a\) 的映射是单射，因为 \(R\) 是整环且 \(a\ne0\)。在 \(\operatorname{Hom}_R(R,G)\cong G\) 和 \(R\otimes_R G\cong G\) 下，取同态后得到从零次 \(G\) 到一次 \(G\) 的乘 \(a\) 映射，故一次上同调为余核 \(G/aG\)；取张量后得到从一次 \(G\) 到零次 \(G\) 的同一乘法，故一次同调为核 \(G[a]\)，零次同调为余核。系数同态与乘 \(a\) 交换，所以这些识别对 \(G\) 自然。若第一变量是自由模，使用仅有零次项 \(F\) 的消解即可。
 
-	对 \(G=\mathbb Z/n\mathbb Z\)，乘 \(m\) 的像是 \(d\mathbb Z/n\mathbb Z\)，商群由 \(1\) 的类生成，阶为 \(d\)。其核由 \(n/d\) 的类生成，阶也为 \(d\)。这给出最后两项的群同构，但两次出现的 \(\mathbb Z/d\mathbb Z\) 分别来自一个余核和一个核，不能只因群同构便混淆它们的自然映射。
+	对 \(G=\mathbb Z/n\mathbb Z\)，由 \(m\mathbb Z+n\mathbb Z=d\mathbb Z\)，乘 \(m\) 的像是 \(d\mathbb Z/n\mathbb Z\)，商群由 \(1\) 的类生成，阶为 \(d\)。因 \(n\mid mk\) 等价于 \((n/d)\mid k\)，其核由 \(n/d\) 的类生成，阶也为 \(d\)。这给出最后两项的群同构，但两次出现的 \(\mathbb Z/d\mathbb Z\) 分别来自一个余核和一个核，不能只因群同构便混淆它们的自然映射。
 \end{proof}
 
-例如，\(\operatorname{Ext}_{\mathbb Z}^1(\mathbb Z/m\mathbb Z,\mathbb Z)=\mathbb Z/m\mathbb Z\)，而 \(\operatorname{Tor}^{\mathbb Z}_1(\mathbb Z/m\mathbb Z,\mathbb Z)=0\)。把第二变量换成 \(\mathbb Z/m\mathbb Z\) 后，两项都成为 \(\mathbb Z/m\mathbb Z\)。Ext 在这里记录一个整数关系的同态不能任意延拓，Tor 则记录这个关系在新系数中出现了非零核。
+例如，取整数 \(m\ge2\)。由\cref{g2:prop:cyclic-ext-tor}，
+\[
+	\operatorname{Ext}_{\mathbb Z}^1(\mathbb Z/m\mathbb Z,\mathbb Z)\cong\mathbb Z/m\mathbb Z,\qquad
+	\operatorname{Tor}^{\mathbb Z}_1(\mathbb Z/m\mathbb Z,\mathbb Z)=0.
+\]
+把第二变量换成 \(\mathbb Z/m\mathbb Z\) 后，两项都同构于 \(\mathbb Z/m\mathbb Z\)。在本节开头的两个计算中，\(\operatorname{Ext}^1\) 给出限制同态的余核，\(\operatorname{Tor}_1\) 给出换系数后乘 \(m\) 的核。
 
 \subsection{维数平移与 Tor 正合列}
 \label{g2:subsec:0401:03}
-维数平移把一个模的系数障碍转到它的关系模上。将 \(M\) 写成自由模 \(F\) 的商，并记关系模为 \(K\)，就得到短正合列 \(0\to K\to F\to M\to0\)。对这条列取同态或张量，可以把 \(M\) 的一次 Ext、Tor 分别写成余核与核；这正是随后万有系数计算所需的形式。
+
+设 \(M\) 由自由模 \(F\) 满射得到，记核为 \(K\)。如果已经知道如何对 \(K\) 作自由消解，把这条消解接到 \(F\to M\) 之前，就得到了 \(M\) 的自由消解。其中来自 \(K\) 的每一项都比原来高一次。这种次数的变化称为\term[weishu pingyi]{维数平移}[dimension shifting]。在最低次数上，新接入的 \(F\) 还会改变一个核或余核，这正是计算一次 Ext 与 Tor 的关键。
 
 \begin{proposition}\label{g2:prop:dimension-shifting}
-	设 \(R\) 为主理想整环，\(0\to K\xrightarrow{i}F\to M\to0\) 正合且 \(F\) 自由。对任意 \(R\) 模 \(G\)，有自然正合列
+	设 \(R\) 为含幺交换环，\(0\to K\xrightarrow{i}F\xrightarrow{q}M\to0\) 是 \(R\) 模的短正合列，\(F\) 是自由模。对任意 \(R\) 模 \(G\)，有自然正合列
 	\[
 		\begin{aligned}
-			0\longrightarrow\operatorname{Hom}_R(M,G)&\longrightarrow\operatorname{Hom}_R(F,G)\longrightarrow\operatorname{Hom}_R(K,G)\\
+			0\longrightarrow\operatorname{Hom}_R(M,G)&\xrightarrow{q^*}\operatorname{Hom}_R(F,G)\xrightarrow{i^*}\operatorname{Hom}_R(K,G)\\
 			&\longrightarrow\operatorname{Ext}_R^1(M,G)\longrightarrow0,
 		\end{aligned}
 	\]
 	\[
 		0\longrightarrow\operatorname{Tor}^R_1(M,G)\longrightarrow K\otimes_R G\xrightarrow{i\otimes1}F\otimes_R G\longrightarrow M\otimes_R G\longrightarrow0.
 	\]
-	若将一个自由消解接在 \(K\) 前面，则对 \(j\ge1\) 得到自然识别
+	对每个整数 \(j\ge1\)，还有自然同构
 	\[
 		\operatorname{Ext}_R^{j+1}(M,G)\cong\operatorname{Ext}_R^j(K,G),\qquad
 		\operatorname{Tor}^R_{j+1}(M,G)\cong\operatorname{Tor}^R_j(K,G).
 	\]
-	在当前主理想整环条件下，\(K\) 自由，故最后两式的两端均为零。
+	上述正合列和同构对于给定短正合列之间的交换图以及 \(G\) 的同态都是自然的。若 \(R\) 为主理想整环，则 \(K\) 是自由模，最后两式的两端均为零。
 \end{proposition}
 \begin{proof}
-	由\cref{g2:prop:pid-free-submodule}，\(K\to F\to M\) 本身就是两项自由消解。因此 Ext 是 \(\operatorname{Hom}_R(F,G)\to\operatorname{Hom}_R(K,G)\) 的余核，Tor 是 \(K\otimes_R G\to F\otimes_R G\) 的核；其余正合位置由\cref{g2:prop:tensor-exactness}给出。若 \(\cdots\to P_1\to P_0\to K\to0\) 是自由消解，则
+	取自由消解 \(\cdots\to P_1\xrightarrow{\mathrm{d}_1}P_0\xrightarrow{\varepsilon}K\to0\)。因 \(\ker(i\varepsilon)=\ker\varepsilon\) 且 \(\operatorname{im}(i\varepsilon)=i(K)=\ker q\)，可拼接成 \(M\) 的自由消解
 	\[
-		\cdots\longrightarrow P_1\longrightarrow P_0\longrightarrow F\longrightarrow M\longrightarrow0
+		\cdots\longrightarrow P_1\xrightarrow{\mathrm{d}_1}P_0
+		\xrightarrow{i\varepsilon} F\xrightarrow{q}M\longrightarrow0.
 	\]
-	也是自由消解，\(P_j\) 在新消解中处于次数 \(j+1\)。在次数 \(j\ge1\) 的核与像处比较两个张量复形或上链复形，公式完全相同，只是次数增加了一。比较命题保证改变消解不影响这些同构；对短正合列之间的交换图，所诱导的比较同样相容。零次不能直接如此平移，因为 \(F\) 的那一项恰好改变了最低端的核或像，它的补偿正是前面两条正合列。
+	对 \(j\ge1\)，在 \(P_j\) 处，进出该项的两个箭头都没有改变。取同态或张量后，计算这一项的同调所用的核与像也都不变。由于 \(P_j\) 在新消解中的次数为 \(j+1\)，就得到两个维数平移同构。
+
+	在 \(P_0\) 处，取同态后得到
+	\[
+		\operatorname{Hom}_R(F,G)\xrightarrow{\varepsilon^*i^*}
+		\operatorname{Hom}_R(P_0,G)\xrightarrow{\mathrm{d}_1^*}\operatorname{Hom}_R(P_1,G).
+	\]
+	由\cref{g2:prop:tensor-exactness}，\(\varepsilon^*\) 把 \(\operatorname{Hom}_R(K,G)\) 同构地映到 \(\ker\mathrm{d}_1^*\)。再模去 \(\varepsilon^*i^*\) 的像，便得 \(\operatorname{Ext}^1_R(M,G)\cong\operatorname{coker} i^*\)。取张量后得到
+	\[
+		P_1\otimes_R G\xrightarrow{\mathrm{d}_1\otimes1}P_0\otimes_R G
+		\xrightarrow{(i\otimes1)(\varepsilon\otimes1)} F\otimes_R G.
+	\]
+	由同一命题，\(\varepsilon\otimes1\) 满射且其核为 \(\operatorname{im}(\mathrm{d}_1\otimes1)\)。故中间项模去左箭头的像后就是 \(K\otimes_R G\)，右箭头在商上诱导 \(i\otimes1\)。这就给出 \(\operatorname{Tor}^R_1(M,G)\cong\ker(i\otimes1)\)。两列中其余位置的正合性由\cref{g2:prop:tensor-exactness}给出。
+
+	给定两条短正合列之间的交换图，先用\cref{g2:prop:resolution-comparison}把 \(K\to K'\) 提升到各自的自由消解上。由于 \(i\) 和 \(i'\) 所在的方块交换，这个提升可与给定的 \(F\to F'\) 拼接，成为 \(M\to M'\) 的提升。两次计算使用的是同一组提升，故它们与上述识别交换。由\cref{g2:prop:ext-tor-independence}，所得映射不依赖所选的提升和消解。对 \(G\) 的自然性由后复合及张量直接得到。若 \(R\) 是主理想整环，\cref{g2:prop:pid-free-submodule}保证 \(K\) 自由，取 \(P_0=K\)、\(P_j=0\)（\(j\ge1\)）即可。
 \end{proof}
 
-这两条序列也说明，选取一个自由表示以后，Ext 与 Tor 已经可以通过一个余核和一个核计算。对有限直和，可把各模的两项自由消解取直和，所以 Ext 与 Tor 对第一变量的有限直和分别分配；对第二变量的有限直和也逐项分配。无限直和不能无区别地代入同态公式：\(\operatorname{Hom}_R(\bigoplus_I M_i,G)\cong\prod_I\operatorname{Hom}_R(M_i,G)\)，右边一般是直积。
+只要给出自由模 \(F\) 及其到 \(M\) 的满射，就可以用上面的一个余核和一个核分别计算 \(\operatorname{Ext}_R^1(M,G)\) 与 \(\operatorname{Tor}^R_1(M,G)\)。遇到有限直和时，两个函子对每个变量都可逐项计算。对第一变量，可把各项的自由消解取直和。对第二变量，取同态与取张量都保持有限直和。这里的有限性值得注意，例如对无限多个模 \(M_i\)，有
+\[
+	\operatorname{Hom}_R\Bigl(\bigoplus_{i\in I}M_i,G\Bigr)
+	\cong\prod_{i\in I}\operatorname{Hom}_R(M_i,G).
+\]
+右边出现直积，因为同态在每个直和项上的限制可以独立指定，并不要求只有有限个限制非零。
+
+\ProseParagraphBreak
+
+上面的短正合列给出了第一变量的表示。若改由第二变量中的短正合列计算，就能把 Tor 中两个变量的地位联系起来。
 
 \begin{proposition}\label{g2:prop:tor-symmetry}
-	设 \(R\) 为主理想整环，\(M,A,B,D\) 为 \(R\) 模。对短正合列 \(0\to A\to B\to D\to0\)，有自然正合列
+	设 \(R\) 为主理想整环，\(M,A,B,D,G\) 为 \(R\) 模。对短正合列 \(0\to A\to B\to D\to0\)，有自然正合列
 	\[
 		\begin{aligned}
 			0\longrightarrow\operatorname{Tor}^R_1(M,A)&\longrightarrow\operatorname{Tor}^R_1(M,B)\longrightarrow\operatorname{Tor}^R_1(M,D)\\
 			&\longrightarrow M\otimes_R A\longrightarrow M\otimes_R B\longrightarrow M\otimes_R D\longrightarrow0.
 		\end{aligned}
 	\]
-	并且存在对两个变量都自然的同构 \(\operatorname{Tor}^R_1(M,G)\cong\operatorname{Tor}^R_1(G,M)\)。特别地，第二变量自由时 Tor 也为零。
+	并且存在对两个变量都自然的同构 \(\operatorname{Tor}^R_1(M,G)\cong\operatorname{Tor}^R_1(G,M)\)。特别地，若 \(G\) 是自由模，则 \(\operatorname{Tor}^R_1(M,G)=0\)。
 \end{proposition}
 \begin{proof}
-	取 \(M\) 的两项自由消解 \(F_1\to F_0\)。由\cref{g2:prop:tensor-exactness}，分别张量 \(A,B,D\) 得到逐项短正合的三个链复形。应用\cref{g2:thm:homology-LES}的构造：提升商复形中的圈，取边界，再认作子复形中的圈，就得到所列序列。该证明只用了加法和线性同态，故对 \(R\) 模完全相同；两个复形只有次数 \(1,0\)，因而长正合列止于这六项。连接同态及其自然性来自同样的代表元过程。
+	由式\eqref{g2:eq:two-term-free-resolution}，可取 \(M\) 的两项自由消解 \(0\to F_1\to F_0\to M\to0\)。去掉 \(M\) 得到复形 \(F_\bullet\)。由\cref{g2:prop:tensor-exactness}，张量给定的短正合列，得到链复形的短正合列
+	\[
+		0\longrightarrow F_\bullet\otimes_R A\longrightarrow F_\bullet\otimes_R B
+		\longrightarrow F_\bullet\otimes_R D\longrightarrow0.
+	\]
+	对这条列应用\cref{g2:thm:homology-LES}。它的证明对 \(R\) 模同样适用，因为涉及的映射和所取的核、像及商都保留 \(R\) 模结构。三个复形都只有次数 \(1,0\)，故只剩六项。一次项按定义就是 \(\operatorname{Tor}_1^R\)，零次项是 \(M\) 与相应模的张量积。连接同态仍按提升圈、取边界、取原像的顺序构造。短正合列之间的交换图以及 \(M\) 的同态的链提升都给出复形之间相应的交换图，因此\cref{g2:prop:connecting-natural}给出所需的自然性。
 
-	若 \(G\) 自由，则 \(F_1\otimes_R G\to F_0\otimes_R G\) 单射，因为它是原单射的若干份直和，所以 \(\operatorname{Tor}^R_1(M,G)=0\)。再取 \(G\) 的两项自由消解 \(0\to E_1\to E_0\to G\to0\)，将其作为刚才的系数短正合列。由于含 \(E_1,E_0\) 的 Tor 项均为零，得到
+	若 \(G\) 是自由模，则 \(F_1\otimes_R G\to F_0\otimes_R G\) 是单射，因为它是原单射的若干份直和，所以 \(\operatorname{Tor}^R_1(M,G)=0\)。现在让 \(G\) 为任意 \(R\) 模，取 \(G\) 的两项自由消解 \(0\to E_1\to E_0\to G\to0\)，将其作为刚才的系数短正合列。由于含 \(E_1,E_0\) 的 Tor 项均为零，得到
 	\[
 		\operatorname{Tor}^R_1(M,G)\cong\ker(M\otimes_R E_1\longrightarrow M\otimes_R E_0).
 	\]
-	交换纯张量的两个因子，将此核识别为 \(\ker(E_1\otimes_R M\to E_0\otimes_R M)=\operatorname{Tor}^R_1(G,M)\)。这些交换与张量同态相容，连接同态自然；更换 \(E\) 时，消解比较给出的映射使所有相关方块交换。因此所构造的同构对两个模同态都自然。
+	把纯张量 \(x\otimes y\) 换成 \(y\otimes x\) 就把此核同构地映到 \(\ker(E_1\otimes_R M\to E_0\otimes_R M)=\operatorname{Tor}^R_1(G,M)\)。对 \(G\to G'\) 取两个消解之间的链提升，就得到系数短正合列之间的交换图。连接同态的自然性与交换张量因子的自然性保证所得同构与 \(G\to G'\) 及 \(M\to M'\) 诱导的同态交换。特别地，取 \(G\) 的恒等映射就说明同构不依赖所选的消解。
 \end{proof}
 
 \subsection{张量复形与符号约定}
 \label{g2:subsec:0401:04}
-空间乘积将同时携带两个链的维数。若 \(x\) 的次数为 \(p\)，\(y\) 的次数为 \(q\)，它们的张量应处于总次数 \(p+q\)。问题在于取边界时，两种先后次序必须抵消，这决定了下面的符号。
+
+两个奇异单形 \(\sigma:\Delta^p\to X\)、\(\tau:\Delta^q\to Y\) 给出映射 \(\sigma\times\tau:\Delta^p\times\Delta^q\to X\times Y\)，参数域的维数是 \(p+q\)。因此，若 \(x\) 和 \(y\) 的次数分别为 \(p,q\)，应把 \(x\otimes y\) 放在总次数 \(p+q\)。对它取边界时可以分别对两个因子取边界。再取一次边界，两种先后次序产生的混合项必须抵消，这就决定了第二项中的符号。
 
 \begin{definition}\label{g2:def:tensor-chain-complex}
 	设 \(R\) 为含幺交换环，\(C,D\) 为非负 \(R\) 模链复形。其\term[zhangliang fuxing]{张量复形}[tensor product complex]定义为
@@ -219,31 +326,44 @@
 	\(R\) 模 \(G\) 作为集中在零次的复形时，这一定义恢复 \(C\otimes_R G\) 的系数变换复形。
 \end{definition}
 
-直接再取一次微分，得到
+式\eqref{g2:eq:tensor-differential}右边在每个 \(C_p\times D_q\) 上双线性，因而确定张量复形上的线性映射。再取一次微分得到
 \[
 	\mathrm{d}^2(x\otimes y)=\mathrm{d}_C^2x\otimes y+
 	\bigl((-1)^{p-1}+(-1)^p\bigr)\mathrm{d}_Cx\otimes\mathrm{d}_Dy+
 	x\otimes\mathrm{d}_D^2y=0.
 \]
-这个符号使两个混合项相消。对于两个次数为一的链，公式是 \(\mathrm{d}(x\otimes y)=\mathrm{d}x\otimes y-x\otimes\mathrm{d}y\)，正与按边界方向走一遍矩形时相对两边的方向相反相符。
+混合项之一先对 \(x\) 取边界，使它的次数从 \(p\) 降到 \(p-1\)，这正是两个混合项符号相反的原因。以两个从 \(0\) 到 \(1\) 定向的区间 \(x,y\) 为例，记端点分别为 \(x_0,x_1\) 和 \(y_0,y_1\)，则
+\[
+	\mathrm{d}(x\otimes y)
+	=x_1\otimes y-x_0\otimes y-x\otimes y_1+x\otimes y_0.
+\]
+按矩形的四条边来读，右边向上，左边向下，上边向左，下边向右，恰好绕边界逆时针走一周。
 
 \begin{proposition}\label{g2:prop:tensor-sign-homotopy}
-	设 \(R\) 为含幺交换环，所有复形均为非负 \(R\) 模链复形。次数保持的链映射可逐因子取张量。交换映射
+	设 \(R\) 为含幺交换环，\(C,D,C',D'\) 为非负 \(R\) 模链复形。链映射 \(a:C\to C'\)、\(b:D\to D'\) 诱导链映射 \(a\otimes b:C\otimes_R D\to C'\otimes_R D'\)。交换映射
 	\[
 		\tau:C\otimes_R D\longrightarrow D\otimes_R C,
 		\qquad \tau(x\otimes y)=(-1)^{pq}y\otimes x\quad(x\in C_p,\ y\in D_q)
 	\]
-	是链同构。若 \(g-f=\mathrm{d}H+H\mathrm{d}\) 为 \(C\to C'\) 的链同伦，则 \(H\otimes1\) 给出 \(f\otimes1\) 到 \(g\otimes1\) 的链同伦。若 \(g-f=\mathrm{d}K+K\mathrm{d}\) 为 \(D\to D'\) 的链同伦，则 \(L(x\otimes y)=(-1)^p x\otimes Ky\) 给出 \(1\otimes f\) 到 \(1\otimes g\) 的链同伦。
+	是链同构。若 \(H\) 是从链映射 \(f:C\to C'\) 到 \(g:C\to C'\) 的链同伦，则 \(H\otimes1_D\) 给出从 \(f\otimes1_D\) 到 \(g\otimes1_D\) 的链同伦。若 \(K\) 是从链映射 \(u:D\to D'\) 到 \(v:D\to D'\) 的链同伦，则
+	\[
+		L(x\otimes y)=(-1)^p x\otimes Ky\quad(x\in C_p,\ y\in D_q)
+	\]
+	给出从 \(1_C\otimes u\) 到 \(1_C\otimes v\) 的链同伦。
 \end{proposition}
 \begin{proof}
-	链映射的张量与\eqref{g2:eq:tensor-differential}逐项交换。对于交换映射，\(\mathrm{d}_Dy\otimes x\) 在 \(\mathrm{d}\tau(x\otimes y)\) 中的符号为 \( (-1)^{pq}\)，在 \(\tau\mathrm{d}(x\otimes y)\) 中的符号为 \( (-1)^{p+p(q-1)}=(-1)^{pq}\)；\(y\otimes\mathrm{d}_Cx\) 的两处符号分别为 \( (-1)^{pq+q}\) 与 \( (-1)^{(p-1)q}\)，也相同。再交换一次所得符号为 \( (-1)^{2pq}=1\)，故它是链同构。
+	取 \(x\in C_p\)、\(y\in D_q\)。因 \(a,b\) 都保持次数并与微分交换，式\eqref{g2:eq:tensor-differential}给出 \(\mathrm{d}(ax\otimes by)=a\mathrm{d}_Cx\otimes by+(-1)^p ax\otimes b\mathrm{d}_Dy\)，即 \(\mathrm{d}(a\otimes b)=(a\otimes b)\mathrm{d}\)。对于交换映射，\(\mathrm{d}_Dy\otimes x\) 在 \(\mathrm{d}\tau(x\otimes y)\) 中的符号为 \((-1)^{pq}\)，在 \(\tau\mathrm{d}(x\otimes y)\) 中的符号为 \((-1)^{p+p(q-1)}=(-1)^{pq}\)；\(y\otimes\mathrm{d}_Cx\) 的两处符号分别为 \((-1)^{pq+q}\) 与 \((-1)^{(p-1)q}\)，也相同。再交换一次所得符号为 \((-1)^{2pq}=1\)，故它是链同构。
 
-	计算 \(\mathrm{d}(H\otimes1)+(H\otimes1)\mathrm{d}\) 时，含 \(Hx\otimes\mathrm{d}y\) 的两项系数为 \( (-1)^{p+1}\) 与 \( (-1)^p\)，相互抵消；余下项为 \( (\mathrm{d}H+H\mathrm{d})x\otimes y=(g-f)x\otimes y\)。对于 \(L\)，含 \(\mathrm{d}x\otimes Ky\) 的两项系数为 \( (-1)^p\) 与 \( (-1)^{p-1}\)，相互抵消，余下为 \(x\otimes(\mathrm{d}K+K\mathrm{d})y\)。这证明两个同伦公式。
+	计算 \(\mathrm{d}(H\otimes1)+(H\otimes1)\mathrm{d}\) 时，含 \(Hx\otimes\mathrm{d}y\) 的两项系数为 \((-1)^{p+1}\) 与 \((-1)^p\)，相互抵消；余下项为 \((\mathrm{d}H+H\mathrm{d})x\otimes y=(g-f)x\otimes y\)。对于 \(L\)，含 \(\mathrm{d}x\otimes Ky\) 的两项系数为 \((-1)^p\) 与 \((-1)^{p-1}\)，相互抵消，余下为 \(x\otimes(\mathrm{d}K+K\mathrm{d})y=x\otimes(v-u)y\)。这证明两个同伦公式。
 \end{proof}
 
-由此，张量一个任意复形都保持已经给出的链同伦等价，因为同伦逆与两个同伦可以逐项张量。这里断言的是链同伦等价，不能直接把它换成任意准同构；后者只保证原同调同构，未必提供可供张量的同伦。自由消解的比较恰好提供了较强的链同伦信息。
+由此可见，给一个链同伦等价的两端张量同一个非负链复形，仍得到链同伦等价。事实上，链同伦逆仍可取张量，而上面的两个公式给出复合与恒等映射之间的同伦。
 
 \ProseParagraphBreak
 
-自由消解现在给出了 Ext、Tor 的核与余核表示，比较同伦保证这些表示与选择无关。下一节将链群拆成圈、边界和同调之间的短正合列，再用这些代数工具计算系数变化产生的项。自由消解及万有系数定理的阅读对照可见\cite[第3.1节与第3.A节]{Hatcher2002}。
+一般的准同构（见\cref{g2:def:quasi-isomorphism}）却未必有此性质。设 \(m\ge2\)，将本节开头的复形 \(F_1=\mathbb Z\xrightarrow{\times m}F_0=\mathbb Z\) 映到集中在零次的 \(\mathbb Z/m\mathbb Z\)，在零次取商映射。因 \(H_1(F_\bullet)=0\)，\(H_0(F_\bullet)\cong\mathbb Z/m\mathbb Z\)，这是准同构。张量 \(\mathbb Z/m\mathbb Z\) 后，源复形的一次同调变为 \(\mathbb Z/m\mathbb Z\)，靶复形的一次同调仍为零，故所得映射不再是准同构。
+
+\ProseParagraphBreak
+
+这也说明比较同伦在换系数时的作用。不同自由消解之间有链同伦等价，所以它们在张量后仍给出相同的同调。下一节将把圈与边界所成的短正合列用作自由消解，计算系数变化对同调与上同调的影响。有关自由消解及万有系数定理的论述可见\cite[第3.1节与第3.A节]{Hatcher2002}。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

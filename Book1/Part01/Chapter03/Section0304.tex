@@ -1,5 +1,5 @@
 % !TeX root = ../../Book1.tex
-% 纲要标题：### 3.4 距离、矩映射与格多胞形
+% 纲要标题：### 3.4 凸对偶与两个凸几何应用
 % 纲要位置：几何学计划纲要.md，第 226 行。
 % 正文状态：初稿；尚未正式审核。
 
@@ -11,14 +11,14 @@
 % 
 % 纲要内容结束
 
-\section{距离、矩映射与格多胞形}
+\section{凸对偶与两个凸几何应用}
 \label{g1:sec:0304}
 
-一个凸集可以由它包含的点来描述，也可以由线性函数在其中的取值界来描述。\cref{g1:prop:support-function-representation}把这两种描述联系起来：只要 \(C\subseteq\mathbb R^n\) 非空、闭且凸，全部不等式 \(\langle u,x\rangle\le h_C(u)\) 就恰好刻画 \(C\)。这一事实不仅能回答“点是否属于集合”，还可以测量点离集合多远。以下仍使用标准 Euclid 内积与范数，先把这个测量写成一个精确等式。
+给定非空闭凸集 \(C\subseteq\mathbb R^n\)，由\cref{g1:prop:support-function-representation}，点 \(x\) 属于 \(C\) 当且仅当它满足所有不等式 \(\langle u,x\rangle\le h_C(u)\)。如果 \(x\notin C\)，至少有一个方向使左端大于右端。沿哪个方向，两端的差能反映 \(x\) 到 \(C\) 的距离？把 \(u\) 乘以正数，两端也会同倍放大，所以比较之前要限制 \(u\) 的长度。以下采用标准 Euclid 内积和范数。
 
 \ProseParagraphBreak
 
-首次阅读可先掌握距离公式和双极锥判据，这两项直接使用本章的投影与分离方法。后半节可以随后选读：对角环面作用的矩像说明权向量怎样生成凸锥，格点单项式说明整数关系怎样变成射影方程。前一个模型通向第四卷第12章第2节的矩映射凸性，后一个模型在本节用方格算清，并通向第五卷第28章的环面簇。若要继续本卷的凸性应用，\secref{g1:sec:B01}讨论格点计数，\secref{g1:sec:B02}讨论距离分区与对偶分解，\secref{g1:sec:B03}讨论支撑函数与多面体逼近。
+本节先用投影与分离定理证明距离公式，并说明闭凸锥取两次对偶后为何回到原来的锥。后面的两个应用可供选读。一个从旋转作用得到凸锥与多胞形，另一个用多胞形中的格点写出射影方程。本卷的\secref{g1:sec:B01}、\secref{g1:sec:B02}和\secref{g1:sec:B03}还分别讨论格点计数、Voronoi 分区与 Delaunay 分解、支撑函数与离散逼近。
 
 \begin{proposition}\label{g1:prop:distance-support-formula}
 	设 \(C\subseteq\mathbb R^n\) 是非空闭凸集，\(h_C(u)=\sup_{y\in C}\langle u,y\rangle\)。对每个 \(x\in\mathbb R^n\)，有
@@ -28,134 +28,153 @@
 	当 \(h_C(u)=+\infty\) 时，括号中的值约定为 \(-\infty\)。若 \(x\notin C\)，令 \(p=P_Cx\) 为最近点，则 \(u=(x-p)/\lVert x-p\rVert\) 取得最大值；若 \(x\in C\)，可取 \(u=0\)。
 \end{proposition}
 \begin{proof}
-	对任意 \(y\in C\) 及 \(\lVert u\rVert\le1\)，Cauchy--Schwarz 不等式给出
+	取 \(\lVert u\rVert\le1\) 和 \(y\in C\)。由支撑函数的定义和 Cauchy--Schwarz 不等式，
 	\[
-		\langle u,x\rangle-h_C(u)\le\langle u,x-y\rangle\le\lVert x-y\rVert.
+		\langle u,x\rangle-h_C(u)\le\langle u,x-y\rangle\le\lVert u\rVert\,\lVert x-y\rVert\le\lVert x-y\rVert.
 	\]
-	对 \(y\) 取下确界，便知右边的每个候选值都不超过 \(d(x,C)\)。若 \(x\in C\)，取 \(u=0\) 得到 \(0\)，所以等号成立。
+	左端与 \(y\) 无关。对右端取下确界，得到 \(\langle u,x\rangle-h_C(u)\le d(x,C)\)。若 \(x\in C\)，取 \(u=0\) 即可使两边都等于零。
 
-	若 \(x\notin C\)，\cref{g1:thm:convex-projection}保证最近点 \(p\) 存在且唯一，并且对所有 \(y\in C\) 有 \(\langle x-p,y-p\rangle\le0\)。令 \(u=(x-p)/\lVert x-p\rVert\)，这条不等式说明 \(h_C(u)=\langle u,p\rangle\)：右侧是所有取值的上界，且在 \(p\in C\) 处达到。因此
+	若 \(x\notin C\)，要使上面的估计在 \(y=p=P_Cx\) 时取等号，须取 \(u=(x-p)/\lVert x-p\rVert\)。由\cref{g1:thm:convex-projection}，对每个 \(y\in C\) 都有 \(\langle x-p,y-p\rangle\le0\)。两边除以 \(\lVert x-p\rVert\)，得 \(\langle u,y\rangle\le\langle u,p\rangle\)。由于 \(p\in C\)，便有 \(h_C(u)=\langle u,p\rangle\)。因此
 	\[
-		\langle u,x\rangle-h_C(u)=\langle u,x-p\rangle=\lVert x-p\rVert=d(x,C).
+		\langle u,x\rangle-h_C(u)=\langle u,x-p\rangle=\frac{\lVert x-p\rVert^2}{\lVert x-p\rVert}=\lVert x-p\rVert=d(x,C),
 	\]
-	这样还直接找到了最大值的取得方向，不需要先假定支撑函数在整个单位球上有限或连续。
+	取到了所求的最大值。
 \end{proof}
 
-对满足 \(h_C(u)<+\infty\) 的单位向量 \(u\)，超平面 \(\langle u,y\rangle=h_C(u)\) 给出沿该方向的界，\(\langle u,x\rangle-h_C(u)\) 是点 \(x\) 到这个超平面的有向距离。一般情况下上确界未必在 \(C\) 中达到，因此这个超平面未必接触集合；但上面由最近点选出的方向确实给出在 \(p\) 处接触的支撑超平面。对集合外的点，这个方向测得的距离恰好就是到集合的距离。特别地，\(d(\,\cdot\,,C)\) 是凸函数：把每个有限值方向对应的仿射函数在 \((1-t)x+ty\) 处的值展开，再取上确界，就得到
-\[
-	d((1-t)x+ty,C)\le(1-t)d(x,C)+t\,d(y,C)\qquad(0\le t\le1).
-\]
-这里取上确界的方向集合与 \(x,y\) 无关，因此每个方向上的仿射等式都受同一个右侧控制。
-
-\begin{example}\label{g1:exm:support-distance-models}
-	对闭球 \(C=\{y:\lVert y-c\rVert\le r\}\)，其中 \(r\ge0\)，有 \(h_C(u)=\langle u,c\rangle+r\lVert u\rVert\)。将它代入\eqref{g1:eq:distance-support-formula}，先沿 \(x-c\) 的方向取 \(u\)，再在 \(0\le\lVert u\rVert\le1\) 中优化，得到
-	\[
-		d(x,C)=\max\{0,\lVert x-c\rVert-r\}.
-	\]
-	若 \(x=c\)，直接取 \(u=0\) 即可。对半空间 \(H=\{y:\langle a,y\rangle\le b\}\)，\(a\ne0\)，沿单位法向 \(a/\lVert a\rVert\) 的超出量则给出
-	\[
-		d(x,H)=\frac{\max\{0,\langle a,x\rangle-b\}}{\lVert a\rVert}.
-	\]
-	第二式也可直接验证：当 \(x\notin H\) 时，从 \(x\) 减去 \((\langle a,x\rangle-b)a/\lVert a\rVert^2\)，就到达边界上的最近点。
-\end{example}
-
-这些计算说明，虽然距离是对所有点求下确界得到的，却可以由比较函数从另一侧控制。比如在 \(x_0\notin C\) 处选取上面得到的单位向量 \(u_0\)，仿射函数
-\[
-	\ell(x)=\langle u_0,x\rangle-h_C(u_0)
-\]
-满足 \(\ell(x)\le d(x,C)\)，并在 \(x_0\) 处相等。这是一种从下方接触距离函数的比较。第三卷第7章第3、4节将处理曲空间中的距离与割迹，那里的“支撑函数”还指在一点接触目标函数的局部比较函数，以流形上的点为变量，有别于本章以方向为变量的 \(h_C\)。那里还将说明比较方向、可用的光滑邻域，以及曲率对二阶导数的约束。
+设 \(\lVert u\rVert=1\) 且 \(h_C(u)<+\infty\)。集合 \(C\) 位于半空间 \(\langle u,y\rangle\le h_C(u)\) 中，差值 \(\langle u,x\rangle-h_C(u)\) 是从边界超平面到 \(x\) 沿法向 \(u\) 量出的有向距离。若上确界取不到，边界超平面与 \(C\) 没有公共点。对外点 \(x\)，证明中选取的方向却使这个超平面恰在最近点 \(p\) 处支撑 \(C\)。
 
 \ProseParagraphBreak
 
-再看同时满足一组齐次不等式的方向。设 \(V\) 是有限维实向量空间。包含 \(0\) 且对非负线性组合封闭的集合 \(C\subseteq V\) 称为\term[tuzhui]{凸锥}[convex cone]；它的\term[duiouzhui]{对偶锥}[dual cone]定义在对偶空间中：
+式\eqref{g1:eq:distance-support-formula}还说明 \(x\mapsto d(x,C)\) 是凸函数。任取 \(x,y\in\mathbb R^n\) 和 \(t\in[0,1]\)。对每个满足 \(\lVert u\rVert\le1\) 且 \(h_C(u)<+\infty\) 的向量 \(u\)，都有
+\[
+	\begin{aligned}
+		&\langle u,(1-t)x+ty\rangle-h_C(u)\\
+		&\quad=(1-t)\bigl(\langle u,x\rangle-h_C(u)\bigr)+t\bigl(\langle u,y\rangle-h_C(u)\bigr)\\
+		&\quad\le(1-t)d(x,C)+t\,d(y,C),
+	\end{aligned}
+\]
+右端与 \(u\) 无关。支撑值为 \(+\infty\) 的项不影响最大值，故对左端取最大值得 \(d((1-t)x+ty,C)\le(1-t)d(x,C)+t\,d(y,C)\)。
+
+\begin{example}\label{g1:exm:support-distance-models}
+	对闭球 \(C=\{y\in\mathbb R^n:\lVert y-c\rVert\le r\}\)，其中 \(r\ge0\)，有 \(h_C(u)=\langle u,c\rangle+r\lVert u\rVert\)。固定 \(\lVert u\rVert=s\le1\)，则 \(\langle u,x-c\rangle\) 的最大值为 \(s\lVert x-c\rVert\)。若 \(x\ne c\)，取 \(u=s(x-c)/\lVert x-c\rVert\) 即可达到这一最大值。若 \(x=c\)，内积恒为零。因此
+	\[
+		d(x,C)=\max_{0\le s\le1}s(\lVert x-c\rVert-r)
+		=\max\{0,\lVert x-c\rVert-r\}.
+	\]
+	对半空间 \(H=\{y:\langle a,y\rangle\le b\}\)，其中 \(a\ne0\)，由\cref{g1:exm:support-functions}，仅当 \(u\) 是 \(a\) 的非负倍数时，支撑值才有限。写 \(u=ta/\lVert a\rVert\)，其中 \(0\le t\le1\)，则 \(h_H(u)=tb/\lVert a\rVert\)。于是
+	\[
+		d(x,H)=\max_{0\le t\le1}t\,\frac{\langle a,x\rangle-b}{\lVert a\rVert}
+		=\frac{\max\{0,\langle a,x\rangle-b\}}{\lVert a\rVert}.
+	\]
+\end{example}
+
+在外点 \(x_0\) 处选取使式\eqref{g1:eq:distance-support-formula}达到最大值的 \(u_0\)。固定 \(u_0\)，让 \(x\) 变化，仿射函数 \(\ell(x)=\langle u_0,x\rangle-h_C(u_0)\) 在每一点都满足 \(\ell(x)\le d(x,C)\)，且在 \(x_0\) 处取等号。我们称它为距离函数在 \(x_0\) 处的下支撑。第三卷第7章第3、4节讨论 Riemann 流形上的距离比较。为了在割迹处作比较，书中构造了局部光滑函数，要求它在所考察的点处与距离相等，在附近不小于距离。这种局部上支撑的自变量也是点，而凸集的支撑函数 \(h_C\) 的自变量是向量。
+
+\ProseParagraphBreak
+
+对于能沿射线任意伸长的凸集，支撑不等式还可进一步简化。设 \(V\) 为有限维实向量空间。若 \(C\subseteq V\) 含 \(0\) 且对非负线性组合封闭，就称 \(C\) 为\term[tuzhui]{凸锥}[convex cone]。在对偶空间中定义 \(C\) 的\term[duiouzhui]{对偶锥}[dual cone]为
 \[
 	C^\vee=\{\,\varphi\in V^*:\varphi(v)\ge0\ \text{对所有}\;v\in C\,\}.
 \]
-本节采用非负号约定。选定内积后可以用向量表示线性函数，但 \(v\) 与 \(\varphi\) 原本属于不同空间：一个是允许的方向，另一个是检测该方向的线性量。由定义，\(C^\vee\) 总是闭凸锥。对锥而言，极集中的常数上界 \(1\) 可由缩放化为齐次的符号条件：\(\varphi(tv)\le1\) 对所有 \(t\ge0\) 成立，当且仅当 \(\varphi(v)\le0\)，所以\cref{g1:def:polar-body}中的极集满足 \(C^\circ=-C^\vee\)。
+这里约定对偶锥中的线性泛函在 \(C\) 上取非负值。对每个非零的 \(v\in C\)，条件 \(\varphi(v)\ge0\) 在 \(V^*\) 中给出一个闭半空间。把这些条件联立，得到的 \(C^\vee\) 是闭凸锥。
+
+\ProseParagraphBreak
+
+选定内积并把 \(V^*\) 与 \(V\) 等同后，\(C^\vee\) 与\cref{g1:def:polar-body}中的极集 \(C^\circ\) 只相差一个负号。事实上，若 \(\varphi\in C^\circ\)，则对每个 \(v\in C\) 及一切 \(t\ge0\) 都有 \(t\varphi(v)=\varphi(tv)\le1\)，所以 \(\varphi(v)\le0\)。反过来，在 \(C\) 上非正的泛函当然也不超过 \(1\)，故 \(C^\circ=-C^\vee\)。
 
 \begin{proposition}\label{g1:prop:dual-cone-bipolar}
-	设 \(V\) 是有限维实向量空间，\(C\subseteq V\) 是闭凸锥。在自然识别 \(V^{**}=V\) 下，有 \(C^{\vee\vee}=C\)。若
+	设 \(V\) 是有限维实向量空间，\(C\subseteq V\) 是闭凸锥。在自然识别 \(V^{**}=V\) 下，有 \(C^{\vee\vee}=C\)。对任意 \(v_1,\ldots,v_m\in V\)，若
 	\[
-		C=\left\{\,\sum_{j=1}^m t_jv_j:t_j\ge0\,\right\},
+		D=\left\{\,\sum_{j=1}^m t_jv_j:t_j\ge0\,\right\},
 	\]
-	则无论是否预先知道此锥闭，都有
+	则
 	\[
-		C^\vee=\{\,\varphi:\varphi(v_j)\ge0,\ j=1,\ldots,m\,\}.
+		D^\vee=\{\,\varphi\in V^*:\varphi(v_j)\ge0,\ j=1,\ldots,m\,\}.
 	\]
 \end{proposition}
 \begin{proof}
-	第一式的包含 \(C\subseteq C^{\vee\vee}\) 直接来自定义。若 \(x\notin C\)，由\cref{g1:thm:point-closed-separation}，存在非零线性函数 \(u\)，使 \(u(x)>\sup_{y\in C}u(y)\)，并且右侧有限。因为 \(0\in C\)，该上确界不小于 \(0\)；又因 \(ty\in C\) 对所有 \(t\ge0\) 成立，若某个 \(u(y)>0\)，上确界就会是 \(+\infty\)。故 \(u(y)\le0\) 对所有 \(y\in C\) 成立，且上确界等于 \(0\)。于是 \(-u\in C^\vee\)，而 \((-u)(x)<0\)，排除了 \(x\in C^{\vee\vee}\) 的可能。
+	由定义，若 \(x\in C\)，则每个 \(\varphi\in C^\vee\) 都满足 \(\varphi(x)\ge0\)，所以 \(x\in C^{\vee\vee}\)。反过来设 \(x\notin C\)。在 \(V\) 上选取内积与标准正交基，由\cref{g1:thm:point-closed-separation}，存在线性泛函 \(u\) 使 \(u(x)>\sup_{y\in C}u(y)\)。这个上确界有限，又因 \(0\in C\) 而非负。若有 \(y\in C\) 使 \(u(y)>0\)，则 \(ty\in C\) 且 \(u(ty)\) 随 \(t\to+\infty\) 趋于 \(+\infty\)，矛盾。因此上确界为零。于是 \(-u\in C^\vee\)，而 \((-u)(x)<0\)，故 \(x\notin C^{\vee\vee}\)。
 
-	对第二式，\(\varphi\in C^\vee\) 显然在每个生成向量上非负；反之，若这些有限个值都非负，则 \(\varphi(\sum_jt_jv_j)=\sum_jt_j\varphi(v_j)\ge0\)。这正是从全部方向的检验缩减为有限次检验的理由。
+	再看由 \(v_1,\ldots,v_m\) 生成的锥 \(D\)。因 \(v_j\in D\)，每个 \(\varphi\in D^\vee\) 都满足 \(\varphi(v_j)\ge0\)。反之，若这些不等式都成立，则对任意 \(t_j\ge0\) 都有 \(\varphi(\sum_jt_jv_j)=\sum_jt_j\varphi(v_j)\ge0\)，即 \(\varphi\in D^\vee\)。
 \end{proof}
 
-非负线性组合的系数还可以由复坐标的模平方给出，下面的环面作用就产生了这样的模型。取整数向量 \(\alpha_1,\ldots,\alpha_N\in\mathbb Z^d\)，记 \(T^d=(\mathbb R/2\pi\mathbb Z)^d\)。在 \(\mathbb C^N\) 上定义作用
+怎样从一组向量同时得到它们生成的凸锥和凸包？复坐标的模平方可以取遍所有非负实数，若再规定模平方之和，就能控制系数之和。下面从一组旋转出发，说明这个构造还有怎样的几何意义。取整数向量 \(\alpha_1,\ldots,\alpha_N\in\mathbb Z^d\) 作为权重，令实环面群 \(T^d=(\mathbb R/2\pi\mathbb Z)^d\) 在 \(\mathbb C^N\) 上按下式作用
 \[
 	t\cdot(z_1,\ldots,z_N)=
 	\bigl(e^{-i\langle\alpha_1,t\rangle}z_1,\ldots,e^{-i\langle\alpha_N,t\rangle}z_N\bigr).
 \]
-整数条件保证把 \(t\) 的任一坐标加上 \(2\pi\) 不改变作用。定义
+给 \(t\) 的任一分量加上 \(2\pi\)，每个指数因子都不变，因为权重的各分量都是整数。指数函数的乘法公式又保证先后两次旋转等于把参数相加后作一次旋转。考虑映射 \(\mu\colon\mathbb C^N\to\mathbb R^d\)
 \begin{equation}\label{g1:eq:linear-moment-map}
-	\mu(z)=\frac12\sum_{j=1}^N|z_j|^2\alpha_j.
+	\mu(z)=\frac12\sum_{j=1}^N|z_j|^2\alpha_j,
 \end{equation}
-这是此作用的一个\term[juyingshe]{矩映射}[moment map]。要理解名称背后的要求，可把 \(z_j=x_j+iy_j\) 写成实坐标。在两个实切向量 \((a,b)\)、\((c,e)\) 上定义交替配对
+称它为这个环面作用的一个\term[juyingshe]{矩映射}[moment map]。下面用方向导数说明旋转的速度怎样决定这个公式。
+
+\ProseParagraphBreak
+
+写 \(z_j=x_j+iy_j\)，把 \(\mathbb C^N\) 视为 \(\mathbb R^N\times\mathbb R^N\)，坐标依次为 \(x=(x_j)\) 和 \(y=(y_j)\)。对任意两个位移向量 \((a,b)\) 和 \((c,e)\)，定义反对称双线性型
 \[
-	\omega_0((a,b),(c,e))=\sum_j(a_je_j-b_jc_j).
+	\omega_0\bigl((a,b),(c,e)\bigr)=\sum_{j=1}^N(a_je_j-b_jc_j).
 \]
-它就是第四卷第7章要使用的标准辛形式 \(\sum_j\mathrm{d}x_j\wedge \mathrm{d}y_j\)，当前只需把它看成明确给定的双线性型。对方向 \(\xi\in\mathbb R^d\)，令 \(\beta_j=\langle\alpha_j,\xi\rangle\)。沿一参数作用 \(s\xi\) 求导，得到速度向量
+这是第四卷第7章第1节中的标准辛形式。对 \(\xi\in\mathbb R^d\)，令 \(\beta_j=\langle\alpha_j,\xi\rangle\)。沿曲线 \(s\mapsto(s\xi)\cdot z\) 在 \(s=0\) 处求导，第 \(j\) 个复坐标的导数为 \(-i\beta_j z_j=\beta_jy_j-i\beta_jx_j\)。按实部和虚部分组，所得速度向量为
 \[
-	X_\xi(z)=\bigl((\beta_jy_j,-\beta_jx_j)\bigr)_{j=1}^N.
+	X_\xi(z)=\bigl((\beta_jy_j)_{j=1}^N,(-\beta_jx_j)_{j=1}^N\bigr).
 \]
-而函数 \(H_\xi(z)=\langle\mu(z),\xi\rangle=\dfrac12\sum_j\beta_j(x_j^2+y_j^2)\) 在方向 \(Y=(c,e)\) 上的导数满足
+固定 \(z\)，将速度向量与任意位移 \(Y=(c,e)\) 配对，得到
 \[
-	\mathrm{d}H_\xi(Y)=\sum_j\beta_j(x_jc_j+y_je_j)=\omega_0(X_\xi,Y).
+	\omega_0(X_\xi(z),Y)=\sum_{j=1}^N\beta_j(x_jc_j+y_je_j).
 \]
-此外，\(\mu\) 在上述作用下不变，因为每个 \(|z_j|\) 不变。这两个条件是环面作用的矩映射条件在本例中的具体形式。负号放在作用的指数中，是为了与本书 \(\iota_X\omega=\mathrm{d}H\) 的约定相容；若保持 \(\omega_0\) 不变而把作用改成正向旋转，相应的 \(\mu\) 就要变号。一般定义与这些线性例子可参看\cite[第5.6节]{Cannas2006Symplectic}。
+右端正是 \(H_\xi(z)=\tfrac12\sum_j\beta_j(x_j^2+y_j^2)\) 沿 \(Y\) 的方向导数。把 \(\beta_j=\langle\alpha_j,\xi\rangle\) 代回可见，\(H_\xi(z)=\langle\mu(z),\xi\rangle\)。这样，所有方向的函数 \(H_\xi\) 都由同一个映射 \(\mu\) 给出，并满足 \(\mathrm{d}H_\xi|_z(Y)=\omega_0(X_\xi(z),Y)\)。若将旋转指数中的负号改成正号，速度就变号，为保持这一等式，\(\mu\) 也要相应变号。由于旋转保持每个 \(|z_j|\)，还有 \(\mu(t\cdot z)=\mu(z)\)。一般定义见第四卷第10章第1节，另可参阅\cite[第5.6节]{Cannas2006Symplectic}。
 
 \begin{example}\label{g1:exm:moment-cone-polytope}
-	对\eqref{g1:eq:linear-moment-map}，非负系数 \(|z_j|^2/2\) 可以独立取遍所有非负实数，故
+	求式\eqref{g1:eq:linear-moment-map}中 \(\mu\) 的像。写 \(t_j=|z_j|^2/2\)，则 \(\mu(z)=\sum_jt_j\alpha_j\)。任给非负实数 \(t_1,\ldots,t_N\)，取 \(z_j=\sqrt{2t_j}\) 即可实现这组系数。因此
 	\[
-		\mu(\mathbb C^N)=\operatorname{cone}(\alpha_1,\ldots,\alpha_N).
+		\mu(\mathbb C^N)=\operatorname{cone}(\alpha_1,\ldots,\alpha_N)
+		=\left\{\sum_{j=1}^N t_j\alpha_j:t_j\ge0\right\}.
 	\]
-	对任意 \(u\in\mathbb R^d\)，函数 \(\langle u,\mu(z)\rangle\) 处处非负，当且仅当 \(\langle u,\alpha_j\rangle\ge0\) 对每个 \(j\) 成立：必要性只需令其余坐标为零。因此对偶锥恰好记录了哪些线性组合的矩映射分量不会取负值。
+	由\cref{g1:prop:dual-cone-bipolar}，向量 \(u\in\mathbb R^d\) 属于这个像的对偶锥，当且仅当 \(\langle u,\alpha_j\rangle\ge0\) 对每个 \(j\) 成立。这就给出了函数 \(z\mapsto\langle u,\mu(z)\rangle\) 处处非负的判据。
 
-	若限制在球面 \(S=\{z:\sum_j|z_j|^2=2\}\) 上，系数之和变为 \(1\)，从而
+	若把定义域限制在球面 \(S=\{z\in\mathbb C^N:\sum_j|z_j|^2=2\}\) 上，各系数还满足 \(\sum_j t_j=1\)。反过来，若 \(t_j\ge0\) 且和为 \(1\)，上面构造的原像就在 \(S\) 上。故
 	\[
 		\mu(S)=\operatorname{conv}\{\alpha_1,\ldots,\alpha_N\}.
 	\]
-	反向包含也有显式验证：给定 \(t_j\ge0\)、\(\sum_jt_j=1\)，取 \(z_j=\sqrt{2t_j}\) 即可。这里计算的是限制映射 \(\mu|_S\) 的像。\cref{g1:thm:caratheodory}还说明，像中的每一点都可由至多 \(d+1\) 个非零坐标实现；它并不要求原来的每个原像都只有这么多个非零坐标。
+	由\cref{g1:thm:caratheodory}，这个多胞形中的每一点都能写成至多 \(d+1\) 个权重的凸组合。因此可为它选取一个至多有 \(d+1\) 个非零坐标的原像。
 \end{example}
 
-第四卷第10章第1节将把这套定义推广到流形上的群作用，第12章第2、3节再讨论紧连通情形的凸性和从多面体构造几何对象的问题。线性模型中像的凸性直接来自可独立调节的非负系数；一般流形并没有这样一套全局坐标，因此需要新的整体论证。
+上例中，环面的作用是线性的，矩映射的各分量则是齐次二次式。限制到球面后，像的凸性来自各个系数可以取遍非负且和为 \(1\) 的数组。第四卷第12章第2节将证明，紧环面在紧连通无边界辛流形上作 Hamilton 作用时，等变矩映射的像是环面不动点集的像的凸包。一般流形上没有上述全局坐标，证明也就不能直接照搬这里的计算。第3节再讨论怎样从满足一定格条件的多面体构造这样的流形。
 
 \ProseParagraphBreak
 
-把实向量空间中的整数点也保留下来，会出现另一类信息。称 \(\mathbb R^d\) 中由一组实基 \(e_1,\ldots,e_d\) 的整数线性组合构成的集合为\term[ge]{格}[lattice]，记为 \(M\)。以格点为顶点的多胞形称为\term[geduobaoxing]{格多胞形}[lattice polytope]，也称格多面体。选择格基后可写 \(M=\mathbb Z^d\)。保持格的线性坐标变换必须是整数矩阵，且逆矩阵仍为整数矩阵；由行列式乘法可知这等价于行列式为 \(1\) 或 \(-1\)。因此一般实可逆线性变换不再是允许的坐标变换。
+上例中，权重的整数性保证了旋转作用在环面上有定义。整数向量还能用来构造单项式。为此，在 \(\mathbb R^d\) 中选一组基 \(e_1,\ldots,e_d\)，称它们的全体整数线性组合构成的集合 \(M\) 为一个\term[ge]{格}[lattice]。顶点都属于 \(M\) 的多胞形称为\term[geduobaoxing]{格多胞形}[lattice polytope]。在这组基下，\(M\) 对应于 \(\mathbb Z^d\)。一个可逆线性变换把 \(M\) 映到 \(M\) 上，当且仅当其矩阵 \(A\) 和逆矩阵都是整数矩阵。此时 \(\det A\) 和 \(\det(A^{-1})\) 是互为倒数的整数，故 \(\det A=\pm1\)。反之，若 \(A\) 是行列式为 \(\pm1\) 的整数矩阵，伴随矩阵公式表明 \(A^{-1}\) 也是整数矩阵。
 
 \ProseParagraphBreak
-对 \(m=(m_1,\ldots,m_d)\in M\)，在 \((\mathbb C^*)^d\) 上定义
+
+记 \(\mathbb C^*=\mathbb C\setminus\{0\}\)。对每个格点 \(m=(m_1,\ldots,m_d)\in M\cong\mathbb Z^d\)，在复环面 \((\mathbb C^*)^d\) 上定义 Laurent 单项式\footnote{洛朗（Pierre Alphonse Laurent，1813--1854），法国数学家、工程师，研究复函数的级数展开与变分问题。}
 \[
-	\chi^m(z)=z_1^{m_1}\cdots z_d^{m_d}.
+	\chi^m(z)=z_1^{m_1}\cdots z_d^{m_d}\qquad(z\in(\mathbb C^*)^d).
 \]
-所有坐标非零，所以负指数也有意义。这些函数满足 \(\chi^{m+m'}=\chi^m\chi^{m'}\)，把格的加法转成函数的乘法。若 \(P\) 是格多胞形，有限集合 \(A=P\cap M=\{m_0,\ldots,m_r\}\) 就给出映射
+各坐标均非零，因而允许负整数幂。格点相加对应于单项式相乘，即 \(\chi^{m+m'}=\chi^m\chi^{m'}\)。设 \(P\subseteq\mathbb R^d\) 是非空格多胞形。由于 \(P\) 有界，其中格点的各个整数坐标只能取有限多个值。列出 \(P\) 中包括边界在内的所有格点 \(A=P\cap M=\{m_0,\ldots,m_r\}\)，用相应的单项式作齐次坐标，得到映射
 \begin{equation}\label{g1:eq:lattice-monomial-map}
 	\Phi_A:(\mathbb C^*)^d\longrightarrow\mathbb P^r(\mathbb C),\qquad
 	z\longmapsto[\chi^{m_0}(z):\cdots:\chi^{m_r}(z)].
 \end{equation}
-格点集有限，是因为有界集合中每个整数坐标只有有限种可能；各单项式均非零，故这确实定义了射影点。把全部格点平移同一个 \(a\in M\)，所有坐标都乘上共同的非零因子 \(\chi^a(z)\)，映射不变。若 \(m_i+m_j=m_k+m_l\)，像上便有齐次方程 \(Z_iZ_j=Z_kZ_l\)。这说明多面体中的整数关系如何转成几何方程。
+每个单项式都非零，因此右端确实定义了一个射影点。若把所有格点平移同一格向量 \(a\in M\)，各坐标同乘非零数 \(\chi^a(z)\)，映射不变。若 \(m_i+m_j=m_k+m_l\)，则 \(\chi^{m_i}\chi^{m_j}=\chi^{m_k}\chi^{m_l}\)，所以像点的坐标满足齐次二次方程 \(Z_iZ_j=Z_kZ_l\)。
 
 \begin{example}\label{g1:exm:lattice-square-segre}
-	取 \(P=[0,1]^2\subseteq\mathbb R^2\)，按 \((0,0),(1,0),(0,1),(1,1)\) 排列格点，则
+	取二维单位正方形 \(P=[0,1]^2\subseteq\mathbb R^2\)，相对于标准格 \(\mathbb Z^2\)，其中仅有四个格点 \(A=\{(0,0),(1,0),(0,1),(1,1)\}\)。依此顺序排列后，单项式映射为
 	\[
-		\Phi_A(z,w)=[1:z:w:zw],\qquad Z_0Z_3=Z_1Z_2.
+		\Phi_A(z,w)=[1:z:w:zw]\in\mathbb P^3(\mathbb C).
 	\]
-	这个像不但包含在这个二次曲面中，它的闭包还等于整个曲面。为证明这一点，把\chapref{g1:ch:02}的乘积坐标写成
+	由 \((0,0)+(1,1)=(1,0)+(0,1)\)，所有像点都满足 \(Z_0Z_3=Z_1Z_2\)。方程的解却还包括 \([1:0:0:0]\) 等含有零坐标的点。我们证明，像在 \(\mathbb P^3(\mathbb C)\) 的通常拓扑下的闭包恰是整张二次曲面。将\cref{g1:def:segre-map}中 Segre 映射的中间两项换序，得到
 	\[
 		([s_0:s_1],[t_0:t_1])\longmapsto
 		[s_0t_0:s_1t_0:s_0t_1:s_1t_1].
 	\]
-	由\cref{g1:prop:segre-rank-one}，其像恰为上述方程的非零齐次解：坐标排成的 \(2\times2\) 矩阵行列式为零，故可分解为两个非零向量的乘积。两个因子的全部坐标均非零时，分别除以 \(s_0,t_0\) 就得到 \(\Phi_A(z,w)\)。任意一对因子都可以用坐标全非零的因子逼近，因而曲面上的每一点都是这个像的极限；另一方面，齐次多项式的零点集是闭集，极限仍满足方程。因此，\(\Phi_A\) 的像在通常的复射影拓扑中的闭包就是该二次曲面。
+	由\cref{g1:prop:segre-rank-one}，上式给出该方程的所有射影解。若 \(s_0,s_1,t_0,t_1\) 都非零，取 \(z=s_1/s_0,\ w=t_1/t_0\)，就得到 \(\Phi_A(z,w)\)。若其中有零分量，把每个零分量换成 \(1/n\)，其余分量不变。由连续性，相应的像点随 \(n\to\infty\) 趋于给定的解。因此每个解都属于像的闭包。反过来，在任一仿射图中，方程的解集都是连续多项式的零点集，因而是闭集。各图覆盖射影空间，所以曲面闭，包含像的闭包。
 \end{example}
 
-同样，区间 \([0,2]\) 的三个格点给出 \(z\mapsto[1:z:z^2]\)，补齐端点后得到 \(Z_0Z_2=Z_1^2\)，正是\chapref{g1:ch:02}的二次射影参数曲线。区间 \([0,1]\) 与 \([0,2]\) 作为实凸集可以伸缩对应，内部格点数却不同，于是给出的射影坐标数和嵌入次数也不同。这就是第五卷第28章需要同时记录凸性与整数结构的原因：第1节由对偶格与锥构造仿射模型，第3节再把格点与线丛的截面联系起来。当前的单项式计算给出了可以直接观察的起点。
+再看一维的标准格 \(\mathbb Z\)。区间 \([0,2]\) 中有三个格点 \(0,1,2\)，相应的映射为 \(z\mapsto[1:z:z^2]\)，其中 \(z\ne0\)。当 \(z\to0\) 时得到极限点 \([1:0:0]\)，当 \(|z|\to\infty\) 时，由 \([1:z:z^2]=[z^{-2}:z^{-1}:1]\) 得到 \([0:0:1]\)。在曲线 \(Z_0Z_2=Z_1^2\) 上，若 \(Z_0\ne0\)，把 \(Z_0\) 化为 \(1\) 就得到上述参数式并允许 \(z=0\)。若 \(Z_0=0\)，则 \(Z_1=0\)。所以像的闭包就是\cref{g1:prop:conic-parametrization}中的标准圆锥曲线。
+
+\ProseParagraphBreak
+
+伸缩 \(x\mapsto2x\) 把 \([0,1]\) 映到 \([0,2]\) 上，却只把 \(\mathbb Z\) 映到 \(2\mathbb Z\)。区间 \([0,1]\) 中只有两个格点，相应映射 \(z\mapsto[1:z]\) 的像的闭包是整条射影直线。可见，只知道实凸集的仿射等价类还不能确定这些单项式给出的射影表示。第五卷第28章第1节用对偶格与凸锥构造仿射环面簇，第3节讨论多胞形中的格点怎样给出线丛的截面。
 

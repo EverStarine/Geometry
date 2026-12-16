@@ -6,8 +6,8 @@
 % 纲要内容开始
 % 
 % * 时间子列上的速度衰减
-% * 统一高阶界及光滑子列
-% * 极限满足调和方程
+% * 热流轨道的光滑预紧性
+% * 热流的调和极限
 % * 同伦类的保持
 % * 全时收敛与调和代表的唯一性
 % 
@@ -18,16 +18,18 @@
 \section{调和代表的构造}
 \label{g3:sec:2605}
 
-热流在有限时间内保持光滑，只保证可以继续演化；要得到调和映射，还须在无穷时间中找到趋于静止的状态。能量恒等式提供时间方向的积分控制，高阶估计提供空间方向的紧性。两者结合，才能把一个演化过程变成同伦类中的调和代表。
+热流全时存在后，要得到调和映射，还须找出趋于静止的状态。能量恒等式控制时间方向的平方速度积分，高阶估计提供空间方向的紧性。两者结合，先从一列趋于无穷的时刻得到同伦类中的调和代表，再由能量沿测地同伦的凸性证明整条轨道收敛。
+
 \ProseParagraphBreak
-以下源 \((M^m,g)\) 与目标 \((N^n,h)\) 均为闭连通光滑黎曼流形，\(m,n\ge1\)，且 \(\operatorname{Sect}_N\le0\)；一维目标的曲率条件理解为曲率张量为零。给定光滑 \(u_0:M\to N\)，以 \(u(x,t)\) 表示\cref{g3:thm:harmonic-heat-global-existence}给出的全时光滑热流，满足 \(\partial_tu=\tau(u)\)、\(u(\cdot,0)=u_0\)。空间上的协变导数同时使用固定的源联络与沿 \(u(\cdot,t)\) 的拉回联络，能量仍取 \(E(u)=\dfrac12\int_M|\mathrm du|^2\mu_g\)。
+
+以下源 \((M^m,g)\) 与目标 \((N^n,h)\) 均为闭连通光滑黎曼流形，\(m,n\ge1\)，且 \(\operatorname{Sect}_N\le0\)。一维目标的曲率张量为零。给定光滑 \(u_0:M\to N\)，记 \(u(t)=u(t,\cdot)\) 为\cref{g3:thm:harmonic-heat-global-existence}给出的全时光滑热流在时刻 \(t\) 的映射，满足 \(\partial_tu=\tau(u)\)、\(u(0)=u_0\)。空间上的协变导数同时使用固定的源联络与沿 \(u(t)\) 的拉回联络，能量仍取 \(E(u)=\tfrac12\int_M|\mathrm du|^2\mu_g\)。
 
 \subsection{时间子列上的速度衰减}
 \label{g3:subsec:2605:01}
 令
 \[
-	\mathcal E(t)=E(u(\cdot,t)),\qquad
-	Q(t)=\int_M|\partial_tu(x,t)|^2\,\mu_g.
+	\mathcal E(t)=E(u(t)),\qquad
+	Q(t)=\int_M|\partial_tu(t,x)|^2\,\mu_g.
 \]
 \Cref{g3:thm:harmonic-heat-energy}给出 \(\mathcal E'(t)=-Q(t)\)。因此 \(\mathcal E\) 非增且非负，存在极限 \(\mathcal E_\infty\ge0\)，并有
 \begin{equation}\label{g3:eq:harmonic-heat-energy-tail}
@@ -35,12 +37,12 @@
 	=\mathcal E(T)-\mathcal E_\infty
 	\longrightarrow0\qquad(T\to\infty).
 \end{equation}
-这个等式把剩余能量的下降量识别为后续时间中的总平方速度。
+这个等式将剩余能量的下降量表示为后续时间内的总平方速度积分。
 
 \begin{lemma}\label{g3:lem:harmonic-heat-slow-times}
-	设 \((M^m,g)\)、\((N^n,h)\) 为闭连通光滑黎曼流形，\(m,n\ge1\)，\(u:M\times[0,\infty)\to N\) 为光滑调和映射热流，并记 \(Q(t)=\int_M|\partial_tu|^2\mu_g\)。存在 \(t_j\in[j,j+1]\)，使
+	设 \((M^m,g)\)、\((N^n,h)\) 为闭连通光滑黎曼流形，\(m,n\ge1\)，\(u:[0,\infty)\times M\to N\) 为光滑调和映射热流，并记 \(Q(t)=\int_M|\partial_tu|^2\mu_g\)。对每个整数 \(j\ge1\)，可取 \(t_j\in[j,j+1]\)，使
 	\[
-		\|\partial_tu(\cdot,t_j)\|_{L^2(M)}\longrightarrow0.
+		\|\partial_tu(t_j,\cdot)\|_{L^2(M)}\longrightarrow0.
 	\]
 	若 \(\operatorname{Sect}_N\le0\)，则进一步有 \(Q(t)\to0\) 及 \(tQ(t)\to0\)。
 \end{lemma}
@@ -60,15 +62,23 @@
 	这同时给出两项全时衰减。
 \end{proof}
 
-第一项只使用能量下降及下界，因而适用于闭源上任何已知全时存在的光滑热流。非正曲率还使平方速度的空间积分单调，遂将子列上的结论加强到全部充分大的时间。这里控制的是速度的平方积分；它与 \(\int_0^\infty\|\partial_tu\|_{L^2}\,\mathrm dt<\infty\) 是不同条件，后一个条件才直接给出 \(L^2\) 距离意义下的有限轨道长度。
+选取时间子列只用到能量耗散恒等式和能量下界。非正目标曲率还使平方速度的空间积分单调，从而得到 \(Q(t)=o(1/t)\)。单凭平方速度可积，还不能推出轨道长度有限。事实上，对映射间的距离
+\[
+	d_2(f_0,f_1)=\left(\int_M d_N(f_0(x),f_1(x))^2\,\mu_g\right)^{1/2},
+\]
+逐点用曲线长度估计距离，再用 Minkowski 积分不等式，得到
+\[
+	d_2(u(a),u(b))\le\int_a^b\sqrt{Q(t)}\,\mathrm dt,\qquad 0\le a<b.
+\]
+因而 \(\int_0^\infty\sqrt{Q(t)}\,\mathrm dt<\infty\) 能保证轨道长度有限，式\eqref{g3:eq:harmonic-heat-energy-tail}控制的却是 \(Q\) 的积分。
 
-\subsection{统一高阶界及光滑子列}
+\subsection{热流轨道的光滑预紧性}
 \label{g3:subsec:2605:02}
-\cref{g3:thm:harmonic-heat-uniform-derivatives}给出，对每个整数 \(r\ge0\)，存在与时间无关的 \(C_r\)，使
+\cref{g3:thm:harmonic-heat-uniform-derivatives}中取 \(\varepsilon=1\)，则对每个整数 \(r\ge0\)，存在与时间无关的 \(C_r\)，使
 \begin{equation}\label{g3:eq:harmonic-heat-orbit-derivatives}
-	\sup_{t\ge1}\sup_{x\in M}|\nabla^r\mathrm du(x,t)|\le C_r.
+	\sup_{t\ge1}\sup_{x\in M}|\nabla^r\mathrm du(t,x)|\le C_r.
 \end{equation}
-这时源和目标都是固定流形；所需紧性只涉及同一对流形之间的映射。
+源和目标都是固定流形。下面说明怎样在同一组坐标图中检验映射列的光滑收敛。
 
 \begin{lemma}\label{g3:lem:compact-target-map-smooth-precompactness}
 	设 \((M,g)\)、\((N,h)\) 为闭连通光滑黎曼流形，维数均为正。若光滑映射列 \(v_j:M\to N\) 满足
@@ -76,16 +86,16 @@
 		\sup_j\sup_M|\nabla^r\mathrm dv_j|<\infty
 		\qquad\text{对每个整数}\;r\ge0,
 	\]
-	则它有子列在 \(M\) 上按 \(C^\infty\) 收敛到一个光滑映射 \(v_\infty:M\to N\)。这里 \(C^\infty\) 收敛指在包含极限像的固定局部坐标中，各阶导数均一致收敛。
+	则它有子列在 \(M\) 上按 \(C^\infty\) 收敛到一个光滑映射 \(v_\infty:M\to N\)。这里的 \(C^\infty\) 收敛可用有限个固定的源坐标片检验，其闭包的极限像分别落在固定目标坐标片中。在这些坐标对下，各阶导数一致收敛。
 \end{lemma}
 \begin{proof}
-	先取得一致极限，再把每一阶导数的极限接上去。\(|\mathrm dv_j|\le C_0\) 与源中的最短测地线给出
+	先取得一致极限。\(|\mathrm dv_j|\le C_0\) 与源中的最短测地线给出
 	\[
 		d_N(v_j(x),v_j(y))\le C_0d_M(x,y).
 	\]
-	目标紧，因而映射列等度连续且所有取值都留在紧集内。紧度量空间版本的 Arzel\`a--Ascoli 定理给出一致收敛子列，极限 \(v_\infty\) 连续并取值于 \(N\)。这一步也可直接从源的可数稠密点集上逐点选子列、再用上述统一连续模升级为一致收敛得到。
+	这就给出等度连续性。目标紧，由 Arzel\`a--Ascoli 定理可取一致收敛子列，极限 \(v_\infty\) 连续并取值于 \(N\)。也可先在源的可数稠密点集上逐点选取收敛子列，用对角法得到一条在稠密集上逐点收敛的子列，再用上述统一 Lipschitz 界得到一致收敛。
 
-	对每个 \(x\in M\)，先选包含 \(v_\infty(x)\) 的目标坐标图 \(V\)，再选源坐标邻域 \(U\) 并缩小，使 \(v_\infty(\overline U)\) 紧含于 \(V\)。一致收敛保证充分大的 \(j\) 的 \(v_j(\overline U)\) 留在 \(V\) 的同一个紧子集中。源的紧性使这样的 \(U\) 只需有限个。
+	对每个 \(x\in M\)，先选包含 \(v_\infty(x)\) 的目标坐标图 \(V\)，再在源坐标图中取闭包仍在图内的小坐标球 \(U\)，使 \(v_\infty(\overline U)\) 紧含于 \(V\)。一致收敛保证充分大的 \(j\) 的 \(v_j(\overline U)\) 留在 \(V\) 的同一个紧子集中。源的紧性使这样的 \(U\) 只需有限个。
 
 	在这些固定坐标中，坐标导数与协变导数由联络系数联系。例如
 	\[
@@ -95,26 +105,26 @@
 		-\Gamma^{\alpha}_{\beta\gamma}(v_j)
 		\partial_i v_j^\beta\partial_k v_j^\gamma.
 	\]
-	源、目标坐标均限制在固定紧子集内，度量、逆度量及联络系数的各阶导数有界。上式先给二阶坐标导数界；重复求导，并利用给定的 \(\nabla^r\mathrm dv_j\) 界，归纳得到所有坐标导数的一致界。每个指定阶的导数又因下一阶有界而等度连续。
+	源、目标坐标均限制在固定紧子集内，度量、逆度量及联络系数的各阶导数有界。上式先给出二阶坐标导数界。重复求导，并利用给定的 \(\nabla^r\mathrm dv_j\) 界，归纳得到所有坐标导数的一致界。每个指定阶的导数又因下一阶有界而等度连续。
 
-	依次对有限张坐标图中的零阶、一阶、二阶等坐标导数使用 Arzel\`a--Ascoli 定理，选取嵌套子列，再取对角子列。所得各阶一致极限确为 \(v_\infty\) 的相应导数：在较小坐标球中沿坐标线段使用
+	依次对有限张坐标图中的零阶、一阶、二阶等坐标导数使用 Arzel\`a--Ascoli 定理，选取嵌套子列，再取对角子列。所得各阶一致极限确为 \(v_\infty\) 的相应导数。在较小坐标球中沿坐标线段使用
 	\[
 		v_j^\alpha(z+se_i)-v_j^\alpha(z)
 		=\int_0^s\partial_i v_j^\alpha(z+re_i)\,\mathrm dr,
 	\]
-	便把一阶导数的极限与函数极限相联系；对高阶导数重复同一论证即可。坐标交叠处的极限由光滑换坐标与原映射的一致性相容，所以它们组成整体光滑映射，并得到 \(C^\infty\) 收敛。
+	便把一阶导数的极限与函数极限相联系。对高阶导数重复同一论证即可。在坐标交叠处，对光滑换坐标公式取极限，得到同一个局部映射，所以它们组成整体光滑映射，并得到 \(C^\infty\) 收敛。
 \end{proof}
 
-对任意 \(s_j\to\infty\)，将 \(v_j=u(\cdot,s_j)\) 代入该引理，就得到光滑收敛子列。特别地，上一小节选出的低速度时间列也有这样的子列；以后仍用 \(t_j\) 表示它。
+对任意 \(s_j\to\infty\)，在略去有限项后将 \(v_j=u(s_j)\) 代入该引理，就得到光滑收敛子列。特别地，上一小节选出的时间列 \(t_j\) 也有这样的子列。重新编号后仍有 \(Q(t_j)\to0\)，但不再要求第 \(j\) 个时刻属于 \([j,j+1]\)。
 
-\subsection{极限满足调和方程}
+\subsection{热流的调和极限}
 \label{g3:subsec:2605:03}
 光滑收敛保留张力场，因为张力只使用映射的二阶导数以及固定源、目标度量的光滑系数。与速度衰减结合，就能判断所得聚点满足什么方程。
 
 \begin{proposition}\label{g3:prop:harmonic-heat-limit-harmonic}
-	设 \(M,N\) 为闭连通光滑黎曼流形，\(\operatorname{Sect}_N\le0\)，\(u\) 为由光滑初值产生的全时调和映射热流。若 \(t_j\to\infty\) 且 \(u(\cdot,t_j)\to v\) 于 \(C^\infty(M,N)\)，则 \(v\) 光滑调和，且
+	设 \(M,N\) 为闭连通光滑黎曼流形，\(\operatorname{Sect}_N\le0\)，\(u\) 为由光滑初值产生的全时调和映射热流。若 \(t_j\to\infty\) 且 \(u(t_j)\to v\) 于 \(C^\infty(M,N)\)，则 \(v\) 光滑调和，且
 	\[
-		E(v)=\lim_{t\to\infty}E(u(\cdot,t))=\mathcal E_\infty.
+		E(v)=\lim_{t\to\infty}E(u(t))=\mathcal E_\infty.
 	\]
 \end{proposition}
 \begin{proof}
@@ -129,22 +139,22 @@
 	映射的 \(C^2\) 收敛及目标系数的光滑性使这些分量一致趋于 \(\tau(v)^\alpha\)。目标内积的系数也一致收敛，因此
 	\[
 		\int_M|\tau(v)|^2\,\mu_g
-		=\lim_{j\to\infty}\int_M|\tau(u(\cdot,t_j))|^2\,\mu_g
+		=\lim_{j\to\infty}\int_M|\tau(u(t_j))|^2\,\mu_g
 		=\lim_{j\to\infty}Q(t_j)=0.
 	\]
-	最后一步用\cref{g3:lem:harmonic-heat-slow-times}的全时速度衰减；若只取最初选定的时间子列，其子列结论已经足够。连续非负函数 \(|\tau(v)|^2\) 的积分为零，故它处处为零，得到 \(\tau(v)=0\)。同样，\(C^1\) 收敛使能量密度一致收敛；在紧源上积分便得能量等式。
+	最后一步用\cref{g3:lem:harmonic-heat-slow-times}的全时速度衰减。若只需证明存在调和极限，取上一小节满足 \(Q(t_j)\to0\) 的光滑收敛子列即可。连续非负函数 \(|\tau(v)|^2\) 的积分为零，故它处处为零，得到 \(\tau(v)=0\)。同样，\(C^1\) 收敛使能量密度一致收敛。在紧源上积分便得能量等式。
 \end{proof}
 
 这一证明还说明，沿整个热流有
 \begin{equation}\label{g3:eq:harmonic-heat-tension-decay}
-	\sup_M|\nabla^r\tau(u(\cdot,t))|\longrightarrow0
+	\sup_M|\nabla^r\tau(u(t))|\longrightarrow0
 	\qquad(t\to\infty),\quad r=0,1,2,\ldots.
 \end{equation}
-事实上，若对某个 \(r\) 不成立，就有 \(t_j\to\infty\) 和 \(\varepsilon>0\)，使左侧至少为 \(\varepsilon\)。由光滑预紧性选出 \(u(\cdot,t_j)\to v\) 的光滑子列；上一命题给出 \(\tau(v)=0\)，而张力的 \(r\) 阶协变导数是映射至 \(r+2\) 阶导数的光滑表达，其范数应趋于零，矛盾。
+事实上，若对某个 \(r\) 不成立，就有 \(t_j\to\infty\) 和 \(\varepsilon>0\)，使左侧至少为 \(\varepsilon\)。由光滑预紧性选出 \(u(t_j)\to v\) 的光滑子列。上一命题给出 \(\tau(v)=0\)，而张力的 \(r\) 阶协变导数光滑依赖于映射及其直到 \(r+2\) 阶的导数，其范数应趋于零，矛盾。
 
 \subsection{同伦类的保持}
 \label{g3:subsec:2605:04}
-每个有限时间截面都与初值同伦，因为 \((x,s)\mapsto u(x,st)\)、\(0\le s\le1\)，就是一个同伦。还须把这一事实传到时间趋于无穷的极限。这里有用的是一致收敛与目标的正注入半径。
+每个有限时间截面都与初值同伦，因为 \((x,s)\mapsto u(st,x)\)、\(0\le s\le1\)，就是一个同伦。还须把这一事实传到时间趋于无穷的极限。这里有用的是一致收敛与目标的正注入半径。
 
 \begin{lemma}\label{g3:lem:close-maps-geodesic-homotopy}
 	设 \((M,g),(N,h)\) 为闭光滑黎曼流形，\(N\) 连通，取 \(0<\rho<\operatorname{inj}_h(N)\)。若光滑映射 \(f_0,f_1:M\to N\) 满足
@@ -158,54 +168,54 @@
 	\end{equation}
 \end{lemma}
 \begin{proof}
-	\Cref{g3:prop:compact-injectivity-lower-bound}保证可选共同的正 \(\rho\)，并说明距离小于 \(\rho\) 的两点由唯一长度小于 \(\rho\) 的最短测地线连接。为核对公式的光滑性，考虑
+	\Cref{g3:prop:compact-injectivity-lower-bound}保证可选只依赖于 \((N,h)\) 的统一半径 \(\rho>0\)，并说明距离小于 \(\rho\) 的两点由唯一长度小于 \(\rho\) 的最短测地线连接。为核对公式的光滑性，考虑
 	\[
 		\mathcal F:\{(p,w)\in\mathrm TN:|w|<\rho\}\longrightarrow N\times N,
 		\qquad\mathcal F(p,w)=(p,\exp_pw).
 	\]
-	其像正是 \(d_N(p,q)<\rho\) 的点对，且它在各纤维上单射。微分的第一分量先确定底点方向，第二分量中关于 \(w\) 的微分可逆，故整体微分可逆。由逆函数定理，\(\mathcal F\) 的逆在像上光滑，其第二分量就是 \(\log_pq\)。式\eqref{g3:eq:close-map-geodesic-homotopy}于是光滑，且在 \(s=0,1\) 分别等于 \(f_0,f_1\)。
+	其像正是 \(d_N(p,q)<\rho\) 的点对，且它在各纤维上均为单射。微分的第一分量先确定底点方向，第二分量中关于 \(w\) 的微分可逆，故整体微分可逆。由逆函数定理，\(\mathcal F\) 的逆在像上光滑，其第二分量就是 \(\log_pq\)。式\eqref{g3:eq:close-map-geodesic-homotopy}于是光滑，且在 \(s=0,1\) 分别等于 \(f_0,f_1\)。
 \end{proof}
 
-同伦调和代表的极限构造与同伦类内能量极小者的存在性，见\cite[第11.A节定理及推论，第156--158页]{EellsSampson1964HarmonicMaps}。本章以能量空间中的短时理论和内在先验估计证明紧目标版本，并通过光滑逼近涵盖连续映射。
+调和代表的极限构造与同伦类内的能量极小性见\cite[第11.A节定理，第156--157页及同节推论，第158页]{EellsSampson1964HarmonicMaps}。本章用体积密度积分，无须假设源可定向。下面先证明闭目标时的存在性，再用测地同伦讨论极小性和全时收敛。
 
 \termidx[Eells Sampson dingli]{Eells--Sampson 定理}
 \foreignidx{Eells--Sampson theorem}
 \begin{theorem}[Eells--Sampson 型调和代表]\label{g3:thm:harmonic-heat-homotopy-representative}
-	设 \((M^m,g)\)、\((N^n,h)\) 为闭连通光滑黎曼流形，\(m,n\ge1\)，且 \(\operatorname{Sect}_N\le0\)。则每个光滑映射 \(u_0:M\to N\) 的调和映射热流都全时光滑存在，并有时间子列 \(t_j\to\infty\)，使 \(u(\cdot,t_j)\) 在 \(C^\infty\) 中收敛到与 \(u_0\) 同伦的光滑调和映射 \(u_\infty\)。特别地，每个连续映射 \(M\to N\) 都同伦于一个光滑调和映射。
+	设 \((M^m,g)\)、\((N^n,h)\) 为闭连通光滑黎曼流形，\(m,n\ge1\)，且 \(\operatorname{Sect}_N\le0\)。则每个光滑映射 \(u_0:M\to N\) 的调和映射热流都全时光滑存在，并有时间子列 \(t_j\to\infty\)，使 \(u(t_j)\) 在 \(C^\infty\) 中收敛到与 \(u_0\) 同伦的光滑调和映射 \(u_\infty\)。特别地，每个连续映射 \(M\to N\) 都同伦于一个光滑调和映射。
 \end{theorem}
 \begin{proof}
-	全时存在由\cref{g3:thm:harmonic-heat-global-existence}给出。\Cref{g3:lem:harmonic-heat-slow-times}选出 \(L^2\) 速度趋于零的时间，式\eqref{g3:eq:harmonic-heat-orbit-derivatives}与\cref{g3:lem:compact-target-map-smooth-precompactness}再选光滑收敛子列。\Cref{g3:prop:harmonic-heat-limit-harmonic}说明极限 \(u_\infty\) 调和。
+	全时存在由\cref{g3:thm:harmonic-heat-global-existence}给出。用\cref{g3:lem:harmonic-heat-slow-times}选取一列时间，使 \(L^2\) 速度趋于零。式\eqref{g3:eq:harmonic-heat-orbit-derivatives}控制这列映射的各阶导数，再由\cref{g3:lem:compact-target-map-smooth-precompactness}选出光滑收敛的子列。\Cref{g3:prop:harmonic-heat-limit-harmonic}说明极限 \(u_\infty\) 调和。
 
 	取 \(0<\rho<\operatorname{inj}_h(N)\)。一致收敛使充分大的 \(j\) 满足
-	\(\sup_Md_N(u(x,t_j),u_\infty(x))<\rho\)。前一引理将 \(u(\cdot,t_j)\) 与 \(u_\infty\) 用短测地线同伦连接，再与 \(u_0\) 到 \(u(\cdot,t_j)\) 的热流同伦拼接，就得 \(u_0\simeq u_\infty\)。拼接后的连续同伦已经足够；若要求光滑，可在两个时间段的端点用光滑且在端点附近恒定的参数函数重参数化。
+	\(\sup_Md_N(u(t_j,x),u_\infty(x))<\rho\)。前一引理将 \(u(t_j)\) 与 \(u_\infty\) 用短测地线同伦连接，再与 \(u_0\) 到 \(u(t_j)\) 的热流同伦拼接，就得 \(u_0\simeq u_\infty\)。拼接后的连续同伦已经足够。若要求光滑，可在两个时间段的端点用光滑且在端点附近恒定的参数函数重参数化。
 
-	最后，第二卷第14.1.2小节关于连续映射与光滑同伦的推论已经证明：光滑流形间每个连续映射都同伦于光滑映射，源允许边界，目标无边界。将它用于这里的闭 \(M,N\)，先把给定连续映射换成光滑的 \(u_0\)，再用刚才的构造即可。
+	最后，由第二卷第14.1.2小节关于相对光滑逼近的推论，光滑流形之间的连续映射在目标无边界时都同伦于光滑映射。将它用于这里的闭 \(M,N\)，先把给定连续映射换成光滑的 \(u_0\)，再用刚才的构造即可。
 	% 跨卷依赖：g2:cor:continuous-smooth-homotopy。
 \end{proof}
 
-\chapref{g3:ch:18}的球面气泡例子中，弱收敛可以丢失度数。这里的一致收敛使每个点的末段运动都局限在同一个可光滑选取的短测地线内，因而保留了同伦类；高阶界同时保证张力场与能量都能传到极限。
+\chapref{g3:ch:18}的\cref{g3:exm:sphere-mobius-bubble}说明，弱收敛可以丢失度数。这里的一致收敛使某个有限时刻的映射与极限逐点足够接近，因而可以直接作短测地同伦。我们用它连接两个映射，无须控制每个点在这个时刻之后实际走过的路径。
 
 \subsection{全时收敛与调和代表的唯一性}
 \label{g3:subsec:2605:05}
-上一定理先得到聚点。若同一轨道的所有可能聚点都被唯一性确定，光滑预紧性就会把子列收敛升级为全时收敛。
+上一定理先得到一个聚点。若同伦类中的调和代表唯一，光滑预紧性就足以推出全时收敛。下面先看这个简单情形，再用测地同伦证明即使有多个调和代表，一条给定的热流仍然收敛。
 
 \begin{proposition}\label{g3:prop:harmonic-heat-unique-limit}
-	设 \(M,N\) 为闭连通光滑黎曼流形，\(\operatorname{Sect}_N\le0\)。若光滑映射 \(u_0:M\to N\) 的同伦类中恰有一个光滑调和映射 \(v\)，则从 \(u_0\) 出发的调和映射热流满足
+	设 \(M,N\) 为闭连通光滑黎曼流形，\(\operatorname{Sect}_N\le0\)。若光滑映射 \(u_0:M\to N\) 的同伦类中恰有一个光滑调和映射 \(v\)，则从 \(u_0\) 出发的调和映射热流在 \(C^\infty(M,N)\) 中满足
 	\[
-		u(\cdot,t)\longrightarrow v\quad\text{于}\;C^\infty(M,N),
+		u(t)\longrightarrow v,
 		\qquad t\to\infty.
 	\]
 \end{proposition}
 \begin{proof}
-	任取 \(t_j\to\infty\)，光滑预紧性给出一个光滑收敛子列。其极限由\cref{g3:prop:harmonic-heat-limit-harmonic}调和，再由短测地线同伦与 \(u_0\) 同伦，故只能是 \(v\)。
+	任取 \(t_j\to\infty\)，光滑预紧性给出光滑收敛的子列。由\cref{g3:prop:harmonic-heat-limit-harmonic}，其极限调和，再由短测地线同伦可知它与 \(u_0\) 同伦，故只能是 \(v\)。
 
-	若全时收敛不成立，就有 \(C^\infty(M,N)\) 中 \(v\) 的一个开邻域 \(\mathcal U\)，以及 \(s_j\to\infty\)，使 \(u(\cdot,s_j)\notin\mathcal U\)。对该时间列再取光滑收敛子列，其极限仍为 \(v\)，因而最终应落入 \(\mathcal U\)，矛盾。这同时证明每个有限阶的收敛。
+	若全时收敛不成立，就有 \(C^\infty(M,N)\) 中 \(v\) 的一个开邻域 \(\mathcal U\)，以及 \(s_j\to\infty\)，使 \(u(s_j)\notin\mathcal U\)。对该时间列再取光滑收敛子列，其极限仍为 \(v\)，因而最终应落入 \(\mathcal U\)，矛盾。
 \end{proof}
 
-为了给出可核验的唯一性条件，需要比较同伦类中任意两个调和映射。目标本身可能有多条连接同端点的测地线；在它的万有覆盖上，Cartan--Hadamard 定理给出唯一测地线，并使这个比较成为全局构造。
+为了同时研究收敛和唯一性，需要比较同伦类中两个映射的能量。目标上连接同一对端点的测地线可能有多条。在它的万有覆盖上，Cartan--Hadamard 定理却给出唯一测地线。关键是同时提升两个映射，保证在覆盖上构造的测地同伦能降回原流形。
 
 \begin{lemma}\label{g3:lem:nonpositive-target-geodesic-homotopy}
-	设 \((M,g)\) 为闭连通光滑黎曼流形，\((N,h)\) 为连通完备光滑无边界黎曼流形，维数均为正，且 \(\operatorname{Sect}_N\le0\)。任意两个同伦的光滑映射 \(f_0,f_1:M\to N\) 之间存在光滑同伦 \(F(x,s)\)，使每条 \(s\mapsto F(x,s)\) 都是以 \([0,1]\) 为仿射参数区间的测地线。令 \(F_s(x)=F(x,s)\)、\(V=\partial_sF\)，则
+	设 \((M,g)\) 为闭连通光滑黎曼流形，\((N,h)\) 为连通完备光滑无边界黎曼流形，维数均为正，且 \(\operatorname{Sect}_N\le0\)。任意两个同伦的光滑映射 \(f_0,f_1:M\to N\) 之间存在光滑同伦 \(F(x,s)\)，使每条 \(s\mapsto F(x,s)\) 都是以 \([0,1]\) 为仿射参数区间的测地线。对任一这样的测地同伦，令 \(F_s(x)=F(x,s)\)、\(V=\partial_sF\)，以 \(D\) 记沿 \(F_s\) 的空间拉回联络，\((e_i)\) 为源的局部正交单位标架。则
 	\begin{equation}\label{g3:eq:harmonic-geodesic-homotopy-convexity}
 		\frac{\mathrm d^2}{\mathrm ds^2}E(F_s)
 		=\int_M\left(|D V|^2
@@ -214,9 +224,9 @@
 	\end{equation}
 \end{lemma}
 \begin{proof}
-	取光滑万有覆盖 \(p:\widetilde M\to M\)、\(q:\widetilde N\to N\)，目标覆盖带拉回度量。\Cref{g3:prop:riemannian-universal-cover}保证 \(\widetilde N\) 完备、单连通，覆盖变换等距；曲率仍非正，故它是 Hadamard 流形。
+	取光滑万有覆盖 \(p:\widetilde M\to M\)、\(q:\widetilde N\to N\)，目标覆盖带拉回度量。\Cref{g3:prop:riemannian-universal-cover}保证 \(\widetilde N\) 完备、单连通，覆盖变换等距。曲率仍非正，故它是 Hadamard 流形。
 
-	设 \(H:M\times[0,1]\to N\) 为给定的连续同伦。因为 \(\widetilde M\times[0,1]\) 单连通，覆盖提升判据给出 \(H\circ(p\times\operatorname{id})\) 的一个提升 \(\widetilde H\)。这里使用第一卷第5.3.3小节的提升判据：单连通源的基本群像为平凡群，因而包含于覆盖所对应的子群。记两端为 \(\widetilde f_0,\widetilde f_1\)；原映射光滑且覆盖局部微分同胚，所以这两个提升光滑。
+	设 \(H:M\times[0,1]\to N\) 为给定的连续同伦。由第一卷第5.3.3小节的提升判据，\(H\circ(p\times\operatorname{id})\) 有提升 \(\widetilde H:\widetilde M\times[0,1]\to\widetilde N\)。事实上，源单连通且局部道路连通，基本群像为平凡群，必包含于覆盖对应的子群中。记两端为 \(\widetilde f_0,\widetilde f_1\)。原映射光滑且覆盖为局部微分同胚，故两个端点提升都光滑。
 	% 跨卷依赖：g1:thm:lifting-criterion。
 
 	对源的每个覆盖变换 \(\gamma\)，存在目标覆盖变换 \(\rho(\gamma)\)，使
@@ -233,73 +243,107 @@
 		\left(s\log_{\widetilde f_0(\widetilde x)}
 		\widetilde f_1(\widetilde x)\right).
 	\]
-	测地线随两端点光滑变化，所以 \(\widetilde F\) 光滑。目标覆盖变换等距，保持测地线及仿射参数；唯一性使 \(\widetilde F\) 具有同一等变关系。故 \(q\circ\widetilde F\) 对源的覆盖变换不变，下降为所求 \(F\)。覆盖局部等距保证下降后的各条参数曲线仍是测地线，因而 \(D_sV=0\)。
+	测地线随两端点光滑变化，所以 \(\widetilde F\) 光滑。目标覆盖变换等距，保持测地线及仿射参数。唯一性使 \(\widetilde F\) 具有同一等变关系。故 \(q\circ\widetilde F\) 对源的覆盖变换不变，下降为所求 \(F\)。覆盖局部等距保证下降后的各条参数曲线仍是测地线，因而 \(D_sV=0\)。
 
-	最后用\cref{g3:thm:harmonic-map-first-variation,g3:prop:harmonic-map-jacobi-linearization}对能量连续求两次导数：
+	对任意这样的测地同伦，都有 \(D_sV=0\)。由\cref{g3:thm:harmonic-map-first-variation,g3:prop:harmonic-map-jacobi-linearization}，对能量连续求两次导数得
 	\[
+		\begin{aligned}
 		\frac{\mathrm d^2}{\mathrm ds^2}E(F_s)
-		=-\int_M\bigl(\langle D_s\tau(F_s),V\rangle
-		+\langle\tau(F_s),D_sV\rangle\bigr)\mu_g
-		=\int_M\langle J_{F_s}V,V\rangle\,\mu_g.
+		&=-\int_M\bigl(\langle D_s\tau(F_s),V\rangle
+		+\langle\tau(F_s),D_sV\rangle\bigr)\mu_g\\
+		&=\int_M\langle J_{F_s}V,V\rangle\,\mu_g.
+		\end{aligned}
 	\]
-	这里 \(D_sV=0\)，故无需假设中间的映射 \(F_s\) 调和。闭源上的分部积分式\eqref{g3:eq:harmonic-map-jacobi-green}给出式\eqref{g3:eq:harmonic-geodesic-homotopy-convexity}。截面曲率非正使每个被减去的曲率项非正，因而右端非负。
+	在第二个等号中用到了 \(D_s\tau(F_s)=-J_{F_s}V\)，这对不调和的 \(F_s\) 也成立。闭源上的分部积分式\eqref{g3:eq:harmonic-map-jacobi-green}给出式\eqref{g3:eq:harmonic-geodesic-homotopy-convexity}。截面曲率非正使每个被减去的曲率项非正，因而右端非负。
 \end{proof}
 
 \begin{corollary}\label{g3:cor:nonpositive-harmonic-homotopy-minimum}
-	设 \(M\) 为闭连通光滑黎曼流形，\(N\) 为连通完备光滑无边界黎曼流形，维数均为正，且 \(\operatorname{Sect}_N\le0\)。以 \(E(v)=\tfrac12\int_M|\mathrm dv|^2\,\mathrm d\mu_g\) 记能量。则光滑调和映射 \(f:M\to N\) 在所有与它同伦的光滑映射中使能量最小。
+	设 \((M,g)\) 为闭连通光滑黎曼流形，\(N\) 为连通完备光滑无边界黎曼流形，维数均为正，且 \(\operatorname{Sect}_N\le0\)。以 \(E(v)=\tfrac12\int_M|\mathrm dv|^2\,\mu_g\) 记能量。则光滑调和映射 \(f:M\to N\) 在所有与它同伦的光滑映射中使能量最小。
 \end{corollary}
 \begin{proof}
-	对任意同伦的光滑映射 \(v\)，取前一引理的测地同伦，并令 \(A(s)=E(F_s)\)。调和性给出 \(A'(0)=0\)，凸性给出 \(A'\) 非减，故
+	对任意同伦的光滑映射 \(v\)，用前一引理取从 \(f\) 到 \(v\) 的测地同伦，并令 \(A(s)=E(F_s)\)。调和性给出 \(A'(0)=0\)，凸性给出 \(A'\) 非减，故
 	\(E(v)-E(f)=\int_0^1A'(s)\,\mathrm ds\ge0\)。
 \end{proof}
+
+选定热流的一个聚点。下面先证明，轨道在这个聚点的一致邻域内时，到它的 \(d_2\) 距离不会增加。再结合光滑预紧性，就能排除轨道反复离开这个邻域的可能。
+
+\begin{theorem}\label{g3:thm:harmonic-heat-full-convergence}
+	设 \((M^m,g)\)、\((N^n,h)\) 为闭连通光滑黎曼流形，\(m,n\ge1\)，且 \(\operatorname{Sect}_N\le0\)。从任意光滑映射 \(u_0:M\to N\) 出发的调和映射热流 \(u(t)\) 在 \(t\to\infty\) 时于 \(C^\infty(M,N)\) 中收敛到一个与 \(u_0\) 同伦的调和映射。
+\end{theorem}
+\begin{proof}
+	由\cref{g3:thm:harmonic-heat-homotopy-representative}取 \(t_j\to\infty\)，使 \(u(t_j)\) 光滑收敛到与 \(u_0\) 同伦的调和映射 \(v\)。记
+	\[
+		r(t)=\max_{x\in M}d_N(u(t,x),v(x)),\qquad
+		B(t)=\frac12\int_M d_N(u(t,x),v(x))^2\,\mu_g.
+	\]
+	这两个函数连续，且 \(r(t_j),B(t_j)\to0\)。取 \(0<\rho<\operatorname{inj}_h(N)\)。当 \(r(t)<\rho\) 时，固定这个 \(t\)，用式\eqref{g3:eq:close-map-geodesic-homotopy}作从 \(u(t)\) 到 \(v\) 的短测地同伦 \(F_s\)。其初速度为 \(W(x)=\log_{u(t,x)}v(x)\)。
+
+	短测地线的能量为端点距离平方的一半，即 \(\tfrac12|W(x)|^2\)。由\cref{g3:lem:close-maps-geodesic-homotopy}证明中的光滑性，这个表达式在端点重合时仍然光滑。让起点随 \(t\) 移动而终点固定，曲线能量第一变分式\eqref{g3:eq:energy-first-variation}只留下起点项。对 \(x\) 积分，再用热流方程与映射能量第一变分式\eqref{g3:eq:harmonic-map-first-variation}，得
+	\[
+		B'(t)=-\int_M\langle\partial_tu,W\rangle_h\,\mu_g
+		=-\int_M\langle\tau(u(t)),W\rangle_h\,\mu_g
+		=\left.\frac{\mathrm d}{\mathrm ds}\right|_{s=0}E(F_s).
+	\]
+	式\eqref{g3:eq:harmonic-geodesic-homotopy-convexity}对这条短测地同伦也成立，故 \(B'(t)\le E(v)-E(u(t))\le0\)。最后一个不等式来自上一推论及 \(u(t)\simeq v\)。
+
+	若存在任意大的 \(t\) 满足 \(r(t)\ge\rho\)，则对充分大的 \(j\)，从 \(r(t_j)<\rho\) 出发有首个 \(s_j>t_j\) 满足 \(r(s_j)=\rho\)。由刚证的单调性及连续性，\(B(s_j)\le B(t_j)\to0\)。光滑预紧性给出 \(u(s_j)\) 的光滑收敛子列。其极限到 \(v\) 的 \(d_2\) 距离为零，由连续性必等于 \(v\)，这与 \(r(s_j)=\rho\) 矛盾。
+
+	因此对所有充分大的 \(t\)，都有 \(r(t)<\rho\)。此后 \(B\) 非增，结合 \(B(t_j)\to0\) 得 \(B(t)\to0\)。于是每个光滑聚点都等于 \(v\)，再由光滑预紧性及\cref{g3:prop:harmonic-heat-unique-limit}证明中的反证法即得全时收敛。
+\end{proof}
+
+全时收敛确定了一条轨道的极限。若同伦类中有两个不同的调和映射，以它们为初值的热流各自保持不动，极限自然不同。要使同一同伦类的所有光滑初值都给出同一个极限，还须证明调和代表唯一。
 
 \begin{theorem}\label{g3:thm:negative-target-harmonic-uniqueness}
 	设 \((M^m,g)\) 为闭连通光滑黎曼流形，\((N^n,h)\) 为连通完备光滑无边界黎曼流形，\(m,n\ge2\)，且 \(\operatorname{Sect}_N<0\)。若光滑调和映射 \(f_0:M\to N\) 在某一点 \(x_0\) 满足 \(\operatorname{rank}(\mathrm df_0)_{x_0}\ge2\)，则其同伦类中只有这一个光滑调和映射。若 \(N\) 还闭，则从该同伦类中任意光滑初值出发的调和映射热流都在 \(C^\infty\) 中全时收敛到 \(f_0\)。
 \end{theorem}
 \begin{proof}
-	设 \(f_1\) 是同伦的另一个调和映射，取上述测地同伦。令 \(A(s)=E(F_s)\)，则 \(A''\ge0\)，而两端的调和性使 \(A'(0)=A'(1)=0\)。非减函数 \(A'\) 因此恒为零，故式\eqref{g3:eq:harmonic-geodesic-homotopy-convexity}的右端对每个 \(s\) 都等于零。
+	设 \(f_1\) 是同伦的另一个调和映射，取\cref{g3:lem:nonpositive-target-geodesic-homotopy}给出的测地同伦 \(F_s\)，记 \(V=\partial_s F\)。令 \(A(s)=E(F_s)\)，则 \(A''\ge0\)，而两端的调和性使 \(A'(0)=A'(1)=0\)。非减函数 \(A'\) 因此恒为零，故式\eqref{g3:eq:harmonic-geodesic-homotopy-convexity}的右端对每个 \(s\) 都等于零。
 
-	特别在 \(s=0\)，各项均非负且连续，因而
+	特别地，在 \(s=0\) 处记 \(V_0=V|_{s=0}\)。此时，各项均非负且连续，因而
 	\[
 		DV_0=0,\qquad
 		\langle R^N(V_0,\mathrm df_0(e_i))\mathrm df_0(e_i),V_0\rangle=0
 	\]
-	处处成立。严格负曲率下，第二个等式说明 \(V_0(x)\) 与每个 \(\mathrm df_0(e_i)\) 线性相关，除非 \(V_0(x)=0\)。在 \(x_0\) 有至少两个线性无关的像方向，所以只能有 \(V_0(x_0)=0\)。又因 \(DV_0=0\)，其长度在连通源上恒定，故 \(V_0\equiv0\)。每条 \(s\mapsto F(x,s)\) 的初速度于是为零；测地初值唯一性使该曲线恒定，得到 \(f_1=f_0\)。若 \(N\) 闭，再用\cref{g3:prop:harmonic-heat-unique-limit}即得全时收敛。
+	处处成立。严格负曲率下，第二个等式说明 \(V_0(x)\) 与每个 \(\mathrm df_0(e_i)\) 线性相关。在 \(x_0\) 有至少两个线性无关的像方向，所以只能有 \(V_0(x_0)=0\)。又因 \(DV_0=0\)，其长度在连通源上恒定，故 \(V_0\equiv0\)。每条 \(s\mapsto F(x,s)\) 的初速度于是为零。测地初值唯一性使该曲线恒定，得到 \(f_1=f_0\)。若 \(N\) 为闭流形，再用\cref{g3:prop:harmonic-heat-unique-limit}即得全时收敛。
 \end{proof}
 
-秩条件排除了常值映射和沿同一闭测地线移动的退化情形。非正曲率允许同伦类中存在整个调和映射族；热流仍可能按初值选定其中的一个。下面可以直接看清这个选择。
+秩条件排除了常值映射和沿同一闭测地线平移的情形。若同伦类中存在整个调和映射族，热流的极限便可能随初值变化。圆周上的显式解可以说明这种依赖。
 
 \begin{example}\label{g3:exm:flat-circle-harmonic-heat-flow}
-	把源与目标都取为 \(S^1=\mathbb R/(2\pi\mathbb Z)\)，度量为 \(\mathrm d\theta^2\)。一个光滑映射的提升可写成
+	把源与目标都取为 \(S^1=\mathbb R/(2\pi\mathbb Z)\)，度量为 \(\mathrm d\theta^2\)。将光滑映射 \(u_0\) 与源的覆盖投影复合，再提升到目标的万有覆盖 \(\mathbb R\)，可写成
 	\[
 		\widetilde u_0(\theta)=k\theta+b(\theta),
 		\qquad k\in\mathbb Z,\quad b(\theta+2\pi)=b(\theta).
 	\]
-	这里提升满足 \(\widetilde u_0(\theta+2\pi)-\widetilde u_0(\theta)=2\pi k\)：差除以 \(2\pi\) 是连续整数值函数，故恒定。整数 \(k\) 就是映射的度数。若
+	这里提升满足 \(\widetilde u_0(\theta+2\pi)-\widetilde u_0(\theta)=2\pi k\)。差除以 \(2\pi\) 是连续整数值函数，故恒定。整数 \(k\) 就是映射的度数。若
 	\[
-		b(\theta)=\sum_{\ell\in\mathbb Z}\widehat b_\ell e^{i\ell\theta},
+		b(\theta)=\sum_{\ell\in\mathbb Z}\widehat b_\ell e^{\mathrm i\ell\theta},
 		\qquad
-		\widehat b_\ell=\frac1{2\pi}\int_0^{2\pi}b(\theta)e^{-i\ell\theta}\,\mathrm d\theta,
+		\widehat b_\ell=\frac1{2\pi}\int_0^{2\pi}b(\theta)e^{-\mathrm i\ell\theta}\,\mathrm d\theta,
 	\]
-	则热流由下式给出：
+	则热流为
 	\begin{equation}\label{g3:eq:circle-harmonic-heat-fourier}
-		u([\theta],t)=\left[k\theta+\widehat b_0
-		+\sum_{\ell\ne0}e^{-\ell^2t}\widehat b_\ell e^{i\ell\theta}\right].
+		u(t,[\theta])=\left[k\theta+\widehat b_0
+		+\sum_{\ell\ne0}e^{-\ell^2t}\widehat b_\ell e^{\mathrm i\ell\theta}\right].
 	\end{equation}
-	因为 \(b\) 光滑，其 Fourier 系数快速衰减，级数及任意指定阶的空间、时间导数均可逐项求导，并在 \(t\ge0\) 一致收敛。目标在角坐标中平坦，张力为 \(\partial_\theta^2\widetilde u\)，故上式满足 \(\partial_tu=\tau(u)\)，在 \(t=0\) 等于初值。提升增加 \(2\pi k\) 的等变关系始终保持，所以它确实定义圆周之间的热流。
+	因为 \(b\) 实值，频率互为相反数的项互为共轭，括号内的值是实数。\(b\) 的光滑性使 Fourier 系数快速衰减，级数及任意指定阶的导数级数在 \(t\ge0\) 上均一致收敛，可以逐项求导。目标在角坐标中平坦，张力为 \(\partial_\theta^2\widetilde u\)，故上式满足 \(\partial_tu=\tau(u)\)，在 \(t=0\) 等于初值。提升增加 \(2\pi k\) 的等变关系始终保持，所以它确实定义圆周之间的热流，且在 \(C^\infty\) 拓扑下有
 	\[
-		u([\theta],t)\longrightarrow[k\theta+\widehat b_0]
-		\quad\text{于}\;C^\infty,\qquad t\to\infty.
+		u(t,[\theta])\longrightarrow[k\theta+\widehat b_0],
+		\qquad t\to\infty.
 	\]
-	对每个 \(r\)，非零频率部分的 \(C^r\) 范数至多为
-	\(e^{-t}\sum_{\ell\ne0}|\ell|^r|\widehat b_\ell|\)，所以收敛还是指数的。Parseval 等式则给出
+	对每个整数 \(r\ge0\)，非零频率部分的 \(r\) 阶空间导数的一致范数至多为
+	\(e^{-t}\sum_{\ell\ne0}|\ell|^r|\widehat b_\ell|\)，因此各阶导数都以指数速度收敛。Parseval 等式则给出
 	\[
 		E(u(t))=\pi k^2
 		+\pi\sum_{\ell\ne0}\ell^2|\widehat b_\ell|^2e^{-2\ell^2t},
 		\qquad
 		Q(t)=2\pi\sum_{\ell\ne0}\ell^4|\widehat b_\ell|^2e^{-2\ell^2t},
 	\]
-	可逐项核对 \(E'=-Q\)。
-	同一度数类中的所有 \([\theta]\mapsto[k\theta+c]\) 都调和，且随 \(c\) 连续变化，彼此同伦；当 \(k=0\) 时就是所有常值映射。极限中的 \([\widehat b_0]\) 由初值决定：改换提升只把它增加 \(2\pi\) 的整数倍，不改变圆周值。因而这一模型既有全时收敛，也有同伦类中调和代表的非唯一性。
+	光滑初值使 \(\widehat b_\ell\) 快速衰减，能量级数可逐项微分，因此
+	\[
+		\frac{\mathrm d}{\mathrm dt}E(u(t))
+		=-2\pi\sum_{\ell\ne0}\ell^4|\widehat b_\ell|^2e^{-2\ell^2t}=-Q(t).
+	\]
+	同一度数类中的映射 \([\theta]\mapsto[k\theta+c]\) 都调和，且随 \(c\) 连续变化，彼此同伦。反过来，调和映射的提升满足 \(\partial_\theta^2\widetilde u=0\)，故这些映射已穷尽度数为 \(k\) 的调和映射。当 \(k=0\) 时，它们就是所有常值映射。初值决定极限中的相位 \([\widehat b_0]\)，因为改换提升只使 \(\widehat b_0\) 增加 \(2\pi\) 的整数倍。这个模型既有全时收敛，也有同伦类中调和代表的非唯一性。
 \end{example}
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

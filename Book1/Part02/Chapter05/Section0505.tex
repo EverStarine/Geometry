@@ -8,7 +8,7 @@
 % * 适当不连续作用构造商覆盖
 % * 纤维上的置换单值
 % * 由单值数据重建覆盖
-% * 环面、曲面及图覆盖的计算
+% * 曲面与图的覆盖
 % 
 % ---
 % 
@@ -17,199 +17,301 @@
 \section{群作用与覆盖的重建}
 \label{g1:sec:0505}
 
-沿底空间的道路行走时，覆盖中的起点一旦选定，整条提升就被确定了。如果底空间中的道路回到起点，提升却可能到达同一纤维的另一个点。于是环路给出纤维的一次置换。\cref{g1:thm:based-covering-classification}用子群描述一个连通覆盖；本节把纤维的所有点一起保留，用这种置换记录整个覆盖，也允许覆盖不连通。
+给定覆盖 \(p:E\to X\) 和基点 \(x_0\in X\)，以 \(x_0\) 为基点的环路从纤维 \(p^{-1}(x_0)\) 中一点出发提升后，终点仍在这条纤维中，却未必是起点。让起点遍历整条纤维，一条环路就给出一个置换。\cref{g1:thm:based-covering-classification}用基本群的子群描述了带基点的连通覆盖。若保留纤维上的全部置换信息，能否连同不连通的覆盖一起分类？我们先看怎样从群作用构造覆盖，再用万有覆盖把给定的置换实现为环路提升。
 
 \subsection{适当不连续作用构造商覆盖}
 \label{g1:subsec:0505:01}
 
-由群作用构造覆盖时，所需的局部条件是：每一点有一个小邻域，不同群元素给出的平移副本互不相交。这样，一个小邻域在取商时只被复制和识别，不会在内部折叠。
+整数平移把实直线上相差整数的点归入同一轨道。长度小于 \(1\) 的开区间与它的每个非零整数平移都不相交，因而取商时区间内部没有两点被粘在一起。一般地，设群 \(\Gamma\) 通过同胚作用于空间 \(E\)。要使轨道投影 \(E\to E/\Gamma\) 成为覆盖映射，可以要求每个点都有这样的开邻域。
 
 \begin{definition}\label{g1:def:properly-discontinuous-covering}
-	设群 \(\Gamma\) 通过同胚左作用于拓扑空间 \(E\)。对该作用，考虑如下条件：对每个 \(e\in E\)，都存在开邻域 \(V\ni e\)，使
+	设群 \(\Gamma\) 通过同胚左作用于拓扑空间 \(E\)。若对每个 \(e\in E\)，都存在 \(e\) 的开邻域 \(V\)，使得对一切 \(g\in\Gamma\setminus\{1\}\) 都有
 	\[
-		gV\cap V=\varnothing\qquad(g\in\Gamma,\ g\ne1).
+		gV\cap V=\varnothing,
 	\]
-	在本节中，满足这一条件的作用称为\term[shidangbulianxuzuoyong]{适当不连续}[properly discontinuous]。此约定包含自由性：若 \(ge=e\)，上述邻域立即迫使 \(g=1\)。有的文献允许非平凡点稳定子群而使用同一术语，应用其结论时需要核对定义。
+	则称这个作用是\term[shidangbulianxuzuoyong]{适当不连续}[properly discontinuous]的。
 \end{definition}
 
+按这里的约定，适当不连续的作用必为自由作用，即只有单位元能固定空间中的点。事实上，若 \(ge=e\)，则 \(e\in gV\cap V\)，故 \(g=1\)。有些文献对适当不连续作用采用较弱的定义，允许点的稳定子群有限而非平凡。
+
 \begin{proposition}\label{g1:prop:action-quotient-cover}
-	设群 \(\Gamma\) 通过同胚左作用于非空拓扑空间 \(E\)，并且对每个 \(e\in E\)，都存在开邻域 \(V\)，使 \(gV\cap V=\varnothing\) 对所有 \(g\in\Gamma\setminus\{1\}\) 成立。商集 \(E/\Gamma\) 取商拓扑。则轨道映射 \(q:E\rightarrow E/\Gamma\) 为覆盖。若 \(E\) 连通，则这个覆盖的覆盖变换群恰为给定的 \(\Gamma\)；若 \(E\) 还单连通，则它是一个万有覆盖。
+	设群 \(\Gamma\) 在非空拓扑空间 \(E\) 上通过同胚作适当不连续的左作用。给轨道集合 \(E/\Gamma\) 赋予商拓扑，则自然投影 \(q:E\to E/\Gamma\) 是覆盖映射。若 \(E\) 连通，则该作用给出群同构 \(\Gamma\cong\operatorname{Deck}(q)\)。若 \(E\) 单连通，则 \(q\) 是万有覆盖。
 \end{proposition}
 \begin{proof}
-	对任意开集 \(O\subseteq E\)，有
+	先证 \(q\) 是开映射。对 \(E\) 中任一开集 \(O\)，各 \(gO\) 都是开集，故
 	\[
-		q^{-1}(q(O))=\bigcup_{g\in\Gamma}gO,
+		q^{-1}(q(O))=\bigcup_{g\in\Gamma}gO
 	\]
-	右边开，故 \(q\) 为开映射。取定义中的 \(V\)。它的各个平移 \(gV\) 两两不交：若 \(gV\cap hV\ne\varnothing\)，则 \(h^{-1}gV\cap V\ne\varnothing\)，从而 \(g=h\)。由于 \(q|_V\) 连续、单射、开，且映满 \(q(V)\)，它为同胚；每个 \(q|_{gV}\) 同样为同胚。因此
-	\[
-		q^{-1}(q(V))=\bigsqcup_{g\in\Gamma}gV
-	\]
-	正是覆盖的局部形式。
+	也是开集。由商拓扑的定义，\(q(O)\) 在 \(E/\Gamma\) 中开。
 
-	每个 \(g\) 保持轨道，故为覆盖变换。反过来，若 \(E\) 连通且 \(T\) 是任意覆盖变换，固定 \(e\in E\)，由于纤维恰好是轨道，可找唯一 \(g\) 使 \(T(e)=ge\)。映射 \(T\) 与 \(g\) 都是 \(q\) 到自身的提升，由\cref{g1:prop:deck-determined}，在一点相等便处处相等。所以没有额外的覆盖变换。单连通时，按万有覆盖的定义即得最后结论。
+	任取 \(e\in E\)，按\cref{g1:def:properly-discontinuous-covering}选取开邻域 \(V\)，令 \(U=q(V)\)。若 \(gV\cap hV\ne\varnothing\)，作用 \(h^{-1}\) 后得到 \(h^{-1}gV\cap V\ne\varnothing\)，故 \(h^{-1}g=1\)，即 \(g=h\)。因此
+	\[
+		q^{-1}(U)=\bigsqcup_{g\in\Gamma}gV.
+	\]
+
+	若 \(e_1,e_2\in V\) 且 \(q(e_1)=q(e_2)\)，则有 \(g\in\Gamma\) 使 \(e_2=ge_1\in gV\cap V\)，故 \(g=1\)，\(e_1=e_2\)。由于 \(V\) 开，限制 \(q|_V:V\to U\) 仍是开映射，因而这个连续双射是同胚。对任意 \(g\in\Gamma\)，\(q|_{gV}=q|_V\circ g^{-1}|_{gV}\) 也是到 \(U\) 的同胚。于是 \(U\) 被 \(q\) 均匀覆盖。
+
+	每个 \(g\in\Gamma\) 都给出满足 \(q\circ g=q\) 的自同胚，左作用律保证 \(g\mapsto(e\mapsto ge)\) 是到 \(\operatorname{Deck}(q)\) 的群同态。因为 \(E\) 非空且作用自由，它是单射。若 \(E\) 连通，任取 \(T\in\operatorname{Deck}(q)\) 并固定 \(e\in E\)。由 \(q(T(e))=q(e)\)，存在 \(g\in\Gamma\) 使 \(T(e)=ge\)。由\cref{g1:prop:deck-determined}，这两个覆盖变换在 \(E\) 上处处相同，故同态也是满射。若 \(E\) 单连通，按\cref{g1:def:universal-cover}，\(q\) 就是万有覆盖。
 \end{proof}
 
-整数群在 \(\mathbb R\) 上的平移满足此条件，因为长度小于 \(1\) 的开区间与其非零整数平移不交。由 \(t\mapsto e^{2\pi it}\) 可识别 \(\mathbb R/\mathbb Z\cong S^1\)，得到圆周的万有覆盖。反之，\(\mathbb Q\) 的平移在任何开区间中都有非零的小平移与自身相交，恰好失去这一条件。反射 \(x\mapsto-x\) 的作用在原点有稳定子群，其商映射 \(\mathbb R\rightarrow[0,\infty)\) 在原点附近也不是覆盖：任一含原点的开区间都包含两个被识别的点，不能成为一张同胚覆盖片。
+回到整数平移的例子。由\cref{g1:exm:circle-coverings,g1:prop:covering-local-properties}，\(t\mapsto e^{2\pi it}\) 是商映射，它的纤维恰好是 \(\mathbb Z\) 的平移轨道，因而诱导同胚 \(\mathbb R/\mathbb Z\cong S^1\)。由于 \(\mathbb R\) 单连通，轨道投影给出了圆周的万有覆盖。
+
+\ProseParagraphBreak
+
+换成有理数平移，任一开区间都与某个非零有理数平移后的区间相交。此时投影 \(\mathbb R\to\mathbb R/\mathbb Q\) 的每条纤维都是稠密的有理数平移轨道，作为子空间不离散，故投影不是覆盖映射，见\cref{g1:exm:rational-orbit-quotient}。另一种情形是反射 \(x\mapsto-x\)。它固定 \(0\)，相应的轨道投影可写为 \(x\mapsto|x|\)，因为绝对值映射到 \([0,\infty)\) 是连续开满射，且纤维恰为轨道。它在 \(0\) 的每个邻域上都不是单射，故也不是覆盖映射。
+
+\ProseParagraphBreak
+
+在万有覆盖的道路类模型中，基本群通过在道路前端拼接环路来作用。下面说明这个作用满足上述邻域条件。
 
 \begin{proposition}\label{g1:prop:universal-deck-discontinuous}
-	设 \(X\) 非空、道路连通、局部道路连通且半局部单连通，\(\widetilde X\) 是从基点 \(x_0\) 出发的道路类万有覆盖，\(G=\pi_1(X,x_0)\)。由
+	设拓扑空间 \(X\) 非空、道路连通、局部道路连通且半局部单连通，\(\widetilde X\) 是以基点 \(x_0\in X\) 构造出的道路类万有覆盖，\(G=\pi_1(X,x_0)\)。则由
 	\[
-		L_g[\alpha]=[\gamma*\alpha]\qquad(g=[\gamma])
+		L_g[\alpha]=[\gamma*\alpha]\qquad(g=[\gamma]\in G)
 	\]
-	给出的 \(G\) 左作用适当不连续，而且在每个纤维上自由且传递。
+	定义的 \(G\) 在 \(\widetilde X\) 上的左作用适当不连续，且在每一条纤维上既自由又传递。
 \end{proposition}
 \begin{proof}
-	这些映射及其群乘法由\cref{g1:thm:normal-covering-deck}给出。若道路 \(\alpha,\beta\) 终点相同，取 \(g=[\beta*\bar\alpha]\)，便有 \(L_g[\alpha]=[\beta]\)，故作用在纤维上传递；自由性来自覆盖变换由一点决定。
+	记万有覆盖的投影为 \(p\)。由\cref{g1:thm:normal-covering-deck}，\(g\mapsto L_g\) 是 \(G\) 到 \(\operatorname{Deck}(p)\) 的同构。若 \([\alpha],[\beta]\) 属于同一纤维，则两条道路终点相同，取 \(g=[\beta*\bar\alpha]\) 就有 \(L_g[\alpha]=[\beta*\bar\alpha*\alpha]=[\beta]\)，故作用传递。若 \(L_g\) 固定一点，由\cref{g1:prop:deck-determined}知 \(L_g\) 是恒等变换，从而 \(g=1\)，故作用自由。
 
-	取底空间一个连通的均匀覆盖邻域 \(U\)，并取上方一张片 \(V\)。每个 \(L_g\) 把 \(V\) 映到 \(U\) 上方的一张片，因为它保持投影，且片可由道路提升从其中一点得到。若 \(L_gV\) 与 \(V\) 相交，两片必相同。此时投影在 \(V\) 上单射，迫使 \(L_g|_V=\operatorname{id}_V\)，再由覆盖变换的确定性得到 \(g=1\)。因此 \(V\) 的不同群平移两两不交。
+	取 \([\alpha]\) 所在的一张覆盖片 \(V\)。若 \(L_g(V)\cap V\ne\varnothing\)，则有 \(u\in V\) 使 \(L_g u\in V\)。由 \(p(L_g u)=p(u)\) 和 \(p|_V\) 的单射性，得到 \(L_g u=u\)，从而 \(g=1\)。这就证明了适当不连续性。
 \end{proof}
 
-这里的“均匀覆盖邻域”指其原像分解成同胚覆盖片的开邻域；连通的选择由底空间局部道路连通保证。它与前一节道路类构造中的好邻域是同一类局部工具。
+这里取覆盖片只需要底空间中的均匀覆盖邻域。均匀覆盖是针对指定覆盖而言的，\secref{g1:sec:0504}中的好邻域则是道路连通的开集，其中每条环路都在底空间中零伦。对道路类万有覆盖，好邻域由\cref{g1:thm:path-class-universal-cover}知是均匀覆盖邻域。对一般覆盖，均匀覆盖邻域未必是好邻域，例如恒等覆盖 \(S^1\to S^1\) 均匀覆盖整个圆周，但圆周上的生成环路不零伦。
 
 \subsection{纤维上的置换单值}
 \label{g1:subsec:0505:02}
 
-现在固定任意覆盖 \(p:E\rightarrow X\) 和基点 \(x_0\in X\)，令 \(S=p^{-1}(x_0)\)。这一纤维是离散空间。我们把“从哪一点出发，沿环路以后到哪一点”作为置换的定义。
+现给定任意覆盖映射 \(p:E\to X\)，固定 \(x_0\in X\)。由\cref{g1:prop:covering-local-properties}，纤维 \(S=p^{-1}(x_0)\) 在子空间拓扑下是离散空间。要计算环路在 \(S\) 上引起的置换，只需逐点记录提升的终点。这一步无须假设 \(E\) 连通，也无须假设 \(X\) 半局部单连通。
 
-\begin{proposition}\label{g1:prop:monodromy-action}
-	设 \(p:E\rightarrow X\) 为覆盖，\(x_0\in X\)，\(G=\pi_1(X,x_0)\)。对 \(s\in S=p^{-1}(x_0)\) 与 \(g=[\gamma]\in G\)，定义
+\begin{theoremdefinition}\label{g1:prop:monodromy-action}
+	设 \(p:E\rightarrow X\) 为覆盖映射，\(x_0\in X\)，\(G=\pi_1(X,x_0)\)。对每一点 \(s\in S=p^{-1}(x_0)\) 及任意元素 \(g=[\gamma]\in G\)，定义
 	\[
 		s\cdot g=\widetilde\gamma_s(1),
 	\]
-	其中 \(\widetilde\gamma_s\) 是从 \(s\) 出发的唯一道路提升。则此公式良定义，并构成 \(G\) 在 \(S\) 上的右作用。这称为覆盖的\term[danzhizuoyong]{单值作用}[monodromy action]。\symidx{\(s\cdot g\)：覆盖的纤维单值右作用}
-\end{proposition}
+	其中 \(\widetilde\gamma_s\) 是底环路 \(\gamma\) 从初始点 \(s\) 出发的唯一道路提升。则这一公式与代表环路 \(\gamma\) 的选取无关，并构成群 \(G\) 在离散纤维 \(S\) 上的右作用。该作用称为覆盖 \(p\) 在基点处的\term[danzhizuoyong]{单值作用}[monodromy action]。\symidx{\(s\cdot g\)：覆盖的纤维单值右作用}
+\end{theoremdefinition}
 \begin{proof}
-	\cref{g1:cor:lifted-path-homotopy}保证同伦的环路从同一纤维点提升后有相同终点，所以结果只依赖 \(g\)。常值道路的提升常值，故 \(s\cdot1=s\)。先走 \(\gamma\) 再走 \(\eta\) 时，可以先提升 \(\gamma\)，再从其终点提升 \(\eta\)；两段拼接是 \(\gamma*\eta\) 的提升，由唯一性就是全部提升。因此
+	由\cref{g1:cor:lifted-path-homotopy}，定基点同伦的环路从同一点 \(s\) 出发提升后终点相同，故 \(s\cdot g\) 与代表的选取无关。常值环路 \(e_{x_0}\) 从 \(s\) 出发的提升是常值道路 \(e_s\)，故 \(s\cdot1=s\)。
+
+	设 \(g=[\gamma]\)、\(h=[\eta]\)。乘积 \(gh\) 由先走 \(\gamma\) 再走 \(\eta\) 的环路 \(\gamma*\eta\) 代表。由\cref{g1:thm:path-lifting}，从 \(s\) 出发的提升为 \(\widetilde\gamma_s*\widetilde\eta_{s\cdot g}\)，因为前一段的终点正是后一段的起点。取终点得到
 	\[
-		(s\cdot g)\cdot h=s\cdot(gh).
+		s\cdot(gh)=(s\cdot g)\cdot h.
 	\]
-	沿反路提升把终点送回起点，所以每个 \(g\) 给出的映射均为置换，逆置换由 \(g^{-1}\) 给出。
+	这就是右作用律。作用 \(g^{-1}\) 给出作用 \(g\) 的逆映射，因此每个 \(g\) 都在 \(S\) 上诱导一个置换。
 \end{proof}
 
-本书先走左边道路的乘法约定，自然产生右作用。若把 \(s\mapsto s\cdot g\) 记作置换 \(M_g\)，并按通常函数复合记乘法，则 \(M_{gh}=M_h\circ M_g\)。若希望得到按通常复合的群同态 \(G\rightarrow\operatorname{Sym}(S)\)，应取 \(g\mapsto M_{g^{-1}}\)。后文沿用上述右作用约定。
+记 \(M_g(s)=s\cdot g\)。由于函数复合从右向左计算，先作用 \(g\) 再作用 \(h\) 写成 \(M_{gh}=M_h\circ M_g\)。若要得到通常意义下的群同态 \(G\to\operatorname{Sym}(S)\)，可取 \(g\mapsto M_{g^{-1}}\)。以下仍用右作用，以便按道路行走的顺序读取乘积。
+
+\ProseParagraphBreak
+
+若底空间道路连通且局部道路连通，单值作用的轨道就能区分覆盖空间的连通分支。选定轨道中的一点后，它的稳定子群还给出这个带基点分支对应的子群。
 
 \begin{proposition}\label{g1:prop:monodromy-components}
-	设 \(X\) 非空、道路连通且局部道路连通，\(p:E\rightarrow X\) 为覆盖。固定 \(x_0\in X\)，令 \(G=\pi_1(X,x_0)\)、\(S=p^{-1}(x_0)\)，并由道路提升终点给出 \(S\) 上的单值右作用。
+	设 \(X\) 为道路连通且局部道路连通的空间，\(p:E\to X\) 为覆盖映射。固定 \(x_0\in X\)，令 \(G=\pi_1(X,x_0)\)，在 \(S=p^{-1}(x_0)\) 上取单值右作用。
 	\begin{enumerate}
-		\item \(S\) 的单值轨道与 \(E\) 的连通分支一一对应。因此 \(E\) 连通当且仅当单值作用传递。
-		\item 对 \(s\in S\)，其稳定子群是 \(p_*\pi_1(E,s)\subseteq G\)。
-		\item 设该子群为 \(H\)。轨道 \(sG\) 与陪集集合 \(H\backslash G=\{Hg:g\in G\}\) 右等变双射，对应为 \(Hg\mapsto s\cdot g\)。
+		\item 将 \(E\) 的每个连通分支与 \(S\) 相交，就得到 \(E\) 的全体连通分支与 \(S\) 中全体单值轨道的一一对应。特别地，\(E\) 连通当且仅当单值作用在 \(S\) 上传递。
+		\item 对 \(s\in S\)，稳定子群 \(\{g\in G:s\cdot g=s\}\) 恰为像子群 \(p_*\pi_1(E,s)\)。
+		\item 对 \(s\in S\)，令 \(H=p_*\pi_1(E,s)\)。在右陪集集合 \(H\backslash G=\{Hg:g\in G\}\) 上取右乘作用，则 \(Hg\mapsto s\cdot g\) 是 \(H\backslash G\) 到轨道 \(s\cdot G\) 的等变双射。
 	\end{enumerate}
 \end{proposition}
 \begin{proof}
-	由覆盖的局部形式，\(E\) 局部道路连通，故由\cref{g1:thm:locally-path-components}，连通分支就是道路分支。每个分支都遇到 \(S\)：从任一点的投影沿道路到 \(x_0\)，提升后就在同一分支中到达 \(S\)。两点 \(s,t\in S\) 能在 \(E\) 中用道路相连，当且仅当某个底空间环路的提升从 \(s\) 到 \(t\)，这正是二者属于同一单值轨道，得到第一项。
+	由\cref{g1:prop:covering-local-properties,g1:thm:locally-path-components}，\(E\) 局部道路连通，它的连通分支和道路分支相同。每个分支都与 \(S\) 相交。事实上，给定分支中的点 \(e\)，在 \(X\) 中取从 \(p(e)\) 到 \(x_0\) 的道路，从 \(e\) 出发提升，终点就在该分支与 \(S\) 的交集中。
 
-	等式 \(s\cdot g=s\) 意味着对应提升是环路；由\cref{g1:cor:closed-lift-criterion}，这恰好等价于 \(g\in p_*\pi_1(E,s)\)，得到第二项。最后，
+	若 \(s,t\in S\) 可由 \(E\) 中的道路 \(\widetilde\gamma\) 连接，则投影 \(\gamma=p\circ\widetilde\gamma\) 是以 \(x_0\) 为基点的环路。由提升唯一性，\(s\cdot[\gamma]=t\)。反过来，若 \(s\cdot[\gamma]=t\)，则 \(\gamma\) 从 \(s\) 出发的提升就连接 \(s,t\)。故每个分支与 \(S\) 的交恰是一个轨道，\(E\) 连通恰好相当于只有一个轨道。
+
+	每个分支 \(C\) 到 \(X\) 的限制也是覆盖。由道路提升，\(C\) 与每条纤维都相交。在底空间中选取道路连通的均匀覆盖邻域，其上方的每张覆盖片都连通，因而或者包含在 \(C\) 中，或者与 \(C\) 不交。保留前一种片就给出了限制覆盖的局部分解。因此 \(C\) 的叶数等于轨道 \(C\cap S\) 的基数。
+
+	对 \(g=[\gamma]\in G\)，等式 \(s\cdot g=s\) 表示 \(\gamma\) 从 \(s\) 出发的提升闭合。由\cref{g1:cor:closed-lift-criterion}，这等价于 \(g\in p_*\pi_1(E,s)\)，得到第二项。
+
+	令 \(H\) 为 \(s\) 的稳定子群。对 \(g,h\in G\)，在等式两边同时作用 \(h^{-1}\)，得到
 	\[
 		s\cdot g=s\cdot h
-		\quad\Longleftrightarrow\quad gh^{-1}\in H
-		\quad\Longleftrightarrow\quad Hg=Hh.
+		\ \Longleftrightarrow\ s\cdot(gh^{-1})=s
+		\ \Longleftrightarrow\ gh^{-1}\in H
+		\ \Longleftrightarrow\ Hg=Hh.
 	\]
-	故陪集对应良定义且单射，满射由轨道的定义得到；右乘的相容性也直接来自作用等式。
+	因此 \(Hg\mapsto s\cdot g\) 与代表的选择无关，且为单射。由轨道的定义它是满射。又因 \(H(gk)\) 对应 \(s\cdot(gk)=(s\cdot g)\cdot k\)，这一双射保持右作用，即为等变双射。
 \end{proof}
 
-例如 \(z\mapsto z^n\)（\(n\ge1\)）的纤维可标为 \(s_j=e^{2\pi ij/n}\)，\(j\in\mathbb Z/n\mathbb Z\)。一周正向环路从 \(s_j\) 提升为 \(e^{2\pi i(t+j)/n}\)，终点是 \(s_{j+1}\)。所以基本群的生成元在纤维上作一个 \(n\)-循环，其稳定子群为 \(n\mathbb Z\)。一个局部选出的 \(n\) 次根沿圆周继续一周以后会改变分支，这就是单值作用所记录的现象。
+例如，对\cref{g1:exm:circle-coverings}中的 \(n\) 叶覆盖 \(p_n:S^1\to S^1\)，\(p_n(z)=z^n\)（\(n\ge1\)），将 \(1\) 上方的纤维中的各点记为 \(s_j=e^{2\pi ij/n}\)，下标按模 \(n\) 计算。逆时针生成环路 \(\alpha_1(t)=e^{2\pi it}\) 从 \(s_j\) 出发的提升是 \(t\mapsto e^{2\pi i(t+j)/n}\)，终点为 \(s_{j+1}\)。于是 \(\pi_1(S^1,1)\cong\mathbb Z\) 中的整数 \(k\) 将 \(s_j\) 送到 \(s_{j+k}\)。整个纤维是一个轨道，每个点的稳定子群都是 \(n\mathbb Z\)。这也说明了连续选取复 \(n\) 次根时发生的现象。当 \(n>1\) 时，沿圆周逆时针绕原点一周后，所选的根变成下一个根，绕 \(n\) 周才第一次回到原来的根。
 
 \subsection{由单值数据重建覆盖}
 \label{g1:subsec:0505:03}
 
-反过来，若只给一个集合 \(S\)，以及底空间环路如何置换 \(S\) 的规则，能否找回覆盖？万有覆盖已经把每条道路的行走历史保存为道路类；把历史改变时纤维编号应如何改变一并规定，就能作出所需商空间。
+反过来，设 \(S\) 是右 \(G\)-集合，即 \(S\) 上给定了群 \(G=\pi_1(X,x_0)\) 的右作用。取 \(s\in S\) 及从 \(x_0\) 出发的道路 \(\alpha\)。若 \(S\) 是某个覆盖的基点纤维，那么 \((s,[\alpha])\) 就指定了一个点，即从 \(s\) 出发提升 \(\alpha\) 所得的终点。现在把代表 \(g\) 的环路拼到 \(\alpha\) 前面。要使走完这条环路后恰好回到 \(s\) 再开始提升 \(\alpha\)，起点必须改成 \(s\cdot g^{-1}\)。这说明在构造商空间时，应当把 \((s,[\alpha])\) 与 \((s\cdot g^{-1},L_g[\alpha])\) 视为同一点。
 
 \begin{theorem}\label{g1:thm:monodromy-reconstruction}
-	设 \(X\) 非空、道路连通、局部道路连通且半局部单连通，固定 \(x_0\)，令 \(G=\pi_1(X,x_0)\)，\(\widetilde p:\widetilde X\rightarrow X\) 为道路类万有覆盖。对 \(g=[\gamma]\in G\)、\(u=[\alpha]\in\widetilde X\)，记 \(L_gu=[\gamma*\alpha]\)。对任意非空右 \(G\) 集合 \(S\)，赋予 \(S\) 离散拓扑，并在 \(S\times\widetilde X\) 上定义左作用
+	设 \(X\) 道路连通、局部道路连通且半局部单连通。固定 \(x_0\in X\)，令 \(G=\pi_1(X,x_0)\)。记 \(\widetilde p:\widetilde X\to X\) 为\cref{g1:thm:path-class-universal-cover}的道路类万有覆盖，\(\widetilde x_0=[e_{x_0}]\)。对 \(g=[\gamma]\in G\) 和 \(u=[\alpha]\in\widetilde X\)，记 \(L_g u=[\gamma*\alpha]\)。给定非空右 \(G\)-集合 \(S\)，赋予 \(S\) 离散拓扑，在 \(S\times\widetilde X\) 上定义左作用
 	\[
-		g\cdot(s,u)=(s\cdot g^{-1},L_g u).
+		g\cdot(s,u)=(s\cdot g^{-1},\,L_g u).
 	\]
-	则轨道商
+	给轨道空间 \(E_S=(S\times\widetilde X)/G\) 赋予商拓扑，记 \((s,u)\) 的轨道为 \([s,u]\)，定义映射 \(p_S:E_S\to X\) 为
 	\[
-		E_S=(S\times\widetilde X)/G,\qquad p_S([s,u])=\widetilde p(u)
+		p_S([s,u])=\widetilde p(u).
 	\]
-	是 \(X\) 上的覆盖。其基点纤维自然等于 \(S\)，单值作用就是原给定右作用。每个非空覆盖均由此得到，两个这样的覆盖同构当且仅当其纤维右 \(G\) 集合同构。
+	则 \(p_S\) 是覆盖映射，且 \(s\mapsto[s,\widetilde x_0]\) 给出 \(S\) 与基点纤维 \(p_S^{-1}(x_0)\) 的等变双射，后者带单值右作用。
+
+	反过来，给定 \(X\) 上的覆盖 \(p:E\to X\)，取 \(S=p^{-1}(x_0)\) 并赋予单值右作用，则 \(p\) 与 \(p_S\) 覆盖同构。对任意两个非空右 \(G\)-集合 \(S,S'\)，覆盖 \(p_S,p_{S'}\) 同构的充要条件是存在等变双射 \(S\to S'\)。
 \end{theorem}
 \begin{proof}
-	先核验群作用方向。连续施以 \(h\) 再施以 \(g\)，第一坐标变为 \(s\cdot h^{-1}g^{-1}=s\cdot(gh)^{-1}\)，第二坐标变为 \(L_{gh}u\)，所以确为左作用。每个作用映射为同胚，且保持 \(\widetilde p(u)\)，因此 \(p_S\) 良定义且连续。商映射 \(q:S\times\widetilde X\rightarrow E_S\) 开，证明与\cref{g1:prop:action-quotient-cover}相同。
+	先验证作用律。单位元固定每一点，对 \(g,h\in G\)，由右作用律和 \(L_g L_h=L_{gh}\) 得
+	\[
+		\begin{aligned}
+			g\cdot\bigl(h\cdot(s,u)\bigr)
+			&=\bigl((s\cdot h^{-1})\cdot g^{-1},\,L_g L_h u\bigr)\\
+			&=\bigl(s\cdot(gh)^{-1},\,L_{gh}u\bigr)=(gh)\cdot(s,u).
+		\end{aligned}
+	\]
+	由于 \(S\) 离散且各 \(L_g\) 是同胚，每个 \(g\) 都作用为自同胚。记轨道投影为 \(q:S\times\widetilde X\to E_S\)。由 \(\widetilde p(L_g u)=\widetilde p(u)\)，连续映射 \((s,u)\mapsto\widetilde p(u)\) 在每个轨道上取常值。由\cref{g1:prop:quotient-descent}，它诱导出连续映射 \(p_S\)。因 \(S\ne\varnothing\) 且 \(\widetilde p\) 满射，\(p_S\) 也满射。
 
-	取连通的均匀覆盖邻域 \(U\subseteq X\) 和万有覆盖的一张片 \(V\)。由\cref{g1:prop:universal-deck-discontinuous}，其他各片恰为 \(L_gV\)，而且指标 \(g\) 唯一。对每个 \(s\in S\)，令 \(W_s=q(\{s\}\times V)\)。这些集合开，并且 \(q\) 将 \(\{s\}\times V\) 同胚地映到 \(W_s\)：若其中两点被识别，则某个 \(L_gV\) 与 \(V\) 相交，迫使 \(g=1\)。同样的论证说明不同 \(s\) 给出的 \(W_s\) 不交。若 \(u=L_gv\)、\(v\in V\)，轨道关系给出
+	为验证覆盖条件，对任意 \(x\in X\)，取由 \(\widetilde p\) 均匀覆盖的开邻域 \(U\ni x\)，并固定其上方的一张覆盖片 \(V\)。每个 \(u\in\widetilde p^{-1}(U)\) 都可唯一写成 \(u=L_g v\)，其中 \(v\in V\)、\(g\in G\)。事实上，\(v=(\widetilde p|_V)^{-1}(\widetilde p(u))\) 唯一确定，而\cref{g1:prop:universal-deck-discontinuous}说明 \(G\) 在含 \(u,v\) 的纤维上自由且传递，故恰有一个 \(g\) 将 \(v\) 送到 \(u\)。
+
+	由 \(g^{-1}\cdot(s,L_g v)=(s\cdot g,v)\) 得到商空间中的等式
 	\begin{equation}\label{g1:eq:associated-cover-relation}
-		[s,L_gv]=[s\cdot g,v],
+		[s,L_g v]=[s\cdot g,v],
 	\end{equation}
-	所以这些 \(W_s\) 覆盖 \(p_S^{-1}(U)\)，且每个 \(p_S|_{W_s}\) 与 \(\widetilde p|_V\) 对应，为到 \(U\) 的同胚。这证明覆盖性质。
+	其中的 \(v\) 也可以是 \(\widetilde X\) 中任意一点。因此 \(p_S^{-1}(U)\) 中的每个点都可以写成 \([t,v]\)，其中 \(v\in V\)。若 \([t,v]=[t',v']\) 且 \(v,v'\in V\)，则存在 \(g\) 使 \(v'=L_g v\)、\(t'=t\cdot g^{-1}\)。因 \(v,v'\) 投影相同，\(\widetilde p|_V\) 的单射性给出 \(v'=v\)，再由自由性得 \(g=1\)，故 \(t'=t\)。
 
-	记万有覆盖基点为 \(\widetilde x_0=[e_{x_0}]\)。纤维点写成 \([s,\widetilde x_0]\) 的方式唯一，故基点纤维与 \(S\) 相同。从此点提升代表 \(g\) 的环路 \(\gamma\)，可以使用道路 \(t\mapsto[s,\widetilde\gamma(t)]\)，其中 \(\widetilde\gamma\) 从 \(\widetilde x_0\) 出发。其终点为
+	令 \(W_s=q(\{s\}\times V)\)。上面的存在性与唯一性给出
 	\[
-		[s,L_g\widetilde x_0]=[s\cdot g,\widetilde x_0],
+		p_S^{-1}(U)=\bigsqcup_{s\in S}W_s.
 	\]
-	所以单值恰为指定的右作用。
-
-	再设 \(p:E\rightarrow X\) 是任意覆盖，\(S=p^{-1}(x_0)\) 取其单值作用。对每个 \(s\)，由\cref{g1:thm:lifting-criterion}，\(\widetilde p\) 有唯一连续提升 \(F_s:\widetilde X\rightarrow E\) 满足 \(F_s(\widetilde x_0)=s\)：定义域道路连通、局部道路连通且单连通，因此基本群包含条件自动成立。具体地，\(F_s([\alpha])\) 是 \(\alpha\) 从 \(s\) 出发的提升终点。映射 \(F(s,u)=F_s(u)\) 在离散积上连续。先从 \(s\cdot g^{-1}\) 提升 \(\gamma\)，会回到 \(s\)，然后提升 \(\alpha\)，故
+	轨道投影 \(q\) 是开映射，因为开集的饱和集是它在各群元作用下的像的并。因此每个 \(W_s\) 都开。由代表的唯一性，\(p_S|_{W_s}:W_s\to U\) 是双射，且其逆映射
 	\[
-		F(s\cdot g^{-1},L_g[\alpha])=F(s,[\alpha]).
+		x\longmapsto q\bigl(s,(\widetilde p|_V)^{-1}(x)\bigr)
 	\]
-	它因而下降为连续映射 \(\bar F:E_S\rightarrow E\)，并保持到底空间的投影。
+	连续。这就证明了 \(p_S\) 是覆盖映射。
 
-	给定 \(x\in X\) 及一条从 \(x_0\) 到 \(x\) 的道路 \(\alpha\)，沿 \(\alpha\) 提升给出纤维 \(S\rightarrow p^{-1}(x)\) 的双射，其逆由反路提升给出。另一方面，\(E_S\) 中 \(x\) 上方的点也唯一写成 \([s,[\alpha]]\)。所以 \(\bar F\) 在每个纤维上双射，因而全局双射。它在足够小的共同均匀覆盖邻域上逐片等于两张同胚片之间的坐标对应，故为局部同胚；双射局部同胚是同胚。因此找回了原覆盖。
+	取 \(x_0\) 的均匀覆盖邻域，并选 \(V\) 使 \(\widetilde x_0\in V\)。由上述分解，\(s\mapsto[s,\widetilde x_0]\) 是 \(S\) 到 \(p_S^{-1}(x_0)\) 的双射。设 \(g=[\gamma]\)，在万有覆盖中从 \(\widetilde x_0\) 出发提升 \(\gamma\)，得到 \(\widetilde\gamma\)。由道路类模型，\(\widetilde\gamma(1)=[\gamma]=L_g\widetilde x_0\)。道路 \(t\mapsto[s,\widetilde\gamma(t)]\) 连续，投影为 \(\gamma\)，故是 \(\gamma\) 从 \([s,\widetilde x_0]\) 出发的提升。由式\eqref{g1:eq:associated-cover-relation}，其终点是
+	\[
+		[s,\widetilde\gamma(1)]=[s,L_g\widetilde x_0]=[s\cdot g,\widetilde x_0].
+	\]
+	这就验证了基点纤维上的单值右作用恰好是给定的右作用。
 
-	最后，覆盖同构限制到基点纤维后与道路提升相容，故是右 \(G\) 集合的同构。反过来，右等变双射 \(\phi:S\rightarrow S'\) 使 \((s,u)\mapsto(\phi(s),u)\) 与轨道关系相容，下降为 \(E_S\rightarrow E_{S'}\) 的同构，逆映射由 \(\phi^{-1}\) 给出。
+	现在从覆盖 \(p:E\to X\) 出发，令 \(S=p^{-1}(x_0)\) 带单值右作用。万有覆盖空间 \(\widetilde X\) 单连通，且由\cref{g1:prop:covering-local-properties}知它局部道路连通。因此 \(\widetilde p_*\pi_1(\widetilde X,\widetilde x_0)\) 是平凡子群，包含在每个 \(p_*\pi_1(E,s)\) 中。由\cref{g1:thm:lifting-criterion}，对每个 \(s\in S\) 都有唯一连续映射 \(F_s:\widetilde X\to E\)，使 \(p\circ F_s=\widetilde p\) 且 \(F_s(\widetilde x_0)=s\)。将 \(\alpha\) 在万有覆盖中从 \(\widetilde x_0\) 出发的提升与 \(F_s\) 复合，就得到 \(\alpha\) 在 \(E\) 中从 \(s\) 出发的提升，其终点为 \(F_s([\alpha])\)。
+
+	令 \(F(s,u)=F_s(u)\)。由于 \(S\) 离散，\(F:S\times\widetilde X\to E\) 在各开集 \(\{s\}\times\widetilde X\) 上连续，故连续。若 \(g=[\gamma]\)，则从 \(s\cdot g^{-1}\) 出发提升 \(\gamma*\alpha\) 时，前一段的终点是 \((s\cdot g^{-1})\cdot g=s\)，后一段的终点就是 \(F_s([\alpha])\)。于是
+	\[
+		F(s\cdot g^{-1},L_g[\alpha])=F_s([\alpha])=F(s,[\alpha]).
+	\]
+	由\cref{g1:prop:quotient-descent}，\(F\) 诱导连续映射 \(\bar F:E_S\to E\)，且 \(p\circ\bar F=p_S\)。
+
+	对任意 \(x\in X\)，选一条从 \(x_0\) 到 \(x\) 的道路 \(\alpha\)。如同上面对基点纤维的论证，\(p_S^{-1}(x)\) 中的每个点都可唯一写成 \([s,[\alpha]]\)。它在 \(\bar F\) 下的像 \(F_s([\alpha])\) 是沿 \(\alpha\) 从 \(s\) 出发提升的终点。将提升反向便得到反路的提升，所以沿 \(\alpha\) 与沿 \(\bar\alpha\) 提升给出的两条纤维之间的映射互逆。因此 \(s\mapsto F_s([\alpha])\) 是 \(S\) 到 \(p^{-1}(x)\) 的双射。由此 \(\bar F\) 在每条纤维上是双射，故在整个空间上是双射。
+
+	最后验证 \(\bar F\) 为同胚。每个底点都有被 \(p_S,p\) 同时均匀覆盖的道路连通开邻域 \(U\)，因为可在两个均匀覆盖邻域的交中用局部道路连通性缩小邻域。取 \(p_S\) 在 \(U\) 上方的一张覆盖片 \(W\)。由于 \(W\) 连通，\(\bar F(W)\) 必包含在 \(p\) 的某一张覆盖片 \(W'\) 中，否则各片会把它分开。于是 \(\bar F|_W=(p|_{W'})^{-1}\circ p_S|_W\) 是 \(W\) 到 \(W'\) 的同胚。因此 \(\bar F\) 是开映射，结合连续性与双射性知它是覆盖同构。
+
+	若两个覆盖同构，则同构把环路的提升送到同一环路从对应起点出发的提升，因而在基点纤维上给出等变双射。反过来，若 \(\phi:S\to S'\) 是等变双射，则 \(\phi(s\cdot g^{-1})=\phi(s)\cdot g^{-1}\)，故 \((s,u)\mapsto(\phi(s),u)\) 把同一轨道中的点送到同一轨道中。它诱导连续映射 \([s,u]\mapsto[\phi(s),u]\)，保持投影，且由 \(\phi^{-1}\) 诱导的连续映射是它的逆映射。故两个覆盖同构。
 \end{proof}
 
-若允许空总空间，空集合也对应一个空的局部覆盖；本章覆盖按满射定义，所以定理明确使用非空 \(S\)。在连通情形，传递右 \(G\) 集合写成 \(H\backslash G\)，便恢复\cref{g1:thm:based-covering-classification}的子群分类。这里的重建还保留了不同轨道，因此同时处理不连通覆盖。
+由于本章的覆盖映射按定义是满射，非空底空间上的基点纤维不能取空集。若作用传递，选定 \(s\in S\) 并记其稳定子群为 \(H\)，由\cref{g1:prop:monodromy-components}可把 \(S\) 写成 \(H\backslash G\)。此时式\eqref{g1:eq:associated-cover-relation}把 \([Hg,[\alpha]]\) 写成 \([H,L_g[\alpha]]\)。对终点相同的两条道路 \(\alpha,\beta\)，有
+\[
+	[H,[\alpha]]=[H,[\beta]]
+	\quad\Longleftrightarrow\quad [\alpha*\bar\beta]\in H.
+\]
+事实上，把 \([\beta]\) 送到 \([\alpha]\) 的唯一群元是 \(g=[\alpha*\bar\beta]\)，而它保持第一坐标 \(H\) 当且仅当 \(Hg^{-1}=H\)，即 \(g\in H\)。这正是\cref{g1:thm:subgroup-covering}的等价关系，所得带基点覆盖由\cref{g1:thm:based-covering-classification}知与 \(E_H\) 同构。若作用有多个轨道，各轨道就分别给出一个连通分支。
+
+\ProseParagraphBreak
+
+重建定理中，半局部单连通性用于保证道路类万有覆盖的存在。若已有一个覆盖，只想从单值作用求出覆盖变换群，就可直接沿道路延拓纤维上的置换，不必先构造万有覆盖。
 
 \begin{corollary}\label{g1:cor:deck-centralizer}
-	设 \(X\) 为道路连通且局部道路连通的拓扑空间，\(p:E\to X\) 为覆盖。固定 \(x_0\in X\)，令 \(S=p^{-1}(x_0)\)、\(G=\pi_1(X,x_0)\)，并由道路提升终点给出 \(G\) 在 \(S\) 上的单值右作用。则 \(p\) 的覆盖变换群经限制到 \(S\)，同构于 \(S\) 上与全部单值置换交换的置换群。
+	设 \(X\) 道路连通且局部道路连通，\(p:E\to X\) 为覆盖映射。固定 \(x_0\in X\)，记 \(S=p^{-1}(x_0)\)、\(G=\pi_1(X,x_0)\)，令 \(M_g(s)=s\cdot g\) 为单值置换。限制映射 \(D\mapsto D|_S\) 给出群同构
+	\[
+		\operatorname{Deck}(p)\cong
+		\{T\in\operatorname{Sym}(S):T\circ M_g=M_g\circ T\text{ 对所有 }g\in G\}.
+	\]
+	右端称为单值置换在 \(\operatorname{Sym}(S)\) 中的中心化子。
 \end{corollary}
 \begin{proof}
-	覆盖变换将从 \(s\) 出发的道路提升送到从 \(T(s)\) 出发的提升，因此 \(T(s\cdot g)=T(s)\cdot g\)。反过来，设 \(T\) 是满足此等式的纤维置换。每个 \(e\in E\) 都可写成一条从 \(s\in S\) 出发的道路提升的终点：先选从 \(x_0\) 到 \(p(e)\) 的道路 \(\alpha\)，从 \(e\) 提升其反路即可找到 \(s\)。定义 \(\widehat T(e)\) 为 \(\alpha\) 从 \(T(s)\) 出发的提升终点。若同一个 \(e\) 也由道路 \(\beta\) 从 \(t\in S\) 提升得到，则 \(s\cdot[\alpha*\bar\beta]=t\)；等变性给出 \(T(s)\cdot[\alpha*\bar\beta]=T(t)\)，所以从 \(T(s)\) 提升 \(\alpha\) 与从 \(T(t)\) 提升 \(\beta\) 有相同终点。这证明定义与选择无关。
+	设 \(D\in\operatorname{Deck}(p)\)。由于 \(p\circ D=p\)，\(D\) 限制在 \(S\) 上是双射。由提升唯一性，\(D\) 将从 \(s\) 出发的环路提升送到从 \(D(s)\) 出发的同一环路的提升，故 \(D(s\cdot g)=D(s)\cdot g\)。限制映射保持复合，因此是到上述中心化子的群同态。
 
-	由局部道路连通性，可取道路连通的均匀覆盖邻域 \(U\)。若 \(V\) 是 \(U\) 上方的一片，则用一条固定道路抵达 \(V\) 后，再在 \(U\) 内连接各点，上述构造表明 \(\widehat T\) 在 \(V\) 上等于 \((p|_W)^{-1}\circ p|_V\)，其中 \(W\) 是另一张覆盖片。因此 \(\widehat T\) 连续。对 \(T^{-1}\) 作同样构造，所得映射与 \(\widehat T\) 互逆，故 \(\widehat T\) 是覆盖变换。扩张唯一：每一点都是某条从基点纤维出发的提升道路的终点，而该终点的像已由纤维置换决定。限制与扩张保持函数复合，所以给出群同构。
+	反过来，设 \(T:S\to S\) 为与每个 \(M_g\) 交换的置换。对道路 \(\alpha\)，记 \(P_\alpha\) 为沿 \(\alpha\) 提升所得的起点纤维到终点纤维的双射，其逆是 \(P_{\bar\alpha}\)。给定 \(e\in E\)，从 \(x_0\) 到 \(p(e)\) 取一条道路 \(\alpha\)，令 \(s=P_{\bar\alpha}(e)\)，则 \(e=P_\alpha(s)\)。若 \(T\) 可延拓为覆盖变换 \(\widehat T\)，由提升唯一性只能有
+	\[
+		\widehat T(e)=P_\alpha(T(s)).
+	\]
+
+	若也有 \(e=P_\beta(t)\)，其中 \(\beta\) 从 \(x_0\) 到 \(p(e)\)，则 \(P_{\bar\beta}P_\alpha(s)=t\)。这个复合就是环路 \(\alpha*\bar\beta\) 的单值置换。由交换条件，\(P_{\bar\beta}P_\alpha(T(s))=T(t)\)。两端作用 \(P_\beta\) 得 \(P_\alpha(T(s))=P_\beta(T(t))\)。故上式与道路的选择无关，定义了保持投影的映射 \(\widehat T\)。取常值道路即知 \(\widehat T|_S=T\)。
+
+	在 \(p(e)\) 处选取道路连通的均匀覆盖邻域 \(U\)，记包含 \(e,\widehat T(e)\) 的覆盖片分别为 \(V,W\)。对 \(e'\in V\)，在 \(U\) 中取从 \(p(e)\) 到 \(p(e')\) 的道路 \(\delta\)。由 \(p|_V\) 是同胚，\(\delta\) 从 \(e\) 出发的提升终点是 \(e'\)，故 \(e'=P_{\alpha*\delta}(s)\)。从 \(T(s)\) 出发沿 \(\alpha*\delta\) 提升时，先到达 \(\widehat T(e)\)，再在 \(W\) 中沿 \((p|_W)^{-1}\circ\delta\) 行进。因此
+	\[
+		\widehat T|_V=(p|_W)^{-1}\circ p|_V,
+	\]
+	从而 \(\widehat T\) 连续。置换 \(T^{-1}\) 也与每个 \(M_g\) 交换，同法得到的连续映射把 \(P_\alpha(T(s))\) 送回 \(P_\alpha(s)\)，故与 \(\widehat T\) 互逆。这样每个 \(T\) 都恰有一个延拓，所求同构得证。
 \end{proof}
 
-单值作用和覆盖变换作用因此不是同一件事。前者由底空间环路推动纤维点，后者是整个覆盖保持投影的对称；后者必须与前者交换。
+在上述底空间条件下，单值作用在基点纤维上传递等价于覆盖空间连通。对连通覆盖，由\cref{g1:def:normal-covering}，覆盖变换群在纤维上传递等价于覆盖正规。下面的图覆盖将给出一个单值作用传递而覆盖变换群平凡的例子。
 
-\subsection{环面、曲面及图覆盖的计算}
+\subsection{曲面与图的覆盖}
 \label{g1:subsec:0505:04}
 
-先看环面。由\cref{g1:prop:product-fundamental}，\(\pi_1(T^2)\cong\mathbb Z^2\)，而逐坐标指数映射
+基本群有了生成元和关系式，就可以为每个生成元指定纤维上的置换，再逐条检验关系式。对环面，这个条件是两个置换可交换。对二圈图，两个生成元的置换则可以独立选取。
+
+\ProseParagraphBreak
+
+由\cref{g1:thm:circle-fundamental,g1:prop:product-fundamental}，\(\pi_1(T^2,(1,1))\cong\mathbb Z^2\)。考虑逐坐标的指数映射
 \[
 	P:\mathbb R^2\longrightarrow T^2,\qquad P(u,v)=(e^{2\pi iu},e^{2\pi iv})
 \]
-为万有覆盖：两个圆周覆盖片的积给出覆盖局部形式，\(\mathbb R^2\) 凸而单连通。覆盖变换群是整数平移。对子群 \(H\le\mathbb Z^2\)，得到连通覆盖 \(\mathbb R^2/H\rightarrow T^2\)，纤维为 \(H\backslash\mathbb Z^2\)。因为底群交换，这些连通覆盖全部正规。
-
-\begin{example}\label{g1:exm:torus-six-cover}
-	取 \(H=\langle(2,0),(1,3)\rangle\)。线性映射 \(A(u,v)=(2u+v,3v)\) 将 \(\mathbb Z^2\) 映到 \(H\)，并诱导同胚 \(\mathbb R^2/\mathbb Z^2\rightarrow\mathbb R^2/H\)。所以相应覆盖可写成
-	\[
-		f:T^2\longrightarrow T^2,\qquad f(z,w)=(z^2w,w^3).
-	\]
-	每个陪集都有唯一代表 \((r,s)\)，其中 \(r=0,1\)，\(s=0,1,2\)：先用 \((1,3)\) 把第二坐标约化到这三个值，再用 \((2,0)\) 约化第一坐标；若两个代表之差在 \(H\)，第二坐标差迫使 \((1,3)\) 的系数为零，再由第一坐标得到两代表相同。因此叶数为 \(6\)。
-
-	令 \(e_1=(1,0),e_2=(0,1)\)。商群中 \(2e_1=0\)、\(e_1+3e_2=0\)，所以 \(e_1=-3e_2\)，全群由 \(e_2\) 生成且有六个元素，即覆盖变换群为 \(\mathbb Z/6\mathbb Z\)。沿两个圆周生成环路的单值分别是陪集加 \(e_1,e_2\)，在这一循环编号下分别为加 \(3\)、加 \(1\)。这同时给出了覆盖公式、叶数、单值与覆盖变换群。
-\end{example}
-
-对由标准边字
-\[
-	[a_1,b_1]\cdots[a_g,b_g],\qquad [a,b]=aba^{-1}b^{-1},
-\]
-得到的可定向多边形曲面模型 \(\Sigma_g\)，先对其 \(2g\) 条边组成的一点并图使用\cref{g1:prop:graph-fundamental}，再由\cref{g1:prop:attach-disk}沿该边字附着圆盘，就得到以这些生成元和该关系为展示的基本群（\(g\ge1\)）。构造 \(n\) 叶覆盖时，可在 \(S=\{1,\ldots,n\}\) 上指定各生成元的右置换；唯一需要检查的关系是按该边字依次作用后恒等。这保证自由群作用通过所展示的商群下降，再由\cref{g1:thm:monodromy-reconstruction}得到覆盖。生成置换的轨道决定覆盖的连通分支。
+它是两个圆周覆盖的积，在两个均匀覆盖开弧的乘积上，各坐标覆盖片的乘积就给出所需的覆盖分解。由于 \(\mathbb R^2\) 凸，因而单连通，\(P\) 是万有覆盖。其纤维正是整数格 \(\mathbb Z^2\) 的平移轨道。各整数平移都是覆盖变换，且在每条纤维上传递。由\cref{g1:prop:deck-determined}，它们给出了全部覆盖变换。
 
 \ProseParagraphBreak
-例如 \(g\ge1\) 时，令 \(a_1\) 作 \(n\)-循环，其余 \(a_i,b_i\) 全部恒等。每个交换子作用都恒等，所以关系满足；\(n\)-循环使作用传递，故得到连通 \(n\) 叶覆盖。单值通过满同态 \(\pi_1(\Sigma_g)\rightarrow\mathbb Z/n\mathbb Z\) 的正则作用给出，稳定子群就是该同态的核，因而此覆盖正规，覆盖变换群为 \(\mathbb Z/n\mathbb Z\)。
+
+给定子群 \(H\le\mathbb Z^2\)，令 \(H\) 按平移作用于 \(\mathbb R^2\)。映射 \(P\) 在每个 \(H\)-轨道上取常值，诱导出
+\[
+	P_H:\mathbb R^2/H\longrightarrow T^2,\qquad [u,v]\longmapsto P(u,v).
+\]
+取上述两个小开弧的积，在 \(\mathbb R^2\) 中选定其上方的一张覆盖片。其余各片由整数平移得到，取商后两片的像相同当且仅当平移向量之差在 \(H\) 中。不同陪集对应的像互不相交，每个像都开且同胚地映到开弧之积上，因为轨道投影是开映射且在每张片上单射。故 \(P_H\) 是覆盖。其总空间是 \(\mathbb R^2\) 的连续像，因而连通。
+
+\ProseParagraphBreak
+
+基点 \((1,1)\) 上方的纤维是 \(\mathbb Z^2/H\)。由各坐标上的绕数公式，代表 \((m,n)\in\mathbb Z^2\) 的环路在万有覆盖中提升后，终点减去起点等于 \((m,n)\)，故在商覆盖中的单值作用是加上 \((m,n)\) 的陪集。零陪集的稳定子群正是 \(H\)。由\cref{g1:thm:based-covering-classification}，这样得到环面的全部连通覆盖。又因 \(\mathbb Z^2\) 交换，每个子群都正规，由\cref{g1:thm:normal-covering-deck}，这些覆盖都正规，覆盖变换群为 \(\mathbb Z^2/H\)。
+
+\begin{example}\label{g1:exm:torus-six-cover}
+	取 \(H=\langle(2,0),(1,3)\rangle\le\mathbb Z^2\)。可逆线性映射 \(A(u,v)=(2u+v,3v)\) 把 \(\mathbb Z^2\) 同构地映到 \(H\)，因为它把标准基送到给出的两个生成元。于是 \(A,A^{-1}\) 在商空间上诱导互逆的同胚，从而可用 \(\mathbb R^2/\mathbb Z^2\cong T^2\) 表示总空间 \(\mathbb R^2/H\)。在此表示下，投影 \(P_H\) 把 \(P(u,v)\) 送到 \(P(2u+v,3v)\)。令 \(z=e^{2\pi iu}\)、\(w=e^{2\pi iv}\)，就得到
+	\[
+		f:T^2\longrightarrow T^2,\qquad f(z,w)=(z^2w,\,w^3).
+	\]
+	为求叶数，先在 \(\mathbb Z^2\) 中对 \((m,n)\) 减去适当整数倍的 \((1,3)\)，把第二坐标化为 \(s\in\{0,1,2\}\)，再减去适当整数倍的 \((2,0)\)，把第一坐标化为 \(r\in\{0,1\}\)。若 \((r,s)-(r',s')=a(2,0)+b(1,3)\)，其中 \(a,b\in\mathbb Z\)，则 \(|s-s'|=3|b|\le2\)，故 \(b=0\)。于是 \(|r-r'|=2|a|\le1\)，又得 \(a=0\)。因此这六个代表两两不同余，覆盖有六叶。
+
+	记 \(e_1=(1,0)\)、\(e_2=(0,1)\)。在 \(\mathbb Z^2/H\) 中有 \(2e_1\equiv0\)、\(e_1+3e_2\equiv0\pmod H\)，故 \(e_1\equiv-3e_2\) 且 \(6e_2\equiv0\)。整个商群由 \(e_2\) 的陪集生成，又恰有六个元素，故覆盖变换群同构于 \(\mathbb Z/6\mathbb Z\)。以 \(ke_2\) 的陪集为第 \(k\) 个纤维点，两条正向坐标环路的单值作用分别是 \(k\mapsto k+3\) 和 \(k\mapsto k+1\)，前者是三个不相交的对换之积，后者是一个六循环。
+\end{example}
+
+再看由标准边字 \([a_1,b_1]\cdots[a_g,b_g]\) 粘出的可定向闭曲面 \(\Sigma_g\)，其中 \(g\ge1\)，\([a,b]=aba^{-1}b^{-1}\)。多边形的 \(4g\) 条边成对识别后得到 \(2g\) 条环边，所有顶点合为一点。由\cref{g1:prop:graph-fundamental,g1:prop:attach-disk}，先取这 \(2g\) 条环边构成的图，再沿边字附着一张圆盘，就得到
+\[
+	\pi_1(\Sigma_g)\cong
+	\langle a_1,b_1,\ldots,a_g,b_g\mid [a_1,b_1]\cdots[a_g,b_g]=1\rangle.
+\]
+
+在 \(S=\{1,\ldots,n\}\)（\(n\ge1\)）上为每个生成元指定一个置换，逆元对应逆置换。按边字从左到右依次作用，若最后每个点都回到自身，这些置换就给出基本群的右作用。事实上，先在自由群上按字的顺序作用，相邻逆字母的作用相互抵消。关系字若作用为恒等置换，其逆、共轭及这些字的乘积也都作用为恒等置换，所以作用可下降到上述展示的群。曲面连通且每一点都有开圆盘邻域，因而道路连通、局部道路连通且半局部单连通。由\cref{g1:thm:monodromy-reconstruction,g1:prop:monodromy-components}，这样就得到 \(\Sigma_g\) 的 \(n\) 叶覆盖，各个轨道分别对应覆盖空间的连通分支。
+
+\ProseParagraphBreak
+
+例如，令 \(a_1\) 作用为循环 \((1\,2\,\cdots\, n)\)，其余生成元都作用为恒等置换。每个换位子的作用都是恒等置换，而 \(a_1\) 的幂可把纤维中的任一点送到任意另一点，故覆盖连通。将 \(a_1\) 送到 \(1\)、其余生成元送到 \(0\)，得到满同态 \(\pi_1(\Sigma_g)\to\mathbb Z/n\mathbb Z\)。每个纤维点的稳定子群恰为这个同态的核，因为循环的 \(k\) 次幂固定一点当且仅当 \(n\mid k\)。于是该覆盖正规，覆盖变换群同构于 \(\mathbb Z/n\mathbb Z\)。
+
+\ProseParagraphBreak
+
+在上面的曲面例子中，单值作用和覆盖变换群的作用都传递。下面选取两个不交换的置换，构造一个连通而不正规的图覆盖。
 
 \begin{example}\label{g1:exm:three-sheet-graph}
-	设 \(B\) 为两个圆周 \(a,b\) 在一点相接的图，\(\pi_1(B)=F(a,b)\)。在三个纤维点上规定右置换
+	设二圈图 \(B\) 由两条有向环边 \(a,b\) 在唯一的顶点 \(v\) 处粘成。由\cref{g1:prop:graph-fundamental}，\(\pi_1(B,v)=F(a,b)\) 是秩为 \(2\) 的自由群。在三元集合 \(S=\{1,2,3\}\) 上取两个对换，规定
 	\[
 		s\cdot a=(12)(s),\qquad s\cdot b=(23)(s).
 	\]
-	自由群没有关系，故这给出一个右作用：一个字从左到右逐个作用即可。构造覆盖图时，在顶点 \(1,2,3\) 之间，为每个 \(s\) 放一条从 \(s\) 到 \(s\cdot a\) 的有向 \(a\)-边，再放一条从 \(s\) 到 \(s\cdot b\) 的有向 \(b\)-边。每条边按参数同胚地映到基图相应边的内部。
+	由于 \(F(a,b)\) 是自由群，这两个置换唯一确定一个右作用。可以直接画出相应的覆盖图，见\cref{g1:fig:three-sheet-graph}。取顶点集 \(S\)，从每个顶点 \(s\) 各作一条标记为 \(a\) 的有向边通向 \(s\cdot a\)，一条标记为 \(b\) 的有向边通向 \(s\cdot b\)。例如 \(1\) 到 \(2\) 与 \(2\) 到 \(1\) 的两条 \(a\)-边是不同的边。把所有顶点映到 \(v\)，将每条边按参数和方向映到 \(B\) 中同标记的边。
 
-	在每个顶点附近，各有一条 \(a\)-边进入、一条 \(a\)-边离开，以及对应的两条 \(b\)-半边；环边也分别贡献进入、离开的半边。因此顶点的小星形邻域同胚地映到基图基点的小星形邻域，边内部也显然满足覆盖条件，得到三叶图覆盖。两次换位生成传递作用，所以覆盖连通。图有三个顶点和六条边，由\cref{g1:prop:graph-fundamental}，其基本群为秩 \(6-3+1=4\) 的自由群。
+	底图中每条边内部的原像是三个互不相交的开区间，每个都同胚地映到该边内部。为检查顶点附近的覆盖条件，把每条边参数化为 \([0,1]\)，在底图中取由 \(v\) 和各边两端长度小于 \(1/3\) 的部分组成的星形开邻域。由于两个置换都是双射，每个顶点处每种标记各有一条边进入、一条边出发。若是自环，这两段来自同一条边的两端。因此这个开邻域的原像是三个互不相交的星形开邻域，每一个都按各段的参数同胚地映到底图的开邻域上。这就得到三叶覆盖，沿 \(a,b\) 提升的终点也恰好给出指定的置换。
 
-	单值置换生成 \(S_3\)，但覆盖变换群平凡。事实上，若置换 \(T\) 同时与 \((12)\)、\((23)\) 交换，它必须分别保留二者唯一的不动点 \(3,1\)，于是也固定 \(2\)，所以 \(T=\operatorname{id}\)。由\cref{g1:cor:deck-centralizer}，覆盖没有非平凡覆盖变换。覆盖连通只说明单值传递，并不保证覆盖变换能把任意纤维点送到另一个。
+	先作用 \(a\) 可从 \(1\) 到 \(2\)，再作用 \(b\) 可从 \(2\) 到 \(3\)，故作用传递。底图道路连通且局部道路连通，由\cref{g1:prop:monodromy-components}知覆盖图连通。覆盖图有 \(3\) 个顶点和 \(6\) 条边，由\cref{g1:prop:graph-fundamental}，其基本群是秩 \(6-3+1=4\) 的自由群 \(F_4\)。
+
+	由\cref{g1:cor:deck-centralizer}，覆盖变换群同构于同时与 \((12)\)、\((23)\) 交换的置换所成的群。若 \(T\) 与 \((12)\) 交换，则 \((12)(T(3))=T((12)(3))=T(3)\)，故 \(T(3)\) 只能是 \((12)\) 唯一的固定点 \(3\)。同理，与 \((23)\) 交换给出 \(T(1)=1\)。于是 \(T(2)=2\)，故 \(T\) 是恒等置换。覆盖变换群是平凡群，在三个纤维点上不传递，所以这个连通覆盖不正规。
 \end{example}
 
 \begin{figure}[htbp]
 	\centering
 	\input{Figures/Chapter05-GraphCover}
-	\caption{二圈图的三叶覆盖。蓝色边标记 \(a\)，红色边标记 \(b\)；同一对顶点间的两条反向边是两条不同的边。每个顶点都有各标记的一入一出，纤维置换分别为 \((12)\) 与 \((23)\)。}
+	\caption{二圈图的三叶覆盖。蓝色边标记 \(a\)，红色边标记 \(b\)。同一对顶点间的两条反向边是两条不同的边。每个顶点都有各标记的一入一出，纤维置换分别为 \((12)\) 与 \((23)\)。}
 	\label{g1:fig:three-sheet-graph}
 \end{figure}
 
-这些例子显示两种计算可以相互检查。先从图形或粘合求基本群，再用它在纤维上的作用建立覆盖；反过来，提升终点、叶数和覆盖变换又能检验原来的群与关系。关于覆盖、群作用和图的进一步阅读，可参阅\cite[第1.3节; 第1.A节]{Hatcher2002}。
+环面的六叶覆盖和二圈图的三叶覆盖都连通，前者的覆盖变换可以把任一纤维点送到同一纤维中的任意另一点，后者的覆盖变换却只能固定每个点。由单值置换判别连通性时，要看这些置换生成的群的轨道。判别连通覆盖的正规性时，要看与这些置换都交换的置换所成的群是否传递。关于覆盖分类、图覆盖和群作用的进一步讨论，可参阅\cite[第1.3节; 第1.A节]{Hatcher2002}。

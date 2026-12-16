@@ -5,26 +5,31 @@
 
 % 纲要内容开始
 % 
-% * 零边界和零均值两种版本
-% * 连通性及常数核
-% * 从局部球到整体的覆盖论证
-% * Poincaré 常数的尺度与几何控制
+% * 零迹与零均值条件
+% * 弱梯度的零空间
+% * 紧连通流形上的 Poincaré 不等式
+% * Poincaré 常数的几何估计
 % 
 % 纲要内容结束
 
 \section{Poincaré 不等式}
 \label{g3:sec:1104}
 
-控制导数只能控制函数的变化，不能直接控制加在函数上的常数。\term[Poincare bu deng shi]{Poincaré 不等式}[Poincaré inequality]由梯度估计函数本身，须给出一个归一化条件：在边界处取零，或把平均值减去。局部不等式由线段上的积分得到；到了整个流形，还要比较相邻坐标片上各自减去的常数。这个比较也说明，不等式中的常数究竟记录了哪些几何信息。
+给函数加上任意常数，梯度都不变。要用梯度控制函数本身，就要消除这种自由度，例如要求边界取零，或者减去平均值。这就得到两种常用的\term[Poincare bu deng shi]{Poincaré 不等式}[Poincaré inequality]\footnote{庞加莱（Jules Henri Poincaré，1854--1912），法国数学家，研究微分方程与动力系统，是代数拓扑的奠基者之一。}。在凸区域中，沿线段积分便能控制函数值的差。在流形上，还要比较各坐标片中分别减去的平均值，这一步将说明片与片怎样相交会影响估计常数。
 
-\subsection{零边界和零均值两种版本}
+\subsection{零迹与零均值条件}
 \label{g3:subsec:1104:01}
-对正测度、有限测度的集合 \(A\)，记
+
+设 \(A\) 为可测集，\(0<\mu(A)<\infty\)。对 \(u\in L^1(A,\mu)\)，记
 \[
 	u_A=\frac1{\mu(A)}\int_Au\,\mathrm d\mu.
 \]
-在 Euclid 空间用 \(\mathrm dx\)，在黎曼流形用 \(\mu_g\)。这里的平均值是标量函数的平均；一般向量丛的不同纤维不能直接相加。
+在 Euclid 空间中取 Lebesgue 测度，在黎曼流形上取体积密度 \(\mu_g\) 给出的测度。这里取平均的是标量函数，一般向量丛中属于不同纤维的向量不能直接相加。
 \symidx{\(u_A\)：函数在集合 \(A\) 上的平均值}
+
+\ProseParagraphBreak
+
+对 \(1\le p<\infty\) 和任意开集 \(\Omega\subset\mathbb R^n\)，这里的零边界条件是指 \(u\in W^{1,p}_0(\Omega)\)，即能用内部紧支光滑函数作 \(W^{1,p}\) 逼近。对有界 \(C^1\) 域，\cref{g3:thm:zero-trace-characterization}将证明这一条件等价于迹为零。
 
 \begin{theorem}[Poincaré 不等式]\label{g3:thm:poincare-zero-boundary}
 	设 \(\Omega\subset\mathbb R^n\) 为开集，\(n\ge1\)、\(1\le p<\infty\)。若存在单位向量 \(e\) 及实数 \(a<b\)，使 \(a<x\cdot e<b\) 对一切 \(x\in\Omega\) 成立，则每个 \(u\in W^{1,p}_0(\Omega)\) 都满足
@@ -32,26 +37,30 @@
 		\|u\|_{L^p(\Omega)}\le(b-a)\|\partial_eu\|_{L^p(\Omega)}
 		\le(b-a)\|\mathrm D u\|_{L^p(\Omega)}.
 	\end{equation}
-	特别地，每个有界开集都满足零边界版本，无需另加边界光滑性。
+	特别地，每个有界开集都满足这种零边界不等式，无需另加边界光滑性。
 \end{theorem}
 \begin{proof}
-	旋转坐标使 \(e\) 为第一坐标方向。先取 \(u\in C_c^\infty(\Omega)\)，将它在 \(\mathbb R^n\setminus\Omega\) 上补为零。这个补零函数仍光滑。对固定 \(x'=(x_2,\ldots,x_n)\)，微积分基本定理和 Hölder 不等式给出
+	取正交坐标使 \(e\) 为第一坐标方向。先取 \(u\in C_c^\infty(\Omega)\)，将它在 \(\mathbb R^n\setminus\Omega\) 上补为零，所得补零函数在全空间上依然光滑。固定 \(x'=(x_2,\ldots,x_n)\)，因 \(u(a,x')=0\)，对 \(a<t<b\) 有
+	\[
+		u(t,x')=\int_a^t\partial_1u(s,x')\,\mathrm ds.
+	\]
+	取绝对值再用 Hölder 不等式，得到
 	\[
 		|u(t,x')|\le\int_a^b|\partial_1u(s,x')|\,\mathrm ds,
 		\qquad
 		|u(t,x')|^p\le(b-a)^{p-1}\int_a^b|\partial_1u(s,x')|^p\,\mathrm ds.
 	\]
-	对 \(t\in(a,b)\) 再积分，得到因子 \((b-a)^p\)；随后对 \(x'\) 积分并开 \(p\) 次方，便得结论。\(p=1\) 时同样成立，不需要共轭指数有限。最后按 \(W^{1,p}_0\) 的定义取紧支光滑逼近，把不等式传到极限。
+	对 \(t\in(a,b)\) 再积分，得到因子 \((b-a)^p\)。随后对 \(x'\) 积分并开 \(p\) 次方，便得第一项估计。再用 \(|\partial_eu|\le|\mathrm D u|\) 即得第二项。\(p=1\) 时直接使用积分的三角不等式，\(n=1\) 时省去 \(x'\) 的积分。最后按 \(W^{1,p}_0\) 的定义取紧支光滑逼近，把不等式传到极限。
 \end{proof}
 
 \begin{proposition}\label{g3:prop:poincare-convex-mean}
-	设 \(\Omega\subset\mathbb R^n\) 为非空有界凸开集，\(D=\operatorname{diam}\Omega\)、\(1\le p<\infty\)，记 \(u_\Omega=|\Omega|^{-1}\int_\Omega u\,\mathrm dx\)。则每个 \(u\in W^{1,p}(\Omega)\) 都满足
+	设 \(\Omega\subset\mathbb R^n\) 为非空有界凸开集，\(n\ge1\)，\(D=\operatorname{diam}\Omega\)、\(1\le p<\infty\)，记 \(u_\Omega=|\Omega|^{-1}\int_\Omega u\,\mathrm dx\)。则每个 \(u\in W^{1,p}(\Omega)\) 都满足
 	\begin{equation}\label{g3:eq:poincare-convex-mean}
 		\|u-u_\Omega\|_{L^p(\Omega)}\le2^{n/p}D\|\mathrm D u\|_{L^p(\Omega)}.
 	\end{equation}
 \end{proposition}
 \begin{proof}
-	先取光滑函数。平均值和线段积分分别给出
+	先取 \(u\in C^\infty(\Omega)\cap W^{1,p}(\Omega)\)。将 \(u(x)-u_\Omega\) 写成 \(u(x)-u(y)\) 关于 \(y\) 的平均，再将 \(u(x)-u(y)\) 写成沿线段的导数积分。两次都用平均值估计 \(\bigl|\int f\,\mathrm d\nu\bigr|^p\le\int|f|^p\,\mathrm d\nu\)，其中 \(\nu\) 是概率测度，这由 Hölder 不等式得到。于是
 	\[
 	\begin{aligned}
 		\int_\Omega|u-u_\Omega|^p\,\mathrm dx
@@ -60,64 +69,71 @@
 		&\le D^p\int_0^1|\mathrm D u((1-t)y+tx)|^p\,\mathrm dt.
 	\end{aligned}
 	\]
-	第二式中整条线段留在 \(\Omega\)，这正是凸性的作用。为了避免换元在 \(t=0\) 处产生无界因子，将 \(t\) 积分分成两半。在 \(1/2\le t\le1\) 上固定 \(y\)，令 \(z=(1-t)y+tx\)，其 Jacobian 因子为 \(t^{-n}\le2^n\)，而 \(z\) 的范围仍在 \(\Omega\) 内，故
+	第二式中整条线段留在 \(\Omega\)，这正是凸性的作用。为了避免换元在 \(t=0\) 处产生无界因子，将 \(t\) 积分分成两半。在 \(1/2\le t\le1\) 上固定 \(y\)，令 \(z=(1-t)y+tx\)，此时 \(\mathrm dx=t^{-n}\,\mathrm dz\)，其中 \(t^{-n}\le2^n\)，而 \(z\) 的范围仍在 \(\Omega\) 内，故
 	\[
 		\int_{\Omega\times\Omega}|\mathrm D u((1-t)y+tx)|^p\,\mathrm dx\,\mathrm dy
 		\le2^n|\Omega|\int_\Omega|\mathrm D u|^p\,\mathrm dz.
 	\]
-	\(0\le t\le1/2\) 的部分交换 \(x,y\) 后相同。合并两段，抵消 \(|\Omega|\)，即得式\eqref{g3:eq:poincare-convex-mean}的 \(p\) 次方。\Cref{g3:thm:sobolev-smooth-density}允许在任意开集内部作 \(W^{1,p}\) 光滑逼近；平均值也随 \(L^p\) 收敛而收敛，所以不等式适用于全部 \(W^{1,p}\) 函数。
+	当 \(0\le t\le1/2\) 时改为固定 \(x\)，此时 \(\mathrm dy=(1-t)^{-n}\,\mathrm dz\)，仍有相同的上界。对 \(t\) 从 \(0\) 到 \(1\) 积分，代入前两式并抵消 \(|\Omega|\)，即得式\eqref{g3:eq:poincare-convex-mean}的 \(p\) 次方。由\cref{g3:thm:sobolev-smooth-density}，可在任意开集内部作 \(W^{1,p}\) 光滑逼近。又因 \(\Omega\) 测度有限，\(L^p\) 收敛蕴含 \(L^1\) 收敛，故平均值也收敛，不等式适用于全部 \(W^{1,p}\) 函数。
 \end{proof}
 
-在半径 \(r\) 的 Euclid 球上，右侧常数因而可取 \(2^{1+n/p}r\)。零边界版本通过补零确定了常数，零均值版本通过平均值确定了常数；两者都能使 \(\|\mathrm D u\|_{L^p}\) 成为相应子空间上的等价范数。
+在半径 \(r\) 的 Euclid 球上，右侧常数因而可取 \(2^{1+n/p}r\)。在球上的 \(W^{1,p}_0\) 和 \(W^{1,p}\) 的零均值子空间中，均有 \(\|u\|_{W^{1,p}}\le C\|\mathrm Du\|_{L^p}\)，所以梯度范数与完整的 \(W^{1,p}\) 范数等价。
 
-\subsection{连通性及常数核}
+\subsection{弱梯度的零空间}
 \label{g3:subsec:1104:02}
+
 连通性决定有多少个常数需要消除。这个事实对弱导数同样成立。
 
 \begin{proposition}\label{g3:prop:weak-gradient-constant}
-	设 \(M\) 为连通光滑黎曼流形，允许非紧，且 \(u\in W^{1,1}_{\mathrm{loc}}(M)\) 为实值或复值函数。若 \(\mathrm du=0\) 几乎处处，则 \(u\) 几乎处处等于一个常数。
+	设 \(M\) 为连通光滑黎曼流形，允许非紧或有边界，且 \(u\in W^{1,1}_{\mathrm{loc}}(M)\) 为实值或复值函数。若 \(\mathrm du=0\) 几乎处处，则 \(u\) 几乎处处等于一个常数。
 \end{proposition}
 \begin{proof}
-	在一个像为 Euclid 球的相对紧坐标片上，弱坐标变换把 \(\mathrm du=0\) 化为所有偏导数为零。由\cref{g3:prop:poincare-convex-mean}的 \(p=1\) 版本，\(u\) 在该坐标片几乎处处为常数。两个这样的片若相交，交集是非空开集，具有正体积，因而两常数相等。
+	若 \(M\) 为零维，连通性使它至多含一个点，结论成立。设维数为正。取可数个坐标片覆盖 \(M\)，使每片的闭包紧含于较大的坐标图内，坐标像为球或边界处的相对开半球。边界本身的体积为零。由弱导数的局部表达式\eqref{g3:eq:weak-connection-components}及\cref{g3:prop:weak-coordinate-change}，在球或半球的内部，\(u\) 的坐标表达属于 \(W^{1,1}\)，且弱偏导数全为零。由\cref{g3:prop:poincare-convex-mean}的 \(p=1\) 情形，\(u\) 在每片上几乎处处为常数。若两片相交，交集是非空相对开集，体积为正，因而两片上的常数相等。
 
-	把可以通过有限条相交坐标片链连接的片归为一类。各类的并都是开集，不同类互不相交；连通性使只有一类。因此全部局部常数相同。
+	把可用有限条相继相交的坐标片连起来的片归为一类。各类的并都是开集，且不同类的并互不相交。连通性使这些片都属于同一类，故全部局部常数相同。坐标覆盖可数，各片例外零测集的并仍为零测集，结论成立。
 \end{proof}
 
-若 \(M\) 有多个连通分支，则梯度的核由各分支上分别常值的函数组成。例如两个体积都为一的闭流形之不交并上，在两分支分别取 \(1\) 与 \(-1\)，所得函数总平均值为零、梯度为零，却不是零函数。总平均值条件因此不能替代逐分支归一化。
+若 \(M\) 有多个连通分支，则梯度的核由各分支上分别常值的函数组成。例如两个体积均为一的闭流形的不相交并上，在两分支分别取 \(1\) 与 \(-1\)，所得函数总平均值为零、梯度为零，却不是零函数。总平均值条件因此不能替代逐分支归一化。
 
 \ProseParagraphBreak
 
-对固定连通闭流形，考虑
+固定连通闭黎曼流形 \((M,g)\) 与 \(1\le p<\infty\)，考虑
 \[
-	W^{1,p}_{\mathrm{av}}(M)=\left\{u\in W^{1,p}(M):\int_Mu\mu_g=0\right\}.
+	W^{1,p}_{\mathrm{av}}(M)=\left\{u\in W^{1,p}(M):\int_Mu\,\mu_g=0\right\}.
 \]
-积分是连续线性泛函，所以这是闭子空间。要证明梯度范数与原范数等价，还须给出统一的不等式；“梯度的核只有常数”本身只是定性的唯一性。下面从局部估计直接构造这个常数。
+积分是连续线性泛函，所以这是闭子空间。梯度在该子空间上的零空间平凡，这只说明 \(\|\mathrm du\|_{L^p}\) 是范数。要证明它与原范数等价，还须给出统一的估计。下面从局部不等式直接构造估计常数。
 
-\subsection{从局部球到整体的覆盖论证}
+\subsection{紧连通流形上的 Poincaré 不等式}
 \label{g3:subsec:1104:03}
-取有限个坐标片 \(U_1,\ldots,U_N\) 覆盖闭流形，每个坐标像是 Euclid 球，且坐标映射延伸到较大的坐标片。坐标度量矩阵、逆矩阵与体积密度在各片闭包上有统一界。将\cref{g3:prop:poincare-convex-mean}转回流形，并比较坐标平均值与体积平均值，可得
+
+取有限个坐标片 \(U_1,\ldots,U_N\) 覆盖闭流形 \(M^n\)。选取坐标时使每个 \(\overline U_i\) 紧含于一个更大的坐标图内，且 \(U_i\) 的坐标像是半径为 \(r_i\) 的 Euclid 球。在 \(U_i\) 上取常数 \(0<\lambda_i\le\Lambda_i\)，使度量矩阵满足 \(\lambda_i I\le(g_{ab})\le\Lambda_i I\)。把\cref{g3:prop:poincare-convex-mean}转回流形，并把坐标平均值换成体积平均值，可得
 \begin{equation}\label{g3:eq:local-poincare-cover}
 	\|u-m_i\|_{L^p(U_i)}\le P_i\|\mathrm du\|_{L^p(U_i)},
 	\qquad m_i=u_{U_i}.
 \end{equation}
-这里 \(P_i\) 由坐标球半径、度量的上下界与 \(p\) 决定。平均值的更换只增加有限因子：对任意常数 \(a\)，Hölder 不等式给出
+为估计 \(P_i\)，先比较平均值。对任意常数 \(a\)，由 Hölder 不等式和三角不等式分别得到
 \[
 	|m_i-a|\,\operatorname{Vol}(U_i)^{1/p}\le\|u-a\|_{L^p(U_i)},
 	\qquad
 	\|u-m_i\|_{L^p(U_i)}\le2\|u-a\|_{L^p(U_i)}.
 \]
+取 \(a\) 为坐标球中的 Euclid 平均值。由度量界，体积密度相对于 \(\mathrm dx\) 的系数介于 \(\lambda_i^{n/2}\) 与 \(\Lambda_i^{n/2}\) 之间，且 \(|\mathrm Du|\le\sqrt{\Lambda_i}\,|\mathrm du|_g\)。因此将上述估计与坐标球上的不等式合用，可取
+\[
+	P_i=2^{2+n/p}r_i\sqrt{\Lambda_i}
+	\left(\frac{\Lambda_i}{\lambda_i}\right)^{n/(2p)}.
+\]
 
 \begin{theorem}\label{g3:thm:poincare-compact-connected}
-	设 \((M^n,g)\) 为非空、连通、紧且无边界的光滑黎曼流形，\(n\ge1\)、\(1\le p<\infty\)。记 \(u_M=\operatorname{Vol}_g(M)^{-1}\int_Mu\,\mathrm dV_g\)。则存在 \(C=C(M,g,p)\)，使每个实值或复值 \(u\in W^{1,p}(M)\) 满足
+	设 \((M^n,g)\) 为非空、连通、紧致且无边界的光滑黎曼流形，\(n\ge1\)、\(1\le p<\infty\)。记 \(u_M=\operatorname{Vol}_g(M)^{-1}\int_Mu\,\mu_g\)。则存在 \(C=C(M,g,p)\)，使每个实值或复值 \(u\in W^{1,p}(M)\) 满足
 	\begin{equation}\label{g3:eq:poincare-compact-connected}
 		\|u-u_M\|_{L^p(M)}\le C\|\mathrm du\|_{L^p(M)}.
 	\end{equation}
-	常数可由有限坐标覆盖的局部常数 \(P_i\)、各片体积及一个连接全部坐标片的相交链系中的交叠体积确定。
+	常数可由有限坐标球覆盖中式\eqref{g3:eq:local-poincare-cover}的局部常数 \(P_i\)、各片体积及连接各片所用的交叠区域的体积确定。
 \end{theorem}
 \begin{proof}
-	以坐标片为顶点，把非空相交的两片连边。这个有限图连通：否则不同图分支中的坐标片之并将把 \(M\) 分为互不相交的非空开集。固定根片 \(U_1\)，为每个 \(U_i\) 选一条连接到 \(U_1\) 的边路径。
+	以坐标片为顶点，把非空相交的两片连边。这个有限图连通。否则不同图分支中的坐标片之并将把 \(M\) 分为互不相交的非空开集。固定根片 \(U_1\)，为每个 \(U_i\) 选一条连接到 \(U_1\) 的边路径。
 
-	对一条边 \((i,j)\)，令 \(w_{ij}=\operatorname{Vol}(U_i\cap U_j)>0\)。在交集上对常数差积分，利用式\eqref{g3:eq:local-poincare-cover}，得到
+	记 \(m_i=u_{U_i}\)。对一条边 \((i,j)\)，令 \(w_{ij}=\operatorname{Vol}(U_i\cap U_j)>0\)。在交集上对常数差积分，利用式\eqref{g3:eq:local-poincare-cover}，得到
 	\[
 	\begin{aligned}
 		|m_i-m_j|w_{ij}^{1/p}
@@ -133,19 +149,20 @@
 	\[
 		\|u-m_1\|_{L^p(U_i)}\le(P_i+V_i^{1/p}A_i)\|\mathrm du\|_{L^p(M)}.
 	\]
-	覆盖整个 \(M\) 后，对这些估计的 \(p\) 次方求和，得到
+	由于每个点至少属于一片，对这些估计的 \(p\) 次方求和，得到
 	\[
 		\|u-m_1\|_{L^p(M)}\le C_0\|\mathrm du\|_{L^p(M)},
 		\qquad C_0=\left[\sum_{i=1}^N(P_i+V_i^{1/p}A_i)^p\right]^{1/p}.
 	\]
-	最后用体积平均值替换 \(m_1\)，由前述平均值估计至多增加因子二，即可取 \(C=2C_0\)。
+	最后用体积平均值替换 \(m_1\)，将前述平均值估计用于整个 \(M\)，所得上界至多增加因子二，即可取 \(C=2C_0\)。
 \end{proof}
 
-同一论证可用于由有限个坐标球或半球覆盖的紧连通光滑带边界流形：局部坐标像仍凸，体积权重有上下界，相交图也连通。这里采用 \(W^{1,p}\) 的全空间平均值，不要求边界值为零。一般丛值截面则需把联络的平行截面作为核处理，不能直接减去一个跨越不同纤维的“常数向量”。
+同一论证也适用于紧连通光滑带边界流形。在边界附近，取坐标像为相对开半球的坐标片，其内部仍凸，边界体积为零，故局部估计不变。相交图也仍连通。这里减去的是整个流形上的平均值，不要求边界值为零。对于丛值截面，联络的核由平行截面组成，通常无法直接对不同纤维上的值取平均。
 
-\subsection{Poincaré 常数的尺度与几何控制}
+\subsection{Poincaré 常数的几何估计}
 \label{g3:subsec:1104:04}
-将度量整体放大为 \(g_r=r^2g\)，体积和函数梯度的范数分别变化为
+
+在 \(n\) 维闭连通黎曼流形上，令 \(g_r=r^2g\)，其中 \(r>0\)。由于体积密度乘以 \(r^n\)，而余切向量的长度乘以 \(r^{-1}\)，对 \(1\le p<\infty\) 有
 \begin{equation}\label{g3:eq:poincare-metric-scaling}
 	\mu_{g_r}=r^n\mu_g,\qquad
 	\|u\|_{L^p(g_r)}=r^{n/p}\|u\|_{L^p(g)},\qquad
@@ -155,24 +172,30 @@
 \(\|u\|_{p,\mathrm{av}}=(\operatorname{Vol}M)^{-1/p}\|u\|_{L^p}\)，函数范数在整体缩放下不变，梯度范数仍乘以 \(r^{-1}\)，故长度因子仍必须保留。
 
 \begin{example}\label{g3:exm:thin-torus-analytic-constants}
-	在平坦环面 \(T_{L,h}=S^1_L\times S^1_h\) 上，\(S^1_a=\mathbb R/a\mathbb Z\) 取标准长度度量。固定 \(L>0\) 及 \(1\le p<\infty\)，令 \(0<h\le L\)。虽然体积 \(Lh\to0\)，零均值 Poincaré 常数仍可统一控制。
+	沿用\cref{g3:prop:flat-torus-collapse}的周长记号，令 \(S^1_a=\mathbb R/a\mathbb Z\)，取弧长距离，在 \(T_{L,h}=S^1_L\times S^1_h\) 上取平坦乘积度量。固定 \(L>0\) 及 \(1\le p<\infty\)，令 \(0<h\le L\)。当 \(h\downarrow0\) 时，体积 \(Lh\) 趋于零，零均值 Poincaré 常数仍可统一控制。
 
-	事实上，把函数写为 \(u=(u-v)+v\)，其中
+	先取光滑函数 \(u\)，把它写成 \(u=(u-v)+v\)，其中
 	\[
 		v(x)=\frac1h\int_0^hu(x,y)\,\mathrm dy.
 	\]
 	对每个 \(x\) 在区间 \((0,h)\) 使用\cref{g3:prop:poincare-convex-mean}，再对 \(x\) 积分，得到
-	\(\|u-v\|_{L^p(T_{L,h})}\le2^{1/p}h\|\partial_yu\|_{L^p(T_{L,h})}\)。对 \(v\) 在 \((0,L)\) 应用同一不等式，并用平均值的导数公式和 Hölder 不等式，得到
+	\(\|u-v\|_{L^p(T_{L,h})}\le2^{1/p}h\|\partial_yu\|_{L^p(T_{L,h})}\)。又 \(v\) 在 \((0,L)\) 上的平均值就是 \(u_{T_{L,h}}\)，且
+	\[
+		h|v'(x)|^p
+		=h\left|\frac1h\int_0^h\partial_xu(x,y)\,\mathrm dy\right|^p
+		\le\int_0^h|\partial_xu(x,y)|^p\,\mathrm dy.
+	\]
+	因此对 \(v\) 在 \((0,L)\) 上应用同一不等式，再把 \(v\) 看成与 \(y\) 无关的函数，得到
 	\[
 		\|v-u_{T_{L,h}}\|_{L^p(T_{L,h})}
 		\le2^{1/p}L\|\partial_xu\|_{L^p(T_{L,h})}.
 	\]
-	先对光滑函数计算，再由稠密性取极限，故所有 \(W^{1,p}\) 函数均有
+	合并两项，利用 \(h\le L\)，再由\cref{g3:thm:sobolev-smooth-density}取极限可知，对每个 \(u\in W^{1,p}(T_{L,h})\) 都有
 	\[
 		\|u-u_{T_{L,h}}\|_{L^p}\le2^{1+1/p}L\|\mathrm du\|_{L^p}.
 	\]
 
-	另一方面，取 \(1\le p<2\)、\(p^*=2p/(2-p)\)。若未归一化的 Sobolev 不等式写作
+	另一方面，取 \(1\le p<2\)、\(p^*=2p/(2-p)\)。写出保留零阶范数的 Sobolev 不等式
 	\(\|u\|_{L^{p^*}}\le C_h(\|\mathrm du\|_{L^p}+\|u\|_{L^p})\)，代入常数函数一即得
 	\[
 		C_h\ge(Lh)^{1/p^*-1/p}=(Lh)^{-1/2}\longrightarrow\infty.
@@ -181,7 +204,7 @@
 \end{example}
 
 \begin{example}\label{g3:exm:thin-neck-poincare}
-	直径有界、体积有正下界，并不足以统一控制零均值 Poincaré 常数。取 \(n\ge2\)、\(1\le p<\infty\)，在 \(\mathbb R^n\) 中令
+	对有界连通开集，直径有统一上界、体积有统一正下界，并不足以统一控制零均值 Poincaré 常数。取 \(n\ge2\)、\(1\le p<\infty\)，在 \(\mathbb R^n\) 中令
 	\[
 	\begin{aligned}
 		Q_-&=(-2,-1/2)\times(-1,1)^{n-1},\\
@@ -190,24 +213,24 @@
 		\qquad\Omega_\varepsilon=Q_-\cup N_\varepsilon\cup Q_+,
 	\end{aligned}
 	\]
-	其中 \(0<\varepsilon<1\)。这是由细通道连接两间固定大小房间的有界连通开集。取
+	其中 \(0<\varepsilon<1\)。这是由细通道连接两间固定大小房间的有界连通开集。沿各横截面走到中心轴，再沿轴行进，便知这些区域的内在直径也有统一上界。取
 	\[
 		u_\varepsilon(x)=\begin{cases}-1,&x_1\le-1/2,\\2x_1,&|x_1|<1/2,\\1,&x_1\ge1/2.\end{cases}
 	\]
-	它是 Lipschitz 函数，关于 \(x_1\) 为奇函数，所以平均值为零；两个房间上的 \(L^p\) 质量有固定正下界。其梯度只在通道的中段非零，且
+	它分段光滑且连续，分片积分时内部分界面上的边界项相消，故分段梯度正是弱梯度。区域关于 \(x_1=0\) 对称，而 \(u_\varepsilon\) 关于 \(x_1\) 为奇函数，所以平均值为零。两个房间上的 \(|u_\varepsilon|\) 都为 \(1\)，故 \(L^p\) 范数有固定正下界。梯度只在通道的中段非零，且
 	\[
 		\int_{\Omega_\varepsilon}|\mathrm D u_\varepsilon|^p\,\mathrm dx
 		=2^p(2\varepsilon)^{n-1}\longrightarrow0.
 	\]
-	因此任何可用的零均值常数都至少以 \(c\varepsilon^{-(n-1)/p}\) 增长。这里缩小的是连接两个区域的横截面，正对应覆盖证明中小交叠体积导致的常数损失。
+	因此零均值不等式中的常数至少为 \(c\varepsilon^{-(n-1)/p}\)，其中 \(c>0\) 与 \(\varepsilon\) 无关。这里缩小的是连接两个房间的横截面。若用两个房间和整条通道作覆盖，两处交叠区域的体积也都随 \(\varepsilon\) 趋于零。
 \end{example}
 
 \begin{figure}[htbp]
 	\centering
 	\input{Figures/Ch11-PoincareNeck}
-	\caption{细颈区域的二维示意。两个房间保留固定体积，函数的变化集中于阴影所示的狭窄通道；通道变细时，梯度积分趋零而函数振幅保持不变。}
+	\caption{细颈区域的二维示意。两个房间面积固定，函数的变化集中在阴影所示的通道中段。通道变细时，梯度的 \(L^p\) 范数趋于零，函数振幅保持不变。}
 	\label{g3:fig:poincare-neck}
 \end{figure}
 
-\Cref{g3:fig:poincare-neck}显示了通道变细怎样减小梯度积分。有限覆盖证明给出一种直接可核验的统一性条件：局部坐标度量的上下界、坐标尺度、片数、体积上界以及所选连接路径中交叠体积的正下界若可统一选择，则式\eqref{g3:eq:poincare-compact-connected}中的常数也可统一选择。它们是本证明实际使用的数据；仅有各个空间分别紧致，并不能把各自的常数换成同一个数。
+在\cref{g3:fig:poincare-neck}的例子中，若仅控制各片的直径，就忽略了连接两个房间的区域有多窄。回到紧连通流形，在维数和 \(p\) 固定时，若覆盖片数、坐标球半径、度量矩阵及其逆的范数都有统一上界，连接各片所选路径上的交叠体积有统一正下界，就可取不重复顶点的路径，使路径长度也有统一上界。各片体积由坐标球半径及度量界控制，因此式\eqref{g3:eq:poincare-compact-connected}中的常数可以统一选取。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

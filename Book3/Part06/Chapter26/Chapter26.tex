@@ -1,5 +1,5 @@
 % !TeX root = ../../Book3.tex
-% 纲要标题：## 第26章*　抛物方法与调和映射热流
+% 纲要标题：## 第26章*　调和映射热流
 % 纲要位置：几何学计划纲要.md，第 3198 行。
 % 正文状态：初稿；尚未正式审核。
 
@@ -9,11 +9,11 @@
 % 
 % 纲要内容结束
 
-\OptionalChapter{抛物方法与调和映射热流}{g3:ch:26}
+\OptionalChapter{调和映射热流}{g3:ch:26}
 \BookChapterNumber{g3:ch:26}
 
 \begin{chapterabstract}
-	用能量下降的演化寻找调和映射，首先需要一个可证明、可延拓的抛物初值理论。本章从热核与 Duhamel 公式出发，在抛物能量空间中证明一般强抛物线性系统的初值同构、正则性和标量最大值原理；再以定量求逆构造拟线性短时解，证明唯一性、光滑依赖以及基于二阶导数控制的延拓判据。对调和映射热流，逐项计算总能量、梯度和时间速度的演化。在闭源与紧非正曲率目标之间，固定长度时间窗上的热核估计给出一致梯度界，协变导数演化进一步给出正时间后的一致高阶界，从而得到长期存在及同伦类中的调和代表。最后以测地同伦的能量凸性讨论极小性、唯一性和附加条件下的全时收敛。
+	调和映射热流使映射沿能量的负梯度方向变化。这条演化方程能否一直解下去？如果能，是否能从中得到与初值同伦的调和映射？本章先用能量估计和有限维逼近求解强抛物线性系统，再用压缩映射原理构造拟线性方程的短时解，证明唯一性、光滑依赖和延拓判据。对闭流形之间的调和映射热流，若目标截面曲率非正，能量耗散恒等式和热核估计给出不随时间增长的梯度界。由此逐阶估计协变导数，证明热流对所有正时间存在，并沿时间子列收敛到同一同伦类中的调和映射。最后用测地同伦的能量凸性证明整条热流收敛，所得调和映射在同伦类中使能量最小。再考察同伦类中何时只有一个调和代表。
 \end{chapterabstract}
 
 \begin{learninggoals}
@@ -23,20 +23,24 @@
 		\item 验证拟线性方程的 Banach 空间映射性质，构造短时解并证明光滑依赖与延拓判据。
 		\item 在非负 Laplace 约定下推导调和映射热流的能量、梯度及时间速度演化。
 		\item 把固定时间的热传播、能量下降和高阶导数估计结合，证明非正曲率目标下的全时存在。
-		\item 由光滑紧性构造保持同伦类的调和极限，并辨别子列收敛、全时收敛和调和代表唯一性。
+		\item 由光滑紧性构造保持同伦类的调和极限，并区分子列收敛、全时收敛和调和代表唯一性。
 	\end{itemize}
 \end{learninggoals}
 
-在圆周之间考虑映射 \(u_0([x])=[dx+a\sin x]\)，其中 \(d\) 是整数。线性部分记录映射绕目标圆周的次数，周期振荡则增加能量。把它放入热方程，得到 \(u([x],t)=[dx+a e^{-t}\sin x]\)：振荡逐渐消失，次数保持不变，最后留下一个调和映射。这个计算提示了一种几何构造：沿能量下降方向移动映射，在保留同伦信息的同时消去多余的空间振荡。
+给圆周 \(S^1=\mathbb R/2\pi\mathbb Z\) 配上标准度量，设 \(d\in\mathbb Z\)、\(a\in\mathbb R\)。圆周映射 \(u_0([x])=[dx+a\sin x]\) 的一个提升是 \(\widetilde u_0(x)=dx+a\sin x\)。当 \(x\) 增加 \(2\pi\) 时，提升的增量为 \(2\pi d\)，故映射的次数为 \(d\)。让这个提升满足一维热方程，线性项的二阶导数为零，正弦项的二阶导数等于它的相反数，因而得到
+\[
+	u(t,[x])=[dx+a e^{-t}\sin x].
+\]
+随着 \(t\to\infty\)，振荡逐渐消失，次数保持不变，极限 \(u_\infty([x])=[dx]\) 是调和映射。能否在一般流形上也沿能量下降的方向移动映射，既降低能量，又保留同伦类？
 
 \ProseParagraphBreak
-一般目标上，下降方向是张力场 \(\tau(u)\)，相应方程为 \(\partial_tu=\tau(u)\)。局部坐标中的最高阶部分仍是热算子，但非线性项含目标联络和一阶导数的二次乘积。要把圆周算例的方法用于一般流形，必须先证明这个方程有解，再防止梯度与高阶导数在有限时间失控。能量下降只是一个积分控制，不能单独排除这些问题。
+一般目标上，能量的负 \(L^2\) 梯度是张力场 \(\tau(u)\)，相应方程为 \(\partial_tu=\tau(u)\)。局部坐标中的最高阶部分仍是热算子，但非线性项含目标联络和一阶导数的二次乘积。要把圆周算例的方法用于一般流形，必须先证明这个方程有解，再防止梯度与高阶导数在有限时间失控。能量下降只是一个积分控制，不能单独排除这些问题。
 
 \ProseParagraphBreak
-非正目标曲率使梯度与时间速度的 Bochner 演化具有有利符号。源的 Ricci 曲率可以有负的部分，因此直接应用最大值原理首先得到随时间增长的梯度上界；将总能量界与长度固定的热传播时间结合，才能得到不依赖终止时间的一致上界。随后以协变导数演化逐阶控制空间振荡，便可在无穷时间中抽取光滑极限。Eells--Sampson 的调和代表定理正体现了这条思路\footnote{伊尔斯（James Eells, Jr.，1926--2007），美国数学家，研究整体分析与微分几何。桑普森（Marco Joseph Harold Sampson, Jr.，1925--2003），生于美国的数学家，研究分析、几何与调和映射；其生年据\href{https://aspace.library.jhu.edu/repositories/3/resources/801}{Johns Hopkins 大学档案}。}。原文的热核、逐次逼近及长期存在可参看\cite[第9--10节，第145--155页]{EellsSampson1964HarmonicMaps}，本章使用抛物能量空间组织短时证明。
+非正目标曲率使空间微分和时间导数的平方范数在演化方程中都得到非正的目标曲率项。源的 Ricci 曲率可以有负的部分，因此直接应用最大值原理首先得到随时间增长的梯度上界；将总能量界与长度固定的热传播时间结合，才能得到不依赖终止时间的一致上界。随后以协变导数演化逐阶控制空间振荡，便可选取趋于无穷的一列时刻，使相应的映射光滑收敛。Eells--Sampson 的调和代表定理正体现了这条思路\footnote{伊尔斯（James Eells, Jr.，1926--2007），美国数学家，研究整体分析与微分几何。桑普森（Marco Joseph Harold Sampson, Jr.，1925--2003），生于美国的数学家，研究分析、几何与调和映射；其生年据\href{https://aspace.library.jhu.edu/repositories/3/resources/801}{Johns Hopkins 大学档案}。}。原文的热核、逐步逼近及长期存在可参看\cite[第9--10节，第145--155页]{EellsSampson1964HarmonicMaps}，本章使用抛物能量空间组织短时证明。
 
 \ProseParagraphBreak
-所需分析基础是\chapref{g3:ch:11}至\chapref{g3:ch:13}的 Sobolev、椭圆及 Banach 空间理论，以及\chapref{g3:ch:16}的热核；映射几何来自\secref{g3:sec:1801}的张力场与变分公式。最后的唯一性证明还用\chapref{g3:ch:08}的完备覆盖与\chapref{g3:ch:09}的非正曲率测地线性质。前两节同时为后续 Ricci 流与平均曲率流准备短时工具，阅读本章无需先完成 Yamabe 或 Einstein 章。
+所需分析基础是\chapref{g3:ch:11}至\chapref{g3:ch:13}的 Sobolev、椭圆及 Banach 空间理论，以及\chapref{g3:ch:16}的热核；映射几何来自\secref{g3:sec:1801}的张力场与变分公式。最后的唯一性证明还用\chapref{g3:ch:08}的完备覆盖与\chapref{g3:ch:09}的非正曲率测地线性质。后面求解 Ricci 流与平均曲率流时会再次用到前两节的短时存在性定理。本章不依赖\chapref{g3:ch:24}、\chapref{g3:ch:25}。
 
 \input{Part06/Chapter26/Section2601}
 \input{Part06/Chapter26/Section2602}
@@ -45,39 +49,39 @@
 \input{Part06/Chapter26/Section2605}
 
 \begin{chaptersummary}
-	抛物能量空间 \(X_T^s=C_tH^s\cap L^2_tH^{s+1}\)、\(u_t\in L^2_tH^{s-1}\) 同时记录连续初值、空间平滑和时间变化。强抛物主符号经冻结系数给出 Gårding 估计；与固定正椭圆算子交换的谱投影则使有限维逼近保留这一能量控制。所得线性初值同构的逆范数在短区间上一致有界，正是拟线性构造所需的输入。
+	在抛物能量空间 \(X_T^s\) 中，\(u\in C_tH^s\cap L^2_tH^{s+1}\)，并且时间导数 \(u_t\in L^2_tH^{s-1}\)。谱截断的能量恒等式说明后两个平方可积性条件已保证 \(H^s\) 值连续代表的存在。冻结强抛物主符号的系数可得 Gårding 估计。采用固定算子 \(I+\nabla^*\nabla\) 的谱投影作有限维逼近，能量估计同时控制 \(C_tH^s\) 与 \(L^2_tH^{s+1}\) 范数，方程再控制 \(u_t\)。所得线性初值同构的逆范数在短区间上一致有界，这使我们能在拟线性问题中通过缩短时间来控制修正量。
 
 	\ProseParagraphBreak
-	拟线性方程在时间常值初值附近的误差具有 \(\sqrt T\) 因子。先选非线性邻域，再缩短时间，压缩映射给出解；参数隐函数定理与源上的光滑坐标变化共同恢复全部正则性。光滑解的差满足强抛物线性方程，故解唯一。若一阶喷射留在强抛物紧区域且二阶导数有界，乘积估计和高阶能量不等式保证全部高阶范数有界，进而可在有限端点重新求解。
+	将初值沿时间作常值延拓并代入拟线性方程，残量在时间 \(L^2(0,T)\) 范数中带有 \(\sqrt T\) 因子。先选非线性邻域，再缩短时间，压缩映射给出解；参数隐函数定理与源上的光滑坐标变化共同恢复全部正则性。在共同初值附近，两个光滑解之差满足强抛物线性方程，故短时间内两解相同。只要其中一个解始终满足强抛物条件，就能从每个重合时刻重复这一论证，得到共同存在区间上的唯一性。若一阶喷射始终落在方程满足强抛物条件的一个紧集内且二阶导数有界，乘积估计和高阶能量不等式保证全部高阶范数有界，进而可在有限端点重新求解。
 
 	\ProseParagraphBreak
-	调和映射热流满足 \(E'(t)=-\|u_t\|_2^2\)。非正目标曲率使能量密度成为带源 Ricci 零阶项的次解，并使平方速度成为次热解。能量的 \(L^1\) 界通过每次长度相同的时间窗转成统一梯度界；导数演化中的负最高阶项再经加权最大值估计给出全阶控制。这些界排除有限时奇点，也使大时间轨道光滑预紧。
+	调和映射热流满足 \(E'(t)=-\|u_t\|_2^2\)。若目标截面曲率非正且源流形满足 \(\operatorname{Ric}_g\ge-Kg\)，则能量密度满足 \((\partial_t+\Delta_g)e\le2Ke\)，而速度的平方满足热方程的次解不等式。在固定长度的时间区间上使用热核估计，可以把能量密度的 \(L^1\) 界转成一致的梯度界；导数演化中的负最高阶项再经加权最大值估计给出全阶控制。这些界排除有限时奇点，也使大时间轨道光滑预紧。
 
 	\ProseParagraphBreak
-	能量耗散选出低速度时间，光滑紧性给出调和极限，目标的正注入半径则用短测地线同伦保留初始同伦类。非正曲率下的测地同伦使能量凸，因此调和代表在同伦类中能量最小。若代表唯一，预紧性将子列收敛升级为全时收敛；严格负曲率加上一点处秩至少为二，是本章证明的一个具体唯一性条件。平坦圆周的显式流说明，同伦类中代表不唯一时，特定初值的热流仍可收敛。
+	由能量耗散可选取 \(t_j\to\infty\)，使 \(\|u_t(t_j)\|_2\to0\)，光滑紧性给出调和极限，目标的正注入半径则用短测地线同伦保留初始同伦类。非正曲率下的测地同伦使能量凸，因此调和代表在同伦类中能量最小。当热流与这个极限逐点足够接近时，沿短测地线同伦应用凸性，便知两者的 \(L^2\) 距离不增。结合光滑预紧性可知，整条热流都收敛到这个极限。若目标截面曲率严格为负，且调和代表 \(f_0\) 在某点 \(x_0\) 满足 \(\operatorname{rank}(\mathrm df_0)_{x_0}\ge2\)，则这一同伦类中只有一个调和代表。圆周例子中，同一次数的初值可以趋于不同的调和映射。
 \end{chaptersummary}
 
 \BookExercises
 
 \begin{exercise}\label{g3:ex:heat-parabolic-scaling}
-	设 \(u\) 是 \(\mathbb R^n\times[0,T)\) 上的光滑热方程解，\(u_t=\sum_i u_{ii}\)，\(\rho>0\)。证明 \(u_\rho(x,t)=u(\rho x,\rho^2t)\) 仍是解。若初值为 \(u_0(x)=\cos(kx_1)\)，求一个有界解并说明频率 \(k\) 的自然衰减时间为何与 \(k^{-2}\) 同阶。
+	设 \(u\) 是 \([0,T)\times\mathbb R^n\) 上的光滑热方程解，\(u_t=\sum_i u_{ii}\)，\(\rho>0\)。证明 \(u_\rho(t,x)=u(\rho^2t,\rho x)\) 在 \(0\le t<T/\rho^2\) 上仍是解。若初值为 \(u_0(x)=\cos(kx_1)\)，求一个有界解并说明非零频率 \(k\) 的自然衰减时间为何与 \(k^{-2}\) 同阶。
 \end{exercise}
 \begin{solution}
-	链式法则给 \(\partial_tu_\rho=\rho^2u_t\)、\(\sum_i\partial_i^2u_\rho=\rho^2\sum_i u_{ii}\)，所以方程不变，存在时间变成 \(T/\rho^2\)。一个有界解为 \(e^{-k^2t}\cos(kx_1)\)。当 \(k\ne0\) 时，振幅衰减到初值的 \(e^{-1}\) 倍恰需时间 \(k^{-2}\)；空间长度缩小为原来的一半，对应的时间尺度缩小为原来的四分之一。\(k=0\) 是不衰减的常数模式。
+	链式法则给出 \(\partial_tu_\rho(t,x)=\rho^2u_t(\rho^2t,\rho x)\)、\(\sum_i\partial_i^2u_\rho(t,x)=\rho^2\sum_i u_{ii}(\rho^2t,\rho x)\)，所以方程不变，给定的时间区间变成 \([0,T/\rho^2)\)。一个有界解为 \(e^{-k^2t}\cos(kx_1)\)。当 \(k\ne0\) 时，振幅衰减到初值的 \(e^{-1}\) 倍恰需时间 \(k^{-2}\)；空间长度缩小为原来的一半，对应的时间尺度缩小为原来的四分之一。\(k=0\) 是不衰减的常数模式。
 \end{solution}
 
 \begin{exercise}\label{g3:ex:backward-heat-discontinuity}
 	在标准圆周上考虑 \(v_t-\Delta v=0\)，其中 \(\Delta=-\partial_x^2\)。取初值 \(v_m(0,x)=e^{-m}\cos(mx)\)，\(m=1,2,\ldots\)。证明初值在 \(C^\infty\) 中趋于零，但任意固定正时间上的解不趋于零。说明这与强抛物条件的关系。
 \end{exercise}
 \begin{solution}
-	任意固定 \(r\) 阶导数的初始上界为 \(m^re^{-m}\to0\)。方程的解却是 \(v_m(t,x)=e^{m^2t-m}\cos(mx)\)，其上确界在每个 \(t>0\) 趋于无穷。因而求解映射即使在这些光滑初值上也不连续。把方程写成 \(v_t=-v_{xx}\)，二阶系数是 \(-1\)，不满足正的强抛物条件；时间反向使原本衰减的高频成分迅速放大。
+	任意固定 \(r\) 阶导数的初始上界为 \(m^re^{-m}\to0\)。方程的解却是 \(v_m(t,x)=e^{m^2t-m}\cos(mx)\)，其上确界在每个 \(t>0\) 趋于无穷。因而求解映射即使在这些光滑初值上也不连续。把方程写成 \(v_t=-v_{xx}\)，移项后左端空间算子 \(\partial_x^2\) 的主符号是 \(-\xi^2\)，不满足强抛物条件；时间反向使原本衰减的高频成分迅速放大。
 \end{solution}
 
 \begin{exercise}\label{g3:ex:heat-periodic-forcing}
-	设闭流形上 \(\Delta\phi=\lambda\phi\)，\(\lambda>0\)，且 \(\omega>0\)。求零初值问题 \(u_t+\Delta u=\cos(\omega t)\phi\) 的解，说明它的长时间行为。另求空间常值外力 \(\cos(\omega t)\) 对应的零初值解。
+	设 \(\phi\) 是闭黎曼流形上非负 Laplace 算子的非零特征函数，\(\Delta\phi=\lambda\phi\)，\(\lambda>0\)，且 \(\omega>0\)。求零初值问题 \(u_t+\Delta u=\cos(\omega t)\phi\) 的解，说明它的长时间行为。另求空间常值外力 \(\cos(\omega t)\) 对应的零初值解。
 \end{exercise}
 \begin{solution}
-	令 \(u(t)=a(t)\phi\)，则 \(a'+\lambda a=\cos(\omega t)\)、\(a(0)=0\)。直接代入得
+	令 \(u(t)=a(t)\phi\)，则 \(a'+\lambda a=\cos(\omega t)\)、\(a(0)=0\)。乘以积分因子 \(e^{\lambda t}\) 后积分，得
 	\[
 		a(t)=\frac{\lambda\cos(\omega t)+\omega\sin(\omega t)-\lambda e^{-\lambda t}}
 		{\lambda^2+\omega^2}.
@@ -86,10 +90,10 @@
 \end{solution}
 
 \begin{exercise}\label{g3:ex:heat-energy-space-sharpness}
-	在标准圆周上，固定整数 \(s\ge0\) 和 \(T>0\)，令 \(u_m(t,x)=m^{-s}e^{-m^2t}\cos(mx)\)。证明 \(\|u_m\|_{X_T^s}\) 对 \(m\ge1\) 一致有界，而 \(\sup_{0\le t\le T}\|u_m(t)\|_{H^{s+1}}\) 无界。所有 Sobolev 范数可用 \(I+\Delta\) 的谱范数。
+	在标准圆周上，固定整数 \(s\ge0\) 和 \(T>0\)，令 \(u_m(t,x)=m^{-s}e^{-m^2t}\cos(mx)\)。证明 \(\|u_m\|_{X_T^s}\) 对正整数 \(m\) 一致有界，而 \(\sup_{0\le t\le T}\|u_m(t)\|_{H^{s+1}}\) 无界。所有 Sobolev 范数可用 \(I+\Delta\) 的谱范数。
 \end{exercise}
 \begin{solution}
-	圆周上 \(\|\cos(mx)\|_2^2=\pi\)，故
+	圆周上 \(\cos(mx)\) 对应于 \(I+\Delta\) 的特征值 \(1+m^2\)，且 \(\|\cos(mx)\|_2^2=\pi\)，故
 	\[
 		\sup_t\|u_m(t)\|_{H^s}^2=\pi(1+m^2)^sm^{-2s}\le\pi2^s.
 	\]
@@ -107,29 +111,34 @@
 \end{solution}
 
 \begin{exercise}\label{g3:ex:reaction-diffusion-lifespan}
-	设 \((M,g)\) 闭，光滑初值满足 \(u_0\ge a>0\)。证明 \(u_t+\Delta_gu=u^2\) 的光滑解不能存在超过时间 \(a^{-1}\)。
+	设 \((M,g)\) 为正维闭黎曼流形，\(\Delta_g=-\operatorname{div}_g\nabla\)，光滑初值满足 \(u_0\ge a>0\)。证明方程 \(u_t+\Delta_gu=u^2\) 从 \(u_0\) 出发的光滑解的最大存在时间不超过 \(a^{-1}\)。
 \end{exercise}
 \begin{solution}
-	令 \(b(t)=a/(1-at)\)，定义于 \(t<a^{-1}\)。在解的任意共同紧时间区间上，\(w=u-b\) 满足
+	设最大存在时间为 \(T_*\)，在 \([0,a^{-1})\) 上定义 \(b(t)=a/(1-at)\)。取 \(0<\tau<\min\{T_*,a^{-1}\}\)。由 \(b'=b^2\)，在 \([0,\tau]\times M\) 上，\(w=u-b\) 满足
 	\[
 		w_t+\Delta_gw-(u+b)w=0,\qquad w(0)\ge0.
 	\]
-	系数 \(u+b\) 在该区间有界，标量最大值原理作用于 \(-w\) 给出 \(u\ge b\)。如果解存在于一个包含 \(a^{-1}\) 的更长光滑区间，它在 \([0,a^{-1}]\times M\) 上应有界；但 \(b(t)\to\infty\)，矛盾。此处失控的是解的零阶大小，主部仍始终强抛物。
+	取 \(\gamma=\max_{[0,\tau]\times M}|u+b|\)，则零阶系数 \(-(u+b)\ge-\gamma\)。对 \(-w\) 应用\cref{g3:thm:parabolic-maximum}，右端取零，得到 \(u\ge b\)。由于 \(\tau\) 任意，若 \(T_*>a^{-1}\)，则 \(u\) 在 \([0,a^{-1}]\times M\) 上有界，却在 \(t\uparrow a^{-1}\) 时不小于趋于无穷的 \(b(t)\)，矛盾。因此 \(T_*\le a^{-1}\)。当 \(u_0\equiv a\) 时，\cref{g3:exm:reaction-diffusion-short-time}中的空间常值解表明可以取等号。
 \end{solution}
 
 \begin{exercise}\label{g3:ex:harmonic-heat-metric-scalings}
 	设 \((M^m,g)\) 为闭光滑黎曼流形，\((N,h)\) 为光滑无边界黎曼流形，\(u:[0,T)\times M\to N\) 为光滑调和映射热流，将源、目标度量分别换为 \(cg\)、\(dh\)，其中 \(c,d>0\) 为常数。求能量与张力的变化，写出由原热流 \(u(t)\) 得到的新热流，并核对能量耗散公式的尺度。
 \end{exercise}
 \begin{solution}
-	常数缩放不改变两个 Levi--Civita 联络。张力只对源指标取迹，因此 \(\tau_{cg,dh}=c^{-1}\tau_{g,h}\)。目标度量的缩放改变长度，但不改变这个取值于目标切空间的向量。逆源度量贡献 \(c^{-1}\)，源体积贡献 \(c^{m/2}\)，目标内积贡献 \(d\)，故
+	常数缩放不改变两个 Levi--Civita 联络。对任意光滑映射 \(f:M\to N\)，计算张力时只对源指标取迹，因此 \(\tau_{cg,dh}=c^{-1}\tau_{g,h}\)。目标度量的缩放改变长度，但不改变这个取值于目标切空间的向量。逆源度量贡献 \(c^{-1}\)，源体积贡献 \(c^{m/2}\)，目标内积贡献 \(d\)，故
 	\[
 		E_{cg,dh}(f)=d\,c^{m/2-1}E_{g,h}(f).
 	\]
-	新流为 \(\widetilde u(t)=u(t/c)\)。其能量时间导数为 \(dc^{m/2-2}E'_{g,h}(u(t/c))\)，而新速度平方积分也等于 \(dc^{m/2-2}\|u_t(t/c)\|_{L^2(g,h)}^2\)。两边因子相同，耗散恒等式保持。
+	新流为 \(\widetilde u(t)=u(t/c)\)，其中 \(0\le t<cT\)。对能量缩放公式求时间导数，并使用原流的能量耗散公式，得到
+	\[
+		\frac{\mathrm d}{\mathrm dt}E_{cg,dh}(\widetilde u(t))
+		=-d\,c^{m/2-2}\|u_t(t/c)\|_{L^2(g,h)}^2.
+	\]
+	因为 \(\widetilde u_t(t)=c^{-1}u_t(t/c)\)，右端恰好是 \(-\|\widetilde u_t(t)\|_{L^2(cg,dh)}^2\)。
 \end{solution}
 
 \begin{exercise}\label{g3:ex:harmonic-heat-geodesic-image}
-	设 \((M,g)\) 闭且连通，\(\gamma:\mathbb R\to N\) 是完备目标上的单位速测地线，\(v_0:M\to\mathbb R\) 光滑。以 \(T_t=e^{-t\Delta_g}\)、\(\Delta_g=-\operatorname{div}_g\nabla\) 记源热半群。证明 \(u(t,x)=\gamma(T_tv_0(x))\) 是调和映射热流，并证明它光滑收敛到常值映射 \(\gamma(\overline v_0)\)，其中 \(\overline v_0\) 是源上的平均值。
+	设 \((M,g)\) 为闭连通黎曼流形，\(\gamma:\mathbb R\to N\) 是完备目标上的单位速测地线，\(v_0:M\to\mathbb R\) 为光滑函数。以 \(T_t=e^{-t\Delta_g}\)、\(\Delta_g=-\operatorname{div}_g\nabla\) 记源热半群。证明 \(u(t,x)=\gamma(T_tv_0(x))\) 是调和映射热流，并证明它光滑收敛到常值映射 \(\gamma(\overline v_0)\)，其中 \(\overline v_0\) 是源上的平均值。
 \end{exercise}
 \begin{solution}
 	令 \(v=T_tv_0\)。复合映射的张力公式在这里直接给出
@@ -138,59 +147,86 @@
 		+(\nabla_{\gamma'}\gamma')(v)|\mathrm dv|^2
 		=-\gamma'(v)\Delta_gv.
 	\]
-	而 \(u_t=\gamma'(v)v_t=-\gamma'(v)\Delta_gv\)，所以满足热流方程。连通闭源的热半群将 \(v_0-\overline v_0\) 在每个固定阶范数中指数衰减；最大值原理还使 \(v\) 留在 \([\min v_0,\max v_0]\)。\(\gamma\) 在这个紧区间上的各阶导数有界，链式法则遂给 \(u\to\gamma(\overline v_0)\) 的光滑收敛。该构造不需要目标曲率非正，说明非正曲率是控制任意初值的充分几何条件，某些特殊解可以具有更强的约束。
+	而 \(u_t=\gamma'(v)v_t=-\gamma'(v)\Delta_gv\)，所以满足热流方程。由连通性，\(v_0-\overline v_0\) 在零特征空间中的投影为零。其余各项的衰减因子至多为 \(e^{-\lambda_1t}\)，其中 \(\lambda_1>0\) 是首个正特征值。因此 \(v-\overline v_0\) 的各阶 Sobolev 范数都指数衰减，由嵌入定理，各阶导数也一致趋零；最大值原理还使 \(v\) 留在 \([\min v_0,\max v_0]\)。\(\gamma\) 在这个紧区间上的各阶导数有界，链式法则遂给出 \(u\to\gamma(\overline v_0)\) 的光滑收敛。该构造不需要目标曲率非正，因为映射始终沿同一条测地线演化，方程化为标量热方程。
 \end{solution}
 
 \begin{exercise}\label{g3:ex:positive-source-heat-constant-limit}
-	设闭连通源 \((M^m,g)\)、\(m\ge2\) 满足 \(\operatorname{Ric}_g\ge\kappa g\)、\(\kappa>0\)，紧连通目标 \((N,h)\) 满足 \(\operatorname{Sect}_N\le0\)。证明任意光滑初值的调和映射热流全时光滑收敛到一个常值映射。要求从演化方程给出一致距离意义下的指数收敛，并说明所得同伦结论。
+	设 \((M^m,g)\) 为闭连通光滑黎曼流形，\(m\ge2\)，且 \(\operatorname{Ric}_g\ge\kappa g\)，其中 \(\kappa>0\)。设 \((N^n,h)\) 为紧连通无边界光滑黎曼流形，\(n\ge1\)，且 \(\operatorname{Sect}_N\le0\)。证明任意光滑初值的调和映射热流全时存在，并光滑收敛到一个常值映射。要求从演化方程给出一致距离意义下的指数收敛，并说明所得同伦结论。
 \end{exercise}
 \begin{solution}
-	Bochner 公式给 \((\partial_t+\Delta_g)e\le-2\kappa e\)，故 \(\sup e(t)\le e^{-2\kappa t}\sup e(0)\)，并有 \(E(t)\le e^{-2\kappa t}E(0)\)。令 \(Q(t)=\int|u_t|^2\)。速度不等式使 \(Q\) 非增，所以对 \(t\ge1\)，
+	由\cref{g3:thm:harmonic-heat-global-existence}，从任意光滑初值 \(u_0\) 出发，热流 \(u\) 都全时存在。记 \(e=|\mathrm du|^2/2\)、\(E(t)=\int_Me(t)\,\mu_g\)。由式\eqref{g3:eq:harmonic-heat-bochner}，有 \((\partial_t+\Delta_g)e\le-2\kappa e\)。将最大值原理用于 \(e^{2\kappa t}e\)，再把微分不等式在闭源流形上积分，分别得到
+	\[
+		\sup_M e(t)\le e^{-2\kappa t}\sup_M e(0),\qquad
+		E'(t)\le-2\kappa E(t).
+	\]
+	因此 \(E(t)\le e^{-2\kappa t}E(0)\)。为了估计映射距极限还有多远，须再控制时间速度。由\cref{g3:prop:harmonic-heat-speed}，\(Q(t)=\int_M|\partial_tu(t)|^2\,\mu_g\) 非增。结合能量耗散恒等式，对 \(t\ge1\) 有
 	\[
 		Q(t)\le\int_{t-1}^tQ(s)\,\mathrm ds
-		\le E(t-1)\le E(0)e^{-2\kappa(t-1)}.
+		= E(t-1)-E(t)\le E(0)e^{-2\kappa(t-1)}.
 	\]
-	再把平方速度的次热方程在长度为一的时间窗内与热核比较。若 \(K_1=\max_{x,y}K(1,x,y)\)，则对 \(t\ge2\)，
+	由式\eqref{g3:eq:harmonic-heat-speed-subsolution}，\(|\partial_tu|^2\) 是标量热方程的次解。取 \(H_1=\max_{x,y}K_M(1,x,y)\)，在 \([t-1,t]\) 上与同初值的热方程解比较。对 \(t\ge2\) 得
 	\[
-		\sup_M|u_t(t)|^2\le K_1 Q(t-1)\le C e^{-2\kappa t}.
+		\sup_M|\partial_tu(t)|^2\le H_1 Q(t-1)
+		\le H_1 E(0)e^{-2\kappa(t-2)}.
 	\]
-	从 \(t\) 积分到 \(b>t\)，得 \(\sup_xd_N(u(x,t),u(x,b))\le C'e^{-\kappa t}\)。目标完备使热流有一致极限 \(u_\infty\)，同一不等式给指数距离估计。又 \(\sup|\mathrm du(t)|\to0\)，源中最短测地线的长度估计说明极限在连通源上恒定。光滑预紧性与一致极限的唯一性使整个轨道光滑收敛。有限时间热流同伦加上末段短测地线同伦说明 \(u_0\) 零同伦；连续初值再先用光滑逼近。因此在这些几何条件下，每个连续映射 \(M\to N\) 都零同伦。
+	取平方根，从 \(t\) 积分到 \(b>t\)，得到
+	\[
+		\sup_{x\in M} d_N(u(t,x),u(b,x))
+		\le\frac{\sqrt{H_1E(0)}}{\kappa}e^{-\kappa(t-2)},\qquad t\ge2.
+	\]
+	由目标完备性，热流有一致极限 \(u_\infty\)。令 \(b\to\infty\) 即得所求指数估计。对任意 \(x,y\in M\)，沿源中连接它们的最短测地线积分得
+	\[
+		d_N(u(t,x),u(t,y))\le d_M(x,y)\sup_M|\mathrm du(t)|\longrightarrow0,
+	\]
+	故极限恒定。由\cref{g3:thm:harmonic-heat-uniform-derivatives,g3:lem:compact-target-map-smooth-precompactness}，任意趋于无穷的时刻列都有使映射光滑收敛的子列，子列极限只能是 \(u_\infty\)，所以整条热流光滑收敛。
+
+	对 \(0\le s<1\) 取 \(u(s/(1-s),x)\)，在 \(s=1\) 取 \(u_\infty(x)\)，由一致收敛得到从 \(u_0\) 到常值映射的连续同伦。又由\cref{g3:thm:harmonic-heat-homotopy-representative}，每个连续映射 \(M\to N\) 都同伦于光滑映射，故也都零同伦。
 \end{solution}
 
 \begin{exercise}\label{g3:ex:harmonic-representatives-convex-family}
-	设 \(M\) 闭且连通，\(N\) 完备、连通且截面曲率非正。证明两个同伦的光滑调和映射具有相同能量，而且连接它们的测地同伦中的每个映射都调和。进一步证明零同伦的光滑调和映射只能是常值映射。
+	设 \((M,g)\) 为闭连通光滑黎曼流形，\(N\) 为完备连通且截面曲率非正的光滑无边界黎曼流形，维数均为正。证明两个同伦的光滑调和映射具有相同能量，而且连接它们的任一光滑测地同伦中的每个映射都调和。进一步证明零同伦的光滑调和映射只能是常值映射。
 \end{exercise}
 \begin{solution}
-	取\cref{g3:lem:nonpositive-target-geodesic-homotopy}的同伦 \(F_s\)，令 \(A(s)=E(F_s)\)。能量凸性及两端调和给出 \(A''\ge0\)、\(A'(0)=A'(1)=0\)，所以 \(A'\equiv0\)，各能量相同。\Cref{g3:cor:nonpositive-harmonic-homotopy-minimum}说明初端已经在同伦类中能量最小，因而每个 \(F_s\) 也取得这个最小值。对 \(F_s\) 的任意光滑小变分，变分后的映射仍在该同伦类内，所以能量一阶导数为零。第一变分公式及任意变分场给出 \(\tau(F_s)=0\)。如果原映射零同伦，就与某个常值映射比较，得到其能量等于零。于是 \(\mathrm df=0\)，连通性给出 \(f\) 常值。
+	设 \(F_s\) 是连接这两个调和映射的任一光滑测地同伦，其存在性由\cref{g3:lem:nonpositive-target-geodesic-homotopy}保证。令 \(A(s)=E(F_s)\)，由式\eqref{g3:eq:harmonic-geodesic-homotopy-convexity}及两端的调和性，有 \(A''\ge0\)、\(A'(0)=A'(1)=0\)，所以 \(A'\equiv0\)。由\cref{g3:cor:nonpositive-harmonic-homotopy-minimum}，初端已在同伦类中使能量最小，因而每个 \(F_s\) 也取得这个最小值。
+
+	固定 \(s\)，取变分 \(x\mapsto\exp_{F_s(x)}(r\tau(F_s)(x))\)。变分后的映射仍在该同伦类中，故能量在 \(r=0\) 处的导数为零。由式\eqref{g3:eq:harmonic-map-first-variation}，\(-\int_M|\tau(F_s)|^2\mu_g=0\)，于是 \(F_s\) 调和。若光滑调和映射 \(f\) 零同伦，就与常值映射比较，得 \(E(f)=0\)。所以 \(\mathrm df=0\)，连通性给出 \(f\) 为常值。
 \end{solution}
 
 \begin{exercise}\label{g3:ex:square-integrable-speed-not-convergence}
-	在标准圆周上考虑曲线 \(\gamma(t)=[\log(1+t)]\)、\(t\ge0\)。证明它的平方速度在全时间可积，但曲线不收敛；构造一个非负函数 \(E(t)\)，使 \(E'(t)=-|\gamma'(t)|^2\)。说明这个例子能对热流极限证明提供什么提醒。
+	在标准圆周 \(\mathbb R/(2\pi\mathbb Z)\) 上考虑曲线 \(\gamma(t)=[\log(1+t)]\)、\(t\ge0\)。证明它的平方速度在全时间可积，但曲线不收敛。构造一个非负函数 \(E(t)\)，使 \(E'(t)=-|\gamma'(t)|^2\)。说明这个例子对判断热流是否全时收敛有何启示。
 \end{exercise}
 \begin{solution}
-	\(|\gamma'(t)|=(1+t)^{-1}\)，故 \(\int_0^\infty|\gamma'|^2\,\mathrm dt=1\)，但 \(\int_0^\infty|\gamma'|\,\mathrm dt=\infty\)。取 \(t_j=e^{2\pi j}-1\)、\(s_j=e^{2\pi j+\pi}-1\)，两列像分别为 \([0]\)、\([\pi]\)，所以不收敛。函数 \(E(t)=(1+t)^{-1}\) 满足所需耗散式。该曲线不是这里的调和映射热流；它说明仅有非负能量与平方速度耗散，不能推出轨道收敛。热流论证还需要空间紧性以及识别全部聚点的条件。
+	\(|\gamma'(t)|=(1+t)^{-1}\)，故 \(\int_0^\infty|\gamma'|^2\,\mathrm dt=1\)，但 \(\int_0^\infty|\gamma'|\,\mathrm dt=\infty\)。取 \(t_j=e^{2\pi j}-1\)、\(s_j=e^{2\pi j+\pi}-1\)，两列像分别为 \([0]\)、\([\pi]\)，所以曲线不收敛。函数 \(E(t)=(1+t)^{-1}\) 满足 \(E'(t)=-(1+t)^{-2}=-|\gamma'(t)|^2\)。
+
+	这条曲线的像甚至留在一个紧空间内，仍有多个聚点。仅有非负能量、平方速度耗散和轨道预紧性，不能推出轨道收敛。\cref{g3:thm:harmonic-heat-full-convergence}还利用了热流方程和测地同伦的能量凸性，以控制轨道到一个已知聚点的距离。
 \end{solution}
 
 \begin{exercise}\label{g3:ex:negative-target-rank-one-family}
-	设负截面曲率目标 \(N\) 有一条单位速闭测地线 \(\gamma:\mathbb R/L\mathbb Z\to N\)，\(L>0\)。对非零整数 \(k\) 与 \(a\in\mathbb R/L\mathbb Z\)，定义
+	设 \((N,h)\) 是截面曲率严格为负的光滑黎曼流形，含有一条单位速闭测地线 \(\gamma:\mathbb R/L\mathbb Z\to N\)，\(L>0\)。对非零整数 \(k\) 与 \(a\in\mathbb R/L\mathbb Z\)，在标准圆周上定义
 	\[
 		f_a:\mathbb R/(2\pi\mathbb Z)\to N,\qquad
-		f_a([\theta])=\gamma\left(\left[\frac{kL}{2\pi}\theta+a\right]\right).
+		f_a([\theta])=\gamma\left(\left[\frac{kL}{2\pi}\theta\right]+a\right).
 	\]
-	证明这些映射调和、彼此同伦，计算能量，并说明严格负曲率唯一性定理中的秩条件为何必要。
+	证明这些映射调和、彼此同伦，计算能量，并说明为什么仅假设严格负曲率不足以保证同伦类中调和代表的唯一性。
 \end{exercise}
 \begin{solution}
-	\(\theta\) 增加 \(2\pi\) 时参数增加 \(kL\)，故映射良定义。其速度为 \(\dfrac{kL}{2\pi}\gamma'\)，协变加速度为零，所以张力为零。沿参数 \(a\) 的任意连接道路作平移便得到同伦。速度长度恒为 \(|k|L/(2\pi)\)，因此
+	\(\theta\) 增加 \(2\pi\) 时参数增加 \(kL\)，故映射与代表选取无关。其速度为 \(\dfrac{kL}{2\pi}\gamma'\)，协变加速度为零，所以张力为零。用圆周 \(\mathbb R/L\mathbb Z\) 中的道路连接任意两个参数，沿这条道路改变 \(a\) 就给出同伦。速率恒为 \(|k|L/(2\pi)\)，因此
 	\[
 		E(f_a)=\frac12\,(2\pi)\left(\frac{kL}{2\pi}\right)^2
 		=\frac{k^2L^2}{4\pi}.
 	\]
-	小的非零参数移动给出不同映射，因为 \(\gamma'\ne0\)。它们的秩处处为一，所以负曲率并没有排除沿同一测地线平移的自由；一点处秩至少为二正用于消除这一情形。
+	固定 \(a\)。因 \(\gamma'(a)\ne0\)，\(\gamma\) 在 \(a\) 附近局部单射，故小的非零参数移动已使 \(f_a([0])\) 发生变化。这些调和映射处处秩为一，严格负曲率仍容许沿同一测地线平移的自由。这正是\cref{g3:thm:negative-target-harmonic-uniqueness}中秩条件所排除的情形。
 \end{solution}
 
 \begin{exercise}\label{g3:ex:noncompact-target-escape}
-	设 \(M\) 为非空闭流形，取 \(v_j:M\to\mathbb R\)、\(v_j\equiv j\)。核对它们的能量和全部正阶导数，说明为什么只有导数界仍不足以在非紧目标中抽取光滑收敛子列。给出一个可以代替目标紧性的附加条件。
+	设 \(M\) 为非空闭光滑黎曼流形，取 \(v_j:M\to\mathbb R\)、\(v_j\equiv j\)。核对它们的能量和全部正阶导数，说明为什么只有导数界仍不足以在非紧目标中抽取光滑收敛子列。给出一个可以代替目标紧性的附加条件。
 \end{exercise}
 \begin{solution}
-	每个 \(v_j\) 都是调和映射，能量为零，且全部正阶导数恒为零。但是在任一点 \(x\in M\)，数列 \(v_j(x)=j\) 没有收敛子列，故映射列连逐点收敛子列都没有。失控的是取值位置。若所有映射的像共同包含在目标的一个固定紧集内，并有各阶协变导数的一致界，则\cref{g3:lem:compact-target-map-smooth-precompactness}的有限坐标及对角取列证明仍适用。也可在完备目标中要求一个基点的像有界，再结合统一的一阶界和源的直径；Hopf--Rinow 定理使包含全部像的闭有界球成为紧集。后一说法对连通源成立，若源不连通，则在各个分支分别选基点。
+	每个 \(v_j\) 都是调和映射，能量为零，且全部正阶导数恒为零。但在任一点 \(x\in M\)，数列 \(v_j(x)=j\) 没有收敛子列，故映射列连逐点收敛子列都没有。若所有映射的像都包含在目标的同一个紧集内，并有各阶协变导数的一致界，则\cref{g3:lem:compact-target-map-smooth-precompactness}的有限坐标及对角取列证明仍适用。
+
+	若源连通，目标完备、连通且无边界，只须再要求一个基点 \(x_0\) 的像有界。事实上，若 \(\sup_j\sup_M|\mathrm dv_j|\le C\)，则
+	\[
+		d_N(v_j(x),v_j(x_0))\le C\operatorname{diam}(M).
+	\]
+	因此全部像落在一个固定的闭有界球内，由\cref{g3:thm:hopf-rinow}，这个球紧。若源不连通，则在每个分支选一个基点并作上述要求，最后利用紧流形只有有限个连通分支。
 \end{solution}

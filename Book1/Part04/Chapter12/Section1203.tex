@@ -1,5 +1,5 @@
 % !TeX root = ../../Book1.tex
-% 纲要标题：### 12.3 光滑单位分解与延拓
+% 纲要标题：### 12.3 光滑单位分解及其应用
 % 纲要位置：几何学计划纲要.md，第 587 行。
 % 正文状态：初稿；尚未正式审核。
 
@@ -12,23 +12,23 @@
 % 
 % 纲要内容结束
 
-\section{光滑单位分解与延拓}
+\section{光滑单位分解及其应用}
 \label{g1:sec:1203}
 
-在每张局部标架中，把纤维坐标的通常内积搬回来，就得到一个局部丛度量。可是两张标架之间的过渡矩阵通常不是正交矩阵，两个局部内积因而未必相同，不能直接粘合。截面延拓也有相似的困难：局部公式可以很好地描述一块区域，却可能在接近定义域边界时发散。我们需要一族光滑权重，让每个局部对象只在自己的定义域内起作用，并使这些权重在各点的总和为 \(1\)。
+在每个局部标架中，规定标架向量两两正交且长度为 \(1\)，就能给各条纤维选定内积。两组标架的过渡矩阵若不正交，所给的内积就会在重叠处不一致。能否把这些局部内积加权平均，得到整体光滑的内积？还要考虑一个困难。局部公式只在相应开集上有定义，靠近开集边缘时甚至可能发散。我们要构造一族总和为 \(1\) 的光滑权重，使每一项在离开自己的定义域之前就已经等于零。
 
 \ProseParagraphBreak
 
-本节中的流形均为有限维、Hausdorff 且第二可数的光滑流形，允许有边界；向量丛均为有限秩实光滑向量丛。边界处的光滑性沿用\cref{g1:def:manifold-with-boundary}的局部延拓定义。与\chapref{g1:ch:04}的连续单位分解一样，局部有限性使归一化的和在每点附近只有有限项。这里还需用 Euclid 空间及半空间中的光滑截断，把局部对象在图域外光滑补零。所需的局部有限坐标细化在本节构造。
+本节中的流形均为有限维、Hausdorff 且第二可数的光滑流形，允许有边界，向量丛均为有限秩实光滑向量丛。边界处的光滑性按\cref{g1:def:manifold-with-boundary}用局部光滑延拓定义。与\cref{g1:def:partition-of-unity}中的连续单位分解一样，这里也要使每一点附近只有有限项参与求和。下面从坐标球上的光滑截断函数出发，构造满足这一条件的覆盖和权重。
 
 \subsection{光滑截断函数和局部有限细化}
 \label{g1:subsec:1203:01}
 
-一个函数在开集 \(U\) 外等于零，并不表示它的支集包含于 \(U\)。按照\cref{g1:def:support-cutoff}，支集还包括非零点的所有极限点：
+要使一个函数在开集 \(U\) 外的每个点附近都恒为零，须控制它的支集。按照\cref{g1:def:support-cutoff}，函数 \(f:M\to\mathbb R\) 的支集是在 \(M\) 中取的闭包
 \[
 	\operatorname{supp}f=\overline{\{p:f(p)\ne0\}}.
 \]
-例如 \(f(t)=\max\{1-|t|,0\}\) 在 \((-1,1)\) 外为零，支集却是 \([-1,1]\)。我们要把支集也留在允许的开集内部，并把折角换成任意阶可微的过渡。
+例如 \(f(t)=\max\{1-|t|,0\}\) 在 \((-1,1)\) 外为零，支集却是 \([-1,1]\)。它在两个端点附近都不能恒为零。下面要构造的函数把支集留在允许的开集内，并在取值 \(1\) 与 \(0\) 之间光滑过渡。
 
 \begin{lemma}\label{g1:lem:smooth-bump-function}
 	函数
@@ -39,46 +39,48 @@
 			0,&t\le0
 		\end{cases}
 	\]
-	在 \(\mathbb R\) 上光滑，且 \(\eta^{(k)}(0)=0\) 对每个非负整数 \(k\) 成立。由它可构造光滑函数 \(\vartheta:\mathbb R\to[0,1]\)，满足 \(\vartheta=0\) 于 \((-\infty,0]\)、\(\vartheta=1\) 于 \([1,\infty)\)。因此，若 \(0<r<s<R\)，在 Euclid 空间或半空间 \(H^m=\{x^m\ge0\}\) 内，存在光滑函数，等于 \(1\) 于半径 \(r\) 的闭球或相对闭半球，支集包含于半径 \(s\) 的相对闭球，因而紧含于半径 \(R\) 的相对开球。
+	在 \(\mathbb R\) 上光滑，且 \(\eta^{(k)}(0)=0\) 对每个非负整数 \(k\) 成立。由它可构造光滑函数 \(\vartheta:\mathbb R\to[0,1]\)，满足 \(\vartheta=0\) 于 \((-\infty,0]\)、\(\vartheta=1\) 于 \([1,\infty)\)。
+
+	设 \(m\geq1\)，\(X=\mathbb R^m\) 或 \(X=\mathbb H^m=\{x\in\mathbb R^m:x^m\geq0\}\)。对任意 \(a\in X\) 和 \(0<r<s<R\)，存在光滑函数 \(b:X\to[0,1]\)，在 \(\overline B_r(a)\cap X\) 上等于 \(1\)，支集包含于 \(\overline B_s(a)\cap X\)，因而是 \(B_R(a)\cap X\) 内的紧集。这里各球均为 Euclid 球，与 \(X\) 相交所得的集合称为相对球。
 \end{lemma}
 \begin{proof}
-	首先要检查拼接点 \(0\)，仅知道正半轴上的公式光滑是不够的。对 \(t>0\) 反复求导得到
+	只须在拼接点 \(0\) 检验 \(\eta\) 的光滑性。对 \(t>0\) 反复求导，得
 	\[
 		\eta^{(k)}(t)=e^{-1/t}P_k(1/t),
 	\]
-	其中 \(P_k\) 是多项式。确实 \(P_0=1\)，写 \(u=1/t\)，下一次求导给出 \(P_{k+1}(u)=u^2(P_k(u)-P_k'(u))\)。对任意非负整数 \(N\)，有 \(u^N e^{-u}\to0\)（\(u\to+\infty\)）：例如从指数级数取第 \(N+1\) 项，便有 \(u^N e^{-u}\le (N+1)!/u\)。
+	其中 \(P_k\) 是多项式。事实上 \(P_0=1\)，写 \(u=1/t\)，则 \(\mathrm{d}u/\mathrm{d}t=-u^2\)，故 \(P_{k+1}(u)=u^2(P_k(u)-P'_k(u))\)。对任意非负整数 \(N\)，由 \(e^u\geq u^{N+1}/(N+1)!\)（\(u>0\)）得 \(0\leq u^Ne^{-u}\leq(N+1)!/u\)，所以 \(u^Ne^{-u}\to0\)。
 
-	把每个 \(e^{-1/t}P_k(1/t)\) 在 \(t\le0\) 补成零，所得函数在 \(0\) 连续。而它在 \(0\) 的右侧差商又是 \(e^{-1/t}P_k(1/t)/t\)，仍趋于零；左侧差商恒为零。因此这个延拓的导数在 \(0\) 为零，在两侧则是下一阶公式。逐阶归纳即得 \(\eta\in C^\infty(\mathbb R)\)，且所有阶导数在 \(0\) 消失。
+	把每个 \(e^{-1/t}P_k(1/t)\) 在 \(t\le0\) 补成零，所得函数在 \(0\) 连续。它在 \(0\) 的右侧差商 \(e^{-1/t}P_k(1/t)/t\) 仍趋于零，左侧差商恒为零。因此补零后的函数在 \(0\) 可微，且导数也为零。它的导数恰好是下一阶公式补零后所得的连续函数。逐阶归纳即得 \(\eta\in C^\infty(\mathbb R)\)，且各阶导数都在 \(0\) 消失。
 
 	令
 	\[
 		\vartheta(t)=\frac{\eta(t)}{\eta(t)+\eta(1-t)}.
 	\]
-	分母处处为正：若第一项为零，则 \(t\le0\)，此时 \(1-t>0\)。其余性质由非负性及 \(\eta\) 的零点集直接得到。对中心 \(a\) 定义
+	若 \(\eta(t)=0\)，则 \(t\le0\)，这时 \(1-t>0\)，故分母处处为正。当 \(t\ge1\) 时，\(\eta(1-t)=0\)，所以 \(\vartheta(t)=1\)。两项均非负，故 \(0\le\vartheta\le1\)。对球心 \(a\) 定义
 	\[
 		b_{a,r,s}(x)=
 		\vartheta\!\left(\frac{s^2-|x-a|^2}{s^2-r^2}\right).
 	\]
-	它在 \(|x-a|\le r\) 时为 \(1\)，在 \(|x-a|\ge s\) 时为零，支集包含于闭球 \(\overline B_s(a)\)。限制到 \(H^m\) 后仍是光滑函数，因为原来的公式就是其 Euclid 光滑延拓；支集按半空间的相对拓扑计算，包含于 \(\overline B_s(a)\cap H^m\)。
+	这里用距离的平方，使公式在 \(x=a\) 处也光滑。若 \(|x-a|\le r\)，括号内的数至少为 \(1\)，故函数值为 \(1\)。若 \(|x-a|\ge s\)，括号内的数不超过零，故函数值为零。非零点的闭包包含于 \(\overline B_s(a)\)。限制到 \(\mathbb H^m\) 后，原公式提供了光滑延拓，支集按半空间的相对拓扑计算，包含于紧集 \(\overline B_s(a)\cap\mathbb H^m\)。
 \end{proof}
 
-若坐标图中半径 \(R\) 的相对闭球仍留在坐标域内，就可把上述函数搬到流形，并在坐标域外补零。补零为何光滑？支集已留在半径 \(s<R\) 的紧集内，每个坐标域外的点都有一个与该支集不交的邻域，所得函数在这个邻域恒为零。边界坐标图使用相对球，论证完全相同。零维流形的每个单点都是开集，其示性函数就是所需的光滑截断函数。
+设 \(\phi:O\to X\) 是流形 \(M\) 上的坐标映射，像为 \(X\) 中的相对开集，且包含半径 \(R\) 的相对开球。将 \(b_{a,r,s}\circ\phi\) 在 \(O\) 外补零，得到 \(M\) 上的光滑函数。事实上，非零点都落在紧集 \(\phi^{-1}(\overline B_s(a)\cap X)\) 内。因 \(M\) 是 Hausdorff 空间，这个紧集在 \(M\) 中闭，所以 \(O\) 外的每个点都有一个邻域使补零后的函数恒为零。边界图中同一论证仍适用。若 \(M\) 为零维流形，每个单点既开又闭，它的示性函数就是光滑截断函数。
 
 \ProseParagraphBreak
 
-许多局部函数相加时，另一个要求是控制它们在同一邻域内出现的数目。回忆\cref{g1:def:locally-finite-refinement}：集合族 \(\{C_i\}\) 局部有限，是指每一点都有一个开邻域，只与有限个 \(C_i\) 相交；逐点有限则只要求每一点属于有限个 \(C_i\)。后一个条件不能控制邻近点发生的变化。
+再看许多个这样的函数如何相加。按照\cref{g1:def:locally-finite-refinement}，集合族 \(\{C_i\}\) 局部有限，是指每一点都有一个开邻域，只与有限个 \(C_i\) 相交。逐点有限只要求每一点属于有限个 \(C_i\)。即使支集两两不交，逐点有限也不足以使光滑函数之和连续。
 
 \begin{example}\label{g1:exm:pointwise-finite-smooth-sum}
-	在 \(\mathbb R\) 中令 \(c_n=2^{-n}\)、\(r_n=2^{-n-2}\)，并用前述构造选光滑函数 \(b_n\)，使 \(0\le b_n\le1\)、\(b_n(c_n)=1\)，且
+	对正整数 \(n\)，令 \(c_n=2^{-n}\)、\(r_n=2^{-n-2}=c_n/4\)。在 \(\mathbb R\) 上取\cref{g1:lem:smooth-bump-function}证明中的函数 \(b_n=b_{c_n,r_n/2,r_n}\)，则 \(0\le b_n\le1\)、\(b_n(c_n)=1\)，且
 	\[
 		\operatorname{supp}b_n\subseteq[c_n-r_n,c_n+r_n].
 	\]
-	这些闭区间两两不交，所以每一点最多落在一个支集中，\(\sum_n b_n(x)\) 在每一点都只有至多一个非零项。然而这个和在 \(0\) 等于零，在每个 \(c_n\) 处等于 \(1\)，因而在 \(0\) 不连续。问题正是任何原点邻域都会遇到无穷多个支集。\cref{g1:fig:locally-finite-bumps}把这种聚集与沿直线向远处移动的支集作了对照。
+	由于 \(c_{n+1}+r_{n+1}=5c_n/8<3c_n/4=c_n-r_n\)，这些闭区间两两不交。所以 \(\sum_n b_n(x)\) 在每一点至多有一项非零。然而这个和在 \(0\) 处为零，在每个 \(c_n\) 处却为 \(1\)，而 \(c_n\to0\)，故在 \(0\) 处不连续。原点的任何邻域都会与无穷多个支集相交，见\cref{g1:fig:locally-finite-bumps}。
 \end{example}
 
 \input{Figures/Chapter12-LocallyFiniteBumps.tex}
 
-下面的细化既给出覆盖，又为每个截断函数预留一圈支集边缘。记号 \(V\Subset U\) 表示 \(\overline V\) 紧且 \(\overline V\subseteq U\)，闭包一律在 \(M\) 中计算。
+为了使截断函数取值为 \(1\) 的区域覆盖整个流形，同时保证它们的支集局部有限，下面对每个选定的坐标球再取一个同心小球。记 \(V\Subset U\) 表示 \(\overline V\) 紧且 \(\overline V\subseteq U\)，闭包均在 \(M\) 中计算。
 
 \begin{lemma}\label{g1:lem:precompact-coordinate-refinement}
 	设 \(M\) 为有限维、Hausdorff 且第二可数的光滑流形，允许有边界，\(\{O_\alpha\}_{\alpha\in I}\) 为任意开覆盖。存在至多可数族坐标邻域对 \(V_i\Subset U_i\) 及指标选择 \(\alpha(i)\)，使
@@ -87,49 +89,50 @@
 		\overline{U_i}\;\text{紧},\qquad
 		\overline{U_i}\subseteq O_{\alpha(i)},
 	\]
-	且 \(\{U_i\}\) 局部有限。每对 \(V_i,U_i\) 可在同一坐标图中选为同心的相对开球；存在光滑函数 \(b_i:M\to[0,1]\)，满足 \(b_i=1\) 于 \(\overline{V_i}\)、\(\operatorname{supp}b_i\Subset U_i\)。
+	且 \(\{U_i\}\) 局部有限。每对 \(V_i,U_i\) 都可在同一张坐标图中选为同心的相对开球。对每个 \(i\)，存在光滑函数 \(b_i:M\to[0,1]\)，使 \(b_i=1\) 于 \(\overline{V_i}\) 且 \(\operatorname{supp}b_i\Subset U_i\)。
 \end{lemma}
 \begin{proof}
-	\cref{g1:thm:compact-exhaustion,g1:thm:lch-paracompact}分别给出了紧穷竭与壳层细化。这里恢复构造，并在每一层加入所需的两层坐标球。这样从\chapref{g1:ch:11}开始阅读的读者也能看到第二可数性与局部紧性各用在何处。
+	空流形可取空覆盖。设 \(M\ne\varnothing\)。我们按\cref{g1:thm:compact-exhaustion,g1:thm:lch-paracompact}的方法，先用一列逐渐扩大的紧集覆盖 \(M\)，再分层选择坐标球。这里给出完整构造。
 
-	先构造紧集列 \(K_n\subseteq\operatorname{int}K_{n+1}\)，使其并为 \(M\)。流形的坐标球或半球可以缩小为紧闭球或紧闭半球，所以每一点的每个邻域都包含一个相对紧开邻域。从一个可数拓扑基中仅保留相对紧的成员，仍得到基：在上述较小邻域中再选基元素，其闭包就是紧闭包的闭子集。把非空成员列为 \(B_1,B_2,\ldots\)，有限时允许重复。令 \(K_1=\overline B_1\)。若 \(K_n\) 已选，由紧性用有限个 \(B_j\) 覆盖 \(K_n\cup\overline B_{n+1}\)，令 \(K_{n+1}\) 为这些 \(B_j\) 的闭包之并。于是
+	先说明 \(M\) 有一组可数的相对紧开集基。每一点的任意开邻域内，都能选取以该点为中心的坐标小球或相对小球，使相应闭球仍在这张图内，且原像包含于给定邻域。这个闭球的原像紧，在 Hausdorff 空间 \(M\) 中闭。事实上，对紧集外一点，先将它与紧集中的各点用不交开集分离，再取有限子覆盖，将外点一侧的有限个开邻域相交即可。故坐标小球在 \(M\) 内的闭包也是紧集。
+
+	由第二可数性，先取可数拓扑基。对上面的小球，可选一个基元素包含所考察的点并包含在小球内，它的闭包为紧集的闭子集。因此只保留闭包紧的非空基元素仍得到一组基，记为 \(B_1,B_2,\ldots\)。若只有有限个，就重复列出。取 \(K_1=\overline B_1\)。已取紧集 \(K_n\) 后，用有限个 \(B_j\) 覆盖紧集 \(K_n\cup\overline B_{n+1}\)，令 \(K_{n+1}\) 为这有限个 \(B_j\) 的闭包之并。由于这些开集的并包含在 \(K_{n+1}\) 的内部，得到
 	\[
 		K_n\cup\overline B_{n+1}\subseteq\operatorname{int}K_{n+1},
 		\qquad
 		M=\bigcup_{n\ge1}K_n=\bigcup_{n\ge1}\operatorname{int}K_n.
 	\]
-	各 \(K_n\) 紧且在 Hausdorff 空间中闭；后一事实可由外点与紧集各点的分离邻域、再取有限子覆盖得到。空流形无需作任何选择。
+	第二个等式使用了每个基元素 \(B_j\) 都包含于 \(K_j\)，而 \(K_j\subseteq\operatorname{int}K_{j+1}\)。
 
-	约定 \(K_{-1}=K_0=\varnothing\)，定义需要覆盖的紧壳层和允许选择邻域的较大开区域
+	约定 \(K_{-1}=K_0=\varnothing\)。对 \(n\ge1\)，定义紧集 \(S_n\) 和开集 \(G_n\) 为
 	\[
 		S_n=K_n\setminus\operatorname{int}K_{n-1},
 		\qquad
 		G_n=\operatorname{int}K_{n+1}\setminus K_{n-2}.
 	\]
-	有 \(S_n\subseteq G_n\)：外侧由内部包含关系保证，内侧则因为 \(K_{n-2}\subseteq\operatorname{int}K_{n-1}\)。每一点首次进入某个 \(K_n\) 时属于 \(S_n\)，所以各壳层覆盖 \(M\)。
+	由 \(K_n\subseteq\operatorname{int}K_{n+1}\) 和 \(K_{n-2}\subseteq\operatorname{int}K_{n-1}\)，可知 \(S_n\subseteq G_n\)。对任意点，取使它属于 \(K_n\) 的最小指标 \(n\)，则它属于 \(S_n\)，故这些紧集覆盖 \(M\)。要在每一层只取有限个坐标邻域，就用 \(S_n\) 的紧性。要避免后面各层的邻域伸到前面各层的内部，就把第 \(n\) 层的邻域限制在 \(G_n\) 中。
 
-	对每个 \(p\in S_n\)，选择含它的 \(O_{\alpha(p)}\)，在开邻域 \(G_n\cap O_{\alpha(p)}\) 中取一张坐标图。选以 \(p\) 的坐标为中心的三层相对球，使内层 \(V_p\) 的闭包在中层 \(U_p\) 内，中层的闭包又紧含于该坐标图；特别地，\(\overline{U_p}\subseteq G_n\cap O_{\alpha(p)}\)。由壳层的紧性，保留有限个内层球 \(V_{n,1},\ldots,V_{n,k_n}\) 覆盖 \(S_n\)，并同时保留其外层球 \(U_{n,j}\)。所有层合起来至多可数，内层球覆盖 \(M\)。
+	对 \(p\in S_n\)，取原覆盖中包含它的 \(O_{\alpha(p)}\)，再将 \(p\) 附近的一张坐标图限制在 \(G_n\cap O_{\alpha(p)}\) 内。以 \(p\) 的坐标为中心取两个相对开球，半径分别为 \(r_p<R_p\)，并使外球对应的相对闭球仍在坐标像中。记这两个开球的原像为 \(V_p,U_p\)。于是 \(V_p\Subset U_p\)，且 \(\overline{U_p}\) 紧并包含于 \(G_n\cap O_{\alpha(p)}\)。由紧性，选有限个内球 \(V_{n,1},\ldots,V_{n,k_n}\) 覆盖 \(S_n\)，同时保留其外球 \(U_{n,j}\)。各层合起来至多可数，内球覆盖 \(M\)。
 
-	还须检查局部有限性；仅仅每层有限并不够。给定 \(p\)，取 \(m\) 使 \(p\in\operatorname{int}K_m\)。当 \(n\ge m+2\) 时，这一层的全部 \(\overline{U_{n,j}}\) 位于 \(G_n\subseteq M\setminus K_{n-2}\)，而 \(K_m\subseteq K_{n-2}\)，故它们与 \(\operatorname{int}K_m\) 不交。这个固定邻域只能遇到前 \(m+1\) 层的有限个外层球，局部有限性得证。最后，在每对内外球之间选一个中间半径，由\cref{g1:lem:smooth-bump-function}构造 \(b_i\)，再补零到 \(M\)。它的支集位于中间闭球内，因而紧含于 \(U_i\)。
+	还须检查局部有限性；仅仅每层有限并不够。给定 \(p\)，取 \(m\) 使 \(p\in\operatorname{int}K_m\)。当 \(n\ge m+2\) 时，这一层的全部 \(\overline{U_{n,j}}\) 位于 \(G_n\subseteq M\setminus K_{n-2}\)，而 \(K_m\subseteq K_{n-2}\)，故它们与 \(\operatorname{int}K_m\) 不交。这个固定邻域只能与前 \(m+1\) 层的有限个外层球相交，局部有限性得证。最后，在每对内外球之间选一个中间半径，由\cref{g1:lem:smooth-bump-function}构造 \(b_i\)，再补零到 \(M\)。它的支集位于中间闭球内，因而紧含于 \(U_i\)。
 \end{proof}
 
 \subsection{光滑单位分解的存在}
 \label{g1:subsec:1203:02}
 
-现在已有非负函数 \(b_i\)，每一点至少落在一个 \(b_i=1\) 的区域内，各点附近又只出现有限项。只需除以这些函数的总和，就能得到总和为 \(1\) 的权重。为了将局部对象光滑补零，还要控制支集：局部对象只在 \(O_\alpha\) 上定义时，权重的非零点及其极限点都应留在 \(O_\alpha\) 内。
+内球覆盖 \(M\)，所以每一点至少有一个 \(b_i=1\)。外球局部有限，所以每一点附近只须将有限个 \(b_i\) 相加。把各个 \(b_i\) 除以它们的总和，就得到所需的权重。还须说明如何把这些权重按原覆盖的指标合并，同时使支集仍包含在相应的开集内。
 
-\begin{definition}[光滑单位分解]\label{g1:def:smooth-partition-unity}
+\begin{definition}\label{g1:def:smooth-partition-unity}
 	设 \(\{O_\alpha\}_{\alpha\in I}\) 是光滑流形 \(M\) 的开覆盖。一族光滑函数 \(\varphi_\alpha:M\to[0,1]\) 若满足
 	\[
-		\operatorname{supp}\varphi_\alpha\subseteq O_\alpha,\qquad
-		\{\operatorname{supp}\varphi_\alpha\}_{\alpha\in I}\;\text{局部有限},\qquad
-		\sum_{\alpha\in I}\varphi_\alpha(p)=1,
+		\operatorname{supp}\varphi_\alpha\subseteq O_\alpha\quad(\alpha\in I),\qquad
+		\sum_{\alpha\in I}\varphi_\alpha(p)=1\quad(p\in M),
 	\]
-	则称为从属于这个覆盖的\term[guanghuadanweifenjie]{光滑单位分解}[smooth partition of unity]。允许某些 \(\varphi_\alpha\) 恒为零。这是\cref{g1:def:partition-of-unity}中连续单位分解的光滑版本。
+	且支集族 \(\{\operatorname{supp}\varphi_\alpha\}_{\alpha\in I}\) 局部有限，就称为从属于这个覆盖的\term[guanghuadanweifenjie]{光滑单位分解}[smooth partition of unity]。允许某些 \(\varphi_\alpha\) 恒为零。这是\cref{g1:def:partition-of-unity}中连续单位分解的光滑版本。
 \end{definition}
 
 \begin{theorem}\label{g1:thm:smooth-partition-unity}
-	有限维、Hausdorff 且第二可数的光滑流形 \(M\)，包括带边界流形，其每个开覆盖都有从属于该覆盖的光滑单位分解。构造可以先得到一个从属于可数细化、每项紧支且支集族局部有限的光滑单位分解，再按原覆盖指标归组；归组后的各项不一定紧支。若 \(M\) 紧，可以只使用有限个非零项。
+	设 \(M\) 为有限维、Hausdorff 且第二可数的光滑流形，允许有边界。则 \(M\) 的任意开覆盖 \(\{O_\alpha\}_{\alpha\in I}\) 都有从属于它的光滑单位分解。还可以先对原覆盖作至多可数的局部有限开细化，构造从属于细化且每项都紧支的光滑单位分解，再按原覆盖的指标归组。归组后的各项不一定紧支。若 \(M\) 紧，可以只用有限个非零项。
 \end{theorem}
 \begin{proof}
 	给定覆盖 \(\{O_\alpha\}\)，用\cref{g1:lem:precompact-coordinate-refinement}选取 \(V_i,U_i,b_i\)。由于 \(\operatorname{supp}b_i\subseteq U_i\)，支集族局部有限。因此
@@ -146,22 +149,22 @@
 	\]
 	这给出了细化上的单位分解。
 
-	若需要与原覆盖同指标，令
+	为得到与原覆盖同指标的单位分解，对每个 \(\alpha\in I\) 定义
 	\[
 		\varphi_\alpha=\sum_{\alpha(i)=\alpha}\psi_i.
 	\]
-	每个和局部只有有限项，因此光滑。说明支集包含关系时，要防止无限并增加边界点。局部有限闭集族的任意子族之并仍闭：在并集外的一个点附近，只遇到有限个闭集，去掉这有限个闭集后仍留下一个开邻域。将这点用于 \(\{\operatorname{supp}\psi_i\}\)，得到
+	没有分到成员时令此和为零。每个和在各点附近都只有有限项，故光滑。为控制支集，注意到局部有限闭集族的任意子族之并仍闭，见\cref{g1:lem:locally-finite-closures}。事实上，并集外的点有开邻域只与其中有限个闭集相交，去掉这有限个闭集后仍是该点的开邻域。由于各项非负，\(\varphi_\alpha\) 的非零点集恰为组内各 \(\psi_i\) 的非零点集之并。取闭包便得
 	\[
 		\operatorname{supp}\varphi_\alpha
-		\subseteq\bigcup_{\alpha(i)=\alpha}\operatorname{supp}\psi_i
+		=\bigcup_{\alpha(i)=\alpha}\operatorname{supp}\psi_i
 		\subseteq O_\alpha.
 	\]
-	前一个包含成立，是因为右侧是包含所有非零点的闭集。一个只与有限个 \(\operatorname{supp}\psi_i\) 相交的邻域，也只可能遇到相应有限个 \(\operatorname{supp}\varphi_\alpha\)，所以归组后支集族仍局部有限。各点处重排的只是有限和，故 \(\sum_\alpha\varphi_\alpha=1\)。非负性又保证各项不超过 \(1\)。若某个原指标没有分配到成员，就取零函数。
+	这里等号的一个方向用到右端是包含全部非零点的闭集，另一个方向来自每个 \(\psi_i\) 的非零点集都包含在对应的 \(\varphi_{\alpha(i)}\) 的非零点集中。一个只与有限个 \(\operatorname{supp}\psi_i\) 相交的邻域，只可能与这些指标对应的有限个 \(\operatorname{supp}\varphi_\alpha\) 相交，故归组后支集族仍局部有限。各点处重排的只是有限和，故 \(\sum_\alpha\varphi_\alpha=1\)。非负性又保证各项都不超过 \(1\)。
 
-	当 \(M\) 紧时，先从覆盖 \(M\) 的内层球 \(V_i\) 中选有限子覆盖，只保留相应的 \(b_i\)，再作同样的归一化即可。一般情形下，按原指标归组会把无穷多个紧支集并起来，这个并虽然闭，却未必紧。
+	若 \(M\) 紧，先从内球 \(V_i\) 中选出有限子覆盖，只保留相应的 \(b_i\)，再作同样的归一化即可。若 \(M\) 非紧，取原覆盖为只含 \(M\) 的单元素族，则归组后只剩常函数 \(1\)，其支集为整个 \(M\)，不再紧。
 \end{proof}
 
-局部有限还保证可以逐项求任意阶导数，因为在计算点的一个固定邻域内，本来就只有有限个函数。\cref{g1:exm:pointwise-finite-smooth-sum}说明仅有逐点有限时，连连续性都可能失败。
+局部有限性还允许对和逐项求任意阶导数。同一个邻域内，除有限项外的函数都恒等于零，因而它们的所有导数也恒等于零。\cref{g1:exm:pointwise-finite-smooth-sum}说明逐点有限时，连连续性都可能失败。
 
 \begin{corollary}\label{g1:cor:smooth-cutoff-closed}
 	设 \(M\) 为有限维、Hausdorff 且第二可数的光滑流形，允许有边界，\(A\subseteq M\) 闭，\(U\subseteq M\) 开且 \(A\subseteq U\)。存在光滑函数 \(\chi:M\to[0,1]\)，使
@@ -172,31 +175,31 @@
 	若 \(A\) 紧，还可要求 \(\operatorname{supp}\chi\) 紧。
 \end{corollary}
 \begin{proof}
-	对开覆盖 \(\{U,M\setminus A\}\) 取单位分解 \(\chi+\rho=1\)，其中 \(\operatorname{supp}\chi\subseteq U\)、\(\operatorname{supp}\rho\subseteq M\setminus A\)。开集 \(M\setminus\operatorname{supp}\rho\) 包含 \(A\)，在这里 \(\rho=0\)，所以 \(\chi=1\)。
+	由\cref{g1:thm:smooth-partition-unity}，对开覆盖 \(\{U,M\setminus A\}\) 取光滑单位分解 \(\chi+\rho=1\)，其中 \(\operatorname{supp}\chi\subseteq U\)、\(\operatorname{supp}\rho\subseteq M\setminus A\)。开集 \(M\setminus\operatorname{supp}\rho\) 包含 \(A\)，其上 \(\rho=0\)，所以 \(\chi=1\)。
 
-	若 \(A\) 紧，在 \(U\) 中给每个 \(p\in A\) 选相对紧坐标邻域，再取有限个覆盖 \(A\)。它们的并 \(W\) 满足 \(A\subseteq W\) 且 \(\overline W\) 紧、\(\overline W\subseteq U\)。把前面的构造用于 \(A\subseteq W\)，所得支集闭且包含于紧集 \(\overline W\)，因而紧。若 \(A=\varnothing\)，直接取 \(\chi=0\)。
+	若 \(A\) 紧，为每个 \(p\in A\) 选取开坐标邻域 \(W_p\Subset U\)，再选有限个覆盖 \(A\)。它们的并 \(W\) 满足 \(A\subseteq W\Subset U\)，因为有限并的闭包等于各闭包之并。把前面的构造用于 \(A\subseteq W\)，所得支集是紧集 \(\overline W\) 的闭子集，因而紧。若 \(A=\varnothing\)，直接取 \(\chi=0\)。
 \end{proof}
 
-“支集包含于 \(U\)”与“支集紧”是两件事。即使 \(U\) 非紧，只要 \(A\) 紧，仍可选紧支截断；反过来，若闭集 \(A\) 非紧，任何在 \(A\) 上等于 \(1\) 的函数都不可能紧支，因为其支集包含 \(A\)。例如 \(A=\mathbb Z\subset U=\mathbb R\)，截断函数存在，却不能紧支。
+即使 \(U\) 非紧，只要 \(A\) 紧，仍可选紧支截断函数。反过来，若闭集 \(A\) 非紧，任何在 \(A\) 上等于 \(1\) 的函数都不可能紧支，否则 \(A\) 作为支集的闭子集也应当紧。例如取 \(A=\mathbb Z\)、\(U=\mathbb R\)，截断函数存在，但其支集不可能紧。
 
 \subsection{截面延拓与相对版本}
 \label{g1:subsec:1203:03}
 
-回忆\cref{g1:def:bundle-section}，丛 \(E\to M\) 的截面 \(s\) 在每一点 \(p\) 取值于对应纤维 \(E_p\)，光滑性可在局部标架中逐分量判断。截面的支集同样定义为
+回忆\cref{g1:def:bundle-section}，向量丛 \(E\to M\) 的截面 \(s\) 在每一点 \(p\) 取值于纤维 \(E_p\)。开集 \(U\) 上的光滑截面空间记为 \(\Gamma(U,E)=\Gamma(E|_U)\)。记 \(0_p\) 为 \(E_p\) 的零向量，整体截面 \(s\) 的支集定义为
 \[
 	\operatorname{supp}s=\overline{\{p:s(p)\ne0_p\}}.
 \]
-对开集 \(U\) 上的光滑截面 \(s\)，若光滑函数 \(\chi\) 满足 \(\operatorname{supp}\chi\subseteq U\)，就可以令 \(\chi s\) 在 \(U\) 外等于零。它在 \(U\) 内逐分量光滑，在 \(U\) 外的每个点附近恒为零，因此是整体光滑截面。这里不要求 \(s\) 在接近 \(U\) 的边界时有界。
+若只在开集 \(U\) 上给定光滑截面 \(s\)，取光滑函数 \(\chi:M\to\mathbb R\)，使 \(\operatorname{supp}\chi\subseteq U\)，就可令 \(\chi s\) 在 \(U\) 外等于零。在 \(U\) 内，乘积在局部标架下的各个分量都光滑。对 \(U\) 外的点，开集 \(M\setminus\operatorname{supp}\chi\) 是它的一个邻域，补零后的截面在这个邻域上恒为零。因此所得截面在 \(M\) 上光滑，无须 \(s\) 在接近 \(U\) 的边界时有界。
 
 \begin{definition}\label{g1:def:smooth-section-closed-set}\termidx[jiemian]{截面}\foreignidx{section}
-	设 \(E\to M\) 为光滑向量丛，\(A\subseteq M\) 为闭集。给定一个赋值 \(a(p)\in E_p\)（\(p\in A\)）。局部光滑延拓的条件是：每个 \(p\in A\) 都有 \(M\) 中的开邻域 \(O_p\) 和光滑截面 \(s_p\in\Gamma(E|_{O_p})\)，满足
+	设 \(E\to M\) 为光滑向量丛，\(A\subseteq M\) 为闭集。对每个 \(p\in A\) 给定 \(a(p)\in E_p\)。若每个 \(p\in A\) 都有 \(M\) 中的开邻域 \(O_p\) 和光滑截面 \(s_p\in\Gamma(E|_{O_p})\)，满足
 	\[
 		s_p(q)=a(q)\qquad(q\in A\cap O_p).
 	\]
-	若满足这一条件，就称这一赋值为 \(A\) 上的光滑截面。
+	就称 \(a\) 为 \(A\) 上的光滑截面。
 \end{definition}
 
-这个定义允许 \(A\) 不是子流形，只要求所给纤维值在各点附近可以光滑延拓。不同 \(s_p\) 在 \(A\) 外可以不同；当前数据没有指定法向导数或更高阶导数。
+这个定义并不要求 \(A\) 是子流形。不同的局部延拓只须在 \(A\) 上给出指定的值，在其余点可以不同。例如在平凡线丛上取 \(A=\{0\}\subset\mathbb R\)，函数 \(0\) 与 \(x\) 在 \(A\) 上给出同一截面，却在原点有不同的导数。
 
 \begin{theorem}\label{g1:thm:section-extension}
 	设 \(M\) 为有限维、Hausdorff 且第二可数的光滑流形，允许有边界，\(E\to M\) 为有限秩实光滑向量丛，\(A\subseteq M\) 闭，\(U\supseteq A\) 开。
@@ -215,31 +218,30 @@
 			0_p,&p\notin U.
 		\end{cases}
 	\]
-	前面的零延拓论证说明其光滑，支集包含于 \(\operatorname{supp}\chi\)，并且在 \(\chi=1\) 的那个邻域与 \(s\) 相同。紧性结论也由 \(\chi\) 的紧支性得到。
+	在 \(U\) 上它是光滑乘积，在开集 \(M\setminus\operatorname{supp}\chi\) 上恒为零，两个开集覆盖 \(M\)，故 \(\widetilde s\) 光滑。又 \(\operatorname{supp}\widetilde s\subseteq\operatorname{supp}\chi\)，且在 \(\chi=1\) 的那个邻域上有 \(\widetilde s=s\)。若 \(A\) 紧，取紧支的 \(\chi\) 即可。
 
 	第二项先粘合各个局部延拓，再控制支集。为每个 \(p\in A\) 取定义中的 \(O_p,s_p\)，并加入开集 \(O_*=M\setminus A\) 及其零截面 \(s_*=0\)，得到 \(M\) 的开覆盖。取从属单位分解 \(\{\varphi_p\}\cup\{\varphi_*\}\)。每个乘积 \(\varphi_p s_p\) 都可在 \(O_p\) 外光滑补零，支集仍包含于 \(\operatorname{supp}\varphi_p\)。因此
 	\[
 		t=\sum_{p\in A}\varphi_p s_p+\varphi_*s_*
 	\]
-	是整体光滑截面：每一点附近只需求有限项相加。若 \(q\in A\)，则 \(\varphi_*(q)=0\)，而每个在 \(q\) 处权重非零的 \(s_p\) 都满足 \(s_p(q)=a(q)\)，从而
+	在每一点附近都是有限个光滑截面之和，因而是整体光滑截面。若 \(q\in A\)，则 \(\varphi_*(q)=0\)。凡 \(\varphi_p(q)\ne0\)，必有 \(q\in A\cap O_p\)，故 \(s_p(q)=a(q)\)。因此
 	\[
 		t(q)=\left(\sum_{p\in A}\varphi_p(q)\right)a(q)=a(q).
 	\]
-	最后再用第一项中的截断函数，取 \(\widetilde a=\chi t\)，即可控制支集并保持 \(A\) 上的值；\(A\) 紧时选紧支的 \(\chi\)。
+	最后取第一项中的截断函数 \(\chi\)，令 \(\widetilde a=\chi t\)，即可控制支集并保留 \(A\) 上的值。若 \(A\) 紧，仍可选紧支的 \(\chi\)。
 \end{proof}
 
-第一项保留的是一个邻域上的整条截面，第二项保留的是闭集上指定的值；不能从第二项自动推断它同时保留各个局部延拓的全部导数。闭性也有实际作用。取平凡线丛 \(\mathbb R\times\mathbb R\)，在非闭集 \(A=(0,1)\) 上给定 \(a(x)=1/x\)。它甚至已在开集 \(A\) 上光滑，却不可能延拓为 \(\mathbb R\) 上的连续截面，因为 \(x\downarrow0\) 时发散。
+第一项给出的是 \(A\) 的一个邻域上的相等，第二项只要求在 \(A\) 上保留指定值。两项都用到了 \(A\) 闭这一条件。若在 \(\mathbb R\) 上的平凡线丛中取 \(A=U=(0,1)\)，给定 \(a(x)=1/x\)，则 \(a\) 在 \(U\) 上光滑，却不能连续延拓到原点，更不能成为整体光滑截面的限制。
 
 \ProseParagraphBreak
 
 有时已经有一个整体截面 \(s_0\)，只希望在某闭集附近把它换成指定截面，并在另一闭集附近保持原样。两块区域相遇时需要相容；仅在相遇点取值相同，未必足以要求双方都在邻域内保持不变。
 
 \begin{proposition}\label{g1:prop:relative-section-extension}
-	以下 \(\Gamma(E|_V)\) 表示开集 \(V\subseteq M\) 上的光滑截面空间，\(\Gamma(E)=\Gamma(E|_M)\)。
-	设 \(M\) 为 Hausdorff、第二可数的有限维光滑流形，允许带边界，\(E\to M\) 为有限秩实光滑向量丛，\(A,B\subseteq M\) 为闭集，\(s_0\in\Gamma(E)\)。这些流形与丛条件保证可以应用\cref{g1:thm:section-extension}。
+	设 \(M\) 为有限维、Hausdorff 且第二可数的光滑流形，允许有边界，\(E\to M\) 为有限秩实光滑向量丛，\(A,B\subseteq M\) 为闭集。以 \(\Gamma(E|_V)\) 表示开集 \(V\subseteq M\) 上的光滑截面空间，记 \(\Gamma(E)=\Gamma(E|_M)\)。给定 \(s_0\in\Gamma(E)\)，则有以下结论。
 	\begin{enumerate}
 		\item 设 \(U\supseteq A\) 开，\(s\in\Gamma(E|_U)\)。若有开集 \(W\supseteq A\cap B\)，使 \(s=s_0\) 于 \(U\cap W\)，则存在 \(\widetilde s\in\Gamma(E)\)，在 \(A\) 的某开邻域等于 \(s\)，在 \(B\) 的某开邻域等于 \(s_0\)，且 \(\operatorname{supp}(\widetilde s-s_0)\subseteq U\)。
-		\item 设 \(a\) 是闭集 \(A\) 上的光滑截面。若有开集 \(W\supseteq B\)，使 \(a=s_0|_A\) 于 \(A\cap W\)，则存在整体延拓 \(\widetilde a|_A=a\)，并且 \(\widetilde a=s_0\) 于 \(B\) 的某开邻域。
+		\item 设 \(a\) 是\cref{g1:def:smooth-section-closed-set}意义下闭集 \(A\) 上的光滑截面。若有开集 \(W\supseteq A\cap B\)，使 \(a=s_0|_A\) 于 \(A\cap W\)，则存在 \(\widetilde a\in\Gamma(E)\)，使 \(\widetilde a|_A=a\)，且 \(\widetilde a\) 在 \(B\) 的某开邻域等于 \(s_0\)。
 	\end{enumerate}
 	若 \(A\) 紧，还可在两项中要求对 \(s_0\) 的改变量紧支。
 \end{proposition}
@@ -248,11 +250,11 @@
 	\[
 		O=U\setminus(B\setminus W)
 	\]
-	是包含 \(A\) 的开集。选在 \(A\) 附近为 \(1\)、支集包含于 \(O\) 的截断函数 \(\chi\)，把 \(\chi(s-s_0)\) 从 \(U\) 补零，令
+	是包含 \(A\) 的开集。由\cref{g1:cor:smooth-cutoff-closed}，选在 \(A\) 附近为 \(1\)、支集包含于 \(O\) 的光滑函数 \(\chi\)。把 \(\chi(s-s_0)\) 从 \(U\) 补零，令
 	\[
 		\widetilde s=s_0+\chi(s-s_0).
 	\]
-	在 \(A\) 附近有 \(\chi=1\)，故 \(\widetilde s=s\)。在 \(W\) 上改变量为零，因为 \(U\cap W\) 内两截面相等，\(U\) 外则已补零。在 \(M\setminus\operatorname{supp}\chi\) 上改变量也为零。这两个开集的并包含 \(B\)：属于 \(B\cap W\) 的点在前者中，属于 \(B\setminus W\) 的点不在支集内，因而在后者中。支集控制由构造得到。
+	在 \(A\) 附近有 \(\chi=1\)，故 \(\widetilde s=s\)。改变量在 \(U\cap W\) 内为零，因为两截面在那里相等，在 \(U\) 外也已补零，所以在整个 \(W\) 上为零。又 \(\operatorname{supp}(\widetilde s-s_0)\subseteq\operatorname{supp}\chi\subseteq O\subseteq U\)。由于 \(B\setminus W\) 与 \(O\) 不交，开集 \(W\cup(M\setminus\operatorname{supp}\chi)\) 包含 \(B\)，在其上 \(\widetilde s=s_0\)。
 
 	第二项中，先用\cref{g1:thm:section-extension}取 \(a\) 的一个整体延拓 \(t\)。闭集 \(C=A\setminus W\) 与 \(B\) 不交，故可选在 \(C\) 附近为 \(1\)、支集包含于 \(M\setminus B\) 的光滑截断函数 \(\chi\)。令
 	\[
@@ -261,60 +263,61 @@
 	在 \(A\setminus W\) 上 \(\chi=1\)，在 \(A\cap W\) 上则有 \(t=a=s_0\)，所以两部分都给出 \(\widetilde a=a\)。开集 \(M\setminus\operatorname{supp}\chi\) 包含 \(B\)，其上 \(\widetilde a=s_0\)。若 \(A\) 紧，第一项中的 \(A\) 与第二项中的 \(C\) 都紧，可选紧支的 \(\chi\)，于是改变量紧支。
 \end{proof}
 
-例如在平凡线丛上取 \(A=[0,1]\)、\(B=\{0\}\)、\(a(x)=x\)、\(s_0=0\)。虽然 \(a\) 与 \(s_0\) 在 \(A\cap B\) 上相等，却不能找一个同时延拓 \(a\) 并在 \(0\) 附近恒为零的截面。因此相对版本中的邻域相容条件不能只改成相交点上的相等。当 \(A,B\) 不交时，第一项的相容条件自动满足，可取 \(W=\varnothing\)。
+例如在 \(\mathbb R\) 上的平凡线丛中，取 \(A=[0,1]\)、\(B=\{0\}\)、\(a(x)=x\)、\(s_0=0\)。虽然 \(a\) 与 \(s_0\) 在 \(A\cap B\) 上相等，但任意延拓都必须在任意小的正数 \(x\leq1\) 处取值 \(x\)，无法在 \(0\) 附近恒为零。可见邻域相容条件不能只改成相交点上的相等。当 \(A,B\) 不交时，两项中的相容条件都自动满足，取 \(W=\varnothing\) 即可。
 
 \subsection{丛度量与正合列的分裂}
 \label{g1:subsec:1203:04}
 
-截面的局部公式相加前，必须先确认它们在同一点属于同一个向量空间。丛的局部标架本身不提供这种相加规则：不同标架中的同一列数字，通常表示不同的向量。单位分解粘合的是已解释为纤维对象的局部截面、双线性型或丛同态，再通过标架检验其光滑性。
+现在回到本节开头的丛度量问题。在同一点 \(p\)，不同标架中的同一列数字可能代表不同向量。要作加权平均，先把局部公式解释为同一纤维 \(E_p\) 上的双线性型，再把它们作用在同一对向量上，按单位分解给出的权重求和。
 
 \begin{definition}\label{g1:def:bundle-metric}
 	设 \(E\to M\) 为有限秩实光滑向量丛。给每个纤维 \(E_p\) 指定正定对称双线性型 \(h_p\)，若在任一光滑局部标架 \(e_1,\ldots,e_r\) 中，所有函数 \(h(e_a,e_b)\) 都光滑，则称 \(h\) 为 \(E\) 上的\term[congduliang]{丛度量}[bundle metric]。
 \end{definition}
 
-只需在一组覆盖 \(M\) 的局部标架中检查光滑性。事实上，按照\cref{g1:def:bundle-section}的行标架约定 \(e_j=e_i g_{ij}\)，度量矩阵满足
+只须在一组覆盖 \(M\) 的局部标架中检验光滑性。记行标架 \(e_i=(e_{i,1},\ldots,e_{i,r})\) 中的度量矩阵为 \(H_i=(h(e_{i,a},e_{i,b}))_{a,b}\)。按式\eqref{g1:eq:bundle-frame-transition}，在重叠处有 \(e_j=e_i g_{ij}\)。因此 \(e_j\) 下的坐标列 \(v,w\) 换到 \(e_i\) 下分别为 \(g_{ij}v,g_{ij}w\)，从而
 \[
+	v^{\mathsf T}H_jw=(g_{ij}v)^{\mathsf T}H_i(g_{ij}w),\qquad
 	H_j=g_{ij}^{\mathsf T}H_i g_{ij}.
 \]
-右侧是光滑矩阵的乘积，因而光滑。丛度量由此在每条纤维上测量向量的长度与夹角。
+若 \(H_i\) 光滑，因过渡矩阵光滑，\(H_j\) 也光滑。若 \(H_i=I_r\)，则 \(H_j=I_r\) 当且仅当 \(g_{ij}\) 正交，这就说明了直接在各标架中分别选单位矩阵时可能遇到的困难。
 
 \begin{theorem}\label{g1:thm:bundle-metric-existence}
 	设 \(M\) 为有限维、Hausdorff 且第二可数的光滑流形，允许有边界，\(E\to M\) 为有限秩实光滑向量丛，则 \(E\) 存在光滑丛度量。
 \end{theorem}
 \begin{proof}
-	取局部标架覆盖 \(\{O_\alpha\}\)。在每个 \(O_\alpha\) 上，把该标架声明为正交归一，得到局部度量
+	取开覆盖 \(\{O_\alpha\}\)，在每个 \(O_\alpha\) 上选一个局部标架 \((e_{\alpha,1},\ldots,e_{\alpha,r})\)，其中 \(r\) 为丛秩。规定该标架为正交单位标架，得到局部度量
 	\[
 		h_\alpha\!\left(\sum_a v^a e_{\alpha,a},\sum_a w^a e_{\alpha,a}\right)
 		=\sum_a v^a w^a.
 	\]
-	它在别的标架中仍有光滑矩阵，因为过渡矩阵光滑。取从属于 \(\{O_\alpha\}\) 的光滑单位分解，定义
+	由度量矩阵的变换公式，每个 \(h_\alpha\) 在别的标架中也有光滑矩阵。由\cref{g1:thm:smooth-partition-unity}取从属于 \(\{O_\alpha\}\) 的光滑单位分解 \(\{\varphi_\alpha\}\)，定义
 	\[
 		h=\sum_\alpha\varphi_\alpha h_\alpha,
 	\]
-	每个加权局部双线性型在定义域外补零。其支集控制保证补零光滑；局部有限性保证每一矩阵分量在各点附近都是有限个光滑函数之和。
+	其中每个加权双线性型 \(\varphi_\alpha h_\alpha\) 都在 \(O_\alpha\) 外补零。由于 \(\operatorname{supp}\varphi_\alpha\subseteq O_\alpha\)，补零后在 \(O_\alpha\) 外的每一点附近都恒为零。在任一局部标架中，支集族的局部有限性保证各矩阵分量在每点附近都是有限个光滑函数之和。
 
-	所得 \(h_p\) 对称且双线性。若 \(v\in E_p\) 非零，则每个有定义的 \(h_{\alpha,p}(v,v)>0\)，而权重非负且至少一个为正，故
+	所得 \(h_p\) 对称且双线性。固定 \(p\) 并记 \(I_p=\{\alpha:\varphi_\alpha(p)>0\}\)。这个集合非空且有限，且对每个 \(\alpha\in I_p\) 都有 \(p\in O_\alpha\)。若 \(v\in E_p\) 非零，则
 	\[
-		h_p(v,v)=\sum_\alpha\varphi_\alpha(p)h_{\alpha,p}(v,v)>0.
+		h_p(v,v)=\sum_{\alpha\in I_p}\varphi_\alpha(p)h_{\alpha,p}(v,v)>0,
 	\]
-	这给出正定性，完成构造。
+	因为右端每一项都严格为正。这就证明了正定性。
 \end{proof}
 
 正定性能够保留，是因为正定对称双线性型构成凸集。给定两个丛度量 \(h_0,h_1\)，对 \(0\le t\le1\)，\((1-t)h_0+th_1\) 仍是丛度量。存在性并未选出一个唯一度量，局部标架与单位分解的选择通常都会改变结果。
 
 \begin{proposition}\label{g1:prop:orthogonal-complement-bundle}
-	设 \(E\to M\) 为有限秩实光滑向量丛，\(h\) 为光滑丛度量，\(F\subseteq E\) 为秩 \(k\) 的光滑子丛。则逐纤维的正交补
+	设 \(E\to M\) 为秩 \(r\) 的实光滑向量丛，\(h\) 为光滑丛度量，\(F\subseteq E\) 为秩 \(k\) 的光滑子丛。则逐纤维的正交补
 	\[
 		F^\perp_p=\{v\in E_p:h_p(v,w)=0\;\text{对所有}\;w\in F_p\}
 	\]
-	构成光滑子丛，并有光滑直和分解 \(E=F\oplus F^\perp\)。到 \(F\) 的正交投影是光滑丛同态，\(h\) 在两个子丛上的限制仍为光滑丛度量。
+	构成秩 \(r-k\) 的光滑子丛 \(F^\perp\)，并有光滑直和分解 \(E=F\oplus F^\perp\)。到 \(F\) 的正交投影是光滑丛同态，\(h\) 在两个子丛上的限制仍为光滑丛度量。
 \end{proposition}
 \begin{proof}
-	每个纤维中的线性代数已给出向量空间直和；要补足的是正交补和投影如何随底点光滑变化。由\cref{g1:prop:subbundle-adapted-frame}，在一点附近取环境丛标架 \(e_1,\ldots,e_r\)，使前 \(k\) 项张成 \(F\)。令
+	当 \(k=0\) 或 \(k=r\) 时，正交投影分别为零映射或恒等映射，结论直接成立。设 \(0<k<r\)。每个纤维中的直和分解由线性代数给出，还须证明投影和正交补随底点光滑变化。由\cref{g1:prop:subbundle-adapted-frame}，在一点附近取 \(E\) 的局部标架 \(e_1,\ldots,e_r\)，使前 \(k\) 项张成 \(F\)。令
 	\[
 		A_{ab}=h(e_a,e_b)\quad(1\le a,b\le k).
 	\]
-	矩阵 \(A\) 光滑且正定，故可逆，\(A^{-1}=\operatorname{adj}(A)/\det A\) 也是光滑矩阵。对纤维向量 \(v\) 定义
+	矩阵 \(A\) 光滑且正定，故可逆，\(A^{-1}=\operatorname{adj}(A)/\det A\) 也是光滑矩阵。若投影为 \(P(v)=\sum_{a=1}^k c^ae_a\)，则由 \(h(e_b,v-P(v))=0\) 可知，系数列 \(c\) 必须满足 \(Ac=(h(e_b,v))_{b=1}^k\)。据此定义
 	\[
 		P(v)=\sum_{a,b=1}^k e_a(A^{-1})_{ab}\,h(e_b,v).
 	\]
@@ -323,12 +326,12 @@
 		h(e_c,P(v))=\sum_{a,b=1}^k A_{ca}(A^{-1})_{ab}h(e_b,v)
 		=h(e_c,v).
 	\]
-	所以 \(v-P(v)\) 与 \(F\) 正交；若 \(v\in F\)，则公式又给出 \(P(v)=v\)。这正是纤维上的唯一正交投影，因而不同局部标架得到的公式自动相同，可以粘合为整体光滑丛同态。
+	所以 \(P(v)\in F\) 且 \(v-P(v)\) 与 \(F\) 正交。若 \(v\in F\)，则 \(v-P(v)\) 同时属于 \(F\) 和 \(F^\perp\)，只能为零。这正是各纤维上的正交投影。由于投影唯一，不同标架下所得的映射在重叠处相同，因而定义了整体光滑丛同态。
 
-	对 \(j=k+1,\ldots,r\) 令 \(f_j=e_j-P(e_j)\)。它们光滑且落在 \(F^\perp\) 中；若其线性组合为零，在商空间 \(E_p/F_p\) 中取像，得到 \(e_{k+1},\ldots,e_r\) 的对应线性组合为零，从而全部系数为零。它们共有 \(r-k\) 个，正好构成 \(F^\perp\) 的局部标架，证明了子丛的光滑性。映射 \(F\oplus F^\perp\to E\) 的逆为 \(v\mapsto(Pv,v-Pv)\)，两者都光滑。度量限制的矩阵光滑，正定性逐纤维保持；\(k=0\) 或 \(k=r\) 时按零子丛解释同样成立。
+	对 \(j=k+1,\ldots,r\) 令 \(f_j=e_j-P(e_j)\)。它们光滑且落在 \(F^\perp\) 中。在商空间 \(E_p/F_p\) 中，\(f_j(p)\) 与 \(e_j(p)\) 有相同的像，后 \(r-k\) 个 \(e_j(p)\) 的像构成一组基，故这些 \(f_j(p)\) 线性无关。由于 \(\dim F_p^\perp=r-k\)，它们构成 \(F^\perp\) 的局部标架，故 \(F^\perp\) 是光滑子丛。加法映射 \(F\oplus F^\perp\to E\) 的逆为 \(v\mapsto(Pv,v-Pv)\)，两者都光滑。把 \(h\) 限制到这两个子丛上，矩阵仍光滑，正定性逐纤维保持。
 \end{proof}
 
-有了正交补，就能把逐纤维的短正合列拆成整体直和。回忆\cref{g1:def:short-exact-bundle-sequence}，短正合要求第一张箭头在每个纤维单射、第二张箭头满射，且前者的像等于后者的核；这些条件本身还没有指定一个与核互补的子丛。
+有了正交补，就能把逐纤维的短正合列拆成整体直和。回忆\cref{g1:def:short-exact-bundle-sequence}，短正合要求在每个纤维上，第一个丛同态单射，第二个满射，且前者的像恰好是后者的核。这些条件本身还没有指定一个与核互补的子丛。
 
 \begin{theorem}\label{g1:thm:exact-bundle-splitting}
 	设 \(M\) 为有限维、Hausdorff 且第二可数的光滑流形，允许有边界，且
@@ -342,9 +345,11 @@
 	得到光滑丛同构。这样的分裂一般不唯一。
 \end{theorem}
 \begin{proof}
-	由\cref{g1:thm:constant-rank-bundle-morphism}，\(F=i(E')=\ker q\) 是光滑子丛；这里 \(i,q\) 的纤维秩由逐纤维单射、满射保证恒定。为 \(E\) 选丛度量，令 \(C=F^\perp\)。限制 \(q|_C:C\to E''\) 逐纤维为线性同构：其核是 \(C_p\cap F_p=0\)，任意 \(q_p(v)\) 又等于分解 \(v=v_F+v_C\) 后的 \(q_p(v_C)\)，故它满射。
+	由逐纤维的单射性和满射性，\(i,q\) 的纤维秩分别等于 \(E',E''\) 的秩，故由\cref{g1:thm:constant-rank-bundle-morphism}，\(F=i(E')=\ker q\) 是光滑子丛。由\cref{g1:thm:bundle-metric-existence,g1:prop:orthogonal-complement-bundle}，可为 \(E\) 选取光滑丛度量并令 \(C=F^\perp\)，得到 \(E=F\oplus C\)。
 
-	\cref{g1:prop:bundle-morphism-matrices}说明，逐纤维可逆的光滑丛同态具有光滑逆；其理由是在局部标架中取可逆光滑矩阵的逆，仍由伴随矩阵除以不为零的行列式给出。于是取 \(j=(q|_C)^{-1}\)，再包含到 \(E\) 中，就有 \(qj=\operatorname{id}\)。对任意 \(v\in E\)，
+	限制 \(q|_C:C\to E''\) 在每个纤维上的核为 \(C_p\cap F_p=\{0\}\)。给定 \(w\in E''_p\)，由满射性取 \(v\in E_p\) 满足 \(q_p(v)=w\)。将 \(v\) 分解成 \(v_F+v_C\)，就有 \(q_p(v_C)=w\)。因此 \(q|_C\) 逐纤维为线性同构。
+
+	由\cref{g1:prop:bundle-morphism-matrices}，逐纤维可逆的光滑丛同态具有光滑逆。事实上只须在局部标架中对光滑矩阵求逆。于是把 \((q|_C)^{-1}\) 与包含映射 \(C\hookrightarrow E\) 复合，就得到 \(j:E''\to E\)，满足 \(qj=\operatorname{id}_{E''}\)。对任意 \(v\in E\)，
 	\[
 		v=(v-jqv)+jqv,\qquad v-jqv\in F,
 	\]
@@ -352,17 +357,19 @@
 	\[
 		v\longmapsto\bigl(i^{-1}(v-jqv),qv\bigr).
 	\]
-	这里 \(i:E'\to F\) 也是光滑丛同构，因此该逆光滑。
+	在适配于 \(F\) 的标架中，\(i:E'\to F\) 的矩阵由原矩阵去掉恒为零的行得到，仍光滑。它又逐纤维可逆，所以 \(i^{-1}:F\to E'\) 光滑，上述直和同构的逆也光滑。
 
-	最后说明选择的自由度。若 \(j_0,j_1\) 都是分裂，则 \(q(j_1-j_0)=0\)，故其差唯一写成 \(i\circ a\)，其中 \(a:E''\to E'\) 为光滑丛同态；反过来，任意这样的 \(a\) 都使 \(j_0+i\circ a\) 成为分裂。例如平凡丛列 \(\mathbb R\to\mathbb R^2\to\mathbb R\) 中，第一箭头包含为第一坐标、第二箭头投影到第二坐标，则每个光滑函数 \(a\) 都给出分裂 \(t\mapsto(a(p)t,t)\)。因此短正合列本身通常没有指定一个分裂。
+	若 \(j_0,j_1\) 都是分裂，则 \(q(j_1-j_0)=0\)，故 \(j_1-j_0\) 取值于 \(F\)。令 \(a=i^{-1}(j_1-j_0)\)，便得到唯一的光滑丛同态 \(a:E''\to E'\)，使 \(j_1=j_0+i\circ a\)。反过来，每个这样的 \(a\) 都给出一个分裂，因为 \(qi=0\)。
+
+	例如设 \(M\ne\varnothing\)，取 \(E'=E''=M\times\mathbb R\)、\(E=M\times\mathbb R^2\)，在每个纤维上令 \(i_p(x)=(x,0)\)、\(q_p(x,y)=y\)。每个光滑函数 \(a:M\to\mathbb R\) 都给出分裂 \(j_p(t)=(a(p)t,t)\)。可见短正合列本身一般不能唯一确定分裂。不同度量给出不同正交补的例子见\cref{g1:ex:metric-dependent-splitting}。
 \end{proof}
 
-这些构造也说明单位分解可以保持什么。若 \(L:E\to F\) 是固定的丛同态，局部截面都满足同一个线性条件 \(L(s_\alpha)=t\)，则
+再看单位分解能保留哪些条件。设 \(L:E\to F\) 是同底光滑丛同态，\(t\in\Gamma(F)\)。若开覆盖 \(\{O_\alpha\}\) 上的局部截面 \(s_\alpha\in\Gamma(E|_{O_\alpha})\) 分别满足 \(L(s_\alpha)=t|_{O_\alpha}\)，则取从属的光滑单位分解 \(\{\varphi_\alpha\}\)，把各加权截面补零后，由逐纤维线性性得
 \[
 	L\!\left(\sum_\alpha\varphi_\alpha s_\alpha\right)
 	=\sum_\alpha\varphi_\alpha L(s_\alpha)
 	=\left(\sum_\alpha\varphi_\alpha\right)t=t.
 \]
-正定性也由非负权重保持。但两个处处非零的局部截面可以相互抵消，例如平凡线丛中的 \(1\) 与 \(-1\) 以相同权重平均就得到零。逐向量平均两组正交归一标架，甚至未必得到一组标架，更不能自动保持正交归一；非退化交替形式与几乎复结构的代数条件也不能直接由平均保持，\secref{g1:sec:1204}将给出具体例子；含导数的条件还须另作检验。因此“局部存在”能否推出“整体存在”，仍须检验所需条件是否被这个加权构造保留。
+因此局部解可以粘合成整体解。正定性也能保留，因为权重非负。但即使每个局部截面都处处非零，平均时仍可能相互抵消。例如，平凡线丛中的 \(1\) 和 \(-1\) 等权平均就得到零。逐向量平均两组正交单位标架，所得向量未必仍构成标架。\secref{g1:sec:1204}还会说明交替形式的非退化性和几乎复结构的条件 \(J^2=-I\) 为什么也会在平均后失效。若条件涉及导数，还须考虑对权重求导产生的额外项。
 
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

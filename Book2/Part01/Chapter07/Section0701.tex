@@ -6,7 +6,7 @@
 % 纲要内容开始
 % 
 % * 预层、层化与茎
-% * 层的核余核及茎上的正合检测
+% * 层的正合性
 % * 整体截面与层上同调
 % * 松弛层与细层的无上同调性
 % 
@@ -15,39 +15,51 @@
 \section{层与局部正合性}
 \label{g2:sec:0701}
 
-一个闭一形式在每个小球上都有原函数，原函数却未必能拼成整体函数。此时应同时保存各开集上的解、缩小定义域的限制，以及重叠处的差。层把这些局部数据组织在一起；层上同调则记录局部解无法整体拼合的障碍。本节先把“局部正合”与“整体正合”分开，再构造能够测量两者差别的群。
+给定光滑流形上的一个闭一形式，可以在每个坐标球上求出原函数。这些局部原函数却未必能调整成一个整体函数的限制。要找出粘合的障碍，就要同时考察各开集上的解、缩小定义域时的限制，以及重叠处两个解的差。\secref{g2:sec:0501}已经用层描述局部常值截面。本节把这种描述用于更一般的局部方程，并用层上同调度量局部可解与整体可解之间的差别。
 
 \ProseParagraphBreak
-以下层均为含幺交换环 \(R\) 上的模层；只研究加法时取 \(R=\mathbb Z\)。底空间在需要局部有限覆盖时假设为 Hausdorff、第二可数、局部紧空间，特别包含本书的流形。预层、层化、正合性和松弛层的论证本身不需要这些拓扑条件。
+
+以下 \(R\) 为含幺交换环，层均为 \(R\) 模层。只研究加法时取 \(R=\mathbb Z\)。构造层上同调并证明松弛层的高次上同调消失时，可以取任意拓扑空间 \(X\)。讨论细层时，要用仿紧 Hausdorff 空间上每个开覆盖都有局部有限开细化这一性质。
 
 \subsection{预层、层化与茎}
 \label{g2:subsec:0701:01}
-局部数据先按开集组织：定义域缩小时有一个限制映射，连续缩小两次应与直接限制一致。预层记录这些映射，层再要求相容的局部数据能够唯一粘合。
+
+定义域缩小时有一个限制映射，连续缩小两次应与直接限制一致。预层记录这些映射，层还要求相容的局部数据能够唯一粘合。
 
 \begin{definition}\label{g2:def:presheaf-sheaf}
-	设 \(R\) 为含幺交换环，\(X\) 为拓扑空间。给每个开集 \(U\) 指定一个模 \(\mathcal F(U)\)，给每个包含 \(V\subseteq U\) 指定限制同态 \(s\mapsto s|_V\)，若这些限制满足恒等限制及逐次限制律，就称这些数据组成 \(X\) 上的一个 \(R\) 模\term[yuceng]{预层}[presheaf] \(\mathcal F\)。若对任意开覆盖 \(U=\bigcup_iU_i\)，彼此相容的截面 \(s_i\in\mathcal F(U_i)\) 都能唯一粘成 \(s\in\mathcal F(U)\)，便称 \(\mathcal F\) 为\term[ceng]{层}[sheaf]。空覆盖约定给出 \(\mathcal F(\varnothing)=0\)。与所有限制映射交换的同态族称为预层或层的态射。
+	设 \(R\) 为含幺交换环，\(X\) 为拓扑空间。给每个开集 \(U\) 指定一个 \(R\) 模 \(\mathcal F(U)\)，称它的元素为 \(U\) 上的截面。给每对开集 \(V\subseteq U\) 指定限制同态 \(\mathcal F(U)\to\mathcal F(V)\)，记作 \(s\mapsto s|_V\)。若对所有开集 \(W\subseteq V\subseteq U\) 及 \(s\in\mathcal F(U)\) 都有
+	\[
+		s|_U=s,\qquad (s|_V)|_W=s|_W,
+	\]
+	便称这些数据组成 \(X\) 上的一个 \(R\) 模\term[yuceng]{预层}[presheaf] \(\mathcal F\)。若对任意开覆盖 \(U=\bigcup_i U_i\)，满足 \(s_i|_{U_i\cap U_j}=s_j|_{U_i\cap U_j}\) 的截面 \(s_i\in\mathcal F(U_i)\) 都能唯一粘成满足 \(s|_{U_i}=s_i\) 的 \(s\in\mathcal F(U)\)，便称 \(\mathcal F\) 为层\termidx[ceng]{层}\foreignidx{sheaf}。对层取空集的空覆盖，得到 \(\mathcal F(\varnothing)=0\)。预层或层的态射 \(f:\mathcal F\to\mathcal G\) 是一族与限制映射交换的 \(R\) 模同态 \(f_U:\mathcal F(U)\to\mathcal G(U)\)。
 \end{definition}
 
-连续函数、光滑函数及光滑微分形式都是层：正则性是局部条件，相同的局部函数又能按其值逐点粘合。相反，“定义域上有界的连续函数”只形成预层；在 \(\mathbb R\) 上用有界开区间覆盖，各处的函数 \(x\mapsto x\) 相容，粘成的函数却不再有界。层公理要求保留任意局部可粘数据，所以有界性这种整体限制通常不应放进层的定义。
+取 \(R=\mathbb R\)。拓扑空间上的实值连续函数、光滑流形上的实值光滑函数和固定次数的光滑微分形式各自构成层。它们能逐点粘合，连续性和光滑性都可局部检验。若只取各开集上的有界连续函数，一般就只得到预层。例如用有界开区间覆盖 \(\mathbb R\)，各区间上的函数 \(x\mapsto x\) 有界且彼此相容，粘成的函数却在 \(\mathbb R\) 上无界。
 
 \begin{definition}\label{g2:def:stalk}
-	设 \(R\) 为含幺交换环，\(\mathcal F\) 为拓扑空间 \(X\) 上的 \(R\) 模预层，\(x\in X\)。把所有 \(x\) 的开邻域上的截面作如下识别：\((U,s)\) 与 \((V,t)\) 等价，当且仅当存在 \(x\in W\subseteq U\cap V\)，使 \(s|_W=t|_W\)。所得模
+	设 \(R\) 为含幺交换环，\(\mathcal F\) 为拓扑空间 \(X\) 上的 \(R\) 模预层，\(x\in X\)。把所有 \(x\) 的开邻域上的截面作如下识别：\((U,s)\) 与 \((V,t)\) 等价，当且仅当存在开邻域 \(W\) 满足 \(x\in W\subseteq U\cap V\)，且 \(s|_W=t|_W\)。所得模
 	\[
 		\mathcal F_x=\varinjlim_{x\in U}\mathcal F(U)
 	\]
-	称为 \(\mathcal F\) 在 \(x\) 的\term[jing]{茎}[stalk]，截面 \(s\) 的等价类 \(s_x\) 称为它的芽。加法和数乘在共同邻域上进行，再取等价类。
+	称为 \(\mathcal F\) 在 \(x\) 处的茎\termidx[jing]{茎}\foreignidx{stalk}，截面 \(s\) 的等价类 \(s_x\) 称为它在 \(x\) 处的芽。加法和数乘在共同邻域上进行，再取等价类。预层态射 \(f:\mathcal F\to\mathcal G\) 在茎上诱导同态 \(f_x:s_x\mapsto(f_U(s))_x\)。
 \end{definition}
 
-芽保留的是某个未指定小邻域内的全部信息，通常远多于点值。例如光滑函数芽 \(f_x\) 决定所有阶导数，\(f(x)=0\) 却不意味着 \(f_x=0\)。后一个等式要求 \(f\) 在某邻域上恒为零。对层而言，两个截面相等当且仅当它们在每点的芽相等：芽相等给出局部相等的覆盖，再用粘合的唯一性。
+芽通常比点值包含更多信息。例如光滑函数芽 \(f_x\) 决定 \(f\) 在 \(x\) 处的各阶导数，\(f(x)=0\) 却不意味着 \(f_x=0\)。后一个等式要求 \(f\) 在某个邻域上恒为零。对层而言，同一开集上的两个截面相等当且仅当它们在每点的芽相等。事实上，芽相等给出局部相等的开覆盖，再用粘合的唯一性即可。
 
-\begin{proposition}\label{g2:prop:sheafification}
-	设 \(R\) 为含幺交换环。
-	任意 \(R\) 模预层 \(\mathcal F\) 有层 \(\mathcal F^{\#}\) 及自然态射 \(\eta:\mathcal F\to\mathcal F^{\#}\)，满足：\(\eta_x\) 在每点都是同构；对任意层 \(\mathcal G\)，每个预层态射 \(\mathcal F\to\mathcal G\) 都唯一经 \(\eta\) 分解。
-\end{proposition}
+\ProseParagraphBreak
+
+要把预层补成层，同时保留每点的茎，可以允许不同邻域使用不同截面作代表，只要求在重叠处给出同样的芽。
+
+\begin{theoremdefinition}\label{g2:prop:sheafification}
+	设 \(R\) 为含幺交换环，\(\mathcal F\) 为拓扑空间 \(X\) 上的 \(R\) 模预层。存在 \(X\) 上的 \(R\) 模层 \(\mathcal F^{\#}\) 和预层态射 \(\eta:\mathcal F\to\mathcal F^{\#}\)，使每个 \(\eta_x\) 都是同构，且对任意 \(R\) 模层 \(\mathcal G\) 和预层态射 \(f:\mathcal F\to\mathcal G\)，都存在唯一的层态射 \(\bar f:\mathcal F^{\#}\to\mathcal G\) 满足 \(f=\bar f\eta\)。
+	称 \(\mathcal F^{\#}\) 连同 \(\eta\) 为 \(\mathcal F\) 的\term[cenghua]{层化}[sheafification]。
+\end{theoremdefinition}
 \begin{proof}
-	定义 \(\mathcal F^{\#}(U)\) 为芽的族 \((a_x)_{x\in U}\)，要求每个 \(x\in U\) 都有邻域 \(V\subseteq U\) 及 \(s\in\mathcal F(V)\)，使 \(a_y=s_y\) 对所有 \(y\in V\) 成立。限制就是删去定义域外的芽。局部代表可以逐点选择，故相容的芽族唯一粘合；相加时取共同邻域即可，所以它是模层。令 \(\eta(s)=(s_x)_x\)。
-	在 \(x\) 附近，一个层化截面按定义来自原预层截面，所以 \(\eta_x\) 满射。若两个原截面的像有同一芽，则在某邻域内它们的芽族一致；尤其在 \(x\) 处原来的芽相等，故 \(\eta_x\) 单射。给定 \(f:\mathcal F\to\mathcal G\)，把局部代表 \(s\) 送至 \(f(s)\)；不同代表在每点有同一芽，因 \(\mathcal G\) 为层，其像在重叠处一致，遂能唯一粘合。局部代表也迫使此延拓唯一。
-	因此所得分解由下图表达，其中右下方的箭头由局部代表确定：
+	定义 \(\mathcal F^{\#}(U)\) 为所有满足下述条件的芽族 \((a_x)_{x\in U}\in\prod_{x\in U}\mathcal F_x\) 组成的模。每个 \(x\in U\) 都有开邻域 \(V\subseteq U\) 及 \(s\in\mathcal F(V)\)，使 \(a_y=s_y\) 对所有 \(y\in V\) 成立。相加时对两个局部代表取共同邻域，限制时只需保留相应的芽。相容的芽族能逐点唯一粘合，粘合后每点附近仍有局部代表，所以得到一个层。令 \(\eta_U(s)=(s_x)_{x\in U}\)，显然这些映射与限制交换。
+
+	在 \(x\) 附近，一个层化截面按定义来自原预层截面，所以 \(\eta_x\) 是满射。若两个原截面的像有同一芽，则在某邻域内它们的芽族一致，尤其在 \(x\) 处原来的芽相等，故 \(\eta_x\) 是单射。
+
+	给定 \(f:\mathcal F\to\mathcal G\)，把局部代表 \(s\in\mathcal F(V)\) 送至 \(f_V(s)\)。不同代表在重叠处有相同的芽，其像也逐点有相同的芽，故在重叠处相等。于是这些像能唯一粘成 \(\mathcal G\) 的截面。由粘合唯一性，所得映射线性且与限制交换。它满足下图的交换关系，而该关系又确定了每个局部代表的像，故分解唯一。
 	\[
 		\begin{tikzcd}[column sep=large]
 			\mathcal F \arrow[r,"\eta"] \arrow[dr,"f"'] & \mathcal F^{\#} \arrow[d,dashed,"\exists!\,\bar f"] \\
@@ -56,94 +68,117 @@
 	\]
 \end{proof}
 
-把每个非空开集都赋予同一个模 \(A\)、限制均取恒等，得到常值预层；它的层化记为 \(\underline A\)，称为\term[changzhiceng]{常值层}[constant sheaf]。其截面恰是取值于离散模 \(A\) 的局部常值函数。一个不连通开集上的截面可以在不同分支取不同值，所以“常值层”并不表示每个开集只有一个共同常数。\chapref{g2:ch:05}的局部系统也可视为层：在每个平凡化邻域取局部常值截面，以运输给出的过渡映射粘合。
+例如，给每个非空开集赋予同一个 \(R\) 模 \(A\)，其间的限制均取恒等，给空集赋予零模，就得到常值预层。它的每个茎都是 \(A\)，局部可由截面代表的芽族恰是局部常值函数。因此它的层化就是\cref{g2:def:locally-constant-sheaf}中的常值层\termidx[changzhi ceng]{常值层}\foreignidx{constant sheaf} \(\underline A\)。在两个不交的非空开集的并上，可以在两部分分别指定常值。若 \(X\) 局部道路连通且半局部单连通，则由\cref{g2:prop:local-system-realization}，以道路运输给出的每个局部系统也都对应一个局部常值层。
 
-\subsection{层的核余核及茎上的正合检测}
+\subsection{层的正合性}
 \label{g2:subsec:0701:02}
-局部方程 \(f(s)=0\) 可以直接逐开集求解，商却更微妙：一个局部商类可能只能在不同小邻域选不同代表。因此核可以逐开集取，余核则通常要层化。
+
+对层态射 \(f\)，方程 \(f(s)=0\) 的相容局部解能直接粘合。商类的情形较为微妙，即使各小邻域上的商类彼此相容，也未必能为它们选到彼此相容的代表。因此核可以逐开集取，余核通常还要层化。
 
 \begin{proposition}\label{g2:prop:stalk-exactness}
-	设 \(R\) 为含幺交换环。
-	设 \(f:\mathcal F\to\mathcal G\) 为拓扑空间 \(X\) 上的 \(R\) 模层态射。核由 \(U\mapsto\ker f_U\) 给出，余核为预层 \(U\mapsto\mathcal G(U)/f\mathcal F(U)\) 的层化；像为预层像的层化。它们在点 \(x\) 的茎分别是 \(\ker f_x\)、\(\operatorname{coker}f_x\) 和 \(\operatorname{im}f_x\)。因而层的复形正合，当且仅当每点的茎复形正合；层态射为同构，当且仅当所有茎映射为同构。
+	设 \(R\) 为含幺交换环，\(f:\mathcal F\to\mathcal G\) 为拓扑空间 \(X\) 上的 \(R\) 模层态射。核由 \(U\mapsto\ker f_U\) 给出，余核与像分别是预层 \(U\mapsto\mathcal G(U)/f_U(\mathcal F(U))\) 与 \(U\mapsto\operatorname{im}f_U\) 的层化。它们在点 \(x\) 处的茎分别是 \(\ker f_x\)、\(\operatorname{coker}f_x\) 和 \(\operatorname{im}f_x\)。
+	层复形在某项正合，即前一映射的像层等于后一映射的核层，当且仅当每点的茎复形在相应项正合。层态射为同构，当且仅当所有茎映射为同构。
 \end{proposition}
 \begin{proof}
-	核截面的相容族在 \(\mathcal F\) 中粘合，像在 \(\mathcal G\) 中局部为零，故整体也为零；这证明核已是层。商的泛性质先在预层中成立，再用\cref{g2:prop:sheafification}得到层范畴中的余核泛性质。
-	关键是取芽保持正合。若 \(s_x\) 在某映射下为零，就能缩小代表 \(s\) 的定义域，使其像作为截面已经为零。若一个芽属于某像，选择该原像芽的代表，再缩小邻域便得到截面层面的原像。有限次等式和有限个代表只需取有限个邻域的交；这证明有向极限保持模的核、像及余核。层化不改茎，故上述茎公式成立。
-	若每点核与像相同，则核截面在每点附近来自原像，正是像层的定义；反向可直接取茎。最后，茎同构意味着核层与余核层的所有茎为零，而所有茎为零的层只能是零层；也可以把局部逆像利用唯一性直接粘成逆态射。
+	核截面的相容族在 \(\mathcal F\) 中粘合，像在 \(\mathcal G\) 中局部为零，故整体也为零。这证明核已是层。对余核，任一满足 \(gf=0\) 的层态射 \(g:\mathcal G\to\mathcal H\) 都唯一经逐开集取的预层商分解。由\cref{g2:prop:sheafification}，它也唯一经这个商的层化分解。
+
+	若 \(f_x(s_x)=0\)，缩小代表 \(s\) 的定义域，就能使 \(f(s)\) 在该邻域上为零。这证明核的茎等于 \(\ker f_x\)。商预层的芽都有代表 \(t\in\mathcal G(U)\)，而所代表的商芽为零，当且仅当缩小 \(U\) 后 \(t\) 属于截面映射的像，也就是 \(t_x\in\operatorname{im}f_x\)。层化不改茎，故余核的茎是 \(\operatorname{coker}f_x\)。
+
+	像层是 \(\mathcal G\) 到余核的映射的核。按层化的构造，截面 \(t\) 属于这个核，当且仅当在每点附近都可写成 \(f(s)\)。这些截面恰好组成预层像的层化，因为局部像的芽族在 \(\mathcal G\) 中唯一粘合。取茎便得到 \(\operatorname{im} f_x\)。
+
+	于是层复形正合必推出各茎复形正合。反过来，若每点的茎复形正合，则每个核截面在每点附近都有原像，因而属于像层。最后，若 \(f_x\) 处处为同构，则每个目标截面在局部都有原像，且原像的芽逐点唯一。这些局部原像在交上相等，能唯一粘成原像，故每个 \(f_U\) 都是同构。反向只需对逆态射取茎。
 \end{proof}
 
-特别地，满的层态射只保证截面\emph{局部}有原像，不保证每个开集上的截面映射满射。后文写
+特别地，满的层态射只保证截面\emph{局部}有原像，不保证每个开集上的截面映射也是满射。后文写
 \[
 	0\longrightarrow\mathcal F\longrightarrow\mathcal G\longrightarrow\mathcal H\longrightarrow0
 \]
-时，正合性均按\cref{g2:prop:stalk-exactness}理解。层化使商对象补足局部代表，因而核与余核满足通常的模运算规则；涉及核、像的图追逐可以逐茎进行，但追逐所得的局部原像仍可能没有整体选择。
+时，正合性均按\cref{g2:prop:stalk-exactness}理解。涉及核、像的图追逐可以逐茎进行，所得的局部原像却未必能粘成一个整体截面。
 
 \subsection{整体截面与层上同调}
 \label{g2:subsec:0701:03}
-记 \(\Gamma(U,\mathcal F)=\mathcal F(U)\)，特别称 \(\Gamma(X,\mathcal F)\) 为整体截面模。对上述短正合列，
+
+记 \(\Gamma(U,\mathcal F)=\mathcal F(U)\)，特别称 \(\Gamma(X,\mathcal F)\) 为整体截面模。\symidx{\(\Gamma(U,\mathcal F)\)：层 \(\mathcal F\) 在开集 \(U\) 上的截面模}对上述短正合列，
 \[
 	0\longrightarrow\Gamma(X,\mathcal F)\longrightarrow\Gamma(X,\mathcal G)\longrightarrow\Gamma(X,\mathcal H)
 \]
-总是正合：映到零的整体截面在局部属于核，核本身已经是层，故各局部原像唯一粘合。这叫整体截面的\term[zuozhenghe]{左正合性}[left exactness]，最后一箭却可能不满。
+总是正合。事实上，\(\mathcal F\) 到 \(\mathcal G\) 的单射把 \(\mathcal F\) 识别为 \(\mathcal G\to\mathcal H\) 的核层，而核可逐开集取。这叫整体截面函子的\term[zuozhenghe]{左正合性}[left exactness]。最后一个映射却可能不是满射。
 
 \begin{example}\label{g2:exm:sheaf-antiderivative-obstruction}
-	在 \(S^1\) 上，令 \(\mathcal C^{\infty}\) 为实光滑函数层，\(\Omega^1\) 为实一形式层。局部区间上的积分说明
+	在 \(S^1\) 上，令 \(\mathcal C^{\infty}\) 为光滑实函数层，\(\Omega^1\) 为光滑实一形式层。微分为零的函数恰是局部常值函数，而在坐标区间上积分可求出任意一形式的原函数，所以实向量空间层的序列
 	\[
 		0\longrightarrow\underline{\mathbb R}\longrightarrow\mathcal C^{\infty}\xrightarrow{\mathrm d}\Omega^1\longrightarrow0
 	\]
-	在茎上正合。可是若把 \(S^1\) 写成 \(\mathbb R/\mathbb Z\)，形式 \(\mathrm dt\) 沿一周的积分为 \(1\)，而任何 \(\mathrm df\) 沿一周的积分为 \(0\)。所以整体截面上的最后一箭不满。局部原函数在重叠处只相差常数；这些常数无法全被重新选择的局部常数消去，才是整体障碍。
+	在每点的茎上正合。把 \(S^1\) 写成 \(\mathbb R/\mathbb Z\)。直线上的 \(\mathrm dt\) 在整数平移下不变，故给出圆上的一形式，仍记为 \(\mathrm dt\)。它沿正向一周的积分为 \(1\)，而任何 \(\mathrm df\) 沿一周的积分为 \(0\)。所以 \(\mathrm dt\) 没有整体原函数。它的局部原函数在重叠处相差局部常值函数。若能在各开集上给原函数加上局部常值函数使它们在交上一致，就能粘出整体原函数，与上述计算矛盾。
 \end{example}
 
-为记录局部提升的粘合障碍，先允许在每点独立指定一个芽，再取商记录这些任意芽与真实局部截面之间的差别。反复进行这两项操作，就能构造一条具有自然映射的消解。对层 \(\mathcal F\)，设
+要记录提升的障碍，先放宽对截面的要求，让每个点的芽都能独立选取。这样，给定目标层的一个截面，只要逐茎可以提升，就能选出一族原像芽。再用商层记录这些芽能否在每点附近由一个截面给出。具体地，对层 \(\mathcal F\) 及开集 \(U\)，令
 \[
-	T\mathcal F(U)=\prod_{x\in U}\mathcal F_x.
+	(T\mathcal F)(U)=\prod_{x\in U}\mathcal F_x.
 \]
-这里不要求芽随点连续，也不要求它们由同一个局部截面产生；限制只是投影。故 \(T\mathcal F\) 是层，且 \(\mathcal F\to T\mathcal F\)，\(s\mapsto(s_x)_x\)，为单射。取层余核 \(Q\mathcal F=T\mathcal F/\mathcal F\)，再迭代，令
+限制只是投影，任意相容的芽族都能逐点粘合，故 \(T\mathcal F\) 是层。由于截面由各点的芽决定，映射 \(s\mapsto(s_x)_x\) 给出单射 \(\mathcal F\to T\mathcal F\)。令 \(Q\mathcal F=T\mathcal F/\mathcal F\) 为这个映射的层余核。对 \(Q\mathcal F\) 重复同一构造，依次得到
 \begin{equation}\label{g2:eq:canonical-sheaf-resolution}
 	G^q\mathcal F=TQ^q\mathcal F,\qquad
 	0\longrightarrow\mathcal F\longrightarrow G^0\mathcal F\xrightarrow{\mathrm d_G}G^1\mathcal F\xrightarrow{\mathrm d_G}\cdots,
 \end{equation}
-其中 \(Q^0\mathcal F=\mathcal F\)，微分先取商 \(TQ^q\mathcal F\to Q^{q+1}\mathcal F\)，再嵌入 \(TQ^{q+1}\mathcal F\)。像与核都等于中间的 \(Q^{q+1}\mathcal F\)，所以这是一条正合的层复形，称为本节的典范消解。
+其中 \(Q^0\mathcal F=\mathcal F\)。微分 \(\mathrm d_G\) 先取商 \(TQ^q\mathcal F\to Q^{q+1}\mathcal F\)，再嵌入 \(TQ^{q+1}\mathcal F\)。因此在 \(G^q\mathcal F\) 处，前一箭头的像与后一箭头的核都等于嵌入其中的 \(Q^q\mathcal F\)。这条正合的层复形称为\term[Godementxiaojie]{Godement 消解}[Godement resolution]\footnote{罗歇·戈德芒（Roger Godement，1921--2016），法国数学家，研究调和分析与群表示。他在层论著作中系统使用了由任意芽族构成的典范松弛消解。}，下文也称典范消解。
 
 \begin{definition}\label{g2:def:sheaf-cohomology}
-	设 \(R\) 为含幺交换环，\(\mathcal F\) 为拓扑空间 \(X\) 上的 \(R\) 模层，\(G^\bullet\mathcal F\) 为它的 Godement 消解，\(\Gamma(X,-)\) 表示全局截面。\(\mathcal F\) 的\term[cengshangtongdiao]{层上同调}[sheaf cohomology]定义为
+	设 \(R\) 为含幺交换环，\(\mathcal F\) 为拓扑空间 \(X\) 上的 \(R\) 模层，\(\Gamma(X,-)\) 表示整体截面函子。在\eqref{g2:eq:canonical-sheaf-resolution}中从 \(G^0\mathcal F\) 起取复形 \(G^\bullet\mathcal F\)，以 \(G^0\mathcal F\) 为零次项。定义 \(\mathcal F\) 的\term[cengshangtongdiao]{层上同调}[sheaf cohomology]为
 	\[
 		H^q(X,\mathcal F)=H^q\bigl(\Gamma(X,G^\bullet\mathcal F)\bigr),\qquad q\ge0.
 	\]
-	若对所有 \(q>0\) 都有 \(H^q(X,\mathcal F)=0\)，称 \(\mathcal F\) 在 \(X\) 上\term[wushangtongdiao]{无上同调}[acyclic]。
+	\symidx{\(H^q(X,\mathcal F)\)：层 \(\mathcal F\) 的第 \(q\) 次层上同调}若对所有 \(q>0\) 都有 \(H^q(X,\mathcal F)=0\)，称 \(\mathcal F\) 在 \(X\) 上\term[wushangtongdiao]{无上同调}[acyclic]。
 \end{definition}
 
-零次核恰是 \(\Gamma(X,\mathcal F)\)，故 \(H^0(X,\mathcal F)=\Gamma(X,\mathcal F)\)。在开集 \(U\) 上限制时，茎、层商及上述逐点乘积都与限制交换，因此 \(G^\bullet\mathcal F|_U=G^\bullet(\mathcal F|_U)\)。这既定义了上同调的限制，也说明 \(H^q(U,\mathcal F)\) 无歧义。
+由整体截面的左正合性，零次核恰是 \(\Gamma(X,\mathcal F)\)，故 \(H^0(X,\mathcal F)\cong\Gamma(X,\mathcal F)\)。茎、层商及上述逐点乘积都与开集限制交换，因此 \((G^\bullet\mathcal F)|_U\cong G^\bullet(\mathcal F|_U)\)。这给出上同调的限制映射，以下简记 \(H^q(U,\mathcal F|_U)\) 为 \(H^q(U,\mathcal F)\)。
+
+\ProseParagraphBreak
+
+每个层态射逐点作用于芽，再诱导层商的态射。这些运算与态射的加法及复合相容，并且保持恒等映射。因此层态射 \(f:\mathcal F\to\mathcal G\) 自然诱导与微分交换的复形态射 \(G^\bullet f\)，取整体截面及上同调后得到 \(H^q(X,f)\)。
 
 \begin{proposition}\label{g2:prop:sheaf-long-exact}
-	设 \(R\) 为含幺交换环。
-	拓扑空间 \(X\) 上每条 \(R\) 模层短正合列 \(0\to\mathcal F\to\mathcal G\to\mathcal H\to0\) 都给出自然长正合列
+	设 \(R\) 为含幺交换环，\(X\) 为拓扑空间。对每个 \(q\ge0\)，函子 \(\Gamma(X,G^q(-))\) 保持 \(R\) 模层的短正合列。
+	每条 \(R\) 模层短正合列 \(0\to\mathcal F\to\mathcal G\to\mathcal H\to0\) 都给出自然长正合列
 	\[
 		0\to H^0(X,\mathcal F)\to H^0(X,\mathcal G)\to H^0(X,\mathcal H)
 		\xrightarrow{\partial}H^1(X,\mathcal F)\to\cdots.
 	\]
-	连接同态 \(\partial s\) 为零当且仅当 \(s\in\Gamma(X,\mathcal H)\) 能整体提升到 \(\mathcal G\)。
+	对 \(s\in\Gamma(X,\mathcal H)\)，有 \(\partial s=0\) 当且仅当 \(s\) 能整体提升到 \(\mathcal G\)。
 \end{proposition}
 \begin{proof}
-	茎序列正合，而模的任意乘积保持短正合：满射的每个坐标各选一个原像即可。因此 \(T\) 以及 \(\Gamma(X,T(-))\) 都保持短正合。把短正合列与其 \(T\) 像排成两行，竖箭为单射；逐茎追逐得到余核列 \(0\to Q\mathcal F\to Q\mathcal G\to Q\mathcal H\to0\) 正合。更具体地，右侧一个商类先提升到中间 \(T\) 项，差额来自左侧 \(T\) 项；若中间商类落到零，再减去中间原层的局部提升，便回到左侧商类。这也证明 \(Q\) 正合，迭代后 \(Q^q\) 正合。
-	故 \(\Gamma(X,G^\bullet(-))\) 将原序列变成逐次短正合的上链复形序列。连接映射的构造与\chapref{g2:ch:02}的链版本相同：将右侧闭上链提升至中间，对其取微分，再由左侧单射识别所得闭上链。两种提升相差中间的左侧上链，其微分只改变一个边界。若连接类为零，减去该左侧原像后，中间提升便是闭上链；反之闭提升的微分为零。这证明连接处的正合性，另外两处由同样的提升和取像直接得到。所有步骤与短正合列的态射交换，故自然。零次的结论正是最后一句。
+	逐茎取短正合列，再对任一开集中的各点取乘积，所得模序列仍短正合。这里满射性只需在每个坐标各选一个原像。因此 \(T\) 和 \(\Gamma(X,T(-))\) 都保持短正合列。为了迭代这一结论，考虑交换图
+	\[
+		\begin{tikzcd}[column sep=large]
+			0 \arrow[r] & \mathcal F \arrow[r] \arrow[d,hook] & \mathcal G \arrow[r] \arrow[d,hook] & \mathcal H \arrow[r] \arrow[d,hook] & 0 \\
+			0 \arrow[r] & T\mathcal F \arrow[r] & T\mathcal G \arrow[r] & T\mathcal H \arrow[r] & 0.
+		\end{tikzcd}
+	\]
+	在任一点取茎，考察三个竖直单射的余核。右边的商类可由 \(T\mathcal H\) 的芽代表，再提升到 \(T\mathcal G\)。中间商类若映为零，其代表在 \(T\mathcal H\) 中的像来自 \(\mathcal H\) 的一个芽。把该芽提升到 \(\mathcal G\)，从原代表中减去这个提升在 \(T\mathcal G\) 中的像，余下的代表便来自 \(T\mathcal F\)。若左边的代表在中间商中为零，则它在 \(T\mathcal G\) 中的像来自 \(\mathcal G\) 的一个芽。这个芽映到 \(\mathcal H\) 后为零，因为右边竖箭是单射，故它来自 \(\mathcal F\)。下行 \(T\mathcal F\to T\mathcal G\) 在茎上是单射，所以原代表来自 \(\mathcal F\) 的同一个芽，原商类为零。
+
+	由\cref{g2:prop:stalk-exactness}，余核列 \(0\to Q\mathcal F\to Q\mathcal G\to Q\mathcal H\to0\) 正合。因此 \(Q^q\) 保持短正合列，再应用 \(\Gamma(X,T(-))\)，便得到 \(\Gamma(X,G^q(-))\) 的正合性。
+
+	这样，\(\Gamma(X,G^\bullet(-))\) 把原序列变成上链复形的短正合列。把第 \(q\) 次上链视为第 \(-q\) 次链，应用\cref{g2:thm:homology-LES,g2:prop:connecting-natural}，再换回上指标，便得自然长正合列。具体地，把右侧的上圈提升到中间，取微分，再由左侧单射识别为左边高一次的上圈，其类就是连接同态的值。由 \(H^0(X,\mathcal H)\) 处的正合性即得整体提升的判据。
 \end{proof}
 
-每个层态射都逐点作用于芽，并诱导层商上的态射，因而自动给出典范消解之间的链映射。接下来先考察使高次上同调消失的延拓和局部组合机制；下一节再据此用更适合计算的消解替换典范消解。
+以圆上的 \(\mathrm dt\) 为例，\cref{g2:exm:sheaf-antiderivative-obstruction}说明它的连接类在 \(H^1(S^1,\underline{\mathbb R})\) 中非零。若能证明 \(H^1(S^1,\mathcal C^\infty)=0\)，就知道每个一次类都可以这样从一形式得到。
 
 \subsection{松弛层与细层的无上同调性}
 \label{g2:subsec:0701:04}
+
 \begin{definition}\label{g2:def:flabby-fine}
-	设 \(R\) 为含幺交换环，\(\mathcal F\) 为拓扑空间 \(X\) 上的 \(R\) 模层。若 \(\mathcal F\) 对所有开集包含 \(V\subseteq U\) 的限制 \(\mathcal F(U)\to\mathcal F(V)\) 都满射，称它为\term[songchiceng]{松弛层}[flabby sheaf]。在仿紧 Hausdorff 空间 \(X\) 上，若对每个局部有限开覆盖 \(\{U_i\}\)，都有层端同态 \(\rho_i:\mathcal F\to\mathcal F\) 及局部有限闭集族 \(K_i\subseteq U_i\)，使 \(\rho_i|_{X\setminus K_i}=0\) 且 \(\sum_i\rho_i=1\)，则称 \(\mathcal F\) 为\term[xiceng]{细层}[fine sheaf]。端同态之和在每个足够小的邻域都是有限和。
+	设 \(R\) 为含幺交换环，\(\mathcal F\) 为拓扑空间 \(X\) 上的 \(R\) 模层。若对任意两个开集 \(V\subseteq U\)，限制映射 \(\mathcal F(U)\to\mathcal F(V)\) 都是满射，称它为\term[songchiceng]{松弛层}[flabby sheaf]。在仿紧 Hausdorff 空间 \(X\) 上，若对每个局部有限开覆盖 \(\{U_i\}\)，都有层自同态 \(\rho_i:\mathcal F\to\mathcal F\) 及局部有限闭集族 \(K_i\subseteq U_i\)，使 \(\rho_i|_{X\setminus K_i}=0\) 且 \(\sum_i\rho_i=1\)，则称 \(\mathcal F\) 为\term[xiceng]{细层}[fine sheaf]。自同态之和在每个足够小的邻域都是有限和。
 \end{definition}
 
-松弛性允许任意延拓；细性允许把局部数据乘上有支集控制的权重后相加。两者解决障碍的方式不同。\(T\mathcal F\) 总是松弛，因为一族芽可以在较大开集其余各点取零。光滑函数层通常不松弛，例如 \(1/x\) 在 \((0,1)\) 上无法延拓成 \(\mathbb R\) 上的光滑函数；但它是细层。
+松弛性允许把截面从较小开集延拓到较大开集，细性则允许先用支集受限制的自同态处理局部截面，再把它们补零相加。例如 \(T\mathcal F\) 总是松弛层，因为一族芽可以在较大开集的其余各点取零。因此典范消解的每一项 \(G^q\mathcal F\) 都是松弛层。光滑函数层在 \(\mathbb R\) 上不松弛，因为 \(1/x\) 在 \((0,1)\) 上无法延拓成 \(\mathbb R\) 上的光滑函数。稍后将用单位分解说明它是细层。
 
 \begin{lemma}\label{g2:lem:flabby-lifting}
-	若拓扑空间 \(X\) 上的层短正合列 \(0\to\mathcal A\to\mathcal B\to\mathcal C\to0\) 的核 \(\mathcal A\) 松弛，则 \(\mathcal B(U)\to\mathcal C(U)\) 对每个开集 \(U\) 满射。若 \(\mathcal B\) 也松弛，则 \(\mathcal C\) 松弛。
+	设 \(R\) 为含幺交换环，\(X\) 为拓扑空间。若 \(X\) 上的 \(R\) 模层短正合列 \(0\to\mathcal A\to\mathcal B\to\mathcal C\to0\) 的核 \(\mathcal A\) 是松弛层，则 \(\mathcal B(U)\to\mathcal C(U)\) 对每个开集 \(U\) 都是满射。若 \(\mathcal B\) 也是松弛层，则 \(\mathcal C\) 也是松弛层。
 \end{lemma}
 \begin{proof}
-	固定 \(s\in\mathcal C(U)\)，考虑它在开子集 \(V\subseteq U\) 上的提升 \(b_V\)，按延拓排序。全序族可由层公理在开集之并上粘合，故 Zorn 引理给出极大提升。若 \(x\in U\setminus V\)，茎上的满射性给出邻域 \(W\) 上的提升 \(b_W\)。在 \(V\cap W\) 上，两者之差来自 \(\mathcal A(V\cap W)\) 的唯一截面；利用松弛性把这个差延拓至 \(W\)，从 \(b_W\) 中减去后便与 \(b_V\) 相合。因此提升能延至 \(V\cup W\)，违背极大性。所以 \(V=U\)。若 \(\mathcal B\) 也松弛，先把 \(\mathcal C(V)\) 的截面提升到 \(\mathcal B(V)\)，再延至 \(\mathcal B(U)\) 并取像，就得到 \(\mathcal C\) 的松弛性。
+	固定 \(s\in\mathcal C(U)\)。考虑所有开子集 \(V\subseteq U\) 以及 \(s|_V\) 的提升 \(b_V\in\mathcal B(V)\)，按延拓排序。空集上有零提升，全序族可由层公理在开集之并上粘合，故 Zorn 引理给出极大提升 \(b_V\)。若 \(x\in U\setminus V\)，茎上的满射性给出 \(x\) 的开邻域 \(W\subseteq U\) 及 \(s|_W\) 的提升 \(b_W\)。在 \(V\cap W\) 上，差 \(b_W-b_V\) 来自 \(\mathcal A(V\cap W)\) 的唯一截面。用松弛性把该截面延拓至 \(W\)，从 \(b_W\) 中减去延拓的像后，所得截面仍提升 \(s|_W\)，又与 \(b_V\) 相合。这样就能把提升延至 \(V\cup W\)，违背极大性。所以 \(V=U\)。
+
+	若 \(\mathcal B\) 也松弛，先把 \(\mathcal C(V)\) 的截面提升到 \(\mathcal B(V)\)，再延至 \(\mathcal B(U)\) 并取像，就得到 \(\mathcal C\) 的松弛性。
 \end{proof}
 
 \begin{theorem}\label{g2:thm:flabby-fine-acyclic}
@@ -151,27 +186,41 @@
 	拓扑空间 \(X\) 上的松弛 \(R\) 模层无上同调，其在每个开子集上的限制也无上同调。仿紧 Hausdorff 空间 \(X\) 上的细 \(R\) 模层在 \(X\) 上无上同调。
 \end{theorem}
 \begin{proof}
-	若 \(\mathcal F\) 松弛，则在 \(0\to\mathcal F\to T\mathcal F\to Q\mathcal F\to0\) 中，前两项都松弛。\cref{g2:lem:flabby-lifting}表明 \(Q\mathcal F\) 松弛，且取整体截面仍正合。逐次迭代，典范消解的整体截面复形在正次数均正合，故上同调消失。松弛性显然保留于开子集上的限制，同一论证遂适用。
-	现设 \(\mathcal F\) 细，取 \(q>0\) 及 \(z\in\Gamma(X,G^q\mathcal F)\) 满足 \(\mathrm d_Gz=0\)。层消解的正合性给出一个开覆盖，使每个开集上存在 \(b_i\) 满足 \(\mathrm d_Gb_i=z\)。用仿紧性取局部有限开细化，仍记为 \(\{U_i\}\)，并选细性给出的 \(\rho_i,K_i\)。函子性使 \(\rho_i\) 诱导消解端同态 \(G^\bullet\rho_i\)，与 \(\mathrm d_G\) 交换。由于消解构造与开限制交换，\(G^\bullet\rho_i\) 在 \(X\setminus K_i\) 上也为零。
-	因此 \((G^{q-1}\rho_i)b_i\) 可在 \(U_i\) 外补零：在 \(U_i\cap(X\setminus K_i)\) 上两个定义都是零，层公理保证粘合。令 \(b\) 为这些整体截面的局部有限和。每点附近只有有限项，故加法、函子作用及微分均与此和交换，得到
+	若 \(\mathcal F\) 是松弛层，则在 \(0\to\mathcal F\to T\mathcal F\to Q\mathcal F\to0\) 中，前两项都是松弛层。\cref{g2:lem:flabby-lifting}表明 \(Q\mathcal F\) 也是松弛层，且取整体截面后仍保持正合。迭代可知，对每个 \(q>0\)，
+	\[
+		\Gamma(X,G^{q-1}\mathcal F)\longrightarrow\Gamma(X,Q^q\mathcal F)
+	\]
+	都是满射。右端正是 \(G^q\mathcal F\) 的整体截面中微分为零的部分，故每个正次上圈都是上边界。又因 \(\mathcal F\) 在任一开子集上的限制仍是松弛层，上述证明对限制层同样适用。
+
+	现设 \(X\) 仿紧且 Hausdorff，\(\mathcal F\) 是细层。取 \(q>0\) 及 \(z\in\Gamma(X,G^q\mathcal F)\) 满足 \(\mathrm d_Gz=0\)。由消解逐茎正合，每点附近都有 \(z\) 的原像。用仿紧性取局部有限开细化 \(\{U_i\}\)，把这些原像限制到细化中的各开集，得到
+	\[
+		b_i\in\Gamma(U_i,G^{q-1}\mathcal F),\qquad \mathrm d_G b_i=z|_{U_i}.
+	\]
+	取细性给出的 \(\rho_i,K_i\)。由函子性，\(\rho_i\) 诱导典范消解的自同态 \(G^\bullet\rho_i\)，它与 \(\mathrm d_G\) 交换。由于消解与开集限制交换，\(G^\bullet\rho_i\) 在 \(X\setminus K_i\) 上也为零。
+
+	把 \((G^{q-1}\rho_i)b_i\) 与 \(X\setminus K_i\) 上的零截面粘合。两者在交上都为零，且 \(K_i\subseteq U_i\)，故得到一个整体截面。令 \(b\) 为这些截面的局部有限和。在每点附近只有有限项，利用 \(G^q\) 对态射的可加性便得
 	\[
 		\mathrm d_Gb=\sum_i(G^q\rho_i)z
 		=G^q\Bigl(\sum_i\rho_i\Bigr)z=z.
 	\]
-	每个正次闭上链都成为边界，证明细层无上同调。这里没有要求一般微分与任意函数相乘交换；交换的是同一个层端同态在\emph{典范消解}上诱导的映射。
+	这证明了细层无上同调。这里与微分交换的是层自同态在典范消解上诱导的映射。一般的微分算子未必与函数乘法交换，例如 \(\mathrm d(\chi f)=\chi\,\mathrm df+f\,\mathrm d\chi\)。
 \end{proof}
 
 \begin{corollary}\label{g2:cor:smooth-module-acyclic}
-	有限维、Hausdorff、第二可数的光滑流形 \(M\) 上，每个光滑函数层 \(\mathcal C^{\infty}_M\) 的模层都是细层，因而无上同调。特别地，光滑向量丛截面层及微分形式层 \(\Omega^p_M\) 均无上同调；它们在任意开子集上的限制也无上同调。
+	设 \(M\) 是有限维、Hausdorff、第二可数的光滑流形，\(\mathcal C^{\infty}_M\) 为其光滑实函数层。每个 \(\mathcal C^{\infty}_M\) 模层作为实向量空间层都是细层，因而无上同调。特别地，光滑向量丛的光滑截面层及微分形式层 \(\Omega^p_M\) 均无上同调。上述结论对任意开子集上的限制也成立。
 \end{corollary}
 \begin{proof}
-	第一卷第12章的定理12.3.5说明：对每个开覆盖，可取光滑函数 \(\chi_i\)，支集族局部有限、\(\operatorname{supp}\chi_i\subseteq U_i\)，且 \(\sum_i\chi_i=1\)。在模层上取 \(\rho_i(s)=\chi_i s\)，便满足\cref{g2:def:flabby-fine}。流形的每个开子集仍为 Hausdorff、第二可数光滑流形，故限制后的结论同样成立。
+	由第一卷第12章第3节的光滑单位分解定理，对 \(M\) 的每个开覆盖 \(\{U_i\}\)，可取光滑函数 \(\chi_i\)，使支集族局部有限，\(\operatorname{supp}\chi_i\subseteq U_i\)，且 \(\sum_i\chi_i=1\)。各开集 \(\{x\in M:\chi_i(x)>0\}\) 给出局部有限开细化，因而 \(M\) 仿紧。模层的截面可以乘以其定义域上的光滑函数，且乘法与限制相容。因此取 \(\rho_i(s)=\chi_i s\)、\(K_i=\operatorname{supp}\chi_i\)，便满足\cref{g2:def:flabby-fine}。流形的每个开子集仍为 Hausdorff、第二可数光滑流形，故限制后的结论同样成立。
 \end{proof}
 
-应用于\cref{g2:exm:sheaf-antiderivative-obstruction}，长正合列与 \(\mathcal C^{\infty}\) 的消失给出
+回到\cref{g2:exm:sheaf-antiderivative-obstruction}。因为 \(H^1(S^1,\mathcal C^\infty)=0\)，长正合列中的连接同态 \(\Omega^1(S^1)\to H^1(S^1,\underline{\mathbb R})\) 是满射，核为恰当形式组成的子空间。因此
 \[
 	H^1(S^1,\underline{\mathbb R})
 	\cong\Omega^1(S^1)/\mathrm d\mathcal C^{\infty}(S^1)\cong\mathbb R.
 \]
-最后一个同构由沿一周积分给出。若 \(a(t)\mathrm dt\) 的积分为零，\(f(t)=\int_0^t a(u)\,\mathrm du\) 是周期函数，故在圆上给出原函数；这证明其核恰为恰当形式。于是层上同调确实把局部原函数的粘合失败转成了可以计算的整体不变量。
+最后一个同构由沿正向一周积分给出。它将 \(\mathrm dt\) 的类送到 \(1\)，故为满射。若 \(a(t)\,\mathrm dt\) 沿一周的积分为零，因 \(a\) 以 \(1\) 为周期，函数 \(f(t)=\int_0^t a(u)\,\mathrm du\) 满足
+\[
+	f(t+1)-f(t)=\int_t^{t+1}a(u)\,\mathrm du=\int_0^1 a(u)\,\mathrm du=0.
+\]
+于是 \(f\) 在圆上给出原函数，故积分在商空间上也为单射。这个例子把局部原函数能否粘合的问题化成了一个周期积分的计算。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

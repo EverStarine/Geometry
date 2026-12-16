@@ -1,5 +1,5 @@
 % !TeX root = ../../Book2.tex
-% 纲要标题：### 4.4 杯积与环结构
+% 纲要标题：### 4.4 杯积
 % 纲要位置：几何学计划纲要.md，第 1176 行。
 % 正文状态：初稿；尚未正式审核。
 
@@ -7,35 +7,38 @@
 % 
 % * 对角映射及杯积
 % * 杯积的基本性质
-% * 分次交换性的链同伦证明
+% * 杯积的分次交换性
 % * 相对杯积及配对
 % 
 % 纲要内容结束
 
-\section{杯积与环结构}
+\section{杯积}
 \label{g2:sec:0404}
 
-同调外积把两个空间的类放到乘积空间中。如果两个类原来就来自同一个空间，还需要一条把它们放回该空间的自然映射。对角映射 \(x\mapsto(x,x)\) 正好提供这条映射，但它的方向是从 \(X\) 到 \(X\times X\)。因此，适合沿它拉回的对象是上同调。杯积把“同一点的两份信息同时取值”转成乘法，使上同调能够记录加性群看不见的关系。本节使用任意含幺交换环 \(R\)，上边界始终取 \(\delta\varphi=\varphi\partial\)。有关杯积及其相对形式可参阅 \cite[第3.2节]{Hatcher2002}。
+同调外积把 \(X\) 上的两个类送到 \(X\times X\) 上。若想在 \(X\) 本身定义乘法，一个自然的想法是把乘积限制到对角线上。可是对角映射 \(\Delta_X:x\mapsto(x,x)\) 在同调上仍是从 \(X\) 映到 \(X\times X\)，在上同调上才给出所需的反向映射。本节就在上链上实现这个想法，从而得到上同调的乘法。系数取任意含幺交换环 \(R\)，上边界取 \(\delta\varphi=\varphi\partial\)。杯积及其相对形式可参阅\cite[第3.2节]{Hatcher2002}。
 
 \subsection{对角映射及杯积}
 \label{g2:subsec:0404:01}
 
-先把两个上链作用在张量链上的含义说清。若 \(\varphi\in C^p(X;R)\)、\(\psi\in C^q(Y;R)\)，定义次数 \(p+q\) 的线性泛函
+以下张量积与线性映射都取在 \(R\) 上，简记 \(C_n(X;R)\) 为 \(C_n(X)\)。若 \(\varphi\in C^p(X;R)\)、\(\psi\in C^q(Y;R)\)，在 \(C_*(X)\otimes_R C_*(Y)\) 上定义次数 \(p+q\) 的线性泛函
 \[
 	(\varphi\otimes\psi)(a\otimes b)=\varphi(a)\psi(b)
 	\quad(|a|=p,\ |b|=q),
 \]
-并在其他双次数上取零。这只是一个明确的泛函定义，不要求
-\(\operatorname{Hom}(C_p,R)\otimes\operatorname{Hom}(C_q,R)\to
-\operatorname{Hom}(C_p\otimes C_q,R)\) 为同构。按\cref{g2:def:tensor-chain-complex}的总微分，
+并在其他双次数上取零。这里用到的是下面的自然映射，无须假定它是同构。
+\[
+	\operatorname{Hom}_R(C_p(X),R)\otimes_R\operatorname{Hom}_R(C_q(Y),R)
+	\longrightarrow\operatorname{Hom}_R(C_p(X)\otimes_R C_q(Y),R).
+\]
+按\cref{g2:def:tensor-chain-complex}的总微分，有
 \begin{equation}\label{g2:eq:tensor-cochain-coboundary}
 	\delta(\varphi\otimes\psi)
 	=\delta\varphi\otimes\psi+(-1)^p\varphi\otimes\delta\psi.
 \end{equation}
-所需符号由张量总微分给出。
+只需在双次数 \((p+1,q)\) 和 \((p,q+1)\) 上分别计算左边。前一种情形只有 \(\partial a\otimes b\) 有贡献，后一种情形只有 \((-1)^p a\otimes\partial b\) 有贡献，因而第二项带符号 \((-1)^p\)。
 
-\begin{definition}[杯积]\label{g2:def:cup-product}
-	设 \(X\) 为拓扑空间，\(R\) 为含幺交换环。令 \(\Delta_X:X\to X\times X\) 为对角映射，记
+\begin{definition}\label{g2:def:cup-product}
+	设 \(X\) 为拓扑空间，\(R\) 为含幺交换环。令 \(\Delta_X:X\to X\times X\) 为对角映射，用\cref{g2:def:aw-shuffle}中的 Alexander--Whitney 映射定义
 	\[
 		D_X=\operatorname{AW}\circ(\Delta_X)_\#
 		:C_*(X;R)\longrightarrow C_*(X;R)\otimes_R C_*(X;R).
@@ -52,7 +55,7 @@
 	\end{equation}
 \end{definition}
 
-切分点的位置由两个上链的次数决定：前 \(p\) 维面给第一个上链，后 \(q\) 维面给第二个。三角形上的一次上链杯积只使用边 \(01\) 与边 \(12\)；边 \(02\) 不直接出现在这条取值公式中，却通过上链的闭性参与不同代表之间的比较。这种不对称属于链层面的选择，稍后会证明它在上同调中只留下分次交换符号。\symidx{\(\smile\)：上链与上同调的杯积}
+切分点的位置由两个上链的次数决定：前 \(p\) 维面给第一个上链，后 \(q\) 维面给第二个。例如，在奇异二单形 \(\sigma\) 上，两个一次上链的杯积只使用边 \(01\) 和 \(12\)。若 \(\varphi\) 是上圈，第三条边的取值也由这两条边决定，因为 \(\delta\varphi=0\) 给出 \(\varphi(\sigma[0,2])=\varphi(\sigma[0,1])+\varphi(\sigma[1,2])\)。这种不对称属于链层面的选择，稍后会证明它在上同调中只留下分次交换符号。\symidx{\(\smile\)：上链与上同调的杯积}
 
 \begin{proposition}\label{g2:prop:cup-leibniz}
 	对拓扑空间 \(X\)、含幺交换环 \(R\) 以及 \(\varphi\in C^p(X;R)\)、\(\psi\in C^q(X;R)\)，有
@@ -60,7 +63,7 @@
 		\delta(\varphi\smile\psi)
 		=\delta\varphi\smile\psi+(-1)^p\varphi\smile\delta\psi.
 	\]
-	因此杯积诱导双线性映射
+	因此上圈的杯积仍为上圈，它所代表的类只依赖于两个因子所代表的类。由双线性，得到 \(R\) 线性映射
 	\[
 		H^p(X;R)\otimes_R H^q(X;R)\longrightarrow H^{p+q}(X;R),
 		\qquad
@@ -68,26 +71,26 @@
 	\]
 \end{proposition}
 \begin{proof}
-	由\cref{g2:prop:aw-shuffle-chain-maps}，\(D_X\) 是链映射。将\eqref{g2:eq:tensor-cochain-coboundary}与 \(D_X\) 复合，即得所述等式。如果 \(\delta\varphi=\delta\psi=0\)，其杯积也闭；若将 \(\varphi\) 改成 \(\varphi+\delta u\)，杯积的变化为 \(\delta(u\smile\psi)\)。若将 \(\psi\) 改成 \(\psi+\delta v\)，变化为 \((-1)^p\delta(\varphi\smile v)\)。所以所得上同调类只依赖两个原类。
+	由\cref{g2:prop:aw-shuffle-chain-maps}，\(D_X\) 是链映射。将\eqref{g2:eq:tensor-cochain-coboundary}与 \(D_X\) 复合，即得所述等式。如果 \(\delta\varphi=\delta\psi=0\)，其杯积也仍是闭上链；若将 \(\varphi\) 改成 \(\varphi+\delta u\)，由于 \(\delta\psi=0\)，杯积的变化为 \(\delta(u\smile\psi)\)。若将 \(\psi\) 改成 \(\psi+\delta v\)，由于 \(\delta\varphi=0\)，变化为 \((-1)^p\delta(\varphi\smile v)\)。所以所得上同调类只依赖两个原类。
 \end{proof}
 
 \subsection{杯积的基本性质}
 \label{g2:subsec:0404:02}
 
-杯积的边界公式使它下降到上同调。接下来比较拉回、三次相乘和常值零次上链与这项运算的关系：拉回保持单形的各个面，三次相乘按两个切分点分割单形，常值 \(1\) 则在零维端面上给出单位元。
+式\eqref{g2:eq:cup-front-back}还可以用来计算三个上链的乘积。这时要在单形的顶点序列中选两个切分点。先选哪一个会影响结果吗？
 
-\begin{theorem}\label{g2:thm:cup-properties}
+\begin{theoremdefinition}\label{g2:thm:cup-properties}
 	设 \(R\) 为含幺交换环，\(X\) 为拓扑空间。杯积使
 	\[
 		H^*(X;R)\coloneqq\bigoplus_{n\ge0}H^n(X;R)
 	\]
-	成为含幺分次 \(R\) 代数，乘法把次数 \(p,q\) 相加。其单位是把每个点取值为 \(1\) 的零次上圈所代表的类。对连续映射 \(f:X\to Y\)，
+	成为含幺分次 \(R\) 代数，称为 \(X\) 的\term[shangtongdiao huan]{上同调环}[cohomology ring]，乘法把次数 \(p,q\) 相加。其单位是把每个点取值为 \(1\) 的零次上圈所代表的类。对连续映射 \(f:X\to Y\) 和 \(\alpha,\beta\in H^*(Y;R)\)，有
 	\[
 		f^*(\alpha\smile\beta)=f^*\alpha\smile f^*\beta,
 		\qquad f^*(1_Y)=1_X.
 	\]
 	特别地，同伦等价诱导上同调环同构。
-\end{theorem}
+\end{theoremdefinition}
 \begin{proof}
 	双线性已经证明。若 \(\varphi,\psi,\eta\) 的次数分别为 \(p,q,r\)，则两种结合方式在任意 \((p+q+r)\) 单形 \(\sigma\) 上都给出
 	\[
@@ -101,7 +104,7 @@
 	\]
 	这给出单位。空空间的上同调为零，按其零环的通常约定处理。
 
-	连续映射与取面交换，故
+	再取 \(Y\) 上的上链 \(\varphi,\psi\) 和 \(X\) 中的奇异 \((p+q)\) 单形 \(\sigma\)。后复合 \(f\) 与取面交换，故
 	\[
 		\bigl(f^*(\varphi\smile\psi)\bigr)(\sigma)
 		=\varphi(f\sigma[0,\ldots,p])\psi(f\sigma[p,\ldots,p+q])
@@ -110,19 +113,19 @@
 	单位也保持。最后，\cref{g2:thm:singular-homotopy-invariance}的棱柱链同伦经 \(\operatorname{Hom}(-,R)\) 给出上链同伦：若 \(g_\#-f_\#=\partial P+P\partial\)，则对上圈 \(\varphi\) 有 \(g^*\varphi-f^*\varphi=\delta(\varphi P)\)。故同伦映射诱导相同的上同调映射；把它用于同伦等价及其逆，即得环同构。
 \end{proof}
 
-我们称这个分次代数为 \(X\) 的\term[shangtongdiao huan]{上同调环}[cohomology ring]。零次上同调可以理解为每个道路分支上的常值函数，杯积在零次就是逐点相乘。若 \(X\) 道路连通，则 \(H^0(X;R)=R\)，其中的元素在其他次数上按通常的标量乘法作用。
+把零次上链看作从 \(X\) 到 \(R\) 的函数。它在道路 \(\gamma\) 上的上边界是终点值减去起点值。因此 \(H^0(X;R)\) 就是所有在每个道路连通分支上取常值的函数组成的环，乘法为逐点相乘。若 \(X\) 非空且道路连通，则 \(H^0(X;R)\cong R\)，其中的元素在其他次数上按通常的标量乘法作用。
 
-\subsection{分次交换性的链同伦证明}
+\subsection{杯积的分次交换性}
 \label{g2:subsec:0404:03}
 
-一般上链的杯积并不交换：在一个三角形上，先看边 \(01\) 再看边 \(12\)，与把两条边的任务互换，通常给出不同的数。要证明上同调上的交换律，必须找到两种取值之差的原上链，而不能直接交换前后面。
+在一个三角形上，\((\varphi\smile\psi)(\sigma)\) 用 \(\varphi\) 测量边 \(01\)，用 \(\psi\) 测量边 \(12\)。把两个一次上链对调，未必得到原取值的负数。下面要证明的是，当两个因子都是上圈时，交换前后的乘积在计入分次符号后相差一个上边界。
 
 \begin{proposition}\label{g2:prop:graded-commutativity}
 	设 \(X\) 为拓扑空间，\(R\) 为含幺交换环。对 \(\alpha\in H^p(X;R)\)、\(\beta\in H^q(X;R)\)，
 	\[
 		\alpha\smile\beta=(-1)^{pq}\beta\smile\alpha.
 	\]
-	更具体地，存在自然算子 \(K:C_n(X;R)\to(C_*(X;R)\otimes C_*(X;R))_{n+1}\)，使
+	具体地，令 \(D_X\) 为\cref{g2:def:cup-product}中的链映射，\(\mathrm d\) 为张量复形的微分。存在一族链同伦算子 \(K=K_X:C_n(X;R)\to(C_*(X;R)\otimes C_*(X;R))_{n+1}\)，它对连续映射 \(f:X\to Y\) 满足 \(K_Y f_\#=(f_\#\otimes f_\#)K_X\)，并给出同伦等式
 	\begin{equation}\label{g2:eq:diagonal-switch-homotopy}
 		\tau D_X-D_X=\mathrm{d}K+K\partial,
 		\qquad
@@ -130,16 +133,25 @@
 	\end{equation}
 \end{proposition}
 \begin{proof}
-	先核对 \(\tau\) 是链映射。对 \(|a|=i\)、\(|b|=j\)，\(\mathrm{d}\tau(a\otimes b)\) 的两项系数分别为 \((-1)^{ij}\)、\((-1)^{ij+j}\)；\(\tau\mathrm{d}(a\otimes b)\) 中对应的 \(b\otimes\partial a\)、\(\partial b\otimes a\) 项系数分别为 \((-1)^{(i-1)j}\)、\((-1)^{i+i(j-1)}\)。前者与 \(ij+j\)、后者与 \(ij\) 模二相同，故两式一致。
+	先核对 \(\tau\) 是链映射。对 \(|a|=i\)、\(|b|=j\)，按同一顺序排列两项，得到
+	\[
+		\begin{aligned}
+			\mathrm{d}\tau(a\otimes b)
+			&=(-1)^{ij}\partial b\otimes a+(-1)^{ij+j}b\otimes\partial a,\\
+			\tau\mathrm{d}(a\otimes b)
+			&=(-1)^{i+i(j-1)}\partial b\otimes a+(-1)^{(i-1)j}b\otimes\partial a.
+		\end{aligned}
+	\]
+	相应的指数模 \(2\) 同余，故两式相等。
 
-	于是 \(D_X\) 与 \(\tau D_X\) 是两条自然链映射。它们在零次均把一个点送到该点与自身的张量。源的通用基元是 \(\operatorname{id}_{\Delta^n}\)，目标模型 \(C_*(\Delta^n;R)\otimes C_*(\Delta^n;R)\) 的增广收缩已在\cref{g2:lem:product-model-homotopy}后给出。应用该引理便得到 \(K\)。具体地，已知低维 \(K\) 后，在模型中填充圈
+	于是 \(D_X\) 与 \(\tau D_X\) 是两条自然链映射。它们在零次均把一个点送到该点与自身的张量。源复形中的通用基元是 \(\operatorname{id}_{\Delta^n}\)，目标模型 \(C_*(\Delta^n;R)\otimes C_*(\Delta^n;R)\) 的增广收缩由\cref{g2:lem:product-model-contraction}给出。应用\cref{g2:lem:product-model-homotopy}便得到 \(K\)。具体地，已知低维 \(K\) 后，在模型中填充圈
 	\[
 		(\tau D-D)\operatorname{id}_{\Delta^n}
 			-K\partial\operatorname{id}_{\Delta^n},
 	\]
-	再沿 \(\sigma\otimes\sigma\) 推到任意奇异单形 \(\sigma\)。这给出所需的自然递归构造，而且 \(K\sigma\) 的两个因子始终留在 \(\sigma(\Delta^n)\) 内。
+	再通过 \(\sigma_\#\otimes\sigma_\#\) 推到任意奇异单形 \(\sigma:\Delta^n\to X\)。这给出所需的自然递归构造，而且 \(K\sigma\) 的两个因子始终留在 \(\sigma(\Delta^n)\) 内。
 
-	取代表上圈 \(\varphi,\psi\)，并令 \(\lambda=\varphi\otimes\psi\)。由\eqref{g2:eq:tensor-cochain-coboundary}，\(\lambda\mathrm{d}=0\)。把 \(\lambda\) 作用在\eqref{g2:eq:diagonal-switch-homotopy}两边，得到
+	取代表上圈 \(\varphi,\psi\)，并令 \(\lambda=\varphi\otimes\psi\)。由式\eqref{g2:eq:tensor-cochain-coboundary}，\(\lambda\mathrm{d}=0\)。交换后只有双次数为 \((q,p)\) 的输入有贡献，故 \(\lambda\tau=(-1)^{pq}\psi\otimes\varphi\)。把 \(\lambda\) 作用在\eqref{g2:eq:diagonal-switch-homotopy}两边，得到
 	\[
 		(-1)^{pq}\psi\smile\varphi-\varphi\smile\psi
 		=(\lambda K)\partial=\delta(\lambda K).
@@ -147,26 +159,26 @@
 	故差为上边界，所述上同调等式成立。若 \(p=q=0\)，右侧没有负次上链，此时两种取值已由 \(R\) 的交换律严格相同。
 \end{proof}
 
-这样的环称为\term[fenci jiaohuan huan]{分次交换环}[graded-commutative ring]。若 \(\alpha\) 为奇次数类，只能立即推出 \(2\alpha^2=0\)，不能在整数系数下直接除以 \(2\)。当系数域的特征不为 \(2\) 时，才可据此断言所有奇次数类的平方为零。特征 \(2\) 时符号消失，奇次数平方则可能非零；下一节的非定向曲面会给出实例。
+这样的环称为\term[fenci jiaohuan huan]{分次交换环}[graded-commutative ring]。若 \(\alpha\) 为奇次数类，只能立即推出 \(2\alpha^2=0\)，不能在整数系数下直接除以 \(2\)。若相应次数的上同调群没有非零的二阶元，就有 \(\alpha^2=0\)。例如，\(2\) 在 \(R\) 中可逆时这一条件总成立。特征 \(2\) 时符号消失，奇次数平方则可能非零；\cref{g2:lem:projective-plane-square}将给出实例。
 
 \subsection{相对杯积及配对}
 \label{g2:subsec:0404:04}
 
 相对上链 \(\varphi\in C^p(X,A;R)\) 可以看成在 \(A\) 中每条链上都取零的 \(X\) 上链。若另一个上链 \(\psi\) 在 \(B\) 上为零，则它们的杯积在完全落入 \(A\) 的单形上为零，也在完全落入 \(B\) 的单形上为零。不过，一条落在 \(A\cup B\) 的单形可能同时穿过两部分。这是相对杯积必须处理的额外问题。
 
-\begin{proposition}\label{g2:prop:relative-cup-product}
+\begin{theoremdefinition}\label{g2:prop:relative-cup-product}
 	设 \(X\) 为拓扑空间，\(R\) 为含幺交换环，\(A,B\subset X\) 满足
 	\begin{equation}\label{g2:eq:relative-cup-excision-condition}
 		A\cup B
 		=\operatorname{int}_{A\cup B}A\ \cup\ \operatorname{int}_{A\cup B}B.
 	\end{equation}
-	则有自然的双线性乘积
+	则对 \(p,q\ge0\)，上链的前后面公式通过小链复形定义了\term[xiangdui beiji]{相对杯积}[relative cup product]，它给出自然的 \(R\) 线性映射
 	\[
 		H^p(X,A;R)\otimes_R H^q(X,B;R)
 		\longrightarrow H^{p+q}(X,A\cup B;R).
 	\]
-	它与绝对杯积及相对群到绝对群的映射相容，并满足分次交换律。特别地，\(A,B\) 都开时满足此条件。取 \(A=B\) 或其中之一为空，总可得到相对上同调的乘法以及绝对上同调对它的作用。
-\end{proposition}
+	它与绝对杯积及相对群到绝对群的映射相容，并满足分次交换律。特别地，当 \(A,B\) 都是开集时满足此条件。取 \(A=B\) 或其中之一为空，总可得到相对上同调的乘法以及绝对上同调对它的作用。
+\end{theoremdefinition}
 \begin{proof}
 	先用整数链，令
 	\[
@@ -177,24 +189,29 @@
 	\[
 		Q_*=C_*(A\cup B;\mathbb Z)/S_*
 	\]
-	因此无同调。每个 \(Q_n\) 仍为自由交换群，以不完全落入 \(A\) 或 \(B\) 的单形为基；其圈群和边界群也自由。\cref{g2:lem:free-complex-splitting}在同调全为零时给出的两项分解，说明 \(Q_*\) 是可缩复形。于是张量 \(R\) 后仍可缩，再取 \(\operatorname{Hom}_R(-,R)\) 也可缩。
+	的同调全为零。这是对包含 \(S_*\hookrightarrow C_*(A\cup B;\mathbb Z)\) 及其商映射应用\cref{g2:thm:homology-LES}的结果。每个 \(Q_n\) 仍为自由交换群，以像既不完全落入 \(A\)、也不完全落入 \(B\) 的单形为基；其圈群和边界群也都是自由交换群。\cref{g2:lem:free-complex-splitting}在同调全为零时给出的两项分解，说明 \(Q_*\) 有链收缩。具体地，分解中的每一对相邻项都由同构连接，在低次项上取该同构的逆，在高次项上取零，就得到 \(\partial h+h\partial=\operatorname{id}\)。于是张量 \(R\) 后仍可缩，再取 \(\operatorname{Hom}_R(-,R)\) 也可缩。
 
 	自然满射
 	\[
 		q:C_*(X;R)/(C_*(A;R)+C_*(B;R))
 		\longrightarrow C_*(X,A\cup B;R)
 	\]
-	的核就是 \(Q_*\otimes_{\mathbb Z}R\)。两侧链模都有由单形得到的自由基，故对应短正合列逐次分裂；对其取 \(\operatorname{Hom}_R(-,R)\) 后仍正合，核复形的可缩性说明 \(q^*\) 诱导上同调同构。
+	的核就是 \(Q_*\otimes_{\mathbb Z}R\)。两侧链模都以相应的奇异单形为自由基，故对应短正合列在每个次数上都分裂；对其取 \(\operatorname{Hom}_R(-,R)\) 后仍正合，核复形的可缩性说明 \(q^*\) 诱导上同调同构。
 
-	现在取相对上圈 \(\varphi,\psi\)。前后面公式说明 \(\varphi\smile\psi\) 在 \(C_*(A)+C_*(B)\) 上取零，故给出 \(q\) 的源上的上圈类；经上述 \(q^*\) 的逆同构，得到 \(H^{p+q}(X,A\cup B;R)\) 中的类。更换代表时，\cref{g2:prop:cup-leibniz}中的上边界公式仍在这个商复形上成立，所以乘积良定义。连续映射保持相应子空间时，杯积和 \(q\) 都与之交换；同构的逆也自然，因此得到相对自然性。
+	现在取相对上圈 \(\varphi,\psi\)。前后面公式说明 \(\varphi\smile\psi\) 在 \(C_*(A)+C_*(B)\) 上取零，故在 \(q\) 的定义域上给出上圈。对这个上圈的类应用上述逆同构，得到 \(H^{p+q}(X,A\cup B;R)\) 中的类。更换代表时，\cref{g2:prop:cup-leibniz}中的上边界公式仍在这个商复形上成立，所以乘积有明确定义。连续映射保持相应子空间时，杯积和 \(q\) 都与之交换；同构的逆也自然，因此得到相对自然性。
 
-	\cref{g2:prop:graded-commutativity}构造的 \(K\sigma\) 的两个因子都留在 \(\sigma\) 的像内。若 \(\sigma\) 落在 \(A\)，\(\varphi\) 使其取值为零；若落在 \(B\)，\(\psi\) 使其取值为零。因此 \((\varphi\otimes\psi)K\) 也在 \(S_*\) 上为零，原来的交换同伦下降到同一个商复形，证明相对分次交换律。与绝对杯积的相容性由各商映射与前后面公式直接得到。
+	\cref{g2:prop:graded-commutativity}构造的 \(K\sigma\) 的两个因子都留在 \(\sigma\) 的像内。若 \(\sigma\) 落在 \(A\) 内，则 \(K\sigma\) 的第一因子也落在 \(A\) 内，被 \(\varphi\) 映为零；若落在 \(B\) 内，则第二因子也落在 \(B\) 内，被 \(\psi\) 映为零。因此 \((\varphi\otimes\psi)K\) 也在 \(S_*\) 上为零，原来的交换同伦下降到同一个商复形，证明相对分次交换律。与绝对杯积的相容性由各商映射与前后面公式直接得到。
 \end{proof}
 
-当 \(A,B,C\) 都为开集时，可以继续相乘并得到 \(H^*(X,A\cup B\cup C;R)\) 中的结合律：三重上链乘积在 \(C_*(A)+C_*(B)+C_*(C)\) 上取零，小链比较与刚才相同，而两种结合方式在这个商上已经相等。这个说法也适用于任意有限个开子空间。不满足小链比较条件的一般子空间对，不能仅凭前后面公式就把值域写成 \(H^*(X,A\cup B;R)\)。
+若 \(A,B,C\) 都开，三重乘积的两种结合方式都取值于 \(H^*(X,A\cup B\cup C;R)\)。由小链比较，这个群可以用商复形 \(C_*(X)/(C_*(A)+C_*(B)+C_*(C))\) 来计算。设 \(\varphi,\psi,\eta\) 分别为相对于 \(A,B,C\) 的上圈，\(\theta\) 是相对于 \(A\cup B\) 的乘积代表。按刚才的定义，\(\theta-\varphi\smile\psi=\delta h\)，其中 \(h\) 在 \(C_*(A)+C_*(B)\) 上为零。由\cref{g2:prop:cup-leibniz}，
+\[
+	\theta\smile\eta-(\varphi\smile\psi)\smile\eta=\delta(h\smile\eta).
+\]
+右端在上述商复形上仍是上边界。先乘后两个因子的情形同理。由于上链杯积满足结合律，两种乘积相等。同样的论证适用于任意有限个开子空间。对于不满足式\eqref{g2:eq:relative-cup-excision-condition}的一般子空间，单凭前后面公式还不能把值域写成 \(H^*(X,A\cup B;R)\)。
 
 \begin{definition}\label{g2:def:kronecker-cross-cohomology}
-	设 \(R\) 为含幺交换环，\(X,Y\) 为拓扑空间，\(A\subset X\)，\(n\ge0\)。相对上圈 \(\varphi\in C^n(X,A;R)\) 与同次数相对圈 \(z\in C_n(X,A;R)\) 的\term[quzhi peidui]{取值配对}[evaluation pairing]定义为
+	设 \(R\) 为含幺交换环，\(X,Y\) 为拓扑空间。
+	若 \(A\subset X\)、\(n\ge0\)，相对上圈 \(\varphi\in C^n(X,A;R)\) 与同次数相对圈 \(z\in C_n(X,A;R)\) 的\term[quzhi peidui]{取值配对}[evaluation pairing]定义为
 	\[
 		\langle[\varphi],[z]\rangle=\varphi(z)\in R.
 	\]
@@ -212,19 +229,19 @@
 	\]
 \end{definition}
 
-配对与代表无关：上边界在圈上为零，上圈在边界上为零；相对情形中，剩余链落在子空间，仍被相对上链消去。配对不总能看见所有上同调类。例如 \(H^2(\mathbb{RP}^2;\mathbb Z)=\mathbb Z/2\) 而 \(H_2(\mathbb{RP}^2;\mathbb Z)=0\)，所以这次配对恒为零。万有系数定理中的 Ext 项正是其中的一种不可见信息。\symidx{\(\langle\alpha,z\rangle\)：上同调类与同调类的取值配对}
+配对与代表无关：上边界在圈上为零，上圈在边界上为零；相对情形中，剩余链落在子空间，仍被相对上链消去。配对不总能看见所有上同调类。例如，由\cref{g2:exm:rp2-coefficients}知 \(H^2(\mathbb{RP}^2;\mathbb Z)=\mathbb Z/2\) 而 \(H_2(\mathbb{RP}^2;\mathbb Z)=0\)，所以这次配对恒为零。事实上，由\cref{g2:thm:uct-cohomology}，整数上同调中与所有同调类配对都为零的类恰好构成 \(\operatorname{Ext}^1\) 项的像。\symidx{\(\langle\alpha,z\rangle\)：上同调类与同调类的取值配对}
 
 \begin{proposition}\label{g2:prop:cross-cup-evaluation}
-	设 \(R\) 为含幺交换环，\(\alpha\in H^p(X;R)\)、\(\beta\in H^q(Y;R)\)、\(a\in H_p(X;R)\)、\(b\in H_q(Y;R)\)。则
+	设 \(X,Y\) 为拓扑空间，\(R\) 为含幺交换环，\(\alpha\in H^p(X;R)\)、\(\beta\in H^q(Y;R)\)、\(a\in H_p(X;R)\)、\(b\in H_q(Y;R)\)。则
 	\[
 		\langle\alpha\times\beta,a\times b\rangle
 		=\langle\alpha,a\rangle\langle\beta,b\rangle.
 	\]
-	若因子配对的次数不匹配而总次数相等，则取值为零。对开子空间 \(A\subset X\)、\(B\subset Y\)，同一结论适用于相对外积和相对配对。另有
+	若 \(a'\in H_{p'}(X;R)\)、\(b'\in H_{q'}(Y;R)\)，且 \(p'+q'=p+q\) 但 \((p',q')\ne(p,q)\)，则 \(\langle\alpha\times\beta,a'\times b'\rangle=0\)。对开子空间 \(A\subset X\)、\(B\subset Y\)，若各类分别取在空间对 \((X,A),(Y,B)\) 上，把代表相对圈的链作 shuffle 积再取相对类，就得到相对同调外积。上述取值公式在相对情形下仍成立。当 \(Y=X\) 时，有
 	\[
 		\Delta_X^*(\alpha\times\beta)=\alpha\smile\beta,
 	\]
-	以及外积的乘法规则
+	对于 \(\alpha'\in H^{p'}(X;R)\)、\(\beta'\in H^{q'}(Y;R)\)，有外积的乘法规则
 	\[
 		(\alpha\times\beta)\smile(\alpha'\times\beta')
 		=(-1)^{|\beta||\alpha'|}
@@ -232,36 +249,40 @@
 	\]
 \end{proposition}
 \begin{proof}
-	取代表上圈 \(\varphi,\psi\)。上同调外积的上链代表恰为 \((\varphi\otimes\psi)\operatorname{AW}\)，这可直接对乘积中的单形应用前后面公式。于是
+	取代表 \(\alpha,\beta\) 的上圈 \(\varphi,\psi\) 和代表 \(a,b\) 的圈 \(z,w\)。上同调外积的上链代表恰为 \((\varphi\otimes\psi)\operatorname{AW}\)，这只要对乘积中的单形展开前后面公式即可看出。于是
 	\[
 		\langle\alpha\times\beta,a\times b\rangle
 		=(\varphi\otimes\psi)\operatorname{AW}\operatorname{sh}(z\otimes w).
 	\]
 	由\cref{g2:thm:eilenberg-zilber}，\(\operatorname{AW}\operatorname{sh}\) 与恒等链同伦；\(z\otimes w\) 是圈，\(\varphi\otimes\psi\) 是上圈，所以右侧等于 \(\varphi(z)\psi(w)\)。双次数不匹配时，泛函的定义使它为零。
 
-	相对情形还要核对模型。令 \(Z=A\times Y\cup X\times B\)。两条链映射及其自然链同伦分别保持来自 \(A\times Y\)、\(X\times B\) 的链，因而下降为
+	相对情形还要核对模型。令 \(Z=A\times Y\cup X\times B\)。两条链映射及其链同伦均与对子空间的包含相容。例如，模型上的同伦沿参数映射推出，若参数取值于 \(A\times Y\)，同伦链也在 \(A\times Y\) 内。同理可处理 \(X\times B\)，故这些映射与同伦下降为
 	\[
 		\frac{C_*(X\times Y;R)}{C_*(A\times Y;R)+C_*(X\times B;R)}
 		\ \simeq_{\mathrm{ch}}\
 		C_*(X,A;R)\otimes_R C_*(Y,B;R).
 	\]
-	右侧的商描述由各奇异单形基逐项得到。由于 \(A,B\) 开，左侧分母是 \(Z\) 的开覆盖小链复形。\cref{g2:prop:relative-cup-product}证明中的可缩商论证，给出左侧与 \(C_*(X\times Y,Z;R)\) 的自然同调、上同调比较同构；通过它定义相对同调外积。杯积定义的相对上同调外积在小链商上仍由 \((\varphi\otimes\psi)\operatorname{AW}\) 表示，因此完全相同的链同伦取值证明适用。
+	右侧的商描述由各奇异单形基逐项得到。由于 \(A,B\) 都是开集，\(A\times Y\) 与 \(X\times B\) 在 \(Z\) 中也都是开集，故左侧分母恰是 \(Z\) 的开覆盖小链复形。\cref{g2:prop:relative-cup-product}证明中的可缩商论证，给出左侧与 \(C_*(X\times Y,Z;R)\) 的自然同调、上同调比较同构；通过它定义相对同调外积。杯积定义的相对上同调外积在小链商上仍由 \((\varphi\otimes\psi)\operatorname{AW}\) 表示，因此完全相同的链同伦取值证明适用。
 
-	对角公式来自 \(\operatorname{pr}_X\Delta_X=\operatorname{pr}_Y\Delta_X=\operatorname{id}_X\) 及自然性。最后，把四个拉回类按 \(\alpha,\beta,\alpha',\beta'\) 的顺序相乘，只需把 \(\beta\) 与 \(\alpha'\) 交换一次；\cref{g2:prop:graded-commutativity}给出系数 \((-1)^{|\beta||\alpha'|}\)，其余由结合律完成。
+	当 \(Y=X\) 时，两个投影与对角映射复合都是 \(\operatorname{id}_X\)，因此杯积的自然性给出对角公式。最后，把四个拉回类按 \(\alpha,\beta,\alpha',\beta'\) 的顺序相乘，只需把 \(\beta\) 与 \(\alpha'\) 交换一次；\cref{g2:prop:graded-commutativity}给出系数 \((-1)^{|\beta||\alpha'|}\)，其余由结合律完成。
 \end{proof}
 
-这个配对公式还给出常用的上同调 Künneth 形式。若 \(k\) 为域，且对每个 \(p\)，\(H_p(X;k)\) 有限维，则
-\[
-	\bigoplus_{p+q=n}H^p(X;k)\otimes_k H^q(Y;k)
-	\xrightarrow{\ \times\ }H^n(X\times Y;k)
-\]
-为自然同构。理由是：域上的万有系数同构把上同调识别为同调的线性对偶，\cref{g2:thm:kunneth}计算乘积同调，而有限维条件保证
-\[
-	\operatorname{Hom}_k(U\otimes V,k)
-	\cong\operatorname{Hom}_k(U,k)\otimes\operatorname{Hom}_k(V,k)
-	\quad(\dim U<\infty).
-\]
-选 \(U\) 的有限基及对偶基，就可把任意双线性泛函写成这类张量的有限和；这也证明所用的代数事实。外积取值公式确认所得同构正是上面显示的映射。若 \(R\) 为主理想整环，两个空间各次同调都为有限秩自由 \(R\) 模，同一论证也适用；Ext、Tor 项在此都为零。其分次环的乘法必须采用命题中的符号规则。
+\begin{corollary}\label{g2:cor:cohomology-cross-isomorphism}
+	设 \(X,Y\) 是拓扑空间，\(R\) 是主理想整环。若 \(H_p(X;R)\) 和 \(H_q(Y;R)\) 在每个次数都是有限秩自由 \(R\) 模，则对每个 \(n\ge0\)，上同调外积给出自然同构
+	\[
+		\bigoplus_{p+q=n}H^p(X;R)\otimes_R H^q(Y;R)
+		\xrightarrow{\ \times\ }H^n(X\times Y;R).
+	\]
+	若 \(R\) 为域，只要求其中一个空间的同调群在每个次数都有限维。乘法满足\cref{g2:prop:cross-cup-evaluation}中的分次符号规则。
+\end{corollary}
+\begin{proof}
+	由\cref{g2:thm:kunneth}，因子的同调模都是自由模，故 Tor 项消失，乘积空间的同调也逐次自由。于是\cref{g2:thm:uct-cohomology}的 Ext 项为零，各次上同调自然同构于相应同调模的对偶。固定总次数 \(n\) 后只有有限个双次数，取对偶与这个有限直和交换。现在只需对自由模 \(U,V\) 证明，当其中一个（设为 \(U\)）有有限基时，有
+	\[
+		\operatorname{Hom}_R(U\otimes_R V,R)
+		\cong\operatorname{Hom}_R(U,R)\otimes_R\operatorname{Hom}_R(V,R).
+	\]
+	设 \(e_i\) 是 \(U\) 的有限基，\(e^i\) 是其对偶基。将双线性泛函 \(L\) 送到 \(\sum_i e^i\otimes L(e_i,-)\)。按基展开第一个变量，就可验证该映射与张量泛函的取值映射互逆。由\cref{g2:prop:cross-cup-evaluation}，这样得到的从两个上同调模的张量积到乘积空间上同调的映射正是外积。
+\end{proof}
 
 \begin{proposition}\label{g2:prop:local-cross-normalization}
 	设 \(p,q\ge1\)，在 \(\mathbb R^p,\mathbb R^q\) 上取标准坐标定向，在 \(\mathbb R^{p+q}=\mathbb R^p\times\mathbb R^q\) 上先列第一因子坐标。令
@@ -277,11 +298,25 @@
 	的正向生成元。这个结论可迭代到任意有限个因子，也适用于原点的球形或立方体邻域。
 \end{proposition}
 \begin{proof}
-	\cref{g2:thm:manifold-local-homology}把这两个局部同调群分别识别为次数 \(p,q\) 的 \(\mathbb Z\)，其他次数为零。万有系数定理因而使相应上同调与同调的对偶一致，故在正向生成元上取值 \(1\) 唯一确定 \(u_p,u_q\)。
+	\cref{g2:thm:manifold-local-homology}把这两个局部同调群分别识别为次数 \(p,q\) 的 \(\mathbb Z\)，其他次数为零。由\cref{g2:thm:uct-cohomology}，这就使相应上同调与同调的对偶一致，故在正向生成元上取值 \(1\) 唯一确定 \(u_p,u_q\)。
 
-	各取一个以原点为内点的小闭立方体，按标准坐标定向三角剖分。把各最高维单形带定向求和，得到链 \(c_p,c_q\)。在“立方体模边界”的相对胞腔链中，这个和代表正向最高维胞腔的生成元；径向投影把穿孔立方体形变收缩到边界，所以由空间对的长正合列和局部切除，它也代表正向局部类。其 shuffle 链是两个剖分的乘积剖分：每个单形乘积按格路径切分，\eqref{g2:eq:shuffle-map}中的符号使所有块带标准乘积定向，内部面在相邻块之间抵消。故 \(\operatorname{sh}(c_p\otimes c_q)\) 正是乘积立方体的正向基本链，代表局部生成元 \(c_{p+q}\)。特别地，这里给出的是正号，而不只是一个未定号的生成元。
+	先说明怎样用一个单形表示局部生成元。恒等单形代表 \(H_d(\Delta^d,\partial\Delta^d;\mathbb Z)\) 的生成元。对 \(d=0\) 这是单点的计算。设 \(d\ge1\)，令 \(F\) 为删去第零个顶点所得的面，\(T\) 为其余各个余维一的面之并。\(T\) 可缩到第零个顶点，故由连接同构和相对化得到
+	\[
+		H_d(\Delta^d,\partial\Delta^d)
+		\cong\widetilde H_{d-1}(\partial\Delta^d)
+		\cong H_{d-1}(\partial\Delta^d,T).
+	\]
+	由\cref{g2:thm:relative-cellular-comparison}，包含 \((F,\partial F)\hookrightarrow(\partial\Delta^d,T)\) 诱导同构，因为两边的相对胞腔链只剩 \(F\) 这一个胞腔。恒等单形的边界模去 \(T\) 后正好剩下系数为 \(+1\) 的面 \(F\)，归纳即得结论。
 
-	两个穿孔子空间都开，且
+	因此，任一内部含原点、顶点次序与坐标定向一致的仿射 \(d\) 单形，都代表正向局部生成元。事实上，穿孔单形沿射线形变收缩到边界，再用切除就得到局部同构。这里的正号与单形的选择无关。可先在单形内部移动原点的重心坐标，再在行列式为正的矩阵中连续改变各边向量。这样的矩阵可以连续变到单位矩阵，因为正交化后可将正对角的上三角因子直线变到单位矩阵，再把正交因子分解成平面旋转并让各个转角降到零。这样能把任意两个正向仿射单形相连，且整段同伦中边界始终避开原点。
+
+	分别取这样的 \(p,q\) 单形 \(\sigma,\tau\)，设原点在其中的重心坐标为 \(s_0,\ldots,s_p\) 和 \(t_0,\ldots,t_q\)。平移两个单形，可使原点仍在各自内部且 \(s_p+t_0>1\)。按式\eqref{g2:eq:shuffle-map}，只有先向右走完 \(p\) 步再向上走 \(q\) 步的格路径经过 \((p,0)\)。其余路径的每个顶点都满足 \(s_p+t_0\le1\)，故对应单形都避开乘积空间的原点。唯一留下的单形中，原点的重心坐标依次为
+	\[
+		s_0,\ldots,s_{p-1},\ s_p+t_0-1,\ t_1,\ldots,t_q,
+	\]
+	全都为正。这条路径的 shuffle 系数为 \(+1\)，相邻顶点的差向量依次来自第一、第二因子，故定向正是所取的坐标定向。于是记 \(c_p=[\sigma]\)、\(c_q=[\tau]\)，便有 \(c_p\times c_q=c_{p+q}\)，其中 \(c_{p+q}\) 是正向局部同调生成元。
+
+	两个穿孔子空间都是开集，且
 	\[
 		(\mathbb R^p\setminus\{0\})\times\mathbb R^q
 		\ \cup\ \mathbb R^p\times(\mathbb R^q\setminus\{0\})
@@ -292,7 +327,7 @@
 		\langle u_p\times u_q,c_{p+q}\rangle
 		=\langle u_p,c_p\rangle\langle u_q,c_q\rangle=1.
 	\]
-	这证明了归一化。反复应用即得多因子结论；限制到包含原点的球或立方体邻域时，切除给出同一局部群，正向基本链的选取不变。
+	这证明了归一化。反复应用即得多因子结论；限制到包含原点的球或立方体邻域时，切除给出同一局部群，只须把上述单形取得足够小。
 \end{proof}
 
 例如在 \(\mathbb C^n\) 中采用 \((x_1,y_1,\ldots,x_n,y_n)\) 的实坐标次序，每个坐标复平面的正向局部二次类相乘，给出原点的正向 \(2n\) 次类。相对杯积因此能够把若干坐标超平面的局部条件集中到它们的交点；下一节计算复射影空间的乘法时，正是用这个可直接核验的局部事实来确定系数。

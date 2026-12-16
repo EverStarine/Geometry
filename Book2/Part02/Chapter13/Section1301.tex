@@ -1,85 +1,90 @@
 % !TeX root = ../../Book2.tex
-% 纲要标题：### 13.1 自然运算及基本例子
+% 纲要标题：### 13.1 上同调运算
 % 纲要位置：几何学计划纲要.md，第 1505 行。
 % 正文状态：初稿；尚未正式审核。
 
 % 纲要内容开始
 % 
-% * 系数短正合列与 Bockstein 同态
-% * 稳定、非稳定与次数
+% * Bockstein 同态
+% * 上同调运算的稳定性
 % * 可表性和 Eilenberg–MacLane 空间
 % 
 % 纲要内容结束
 
-\section{自然运算及基本例子}
+\section{上同调运算}
 \label{g2:sec:1301}
 
-模 \(2\) 上同调把所有整数倍数压成奇偶性。例如，一个胞腔边界若原来是乘 \(2\)，模 \(2\) 后便成为零；边界是乘 \(4\) 时也一样。所得上同调群可能完全相同，却还有一种自然操作能分辨这两种情况：先把上圈提升到更精细的系数，计算它在那里还剩多少边界。这个操作将成为本章第一个改变次数的例子。
+若两个胞腔的关联数是 \(2\)，模 \(2\) 后它们之间的胞腔微分分量就为零。关联数是 \(4\) 时也一样。怎样从模 \(2\) 上同调中看出这个差别？可以先将模 \(2\) 上圈提升为整数上链。它的余边界必取偶数值，但除以 \(2\) 以后再模 \(2\)，就可能留下非零的上同调类。下面先说明为什么这样得到的类不依赖提升的选择。
 
-\subsection{系数短正合列与 Bockstein 同态}
+\subsection{Bockstein 同态}
 \label{g2:subsec:1301:01}
 
 设 \((X,A)\) 为空间对，给定交换群的短正合列
 \begin{equation}\label{g2:eq:coefficient-short-exact}
 	0\longrightarrow G\xrightarrow{\iota}E\xrightarrow{\rho}Q\longrightarrow0.
 \end{equation}
-相对奇异链群 \(C_j(X,A;\mathbb Z)\) 以不完全落在 \(A\) 中的奇异单形为自由基。因此，对每个基元分别提升取值，就得到上链复形的短正合列
+相对奇异链群 \(C_j(X,A;\mathbb Z)\) 是自由交换群，一组基由像不全落在 \(A\) 中的奇异 \(j\) 单形给出。利用式\eqref{g2:eq:coefficient-short-exact}中的满射 \(\rho\)，对每个基元分别提升上链的取值，便知下列上链复形序列逐度正合
 \[
 	0\longrightarrow C^*(X,A;G)\xrightarrow{\iota_*}C^*(X,A;E)\xrightarrow{\rho_*}C^*(X,A;Q)\longrightarrow0.
 \]
-这里使用了链群自由；仅有任意模之间的短正合列时，对其取 \(\operatorname{Hom}\) 未必仍然右正合。由\cref{g2:thm:homology-LES}的上链版本，有系数长正合列
+这里满射性的关键是链群自由。对一般交换群 \(M\)，函子 \(\operatorname{Hom}_{\mathbb Z}(M,-)\) 未必保持满射。由\cref{g2:thm:homology-LES}的上链版本，得到系数长正合列的一段
 \[
-	\cdots\longrightarrow H^n(X,A;E)\xrightarrow{\rho_*}H^n(X,A;Q)\xrightarrow{\beta}H^{n+1}(X,A;G)\xrightarrow{\iota_*}H^{n+1}(X,A;E)\longrightarrow\cdots.
+	H^n(X,A;E)\xrightarrow{\rho_*}H^n(X,A;Q)\xrightarrow{\beta}H^{n+1}(X,A;G)\xrightarrow{\iota_*}H^{n+1}(X,A;E).
 \]
-其中的 \(\beta\) 称为该系数列的\term[Bockstein-tongtai]{Bockstein 同态}[Bockstein homomorphism]\footnote{博克施泰因（\OriginalName{Меер Феликсович Бокштейн}，Meer Feliksovich Bockstein，1913--1990），苏联数学家，研究代数拓扑、同调系数系统和维数论。这里的运算来自改变系数的短正合列所诱导的连接同态，联系其对同调系数系统的研究。}。\symidx{\(\beta\)：模 \(2\) Bockstein 同态；一般系数列时另行指明}
+其中的连接同态 \(\beta\) 称为该系数列的\term[Bockstein-tongtai]{Bockstein 同态}[Bockstein homomorphism]\footnote{博克施泰因（\OriginalName{Меер Феликсович Бокштейн}，Meer Feliksovich Bockstein，1913--1990），苏联数学家，研究同调系数系统和维数论。}。\symidx{\(\beta\)：模 \(2\) Bockstein 同态；一般系数列时另行指明}
 
 \begin{proposition}\label{g2:prop:bockstein-cochain}
-	对空间对 \((X,A)\) 及系数列\eqref{g2:eq:coefficient-short-exact}，若 \(a\in C^n(X,A;Q)\) 为上圈，取提升 \(\widetilde a\in C^n(X,A;E)\)，并由
+	设 \((X,A)\) 为空间对，\(0\to G\xrightarrow{\iota}E\xrightarrow{\rho}Q\to0\) 为交换群的短正合列。若 \(a\in C^n(X,A;Q)\) 为上圈，取满足 \(\rho_*\widetilde a=a\) 的上链 \(\widetilde a\in C^n(X,A;E)\)，并由
 	\[
 		\iota_* b=\delta\widetilde a
 	\]
-	定义 \(b\in C^{n+1}(X,A;G)\)，则 \(b\) 为上圈，且 \(\beta[a]=[b]\)。此类与提升和上圈代表的选择无关，对空间对映射及系数短正合列的交换映射自然，并且
+	定义 \(b\in C^{n+1}(X,A;G)\)，则 \(b\) 为上圈，且 \(\beta[a]=[b]\)。所得上同调类与提升和代表上圈的选择无关，对空间对的映射及系数短正合列之间的态射自然，并且
 	\[
-		\beta[a]=0\quad\Longleftrightarrow\quad[a]\;\text{是某个}\;H^n(X,A;E)\;\text{类的像}.
+		\beta[a]=0\quad\Longleftrightarrow\quad
+		[a]\in\operatorname{im}\bigl(\rho_*:H^n(X,A;E)\to H^n(X,A;Q)\bigr).
 	\]
 \end{proposition}
 \begin{proof}
-	因为 \(\rho_*\delta\widetilde a=\delta a=0\)，正合性与 \(\iota_*\) 单射给出唯一的 \(b\)。又有 \(\iota_*\delta b=\delta^2\widetilde a=0\)，所以 \(\delta b=0\)。若提升改为 \(\widetilde a+\iota_*c\)，则 \(b\) 改为 \(b+\delta c\)。若原上圈改为 \(a+\delta v\)，先提升 \(v\) 为 \(\widetilde v\)，可取新提升 \(\widetilde a+\delta\widetilde v\)；它的上边界未变。两种变化都不改变 \([b]\)。相加提升即得到同态性，先拉回再提升或先沿系数交换图送出再提升则给出自然性。
+	因为 \(\rho_*\delta\widetilde a=\delta a=0\)，上链层次的正合性与 \(\iota_*\) 的单射性给出唯一的 \(b\)。又有 \(\iota_*\delta b=\delta^2\widetilde a=0\)，所以 \(\delta b=0\)。按连接同态的定义，\(\beta[a]=[b]\)。
 
-	若 \([b]=0\)，写 \(b=\delta c\)，则 \(\widetilde a-\iota_*c\) 已经闭，且仍投影为 \(a\)。反过来，若 \([a]\) 是某个 \(E\) 系数上圈的像，可先改变 \(a\) 的代表使其实际等于该像，再以这个上圈作为提升；所得 \(b=0\)。这也直接证明了所述正合性判据。
+	若提升改为 \(\widetilde a+\iota_*c\)，则 \(b\) 改为 \(b+\delta c\)。若原上圈改为 \(a+\delta v\)，先提升 \(v\) 为 \(\widetilde v\)，可取新提升 \(\widetilde a+\delta\widetilde v\)，其余边界未变。两种变化都不改变 \([b]\)。两个提升之和是两个上圈之和的提升，故 \(\beta\) 是同态。沿空间对的映射拉回 \(\widetilde a\)，或沿系数列之间的态射把 \(\widetilde a\) 送到新的系数群中，都给出相应上圈的提升。这两种操作都与余边界交换，故所得 \(b\) 也按同一方式变换，这就证明了自然性。
+
+	若 \([b]=0\)，写 \(b=\delta c\)，则 \(\widetilde a-\iota_*c\) 已是上圈，且仍投影为 \(a\)。反过来，若 \([a]\) 是某个 \(E\) 系数上同调类的像，取代表该类的上圈，以它在 \(Q\) 中的像作为 \([a]\) 的代表。这时已有上圈作提升，故 \(b=0\)。
 \end{proof}
 
-这个判据解释了 Bockstein 测量的内容：上链总能逐个取值提升，困难在于能否把提升仍选成上圈。它给出的是一个具体障碍类，而非对系数群大小的比较。
+上链总能逐个取值提升，困难在于能否把提升选成上圈。刚才的证明还说明，只要 \(\beta[a]=0\)，即使指定了代表上圈 \(a\)，也能找到一个恰好投影为 \(a\) 的上圈。
 
 \ProseParagraphBreak
 
-本章主要使用下面两条列：
+本章主要使用下面两条系数短正合列
 \[
-	0\longrightarrow\mathbb Z\xrightarrow{\times2}\mathbb Z\xrightarrow{\rho_2}\mathbb F_2\longrightarrow0,
-	\qquad
-	0\longrightarrow\mathbb F_2\xrightarrow{1\mapsto2}\mathbb Z/4\longrightarrow\mathbb F_2\longrightarrow0.
+	\begin{gathered}
+		0\longrightarrow\mathbb Z\xrightarrow{\times2}\mathbb Z\xrightarrow{\rho_2}\mathbb F_2\longrightarrow0,
+		\\
+		0\longrightarrow\mathbb F_2\xrightarrow{1\mapsto2}\mathbb Z/4\xrightarrow{\bmod 2}\mathbb F_2\longrightarrow0.
+	\end{gathered}
 \]
-第一条的连接同态记为 \(\widetilde\beta_2:H^n(-;\mathbb F_2)\to H^{n+1}(-;\mathbb Z)\)，第二条记为 \(\beta:H^n(-;\mathbb F_2)\to H^{n+1}(-;\mathbb F_2)\)。给模 \(2\) 上圈 \(a\) 逐值选择整数提升 \(\widetilde a\)，就有
+第一条的连接同态记为 \(\widetilde\beta_2:H^n(-;\mathbb F_2)\to H^{n+1}(-;\mathbb Z)\)，第二条记为 \(\beta:H^n(-;\mathbb F_2)\to H^{n+1}(-;\mathbb F_2)\)。给模 \(2\) 上圈 \(a\) 逐值选择整数提升 \(\widetilde a\)。它模 \(4\) 后也是第二条系数列中的提升，所以
 \begin{equation}\label{g2:eq:bockstein-divide-two}
 	\widetilde\beta_2[a]=\left[\frac{\delta\widetilde a}{2}\right],\qquad
 	\beta[a]=\left[\frac{\delta\widetilde a}{2}\bmod2\right].
 \end{equation}
-上边界取值均为偶数，故这里的除法是在整数上链中逐值进行，随后才约化系数。
+这里先在整数上链中把余边界的每个偶数值除以 \(2\)。所得整数上圈模 \(2\) 后，恰好把模 \(4\) 余边界的两个可能取值 \(0,2\) 分别还原为 \(0,1\)。
 
 \begin{proposition}\label{g2:prop:mod-two-bockstein}
-	对任意空间对，\(\beta=\rho_{2*}\widetilde\beta_2\) 且 \(\beta^2=0\)。对任意空间 \(X\) 及 \(x,y\in H^*(X;\mathbb F_2)\)，有
+	对任意空间对，模 \(2\) Bockstein 同态满足 \(\beta=\rho_{2*}\widetilde\beta_2\) 且 \(\beta^2=0\)，其中 \(\rho_2\) 是整数模 \(2\) 的约化。对任意空间 \(X\) 及 \(x,y\in H^*(X;\mathbb F_2)\)，有
 	\begin{equation}\label{g2:eq:bockstein-derivation}
 		\beta(x\smile y)=\beta x\smile y+x\smile\beta y.
 	\end{equation}
 \end{proposition}
 \begin{proof}
-	两个公式中的代表元立即给出 \(\beta=\rho_{2*}\widetilde\beta_2\)。整数系数长正合列中，相邻两个映射满足 \(\widetilde\beta_2\rho_{2*}=0\)，所以
+	式\eqref{g2:eq:bockstein-divide-two}给出 \(\beta=\rho_{2*}\widetilde\beta_2\)。在第一条系数列诱导的长正合列中，相邻两个映射满足 \(\widetilde\beta_2\rho_{2*}=0\)，所以
 	\[
 		\beta^2=\rho_{2*}\widetilde\beta_2\rho_{2*}\widetilde\beta_2=0.
 	\]
-	也可以直接看代表：\(\delta\widetilde a/2\) 已是整数上圈，故其模 \(2\) 类再取 Bockstein 为零。
+	从代表也能看清这一点。第一次计算所得的 \(\delta\widetilde a/2\) 已是整数上圈，故它的模 \(2\) 类再取 Bockstein 为零。
 
-	设整数提升 \(\widetilde a,\widetilde b\) 分别代表 \(x,y\) 的模 \(2\) 上圈，\(|x|=p\)。整数杯积的边界公式给出
+	由双线性，只需考虑齐次类。取分别代表 \(x,y\) 的模 \(2\) 上圈 \(a,b\) 及其整数提升 \(\widetilde a,\widetilde b\)，记 \(|x|=p\)。乘积 \(\widetilde a\smile\widetilde b\) 提升了 \(a\smile b\)。由\cref{g2:prop:cup-leibniz}，
 	\[
 		\frac{\delta(\widetilde a\smile\widetilde b)}2
 		=\frac{\delta\widetilde a}2\smile\widetilde b+(-1)^p\widetilde a\smile\frac{\delta\widetilde b}2.
@@ -88,104 +93,112 @@
 \end{proof}
 
 \begin{example}\label{g2:exm:moore-bockstein-comparison}
-	取 \(n\ge2\) 和 \(r\ge1\)，令 \(M_r=S^n\cup_{2^r}e^{n+1}\)，附着映射的度为 \(2^r\)。整数约化胞腔上链为
+	取 \(n\ge2\) 和 \(r\ge1\)，令 \(M_r=S^n\cup_{2^r}e^{n+1}\)，附着映射的度为 \(2^r\)。由\cref{g2:thm:cellular-boundary-degree}，整数约化胞腔上链复形的非零部分为
 	\[
 		\mathbb Z\xrightarrow{\times2^r}\mathbb Z
 	\]
-	并置于次数 \(n,n+1\)。因此所有 \(M_r\) 的模 \(2\) 约化上同调均只在这两个次数各有一个 \(\mathbb F_2\)。记对应生成元为 \(x,y\)。提升取值为 \(1\) 的胞腔上圈并用式\eqref{g2:eq:bockstein-divide-two}，得到
+	两项依次在次数 \(n,n+1\)。模 \(2\) 后微分为零，所以所有 \(M_r\) 的模 \(2\) 约化上同调都只在这两个次数各有一个 \(\mathbb F_2\)。这里可直接用胞腔上链计算 Bockstein。事实上，按\cref{g2:thm:twisted-cellular-comparison}证明中的方法，在整数链上取胞腔链到奇异链的链同伦等价，再分别对系数短正合列的三项取 Hom。所得比较映射构成上链短正合列间的交换图，故诱导的上同调同构与连接同态交换。
+
+	记两个次数的模 \(2\) 生成元分别为 \(x,y\)。在 \(n\) 胞腔上对 \(x\) 取值为 \(1\) 的整数提升，其余边界在 \((n+1)\) 胞腔上取值 \(2^r\)。由式\eqref{g2:eq:bockstein-divide-two}，
 	\[
 		\beta x=(2^{r-1}\bmod2)y.
 	\]
-	所以 \(r=1\) 时 \(\beta x=y\)，\(r\ge2\) 时 \(\beta x=0\)。胞腔与奇异模型的比较对系数列自然，故这里算的正是同一 Bockstein。
+	所以 \(r=1\) 时 \(\beta x=y\)，\(r\ge2\) 时 \(\beta x=0\)。
 
-	这些空间的全部正次杯积都因维数而为零。因此 \(M_1\) 与 \(M_2\) 甚至有相同的模 \(2\) 上同调环，\(\beta\) 仍能将它们区分。另一方面，\(M_2\) 与 \(M_3\) 的这一次运算也相同；单个 Bockstein 所读取的是边界除以 \(2\) 后的奇偶性。
+	由于 \(2n>n+1\)，任意两个正次类的杯积都为零。因此 \(M_1\) 与 \(M_2\) 的模 \(2\) 上同调环同构，\(\beta\) 却能将它们区分。另一方面，\(M_2\) 与 \(M_3\) 上的 \(\beta\) 都为零，因为对这两个空间，胞腔微分除以 \(2\) 后仍是偶数。
 \end{example}
 
-\subsection{稳定、非稳定与次数}
+\subsection{上同调运算的稳定性}
 \label{g2:subsec:1301:02}
 
-前一小节的 \(\beta\) 为每个空间、每个次数都给出一张自然同态。杯平方也自然，因为拉回保持杯积，但它的次数变化不同。先把这些区别写成定义，后面的下标就有明确含义。
+前一小节的 \(\beta\) 为每个空间、每个次数都给出一个自然同态。杯平方也自然，因为拉回保持杯积。它把 \(n\) 次类送到 \(2n\) 次，因此次数增量随输入次数变化，而 Bockstein 的次数增量恒为一。为了比较不同次数的运算，我们还要考察它们与悬挂的关系。
 
-\begin{definition}[上同调运算]\label{g2:def:cohomology-operation}
+\begin{definition}\label{g2:def:cohomology-operation}
 	固定交换群 \(G,B\) 与整数 \(n,m\ge0\)。若对每个 CW 复形 \(X\) 给出集合映射
 	\[
 		\theta_X:H^n(X;G)\longrightarrow H^m(X;B),
 	\]
-	并对每张连续映射 \(f:X\to Y\) 满足 \(f^*\theta_Y(x)=\theta_X(f^*x)\)，就称 \(\theta\) 为一个\term[shangtongdiao-yunsuan]{上同调运算}[cohomology operation]，其次数增量为 \(m-n\)。若各 \(\theta_X\) 均为群同态，称其为加性运算。对空间对及约化上同调可以作相同定义。
+	并对每个连续映射 \(f:X\to Y\) 和 \(x\in H^n(Y;G)\) 满足 \(f^*\theta_Y(x)=\theta_X(f^*x)\)，就称 \(\theta\) 为一个\term[shangtongdiao-yunsuan]{上同调运算}[cohomology operation]，其次数增量为 \(m-n\)。若各 \(\theta_X\) 均为群同态，称其为加性运算。对相对上同调和约化上同调可作相同定义，相应地取 CW 对的映射和带基点 CW 复形的带基点映射。
 \end{definition}
 
-自然性要求运算与每张空间映射相容；加性则要求同一空间内的相加与运算相容，两者是不同条件。例如整数杯平方 \(x\mapsto x^2:H^2(X;\mathbb Z)\to H^4(X;\mathbb Z)\) 自然，却不加性。在 \(\mathbb CP^2\) 上取二次生成元 \(u\)，有 \((2u)^2=4u^2\ne2u^2\)。模 \(2\) 杯平方则加性，因为 \((x+y)^2=x^2+y^2\)，交叉项由分次交换性成对抵消。
+自然性要求运算与每个连续映射的拉回相容，加性则要求它与同一空间内的相加相容。例如整数杯平方 \(x\mapsto x^2\) 从 \(H^2(X;\mathbb Z)\) 到 \(H^4(X;\mathbb Z)\)，具有自然性，却不具有加性。由\cref{g2:thm:complex-projective-ring}，在 \(\mathbb CP^2\) 上取二次生成元 \(u\)，则 \(u^2\) 生成四次上同调群 \(\mathbb Z\)，故 \((2u)^2=4u^2\ne2u^2\)。模 \(2\) 杯平方则具有加性，因为 \((x+y)^2=x^2+y^2\)，交叉项由分次交换性成对抵消。
 
 \ProseParagraphBreak
 
-\chapref{g2:ch:09}的约化悬挂 \(\Sigma X=CX/X\) 同时把细胞维数提高一。对带基点 CW 复形，约化锥可缩，\cref{g2:prop:relative-cohomology-exactness}的连接同态及商空间比较给出上同调悬挂同构
+设 \(X\) 为带基点 CW 复形，基点取为一个顶点。由\cref{g2:def:reduced-suspension}，约化锥 \(C_*X\) 可缩，压缩底面 \(X\) 得约化悬挂 \(\Sigma X=C_*X/X\)。记商映射为 \(q:C_*X\to\Sigma X\)。由\cref{g2:prop:relative-cohomology-exactness}，对 \(n\ge0\)，锥对的连接同态与商映射拉回的逆给出悬挂同构
 \begin{equation}\label{g2:eq:cohomology-suspension-upward}
-	s:\widetilde H^n(X;\mathbb F_2)\xrightarrow{\cong}H^{n+1}(CX,X;\mathbb F_2)\xrightarrow{\cong}\widetilde H^{n+1}(\Sigma X;\mathbb F_2).
+	s:\widetilde H^n(X;\mathbb F_2)
+	\xrightarrow[\cong]{\partial^*}H^{n+1}(C_*X,X;\mathbb F_2)
+	\xrightarrow[\cong]{(q^*)^{-1}}\widetilde H^{n+1}(\Sigma X;\mathbb F_2).
 \end{equation}
-这里的 \(s\) 提高次数。\chapref{g2:ch:11}路径纤维化中的 \(\sigma:H^{n+1}(B)\to H^n(\Omega B)\) 则降低次数，两者的定义域与构造不同。
+对 \(n>0\)，连接同态两侧的锥上同调都为零。对 \(n=0\)，限制映射 \(H^0(C_*X;\mathbb F_2)\to H^0(X;\mathbb F_2)\) 的像是常值函数，除去它正得到 \(\widetilde H^0(X;\mathbb F_2)\)。至于 \(q^*\)，商映射在空间对 \((C_*X,X)\to(\Sigma X,*)\) 的相对胞腔链上逐个保留未压缩的胞腔，由\cref{g2:thm:relative-cellular-comparison,g2:thm:uct-cohomology}，它诱导相对上同调同构。目标空间对的上同调就是悬挂的约化上同调。
+
+\ProseParagraphBreak
+
+这里的 \(s\) 提高次数。对带基点的道路连通 CW 复形 \(B\) 及 \(n\ge1\)，\cref{g2:def:cohomology-suspension}中由路径纤维化定义的 \(\sigma:H^{n+1}(B;\mathbb Z)\to H^n(\Omega B;\mathbb Z)\) 则降低次数，二者的定义域和构造不同。
 
 \begin{definition}\label{g2:def:stable-cohomology-operation}
-	设 \(r\ge0\)。一族模 \(2\) 约化上同调运算
+	设 \(r\ge0\)。给定带基点 CW 复形上的一族模 \(2\) 约化上同调运算
 	\[
 		\theta_n:\widetilde H^n(-;\mathbb F_2)\longrightarrow\widetilde H^{n+r}(-;\mathbb F_2),\qquad n\ge0,
 	\]
-	若满足 \(\theta_{n+1}s=s\theta_n\)，称为次数 \(r\) 的\term[wending-shangtongdiao-yunsuan]{稳定上同调运算}[stable cohomology operation]。只在固定输入次数上讨论的运算称为非稳定运算；它是否属于某个稳定族，需要另行检验。
+	若对每个 \(n\ge0\) 都满足 \(\theta_{n+1}s=s\theta_n\)，则称这一族为次数 \(r\) 的\term[wending-shangtongdiao-yunsuan]{稳定上同调运算}[stable cohomology operation]。只在固定输入次数上讨论的运算称为非稳定运算，它是否属于某个稳定族需要另行检验。
 \end{definition}
 
-“稳定”保持的是运算增加的次数 \(r\)，而非输入次数 \(n\)。杯平方将 \(n\) 变成 \(2n\)，它本身没有固定的次数增量。后面构造的 \(\operatorname{Sq}^i\) 则始终增加 \(i\) 次；当输入类的次数刚好为 \(i\) 时，它才等于普通杯平方。上标 \(i\) 因而记录次数增量，而不是进行 \(i\) 次平方。
+稳定性既要求次数增量固定，又要求先作运算再悬挂与先悬挂再作运算得到同一结果。杯平方将 \(n\) 变成 \(2n\)，它本身没有固定的次数增量。后面构造的 \(\operatorname{Sq}^i\) 始终增加 \(i\) 次，且在次数为 \(i\) 的类上等于普通杯平方。上标 \(i\) 记录的是次数增量。
 
 \begin{proposition}\label{g2:prop:bockstein-suspension}
-	模 \(2\) Bockstein 与空间对上同调长正合列的连接同态相容，因而构成次数 \(1\) 的稳定运算。
+	对任意空间对 \((X,A)\)，记模 \(2\) 上同调的连接同态为 \(\partial^*:H^n(A;\mathbb F_2)\to H^{n+1}(X,A;\mathbb F_2)\)。模 \(2\) Bockstein 同态满足 \(\beta\partial^*=\partial^*\beta\)，因而在约化上同调上构成次数 \(1\) 的稳定运算。
 \end{proposition}
 \begin{proof}
-	记空间对 \((X,A)\) 的连接同态为 \(\partial^*\)。取 \(A\) 上的模 \(2\) 上圈 \(a\)，将它逐值提升并延拓为 \(X\) 上的整数上链 \(c\)。因为 \((\delta c)|_A\) 为偶数上链，可以在 \(X\) 上选整数上链 \(d\)，满足 \(d|_A=(\delta c)|_A/2\)。于是
+	取 \(A\) 上的模 \(2\) 上圈 \(a\)，将它逐值提升并延拓为 \(X\) 上的整数上链 \(c\)。为了用式\eqref{g2:eq:bockstein-divide-two}计算 \(\beta\partial^*[a]\)，需要一个在 \(A\) 上为零的整数提升。虽然 \(\delta c\) 未必满足这个条件，但 \((\delta c)|_A\) 为偶数上链。把 \((\delta c)|_A/2\) 延拓为 \(X\) 上的整数上链 \(d\)，于是
 	\[
 		b=\delta c-2d
 	\]
-	在 \(A\) 上为零；其模 \(2\) 类代表 \(\partial^*[a]\)。又有 \(\delta b=-2\delta d\)，所以 \(\beta\partial^*[a]\) 由 \(-\delta d\bmod2\) 代表。另一方面，\(d|_A\bmod2\) 代表 \(\beta[a]\)，故 \(\partial^*\beta[a]\) 由 \(\delta d\bmod2\) 代表。模 \(2\) 后两者相同，即 \(\beta\partial^*=\partial^*\beta\)。这里 \(\delta d|_A=0\)，所以所用上链确实都是相对上圈。
+	在 \(A\) 上为零，其模 \(2\) 约化是代表 \(\partial^*[a]\) 的相对上圈。又有 \(\delta b=-2\delta d\)，所以 \(\beta\partial^*[a]\) 由 \(-\delta d\bmod2\) 代表。另一方面，\(d|_A\bmod2\) 代表 \(\beta[a]\)，故 \(\partial^*\beta[a]\) 由 \(\delta d\bmod2\) 代表。这里 \((\delta d)|_A=0\)，两项都是相对上圈。模 \(2\) 后两者相等，即 \(\beta\partial^*=\partial^*\beta\)。
 
-	将此结论用于锥对 \((CX,X)\)，再通过式\eqref{g2:eq:cohomology-suspension-upward}识别，就有 \(\beta s=s\beta\)。零次约化群使用同一增广复形论证；零次 Bockstein 本身为零，因为零次模 \(2\) 上圈可逐道路分支提升成整数上圈。
+	将此结论用于锥对 \((C_*X,X)\)。由于 \(\beta\) 与商映射的拉回 \(q^*\) 交换，也与其逆交换，由式\eqref{g2:eq:cohomology-suspension-upward}得 \(\beta s=s\beta\)。在零次，每个模 \(2\) 上圈都能逐道路分支提升为整数上圈，故 \(\beta\) 为零。将零次上同调模去常值函数后，\(\beta\) 和连接同态都能下降到商群上，以上等式在约化零次也成立。
 \end{proof}
 
-在 \(\mathbb RP^2\) 上，\cref{g2:lem:projective-plane-square}已经证明一次生成元满足 \(\beta t=t^2\ne0\)。因此悬挂后 \(\beta(st)=s(t^2)\ne0\)。这给出一个次数二到次数三的非零运算；普通杯平方 \((st)^2\) 却落在四次，而悬挂射影平面的四次上同调为零。这个例子展示了稳定运算保留而普通乘法无法保留的信息。
+在 \(\mathbb RP^2\) 上，\cref{g2:lem:projective-plane-square}的证明给出一次生成元 \(t\) 满足 \(\beta t=t^2\ne0\)。因此悬挂后 \(\beta(st)=s(t^2)\ne0\)。这是一个从二次到三次的非零运算。普通杯平方 \((st)^2\) 却落在四次，而 \(\Sigma\mathbb RP^2\) 的四次上同调为零。原来由杯平方联系的两个类，在悬挂后仍由 Bockstein 同态联系。
 
 \subsection{可表性和 Eilenberg–MacLane 空间}
 \label{g2:subsec:1301:03}
 
-一项运算要求同时作用于所有空间，看起来需要无穷多份数据。可表性定理（\cref{g2:thm:em-representability}）把任意类 \(x\in H^n(X;G)\) 写成 \(f^*\iota_n\)，其中 \(f:X\to K(G,n)\)。自然性随即把 \(\theta(x)\) 也写成一个普遍类的拉回。因此，确定一项运算只需确定它对 \(\iota_n\) 的作用。
+对于正次数的上同调，\cref{g2:thm:em-representability}把任意类 \(x\in H^n(X;G)\) 写成 \(f^*\iota_n\)，其中 \(f:X\to K(G,n)\)。由自然性，\(\theta_X(x)\) 就是 \(\theta_{K(G,n)}(\iota_n)\) 沿 \(f\) 的拉回。因此要确定一项运算，只需确定它对 \(\iota_n\) 的作用。
 
 \begin{theorem}\label{g2:thm:operations-representability}
-	设 \(G,B\) 为交换群，\(n,m\ge1\)，取带基点 CW 模型 \(K(G,n)\) 及其普遍类 \(\iota_n\)。所有自然运算 \(\theta:H^n(-;G)\to H^m(-;B)\) 与
+	设 \(G,B\) 为交换群，\(n,m\ge1\)，取带基点 CW 模型 \(K(G,n)\) 及其对应于 \(\operatorname{id}_G\) 的普遍类 \(\iota_n\in H^n(K(G,n);G)\)。CW 复形上的所有自然运算 \(\theta:H^n(-;G)\to H^m(-;B)\) 与
 	\[
 		H^m(K(G,n);B)
 	\]
-	一一对应，对应为 \(\theta\mapsto\theta(\iota_n)\)。若 \(c\) 为此普遍类，\(x=f^*\iota_n\)，则
+	一一对应，对应为 \(\theta\mapsto\theta_{K(G,n)}(\iota_n)\)。若 \(c\) 为对应的类，且 \(x=f^*\iota_n\)，则
 	\[
 		\theta_X(x)=f^*c.
 	\]
 	进一步，以映射 \(\widehat\theta:K(G,n)\to K(B,m)\) 表示 \(c\) 后，运算就是将表示 \(x\) 的映射后接 \(\widehat\theta\)。
 \end{theorem}
 \begin{proof}
-	由\cref{g2:thm:em-representability}，每个 \(x\) 均可写为 \(f^*\iota_n\)，且 \(f\) 的同伦类由 \(x\) 唯一确定。对已给运算，自然性迫使
+	对 CW 对 \((X,\varnothing)\) 应用\cref{g2:thm:em-representability}，每个 \(x\) 均可写为 \(f^*\iota_n\)，且 \(f\) 的自由同伦类由 \(x\) 唯一确定。对已给运算，自然性要求
 	\[
 		\theta_X(x)=\theta_X(f^*\iota_n)=f^*\theta_{K(G,n)}(\iota_n).
 	\]
 	因此普遍类唯一决定运算。
 
-	反过来，给定 \(c\in H^m(K(G,n);B)\)，对 \(x\) 选择表示映射 \(f\) 并令 \(\theta_X(x)=f^*c\)。若选择另一张 \(f'\)，可表性使 \(f\simeq f'\)，故拉回相同，运算良定义。对 \(h:Y\to X\)，类 \(h^*x\) 由 \(fh\) 表示，因而 \(\theta_Y(h^*x)=h^*f^*c=h^*\theta_X(x)\)，得到自然性。取 \(X=K(G,n)\)、\(f=\operatorname{id}\)，所得普遍类恰为原来的 \(c\)。最后对 \(c\) 再用一次可表性，就得到映射 \(\widehat\theta\) 及复合描述。
+	反过来，给定 \(c\in H^m(K(G,n);B)\)，对 \(x\) 选择表示映射 \(f\) 并令 \(\theta_X(x)=f^*c\)。若选择另一张 \(f'\)，可表性使 \(f\simeq f'\)，故拉回相同，运算有明确定义。对 \(h:Y\to X\)，类 \(h^*x\) 由 \(fh\) 表示，因而 \(\theta_Y(h^*x)=h^*f^*c=h^*\theta_X(x)\)，得到自然性。取 \(X=K(G,n)\)、\(f=\operatorname{id}\)，所得普遍类恰为原来的 \(c\)。最后再用一次可表性，将 \(c\) 写成 \(\widehat\theta^*\iota_m\)，其中 \(\iota_m\) 是 \(K(B,m)\) 上的普遍类。于是 \(\theta_X(x)=(\widehat\theta\circ f)^*\iota_m\)。
 \end{proof}
 
-自然运算可以在普遍空间上检验恒等式。这将在低阶平方关系的证明中很有用：只要在足够低的骨架上比较两个普遍类，再证明限制映射在相应次数单射，就能把等式推广到所有空间。
+例如要比较两个到 \(m\) 次上同调的自然运算，只需比较它们在 \(K=K(G,n)\) 上的两个普遍类。还可只在 \(m\) 骨架 \(K^m\) 上比较。事实上，\(H^m(K,K^m;B)=0\)，所以 \(H^m(K;B)\to H^m(K^m;B)\) 是单射。\subsecref{g2:subsec:1303:02}将用这一方法比较一次 Steenrod 平方与 Bockstein 同态。
 
 \ProseParagraphBreak
 
-加性也有一个具体的普遍判据。记 \(K=K(G,n)\)，令 \(\mu:K\times K\to K\) 表示类 \(\operatorname{pr}_1^*\iota_n+\operatorname{pr}_2^*\iota_n\)；无限 CW 乘积在这里取 CW 逼近模型，相应同伦类与上同调不变。若 \(c=\theta(\iota_n)\)，则
+加性也有一个具体的普遍判据。在两个 \(K\) 的乘积上取积胞腔的弱拓扑，得到 CW 复形 \(P\)。恒等集合映射 \(P\to K\times K\) 连续且为弱同伦等价。事实上，由\cref{g2:thm:finite-subcomplex}，球面、圆盘及其同伦的紧像在两坐标上都只涉及有限子复形，在这些有限乘积上两种拓扑一致。由\cref{g2:lem:weak-equivalence-homology}，该映射也诱导上同调同构。记 \(\operatorname{pr}_1,\operatorname{pr}_2:P\to K\) 为两个投影，用可表性取 \(\mu:P\to K\) 表示 \(\operatorname{pr}_1^*\iota_n+\operatorname{pr}_2^*\iota_n\)。若 \(c=\theta_K(\iota_n)\)，则
 \begin{equation}\label{g2:eq:operation-primitive-criterion}
-	\theta\;\text{加性}\quad\Longleftrightarrow\quad\mu^*c=\operatorname{pr}_1^*c+\operatorname{pr}_2^*c.
+	\theta\;\text{具有加性}\quad\Longleftrightarrow\quad\mu^*c=\operatorname{pr}_1^*c+\operatorname{pr}_2^*c.
 \end{equation}
-必要性是把加性用于两个普遍拉回类。反过来，给定 \(x,y\in H^n(X;G)\)，选择各自的表示映射 \(f,g\)，把右端恒等式沿 \((f,g)\) 拉回，就得到 \(\theta(x+y)=\theta(x)+\theta(y)\)。这说明自然性与加性虽不等同，但都可以在明确的类上核对。
+必要性来自把加性用于两个普遍拉回类，再用自然性。反过来，给定 \(x,y\in H^n(X;G)\)，选择各自的表示映射 \(f,g\)。映射 \((f,g):X\to P\) 连续，因为在每个特征圆盘上，两坐标的像都落在有限子复形中。由 \(\mu\) 的选取，\(\mu\circ(f,g)\) 表示 \(x+y\)。把式\eqref{g2:eq:operation-primitive-criterion}右端的等式沿 \((f,g)\) 拉回，就得到 \(\theta_X(x+y)=\theta_X(x)+\theta_X(y)\)。
 
 \ProseParagraphBreak
 
-这项分类不直接给出 \(H^*(K(G,n);B)\) 的全部计算。对本章所需的模 \(2\) 运算，我们将从单形上的链对角构造可计算的普遍类，再用自然性和乘法规律把它们作用到具体空间。Bockstein 的更多系数计算可参看\cite[第3.E节]{Hatcher2002}，运算与普遍类的关系见同书\cite[第4.L节，Steenrod Squares and Powers]{Hatcher2002}。
+这项分类不直接给出 \(H^*(K(G,n);B)\) 的全部计算。对本章所需的模 \(2\) 运算，我们将从单形上的链对角构造上链公式，从而可以在给定空间上直接计算这些运算。Bockstein 同态的更多系数计算可参看\cite[第3.E节]{Hatcher2002}，运算与普遍类的关系见同书\cite[第4.L节，Steenrod Squares and Powers]{Hatcher2002}。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

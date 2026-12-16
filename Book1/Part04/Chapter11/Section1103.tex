@@ -15,16 +15,16 @@
 \section{逆函数、隐函数与常秩定理}
 \label{g1:sec:1103}
 
-微分把光滑映射在一点附近的变化近似为线性映射。如果这个线性映射可逆，原映射是否也能在附近反解？如果微分只保留一部分方向，能否用坐标把这部分方向同被压缩的方向分开？这两个问题分别由逆函数定理与常秩定理回答。本节从有限维微积分和线性代数重新证明所需结论，具体说明邻域如何选择、反解为何光滑，以及秩的条件用在什么地方。
+微分给出了映射在一点附近的线性近似。如果这个线性近似可逆，原映射在附近也能反解吗？若只想从方程组中解出一部分变量，应该检查哪一块偏导数矩阵？更一般地，若微分在一个邻域内的秩恒为 \(r\)，能否用坐标把映射化成只保留前 \(r\) 个坐标的形式？本节依次证明逆函数定理、隐函数定理和常秩定理。
 
 \ProseParagraphBreak
 
-\cref{g1:lem:surface-local-inverse}曾用压缩迭代把浸入改写成局部图像。熟悉那一证明的读者可先读本节定量结论中的像球与导数界，再读参数隐函数和常秩的推导；从流形开始学习时，可顺读以下完整的局部逆构造。
+\cref{g1:lem:surface-local-inverse}曾用压缩迭代构造局部逆。下面从有限维微积分和线性代数出发，完整给出这一构造，并估计目标点能在多大的球内变动、反解随之改变多少。先在 Euclid 开集上证明这些结果，再通过坐标图转到无边界流形上。
 
 \subsection{定量逆函数定理}
 \label{g1:subsec:1103:01}
 
-先把问题放在 \(\mathbb R^n\) 中。Euclid 范数记为 \(|\cdot|\)，矩阵使用对应的算子范数 \(\|A\|=\sup_{|v|=1}|Av|\)。记 \(B_r(a)\) 为开球，\(\overline B_r(a)\) 为闭球；省略中心时指中心为零。对 Euclid 映射写 \(\mathrm{D}f(x)\) 表示导数矩阵，即\cref{g1:def:manifold-differential}中微分 \(\mathrm{d}f_x\) 在标准坐标基下的矩阵。
+在 \(\mathbb R^n\)（\(n\ge1\)）中，Euclid 范数记为 \(|\cdot|\)，矩阵使用相应的算子范数 \(\|A\|=\sup_{|v|=1}|Av|\)。记 \(B_r(a)\) 为开球，\(\overline B_r(a)\) 为闭球，省略中心时指中心为零。对 Euclid 开集间的可微映射 \(f\)，用 \(\mathrm{D}f(x)\) 表示导数矩阵。若 \(f\) 光滑，它就是\cref{g1:def:manifold-differential}中的微分 \(\mathrm{d}f_x\) 在标准坐标基下的矩阵。
 
 \ProseParagraphBreak
 
@@ -32,21 +32,21 @@
 \[
 	x=y-\bigl(f(x)-x\bigr)
 \]
-就给出一个逐步修正的办法：先猜一个 \(x\)，再减去它偏离目标的误差。当修正映射使两次猜测彼此更接近时，反复修正便可产生收敛序列。下面的引理把这个思路变成收敛证明。
+就得到迭代法 \(x_{j+1}=x_j-(f(x_j)-y)\)。每一步都从当前值中减去方程的误差。要保证迭代收敛，需要选定一个闭球，使每次迭代都留在球内，并使任意两点经同一步迭代后的距离至多为原距离的一个固定比例 \(q<1\)。
 
 \begin{lemma}
 	\label{g1:lem:euclidean-contraction}
-	设 \(K=\overline B_r(a)\subset\mathbb R^n\) 是非空闭球，\(T:K\to K\) 满足
+	设 \(K=\overline B_r(a)\subset\mathbb R^n\) 是非空闭球，映射 \(T:K\to K\) 对任意 \(x,x'\in K\) 满足
 	\[
 		|T(x)-T(x')|\leq q|x-x'|,\qquad 0\leq q<1.
 	\]
-	则 \(T\) 有唯一不动点 \(x_*\)。从任意 \(x_0\in K\) 出发，递推 \(x_{j+1}=T(x_j)\)，均收敛到 \(x_*\)；当 \(0<q<1\) 时有
+	则 \(T\) 有唯一不动点 \(x_*\)。从任意 \(x_0\in K\) 出发，按 \(x_{j+1}=T(x_j)\) 递推得到的序列都收敛到 \(x_*\)。当 \(0<q<1\) 时有
 	\[
 		|x_j-x_*|\leq\frac{q^j}{1-q}|x_1-x_0|.
 	\]
 \end{lemma}
 \begin{proof}
-	若 \(q=0\)，映射 \(T\) 为常值，第二次迭代起就不再变化，结论立即成立。以下设 \(0<q<1\)。由归纳，
+	若 \(q=0\)，映射 \(T\) 为常值，第一次迭代就到达该常值，结论立即成立。以下设 \(0<q<1\)。由归纳，
 	\[
 		|x_{j+1}-x_j|\leq q^j|x_1-x_0|.
 	\]
@@ -62,11 +62,11 @@
 	因 \(q<1\)，只能有 \(x_*=z_*\)。
 \end{proof}
 
-闭球在这里承担两个不同职责：迭代不能跑出定义域，极限也不能掉到定义域之外。严格不等式 \(q<1\) 则使累计误差成为收敛的几何级数。仅有“距离不增加”不能给出同一结论，例如闭球上的恒等映射有许多不动点。
+映射 \(T\) 把 \(K\) 送入自身，保证每一步迭代都有定义。闭性保证极限也在 \(K\) 内。严格不等式 \(q<1\) 则使历次改变量的长度之和可用收敛的几何级数估计。若只要求距离不增加，正半径闭球上的恒等映射就有无穷多个不动点。
 
 \begin{theorem}
 	\label{g1:thm:quantitative-inverse-function}
-	设 \(n\geq1\)，\(f:U\to\mathbb R^n\) 为 \(C^k\) 映射，其中 \(U\subset\mathbb R^n\) 开，\(1\leq k\leq\infty\)。假设 \(\overline B_r\subset U\)、\(r>0\)，且
+	设 \(n\geq1\)，\(U\subseteq\mathbb R^n\) 为开集，\(f:U\to\mathbb R^n\) 为 \(C^k\) 映射，\(1\leq k\leq\infty\)。以下 \(B_r,\overline B_r\) 分别为以零为中心的 Euclid 开球和闭球，\(\|\cdot\|\) 为相应的算子范数。设 \(r>0\)、\(\overline B_r\subset U\)，且
 	\[
 		f(0)=0,\qquad \mathrm{D}f(0)=I,\qquad
 		\sup_{x\in\overline B_r}\|\mathrm{D}f(x)-I\|\leq q<1,\quad q\geq0.
@@ -80,91 +80,95 @@
 	\[
 		B_{(1-q)r}\subset\Omega.
 	\]
-	映射 \(f:B_r\to\Omega\) 是 \(C^k\) 微分同胚。其逆映射 \(g\) 满足
+	映射 \(f:B_r\to\Omega\) 是 \(C^k\) 微分同胚。其逆映射 \(g:\Omega\to B_r\) 对任意 \(y,y'\in\Omega\) 满足
 	\begin{equation}
 		\label{g1:eq:inverse-derivative}
 		\mathrm{D}g(y)=\bigl(\mathrm{D}f(g(y))\bigr)^{-1},\qquad
 		|g(y)-g(y')|\leq\frac{|y-y'|}{1-q}.
 	\end{equation}
-	特别地，对 \(|y|<(1-q)r\)，方程 \(f(x)=y\) 在 \(B_r\) 内有唯一解，而且 \(|x|\leq|y|/(1-q)\)。
+	特别地，\(\|\mathrm Dg(y)\|\leq(1-q)^{-1}\)。对 \(|y|<(1-q)r\)，方程 \(f(x)=y\) 在 \(B_r\) 内有唯一解，而且 \(|x|\leq|y|/(1-q)\)。
 \end{theorem}
 \begin{proof}
 	令 \(E(x)=f(x)-x\)。闭球是凸的，所以任意两点间的线段仍在闭球中。对函数 \(t\mapsto E(x'+t(x-x'))\) 逐分量应用一元微积分基本定理，得到
 	\[
 		E(x)-E(x')=\int_0^1\mathrm{D}E(x'+t(x-x'))(x-x')\,\mathrm{d}t.
 	\]
-	因此 \(|E(x)-E(x')|\leq q|x-x'|\)。在 \(f(x)-f(x')=(x-x')+(E(x)-E(x'))\) 中分别使用三角不等式及其反向形式，便得\eqref{g1:eq:quantitative-inverse-bounds}，特别地 \(f\) 单射。
+	由于 \(\mathrm DE(x)=\mathrm Df(x)-I\)，上式给出 \(|E(x)-E(x')|\leq q|x-x'|\)。在 \(f(x)-f(x')=(x-x')+(E(x)-E(x'))\) 中分别用三角不等式及其反向形式，便得式\eqref{g1:eq:quantitative-inverse-bounds}。下界中的 \(1-q>0\) 保证 \(f\) 在闭球上单射。
 
 	固定 \(|y|\leq(1-q)r\)，令 \(T_y(x)=y-E(x)\)。因为 \(E(0)=0\)，对 \(x\in\overline B_r\) 有
 	\[
 		|T_y(x)|\leq|y|+q|x|\leq r.
 	\]
-	所以它把闭球映入自身，且压缩因子至多为 \(q\)。\cref{g1:lem:euclidean-contraction}给出唯一不动点 \(x\)，不动点方程正是 \(f(x)=y\)。再由\eqref{g1:eq:quantitative-inverse-bounds}取 \(x'=0\)，得到 \(|x|\leq|y|/(1-q)\)。当目标满足严格不等式时，解在开球内，从而证明 \(B_{(1-q)r}\subset f(B_r)\)。
+	又 \(T_y(x)-T_y(x')=E(x')-E(x)\)，故 \(T_y\) 把闭球映入自身，且压缩因子至多为 \(q\)。由\cref{g1:lem:euclidean-contraction}，它有唯一不动点 \(x\)，即 \(f(x)=y\)。在式\eqref{g1:eq:quantitative-inverse-bounds}中取 \(x'=0\)，得 \(|x|\leq|y|/(1-q)\)。因此当 \(|y|<(1-q)r\) 时，解在开球内，故 \(B_{(1-q)r}\subset f(B_r)\)。
 
-	还须证明整个像 \(\Omega\) 开，而不能只知道它包含原点附近的一个球。任取 \(x_0\in B_r\)，选 \(\rho>0\) 使 \(\overline B_\rho(x_0)\subset B_r\)。对
-	\[
-		|y-f(x_0)|<(1-q)\rho
-	\]
-	仍使用同一个 \(T_y\)。此时
+	接着证明 \(\Omega\) 的每个点都是内点。任取 \(x_0\in B_r\)，选 \(\rho>0\) 使 \(\overline B_\rho(x_0)\subset B_r\)。只要 \(|y-f(x_0)|<(1-q)\rho\)，对任意 \(x\in\overline B_\rho(x_0)\) 就有
 	\[
 		|T_y(x)-x_0|
 		\leq|y-f(x_0)|+|E(x)-E(x_0)|
 		\leq|y-f(x_0)|+q\rho<\rho.
 	\]
-	它把这个较小闭球映入自身，故每个这样的 \(y\) 都在 \(f(B_r)\) 中。这就证明了 \(\Omega\) 开。\eqref{g1:eq:quantitative-inverse-bounds}又立即给出逆映射的 Lipschitz 估计，所以 \(g\) 首先是连续的。
+	因此 \(T_y\) 在这个较小的闭球中也有唯一不动点，即 \(B_{(1-q)\rho}(f(x_0))\subset\Omega\)。这证明了 \(\Omega\) 是开集。再把 \(x=g(y)\)、\(x'=g(y')\) 代入式\eqref{g1:eq:quantitative-inverse-bounds}的下界，就得到逆映射的 Lipschitz 估计，特别地 \(g\) 连续。
 
-	对任意 \(x\in B_r\) 与向量 \(v\)，导数条件给出 \(|\mathrm{D}f(x)v|\geq(1-q)|v|\)。故 \(\mathrm{D}f(x)\) 单射；由于定义域和值域维数同为 \(n\)，它可逆，并且 \(\|\mathrm{D}f(x)^{-1}\|\leq(1-q)^{-1}\)。固定 \(y=f(x)\)，对充分小的 \(h\) 令 \(\xi=g(y+h)-x\)。逆映射的 Lipschitz 估计给出 \(|\xi|\leq|h|/(1-q)\)。利用 \(f\) 在 \(x\) 的可微性，
+	对任意 \(x\in B_r\) 与向量 \(v\)，由反向三角不等式，
 	\[
-		h=\mathrm{D}f(x)\xi+o(|\xi|),
-		\qquad
-		\xi=\mathrm{D}f(x)^{-1}h+o(|h|).
+		|\mathrm Df(x)v|\geq |v|-|(\mathrm Df(x)-I)v|\geq(1-q)|v|.
 	\]
-	这正是 \(g\) 在 \(y\) 可微及\eqref{g1:eq:inverse-derivative}的含义。
+	故 \(\mathrm Df(x)\) 单射。由于定义域和值域同维，它可逆，在上式中取 \(v=\mathrm Df(x)^{-1}w\) 又得 \(\|\mathrm Df(x)^{-1}\|\leq(1-q)^{-1}\)。
 
-	矩阵求逆在可逆矩阵集合上光滑：每个矩阵元由伴随矩阵的多项式除以非零行列式给出。因 \(\mathrm{D}f\) 与 \(g\) 连续，导数公式先使 \(\mathrm{D}g\) 连续，故 \(g\in C^1\)。若 \(f\in C^k\)，且已经知道 \(g\in C^j\)、\(j<k\)，则 \(\mathrm{D}f\in C^{k-1}\)，同一公式使 \(\mathrm{D}g\in C^j\)，于是 \(g\in C^{j+1}\)。逐阶归纳得到 \(C^k\)；当 \(k=\infty\) 时，对每个有限阶作此归纳即可。
+	还不能直接对 \(f\circ g=\operatorname{id}\) 用链式法则，因为此时只知道 \(g\) 连续。固定 \(y=f(x)\)，对充分小的 \(h\) 令 \(\xi=g(y+h)-x\)。由 Lipschitz 估计，\(|\xi|\leq|h|/(1-q)\)。利用 \(f\) 在 \(x\) 处可微，
+	\[
+		h=f(x+\xi)-f(x)=\mathrm Df(x)\xi+o(|\xi|).
+	\]
+	由于 \(\xi\to0\) 且 \(|\xi|=O(|h|)\)，余项也是 \(o(|h|)\)。两边乘以 \(\mathrm Df(x)^{-1}\)，得
+	\[
+		g(y+h)-g(y)=\mathrm Df(x)^{-1}h+o(|h|).
+	\]
+	这就证明了 \(g\) 可微，并给出式\eqref{g1:eq:inverse-derivative}及导数的范数上界。
+
+	用伴随矩阵除以非零行列式可知，矩阵求逆在可逆矩阵集合上光滑。由于 \(\mathrm Df\) 与 \(g\) 连续，导数公式先给出 \(\mathrm Dg\) 连续，故 \(g\in C^1\)。若已知 \(g\in C^j\) 且 \(1\leq j<k\)，则 \(\mathrm Df\) 也至少是 \(C^j\) 的。由同一公式得 \(\mathrm Dg\in C^j\)，于是 \(g\in C^{j+1}\)。逐阶归纳即得 \(g\in C^k\)。当 \(k=\infty\) 时，对每个有限阶作此归纳即可。
 \end{proof}
 
-这里的定量信息不仅是逆映射存在。\((1-q)r\) 给出一个必定包含在像中的目标半径，\((1-q)^{-1}\) 控制反解对目标误差的放大。实际像可以更大，上述半径给出了由当前导数界算出的像内范围。
+估计中的两个常数有不同的用途。\((1-q)r\) 是保证能反解的目标球半径，\((1-q)^{-1}\) 控制目标值的误差会使解改变多少。下面通过平移和可逆线性变换，把一般情形归结为上述导数接近恒等矩阵的情形。
 
 \begin{theorem}[逆函数定理]
-	\label{g1:thm:inverse-function}
-	设 \(f:U\subset\mathbb R^n\to\mathbb R^n\) 为 \(C^k\) 映射，\(U\) 开，\(1\leq k\leq\infty\)。若 \(\mathrm{D}f(a)\) 可逆，则存在 \(a\) 与 \(f(a)\) 的开邻域 \(U_0,V_0\)，使 \(f:U_0\to V_0\) 为 \(C^k\) 微分同胚。
-	
-	相应地，若 \(M,N\) 是同维无边界光滑流形，\(F:M\to N\) 光滑，且 \(\mathrm{d}F_p:\mathrm{T}_pM\to \mathrm{T}_{F(p)}N\) 为线性同构，则 \(F\) 在 \(p\) 的某个开邻域上为到 \(F(p)\) 开邻域的微分同胚。
+	\label{g1:thm:inverse-function}\termidx[nihanshudingli]{逆函数定理}\foreignidx{inverse function theorem}
+	设 \(U\subseteq\mathbb R^n\) 为开集，\(a\in U\)，\(f:U\to\mathbb R^n\) 为 \(C^k\) 映射，\(1\leq k\leq\infty\)。若 \(\mathrm{D}f(a)\) 可逆，则存在 \(a\) 与 \(f(a)\) 的开邻域 \(U_0\subseteq U,V_0\subseteq\mathbb R^n\)，使 \(f:U_0\to V_0\) 为 \(C^k\) 微分同胚。
+
+	相应地，设 \(M,N\) 为同维无边界光滑流形，\(F:M\to N\) 光滑，\(p\in M\)。若 \(\mathrm{d}F_p:\mathrm{T}_pM\to\mathrm{T}_{F(p)}N\) 为线性同构，则 \(F\) 在 \(p\) 的某个开邻域上为到 \(F(p)\) 开邻域的微分同胚。
 \end{theorem}
 \begin{proof}
-	设 \(A=\mathrm{D}f(a)\)。对 \(h\) 接近零，定义
+	零维时非空坐标域是单点，结论直接成立。设 \(n\geq1\)，记 \(A=\mathrm{D}f(a)\)。对接近零的 \(h\)，定义
 	\[
 		\widetilde f(h)=A^{-1}\bigl(f(a+h)-f(a)\bigr).
 	\]
-	则 \(\widetilde f(0)=0\)、\(\mathrm{D}\widetilde f(0)=I\)。导数的连续性允许选取 \(r>0\) 及 \(q<1\)，例如 \(q=1/2\)，使闭球包含在定义域中，且 \(\|A^{-1}\mathrm{D}f(a+h)-I\|\leq q\) 在闭球上成立。应用\cref{g1:thm:quantitative-inverse-function}，再还原平移与线性变换，便得第一部分。
+	则 \(\widetilde f(0)=0\)、\(\mathrm{D}\widetilde f(0)=I\)。由导数的连续性，固定 \(q=1/2\) 后可选 \(r>0\)，使 \(\overline B_r(a)\subset U\)，且对所有 \(|h|\leq r\) 有 \(\|A^{-1}\mathrm{D}f(a+h)-I\|\leq q\)。应用\cref{g1:thm:quantitative-inverse-function}，再还原平移与线性变换，就可取 \(U_0=B_r(a)\)、\(V_0=f(a)+A\widetilde f(B_r)\)。
 
-	流形情形，在 \(p\) 与 \(F(p)\) 附近选坐标图。\cref{g1:prop:differential-chain-rule}说明，坐标表达的微分是在 \(\mathrm{d}F_p\) 两侧复合坐标微分同构，故也是可逆矩阵。将 Euclid 结论应用于这一坐标表达，再用坐标图送回流形，得到所需邻域及光滑逆。零维情形的坐标域是单点，结论直接成立。
+	在流形情形，选取 \(p\) 与 \(F(p)\) 附近的坐标图 \(\phi,\psi\)，并缩小第一张图的定义域，使它经 \(F\) 的像落在第二张图的定义域内。由\cref{g1:prop:differential-chain-rule}，\(\psi\circ F\circ\phi^{-1}\) 的微分是在 \(\mathrm dF_p\) 两侧复合坐标微分同构，故在 \(\phi(p)\) 处可逆。应用已证的 Euclid 情形，再用坐标图送回流形，就得到所需邻域及光滑逆。
 \end{proof}
 
-一般情形仍有明确尺度。若归一化后的导数界在 \(\overline B_r(a)\) 上为 \(q\)，则
+还原坐标后仍可估计反解的范围。设 \(n\geq1\)，\(A=\mathrm Df(a)\) 可逆，在 \(\overline B_r(a)\subset U\) 上有 \(\|A^{-1}\mathrm Df(x)-I\|\leq q<1\)。归一化后的像包含 \(B_{(1-q)r}\)，所以
 \[
 	f(a)+A B_{(1-q)r}\subset f(B_r(a)).
 \]
-特别地，像包含以 \(f(a)\) 为中心、半径 \((1-q)r/\|A^{-1}\|\) 的 Euclid 球；在这个像上的逆映射满足 Lipschitz 常数不超过 \(\|A^{-1}\|/(1-q)\)。这里先乘 \(A^{-1}\) 的作用，是把原映射在该点不同方向的线性伸缩统一成恒等变换。
+若 \(|y-f(a)|<(1-q)r/\|A^{-1}\|\)，则 \(|A^{-1}(y-f(a))|<(1-q)r\)，故 \(y\) 落在左端的椭球中。这就给出了 \(f(B_r(a))\) 所包含的一个 Euclid 球。在整个 \(f(B_r(a))\) 上，反解为 \(a+\widetilde f^{-1}(A^{-1}(y-f(a)))\)，由式\eqref{g1:eq:inverse-derivative}，它的 Lipschitz 常数不超过 \(\|A^{-1}\|/(1-q)\)。
 
 \begin{example}
 	\label{g1:exm:local-global-inverse}
-	映射 \(f(s,t)=(e^s\cos t,e^s\sin t)\) 的导数行列式为 \(e^{2s}>0\)，因此在每一点附近都可光滑反解。但 \(f(s,t+2\pi)=f(s,t)\)，故它不是全局单射。逆函数定理确定的是一个足够小的邻域，并没有把不同邻域的逆自动拼成全局逆。
+	定义 \(f:\mathbb R^2\to\mathbb R^2\) 为 \(f(s,t)=(e^s\cos t,e^s\sin t)\)。它的导数是 \(e^s\) 乘以旋转角为 \(t\) 的矩阵，行列式为 \(e^{2s}>0\)。因此在每一点附近都可光滑反解。局部逆的第一分量是半径的对数，第二分量则要选取一个连续的角度分支。由于 \(f(s,t+2\pi)=f(s,t)\)，同一像点的角度可以相差 \(2\pi\)，故这些局部逆不能合成 \(f\) 在整个定义域上的逆。
 \end{example}
 
 \subsection{隐函数定理与参数依赖}
 \label{g1:subsec:1103:02}
 
-方程 \(F(x,y)=0\) 往往已经给出一个几何对象，却没有把它写成函数图像。若 \(y\) 方向的变化能独立控制全部方程，就有希望把 \(y\) 解成 \(x\) 的函数。为把这个问题转成逆函数问题，保留 \(x\) 不动，把新的另一组坐标取为方程值 \(F\)；然后令这组新坐标等于零。
+怎样从方程组 \(F(x,y)=0\) 中解出 \(y\)？若保留 \(x\) 不动，用方程值 \(F(x,y)\) 代替 \(y\) 作新坐标，那么解方程就是让这组新坐标取零。只要这个坐标变换在所考察的点附近可逆，就能将 \(y\) 写成 \(x\) 的函数。若方程还依赖参数 \(\lambda\)，只须把 \(\lambda\) 和 \(x\) 一起保留下来。
 
 \begin{theorem}[带参数的隐函数定理]
-	\label{g1:thm:implicit-function-parameters}
-	设 \(\Omega\subset\mathbb R^p\times\mathbb R^n\times\mathbb R^m\) 开，\(m\geq1\)，\(p,n\geq0\)，且 \(F:\Omega\to\mathbb R^m\) 为 \(C^k\) 映射，\(1\leq k\leq\infty\)。将变量写成 \((\lambda,x,y)\)，并假设
+	\label{g1:thm:implicit-function-parameters}\termidx[yinhanshudingli]{隐函数定理}\foreignidx{implicit function theorem}
+	设 \(m\geq1\)，\(p,n\geq0\)，\(\Omega\subseteq\mathbb R^p\times\mathbb R^n\times\mathbb R^m\) 为开集，\(F:\Omega\to\mathbb R^m\) 为 \(C^k\) 映射，\(1\leq k\leq\infty\)。将变量写成 \((\lambda,x,y)\)，设 \((\lambda_0,x_0,y_0)\in\Omega\) 满足
 	\[
 		F(\lambda_0,x_0,y_0)=0,\qquad \mathrm{D}_yF(\lambda_0,x_0,y_0)\ \text{可逆}.
 	\]
-	则存在三个点各自的开邻域 \(P,U,V\)，使 \(P\times U\times V\subset\Omega\)，并存在唯一 \(C^k\) 映射 \(\varphi:P\times U\to V\)，满足
+	则存在分别包含 \(\lambda_0,x_0,y_0\) 的开邻域 \(P,U,V\)，使 \(P\times U\times V\subset\Omega\)，并存在唯一的 \(C^k\) 映射 \(\varphi:P\times U\to V\)，满足
 	\begin{equation}
 		\label{g1:eq:implicit-graph}
 		F(\lambda,x,y)=0
@@ -172,7 +176,7 @@
 		y=\varphi(\lambda,x)
 		\qquad((\lambda,x,y)\in P\times U\times V).
 	\end{equation}
-	缩小这些邻域后，\(\mathrm{D}_yF\) 在其中可逆，而且
+	可选取上述邻域，使 \(\mathrm D_yF\) 在 \(P\times U\times V\) 上处处可逆。此时在每个 \((\lambda,x)\in P\times U\) 处，简记 \(\varphi=\varphi(\lambda,x)\)，有
 	\begin{equation}
 		\label{g1:eq:implicit-derivative}
 		\mathrm{D}_{(\lambda,x)}\varphi
@@ -181,7 +185,7 @@
 	\end{equation}
 \end{theorem}
 \begin{proof}
-	合并记 \(z=(\lambda,x)\)，并构造
+	合并记 \(z=(\lambda,x)\)、\(z_0=(\lambda_0,x_0)\)，并构造
 	\[
 		H(z,y)=(z,F(z,y)).
 	\]
@@ -189,42 +193,44 @@
 	\[
 		\mathrm{D}H=\begin{pmatrix}I&0\\\mathrm{D}_zF&\mathrm{D}_yF\end{pmatrix}.
 	\]
-	这个矩阵可逆：若给定输出增量 \((a,b)\)，先取输入的 \(z\) 增量为 \(a\)，再取 \(y\) 增量为 \((\mathrm{D}_yF)^{-1}(b-\mathrm{D}_zF\,a)\)，就得到唯一解。由\cref{g1:thm:inverse-function}，\(H\) 在基点附近是微分同胚。因为第一组坐标始终保持为 \(z\)，它的逆必写成
+	给定输出增量 \((a,b)\)，先取输入的 \(z\) 增量为 \(a\)，再取 \(y\) 增量为 \((\mathrm{D}_yF)^{-1}(b-\mathrm{D}_zF\,a)\)，就得到唯一解。因此导数矩阵可逆。由\cref{g1:thm:inverse-function}，存在 \((z_0,y_0)\) 的开邻域 \(A\) 和 \((z_0,0)\) 的开邻域 \(B\)，使 \(H:A\to B\) 为 \(C^k\) 微分同胚。由于 \(H\) 不改变第一组坐标，逆映射必有形式
 	\[
 		H^{-1}(z,w)=(z,\psi(z,w)).
 	\]
-	令 \(\varphi(z)=\psi(z,0)\)，便得到光滑候选解。
+	在 \(B\) 内令 \(w=0\)，就得到候选解 \(\varphi(z)=\psi(z,0)\)，它是 \(C^k\) 的。
 
-	需要确保存在性与唯一性在同一个乘积邻域上成立。先在 \(H\) 的可逆邻域内取基点的一个小乘积盒 \(Z_1\times V\)。目标可逆邻域是开集，因此缩小 \(Z_1\) 后，所有 \((z,0)\) 都落在目标可逆邻域中；再由 \(\psi(z_0,0)=y_0\) 及连续性，进一步缩小 \(Z_1\)，使 \(\psi(z,0)\in V\)。最后在这组 \(z\) 邻域中取乘积 \(P\times U\)。于是每个 \((\lambda,x)\in P\times U\) 都有解 \(\varphi(\lambda,x)\in V\)；任何另一个 \(y\in V\) 若使 \(F=0\)，就与该解经 \(H\) 具有同一像 \((\lambda,x,0)\)，由 \(H\) 在所取邻域中的单射性，二者相等。这证明\eqref{g1:eq:implicit-graph}。
+	下面安排邻域，使存在性与唯一性对同一批参数同时成立。由 \(\det\mathrm D_yF\) 连续且在基点非零，可在 \(A\) 中取 \((z_0,y_0)\) 的乘积邻域 \(Z\times V\)，使 \(\mathrm D_yF\) 在其中处处可逆。由于 \(B\) 是开集且 \(\psi(z_0,0)=y_0\in V\)，由连续性可在 \(Z\) 中取 \(z_0\) 的乘积邻域 \(P\times U\)，使每个 \(z\in P\times U\) 都满足 \((z,0)\in B\)、\(\psi(z,0)\in V\)。
 
-	行列式连续且基点处非零，故还可把乘积邻域缩小到 \(\mathrm{D}_yF\) 始终可逆。对恒等式 \(F(\lambda,x,\varphi(\lambda,x))=0\) 使用链式法则，得到
+	这样 \(H(z,\varphi(z))=(z,0)\)，所以 \(F(z,\varphi(z))=0\)。若另有 \(y\in V\) 满足 \(F(z,y)=0\)，则 \((z,y)\) 与 \((z,\varphi(z))\) 都在 \(A\) 内，经 \(H\) 又有同一个像 \((z,0)\)，由单射性得 \(y=\varphi(z)\)。这证明了式\eqref{g1:eq:implicit-graph}。
+
+	最后，对恒等式 \(F(\lambda,x,\varphi(\lambda,x))=0\) 用链式法则，在 \((\lambda,x,\varphi(\lambda,x))\) 处求 \(F\) 的各偏导，得
 	\[
 		\mathrm{D}_{(\lambda,x)}F+\mathrm{D}_yF\,\mathrm{D}_{(\lambda,x)}\varphi=0,
 	\]
-	左乘 \((\mathrm{D}_yF)^{-1}\) 便得导数公式。
+	左乘 \((\mathrm{D}_yF)^{-1}\) 便得式\eqref{g1:eq:implicit-derivative}。
 \end{proof}
 
-参数 \(\lambda\) 在证明中也是变量。把它并入 \(z\)，使我们一次得到对参数与自变量的联合光滑性，而不只知道“每个固定参数分别有一个解”。唯一性也有明确范围：它只排除所选 \(V\) 内的第二个解，不排除其他地方还有另一条分支。
+把 \(\lambda\) 与 \(x\) 合并，便得到 \(\varphi\) 对参数和自变量的联合 \(C^k\) 依赖。对所有 \(\lambda\in P\) 都可以使用同一组邻域 \(U,V\)。唯一性也有明确范围，它只排除 \(V\) 内的第二个解。
 
 \begin{example}
 	\label{g1:exm:parameter-circle-implicit}
-	令 \(F(\lambda,x,y)=x^2+y^2-\lambda\)。在 \((\lambda,x,y)=(1,0,1)\) 处有 \(\mathrm{D}_yF=2\)，所以在附近存在唯一接近 \(1\) 的解
+	令 \(F(\lambda,x,y)=x^2+y^2-\lambda\)。在 \((\lambda,x,y)=(1,0,1)\) 处有 \(F=0\)、\(\mathrm{D}_yF=2\)。例如可取 \(P=(3/4,5/4)\)、\(U=(-1/2,1/2)\)、\(V=(1/2,3/2)\)。此时 \(1/2<\lambda-x^2<5/4\)，故 \(V\) 内的唯一解为
 	\[
 		y=\varphi(\lambda,x)=\sqrt{\lambda-x^2}.
 	\]
-	导数公式给出 \(\partial_\lambda\varphi=1/(2\varphi)\)、\(\partial_x\varphi=-x/\varphi\)，与直接求导一致。附近另有接近 \(-1\) 的解，但它不在当前的 \(V\) 中。到了 \(\lambda=x^2\) 且 \(y=0\) 时，\(\mathrm{D}_yF=0\)，这条光滑反解不能照原坐标方式继续；当 \(\lambda<x^2\) 时更没有实数解。对参数的局部光滑依赖并不承诺参数任意变化后仍有同一条光滑分支。
+	将 \(\partial_\lambda F=-1\)、\(\partial_x F=2x\)、\(\partial_y F=2y\) 代入式\eqref{g1:eq:implicit-derivative}，得 \(\partial_\lambda\varphi=1/(2\varphi)\)、\(\partial_x\varphi=-x/\varphi\)。同一对 \((\lambda,x)\) 还有负根 \(-\sqrt{\lambda-x^2}\)，它在 \(V\) 外。固定 \(x\)，让 \(\lambda\) 从上方趋于 \(x^2\)，两根在 \(y=0\) 处合并，正根的 \(\lambda\) 导数趋于正无穷。因此无法把这条分支光滑延拓过 \(\lambda=x^2\)，且在 \(\lambda<x^2\) 时已无实根。
 \end{example}
 
-隐函数定理也没有指定哪些字母天生是未知量。若另一组 \(m\) 个变量对应的偏导数块可逆，就可以把它们作为待解变量；余下变量成为自变量或参数。选择可逆子块的办法，正是常秩定理的起点。
+在上例的合并点，若改为解出 \(\lambda\)，则 \(\partial_\lambda F=-1\) 仍非零，方程可写成光滑图像 \(\lambda=x^2+y^2\)。一般地，哪一组 \(m\) 个变量所对应的偏导数块可逆，就可以把哪一组作为待解变量，其余变量作为自变量或参数。这种选取可逆子块的办法，也是常秩定理的起点。
 
 \subsection{常秩定理的坐标约化}
 \label{g1:subsec:1103:03}
 
-现在允许源空间与目标空间维数不同。一个秩为 \(r\) 的线性映射，经过两边换基可写成 \((u_1,\ldots,u_m)\mapsto(u_1,\ldots,u_r,0,\ldots,0)\)。非线性映射未必等于其线性近似，但如果微分的秩在附近始终为 \(r\)，就能用光滑坐标变化得到同样的局部形式。证明会先把 \(r\) 个输出直接用作源坐标，再说明其余输出不再含新的独立变化。
+秩为 \(r\) 的线性映射，经过源空间与目标空间的换基可写成 \((u_1,\ldots,u_m)\mapsto(u_1,\ldots,u_r,0,\ldots,0)\)。对非线性映射，若微分的秩在附近始终为 \(r\)，也能用光滑的坐标变换得到相同的局部形式。关键在于把 \(r\) 个独立的输出直接用作源坐标，再证明其余输出只依赖这 \(r\) 个坐标。
 
 \begin{theorem}[常秩定理]
-	\label{g1:thm:constant-rank}
-	设 \(f:U\subset\mathbb R^m\to\mathbb R^n\) 为光滑映射，\(U\) 开，且 \(\operatorname{rank}\mathrm{D}f(x)=r\) 在 \(a\) 的某个邻域内恒成立，其中 \(0\leq r\leq\min(m,n)\)。则存在 \(a\) 的开邻域 \(U_0\)、\(f(a)\) 的开邻域 \(V_0\)，以及光滑坐标变换
+	\label{g1:thm:constant-rank}\termidx[changzhidingli]{常秩定理}\foreignidx{constant rank theorem}
+	设 \(U\subseteq\mathbb R^m\) 为开集，\(a\in U\)，\(f:U\to\mathbb R^n\) 为光滑映射，且 \(\operatorname{rank}\mathrm{D}f(x)=r\) 在 \(a\) 的某个邻域内恒成立，其中 \(0\leq r\leq\min(m,n)\)。则存在 \(a\) 的开邻域 \(U_0\subseteq U\)、\(f(a)\) 的开邻域 \(V_0\subseteq\mathbb R^n\)，以及到开集 \(\widetilde U\subseteq\mathbb R^m,\widetilde V\subseteq\mathbb R^n\) 的微分同胚
 	\[
 		\phi:U_0\longrightarrow\widetilde U,\qquad
 		\psi:V_0\longrightarrow\widetilde V,
@@ -238,22 +244,22 @@
 	最后一组零共有 \(n-r\) 个。
 \end{theorem}
 \begin{proof}
-	先设 \(r>0\)。平移源与目标，使 \(a=0\)、\(f(a)=0\)。秩为 \(r\) 意味着 \(\mathrm{D}f(0)\) 有一个 \(r\) 阶子式非零；重排源、目标坐标后，可设左上角的 \(r\times r\) 子块可逆。记 \(x=(x',x'')\)，其中 \(x'\in\mathbb R^r\)、\(x''\in\mathbb R^{m-r}\)，并定义
+	先设 \(r>0\)。把 \(U\) 缩小到秩恒为 \(r\) 的邻域，再平移源与目标，使 \(a=0\)、\(f(a)=0\)。因 \(\mathrm{D}f(0)\) 有一个 \(r\) 阶子式非零，重排源、目标坐标后，可设左上角的 \(r\times r\) 子块可逆。记 \(x=(x',x'')\)，其中 \(x'\in\mathbb R^r\)、\(x''\in\mathbb R^{m-r}\)，并定义
 	\[
 		H(x)=\bigl(f_1(x),\ldots,f_r(x),x''\bigr).
 	\]
-	它的导数为分块上三角矩阵，左上角正是所选可逆块，右下角是 \(I_{m-r}\)，故 \(\mathrm{D}H(0)\) 可逆。逆函数定理给出 \(H\) 的局部光滑逆。把新源坐标记为 \((u,v)=H(x)\)，则
+	在原点处，\(\mathrm DH(0)\) 是分块上三角矩阵，左上角正是所选可逆块，右下角为 \(I_{m-r}\)，因而可逆。由\cref{g1:thm:inverse-function}，\(H\) 在原点附近有光滑逆。记新源坐标为 \((u,v)=H(x)\)，其中 \(u\in\mathbb R^r\)、\(v\in\mathbb R^{m-r}\)。于是
 	\[
 		(f\circ H^{-1})(u,v)=(u,G(u,v)).
 	\]
-	这一步的含义是把已经知道彼此独立的 \(r\) 个输出变成前 \(r\) 个输入坐标。
+	这里 \(G\) 由余下的 \(n-r\) 个输出组成。下一步要说明 \(G\) 与 \(v\) 无关。
 
 	链式法则以及 \(\mathrm{D}H^{-1}\) 可逆，保证改换源坐标后秩仍为 \(r\)。另一方面，
 	\[
 		\mathrm{D}(f\circ H^{-1})
 		=\begin{pmatrix}I_r&0\\\mathrm{D}_uG&\mathrm{D}_vG\end{pmatrix}.
 	\]
-	从下方各行减去 \(\mathrm{D}_uG\) 给出的前 \(r\) 行线性组合，得到 \(\begin{psmallmatrix}I_r&0\\0&\mathrm{D}_vG\end{psmallmatrix}\)，其秩是 \(r+\operatorname{rank}\mathrm{D}_vG\)。因此常秩假设迫使 \(\mathrm{D}_vG=0\) 在整个所取邻域内成立；只知道基点处的秩为 \(r\)，无法得到这一步。
+	从下方各行分别减去前 \(r\) 行的线性组合，系数取自 \(\mathrm D_uG\) 的相应行，便得到分块对角矩阵 \(\begin{psmallmatrix}I_r&0\\0&\mathrm{D}_vG\end{psmallmatrix}\)。其秩是 \(r+\operatorname{rank}\mathrm{D}_vG\)，而原矩阵在整个坐标邻域上的秩恒为 \(r\)，故 \(\mathrm{D}_vG\) 在这个邻域内处处为零。若只知道基点处的秩，这一步就只能得到 \(\mathrm D_vG(0,0)=0\)。
 
 	缩小到以零为中心的乘积球 \(B'\times B''\)，使整个乘积都位于新坐标域中。对固定 \(u\)，线段 \(t\mapsto tv\) 始终在 \(B''\) 中，故微积分基本定理给出
 	\[
@@ -264,28 +270,28 @@
 		K(y',y'')=\bigl(y',y''-g(y')\bigr),\qquad
 		K^{-1}(z',z'')=\bigl(z',z''+g(z')\bigr).
 	\]
-	这两个公式明确互逆且光滑。为同时安排定义域，可取
+	两式互逆且光滑。为使坐标变换的定义域彼此相配，令 \(U_0=H^{-1}(B'\times B'')\)，并任取 \(\varepsilon>0\)，令
 	\[
 		V_0=\{(y',y''):y'\in B',\ y''-g(y')\in B_\varepsilon^{\,n-r}\},
 	\]
-	其中 \(\varepsilon>0\)；它是包含 \(f(0)\) 的开邻域，并包含 \(f(H^{-1}(B'\times B''))\)。于是令 \(\phi=H\)、\(\psi=K\)，并限制到这些邻域，就得到标准形。
+	这里 \(B_\varepsilon^{\,n-r}\) 是 \(\mathbb R^{n-r}\) 中以零为中心的开球。由于 \(g(0)=0\)，\(V_0\) 是原点的开邻域，且 \(K\) 把它映到 \(B'\times B_\varepsilon^{\,n-r}\)。对 \(x\in U_0\)，有 \(f(x)=(u,g(u))\in V_0\)，故取 \(\phi=H|_{U_0}\)、\(\psi=K|_{V_0}\) 即得式\eqref{g1:eq:constant-rank-normal-form}。最后把起初的平移和坐标重排并入 \(\phi,\psi\)，便得到原坐标下的结论。
 
-	当 \(r=m\) 时，变量 \(v\) 不存在，以上 \(G\) 本来就只依赖 \(u\)；当 \(r=n\) 时，没有余下输出 \(G\)，目标变换可以取恒等，以上步骤仍成立。若 \(r=0\)，则 \(\mathrm{D}f=0\) 在一个小凸球上恒成立，沿任意线段积分可知 \(f\) 在该球上常值；将这个常值移到目标原点，便得到全部分量为零的标准形。涉及零维 Euclid 空间时，也正是这些没有相应变量的情形。
+	当 \(r=m\) 时，没有变量 \(v\)，\(G\) 本来就只依赖 \(u\)。当 \(r=n\) 时，没有余下输出 \(G\)，目标变换可取恒等映射。若 \(r=0\)，则 \(\mathrm{D}f\) 在以 \(a\) 为中心的某个小球上恒为零。沿球内从 \(a\) 到 \(x\) 的线段积分得 \(f(x)=f(a)\)，将两边的原点分别移到 \(a,f(a)\) 即得零映射。若源或目标为零维，秩只能为零，结论也直接成立。
 \end{proof}
 
-上述证明中的两个坐标变化有不同任务：源坐标 \(H\) 选出独立输出，目标坐标 \(K\) 再减掉其余输出对它们的依赖。邻域中处处成立的 \(\mathrm{D}_vG=0\) 使其余输出沿被压缩的方向保持常值，从而将非线性映射本身化为标准形。
+在这些坐标中，像落在由最后 \(n-r\) 个坐标为零给出的平面内。固定一个像点 \((u,0)\)，它在所取源邻域中的原像由 \(u\) 固定、\(v\) 自由变化给出。因而局部像有 \(r\) 个自由坐标，每个非空的局部原像有 \(m-r\) 个自由坐标。
 
 \begin{example}
 	\label{g1:exm:constant-rank-curved-fibres}
-	取 \(f(x,y)=(x+y^2,(x+y^2)^2)\)。令 \(u=x+y^2\)，其导数矩阵为
+	取 \(f:\mathbb R^2\to\mathbb R^2\)，\(f(x,y)=(x+y^2,(x+y^2)^2)\)。令 \(u=x+y^2\)，则 \(f\) 的导数矩阵为
 	\[
 		\mathrm{D}f(x,y)=\begin{pmatrix}1&2y\\2u&4uy\end{pmatrix},
 	\]
-	秩处处为 \(1\)。选择
+	第一行非零，第二行是第一行的 \(2u\) 倍，故秩处处为 \(1\)。取源坐标和目标坐标变换
 	\[
 		H(x,y)=(x+y^2,y),\qquad K(a,b)=(a,b-a^2),
 	\]
-	得到 \(H^{-1}(u,v)=(u-v^2,v)\) 及 \(K\circ f\circ H^{-1}(u,v)=(u,0)\)。原来的同值曲线 \(x+y^2=c\) 被源坐标拉直成 \(u=c\)，原来的像抛物线 \(b=a^2\) 被目标坐标拉直成第二坐标为零的直线。\cref{g1:fig:constant-rank-coordinates}将这两个操作分别画出。
+	它们的逆分别为 \(H^{-1}(u,v)=(u-v^2,v)\)、\(K^{-1}(a,b)=(a,b+a^2)\)。于是 \(f\circ H^{-1}(u,v)=(u,u^2)\)，再复合 \(K\) 就得到 \((u,0)\)。如\cref{g1:fig:constant-rank-coordinates}所示，源坐标把每个点 \((c,c^2)\) 的原像 \(x+y^2=c\) 拉直成 \(u=c\)，目标坐标把像抛物线 \(b=a^2\) 拉直成水平直线。这里两组坐标变换在整个平面上可逆，常秩定理一般只保证局部可逆。
 \end{example}
 
 \begin{figure}[htbp]
@@ -300,33 +306,33 @@
 	设 \(F:M^m\to N^n\) 是无边界光滑流形间的光滑映射，取 \(p\in M\)，且 \(\operatorname{rank}\mathrm{d}F_q=r\) 在 \(p\) 的某个邻域内恒定。则存在 \(p\) 与 \(F(p)\) 附近的光滑坐标，分别以这两点为原点，使 \(F\) 的坐标表达为 \((u^1,\ldots,u^m)\mapsto(u^1,\ldots,u^r,0,\ldots,0)\)，其中末尾有 \(n-r\) 个零，即\eqref{g1:eq:constant-rank-normal-form}。这里不要求坐标变化保持原先给定的度量、长度或角度。
 \end{corollary}
 \begin{proof}
-	先选任意两张坐标图。由\cref{g1:def:manifold-differential,g1:prop:differential-chain-rule}，坐标表达的导数在两侧与坐标微分的可逆线性映射复合，所以它的秩恰为 \(\mathrm{d}F\) 的秩。Euclid 常秩定理给出源、目标坐标域中的进一步微分同胚；将它们与原坐标图复合，仍是光滑坐标图，就得到结论。构造只使用光滑可逆性，未施加任何度量限制。
+	在 \(p,F(p)\) 附近取坐标图 \(\varphi,\psi\)。缩小源坐标邻域，使其中各点的微分秩均为 \(r\)，且邻域经 \(F\) 的像落在 \(\psi\) 的定义域内。由\cref{g1:def:manifold-differential,g1:prop:differential-chain-rule}，坐标表达 \(\psi\circ F\circ\varphi^{-1}\) 的导数由 \(\mathrm{d}F\) 前后各复合一个可逆的坐标微分得到，故秩也恒为 \(r\)。对该坐标表达应用\cref{g1:thm:constant-rank}，将得到的两个局部微分同胚分别与 \(\varphi,\psi\) 复合，就得到所需的光滑坐标。
 \end{proof}
 
 \subsection{秩不恒定时的反例}
 \label{g1:subsec:1103:04}
 
-常秩假设控制的是一个邻域，不是单点。单点的导数只记录一阶信息，不能独自判定附近原像的形状。不过微分矩阵的连续性确实提供一个有用的单侧结论。
+微分在一点的秩能告诉我们附近的秩如何变化吗？非零子式在小扰动下仍非零，这给出了一个下界。
 
 \begin{proposition}
 	\label{g1:prop:rank-lower-bound}
-	对光滑映射 \(F:M^m\to N^n\)，若 \(\operatorname{rank}\mathrm{d}F_p\geq r\)，则在 \(p\) 的某个邻域中处处有 \(\operatorname{rank}\mathrm{d}F_q\geq r\)。特别地，若在 \(p\) 处秩达到最大可能值 \(\min(m,n)\)，则它在附近自动恒定。
+	设 \(F:M^m\to N^n\) 是光滑流形间的光滑映射，\(p\in M\)，\(r\) 是满足 \(0\leq r\leq\min(m,n)\) 的整数。若 \(\operatorname{rank}\mathrm{d}F_p\geq r\)，则在 \(p\) 的某个邻域中处处有 \(\operatorname{rank}\mathrm{d}F_q\geq r\)。特别地，若在 \(p\) 处秩达到最大可能值 \(\min(m,n)\)，则它在附近自动恒定。
 \end{proposition}
 \begin{proof}
-	在坐标中，秩至少为 \(r>0\) 意味着某个 \(r\) 阶子式非零。该子式是导数矩阵元的多项式，随点连续，所以在足够小邻域中仍非零，秩遂仍至少为 \(r\)。当 \(r=0\) 时结论本身没有限制。最后秩始终不超过 \(\min(m,n)\)，因而达到这一上界时，邻域中的上下界相同。
+	当 \(r=0\) 时结论显然。设 \(r>0\)，在 \(p,F(p)\) 附近取坐标。微分秩至少为 \(r\) 意味着坐标导数矩阵在 \(p\) 处有某个 \(r\) 阶子式非零。子式是矩阵元的多项式，随点连续，所以在足够小的邻域内仍非零。故附近的秩仍至少为 \(r\)。若 \(r=\min(m,n)\)，这个下界就是秩的上界，故秩恒为 \(r\)。
 \end{proof}
 
 \begin{example}
 	\label{g1:exm:cubic-rank-change}
-	映射 \(f(t)=t^3\) 在原点的导数为零，在其余点的秩为 \(1\)。它仍是 \(\mathbb R\) 到自身的连续双射，逆函数为实立方根；但
+	定义 \(f:\mathbb R\to\mathbb R\) 为 \(f(t)=t^3\)。它的导数为 \(3t^2\)，故微分在原点的秩为零，在其余点的秩为 \(1\)。它严格递增且满射，逆函数为连续的实立方根函数。但
 	\[
 		\frac{f^{-1}(h)-f^{-1}(0)}h=|h|^{-2/3}\longrightarrow\infty
 		\qquad(h\to0),
 	\]
-	所以逆函数在零处不可微。导数可逆是局部光滑可逆的必要条件：若光滑逆存在，对两个复合恒等式求微分，便得到互逆的导数矩阵。它却不是连续可逆的必要条件，立方函数正好区分了这两件事。
+	所以逆函数在零处不可微。一般地，若一个光滑映射有局部光滑逆，对两个复合恒等式求微分就得到互逆的导数矩阵。故微分可逆也是局部光滑可逆的必要条件，而局部同胚没有这个要求。
 \end{example}
 
-在原点把 \(f\) 的秩记为零，并不能将立方函数在邻域中改成常值映射。任意可逆坐标变化都保持每一点的微分秩，而这个例子在任意原点邻域内都有秩为 \(1\) 的点。
+若能靠光滑换坐标把立方函数在原点附近化成秩为零的标准形，整个邻域中的微分秩就都应当为零，因为换坐标前后的微分秩相同。这个例子已经说明常秩假设不能只在一点检验。下面再看原像如何随秩改变。
 
 \begin{example}
 	\label{g1:exm:rank-changing-product}
@@ -334,7 +340,7 @@
 	\[
 		\mathrm{D}F(x,y)=\begin{pmatrix}1&0\\y&x\end{pmatrix}.
 	\]
-	它在 \(x\ne0\) 时秩为 \(2\)，在整条 \(x=0\) 的直线上秩为 \(1\)。同值集合也发生明显变化：
+	导数矩阵的行列式为 \(x\)，第一行处处非零，故在 \(x\ne0\) 时秩为 \(2\)，在 \(x=0\) 时秩为 \(1\)。解方程 \(x=a\)、\(xy=b\)，得
 	\[
 		F^{-1}(a,b)=
 		\begin{cases}
@@ -343,12 +349,12 @@
 			\varnothing,&a=0,\ b\ne0.
 		\end{cases}
 	\]
-	尤其在原点附近，整条短竖线被压到一点，旁边的点却各自局部可逆。若源邻域取为 \(|x|<\varepsilon,\ |y|<\delta\)，其像为
+	于是整条 \(y\) 轴都映到原点，而 \(F\) 在轴外每一点附近都可逆。若源邻域取为 \(|x|<\varepsilon,\ |y|<\delta\)，其中 \(\varepsilon,\delta>0\)，则当 \(a\ne0\) 时，解在此邻域内的条件正是 \(|a|<\varepsilon\)、\(|b/a|<\delta\)。故该邻域的像为
 	\[
 		\{(a,b):0<|a|<\varepsilon,\ |b|<\delta|a|\}\cup\{(0,0)\}.
 	\]
-	这个像在原点附近既不是开邻域，也不能由一段光滑坐标直线描述。常秩定理证明中的余分量在这里是 \(G(u,v)=uv\)，其 \(\mathrm{D}_vG=u\) 只在 \(u=0\) 上消失，不能因此删掉全部 \(v\) 依赖。
+	这个像漏掉了纵轴上除原点外的所有点，故不含原点的任何开邻域。它又在任意小的原点邻域内含有非空开集，而坐标直线没有内点，故它也不能在原点附近化为一条坐标直线。对照常秩定理的证明，这里的余分量为 \(G(u,v)=uv\)，其 \(\mathrm{D}_vG=u\) 只在 \(u=0\) 处消失，因此无法消去对 \(v\) 的依赖。
 \end{example}
 
-由此可见，若希望一个方程的解集或映射的原像具有稳定的局部维数，必须检查相应邻域中的正则条件。下一节将把满秩情形分别解释为浸入与淹没，并将这些坐标形式用于子流形；本节的结果只处理无边界邻域，半空间边界还需要相应的边界条件。
+一点处的微分秩没有达到最大值时，附近的秩可能更大，零集的形状也可能不同，见\cref{g1:ex:singular-level-velocities}。达到最大值时，\cref{g1:prop:rank-lower-bound}保证秩在附近恒定。\secref{g1:sec:1104}将把这时的两种标准形分别用于浸入与淹没，并说明在半空间边界处还需要哪些附加条件。
 

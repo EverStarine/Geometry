@@ -19,20 +19,20 @@
 \section{不变结构与齐性模型}
 \label{g1:sec:1703}
 
-球面的旋转既移动点，也保持各点的长度和夹角。一般群作用只规定怎样移动点，并不自动保持我们任意选取的度量。若群紧，可以把一个度量的所有变换平均起来；若作用传递，还可以只在一个点选取数据，再用群作用搬到全空间。这两种办法都需要解决选择无关性：平均要有不偏向某个群元素的积分，而沿群搬运要消除稳定子的影响。
+球面的旋转既移动点，也保持切向量的长度和夹角。给定一般的光滑群作用，怎样在流形上选取一个使每个群元素都成为等距变换的度量？若群紧，可以先任选一个度量，再把它在各群元素下的拉回取平均。若作用传递，还可以先在一个点的切空间上选取内积，再通过群作用把它移到各点。前一种办法需要平移不变的积分，后一种办法则要看稳定子是否保持所选的内积。
 
 \subsection{紧 Lie 群上的归一化不变积分}
 \label{g1:subsec:1703:01}
 
-有限群的平均是 \(|K|^{-1}\sum_{k\in K}\)。对圆周群，相应公式应为 \((2\pi)^{-1}\int_0^{2\pi}f(e^{it})\,\mathrm{d}t\)。两者都保持平移：重新选择群中的起点不改变平均值。一般紧 Lie 群没有一组整体坐标供我们直接积分，不过\cref{g1:prop:left-invariant-fields}已经说明，左平移能把单位元处的线性数据光滑地搬到全群；这次搬运的对象是一条正密度。
+对有限群 \(K\)，函数 \(f:K\to\mathbb R\) 的平均为 \(|K|^{-1}\sum_{k\in K}f(k)\)。左乘或右乘一个固定元素，只是把各项重新排列，平均值不变。对圆周群，绕圆一周对角度积分再除以 \(2\pi\)，也有同样的不变性。现在要给任意紧 Lie 群构造这样的平均。仿照\cref{g1:prop:left-invariant-fields}中左不变向量场的构造，我们从单位元处的一个正密度出发，先用左平移把它移到各点，再利用紧性证明右平移也保持这个密度。
 
-\begin{theorem}\label{g1:thm:compact-group-integration}
-	设 \(K\) 是有限维实紧 Lie 群，不要求连通。则 \(K\) 上存在唯一左不变的光滑正密度 \(\mu_K\)，满足 \(\int_K\mu_K=1\)。它还满足
+\begin{theoremdefinition}\label{g1:thm:compact-group-integration}
+	设 \(K\) 是有限维实紧 Lie 群，不要求连通。对 \(a\in K\)，记 \(L_a(k)=ak\)、\(R_a(k)=ka\)，并记 \(\iota(k)=k^{-1}\)。则 \(K\) 上存在唯一的左不变光滑正密度 \(\mu_K\) 满足 \(\int_K\mu_K=1\)。它还满足
 	\[
 		L_a^*\mu_K=\mu_K,\qquad R_a^*\mu_K=\mu_K,\qquad
 		\iota^*\mu_K=\mu_K\quad(a\in K),
 	\]
-	其中 \(\iota(k)=k^{-1}\)。因此对任意连续实值函数 \(f\)，
+	对连续函数 \(f:K\to\mathbb R\)，称 \(\int_K f\mu_K\) 为 \(f\) 的\term[guiyihuabubianjifen]{归一化不变积分}[normalized invariant integral]，也写作 \(\int_K f(k)\,\mathrm{d}\mu_K(k)\)。对每个 \(a\in K\)，有
 	\begin{equation}\label{g1:eq:compact-group-integral-invariance}
 		\begin{aligned}
 			\int_K f(ak)\,\mathrm{d}\mu_K(k)
@@ -42,45 +42,61 @@
 		\end{aligned}
 	\end{equation}
 	该积分线性、保持非负性，且 \(f\geq0\)、\(f\not\equiv0\) 时积分严格为正。
-\end{theorem}
+\end{theoremdefinition}
 \begin{proof}
-	先在 \(\mathfrak k=\mathrm{T}_eK\) 上任取一个正密度 \(\nu_e\)。它可以由任一正定内积的体积密度给出，见\cref{g1:prop:gram-volume-density}。对 \(v_1,\ldots,v_d\in \mathrm{T}_kK\) 定义
+	令 \(e\) 为单位元，\(d=\dim K\)。在 \(\mathfrak k=\mathrm{T}_eK\) 上任取一个正密度 \(\nu_e\)，例如\cref{g1:prop:gram-volume-density}中由正定内积给出的体积密度。对 \(k\in K\) 和 \(\mathrm{T}_kK\) 的任一有序基 \((v_1,\ldots,v_d)\)，令
 	\[
 		\nu_k(v_1,\ldots,v_d)
-		=\nu_e\bigl(\mathrm{d}(L_{k^{-1}})_kv_1,\ldots,
-		\mathrm{d}(L_{k^{-1}})_kv_d\bigr),\qquad d=\dim K.
+		=\nu_e\bigl((\mathrm{d}L_{k^{-1}})_kv_1,\ldots,
+		(\mathrm{d}L_{k^{-1}})_kv_d\bigr).
 	\]
-	左平移的微分及其逆随 \(k\) 光滑，所以 \(\nu\) 是光滑正密度。由 \(L_{(ak)^{-1}}\circ L_a=L_{k^{-1}}\)，有 \(L_a^*\nu=\nu\)。任意左不变密度都由单位元处的值唯一决定，而单位元处的密度空间是一维，故任意另一条左不变正密度都是 \(\nu\) 的正数倍。
+	由于 \((\mathrm{d}L_{k^{-1}})_k\) 是线性同构，换基后右端乘以换基矩阵行列式的绝对值，故 \(\nu_k\) 是正密度。把 \(\mathfrak k\) 的一组基左移成光滑标架，\(\nu\) 在这组标架上的值恒定，故 \(\nu\) 光滑。由 \(L_{(ak)^{-1}}\circ L_a=L_{k^{-1}}\) 得 \(L_a^*\nu=\nu\)。任意左不变密度都由它在 \(e\) 处的值唯一决定。单位元处的密度空间是一维，故其他左不变正密度都是 \(\nu\) 的正数倍。
 
-	紧性使 \(\nu\) 本身具有紧支集。\cref{g1:thm:integral-well-defined}保证 \(c=\int_K\nu\) 有限且严格为正，故 \(\mu_K=\nu/c\) 是唯一满足归一化条件的左不变正密度。右不变性也可由左不变密度的唯一性得到：左、右平移交换，故 \(R_a^*\mu_K\) 也是左不变正密度。因而存在唯一正数 \(\Delta(a)\) 使
+	由于 \(K\) 紧，\(\nu\) 具有紧支集。由\cref{g1:thm:integral-well-defined}，\(c=\int_K\nu\) 有限且严格为正，故 \(\mu_K=\nu/c\) 是唯一积分为 \(1\) 的左不变光滑正密度。
+
+	再看右平移。由于左右平移交换，对任意 \(a,b\in K\) 有 \(L_b^*R_a^*\mu_K=R_a^*L_b^*\mu_K=R_a^*\mu_K\)，所以 \(R_a^*\mu_K\) 仍是左不变正密度。于是存在唯一的正数 \(\Delta(a)\)，使
 	\[
 		R_a^*\mu_K=\Delta(a)\mu_K.
 	\]
-	在单位元的一组固定基上求值可知 \(\Delta\) 光滑。右平移复合及密度拉回的复合律给出 \(\Delta(ab)=\Delta(a)\Delta(b)\)。这是本处采用的\term[mohanshu]{模函数}[modular function]约定：记录右拉回对左不变密度的倍率。\symidx{\(\Delta(a)\)：Lie 群的模函数，此处记录右拉回倍率}
+	这样定义的 \(\Delta:K\to\mathbb R_{>0}\) 称为\term[mohanshu]{模函数}[modular function]。这里约定 \(\Delta(a)\) 记录右平移拉回左不变密度时所乘的因子。\symidx{\(\Delta(a)\)：Lie 群的模函数，此处记录右拉回倍率}
 
-	连续同态 \(\log\Delta:K\to(\mathbb R,+)\) 的像是紧加法子群。若其中有非零实数 \(r\)，它就含有所有整数倍 \(nr\)，与有界性矛盾。因此像只有零，\(\Delta\equiv1\)，得到右不变性。这一步同样适用于不连通的 \(K\)，没有把 \(K\) 换成单位元分支。
+	将上式两边在 \(\mathrm{T}_eK\) 的一组固定基上求值可知 \(\Delta\) 光滑。注意 \(R_{ab}=R_b\circ R_a\)，故
+	\[
+		\Delta(ab)\mu_K=R_a^*R_b^*\mu_K
+		=\Delta(b)R_a^*\mu_K=\Delta(a)\Delta(b)\mu_K.
+	\]
+	因此 \(\log\Delta:K\to(\mathbb R,+)\) 是连续同态，其像是紧加法子群。若像含非零实数 \(r\)，就含所有整数倍 \(nr\)，与有界性矛盾。故 \(\log\Delta=0\)，即 \(\Delta\equiv1\)。这证明了右不变性，整个论证无须假设 \(K\) 连通。
 
-	由 \(\iota\circ L_a=R_{a^{-1}}\circ\iota\)，\(\iota^*\mu_K\) 是左不变正密度。\cref{g1:thm:oriented-change-variables}的密度换元公式表明 \(\int_K\iota^*\mu_K=\int_K\mu_K=1\)，故归一化的唯一性给出 \(\iota^*\mu_K=\mu_K\)。对三类微分同胚应用同一换元公式，就得到光滑 \(f\) 的\eqref{g1:eq:compact-group-integral-invariance}。
+	由 \(\iota\circ L_a=R_{a^{-1}}\circ\iota\) 及右不变性，\(\iota^*\mu_K\) 是左不变正密度。由\cref{g1:thm:oriented-change-variables}中的密度换元公式，\(\int_K\iota^*\mu_K=\int_K\mu_K=1\)，归一化的唯一性给出 \(\iota^*\mu_K=\mu_K\)。若 \(f\) 光滑，对 \(\varphi=L_a,R_a,\iota\) 分别使用
+	\[
+		\int_K(f\circ\varphi)\mu_K=\int_K\varphi^*(f\mu_K)=\int_K f\mu_K
+	\]
+	就得到\eqref{g1:eq:compact-group-integral-invariance}。
 
-	连续 \(f\) 的积分也可直接用有限坐标覆盖和单位分解定义：逐片对连续紧支系数作 Euclid 积分。\chapref{g1:ch:14}证明中的坐标换元、共同细化与有限求和仍适用，所以积分和换元公式不变。非负性逐片成立；若 \(f(k_0)>0\)，连续性使它在一个坐标小邻域中有正下界，正密度便使这一块贡献正积分。零维时坐标积分就是点上的求和，论证也成立。
+	对连续函数 \(f\)，用有限坐标覆盖和从属光滑单位分解，按\eqref{g1:eq:density-integral-definition}逐图积分。所得局部密度的系数连续且紧支，仍可使用 Euclid 换元公式。因此\cref{g1:thm:integral-well-defined,g1:thm:oriented-change-variables}中用共同细化比较两种分解、逐图换元的证明仍成立，故上式也适用于连续函数。线性和非负性由逐图积分得到。若 \(f\ge0\) 且 \(f(k_0)>0\)，选一个在 \(k_0\) 处为正的单位分解函数。相应局部密度的系数在 \(k_0\) 附近有正下界，故这一项积分严格为正。零维时只须对各点求和。
 \end{proof}
 
-以后写 \(\int_K f(k)\,\mathrm{d}\mu_K(k)\)，就是 \(\int_K f\mu_K\)，称为\term[guiyihuabubianjifen]{归一化不变积分}[normalized invariant integral]。这里积分的是密度 \(f\mu_K\)，无须选择定向。
+用密度定义积分，无须给群选取定向。特别地，即使某个右平移反向，也不必给换元公式另加负号。
 
 \begin{example}\label{g1:exm:compact-integral-circle-finite}
-	零维紧 Lie 群离散且紧，所以是有限群。左平移使各点的密度权重相同，归一化以后每点权重为 \(1/|K|\)，恰好恢复有限平均。对 \(S^1\)，角坐标中的密度 \((2\pi)^{-1}|\mathrm{d}t|\) 在换角度分支时相容，且被旋转保持；它的总积分为一，故就是上述 \(\mu_{S^1}\)。例如 \(m\in\mathbb Z\) 时
+	零维紧 Lie 群 \(K\) 离散且紧，所以是有限群。左平移使各点的密度权重相同，归一化以后每点权重为 \(1/|K|\)，恰好得到有限平均。对 \(S^1\)，角坐标中的密度 \((2\pi)^{-1}|\mathrm{d}t|\) 在更换角度分支时不变，旋转也保持它。它的总积分为 \(1\)，故就是 \(\mu_{S^1}\)。
+
+	复值函数可按实部、虚部分别积分。例如对 \(m\in\mathbb Z\)，
 	\[
 		\int_{S^1} z^m\,\mathrm{d}\mu_{S^1}(z)
 		=\frac1{2\pi}\int_0^{2\pi}e^{imt}\,\mathrm{d}t
-		=\begin{cases}1,&m=0,\\0,&m\ne0.\end{cases}
+		=\begin{cases}
+			1,&m=0,\\
+			0,&m\ne0.
+		\end{cases}
 	\]
-	复值积分按实部、虚部分别积分理解。紧性在一般定理中首先保证有限总量；在加法群 \(\mathbb R\) 上，左不变正密度必为 \(c|\mathrm{d}x|\)，其中 \(c>0\)，总积分无限，无法作同样的归一化。
+	当 \(m\ne0\) 时，原函数 \(e^{imt}/(im)\) 在两个端点处取值相同。对比之下，加法群 \(\mathbb R\) 上的左不变正密度必为 \(c|\mathrm{d}x|\)，其中 \(c>0\)。它在 \([-R,R]\) 上的积分为 \(2cR\)，无法把总量归一化为 \(1\)。
 \end{example}
 
 \subsection{紧群平均及不变度量}
 \label{g1:subsec:1703:02}
 
-把光滑对象逐个平均，还须证明所得对象仍光滑。平均所用的群变量范围固定且紧，这正好提供了把参数微分移入积分所需的统一控制。以下引理是\subsecref{g1:subsec:1402:01}中紧区间参数积分论证的流形版本。
+将一个度量沿群作用拉回再平均，所得分量是以流形的局部坐标为参数的积分。要证明这些分量光滑，需要把参数微分移入积分号。下面把\subsecref{g1:subsec:1402:01}中对紧区间的论证推广到紧流形。
 
 \begin{lemma}\label{g1:lem:compact-parameter-integral}
 	设 \(K\) 是紧无边界光滑流形，\(\mu\) 为光滑密度，\(U\subset\mathbb R^m\) 开，\(F:K\times U\to\mathbb R\) 光滑。则
@@ -94,16 +110,20 @@
 	\]
 \end{lemma}
 \begin{proof}
-	给 \(K\) 取有限坐标覆盖和从属光滑单位分解。每一项都是对固定紧支集上的 Euclid 坐标变量积分，密度系数与单位分解均不依赖 \(x\)。固定 \(x_0\in U\)，取闭包紧且包含于 \(U\) 的小坐标盒 \(B\)。对第 \(j\) 个参数，微积分基本定理给出
+	给 \(K\) 取有限坐标覆盖及从属的光滑单位分解。逐图写出积分后，每项的密度系数与单位分解函数的乘积都连续且紧支。把这些乘积的绝对值在各自坐标图上积分再相加，记所得有限常数为 \(C\)。于是任意连续函数 \(f:K\to\mathbb R\) 都满足
+	\[
+		\left|\int_K f\,\mathrm{d}\mu\right|\le C\sup_{k\in K}|f(k)|.
+	\]
+	固定 \(x_0\in U\)，取含 \(x_0\) 的开盒 \(B\)，使 \(\overline B\) 紧且包含于 \(U\)。设 \(e_j\) 为第 \(j\) 个标准基向量。对 \(h\ne0\) 及 \(x,x+he_j\in B\)，由微积分基本定理，
 	\[
 		\frac{F(k,x+he_j)-F(k,x)}{h}
-		=\int_0^1\partial_jF(k,x+the_j)\,\mathrm{d}t.
+		=\int_0^1\partial_jF(k,x+t h e_j)\,\mathrm{d}t.
 	\]
-	当 \(x,x+he_j\in B\) 且 \(h\to0\) 时，右侧在紧参数集 \(K\times B\) 上局部一致趋于 \(\partial_jF(k,x)\)，因为该导数连续且在紧集上一致连续。各坐标片的密度系数绝对值可积，所以积分差的绝对值受“一致差上界乘有限积分”控制，差商可以移入积分。相同的一致控制还给出所得一阶导数的连续性。对任意 \(\partial_x^\alpha F\) 重复此论证，得到所有阶导数及其连续性。
+	当 \(h\to0\) 时，右侧关于 \(k\) 一致趋于 \(\partial_j F(k,x)\)。事实上，整条线段 \(x+the_j\) 都留在 \(B\) 内，而 \(\partial_j F\) 在紧集 \(K\times\overline B\) 上一致连续。将前面的估计用于差商与 \(\partial_j F(k,x)\) 之差，即得 \(\partial_j I(x)=\int_K\partial_j F(k,x)\,\mathrm{d}\mu(k)\)。同一估计用于 \(\partial_j F(k,x')-\partial_j F(k,x)\)，又知 \(\partial_j I\) 连续。对各阶偏导数重复这一论证即可。
 \end{proof}
 
 \begin{theorem}\label{g1:thm:compact-group-average}
-	设紧 Lie 群 \(K\) 光滑地左作用于无边界光滑流形 \(M\)，记 \(a_k(p)=k\cdot p\)，\(\mu_K\) 为 \(K\) 上总质量为 \(1\) 的左右不变光滑正密度。给定 \(M\) 上任意光滑 Riemann 度量 \(g\)，公式
+	设紧 Lie 群 \(K\) 光滑地左作用于无边界光滑流形 \(M\)，记 \(a_k(p)=k\cdot p\)，\(\mu_K\) 为 \(K\) 上的归一化左右不变光滑正密度。给定 \(M\) 上的 Riemann 度量 \(g\)，对每个 \(p\in M\) 和 \(v,w\in\mathrm{T}_pM\)，公式
 	\begin{equation}\label{g1:eq:averaged-metric}
 		\overline g_p(v,w)
 		=\int_K g_{k\cdot p}\bigl(\mathrm{d}(a_k)_pv,
@@ -112,91 +132,117 @@
 	定义一个 \(K\) 不变的光滑 Riemann 度量，即 \(a_h^*\overline g=\overline g\) 对每个 \(h\in K\) 成立。因此这样的作用总有不变 Riemann 度量，且不要求 \(M\) 紧。
 \end{theorem}
 \begin{proof}
-	固定 \(p\) 时，各项都已拉回到 \(\mathrm{T}_pM\) 上的双线性型，故可以逐分量积分，而不是把不同切空间中的向量直接相加。双线性和对称性由积分的线性得到。若 \(v\ne0\)，微分同胚 \(a_k\) 的微分可逆，故 \(g_{k\cdot p}(\mathrm{d}a_kv,\mathrm{d}a_kv)>0\)。被积函数连续且处处正，\cref{g1:thm:compact-group-integration}给出 \(\overline g_p(v,v)>0\)。
+	固定 \(p\)，各个内积 \(g_{k\cdot p}\) 经 \(a_k\) 拉回后都是同一个切空间 \(\mathrm{T}_pM\) 上的双线性型，故可逐分量积分。双线性和对称性由积分的线性得到。若 \(v\ne0\)，由于 \(a_k\) 是微分同胚，\(\mathrm{d}(a_k)_pv\ne0\)。因此计算 \(\overline g_p(v,v)\) 时被积函数处处为正，由\cref{g1:thm:compact-group-integration}得 \(\overline g_p(v,v)>0\)。
 
-	在 \(M\) 的一张坐标图内，把 \(v,w\) 依次取为坐标向量场。作用映射的微分随 \((k,p)\) 光滑，所得标量被积函数在 \(K\times U\) 上联合光滑。\cref{g1:lem:compact-parameter-integral}说明 \(\overline g\) 的每个局部分量光滑。最后，由 \(a_k\circ a_h=a_{kh}\) 得
+	在 \(M\) 的坐标邻域 \(U\) 内，把 \(v,w\) 分别取为坐标向量场。作用映射 \((k,p)\mapsto k\cdot p\) 的微分作用于 \((0,v)\) 就是 \(\mathrm{d}(a_k)_pv\)，所以被积函数在 \(K\times U\) 上联合光滑。由\cref{g1:lem:compact-parameter-integral}，\(\overline g\) 的每个局部分量都光滑。
+
+	对 \(h\in K\)，由 \(a_k\circ a_h=a_{kh}\)，得
 	\[
 		a_h^*\overline g
 		=\int_K a_h^*a_k^*g\,\mathrm{d}\mu_K(k)
 		=\int_K a_{kh}^*g\,\mathrm{d}\mu_K(k)
 		=\overline g,
 	\]
-	最后一步用右不变积分。任意初始 \(g\) 的存在由\cref{g1:thm:bundle-metric-existence}用于 \(\mathrm{T}M\) 保证。
+	最后一步使用的是右平移 \(k\mapsto kh\) 下的积分不变性。由\cref{g1:thm:bundle-metric-existence}，切丛 \(\mathrm{T}M\) 总有光滑正定度量，可作为平均时的初始度量。
 \end{proof}
 
-同样可以平均协变张量、函数和微分形式，因为它们拉回后都属于固定纤维中的向量空间。对一般张量，平均未必保留非线性约束：例如一个非零向量场的平均可能为零，一个非退化二形式的平均也可能退化。度量的正定性能够保留，原因是正定双线性型构成凸集。
+同样可以平均函数、微分形式和一般张量场。对向量场 \(X\)，由\cref{g1:prop:mixed-tensor-pullback}，在 \(p\) 处用 \((\mathrm{d}(a_k)_p)^{-1}X_{k\cdot p}\) 作平均。平均未必保持向量场处处非零或二形式非退化的性质。例如在 \(\mathbb R^2\) 上，取恒等变换和反射 \((x,y)\mapsto(x,-y)\) 组成的二元群。反射把 \(\partial_y\) 和 \(\mathrm{d}x\wedge\mathrm{d}y\) 都拉回为各自的负值，故二者的平均都为零。相比之下，内积在每个非零向量上的取值都为正，平均后仍然为正。
 
 \begin{example}\label{g1:exm:rotation-average-metric}
-	在 \(\mathbb R^2\) 上取常系数度量 \(g=a\,\mathrm{d}x^2+2b\,\mathrm{d}x\,\mathrm{d}y+c\,\mathrm{d}y^2\)，其中 \(a>0\)、\(ac-b^2>0\)。记其矩阵为 \(Q\)，平面旋转群的平均矩阵为
+	在 \(\mathbb R^2\) 上取常系数度量 \(g=a\,\mathrm{d}x^2+2b\,\mathrm{d}x\,\mathrm{d}y+c\,\mathrm{d}y^2\)，其中 \(a>0\)、\(ac-b^2>0\)。记其矩阵为 \(Q\)，\(R_t\) 为逆时针转过 \(t\) 的旋转矩阵。记 \(u=\cos t\)、\(v=\sin t\)。拉回度量的矩阵为
+	\[
+		R_t^{\mathsf T}QR_t=
+		\begin{pmatrix}
+			au^2+2buv+cv^2 & b(u^2-v^2)+(c-a)uv\\
+			b(u^2-v^2)+(c-a)uv & av^2-2buv+cu^2
+		\end{pmatrix}.
+	\]
+	由于 \(u^2,v^2\) 在一周内的平均都是 \(1/2\)，\(uv\) 的平均是零，故
 	\[
 		\frac1{2\pi}\int_0^{2\pi}R_t^{\mathsf T}QR_t\,\mathrm{d}t
 		=\frac{a+c}{2}I.
 	\]
-	这是因为 \(\cos^2t\)、\(\sin^2t\) 的平均均为 \(1/2\)，\(\sin t\cos t\) 的平均为零。平均消除了原来的优先方向，但保留了正定性。这里的底空间 \(\mathbb R^2\) 非紧，并不妨碍对紧的旋转参数积分。
+	平均后，各个 Euclid 单位向量的长度相同。这里积分只涉及紧的旋转群，底空间 \(\mathbb R^2\) 无须紧。
 \end{example}
 
 \subsection{稳定子表示与不变张量}
 \label{g1:subsec:1703:03}
 
-在齐性空间 \(G/H\) 上，任何点都可写成 \(gH\)。若在基点 \(o=eH\) 选定一个内积，似乎只要用 \(g\) 把它搬到 \(gH\) 即可；但是同一点也等于 \(ghH\)。这两次搬运相差 \(h\) 在 \(\mathrm{T}_o(G/H)\) 上的作用，因此内积必须被整个稳定子保持。\cref{g1:prop:homogeneous-tangent-isotropy}已把这一作用写成
+设 \(G\) 是 Lie 群，\(H\) 是其闭子群，二者的 Lie 代数分别记为 \(\mathfrak g,\mathfrak h\)。在齐性空间 \(G/H\) 上，想把基点 \(o=eH\) 处的内积移到 \(gH\)，既可用 \(g\)，也可用 \(gh\)，其中 \(h\in H\)。两种选择给出相同内积的条件，正是 \(h\) 在 \(\mathrm{T}_o(G/H)\) 上的作用保持原内积。由\cref{g1:prop:homogeneous-tangent-isotropy}，稳定子表示 \(\rho\) 可写成
 \[
 	\mathrm{T}_o(G/H)\simeq\mathfrak g/\mathfrak h,\qquad
 	\rho(h)(X+\mathfrak h)=\operatorname{Ad}_hX+\mathfrak h.
 \]
-此处 \(H\) 是闭 Lie 子群，可以不连通；只检查 \(\mathfrak h\) 的无穷小作用未必控制它的其余分支。
+这里必须检验整个 \(H\) 的作用。若 \(H\) 不连通，只检验 \(\mathfrak h\) 的无穷小作用，可能遗漏其他连通分支。
 
 \begin{proposition}\label{g1:prop:invariant-tensor-isotropy}
-	设 \(G\) 为有限维实 Lie 群，\(H\subset G\) 为闭子群，\(o=eH\)，并给 \(G/H\) 取\cref{g1:thm:homogeneous-space}的光滑结构。对任意非负整数 \(r,s\)，取基点值给出如下两个实向量空间的线性同构：\(G/H\) 上的光滑 \(G\) 不变 \((r,s)\) 型张量场，以及 \(T^r_s(\mathrm{T}_o(G/H))\) 中被稳定子表示 \(\rho(H)\) 固定的张量。
-
+	设 \(G\) 为有限维实 Lie 群，\(H\subseteq G\) 为闭子群，二者的 Lie 代数分别为 \(\mathfrak g,\mathfrak h\)。给 \(G/H\) 取\cref{g1:thm:homogeneous-space}中的光滑结构，记 \(o=eH\)、\(\ell_g(xH)=gxH\)，以及 \(\rho(h)=\mathrm{d}(\ell_h)_o\)（\(h\in H\)）。对任意非负整数 \(r,s\)，映射 \(T\mapsto T_o\) 给出以下两个实向量空间的线性同构。
+	\begin{enumerate}
+		\item \(G/H\) 上的光滑 \(G\) 不变 \((r,s)\) 型张量场，即对所有 \(g\in G\) 满足 \(\ell_g^*T=T\) 的张量场。
+		\item \(T^r_s(\mathrm{T}_o(G/H))\) 中被稳定子表示 \(\rho(H)\) 固定的张量。
+	\end{enumerate}
 	特别地，\(G\) 不变 Riemann 度量恰好对应 \(\mathfrak g/\mathfrak h\) 上的 \(\operatorname{Ad}(H)\) 不变正定内积。
 \end{proposition}
 \begin{proof}
-	记 \(\ell_g(xH)=gxH\)。若 \(A:V\to W\) 是线性同构，张量的搬运在向量因子上用 \(A\)，在对偶因子上用 \((A^{-1})^*\)；记这个同构为 \(A_\#\)。它保持张量积、收缩和复合。对协变二阶张量，公式具体为 \((A_\#b)(v,w)=b(A^{-1}v,A^{-1}w)\)。
+	若 \(A:V\to W\) 是线性同构，为了把 \(V\) 上的张量移到 \(W\) 上，在向量因子上用 \(A\)，在对偶因子上用 \((A^{-1})^*\)。记所得到的张量空间同构为 \(A_\#\)，若 \(B:W\to W'\) 也是线性同构，就有 \((BA)_\#=B_\#A_\#\)。例如，对协变二阶张量 \(b\) 有 \((A_\# b)(v,w)=b(A^{-1}v,A^{-1}w)\)。
 
-	若 \(T\) 是不变张量场，则 \(T_{gH}=(\mathrm{d}\ell_g)_\#T_o\)，所以它由 \(T_o\) 唯一决定。令 \(g=h\in H\)，因 \(hH=o\)，便知 \(T_o\) 被 \(\rho(h)=\mathrm{d}(\ell_h)_o\) 固定。反过来，给定这样的固定张量 \(t\)，规定
+	若 \(T\) 是不变张量场，由\cref{g1:prop:mixed-tensor-pullback}，\(T_{gH}=(\mathrm{d}(\ell_g)_o)_\#T_o\)，所以它由 \(T_o\) 唯一决定。令 \(g=h\in H\)，因 \(hH=o\)，得到 \(\rho(h)_\#T_o=T_o\)。反过来，给定满足 \(\rho(h)_\#t=t\)（\(h\in H\)）的张量 \(t\)，规定
 	\[
 		T_{gH}=(\mathrm{d}(\ell_g)_o)_\#t.
 	\]
-	若改用代表 \(gh\)，则 \(\ell_{gh}=\ell_g\circ\ell_h\)，所得值为 \((\mathrm{d}\ell_g)_\#\rho(h)_\#t=(\mathrm{d}\ell_g)_\#t\)，因此良定义。
+	若改用代表 \(gh\)，则 \(\ell_{gh}=\ell_g\circ\ell_h\)，且 \(\ell_h(o)=o\)。因此
+	\[
+		(\mathrm{d}(\ell_{gh})_o)_\#t
+		=(\mathrm{d}(\ell_g)_o)_\#\rho(h)_\#t
+		=(\mathrm{d}(\ell_g)_o)_\#t.
+	\]
+	这说明定义与代表元无关。对任意 \(a\in G\) 和 \(x=gH\)，由 \(\ell_{ag}=\ell_a\circ\ell_g\) 同样得到 \((\mathrm{d}(\ell_a)_x)_\#T_x=T_{ax}\)，即 \(T\) 不变。
 
-	还需证明它光滑。商投影 \(q:G\to G/H\) 在每点附近有光滑局部截面 \(s:U\to G\)，这是\cref{g1:thm:homogeneous-space}的局部乘积坐标所给出的结论。在 \(U\) 上，刚才的定义写成 \(T_x=(\mathrm{d}(\ell_{s(x)})_o)_\#t\)。作用映射及其微分光滑，逆微分也光滑，所以这些局部分量光滑。群乘法直接给出 \((\mathrm{d}\ell_a)_\#T_x=T_{ax}\)，即不变性。两种构造互逆，且线性。最后，同构搬运保持对称性和正定性，故正定内积恰好给出不变 Riemann 度量。
+	为证明光滑性，由\cref{g1:thm:homogeneous-space}，在每个点附近取商投影 \(q:G\to G/H\) 的光滑局部截面 \(\sigma:U\to G\)。对 \(x\in U\)，可用 \(\sigma(x)\) 代表 \(x\)，于是
+	\[
+		T_x=(\mathrm{d}(\ell_{\sigma(x)})_o)_\#t.
+	\]
+	微分 \(\mathrm{d}(\ell_{\sigma(x)})_o\) 随 \(x\) 光滑，其逆 \(\mathrm{d}(\ell_{\sigma(x)^{-1}})_x\) 也随 \(x\) 光滑。因此 \(T\) 的局部分量光滑。上述两种构造互逆且线性。最后，线性同构把正定对称双线性型送到同类的型，故由稳定子不变的正定内积恰好得到 \(G\) 不变 Riemann 度量。
 \end{proof}
 
 \begin{corollary}\label{g1:cor:compact-isotropy-metric}
-	设 \(G\) 为有限维实 Lie 群，\(H\subset G\) 为紧子群，则 \(G/H\) 存在光滑 \(G\) 不变 Riemann 度量。这里不要求 \(G\) 紧。
+	设 \(G\) 为有限维实 Lie 群，\(H\subseteq G\) 为紧子群，则 \(G/H\) 存在光滑 \(G\) 不变 Riemann 度量。这里不要求 \(G\) 紧。
 \end{corollary}
 \begin{proof}
-	紧子群在 Hausdorff 的 \(G\) 中闭，故商流形和稳定子表示都有定义。在 \(\mathfrak g/\mathfrak h\) 上任取正定内积 \(b\)，令
+	紧子群在 Hausdorff 群 \(G\) 中闭，由\cref{g1:thm:closed-subgroup}，\(H\) 是紧 Lie 群。记 \(\mu_H\) 为其归一化不变密度，\(\rho\) 为它在 \(\mathfrak g/\mathfrak h\) 上的稳定子表示。在这个商空间上任选正定内积 \(b\)，令
 	\[
 		\overline b(u,v)
 		=\int_H b\bigl(\rho(h)u,\rho(h)v\bigr)\,\mathrm{d}\mu_H(h).
 	\]
-	与\cref{g1:thm:compact-group-average}相同，线性、正性和右不变积分保证它为 \(H\) 不变正定内积。\cref{g1:prop:invariant-tensor-isotropy}把它唯一延拓到 \(G/H\)。
+	与\cref{g1:thm:compact-group-average}的证明相同，\(\overline b\) 是正定内积。把 \(u,v\) 换为 \(\rho(a)u,\rho(a)v\)（\(a\in H\)），被积函数中的 \(h\) 就换成 \(ha\)。由积分的右不变性，\(\overline b\) 不变，再由\cref{g1:prop:invariant-tensor-isotropy}可把它唯一延拓为 \(G/H\) 上的 \(G\) 不变度量。
 \end{proof}
 
-紧性在这里是一个充分条件。比如 \(G=\mathbb R^n\) 平移作用于自身，稳定子只有单位元，任何常系数正定内积都给出不变度量，尽管 \(G\) 非紧。相反，\(\mathbb R_{>0}\) 以伸缩作用于 \(\mathbb R\) 时不可能有不变 Riemann 度量：原点被固定，若其内积值为 \(b>0\)，伸缩 \(x\mapsto2x\) 的不变性便要求 \(4b=b\)。这说明在固定点处，稳定子的线性作用已经可能阻止不变度量的存在。
+例如，\(G=\mathbb R^n\)（\(n\ge1\)）以平移作用于自身，稳定子只有单位元，任意常系数正定内积都给出不变度量。即使稳定子非紧，不变度量也可能存在。让加法群 \(\mathbb R^2\) 按 \((a,b)\cdot x=x+a\) 作用于 \(\mathbb R\)，稳定子 \(\{0\}\times\mathbb R\) 在每个切空间上作用平凡，整个群仍保持 \(\mathrm{d}x^2\)。
+
+\ProseParagraphBreak
+
+再看乘法群 \(\mathbb R_{>0}\) 按 \(a\cdot x=ax\) 作用于 \(\mathbb R\) 的情形。原点的稳定子是整个群，元素 \(2\) 在原点处的微分把每个切向量乘以 \(2\)。若有不变度量，记 \(b=g_0(\partial_x,\partial_x)>0\)，就须有 \(4b=b\)，矛盾。因此这个伸缩作用没有不变 Riemann 度量。
 
 \subsection{球面和射影空间的齐性表达}
 \label{g1:subsec:1703:04}
 
-以下例子把商空间写法变成切空间和度量的具体计算。\cref{g1:prop:matrix-classical-lie-groups}已经构造了正交群、特殊正交群和酉群的 Lie 群结构。它们还是紧群：矩阵方程定义闭集，而每一列长度为一使所有分量有界。稳定子的块对角写法则来自“保持指定向量”或“保持指定子空间”这两个不同条件。
+下面计算几种齐性空间的稳定子、切空间和不变度量。\cref{g1:prop:matrix-classical-lie-groups}中的正交群、特殊正交群和酉群都是紧的。事实上，相应的矩阵方程定义闭集，而每一列的长度都是 \(1\)，故矩阵分量有界。计算稳定子时，要区分固定一个向量和保持它张成的直线。下文把向量写成列，\(A^*\) 表示实矩阵的转置或复矩阵的共轭转置。
 
 \begin{proposition}\label{g1:prop:sphere-homogeneous-model}
-	设 \(n\ge1\) 为整数，\(e_0=(1,0,\ldots,0)\in\mathbb R^{n+1}\)，\(S^n\) 为单位球面，并记 \(H=\{\operatorname{diag}(1,B):B\in\operatorname{SO}(n)\}\)。
-	对 \(n\geq1\)，映射
+	设 \(n\ge1\) 为整数，\(e_0=(1,0,\ldots,0)\in\mathbb R^{n+1}\)，\(S^n\) 为单位球面。通过 \(B\mapsto\operatorname{diag}(1,B)\) 将 \(\operatorname{SO}(n)\) 识别为 \(\operatorname{SO}(n+1)\) 的子群 \(H\)。映射
 	\[
 		\operatorname{SO}(n+1)/\operatorname{SO}(n)\longrightarrow S^n,
 		\qquad AH\longmapsto Ae_0,
 	\]
-	是与 \(\operatorname{SO}(n+1)\) 作用相容的微分同胚。此处 \(\operatorname{SO}(n)\) 嵌入为 \(\operatorname{diag}(1,B)\)。在基点 \(e_0\)，商切空间通过
+	是与 \(\operatorname{SO}(n+1)\) 作用相容的微分同胚。在基点 \(e_0\)，商切空间 \(\mathfrak{so}(n+1)/\mathfrak{so}(n)\) 通过
 	\[
-		\begin{pmatrix}0&-v^{\mathsf T}\\v&B\end{pmatrix}
+		\begin{pmatrix}0&-v^{\mathsf T}\\v&C\end{pmatrix}
 		+\mathfrak{so}(n)\longmapsto v\in\mathbb R^n
 	\]
-	识别为 \(\mathrm{T}_{e_0}S^n=e_0^\perp\)，稳定子作用为 \(v\mapsto Bv\)。其标准内积延拓得到单位球面的诱导度量。
+	识别为 \(\mathrm{T}_{e_0}S^n=e_0^\perp\)，其中 \(C\in\mathfrak{so}(n)\)。稳定子元素 \(\operatorname{diag}(1,B)\) 的作用为 \(v\mapsto Bv\)。其标准内积延拓得到单位球面的诱导度量。
 \end{proposition}
 \begin{proof}
-	任意单位向量 \(p\) 都能补成正交单位基。因 \(n\geq1\)，必要时反转另一列，可把该基的行列式调为 \(1\) 而保持第一列为 \(p\)，故作用传递。固定 \(e_0\) 的正交矩阵必保持 \(e_0^\perp\)，因此恰为 \(\operatorname{diag}(1,B)\)、\(B\in\operatorname{SO}(n)\)。矩阵作用在球面坐标中光滑，由\cref{g1:prop:transitive-action-model}得到所述微分同胚。
+	每个单位向量 \(p\) 都能补成正交单位基。因 \(n\ge1\)，必要时把第一列以外的一列变号，可使行列式等于 \(1\) 而第一列仍为 \(p\)，故作用传递。固定 \(e_0\) 的特殊正交矩阵必保持 \(e_0^\perp\)，其在正交补上的限制也有行列式 \(1\)。所以稳定子正是 \(H\)。矩阵作用光滑，由\cref{g1:prop:transitive-action-model}得到所述微分同胚。
 
 	轨道映射 \(A\mapsto Ae_0\) 的单位元微分是 \(X\mapsto Xe_0\)。反对称矩阵按上述块式写出后，微分取出 \(v\)，核正是右下角的 \(\mathfrak{so}(n)\)。稳定子在 \(e_0^\perp\) 上的作用是其右下角矩阵，因而保持标准内积。所有 \(A\in\operatorname{SO}(n+1)\) 都保持环境 Euclid 内积，所以球面诱导度量正是由基点内积延拓得到的那个不变度量。
 \end{proof}
@@ -205,47 +251,58 @@
 
 \ProseParagraphBreak
 
-实射影空间的光滑图已在\cref{g1:exm:projective-smooth-atlas}中建立。复射影空间 \(\mathbb{CP}^n\) 同样由 \(\mathbb C^{n+1}\) 中的一维复子空间组成；这里把它视为实流形。给它单位球面按复相位 \(z\sim\lambda z\)、\(|\lambda|=1\) 取商的拓扑，在 \(z_i\ne0\) 处取坐标 \((z_j/z_i)_{j\ne i}\in\mathbb C^n\)。坐标逆把 \(1\) 插入第 \(i\) 位，再归一化到球面并取商，因而连续。换图公式仍是各分量除以一个非零分量，是实光滑映射；\(\mathbb C^n\simeq\mathbb R^{2n}\) 给出实维数 \(2n\)。映射 \([z]\mapsto zz^*/(z^*z)\) 是到 Hermitian 矩阵空间的连续单射，不同投影可用不交开球分离，故商 Hausdorff；有限张坐标图保证第二可数。于是这些图确实给出一个紧光滑流形。
+实射影空间的光滑图见\cref{g1:exm:projective-smooth-atlas}。复射影空间 \(\mathbb{CP}^n\) 由 \(\mathbb C^{n+1}\) 中的一维复子空间组成。每条复直线都含单位向量，两个单位向量代表同一条直线当且仅当它们相差模为 \(1\) 的复数因子。因此给 \(\mathbb{CP}^n\) 取单位球面 \(S^{2n+1}\) 按 \(z\sim\lambda z\)（\(|\lambda|=1\)）得到的商拓扑。作为紧空间的连续像，它是紧的。又因 \([z]\mapsto zz^*/(z^*z)\) 是到 Hermitian 矩阵空间的连续单射，故它是 Hausdorff 空间。这里 \(z^*\) 表示共轭转置，矩阵 \(zz^*/(z^*z)\) 是到直线 \(\mathbb Cz\) 的正交投影，其像唯一确定这条直线。
+
+\ProseParagraphBreak
+
+在 \(z_i\ne0\) 的开集上取坐标 \((z_j/z_i)_{j\ne i}\in\mathbb C^n\)。这些比值在球面的相应开集上连续，又与单位代表元的选择无关，所以在商空间上连续。坐标逆把 \(1\) 插入第 \(i\) 位，再归一化到球面并取商，因而也连续。换图时，各分量都除以同一个非零分量，故作为实映射光滑。有限张这样的图覆盖全空间，给出第二可数性和实维数 \(2n\)。
 
 \begin{proposition}\label{g1:prop:projective-homogeneous-models}
-	对 \(n\geq0\)，有等变微分同胚
+	设 \(n\ge0\) 为整数，正交群和酉群分别按其标准作用诱导在实、复射影空间上的作用。则有等变微分同胚
 	\begin{align*}
 		\mathbb{RP}^n&\simeq\operatorname{O}(n+1)/(\operatorname{O}(1)\times\operatorname{O}(n)),\\
 		\mathbb{CP}^n&\simeq\operatorname{U}(n+1)/(\operatorname{U}(1)\times\operatorname{U}(n)).
 	\end{align*}
-	分母按相应的块对角矩阵嵌入，\(\operatorname{O}(0)\)、\(\operatorname{U}(0)\) 均理解为平凡群。统一记 \(\mathbb F=\mathbb R\) 或 \(\mathbb C\)。在一条直线 \(L\) 处，有自然识别
+	分母按相应的块对角矩阵嵌入，\(\operatorname{O}(0)\)、\(\operatorname{U}(0)\) 均理解为平凡群。统一记 \(\mathbb F=\mathbb R\) 或 \(\mathbb C\)，\(e_0=(1,0,\ldots,0)\in\mathbb F^{n+1}\)。在直线 \(L\in\mathbb{FP}^n\) 处，有自然识别
 	\[
 		\mathrm{T}_L\mathbb{FP}^n\simeq\operatorname{Hom}_{\mathbb F}(L,\mathbb F^{n+1}/L)
 		\simeq\operatorname{Hom}_{\mathbb F}(L,L^\perp),
 	\]
-	第二个识别使用标准内积。对 \(L=\mathbb Fe_0\)，将 \(A\) 识别为 \(v=Ae_0\)，稳定子 \(\operatorname{diag}(\lambda,B)\) 作用为 \(v\mapsto Bv\lambda^{-1}\)。实内积 \(\operatorname{Re}(v^*w)\) 因而给出射影空间上的不变 Riemann 度量。
+	第二个识别使用标准内积，复情形的切空间先作为实向量空间理解。对 \(L=\mathbb Fe_0\)，用 \(v=Ae_0\) 表示切向量 \(A:L\to L^\perp\)，稳定子 \(\operatorname{diag}(\lambda,B)\) 的作用为 \(v\mapsto Bv\lambda^{-1}\)。实内积 \(\operatorname{Re}(v^*w)\) 因而给出射影空间上的不变 Riemann 度量。
 \end{proposition}
 \begin{proof}
-	正交或酉变换可以把任意单位向量送到另一单位向量，所以在直线上传递。固定 \(\mathbb Fe_0\) 的变换也保持其正交补，恰为所列块对角矩阵。矩阵作用在射影图中由线性分量相除写出，分母在选定图域非零，故光滑。由\cref{g1:prop:transitive-action-model}，两种集合上的轨道对应都提升为所述微分同胚。
+	把单位向量补成正交单位基，便知正交群或酉群可把任意单位向量送到另一单位向量，故在直线上也传递。保持 \(\mathbb Fe_0\) 的变换将 \(e_0\) 送到 \(\lambda e_0\)，其中 \(|\lambda|=1\)，同时保持 \((\mathbb Fe_0)^\perp\)，故稳定子恰为所列的块对角群。矩阵作用在射影图中由线性分量相除写出，分母在所选图域内非零，故作用光滑。由\cref{g1:prop:transitive-action-model}，将陪集 \(gH\) 送到直线 \(g(\mathbb Fe_0)\) 就得到上述微分同胚，其中 \(H\) 是相应的稳定子。
 
-	先在 \(L\) 的某个补空间 \(Q\) 中描述邻近直线。凡投影到 \(L\) 非零的直线都唯一写成 \(\{w+A(w):w\in L\}\)，其中 \(A\in\operatorname{Hom}_{\mathbb F}(L,Q)\)。这正是以 \(L\) 为坐标原点的射影图。因此过 \(L\) 的曲线 \(A(t)\)、\(A(0)=0\) 的切向量为 \(A'(0)\)。把 \(A'(0)w\) 取模 \(L\)，便消除了补空间选择，得到第一个自然识别；取 \(Q=L^\perp\) 得第二个识别。
+	任取直线 \(L\)，选补空间 \(Q\) 使 \(\mathbb F^{n+1}=L\oplus Q\)。沿 \(Q\) 投影到 \(L\) 非零的直线，恰好能唯一写成线性映射 \(A:L\to Q\) 的图 \(\{x+Ax:x\in L\}\)。取 \(L\) 的一个基向量，再接上 \(Q\) 的一组基，就看出 \(A\) 的分量正是这组基下的射影坐标，与原射影图的转换是线性分量之比。
 
-	稳定子将图中向量 \(w+A(w)\) 送到 \(\lambda w+B A(w)\)，改以 \(w'=\lambda w\) 作参数，新的线性映射为 \(B A\lambda^{-1}\)。于是基点切向量变为 \(Bv\lambda^{-1}\)。因为 \(B\) 正交或酉且 \(|\lambda|=1\)，它保持 \(\operatorname{Re}(v^*w)\)。\cref{g1:prop:invariant-tensor-isotropy}给出不变度量。
+	设过 \(L\) 的光滑曲线 \(L(t)\) 在此图中写成 \(A(t)\)，\(A(0)=0\)。对 \(x\in L\)，任取光滑向量曲线 \(w(t)\in L(t)\) 使 \(w(0)=x\)。写 \(w(t)=x(t)+A(t)x(t)\)，其中 \(x(t)\) 是 \(w(t)\) 在 \(L\) 上的投影。于是
+	\[
+		w'(0)=x'(0)+A'(0)x,\qquad w'(0)+L=A'(0)x+L.
+	\]
+	所以 \(w'(0)+L\) 与 \(w(t)\) 的选择无关。反过来，取 \(w(t)=x+A(t)x\) 总能实现这个取值。由于 \(Q\to\mathbb F^{n+1}/L\) 是线性同构，这一公式把坐标切向量 \(A'(0)\) 同构地送到映射 \(x\mapsto w'(0)+L\)。右边只用到曲线 \(L(t)\) 和商空间，故不依赖补空间。取 \(Q=L^\perp\) 得第二个识别。
+
+	在 \(L=\mathbb Fe_0\) 处，稳定子将 \(x+Ax\) 送到 \(\lambda x+BAx\)。改用 \(x'=\lambda x\) 作参数，图映射变为 \(BA\lambda^{-1}\)。这个变换对 \(A\) 线性，因此在 \(A=0\) 处的微分就是它本身，对切向量的作用为 \(v\mapsto Bv\lambda^{-1}\)。由于 \(B^*B=I\) 且 \(|\lambda|=1\)，它保持 \(\operatorname{Re}(v^*w)\)。由\cref{g1:prop:invariant-tensor-isotropy}即得不变度量。
 \end{proof}
 
-这个度量还能直接算到坐标中。取射影图 \([1:z]\)，\(z\in\mathbb F^n\)，以 \(u,v\in\mathbb F^n\) 表示坐标切向量，令 \(r=1+z^*z\)。曲线 \([1:z+tu]\) 的代表向量为 \(w(t)=(1,z+tu)\)，速度为 \((0,u)\)。先把速度投影到 \(w(0)^\perp\)，再除以 \(|w(0)|\)，便得到定义在单位线向量上的切映射。故
+下面在射影图 \([1:z]\) 中计算这个度量。记 \(z\in\mathbb F^n\)、\(w=(1,z)\)、\(r=w^*w=1+z^*z\)，则 \(P=I-ww^*/r\) 是到 \(w^\perp\) 的正交投影。对坐标切向量 \(u\in\mathbb F^n\)，曲线 \([1:z+tu]\) 的代表向量在 \(t=0\) 处的速度为 \((0,u)\)。由刚才的切空间公式，对应的线性映射将 \(w\) 送到 \(P(0,u)\)，因而将单位向量 \(w/\sqrt r\) 送到 \(P(0,u)/\sqrt r\)。对任意 \(u,v\in\mathbb F^n\)，用 \(P^*P=P\) 便得
 \begin{equation}\label{g1:eq:projective-invariant-metric}
-	g_z(u,v)=\operatorname{Re}\frac{r\,u^*v-(u^*z)(z^*v)}{r^2}.
+	g_z(u,v)=\frac1r\operatorname{Re}\bigl((0,u)^*P(0,v)\bigr)
+	=\operatorname{Re}\frac{r\,u^*v-(u^*z)(z^*v)}{r^2}.
 \end{equation}
-分母中的两次归一化分别来自正交投影和线向量的长度。由 Cauchy--Schwarz 不等式，分子在 \(u=v\ne0\) 时至少为 \(|u|^2>0\)，所以公式也直接显示正定性。实情形的 \(S^n\to\mathbb{RP}^n\) 是局部等距映射：单位代表 \(p\) 处的速度 \(u\perp p\) 对应 \(A(p)=u\)，内积没有改变。复情形还要去掉相位方向 \(ip\)，因此不能把奇维球面上的所有切向量直接当作射影切向量。
+由 Cauchy--Schwarz 不等式，\(r|u|^2-|u^*z|^2\ge|u|^2\)，所以公式也直接显示正定性。在实情形，若 \(p\) 为直线 \(L\) 的单位生成元，球面的切向量 \(u\perp p\) 所对应的映射 \(A:L\to L^\perp\) 满足 \(A(p)=u\)，内积保持不变。因此 \(S^n\to\mathbb{RP}^n\) 是局部等距映射。在复情形，沿曲线 \(e^{it}p\) 代表的直线不变，故球面切向量 \(ip\) 被投影微分送到零。球面切向量 \(u\) 已满足 \(\operatorname{Re}(p^*u)=0\)，若再要求它垂直于 \(ip\)，就有 \(\operatorname{Im}(p^*u)=0\)。这两个条件合起来恰好是 \(p^*u=0\)。因此投影微分在这部分切向量上才给出到射影切空间的线性等距同构。
 
 \subsection{Grassmann 流形的切空间与维数}
 \label{g1:subsec:1703:05}
 
-\cref{g1:def:grassmannian}已经把 \(\operatorname{Gr}(k,V)\) 定义为 \(V\) 中所有 \(k\) 维线性子空间的集合，\subsecref{g1:subsec:0206:02}还用矩阵的非零子式给出了局部参数。现在要说明这些参数怎样组成光滑流形，以及一个子空间的“无穷小移动”是什么。我们继续允许 \(\mathbb F=\mathbb R\) 或 \(\mathbb C\)，并把 \(k=0\) 的情形补入约定：它只有零子空间这一个点。
+\cref{g1:def:grassmannian}把 \(\operatorname{Gr}(k,V)\) 定义为 \(V\) 中所有 \(k\) 维线性子空间的集合，\subsecref{g1:subsec:0206:02}又用非零子式给出了局部参数。现在要说明这些参数怎样构成光滑坐标。与射影空间中的直线一样，一个子空间沿曲线移动时，子空间内的向量也可以随之移动。怎样从向量的速度中分出真正反映子空间变化的部分？以下仍取 \(\mathbb F=\mathbb R\) 或 \(\mathbb C\)，并补入 \(k=0\) 的情形，规定 \(\operatorname{Gr}(0,V)=\{\{0\}\}\)。
 
 \begin{theorem}\termidx[Grassmannliuxing]{Grassmann 流形}\foreignidx{Grassmann manifold}\label{g1:thm:grassmann-homogeneous-model}
-	设 \(\mathbb F=\mathbb R\) 或 \(\mathbb C\)，\(n\ge0\) 及 \(0\leq k\leq n\) 均为整数，\(V=\mathbb F^n\)，分别赋予标准 Euclid 内积或标准 Hermitian 内积。则 \(\operatorname{Gr}(k,V)\) 有自然的紧光滑流形结构，并有等变微分同胚
+	设 \(\mathbb F=\mathbb R\) 或 \(\mathbb C\)，\(n,k\) 为整数，\(0\le k\le n\)。给 \(V=\mathbb F^n\) 取标准 Euclid 内积或标准 Hermitian 内积。所有 \(k\) 维 \(\mathbb F\) 线性子空间组成的 \(\operatorname{Gr}(k,V)\) 有自然的紧光滑流形结构，称为 Grassmann 流形。在正交群或酉群的标准作用下，有等变微分同胚
 	\begin{align*}
 		\operatorname{Gr}(k,\mathbb R^n)&\simeq\operatorname{O}(n)/(\operatorname{O}(k)\times\operatorname{O}(n-k)),\\
 		\operatorname{Gr}(k,\mathbb C^n)&\simeq\operatorname{U}(n)/(\operatorname{U}(k)\times\operatorname{U}(n-k)).
 	\end{align*}
-	它们的实维数分别为 \(k(n-k)\)、\(2k(n-k)\)。在任意 \(W\in\operatorname{Gr}(k,V)\) 处，有自然同构
+	分母均按块对角矩阵嵌入，零维因子理解为平凡群。两个流形的实维数分别为 \(k(n-k)\)、\(2k(n-k)\)。在任意 \(W\in\operatorname{Gr}(k,V)\) 处，有自然同构
 	\begin{equation}\label{g1:eq:grassmann-tangent}
 		\mathrm{T}_W\operatorname{Gr}(k,V)
 		\simeq\operatorname{Hom}_{\mathbb F}(W,V/W).
@@ -253,74 +310,104 @@
 	复情形右边的复向量空间在此先作为实向量空间理解；其复维数为 \(k(n-k)\)。
 \end{theorem}
 \begin{proof}
-	记 \(E=\mathbb F^k\oplus0\)、\(Q=0\oplus\mathbb F^{n-k}\)。给任意 \(k\) 维子空间选正交单位基并补成 \(V\) 的正交单位基，可见正交群或酉群在所有这样的子空间上传递。保持 \(E\) 的等距线性映射也保持 \(Q=E^\perp\)，稳定子恰好为块对角群 \(H\)。它是闭子群，所以\cref{g1:thm:homogeneous-space}先在 \(G/H\) 上给出光滑结构。集合双射 \(gH\mapsto gE\) 将这个结构赋予 Grassmann 空间；\(G\) 紧，故它也紧。
+	当 \(k=0\) 或 \(k=n\) 时，只存在一个这样的子空间，右边的商也只有一点，切空间与\eqref{g1:eq:grassmann-tangent}右侧都为零。以下设 \(0<k<n\)，记 \(E=\mathbb F^k\oplus0\)、\(Q=0\oplus\mathbb F^{n-k}\)，用 \(G\) 表示相应的正交群或酉群。给任意 \(k\) 维子空间选一组正交单位基，再补成 \(V\) 的正交单位基，便知 \(G\) 在这些子空间上传递。保持 \(E\) 的变换也保持 \(Q=E^\perp\)，故 \(E\) 的稳定子恰好为所列的块对角群 \(H\)。它是闭子群，由\cref{g1:thm:homogeneous-space}，\(G/H\) 有自然光滑结构。通过集合双射 \(gH\mapsto gE\) 把这一结构赋予 \(\operatorname{Gr}(k,V)\)。因 \(G\) 紧，商空间也紧。
 
-	为了辨认这套结构，考虑所有投影到 \(E\) 为同构的子空间。它们恰好是线性映射 \(A:E\to Q\) 的图：
+	接着验证这个结构与矩阵参数相容。记 \(\pi_E,\pi_Q\) 为沿分解 \(V=E\oplus Q\) 的两个投影。若 \(\pi_E|_W:W\to E\) 可逆，令 \(A=\pi_Q\circ(\pi_E|_W)^{-1}\)，便得到唯一的线性映射 \(A:E\to Q\)，使 \(W\) 等于它的图
 	\begin{equation}\label{g1:eq:grassmann-graph-chart}
 		W_A=\{x+Ax:x\in E\}.
 	\end{equation}
-	存在性是先用到 \(E\) 的投影把 \(W\) 参数化，唯一性来自每个 \(x\) 只有一个相应图向量。若 \(g\in G\) 的前 \(k\) 列按 \(E\oplus Q\) 写成 \(\binom{a}{c}\)，则此投影可逆恰好等价于 \(a\) 可逆，此时 \(A=ca^{-1}\)。该条件在 \(G\) 中开，且对右乘 \(H\) 不变；商投影是开映射，所以这些子空间组成 \(G/H\) 的开集。用商的光滑局部截面代入 \(ca^{-1}\)，可知图坐标光滑。
+	反过来，投影 \(\pi_E|_{W_A}\) 的逆正是 \(x\mapsto x+Ax\)。若 \(W=gE\)，将 \(g\in G\) 的前 \(k\) 列按 \(E\oplus Q\) 分块写成 \(\left(\begin{smallmatrix}a\\c\end{smallmatrix}\right)\)，则 \(W\) 中向量的分量为 \((ax,cx)\)。于是 \(\pi_E|_W\) 可逆当且仅当 \(a\) 可逆，此时 \(A=ca^{-1}\)。这个可逆条件在 \(G\) 上确定一个开集，且不随代表元的选择而改变。由于商映射是开映射，相应的子空间组成 \(G/H\) 的开集。取商映射的光滑局部截面，把局部光滑选出的 \(g\) 代入 \(ca^{-1}\)，就知 \(W\mapsto A\) 光滑。
 
-	反向，对块矩阵 \(\left(\begin{smallmatrix}I&0\\A&I\end{smallmatrix}\right)\) 的列依次作正交归一化，得到 \(g(A)\in G\)，其前 \(k\) 列仍张成 \(W_A\)。这个矩阵处处可逆，故每一步减去前面投影后的向量不为零；各步只用光滑加减、内积与正数平方根，因此 \(g(A)\) 光滑依赖 \(A\)。于是 \(A\mapsto g(A)H\) 光滑，确为上述坐标的逆。更换 \(E\oplus Q\) 的坐标后，若同一个向量的分量按固定可逆块矩阵 \(\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\) 变换，则
+	为验证反向映射光滑，对块矩阵
+	\[
+		\begin{pmatrix}I&0\\ A&I\end{pmatrix}
+	\]
+	的列依次作正交归一化，得到 \(g(A)\in G\)，其前 \(k\) 列仍张成 \(W_A\)。原矩阵可逆，故每一步减去前面各列上的正交投影后，余下向量的长度都非零。所用的运算包括内积、加减、对正数开平方和除以正数，都光滑依赖于实坐标。因此 \(A\mapsto g(A)H\) 光滑，确为上述坐标的逆。
+
+	换用另一组分解和基。若向量分量由固定可逆块矩阵 \(\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\) 变换，则 \((x,Ax)\) 的新分量为 \(((a+bA)x,(c+dA)x)\)。当且仅当 \(a+bA\) 可逆时，所得子空间仍能写成新分解下的图，图坐标为
 	\begin{equation}\label{g1:eq:grassmann-chart-transition}
 		A'=(c+dA)(a+bA)^{-1}.
 	\end{equation}
-	交叠条件恰是 \(a+bA\) 可逆，因此转换光滑；复情形还由复有理函数给出。各坐标 \(k\) 平面对应的这类图覆盖全空间，因为任意秩为 \(k\) 的基矩阵总有一个非零 \(k\) 阶子式。这也恢复了\chapref{g1:ch:02}的矩阵参数，说明上述结构与那些图坐标相容。图空间 \(\operatorname{Hom}_{\mathbb F}(E,Q)\) 给出所述维数。
+	因此转换光滑，复情形还由分母不为零的复有理函数给出。让 \(E\) 遍取由 \(k\) 个标准基向量张成的坐标子空间，并取其余标准基向量张成的 \(Q\)。所得的图覆盖全空间，因为任一以 \(W\) 的一组基为列的矩阵总有非零的 \(k\) 阶子式。\subsecref{g1:subsec:0206:02}用行向量写基，归一化后得到 \([I_k\mid Z]\)。这里写成分块矩阵 \(\left(\begin{smallmatrix}I_k\\A\end{smallmatrix}\right)\)，所以 \(A=Z^{\mathsf T}\)，复情形也只取转置。由图坐标的转换公式，任意分解所得的图都与这套图册相容，因而光滑结构不依赖于所选内积。矩阵 \(A\) 有 \(k(n-k)\) 个 \(\mathbb F\) 分量，由此得到所述维数。
 
-	最后在任意 \(W\) 处选补空间并取以 \(W\) 为原点的图坐标。若 \(W(t)\) 是过 \(W\) 的光滑曲线，对 \(w\in W\) 取光滑向量曲线 \(w(t)\in W(t)\)、\(w(0)=w\)，规定其切向量对应的映射为
+	任取 \(W\)，选一个补空间 \(Q'\)，用 \(V=W\oplus Q'\) 所给的图坐标研究 \(W\) 附近的曲线。设 \(W(t)\) 为光滑曲线，\(W(0)=W\)，在这个图中的坐标为 \(A(t)\)，于是 \(A(0)=0\)。对 \(w\in W\)，任选光滑向量曲线 \(w(t)\in W(t)\)，满足 \(w(0)=w\)。例如可取 \(w(t)=w+A(t)w\)。我们把 \(W(t)\) 在零点的切向量对应到映射
 	\[
 		w\longmapsto w'(0)+W\in V/W.
 	\]
-	这与向量曲线的选择无关：两种选择之差 \(v(t)\in W(t)\) 满足 \(v(0)=0\)，用 \(W(t)\) 的一组光滑基写为 \(\sum_i b_i(t)e_i(t)\)，有 \(b_i(0)=0\)，故 \(v'(0)=\sum_i b_i'(0)e_i(0)\in W\)。若图坐标为 \(A(t)\)、\(A(0)=0\)，可取 \(w(t)=w+A(t)w\)，所得映射就是 \(w\mapsto A'(0)w+W\)。因此它线性、仅依赖切向量，而且给出同构；模 \(W\) 的描述同时表明不依赖补空间。\(k=0\) 或 \(k=n\) 时只有一个子空间，图空间及切空间均为零，结论仍成立。
+	要检验它与 \(w(t)\) 的选择无关，只须把 \(w(t)\) 写成 \(x(t)+A(t)x(t)\)，其中 \(x(t)\) 是沿 \(Q'\) 投影到 \(W\) 的光滑曲线。因 \(A(0)=0\)，有
+	\[
+		w'(0)=x'(0)+A'(0)w,\qquad x'(0)\in W.
+	\]
+	所以取模 \(W\) 后只留下 \(A'(0)w+W\)。这说明所得映射对 \(w\) 为 \(\mathbb F\) 线性，而且只依赖曲线的切向量 \(A'(0)\)。由 \(Q'\to V/W\) 是线性同构，可知上述对应为同构。最初的公式 \(w\mapsto w'(0)+W\) 不涉及补空间，故此同构是自然的。
 \end{proof}
 
 \input{Figures/Chapter17-GrassmannGraph}
 
-\cref{g1:fig:grassmann-graph}表示图坐标的几何意义。我们固定横向的 \(E\)，让子空间 \(W_A\) 倾斜；坐标 \(A\) 记录每个 \(x\in E\) 需要补上的竖向分量。图中只有一个横向和一个竖向维度，但同一构造适用于任意 \(k,n\)。切向量记录的是斜率映射的变化率，而非对子空间内的每个向量任意指定一个独立移动。
+\cref{g1:fig:grassmann-graph}画出了 \(E\) 和 \(Q\) 都是一维时的情形。固定横向分量 \(x\)，子空间 \(W_A\) 中相应点的纵向分量为 \(Ax\)。当 \(A\) 变化时，切向量记录的是这个线性映射的变化率。若同时允许 \(x\) 在 \(E\) 中移动，相应的速度分量 \((x'(0),A(0)x'(0))\) 属于 \(W_{A(0)}\)，在取模后就消失了。
 
 \begin{proposition}\label{g1:prop:grassmann-invariant-metric}
-	设 \(\mathbb F=\mathbb R\) 或 \(\mathbb C\)，\(n\ge0\) 及 \(0\leq k\leq n\) 均为整数，\(V=\mathbb F^n\) 分别带标准 Euclid 内积或标准 Hermitian 内积。在 \(\operatorname{Gr}(k,V)\) 上取\cref{g1:thm:grassmann-homogeneous-model}的自然光滑结构，实、复情形分别考虑 \(\operatorname{O}(n)\)、\(\operatorname{U}(n)\) 的标准作用，并用正交投影将 \(\mathrm{T}_W\operatorname{Gr}(k,V)\simeq\operatorname{Hom}_{\mathbb F}(W,V/W)\) 识别为 \(\operatorname{Hom}_{\mathbb F}(W,W^\perp)\)。则
+	设 \(\mathbb F=\mathbb R\) 或 \(\mathbb C\)，\(n,k\) 为整数，\(0\le k\le n\)。给 \(V=\mathbb F^n\) 取标准 Euclid 内积或标准 Hermitian 内积，分别考虑 \(\operatorname{O}(n)\) 或 \(\operatorname{U}(n)\) 在 \(\operatorname{Gr}(k,V)\) 上的标准作用。对每个 \(W\in\operatorname{Gr}(k,V)\)，用正交投影把\eqref{g1:eq:grassmann-tangent}中的商空间 \(V/W\) 识别为 \(W^\perp\)，并以 \(S^*\) 表示 \(S\) 的伴随映射。则
 	\begin{equation}\label{g1:eq:grassmann-hilbert-schmidt}
 		g_W(S,T)=\operatorname{Re}\operatorname{tr}(S^*T),
 		\qquad S,T\in\operatorname{Hom}_{\mathbb F}(W,W^\perp),
 	\end{equation}
-	定义光滑不变 Riemann 度量。稳定子 \(\operatorname{diag}(C,D)\) 的切表示为 \(T\mapsto DTC^{-1}\)。在 \(\dim_{\mathbb F}E=k\) 的正交分解 \(V=E\oplus Q\) 所给的图坐标 \(A:E\to Q\) 中，对坐标切向量 \(U_1,U_2:E\to Q\)，该度量为
+	定义光滑不变 Riemann 度量。若稳定子元素在 \(W\oplus W^\perp\) 下写成 \(\operatorname{diag}(C,D)\)，则其切表示为 \(T\mapsto DTC^{-1}\)。给定正交分解 \(V=E\oplus Q\)，其中 \(\dim_{\mathbb F}E=k\)，记图坐标为 \(A:E\to Q\)。对坐标切向量 \(U_1,U_2:E\to Q\)，这个度量的表达式为
 	\begin{equation}\label{g1:eq:grassmann-chart-metric}
 		g_A(U_1,U_2)=\operatorname{Re}\operatorname{tr}
 		\bigl((I+A^*A)^{-1}U_1^*(I+AA^*)^{-1}U_2\bigr).
 	\end{equation}
 \end{proposition}
 \begin{proof}
-	稳定子将 \(x+Tx\) 送到 \(Cx+DTx\)，用 \(x'=Cx\) 改写，图映射变为 \(DTC^{-1}\)，在 \(T=0\) 处也就是所述切表示。由于 \(C,D\) 正交或酉，
+	先看以 \(W\) 为原点的图坐标。稳定子将 \(x+Tx\) 送到 \(Cx+DTx\)，用 \(x'=Cx\) 改写，图映射就变为 \(DTC^{-1}\)。它对 \(T\) 线性，所以在 \(T=0\) 处的微分也由同一公式给出。由于 \(C,D\) 正交或酉，
 	\[
 		\operatorname{tr}\bigl((DSC^{-1})^*(DTC^{-1})\bigr)
 		=\operatorname{tr}(CS^*TC^{-1})=\operatorname{tr}(S^*T).
 	\]
-	在正交单位基中，\(\operatorname{tr}(T^*T)\) 是 \(T\) 的所有矩阵分量的模平方之和，故为正定实内积。这是线性映射空间上的平方和内积。\cref{g1:prop:invariant-tensor-isotropy}把它延拓为光滑不变度量；等距变换把正交补送到正交补，所以延拓后的每点公式仍为\eqref{g1:eq:grassmann-hilbert-schmidt}。
+	取实部后，\(\operatorname{Re}\operatorname{tr}(S^*T)\) 对 \(S,T\) 实双线性且对称。在正交单位基中，\(\operatorname{tr}(T^*T)\) 是 \(T\) 的全部矩阵分量的模平方之和，故 \(T\ne0\) 时严格为正。由\cref{g1:prop:invariant-tensor-isotropy}，这个稳定子不变的正定内积唯一延拓为光滑不变度量。等距线性变换把正交补送到正交补，也把正交单位基送到正交单位基，所以延拓后的每点公式仍是\eqref{g1:eq:grassmann-hilbert-schmidt}。
 
-	为计算图坐标表达，设 \(S_0=I+A^*A\)、\(T_0=I+AA^*\)。图映射 \(x\mapsto(x,Ax)\) 将 \(W_A\) 的内积拉回为 \(x^*S_0y\)。坐标曲线 \(A+tU\) 中，图向量 \((x,(A+tU)x)\) 的速度为 \((0,Ux)\)。而
+	现在转到以 \(E\) 为原点的图中，在 \(W_A\) 处计算度量。若 \(k=0\) 或 \(k=n\)，切空间为零，公式两边都为零。其余情形记
+	\[
+		S_0=I+A^*A,\qquad T_0=I+AA^*.
+	\]
+	这两个矩阵分别在 \(E,Q\) 上正定。用 \(x\mapsto(x,Ax)\) 参数化 \(W_A\)，输入空间的 Gram 矩阵为 \(S_0\)，因为 \((x,Ax)^*(y,Ay)=x^*S_0y\)。对图坐标曲线 \(A+tU\)，向量 \((x,(A+tU)x)\) 的速度为 \((0,Ux)\)。由\eqref{g1:eq:grassmann-tangent}，要用 \(W_A^\perp\) 表示速度模 \(W_A\) 的类，只须求 \((0,Ux)\) 到 \(W_A^\perp\) 的正交投影。
+
+	向量 \((a,b)\) 与所有 \((x,Ax)\) 正交等价于 \(a+A^*b=0\)，故
 	\[
 		W_A^\perp=\{(-A^*b,b):b\in Q\}.
 	\]
-	若 \((0,Ux)\) 的正交投影为 \((-A^*b,b)\)，与任意 \((-A^*c,c)\) 作内积便得 \(c^*T_0b=c^*Ux\)，故 \(b=T_0^{-1}Ux\)。因此两个坐标速度 \(U_1,U_2\) 在输出空间的内积矩阵为 \(U_1^*T_0^{-1}U_2\)。输入空间的度量矩阵是 \(S_0\)，要取正交单位输入基的平方和，就需取 \(\operatorname{tr}(S_0^{-1}U_1^*T_0^{-1}U_2)\)；这可以把一组满足 \(B^*S_0B=I\) 的输入基代入后，用 \(BB^*=S_0^{-1}\) 直接核对。取实部即得\eqref{g1:eq:grassmann-chart-metric}。两个正定矩阵始终可逆，公式中的各项光滑，亦可直接看出整个图上的光滑性。
+	若 \((0,Ux)\) 的正交投影为 \((-A^*b,b)\)，将两者之差与任意 \((-A^*c,c)\) 作内积，得 \(c^*(Ux-T_0b)=0\)。因此 \(b=T_0^{-1}Ux\)。记所得投影为 \(P_U(x)\)。给 \(U_1,U_2\) 分别代入 \(b_i=T_0^{-1}U_i x\)，便得
+	\[
+		P_{U_1}(x)^*P_{U_2}(x)
+		=b_1^*T_0b_2=x^*U_1^*T_0^{-1}U_2x.
+	\]
+
+	最后要把上式对 \(W_A\) 的一组正交单位基求和。设这组基写成 \((x_j,Ax_j)\)，以 \(x_j\) 为列组成矩阵 \(B\)。由 \(B^*S_0B=I\)，得 \(BB^*=S_0^{-1}\)，所以
+	\[
+		\begin{aligned}
+			\sum_{j=1}^kP_{U_1}(x_j)^*P_{U_2}(x_j)
+			&=\operatorname{tr}(B^*U_1^*T_0^{-1}U_2B)\\
+			&=\operatorname{tr}(S_0^{-1}U_1^*T_0^{-1}U_2).
+		\end{aligned}
+	\]
+	取实部即得\eqref{g1:eq:grassmann-chart-metric}。这里两个逆矩阵分别来自对输入取正交单位基和把输出正交投影到 \(W_A^\perp\)。
 \end{proof}
 
-当 \(k=1\) 时，Grassmann 流形就是射影空间，\eqref{g1:eq:grassmann-chart-metric}化为\eqref{g1:eq:projective-invariant-metric}：恒等式 \((I+zz^*)^{-1}=I-zz^*/(1+z^*z)\) 可直接相乘验证。更一般地，\(\operatorname{Gr}(2,\mathbb R^4)\) 的一张图由一个 \(2\times2\) 实矩阵的四个分量参数化，实维数为四；\(\operatorname{Gr}(2,\mathbb C^4)\) 使用四个复参数，实维数为八。这里的四维或八维指的是“子空间组成的参数空间”的维数，不能与每个被参数化子空间本身的维数二混为一谈。
+取 \(k=1\)，则 \(\operatorname{Gr}(1,\mathbb F^n)=\mathbb{FP}^{n-1}\)。把 \(A\) 写成列向量 \(z\)，将 \((I+zz^*)^{-1}=I-zz^*/(1+z^*z)\) 代入\eqref{g1:eq:grassmann-chart-metric}，就得到\eqref{g1:eq:projective-invariant-metric}。再看 \(k=2\)、\(n=4\)。一张图中的子空间由一个 \(2\times2\) 矩阵表示，因此 \(\operatorname{Gr}(2,\mathbb R^4)\) 的实维数为四，\(\operatorname{Gr}(2,\mathbb C^4)\) 的实维数为八。这里计算的是所有这些子空间组成的流形的维数，每个子空间自身的 \(\mathbb F\) 维数仍为二。
 
 \ProseParagraphBreak
 
 上面的切表示可以直接用迹构造不变内积。对一般紧群的线性作用，只需把任意内积按本节的积分平均，便可用于后面的伴随表示和酉表示。
 
 \begin{proposition}\label{g1:prop:averaged-invariant-inner-product}
-	设 \(K\) 为有限维实紧 Lie 群，\(\rho:K\to\operatorname{GL}(V)\) 为有限维实或复光滑表示。实情形取 \(V\) 上正定实内积 \(b\)，复情形取正定 Hermitian 内积 \(b\)。记 \(\mu_K\) 为 \(K\) 上归一化不变密度，则
+	设 \(K\) 为有限维实紧 Lie 群，\(V\) 为有限维实或复向量空间，\(\rho:K\to\operatorname{GL}(V)\) 为光滑表示。实情形取 \(V\) 上的正定实内积 \(b\)，复情形取正定 Hermitian 内积 \(b\)。记 \(\mu_K\) 为 \(K\) 上的归一化不变密度。对 \(u,v\in V\)，令
 	\[
 		\langle u,v\rangle
 		=\int_K b(\rho(k)u,\rho(k)v)\,\mathrm{d}\mu_K(k)
 	\]
-	是同类型的 \(\rho(K)\) 不变正定内积。
+	则 \(\langle\cdot,\cdot\rangle\) 是与 \(b\) 同类型的 \(\rho(K)\) 不变正定内积。
 \end{proposition}
 \begin{proof}
-	实情形是\eqref{g1:eq:averaged-metric}对常系数度量和线性作用的应用。复情形逐实部和虚部积分，保留半双线性和 Hermitian 对称性。若 \(u\ne0\)，则每个 \(\rho(k)u\ne0\)，所以对角被积式处处为正。对任意 \(a\in K\)，将两输入换成 \(\rho(a)u,\rho(a)v\) 后，被积式成为 \(b(\rho(ka)u,\rho(ka)v)\)，右不变性给出原积分。
+	实情形是\eqref{g1:eq:averaged-metric}对常系数度量和线性作用的应用。复情形对实部和虚部分别积分，保留半双线性和 Hermitian 对称性。若 \(u\ne0\)，则每个 \(\rho(k)u\ne0\)，所以对角被积式处处为正。对任意 \(a\in K\)，将两输入换成 \(\rho(a)u,\rho(a)v\) 后，被积式成为 \(b(\rho(ka)u,\rho(ka)v)\)，右不变性给出原积分。
 \end{proof}
 
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

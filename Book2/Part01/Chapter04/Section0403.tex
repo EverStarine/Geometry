@@ -6,7 +6,7 @@
 % 纲要内容开始
 % 
 % * Alexander–Whitney 映射与 shuffle 映射
-% * 链同伦等价和符号
+% * Eilenberg–Zilber 定理
 % * 域及主理想整环上的 Künneth 定理
 % * Tor 项和积空间算例
 % 
@@ -15,38 +15,48 @@
 \section{空间乘积的同调}
 \label{g2:sec:0403}
 
-环面的两个圆周方向提示我们：一个空间里的圈和另一个空间里的圈相乘，应当形成高一维的圈。然而，两个奇异单形的乘积以 \(\Delta^p\times\Delta^q\) 为参数，并不是一条奇异 \(p+q\) 单形。要把这幅图像变成同调计算，需要先把参数空间的乘积拆成单形，再说明这个拆分与取边界相容。本节先解决这个几何问题，随后用\secref{g2:sec:0401}与\secref{g2:sec:0402}的代数解释乘积中额外出现的挠类。有关乘积和一般系数的进一步讨论见 \cite[第3.B节]{Hatcher2002}。
+把两条圆周相乘得到环面。若分别取绕行一周的一维圈，怎样用它们构造环面上的二维圈？一般地，\(p\) 维圈与 \(q\) 维圈的外积应当是一个 \((p+q)\) 维圈。困难在于两个奇异单形的乘积以 \(\Delta^p\times\Delta^q\) 为参数，要把它写成奇异链，还需将这个乘积分成单形，并给各项配上合适的符号。
+
+\ProseParagraphBreak
+
+反过来，能否用两个因子的同调算出积空间的全部同调？我们先用两个方向的链映射，把积空间的奇异链复形与\cref{g2:def:tensor-chain-complex}中的张量复形联系起来，再用\secref{g2:sec:0401}与\secref{g2:sec:0402}的代数方法，说明只取外积会遗漏哪些类。张量复形的计算可对照\cite[第3.B节，定理3B.5]{Hatcher2002}。
 
 \subsection{Alexander–Whitney 映射与 shuffle 映射}
 \label{g2:subsec:0403:01}
 
-本节的链构造允许 \(R\) 为任意含幺交换环；谈到 Künneth 短正合列\footnote{金尼特（Hermann Lorenz Künneth，1892--1975），德国数学家，研究积空间的 Betti 数与挠系数公式。这里的公式由因子的同调计算乘积的同调，并用挠项记录不能由张量积单独表达的部分。}时再要求 \(R\) 是主理想整环。记 \(C_*(X;R)=C_*(X;\mathbb Z)\otimes_{\mathbb Z}R\)，仍以全部奇异单形为基，使用非负次数的普通链复形。这里没有把退化单形置零：例如一条常值一维单形仍是一个链生成元。若 \(\sigma:\Delta^n\to X\)，则
+本节的链构造适用于任意含幺交换环 \(R\)。记 \(C_*(X;R)=C_*(X;\mathbb Z)\otimes_{\mathbb Z}R\)，使用非负次数的普通奇异链复形。这里保留所有退化单形，例如常值一单形仍是一个链生成元。记 \(\Delta^n\) 的顶点为 \(v_0,\ldots,v_n\)。对奇异单形 \(\sigma:\Delta^n\to X\) 及 \(0\le i_0<\cdots<i_k\le n\)，令
 \[
 	\sigma[i_0,\ldots,i_k]\coloneqq
 	\sigma\circ[v_{i_0},\ldots,v_{i_k}]
 \]
-表示沿相应仿射面映射限制；顶点总按列出的次序排列。
+右侧的仿射映射依次把 \(\Delta^k\) 的顶点送到 \(v_{i_0},\ldots,v_{i_k}\)。这样，\(\sigma[i_0,\ldots,i_k]\) 就是 \(\sigma\) 在这个有序面上的限制。
 
 \begin{definition}\label{g2:def:aw-shuffle}
-	设 \(X,Y\) 为拓扑空间，\(R\) 为含幺交换环。对奇异单形 \(s=(\sigma,\tau):\Delta^n\to X\times Y\)，定义\term[Alexander Whitney yingshe]{Alexander--Whitney 映射}[Alexander--Whitney map]\footnote{亚历山大（James Waddell Alexander，1888--1971），美国数学家，研究代数拓扑与结理论，提出 Alexander 多项式。惠特尼（Hassler Whitney，1907--1989），美国数学家，研究光滑流形的嵌入与特征类。这里的链映射把一个乘积单形分成前、后两段，是将几何乘积转为同调运算的链级构造。}
+	设 \(X,Y\) 为拓扑空间，\(R\) 为含幺交换环。考虑如下两个方向的 \(R\) 线性映射
+	\[
+		C_*(X\times Y;R)
+		\mathrel{\mathop{\rightleftarrows}^{\operatorname{AW}}_{\operatorname{sh}}}
+		C_*(X;R)\otimes_R C_*(Y;R).
+	\]
+	从左到右，对奇异单形 \(s=(\sigma,\tau):\Delta^n\to X\times Y\)，分别把 \(\sigma\) 和 \(\tau\) 限制到前 \(i+1\) 个顶点和后 \(n-i+1\) 个顶点所张成的面上。将这两个限制取张量，再对 \(i\) 求和。所得映射称为\term[Alexander Whitney yingshe]{Alexander--Whitney 映射}[Alexander--Whitney map]\footnote{亚历山大（James Waddell Alexander，1888--1971）和惠特尼（Hassler Whitney，1907--1989）都是美国数学家。前者研究代数拓扑和结理论，后者研究光滑流形的嵌入与特征类。这里的前后面公式也用于定义杯积。}。其公式为
 	\begin{equation}\label{g2:eq:aw-map}
 		\operatorname{AW}(s)
 		=\sum_{i=0}^n\sigma[0,\ldots,i]\otimes\tau[i,\ldots,n].
 	\end{equation}
-	反方向，对 \(\sigma:\Delta^p\to X\)、\(\tau:\Delta^q\to Y\)，考虑从 \((0,0)\) 到 \((p,q)\) 的格路径 \(w\)：每一步是向右的 \(H\) 或向上的 \(V\)。若路径依次经过 \((i_0,j_0),\ldots,(i_{p+q},j_{p+q})\)，令
+	从右到左，对 \(\sigma:\Delta^p\to X\)、\(\tau:\Delta^q\to Y\)，考虑从 \((0,0)\) 到 \((p,q)\) 的格路径 \(w\)，每步向右或向上走一个单位，分别记作 \(H\) 或 \(V\)。若 \(w\) 依次经过 \((i_0,j_0),\ldots,(i_{p+q},j_{p+q})\)，令
 	\[
 		\lambda_w=[(v_{i_0},v_{j_0}),\ldots,(v_{i_{p+q}},v_{j_{p+q}})]
 		:\Delta^{p+q}\longrightarrow\Delta^p\times\Delta^q.
 	\]
-	记 \(I(w)\) 为路径词中“一个 \(V\) 在一个 \(H\) 之前”的有序对数，定义\term[shuffle yingshe]{shuffle 映射}[shuffle map]
+	记 \(I(w)\) 为路径词中 \(V\) 排在 \(H\) 之前的字母对的个数。对所有这样的路径求带符号的和，得到\term[shuffle yingshe]{shuffle 映射}[shuffle map]
 	\begin{equation}\label{g2:eq:shuffle-map}
 		\operatorname{sh}(\sigma\otimes\tau)
 		=\sum_w(-1)^{I(w)}(\sigma\times\tau)\circ\lambda_w.
 	\end{equation}
-	两个公式均按 \(R\)-线性延拓。
+	两个公式都在所给的基上定义，并按 \(R\) 线性延拓。\symidx{\(\operatorname{AW},\operatorname{sh}\)：Alexander--Whitney 映射与 shuffle 映射}
 \end{definition}
 
-第一条公式把一条 \(n\) 单形在第 \(i\) 个顶点截开，前半段交给 \(X\)，后半段交给 \(Y\)，两段共享这个顶点；第二条公式按两个因子顶点增加的先后顺序切分乘积。符号的起点是“先列 \(X\) 的坐标，再列 \(Y\) 的坐标”的乘积定向，每次交换一个 \(X\) 方向和一个 \(Y\) 方向都改变一次符号。\symidx{\(\operatorname{AW},\operatorname{sh}\)：Alexander--Whitney 映射与 shuffle 映射}
+式\eqref{g2:eq:aw-map}中的两个面共有顶点 \(v_i\)，它们的维数之和为 \(n\)。式\eqref{g2:eq:shuffle-map}的符号来自乘积定向。先列 \(\Delta^p\) 中相邻顶点的差 \(v_i-v_{i-1}\)，再列 \(\Delta^q\) 中的相应向量，就得到乘积的正向基。沿路径 \(w\) 逐步取相邻顶点之差，只是把这两组向量交错排列。从先水平后竖直的次序变到路径的次序，置换的逆序数正是 \(I(w)\)。如\cref{g2:fig:shuffle-square}所示，在 \(p=q=1\) 时，两条路径给出的三角形在公共对角线上具有相同的参数化，乘上相反的系数后，这条内边就从边界中消去了。
 
 \begin{figure}[htbp]
 	\centering
@@ -73,59 +83,70 @@
 		\mathrel{\mathop{\rightleftarrows}^{\operatorname{AW}}_{\operatorname{sh}}}
 		C_*(X;R)\otimes_R C_*(Y;R),
 	\]
-	其中右侧的总微分为
+	右侧的总微分按式\eqref{g2:eq:tensor-differential}取为
 	\[
 		\mathrm{d}(a\otimes b)=\partial a\otimes b+(-1)^p a\otimes\partial b,
-		\qquad a\in C_p(X;R).
+		\quad a\in C_p(X;R),\ b\in C_q(Y;R).
 	\]
 \end{proposition}
 \begin{proof}
-	先核对 \(\operatorname{AW}\)。对\eqref{g2:eq:aw-map}取总边界，在前半段删去第 \(j\) 个顶点时系数为 \((-1)^j\)；在后半段删去原来的第 \(j\) 个顶点时，张量符号和面符号相乘也是 \((-1)^i(-1)^{j-i}=(-1)^j\)。那些不删去切分顶点的项，恰是先对 \(s\) 取边界、再作所有切分所得的项。余下两项成对出现：
+	先核对 \(\operatorname{AW}\)。对式\eqref{g2:eq:aw-map}取总边界。在前面 \([0,\ldots,i]\) 中删去原顶点 \(v_j\)，系数为 \((-1)^j\)。在后面 \([i,\ldots,n]\) 中删去 \(v_j\)，总微分的符号和面符号相乘仍为 \((-1)^i(-1)^{j-i}=(-1)^j\)。若 \(j\ne i\)，这就是先从 \(s\) 删去 \(v_j\)，再以保留下来的 \(v_i\) 为公共顶点取前后面所得的项。剩下的是删去公共顶点的项。对每个 \(1\le i\le n\)，其中有一对
 	\[
 		(-1)^i\sigma[0,\ldots,i-1]\otimes\tau[i,\ldots,n],
 		\qquad
 		(-1)^{i-1}\sigma[0,\ldots,i-1]\otimes\tau[i,\ldots,n].
 	\]
-	它们分别来自第 \(i\) 个切分的前段末面和第 \(i-1\) 个切分的后段首面，互相抵消。零维因子的边界取零，因而端点也没有遗漏。于是 \(\mathrm{d}\operatorname{AW}=\operatorname{AW}\partial\)。
+	第一项来自以 \(v_i\) 为公共顶点时在前面删去 \(v_i\)，第二项来自以 \(v_{i-1}\) 为公共顶点时在后面删去 \(v_{i-1}\)。它们互相抵消。零维面的边界为零，故 \(i=0\) 时的前面与 \(i=n\) 时的后面都不产生额外项。于是 \(\mathrm{d}\operatorname{AW}=\operatorname{AW}\partial\)。
 
-	再核对 \(\operatorname{sh}\)。先看参数空间。把 \(\Delta^p\) 写成 \(0\le x_1\le\cdots\le x_p\le1\)，把 \(\Delta^q\) 写成 \(0\le y_1\le\cdots\le y_q\le1\)。把两列坐标合并排序，得到保持每列原次序的一种交错，每种交错确定一个闭单形；相邻交错在某个 \(x_i=y_j\) 处相接。因此 \(\lambda_w\) 的像覆盖乘积，并且只沿共同的面相交。
+	再核对 \(\operatorname{sh}\)。先看格路径为什么给出一个剖分。用 \(\Delta^p\) 的重心坐标 \(t_0,\ldots,t_p\) 定义 \(x_i=t_0+\cdots+t_{i-1}\)（\(1\le i\le p\)），得到 \(0\le x_1\le\cdots\le x_p\le1\)。对 \(\Delta^q\) 同样取 \(y_j\)。合并两列坐标并按递增次序排列，保持每列内部的次序。每种排法对应一个闭单形，其顶点从所有坐标为 \(1\) 开始，按排列次序每次把一个坐标改为 \(0\)。将 \(x_i\) 改为 \(0\) 正好使第一个因子的顶点从 \(v_{i-1}\) 变为 \(v_i\)，对应一步 \(H\)。改变 \(y_j\) 则对应一步 \(V\)。因此所得单形恰是各 \(\lambda_w\) 的像，且覆盖整个乘积。若两个排法把某些坐标的先后次序颠倒，则在公共部分这些坐标必须相等。这些等式也足以描述交集，且在两个单形中都确定一个面。
 
-	边界相消也可直接从路径看出。若删去一个转角顶点，两条仅以 \(HV\)、\(VH\) 区别的路径给出同一个面；它们的 \(I(w)\) 相差一，面位置相同，所以系数相反。若删去水平直段上的顶点 \((i,j)\)，则得到 \(X\) 的第 \(i\) 个面上的 shuffle。去掉一步 \(H\) 后，逆序数减少 \(j\)，而被删顶点的位置是 \(i+j\)，所以总符号为
+	在路径的一个转角处删去顶点，仅在这里把 \(HV\) 与 \(VH\) 互换的两条路径给出顶点次序相同的面。删去的顶点位置相同，两个逆序数却相差一，故这两项相消。
+
+	若删去水平直段上的顶点 \((i,j)\)，路径在此处连续走了两步 \(H\)。跳过 \(\Delta^p\) 的顶点 \(v_i\)，将这两步合为一步，就得到 \(\sigma\) 的第 \(i\) 个面与 \(\tau\) 作 shuffle 时的一条路径 \(w'\)。反过来，在该路径中把跨过 \(v_i\) 的一步拆开就恢复了 \(w\)。被删去的一个 \(H\) 之前有 \(j\) 个 \(V\)，所以逆序数减少 \(j\)。被删顶点的位置为 \(i+j\)，故总符号为
 	\[
 		(-1)^{I(w)}(-1)^{i+j}=(-1)^{I(w')}(-1)^i.
 	\]
-	这正是 \(\operatorname{sh}(\partial\sigma\otimes\tau)\) 的符号。对竖直直段，去掉一步 \(V\) 使逆序数减少 \(p-i\)，故总符号为
+	这正是 \(\operatorname{sh}(\partial\sigma\otimes\tau)\) 的符号。若删去竖直直段上的顶点 \((i,j)\)，则将两步 \(V\) 合为一步得到 \(w'\)。去掉的 \(V\) 之后有 \(p-i\) 个 \(H\)，故总符号为
 	\[
 		(-1)^{I(w)}(-1)^{i+j}=(-1)^{I(w')}(-1)^{p+j},
 	\]
-	对应 \((-1)^p\operatorname{sh}(\sigma\otimes\partial\tau)\)。路径端点的删除属于相应因子的首面或末面，满足同一符号公式。这列尽了所有面，证明
+	对应 \((-1)^p\operatorname{sh}(\sigma\otimes\partial\tau)\)。若删去路径的起点或终点，去掉首步或末步即可。按这一步的方向，分别得到 \(\sigma\) 或 \(\tau\) 的首面或末面，上述逆序数计算仍成立。当 \(p=q=0\) 时两边的边界都为零。综上，
 	\[
 		\partial\operatorname{sh}(\sigma\otimes\tau)
 		=\operatorname{sh}(\partial\sigma\otimes\tau)
 			+(-1)^p\operatorname{sh}(\sigma\otimes\partial\tau).
 	\]
-	两个构造都只涉及参数单形的固定映射，故与任意 \(f:X\to X'\)、\(g:Y\to Y'\) 的复合相容，即具有自然性。
+	对连续映射 \(f:X\to X'\)、\(g:Y\to Y'\)，先限制到面或复合 \(\lambda_w\)，再作 \(f\times g\)，与先作 \(f,g\) 再用相应的参数映射，所得单形逐项相同。这就证明了自然性。
 \end{proof}
 
-\subsection{链同伦等价和符号}
+\subsection{Eilenberg–Zilber 定理}
 \label{g2:subsec:0403:02}
 
-\cref{g2:prop:aw-shuffle-chain-maps}得到两个方向的链映射。构造两个复合与恒等之间的链同伦，就能证明它们在同调上互逆。\cref{g2:prop:subdivision-chain-homotopy}提供了逐维构造的方法：先扣除低维面上已经构造的同伦，余下的差成为圈，再在标准模型中填充。乘积中的标准模型是两个单形的乘积及其张量链复形，下面先说明填充所需的条件。
+两个方向都有链映射，并不意味着它们严格互逆。例如，取非零系数环 \(R\)、一单形 \(\sigma:\Delta^1\to X\) 和点 \(y\in Y\)，将 \(y\) 也看作零单形，并记 \(c_y\) 为取值 \(y\) 的常值一单形。此时只有一条水平格路径，故
+\[
+	\operatorname{AW}\operatorname{sh}(\sigma\otimes y)
+	=\sigma[0]\otimes c_y+\sigma\otimes y.
+\]
+第一项在未归一化奇异链上并不为零。我们将证明两个复合都与相应的恒等映射链同伦，因而在同调上互逆。
+
+\ProseParagraphBreak
+
+\cref{g2:prop:subdivision-chain-homotopy}中的方法同样适用。先扣除低维面上已有的同伦，余下的差成为圈。只要在标准单形或它们的乘积中填充这些圈，就能沿给定的奇异单形把填充链送到任意空间。这是\term[wuhuan moxingfa]{无环模型法}[method of acyclic models]的基本思路。
 
 \begin{lemma}\label{g2:lem:product-model-homotopy}
-	设 \(R\) 为含幺交换环。源复形函子 \(F\) 取下列三种之一：
-	\[
-		C_*(X;R),\qquad
-		C_*(X\times Y;R),\qquad
-		C_*(X;R)\otimes_R C_*(Y;R).
-	\]
-	各次数的基元分别由标准模型 \(\Delta^n\)、\((\Delta^n,\Delta^n)\)、\((\Delta^p,\Delta^q)\) 的通用基元沿连续映射得到。设目标 \(G\) 是非负链复形函子，在每个所需模型上带有到 \(R\) 的增广，且增广复形无同调。若自然链映射 \(f,g:F\to G\) 在零次保持相同的增广，则存在自然链同伦
+	设 \(R\) 为含幺交换环。考虑下列三个取值于非负 \(R\) 模链复形的函子 \(F\) 中的一个。第一个以拓扑空间和连续映射为对象和态射，后两个以两个拓扑空间组成的有序对为对象、以逐分量的连续映射为态射。各函子都使用保留退化单形的奇异链。以下同时列出模型 \(M\) 中的基元 \(e\) 以及由它得到一般基元的方法。
+	\begin{enumerate}
+		\item \(F(X)=C_*(X;R)\)。取 \(M=\Delta^n\)，\(e=\operatorname{id}_{\Delta^n}\)。沿 \(\sigma:\Delta^n\to X\) 推前，即得 \(\sigma\)。
+		\item \(F(X,Y)=C_*(X\times Y;R)\)。取 \(M=(\Delta^n,\Delta^n)\)，\(e\) 为对角单形 \(t\mapsto(t,t)\)。沿 \((\sigma,\tau)\) 给出的积映射推前，即得 \(t\mapsto(\sigma(t),\tau(t))\)。
+		\item \(F(X,Y)=C_*(X;R)\otimes_R C_*(Y;R)\)。对每对 \(p,q\ge0\)，取 \(M=(\Delta^p,\Delta^q)\)，\(e=\operatorname{id}_{\Delta^p}\otimes\operatorname{id}_{\Delta^q}\)。沿 \((\sigma,\tau)\) 推前，即得次数为 \(p+q\) 的 \(\sigma\otimes\tau\)。
+	\end{enumerate}
+	设 \(G\) 与 \(F\) 的定义域、值域范畴相同。对相应的每个模型 \(M\)，设 \(G(M)\) 有增广 \(\varepsilon_M:G_0(M)\to R\)，且增广后的复形正合。若自然链映射 \(f,g:F\to G\) 在每个模型上满足 \(\varepsilon_M f_0(M)=\varepsilon_M g_0(M)\)，则存在自然链同伦 \(K\)，使
 	\[
 		g-f=\mathrm{d}K+K\mathrm{d}.
 	\]
 \end{lemma}
 \begin{proof}
-	令 \(K_{-1}=0\)。设低于 \(n\) 次的 \(K\) 已经自然地定义，并满足同伦等式。在次数 \(n\) 的一个通用基元 \(e\) 所在模型 \(M\) 上，置
+	令 \(K_{-1}=0\)。设低于 \(n\) 次的 \(K\) 已经自然地定义，并满足同伦等式。在任一 \(n\) 次模型基元 \(e\in F_n(M)\) 所属的模型 \(M\) 上，置
 	\[
 		u=(g-f)e-K\mathrm{d}e.
 	\]
@@ -133,26 +154,56 @@
 	\[
 		\mathrm{d}u=(g-f)\mathrm{d}e-\mathrm{d}K\mathrm{d}e=0.
 	\]
-	当 \(n=0\) 时应读作增广为零，这来自 \(f,g\) 的增广相同。模型增广无同调，故可选 \(v\in G_{n+1}(M)\) 使 \(\mathrm{d}v=u\)。只在这个固定模型上作一次选择，定义 \(Ke=v\)。每个实际基元唯一地由其参数映射 \(h:M\to(X,Y)\) 给出，定义 \(K(h_*e)=h_*v\)，再线性延拓。这样既得到同伦等式，也得到对 \(X,Y\) 中映射的自然性，因为后复合只把 \(h_*\) 换成新的复合推前。逐次归纳即可。
+	当 \(n=0\) 时，还要用 \(\varepsilon_M(g-f)e=0\) 得到 \(\varepsilon_M u=0\)。由增广后的正合性，对每个模型基元选定一个 \(v\in G_{n+1}(M)\) 使 \(\mathrm{d}v=u\)。
 
-	\(K\mathrm{d}e\) 已经把所有低维面的贡献纳入待填圈，所以新选择自动满足所需边界等式。退化单形也是各次数自由基中的普通成员，同样按上述方式定义其像。
+	对任一对象 \(A\)，\(F_n(A)\) 中每个基元都唯一地写成 \(F(h)e\)。在前两种情形，\(h\) 由单形本身或它的两个分量确定。在第三种情形，基元所在的直和项确定 \(p,q\)，其两个单形确定 \(h\)。因此可定义
+	\[
+		K_A(F(h)e)=G(h)v
+	\]
+	并按 \(R\) 线性延拓。退化单形也按同一规则处理。由 \(f,g\) 和低次 \(K\) 的自然性，
+	\[
+		\mathrm{d}K_A(F(h)e)=G(h)u
+		=(g_A-f_A)F(h)e-K_A\mathrm{d}(F(h)e).
+	\]
+	若再复合态射 \(a:A\to A'\)，两种次序都把基元送到 \(G(a\circ h)v\)，故新定义的 \(K\) 也自然。
 \end{proof}
 
-单形及单形的乘积都是非空凸集，可以向固定点作锥来填圈。若 \(L\) 是非空凸集，固定 \(a\in L\)，把每条奇异单形向 \(a\) 作锥，得到 \(h:C_n(L;R)\to C_{n+1}(L;R)\)。其参数式是在新顶点处取 \(a\)，其余点沿直线连接 \(a\) 与原单形；连续性来自单形像紧以及凸性。与\cref{g2:prop:subdivision-chain-homotopy}中使用的锥边界计算相同，
-\[
-	\partial h+h\partial=\operatorname{id}-i\varepsilon,
-\]
-其中 \(\varepsilon:C_*(L;R)\to R\) 在零次为系数和、正次数为零，\(i(1)\) 是顶点 \(a\)。因此 \(C_*(\Delta^p\times\Delta^q;R)\) 的增广无同调。对 \(C_*(\Delta^p;R)\otimes C_*(\Delta^q;R)\)，分别取收缩 \(h_1,h_2\) 及投影 \(P_i=i_i\varepsilon_i\)，则
-\[
-	H=h_1\otimes\operatorname{id}+P_1\otimes h_2,
-	\qquad
-	\mathrm{d}H+H\mathrm{d}
-	=\operatorname{id}-P_1\otimes P_2.
-\]
-第二项只在第一因子次数为零时非零；按张量总微分展开，第一项给出 \((\operatorname{id}-P_1)\otimes\operatorname{id}\)，第二项给出 \(P_1\otimes(\operatorname{id}-P_2)\)，混合项相消。故这个模型也满足引理的条件。
+为了应用这个引理，需要分别在乘积的奇异链复形和两个因子的张量复形中填圈。
 
-\begin{theorem}[Eilenberg--Zilber 定理]\label{g2:thm:eilenberg-zilber}
-	对任意拓扑空间 \(X,Y\) 和含幺交换环 \(R\)，Alexander--Whitney 映射与 shuffle 映射互为自然的链同伦逆：
+\begin{lemma}\label{g2:lem:product-model-contraction}
+	设 \(R\) 为含幺交换环，\(p,q\ge0\)。复形 \(C_*(\Delta^p\times\Delta^q;R)\) 及 \(C_*(\Delta^p;R)\otimes_R C_*(\Delta^q;R)\) 在零次按系数和增广后都正合。
+\end{lemma}
+\begin{proof}
+	单形及单形的乘积都是非空凸集。若 \(L\) 是 Euclid 空间中的非空凸集，取 \(a\in L\)，将每个奇异单形 \(\sigma:\Delta^n\to L\) 向 \(a\) 作锥。具体地，令 \(h\sigma\) 在新顶点 \(t_0=1\) 处取值 \(a\)，其余点取值
+	\[
+		(h\sigma)(t_0,\ldots,t_{n+1})
+		=t_0a+(1-t_0)\sigma\left(\frac{t_1}{1-t_0},\ldots,
+			\frac{t_{n+1}}{1-t_0}\right).
+	\]
+	凸性保证取值在 \(L\) 中，\(\sigma\) 的像紧且有界，保证 \(h\sigma\) 在新顶点处连续。将 \(h\) 按 \(R\) 线性延拓。记 \(\varepsilon\) 为增广，在正次数上延拓为零，令 \(i:R\to C_0(L;R)\) 把 \(1\) 送到点 \(a\)。与\cref{g2:lem:affine-cone-identity}中一样，删去新顶点得到原单形，其余各面的符号与先取边界再作锥时相反。对零单形 \(x\)，锥的边界为 \(x-a\)。故在未增广的复形上有
+	\[
+		\partial h+h\partial=\operatorname{id}-i\varepsilon.
+	\]
+	于是每个正次圈以及增广为零的零次链 \(z\) 都满足 \(z=\partial hz\)，而 \(\varepsilon i=\operatorname{id}_R\)。取 \(L=\Delta^p\times\Delta^q\)，即得第一个结论。
+
+	对张量复形，记两个因子的锥算子为 \(h_1,h_2\)，相应的映射为 \(\varepsilon_j,i_j\)，令 \(P_j=i_j\varepsilon_j\)。要把恒等映射变到 \(P_1\otimes P_2\)，先收缩第一个因子，再收缩第二个因子。具体地，取
+	\[
+		H=h_1\otimes\operatorname{id}+P_1\otimes h_2.
+	\]
+	由\cref{g2:prop:tensor-sign-homotopy}，第二项作用于 \(x\otimes y\) 时通常应带有 \((-1)^{\deg x}\) 的符号，但 \(P_1\) 在正次数为零，所以这里可略去这个因子。于是
+	\[
+		\begin{aligned}
+			\mathrm{d}H+H\mathrm{d}
+			&=(\operatorname{id}-P_1)\otimes\operatorname{id}
+				+P_1\otimes(\operatorname{id}-P_2)\\
+			&=\operatorname{id}-P_1\otimes P_2.
+		\end{aligned}
+	\]
+	因为 \(P_1\otimes P_2=(i_1\otimes i_2)(\varepsilon_1\otimes\varepsilon_2)\)，且 \(\varepsilon_1\otimes\varepsilon_2\) 是张量复形的增广，与上面同样的论证就给出了第二个结论。
+\end{proof}
+
+\begin{theorem}[Eilenberg--Zilber]\label{g2:thm:eilenberg-zilber}
+	设 \(X,Y\) 为拓扑空间，\(R\) 为含幺交换环。在 \(C_*(X\times Y;R)\) 与 \(C_*(X;R)\otimes_R C_*(Y;R)\) 之间，\cref{g2:def:aw-shuffle}中的 Alexander--Whitney 映射与 shuffle 映射互为自然的链同伦逆，即
 	\[
 		\operatorname{sh}\operatorname{AW}\simeq_{\mathrm{ch}}\operatorname{id},
 		\qquad
@@ -165,14 +216,14 @@
 	\[
 		\Delta^n\longrightarrow\Delta^n\times\Delta^n,\qquad t\longmapsto(t,t).
 	\]
-	任意 \(s=(\sigma,\tau)\) 都是它沿 \(\sigma\times\tau\) 的像。目标在这个模型上是凸集的奇异链，满足上面的填充条件；\(\operatorname{sh}\operatorname{AW}\) 与恒等在零次都把一个点保持不变。应用\cref{g2:lem:product-model-homotopy}，得到第一条同伦。
+	任意 \(s=(\sigma,\tau)\) 都是它沿 \(\sigma\times\tau\) 的像。复合 \(\operatorname{sh}\operatorname{AW}\) 与恒等映射在零次都把每个点送到它本身。由\cref{g2:lem:product-model-contraction}，模型上的乘积奇异链复形增广后正合。应用\cref{g2:lem:product-model-homotopy}，即得第一条链同伦。
 
-	对源 \(C_*(X;R)\otimes C_*(Y;R)\)，次数 \(n\) 的基元 \(\sigma\otimes\tau\) 有 \(p+q=n\)，通用基元为 \(\operatorname{id}_{\Delta^p}\otimes\operatorname{id}_{\Delta^q}\)。目标在模型上是刚才给出显式收缩的张量复形，零次两映射仍相同。同一引理给出第二条同伦。\cref{g2:prop:chain-homotopy-homology}说明链同伦映射在同调上相同，故所诱导的两条同调映射互逆。
+	对 \(C_*(X;R)\otimes_R C_*(Y;R)\)，每个双次数 \((p,q)\) 的模型基元为 \(\operatorname{id}_{\Delta^p}\otimes\operatorname{id}_{\Delta^q}\)。此时所需的是\cref{g2:lem:product-model-contraction}关于张量复形的结论。在零次，\(\operatorname{AW}\operatorname{sh}\) 保持每个点对的张量不变，故\cref{g2:lem:product-model-homotopy}也给出第二条链同伦。由\cref{g2:prop:chain-homotopy-homology}，所得同调映射互逆。
 \end{proof}
 
-这个结果称为\term[Eilenberg Zilber dingli]{Eilenberg--Zilber 定理}[Eilenberg--Zilber theorem]\footnote{艾伦伯格（Samuel Eilenberg，1913--1998），波兰裔美国数学家，是同调代数与范畴论的重要奠基者。齐贝尔（Joseph Abraham Zilber，1923--2009），美国数学家，与 Eilenberg 研究半单纯复形和奇异同调。这里的定理把乘积空间的奇异链与两个因子的链复形张量积作链同伦比较，属于两人的共同工作。}。在本书使用的未归一化奇异链上，两复合通过链同伦与恒等映射对应。标准模型中的选择使链同伦具有自然性，其具体公式则随填充链的选择而变化。
+这个结果称为\term[Eilenberg Zilber dingli]{Eilenberg--Zilber 定理}[Eilenberg--Zilber theorem]\footnote{艾伦伯格（Samuel Eilenberg，1913--1998），波兰裔美国数学家，是同调代数与范畴论的重要奠基者。齐贝尔（Joseph Abraham Zilber，1923--2009），美国数学家。两人合作研究了半单纯复形与奇异同调，建立了积空间的链同伦比较定理。}。构造链同伦时，填充链可以有不同的选择。自然性来自对每个模型基元只选一次，随后把同一个填充链沿各个参数映射推前。
 
-\begin{definition}[同调外积]\label{g2:def:homology-cross-product}
+\begin{definition}\label{g2:def:homology-cross-product}
 	设 \(R\) 为含幺交换环，\(X,Y\) 为拓扑空间，\(p,q\ge0\)。记 \(\operatorname{sh}:C_*(X;R)\otimes_R C_*(Y;R)\to C_*(X\times Y;R)\) 为由乘积单形的 shuffle 剖分给出的链映射。对圈 \(a\in C_p(X;R)\)、\(b\in C_q(Y;R)\)，定义其同调类的\term[tongdiao waiji]{同调外积}[homology cross product]为
 	\[
 		[a]\times[b]\coloneqq[\operatorname{sh}(a\otimes b)]
@@ -180,68 +231,96 @@
 	\]
 \end{definition}
 
-这与代表无关：若把 \(a\) 换成 \(a+\partial c\)，差是 \(\partial\operatorname{sh}(c\otimes b)\)；第二因子改动时同样由总微分公式得到边界。若 \(t:X\times Y\to Y\times X\) 交换因子，路径词中的 \(H,V\) 交换使逆序数由 \(I(w)\) 变为 \(pq-I(w)\)，所以已有链等式
+若将 \(a\) 换成 \(a+\partial c\)，所得链的差为 \(\partial\operatorname{sh}(c\otimes b)\)。若将 \(b\) 换成 \(b+\partial d\)，差为 \((-1)^p\partial\operatorname{sh}(a\otimes d)\)。这两式都来自\cref{g2:prop:aw-shuffle-chain-maps}，故外积与代表的选择无关，且为自然的 \(R\) 双线性映射。
+
+\ProseParagraphBreak
+
+令 \(t:X\times Y\to Y\times X\) 交换因子。交换路径词中的 \(H,V\) 后，逆序数由 \(I(w)\) 变为 \(pq-I(w)\)，因此在链上和同调上分别有
 \begin{equation}\label{g2:eq:cross-product-switch}
 	t_\#\operatorname{sh}(a\otimes b)
 	=(-1)^{pq}\operatorname{sh}(b\otimes a),
 	\qquad
 	t_*([a]\times[b])=(-1)^{pq}[b]\times[a].
 \end{equation}
-以后所有分次交换符号都与这个“交换 \(p\) 个方向和 \(q\) 个方向”的约定一致。
+这与\cref{g2:prop:tensor-sign-homotopy}中交换两个张量因子的符号一致。
 
 \subsection{域及主理想整环上的 Künneth 定理}
 \label{g2:subsec:0403:03}
 
-现在乘积空间的链复形已经换成张量复形，剩下的问题纯属代数：先取同调再张量，是否等于先张量再取同调？自由圈贡献外积，不能自由选择的挠关系则产生额外项。
+由\cref{g2:thm:eilenberg-zilber}，求积空间的同调可以先求张量复形的同调。先取同调再张量，是否得到同样的结果？外积既可以由无限阶类产生，也可以由挠类产生。下面的短正合列说明，除这些外积的和之外，积空间还可能有来自 \(\operatorname{Tor}_1\) 的类。
 
-\begin{theorem}[Künneth 定理]\label{g2:thm:kunneth}
-	设 \(R\) 为主理想整环，\(X,Y\) 为任意拓扑空间。对每个 \(n\ge0\)，存在关于 \(X,Y\) 中连续映射自然的短正合列
+\begin{theorem}[Künneth]\label{g2:thm:kunneth}
+	设 \(R\) 为主理想整环，\(X,Y\) 为任意拓扑空间。对每个整数 \(n\ge0\)，存在下列短正合列，其中左侧的映射由\cref{g2:def:homology-cross-product}中的外积诱导，求和遍及满足相应条件的非负整数 \(p,q\)，空直和取零。
 	\begin{equation}\label{g2:eq:kunneth-sequence}
-		\begin{aligned}
+		\begin{gathered}
 			0\longrightarrow\bigoplus_{p+q=n}H_p(X;R)\otimes_R H_q(Y;R)
-			&\xrightarrow{\ \times\ }H_n(X\times Y;R)\\
-			&\longrightarrow\bigoplus_{p+q=n-1}\operatorname{Tor}_1^R(H_p(X;R),H_q(Y;R))\longrightarrow0.
-		\end{aligned}
+			\xrightarrow{\ \times\ }H_n(X\times Y;R)\\
+			\longrightarrow\bigoplus_{p+q=n-1}\operatorname{Tor}_1^R(H_p(X;R),H_q(Y;R))\longrightarrow0.
+		\end{gathered}
 	\end{equation}
-	该列分裂，但分裂一般不自然。若 \(R=k\) 为域，或右端所有 \(\operatorname{Tor}_1^R\) 项为零，则外积本身给出自然同构
+	该列对两个空间的连续映射自然。它作为 \(R\) 模的短正合列分裂，但一般不能对所有连续映射自然地选取分裂。若右端所有 \(\operatorname{Tor}_1^R\) 项为零，特别是若 \(R\) 为域，则外积诱导自然同构
 	\[
 		\bigoplus_{p+q=n}H_p(X;R)\otimes_R H_q(Y;R)
 		\xrightarrow{\ \cong\ }H_n(X\times Y;R).
 	\]
 \end{theorem}
 \begin{proof}
-	先对非负自由 \(R\)-链复形 \(C,D\) 证明同一代数结论，最后用\cref{g2:thm:eilenberg-zilber}。写 \(Z_p=\ker\mathrm{d}_p^C\)、\(B_p=\operatorname{im}\mathrm{d}_{p+1}^C\)，把 \(Z=(Z_p)\) 看成微分为零的复形。由主理想整环上自由模的子模自由，\(Z_p,B_p\) 都自由；令 \(Q_p=B_{p-1}\)、微分为零，其中 \(B_{-1}=0\)。取边界给出自然短正合列
+	先对非负自由 \(R\) 模链复形 \(C,D\) 计算 \(H_n(C\otimes_R D)\)。以下张量积都取在 \(R\) 上。把 \(C\) 中的圈单独取出，令 \(Z_p=\ker\mathrm{d}_p^C\)、\(B_p=\operatorname{im}\mathrm{d}_{p+1}^C\)，并令 \(Q_p=B_{p-1}\)，其中 \(B_{-1}=0\)。由\cref{g2:prop:pid-free-submodule}，\(Z_p,B_p\) 都是自由模。赋予 \(Z,Q\) 零微分，则取边界给出链复形的自然短正合列
 	\[
 		0\longrightarrow Z\longrightarrow C
 		\xrightarrow{\mathrm{d}^C}Q\longrightarrow0.
 	\]
-	这个列逐次分裂，因为 \(Q_p\) 自由。张量 \(D\) 后仍得到短正合链复形，故由\cref{g2:thm:homology-LES}的连接映射构造得到长正合列。
-
-	由于 \(Z_p,Q_p\) 自由且它们自身的微分为零，
+	它在每个次数上都分裂，因为 \(Q_p\) 是自由模。逐次张量 \(D_q\) 再对 \(p+q=n\) 取直和，便知
 	\[
-		H_n(Z\otimes D)=\bigoplus_{p+q=n}Z_p\otimes H_q(D),
-		\qquad
-		H_n(Q\otimes D)=\bigoplus_{p+q=n}B_{p-1}\otimes H_q(D).
+		0\longrightarrow Z\otimes D\longrightarrow C\otimes D
+			\longrightarrow Q\otimes D\longrightarrow0
 	\]
-	连接映射在每个分量就是包含 \(B_{p-1}\hookrightarrow Z_{p-1}\) 张量恒等：对 \(b\otimes[z]\)，选 \(c\in C_p\) 满足 \(\mathrm{d}c=b\)，则
+	也是链复形的短正合列。将\cref{g2:thm:homology-LES}用于此列，记连接同态为 \(\delta_n:H_n(Q\otimes D)\to H_{n-1}(Z\otimes D)\)。
+
+	在 \(Z_p\otimes D\) 上，微分为 \((-1)^p(1\otimes\mathrm{d}^D)\)，符号不改变核与像。由于 \(Z_p\) 自由，选基后得到若干份 \(D\) 的直和，每份的次数上移 \(p\)。取同调的同构由 \(z\otimes[y]\mapsto[z\otimes y]\) 给出，与基无关。对 \(Q_p\) 同理，于是
 	\[
-		\mathrm{d}(c\otimes z)=b\otimes z
+		\begin{aligned}
+			H_n(Z\otimes D)&\cong\bigoplus_{p+q=n}Z_p\otimes H_q(D),\\
+			H_n(Q\otimes D)&\cong\bigoplus_{p+q=n}B_{p-1}\otimes H_q(D).
+		\end{aligned}
 	\]
-	给出其像。这也是自然商映射的来源，不需要先选一个最终的分裂。
+	对 \(b\in B_{p-1}\)、\(z\in D_q\) 且 \(\mathrm{d}^Dz=0\)，选取 \(c\in C_p\) 满足 \(\mathrm{d}^C c=b\)。则 \(c\otimes z\) 提升了 \(b\otimes z\)，而
+	\[
+		\mathrm{d}(c\otimes z)=b\otimes z+(-1)^pc\otimes\mathrm{d}^Dz=b\otimes z.
+	\]
+	因此 \(\delta_n\) 在该分量上就是包含 \(B_{p-1}\hookrightarrow Z_{p-1}\) 张量 \(H_q(D)\) 上的恒等映射。
 
-	对自由消解 \(0\to B_p\to Z_p\to H_p(C)\to0\)，张量 \(H_q(D)\) 后的余核是 \(H_p(C)\otimes H_q(D)\)，核是 \(\operatorname{Tor}_1^R(H_p(C),H_q(D))\)。把长正合列在第 \(n\) 次的核与余核取出，就得到\eqref{g2:eq:kunneth-sequence}的代数形式。左边的映射把圈类张量送到其张量圈类，故经 shuffle 后正是外积。整个构造由自然的圈、边界及连接映射给出，所以短正合列自然。
+	从长正合列中取出中间的 \(H_n(C\otimes D)\) 及相邻的像与核，得到
+	\[
+		0\longrightarrow\operatorname{coker}\delta_{n+1}
+		\longrightarrow H_n(C\otimes D)
+		\longrightarrow\ker\delta_n\longrightarrow0.
+	\]
+	考察自由消解 \(0\to B_i\to Z_i\to H_i(C)\to0\)。由\cref{g2:def:ext-tor,g2:prop:tensor-exactness}，\(B_i\otimes H_q(D)\to Z_i\otimes H_q(D)\) 的余核为 \(H_i(C)\otimes H_q(D)\)，核为 \(\operatorname{Tor}_1^R(H_i(C),H_q(D))\)。在 \(\delta_{n+1}\) 中，\(i=p-1\) 满足 \(i+q=n\)，而在 \(\delta_n\) 中满足 \(i+q=n-1\)。这就得到式\eqref{g2:eq:kunneth-sequence}的代数形式，其中左箭头将 \([x]\otimes[y]\) 送到 \([x\otimes y]\)。
 
-	还须证明分裂。\cref{g2:lem:free-complex-splitting}把 \(C\) 非典范地写成各个两项自由消解
+	若给定链映射 \(C\to C'\)，它把圈送到圈、边界送到边界，因而同时诱导上述短正合列之间的映射和同调模自由消解间的映射。链映射 \(D\to D'\) 则在第二个因子上作用。由\cref{g2:prop:connecting-natural,g2:prop:ext-tor-independence}，连接同态与这些映射交换，右端在上述识别下恰为 \(\operatorname{Tor}_1^R\) 在两个变量上诱导的映射。这就证明了短正合列的自然性。
+
+	还须证明分裂。由\cref{g2:lem:free-complex-splitting}，选择边界在 \(C\) 中的提升，可将 \(C\) 非典范地写成各个两项自由消解
 	\[
 		\cdots\longrightarrow0\longrightarrow B_p
 		\longrightarrow Z_p\longrightarrow0\longrightarrow\cdots
 	\]
-	的直和，其中 \(Z_p\) 位于次数 \(p\)，\(B_p\) 位于次数 \(p+1\)；对 \(D\) 作同样分解。分别取一个同调模 \(A=H_p(C)\)、\(B=H_q(D)\) 对应的两项复形，它们的张量只在次数 \(p+q,p+q+1,p+q+2\) 非零。将刚证的短正合列用于这两个复形，立即知道其同调只在前两次非零，依次是 \(A\otimes B\) 和 \(\operatorname{Tor}_1^R(A,B)\)。
+	的直和，其中 \(Z_p\) 位于次数 \(p\)，\(B_p\) 位于次数 \(p+1\)。记这个两项复形为 \(P(p)\)，对 \(D\) 作同样分解，记相应复形为 \(T(q)\)。由于 \(P(p)\) 的同调只可能在次数 \(p\) 非零，\(T(q)\) 的同调只可能在次数 \(q\) 非零，把刚证的短正合列用于 \(P(p)\otimes T(q)\) 时，在每个总次数上，两个端项中至少有一个为零。具体地，
+	\[
+		H_n(P(p)\otimes T(q))\cong
+		\begin{cases}
+			H_p(C)\otimes H_q(D),&n=p+q,\\
+			\operatorname{Tor}_1^R(H_p(C),H_q(D)),&n=p+q+1,\\
+			0,&\text{其余情形}.
+		\end{cases}
+	\]
 
-	因此在总次数 \(n\) 上，直和分成 \(p+q=n\) 的张量项与 \(p+q=n-1\) 的 Tor 项。上述自然短正合列在每个这样的块上分别是左端同构或右端同构，所以按这些块投影就给出其分裂。辅助分解依赖自由模中的提升，故不提供自然分裂。取 \(C=C_*(X;R)\)、\(D=C_*(Y;R)\)，再应用 Eilenberg--Zilber 定理即得空间的结论。域上的模全自由，Tor 为零；最后一项断言也直接来自正合性。
+	第一种情形中，短正合列的左箭头是同构，第二种情形中，右箭头是同构。对第二种情形取右箭头的逆，再由各直和项的包含映入 \(H_n(C\otimes D)\)。短正合列对这些包含映射自然，因此把所得映射相加，便给出了整条列的一个右分裂。选择两项复形的分解时用到了自由模中的提升，故这一构造依赖选择。
+
+	最后取 \(C=C_*(X;R)\)、\(D=C_*(Y;R)\)。它们逐次自由，且由\cref{g2:thm:eilenberg-zilber}，\(\operatorname{sh}\) 诱导 \(H_n(C\otimes D)\) 到 \(H_n(X\times Y;R)\) 的自然同构。复合以后，左箭头恰为外积。若 \(R\) 是域，则所有模都自由，由\cref{g2:prop:cyclic-ext-tor}，右端为零。一般地，只要右端为零，左箭头就是同构。
 \end{proof}
 
-这个结果称为\term[Kunneth dingli]{Künneth 定理}[Künneth theorem]。其域系数形式不要求 \(X,Y\) 为 CW 复形，也不要求同调有限维：任意奇异链只含有限个单形，每个固定总次数也只有有限种 \(p+q=n\)。这些有限性已足够完成上面的链构造。把同调换成上同调后，代数对偶与无限维张量并不总能交换，届时须另列条件。
+这个结果称为\term[Kunneth dingli]{Künneth 定理}[Künneth theorem]\footnote{金尼特（Hermann Lorenz Künneth，1892--1975），德国数学家，曾计算乘积流形的 Betti 数与挠系数。}。这里用奇异链计算，对 \(X,Y\) 不要求有 CW 结构，对各次同调模也不要求有限生成。上面的证明给出了一种依赖选择的分裂。其他构造能否给出自然分裂？\cref{g2:exm:kunneth-space-nonsplitting}将说明一般做不到这一点。
 
 \subsection{Tor 项和积空间算例}
 \label{g2:subsec:0403:04}
@@ -254,10 +333,10 @@
 	\operatorname{Tor}_1^{\mathbb Z}(\mathbb Z/m,\mathbb Z/n)
 	\cong\mathbb Z/\gcd(m,n).
 \]
-这两个群有相同的抽象形式，在 Künneth 公式中却相差一次。张量项由两个圈直接相乘产生，Tor 项还使用两个圈的整数倍可以被填充这一事实。
+这两个群在 Künneth 公式中所处的次数相差一。若两个同调类的次数分别为 \(i,j\)，它们的外积在 \(i+j\) 次，而相应的 \(\operatorname{Tor}_1\) 项出现在 \(i+j+1\) 次。在下面的例子里，后一项要用高一维的链来填充圈的整数倍。
 
 \begin{example}\label{g2:exm:RP2-product-torsion}
-	由\cref{g2:prop:projective-integer-homology}，\(\mathbb{RP}^2\) 的整数同调只有 \(H_0=\mathbb Z\)、\(H_1=\mathbb Z/2\) 非零。因此
+	由\cref{g2:prop:projective-integer-homology}，\(\mathbb{RP}^2\) 的整数同调只有 \(H_0\cong\mathbb Z\)、\(H_1\cong\mathbb Z/2\) 非零。两个因子的 \(H_1\) 分别与另一因子的 \(H_0\) 张量，在一次各贡献一个 \(\mathbb Z/2\)。两个 \(H_1\) 之间的张量积与 \(\operatorname{Tor}_1\) 则分别在二次和三次各贡献一个 \(\mathbb Z/2\)。因此
 	\[
 		H_n(\mathbb{RP}^2\times\mathbb{RP}^2;\mathbb Z)
 		\cong
@@ -268,27 +347,68 @@
 			0,&n\ge4.
 		\end{cases}
 	\]
-	次数二的群来自 \(H_1\otimes H_1\)，次数三的群来自 \(\operatorname{Tor}_1(H_1,H_1)\)。在每个因子的胞腔链中，记一维胞腔为 \(a\)、二维胞腔为 \(A\)，则 \(\mathrm{d}A=2a\)。张量复形里
+	先在胞腔链复形的张量积中看三次的符号。两个因子都取定向一胞腔 \(a\) 和二胞腔 \(A\)，使 \(\mathrm{d}A=2a\)。由式\eqref{g2:eq:tensor-differential}，
 	\[
-		z=A\otimes a+a\otimes A,\qquad
-		\mathrm{d}z=2a\otimes a-2a\otimes a=0,
-		\qquad
-		\mathrm{d}(A\otimes A)=2z.
+		\begin{aligned}
+			z&=A\otimes a+a\otimes A,\\
+			\mathrm{d}z&=2a\otimes a-2a\otimes a=0,\\
+			\mathrm{d}(A\otimes A)&=2z.
+		\end{aligned}
 	\]
-	次数三的圈群由 \(z\) 生成，边界群由 \(2z\) 生成，直接显示了这条额外的二阶类。胞腔链可以用于此项计算，是因为\cref{g2:thm:cellular-singular-comparison}给出同调比较，且刚证的代数 Künneth 形式适用于这两个自由胞腔复形。
+	对 \(u,v\in\mathbb Z\)，三次链 \(u(A\otimes a)+v(a\otimes A)\) 的边界是 \(2(u-v)a\otimes a\)，故三次圈群由 \(z\) 生成，边界群由 \(2z\) 生成。
+
+	\ProseParagraphBreak
+
+	为了在积空间中写出相应的奇异圈，现改用奇异链。仍记 \(a\) 为代表 \(\mathbb{RP}^2\) 一次同调非零类的圈，取奇异二链 \(A\) 满足 \(\partial A=2a\)。在两个因子的奇异链复形 \(C,D\) 的张量积中，同一公式仍给出圈 \(z=A\otimes a+a\otimes A\)，且 \(2z\) 为边界。此时链群更大，还须证明 \(z\) 没有成为边界。
+
+	\ProseParagraphBreak
+
+	在\cref{g2:thm:kunneth}证明中的投影 \(C\otimes D\to Q\otimes D\) 下，\(z\) 映成 \(2a\otimes a\)。它的类对应于
+	\[
+		(2a)\otimes[a]\in B_1\otimes H_1(D)\cong B_1/2B_1,
+	\]
+	其中 \(B_1\) 是 \(C\) 的一次边界群。若 \(2a=2b\) 且 \(b\in B_1\)，由 \(C_1\) 自由可得 \(a=b\)，这与 \([a]\ne0\) 矛盾。故 \((2a)\otimes[a]\ne0\)，从而 \(z\) 不是边界。由\cref{g2:thm:eilenberg-zilber}，\(\operatorname{sh}(z)\) 代表积空间中那个非零的三次同调类。
 \end{example}
 
 \begin{example}\label{g2:exm:circle-product-homology}
-	对任意拓扑空间 \(X\) 和主理想整环 \(R\)，\(S^1\) 的 \(R\)-同调在次数零、一均为 \(R\)，其余为零。所有 Tor 项消失，所以
+	设 \(X\) 为任意拓扑空间，\(R\) 为主理想整环。由\cref{g2:thm:sphere-homology,g2:thm:uct-homology}，\(S^1\) 的 \(R\) 系数同调在次数零、一均同构于 \(R\)，其余为零。因为第二因子的同调模都是自由模，所有 \(\operatorname{Tor}_1^R\) 项消失。由\cref{g2:thm:kunneth}，对每个 \(n\ge0\) 都有
 	\[
 		H_n(X\times S^1;R)
 		\cong H_n(X;R)\oplus H_{n-1}(X;R).
 	\]
-	固定圆周的正向基本类后，两项分别由与一点、与该基本类作外积得到。于是 \(S^m\times S^n\) 的同调由次数 \(0,m,n,m+n\) 的四个外积类生成；当次数重合时应把相应直和保留，例如 \(m=n>0\) 时中间同调有两个生成元。
+	这里规定 \(H_{-1}(X;R)=0\)。从右到左，第一项与圆周上一点的同调类作外积，第二项与选定的圆周正生成元作外积。
+
+	\ProseParagraphBreak
+
+	同理，对 \(m,n\ge1\)，\(S^m\times S^n\) 的 \(R\) 系数同调以次数分别为 \(0,m,n,m+n\) 的四个外积类为基。若 \(m=n\)，中间两项在同一次数，故 \(H_m(S^m\times S^m;R)\cong R^2\)。
 \end{example}
 
-最后说明“分裂一般不自然”有可见的障碍。取自由复形 \(E_1=E_0=\mathbb Z\)，微分为乘以整数 \(m\ge2\)，以及 \(F_1=\mathbb Z\)、其余次数为零。链映射 \(f:E\to F\) 在次数一为恒等，在次数零为零。它在同调上全部为零。但若 \(x\in E_1\)、\(a\in E_0\) 为基元，则
-\[
-	x\otimes a-a\otimes x
-\]
-在 \(E\otimes E\) 中代表次数一的非零 \(\mathbb Z/m\) 类；\(f\otimes\operatorname{id}\) 把它送到 \(F\otimes E\) 中由 \(f(x)\otimes a\) 代表的非零 \(\mathbb Z/m\) 类。假如 Künneth 的分裂自然，这个映射就必须由两个因子在同调上的映射分别作用于张量项和 Tor 项，从而为零，矛盾。几何上可把 \(E\) 移到 Moore 空间的约化胞腔链中，并把 \(f\) 实现为压掉低维球面；相应积空间给出同样的障碍。因而计算群时可以选择分裂，讨论映射时仍须保留自然短正合列本身。
+\begin{example}\label{g2:exm:kunneth-space-nonsplitting}
+	若 Künneth 短正合列能自然分裂，则在相应的直和分解下，积映射诱导的同态就是它在张量项和 \(\operatorname{Tor}_1\) 项上的同态的直和。特别地，如果两端诱导的映射都为零，中间的映射也必为零。下面用整数系数给出反例。
+
+	\ProseParagraphBreak
+
+	先看链复形。取整数 \(m\ge2\)，令 \(E_1=\mathbb Z x\)、\(E_0=\mathbb Z a\)、\(\mathrm{d}x=ma\)，令 \(F_1=\mathbb Z y\)，其余链群都取零。链映射 \(f:E\to F\) 把 \(x\) 送到 \(y\)，把 \(a\) 送到零。由于 \(E\) 的同调只在次数零非零，\(F\) 的同调只在次数一非零，\(f_*=0\)。然而 \(E\otimes E\) 中有
+	\[
+		\mathrm{d}(x\otimes a-a\otimes x)=0,\qquad
+		\mathrm{d}(x\otimes x)=-m(x\otimes a-a\otimes x).
+	\]
+	这个一次圈经 \(f\otimes\operatorname{id}\) 映到 \(F\otimes E\) 中的 \(y\otimes a\)。因为二次链群由 \(y\otimes x\) 生成，且 \(\mathrm{d}(y\otimes x)=-m(y\otimes a)\)，所得一次同调类非零。故代数形式的短正合列对链映射没有自然分裂。
+
+	\ProseParagraphBreak
+
+	为了在空间上实现同样的现象，我们用二胞腔和三胞腔来实现 \(\mathrm{d}x=ma\) 这个关系。沿度为 \(m\) 的球面映射给 \(S^2\) 附着一个三胞腔，记所得空间为 \(P\)。把 \(S^2\) 压成一点，得到 \(q:P\to P/S^2\cong S^3\)。由\cref{g2:exm:degree-cell-attachment}，\(P\) 的正次同调只有 \(H_2(P)\cong\mathbb Z/m\) 非零。考虑 \(q\times\operatorname{id}_P:P\times P\to S^3\times P\) 在次数五的作用。源的短正合列中，张量项为零，右端为 \(\operatorname{Tor}_1^{\mathbb Z}(H_2(P),H_2(P))\)。目标的短正合列中，左端为 \(H_3(S^3)\otimes H_2(P)\)，右端为零。因此两端的映射都为零。
+
+	\ProseParagraphBreak
+
+	取 \(S^2\) 中的奇异圈 \(a\) 代表选定的正生成元，也把它看作 \(P\) 中的链。由于 \(q\) 在 \(S^2\) 上常值，\(q_\#a\) 是单点空间中的二圈。单点的二次边界算子将唯一的二单形送到唯一的一单形（见\cref{g2:prop:homology-point-components}），是单射，故 \(q_\#a=0\)。取三链 \(A_0\) 代表新增胞腔的相对定向类。由式\eqref{g2:eq:single-cell-six-term}，\([\partial A_0]=m[a]\) 在 \(H_2(S^2)\) 中成立。因此可取 \(S^2\) 中的三链 \(b\) 满足 \(\partial b=\partial A_0-ma\)。令 \(A=A_0-b\)，则 \(\partial A=ma\)，且 \(q_\# A\) 是圈。复合三胞腔的特征映射与 \(q\) 正好压缩圆盘边界。由\subsecref{g2:subsec:0302:03}中对相对生成元的计算，\([q_\#A]\) 在 \(H_3(S^3,*)\) 中是生成元，故在 \(H_3(S^3)\) 中也是生成元。
+
+	\ProseParagraphBreak
+
+	由总微分公式，\(\mathrm{d}(A\otimes a-a\otimes A)=ma\otimes a-a\otimes ma=0\)。再由 shuffle 映射的自然性，
+	\[
+		(q\times\operatorname{id}_P)_*[\operatorname{sh}(A\otimes a-a\otimes A)]
+		=[q_\#A]\times[a]\ne0,
+	\]
+	因为 \([a]\) 在 \(H_2(P)\) 中生成 \(\mathbb Z/m\)，而外积把 \(H_3(S^3)\otimes H_2(P)\) 同构地映到 \(H_5(S^3\times P)\)。这就给出了两个端项上的映射均为零、中间映射却非零的例子，说明对所有连续映射自然的分裂不存在。
+\end{example}

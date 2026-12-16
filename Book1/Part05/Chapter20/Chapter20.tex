@@ -1,5 +1,5 @@
 % !TeX root = ../../Book1.tex
-% 纲要标题：## 第20章*　紧群表示与几何实现
+% 纲要标题：## 第20章*　紧 Lie 群表示及其几何实现
 % 纲要位置：几何学计划纲要.md，第 882 行。
 % 正文状态：已按第二十章小修意见修订，待复核。
 
@@ -9,40 +9,40 @@
 % 
 % 纲要内容结束
 
-\OptionalChapter{紧群表示与几何实现}{g1:ch:20}
+\OptionalChapter{紧 Lie 群表示及其几何实现}{g1:ch:20}
 \BookChapterNumber{g1:ch:20}
 
 \begin{chapterabstract}
-	圆周上的 Fourier 展开把函数分解为各个整数频率；紧群的矩阵系数把这一方法推广到具有非交换对称的空间。本章从平均内积与 Schur 正交关系出发，以平滑卷积构造紧自伴算子，证明所需的谱分解，再由其有限维特征空间证明 Peter--Weyl 定理。随后将稳定子表示构造成齐性向量丛，以等变函数描述截面，并证明光滑截面的 Frobenius 互反。最后完整计算 \(\operatorname{SU}(2)\) 的不可约表示及其权，把齐次多项式实现为球面上线丛的截面，比较有限维多项式空间与全部光滑截面的表示分解。
+	圆周上的 Fourier 展开把函数分解为各个整数频率；紧群的矩阵系数把这一方法推广到具有非交换对称的空间。本章从平均内积与 Schur 正交关系出发，以实值、取逆不变的光滑核构造紧自伴卷积算子，证明所需的谱分解，再由非零特征值对应的有限维特征空间证明 Peter--Weyl 定理。随后由稳定子表示构造齐性向量丛，以等变函数描述截面，并证明光滑截面的 Frobenius 互反。最后完整计算 \(\operatorname{SU}(2)\) 的不可约表示及其权，把齐次多项式实现为球面上线丛的截面，比较有限维多项式空间与全部光滑截面的表示分解。
 \end{chapterabstract}
 
 \begin{learninggoals}
 	\begin{itemize}
-		\item 用紧群平均证明有限维复表示可以酉化且完全可约，通过平均交织映射推出矩阵系数与特征标的正交关系。
+		\item 用紧群平均证明有限维复表示可以酉化且完全可约，通过平均线性映射得到交织映射，进而推出矩阵系数与特征标的正交关系。
 		\item 构造平滑逼近单位，证明连续核算子的紧性及紧自伴谱分解，解释非零特征空间怎样产生有限维光滑表示。
-		\item 证明矩阵系数的一致稠密性与正交 Hilbert 分解，区分正交展开、专门选择的一致逼近及光滑逼近。
+		\item 证明矩阵系数的一致稠密性与正交 Hilbert 分解，区分正交展开、由有限矩阵系数和实现的一致逼近及光滑逼近。
 		\item 从闭稳定子的表示构造齐性向量丛，核对截面的右等变条件与左群作用，并用 Frobenius 互反计算表示的出现重数。
 		\item 分类 \(\operatorname{SU}(2)\) 的有限维复不可约表示，计算特征标与下降到 \(\operatorname{SO}(3)\) 的条件，将其多项式模型与球面线丛联系起来。
 	\end{itemize}
 \end{learninggoals}
 
-在圆周上，旋转不会把一个纯频率变成另一个频率：若 \(f_m(e^{\mathrm{i}t})=e^{\mathrm{i}mt}\)，则平移角度 \(\theta\) 只把它乘以 \(e^{\mathrm{i}m\theta}\)。因此每个频率张成一个在群作用下不变的一维空间。球面上的旋转却会混合三个坐标函数；需要一起保留它们张成的三维空间，才能描述旋转的作用。由此自然产生一个问题：在一般紧群或紧齐性空间上，能否找到足够多的有限维不变函数空间，使任意函数都由这些部分逼近？
+在圆周的 Fourier 展开\footnote{傅里叶（Jean Baptiste Joseph Fourier，1768--1830），法国数学家，研究热传导与三角级数，发展了用频率分解研究函数的方法。}中，每个整数频率在旋转下都保持不变。对 \(m\in\mathbb Z\)，若 \(f_m(e^{\mathrm{i}t})=e^{\mathrm{i}mt}\)，则把自变量从 \(t\) 改为 \(t+\theta\) 只将函数乘以 \(e^{\mathrm{i}m\theta}\)。因此每个频率张成一个在群作用下不变的一维空间。单位球面 \(S^2\) 上的旋转却会混合三个坐标函数；需要一起保留它们张成的三维空间，才能描述旋转的作用。由此自然产生一个问题：在一般紧群及它的齐性空间上，能否用有限维不变子空间中的函数一致逼近任意连续函数？
 
 \ProseParagraphBreak
 
-有限维表示给出候选函数。若 \(\pi(g)\) 是表示矩阵，它的每个条目都是群上的光滑函数，而矩阵乘法说明平移会把这些条目线性组合起来。平均内积使表示酉化，平均交织映射则使不同不可约表示的条目相互正交。但正交性本身并不保证没有遗漏函数。为证明完备性，我们先把函数与集中在单位元附近的平滑核卷积，再利用紧自伴算子的非零特征空间产生表示。对有限谱和再卷积一次，就能把原有的平方范数误差控制改进为一致误差。这是从分析走向表示的关键步骤。
+有限维表示给出候选函数。若 \(\pi(g)\) 是光滑表示的矩阵，它的每个条目都是群上的光滑函数，而矩阵乘法说明平移会把这些条目线性组合起来。平均内积使表示酉化，把线性映射 \(A\) 的各个变换 \(\sigma(g)A\pi(g)^{-1}\) 取平均则得到交织映射。当 \(\pi,\sigma\) 是不等价的不可约表示时，这个平均为零，由此就能推出两组矩阵系数彼此正交。但正交性本身并不保证没有遗漏函数。为证明完备性，我们先把函数与集中在单位元附近的平滑核卷积，再利用紧自伴算子的非零特征空间产生表示。对有限个非零特征空间的展开部分和再作用一次卷积算子，就能用 \(L^2\) 范数误差控制一致误差。
 
 \ProseParagraphBreak
 
-表示还可以规定几何对象的转换规律。在齐性空间 \(G/H\) 上，先给定稳定子 \(H\) 在一个向量空间上的作用，就能把这个空间搬到各个底点，组成齐性向量丛。其截面对应群上的等变函数，因此前半章的平移和分解方法可以继续使用。对 \(\operatorname{SU}(2)/T\cong S^2\)，一个整数权决定一条复线丛；齐次多项式又提供其中可明确写出的有限维截面空间。我们将核对这两个整数的符号，而不只比较维数。
+表示还可以规定几何对象的转换规律。在齐性空间 \(G/H\) 上，先给定稳定子 \(H\) 在一个向量空间上的作用，就能把这个空间搬到各个底点，组成齐性向量丛。其截面对应群上的等变函数，因此前半章的平移和分解方法可以继续使用。对 \(\operatorname{SU}(2)/T\cong S^2\)，一个整数权决定一条复线丛；哪些次数的齐次多项式表示会出现在这条线丛的截面空间中？当 \(m=-n\le0\) 时，我们还能直接把 \(n\) 次齐次多项式写成截面。
 
 \ProseParagraphBreak
 
-本章的群为有限维实 Lie 群，有限维表示空间取复数域，Hermitian 内积对第一变量线性。前半章使用\cref{g1:thm:compact-group-integration}的归一化左右不变积分、\cref{g1:thm:smooth-partition-unity}的单位分解及有限维线性代数；Hilbert 完备化与紧自伴谱引理在本章说明。后半章使用\chapref{g1:ch:17}、\chapref{g1:ch:18}的齐性空间与关联丛，\(\operatorname{SU}(2)\) 的分类调用\cref{g1:lem:sl2-weight-chain}的有限权链及第十九章的极大环面。Peter--Weyl 部分不要求群连通，最后的球面模型则明确固定 \(\operatorname{SU}(2)\)。
+本章的群为有限维实 Lie 群，有限维表示空间取复数域，Hermitian 内积对第一变量线性。前半章使用\cref{g1:thm:compact-group-integration}的归一化左右不变积分、\cref{g1:thm:smooth-partition-unity}的单位分解及有限维线性代数；Hilbert 完备化与紧自伴谱引理在本章说明。后半章使用\chapref{g1:ch:17}、\chapref{g1:ch:18}的齐性空间与关联丛，\(\operatorname{SU}(2)\) 的分类调用\cref{g1:lem:sl2-weight-chain}的有限权链及\cref{g1:prop:unitary-torus-roots}中的对角环面。Peter--Weyl 部分不要求群连通，最后的球面模型则明确固定 \(\operatorname{SU}(2)\)。
 
 \ProseParagraphBreak
 
-延伸阅读可查 Hall 的《Lie Groups, Lie Algebras, and Representations》中题为“The Compact Group Approach to Representation Theory”的一章\cite{Hall2015}。这里证明紧 Lie 群的 Peter--Weyl 定理及 \(\operatorname{SU}(2)\) 的具体分类；一般最高权分类和 Borel--Weil 理论还需要根系、复结构及全纯截面的进一步工具，留在后续表示专题中讨论。
+延伸阅读可查 Hall 的《Lie Groups, Lie Algebras, and Representations》第12章“The Compact Group Approach to Representation Theory”\cite[第12章]{Hall2015}。这里证明紧 Lie 群的 Peter--Weyl 定理及 \(\operatorname{SU}(2)\) 的具体分类；一般最高权分类和 Borel--Weil 理论还需要根系、复结构及全纯截面的进一步工具，留在后续表示专题中讨论。
 
 \input{Part05/Chapter20/Section2001}
 \input{Part05/Chapter20/Section2002}
@@ -50,7 +50,7 @@
 \input{Part05/Chapter20/Section2004}
 
 \begin{chaptersummary}
-	归一化不变积分把有限维表示酉化，使每个不变子空间都有不变正交补。Schur 引理再把平均交织映射化为零或标量，从而给出矩阵系数与特征标的正交关系。固定一个维数为 \(d_\pi\) 的不可约表示，其全部矩阵系数张成 \(d_\pi^2\) 维空间，在右正则作用下包含 \(d_\pi\) 个该表示的副本。
+	归一化不变积分把有限维表示酉化，使每个不变子空间都有不变正交补。对选定的不可约表示代表之间的线性映射取群平均，所得交织映射由 Schur 引理可知是零映射或标量自同态，从而给出矩阵系数与特征标的正交关系。固定一个维数为 \(d_\pi\) 的不可约表示，其全部矩阵系数张成 \(d_\pi^2\) 维空间，在右正则作用下包含 \(d_\pi\) 个该表示的副本。
 
 	\ProseParagraphBreak
 
@@ -58,17 +58,17 @@
 
 	\ProseParagraphBreak
 
-	稳定子表示 \(\rho:H\to\operatorname{GL}(W)\) 决定齐性向量丛 \(G\times_H W\)。截面对应满足 \(f(gh)=\rho(h)^{-1}f(g)\) 的函数，群在截面上的作用对应左平移。求值于单位元给出 Frobenius 互反，把截面空间中一个有限维表示的出现问题化为稳定子上的交织映射问题。对球面模型，权 \(m\) 对应 \(E_m=\mathcal O(-m)\)，局部标架与截面分量按互逆方向转换。
+	稳定子表示 \(\rho:H\to\operatorname{GL}(W)\) 决定齐性向量丛 \(G\times_H W\)。截面对应满足 \(f(gh)=\rho(h)^{-1}f(g)\) 的函数，群在截面上的作用对应左平移。若 \(V\) 是有限维不可约表示，Frobenius 互反把 \(\operatorname{Hom}_G(V,\Gamma^\infty(G\times_H W))\) 与 \(\operatorname{Hom}_H(V,W)\) 联系起来。取值映射给出的这个同构，使我们只须将 \(V\) 限制到 \(H\) 上就能计算其重数。对球面模型，权 \(m\) 对应 \(E_m=\mathcal O(-m)\)，局部标架与截面分量按互逆方向转换。
 
 	\ProseParagraphBreak
 
-	\(\operatorname{SU}(2)\) 的不可约复表示由非负整数 \(n\) 分类：\(V_n\) 是二元 \(n\) 次齐次多项式空间，权为 \(n,n-2,\ldots,-n\)，维数为 \(n+1\)。中心元素 \(-I\) 作用为 \((-1)^n\)，故恰在 \(n\) 为偶数时下降到 \(\operatorname{SO}(3)\)。\(V_n\) 实现为 \(E_{-n}\) 的多项式截面；而 \(E_m\) 的全部平方可积截面还包含所有满足 \(n\ge|m|\)、\(n\equiv m\pmod2\) 的 \(V_n\)，各出现一次。有限维几何实现与无限维截面分解由此在同一个例子中得到比较。
+	\(\operatorname{SU}(2)\) 的有限维不可约复表示由非负整数 \(n\) 分类：\(V_n\) 是二元 \(n\) 次齐次多项式空间，权为 \(n,n-2,\ldots,-n\)，维数为 \(n+1\)。中心元素 \(-I\) 作用为 \((-1)^n\)，故恰在 \(n\) 为偶数时下降到 \(\operatorname{SO}(3)\)。\(V_n\) 实现为 \(E_{-n}\) 的多项式截面；而 \(E_m\) 的平方可积截面空间是所有满足 \(n\ge|m|\)、\(n\equiv m\pmod2\) 的 \(V_n\) 的 Hilbert 直和，每个表示各出现一次。
 \end{chaptersummary}
 
 \BookExercises
 
 \begin{exercise}\label{g1:ex:representation-average-fixed-vectors}
-	设 \(G\) 为紧 Lie 群，\(\pi:G\to\operatorname{U}(V)\) 为有限维复光滑酉表示，令
+	设 \(G\) 为紧 Lie 群，\(\mu_G\) 为归一化 Haar 测度，\(\pi:G\to\operatorname{U}(V)\) 为有限维复光滑酉表示，令
 	\[
 		P=\int_G\pi(g)\,\mathrm{d}\mu_G(g),\qquad
 		V^G=\{v:\pi(g)v=v\;\text{对全部}\;g\in G\}.
@@ -80,14 +80,14 @@
 	\[
 		\pi(h)P=\int_G\pi(hg)\,\mathrm{d}\mu_G(g)=P.
 	\]
-	因此 \(\operatorname{im}P\subseteq V^G\)。若 \(v\in V^G\)，被积向量恒为 \(v\)，归一化给出 \(Pv=v\)。所以像恰为 \(V^G\)，且 \(P^2=P\)。又因表示酉且积分取逆不变，
+	因此 \(\operatorname{im}P\subseteq V^G\)。若 \(v\in V^G\)，被积向量恒为 \(v\)，归一化给出 \(Pv=v\)。所以像恰为 \(V^G\)。对任意 \(w\in V\)，又因 \(Pw\in V^G\)，有 \(P^2w=Pw\)。利用表示的酉性和积分的取逆不变性，
 	\[
 		P^*=\int_G\pi(g)^*\,\mathrm{d}\mu_G(g)
 		=\int_G\pi(g^{-1})\,\mathrm{d}\mu_G(g)=P.
 	\]
 	自伴投影的核与像正交：若 \(Pv=0\)、\(u=Pw\)，则 \(\langle v,u\rangle=\langle Pv,w\rangle=0\)。结合 \(V=\operatorname{im}P\oplus\ker P\)，可知 \(P\) 就是到 \(V^G\) 的正交投影。
 
-	在适应这一直和的基中，\(P\) 在像上为 \(1\)、核上为 \(0\)，故 \(\operatorname{tr}P=\dim V^G\)。取迹与有限维积分交换，得到所需特征标积分公式。圆周情形逐对角分量积分，而 \(\int_{S^1}z^m\,\mathrm{d}\mu=0\) 对 \(m\ne0\) 成立，\(m=0\) 时为 \(1\)，因此
+	在适应这一直和的基中，\(P\) 在像上为 \(1\)、核上为 \(0\)，故 \(\operatorname{tr}P=\dim V^G\)。取迹与有限维积分交换，得到所需特征标积分公式。圆周情形逐对角分量积分，由 \(z=e^{\mathrm{i}t}\) 得 \(\int_{S^1}z^m\,\mathrm{d}\mu_{S^1}=\frac1{2\pi}\int_0^{2\pi} e^{\mathrm{i}mt}\,\mathrm{d}t\)。它在 \(m\ne0\) 时为 \(0\)，在 \(m=0\) 时为 \(1\)，因此
 	\[
 		P=\operatorname{diag}(\varepsilon_1,\ldots,\varepsilon_N),
 		\qquad \varepsilon_j=\begin{cases}1,&m_j=0,\\0,&m_j\ne0.\end{cases}
@@ -96,35 +96,35 @@
 \end{solution}
 
 \begin{exercise}\label{g1:ex:intertwiner-character-dimension}
-	设 \(\rho,\sigma\) 为紧 Lie 群 \(G\) 的有限维复光滑表示。证明
+	设 \(\rho,\sigma\) 为紧 Lie 群 \(G\) 的有限维复光滑表示，\(\mu_G\) 为归一化 Haar 测度。证明
 	\[
 		\dim_{\mathbb C}\operatorname{Hom}_G(V_\rho,V_\sigma)
 		=\int_G\chi_\sigma(g)\overline{\chi_\rho(g)}\,\mathrm{d}\mu_G(g).
 	\]
-	进而证明非零表示 \(\rho\) 不可约，当且仅当 \(\int_G|\chi_\rho|^2\,\mathrm{d}\mu_G=1\)。对 \(G=S^1\)、\(\rho(z)=\operatorname{diag}(z,z,z^{-1})\)、\(\sigma(z)=\operatorname{diag}(z,z^{-1},z^{-1},z^2)\)，计算交织映射空间及自交织映射空间 \(\operatorname{End}_G(V_\rho)\) 的维数。
+	进而证明正维表示空间上的 \(\rho\) 不可约，当且仅当 \(\int_G|\chi_\rho|^2\,\mathrm{d}\mu_G=1\)。对 \(G=S^1\)、\(\rho(z)=\operatorname{diag}(z,z,z^{-1})\)、\(\sigma(z)=\operatorname{diag}(z,z^{-1},z^{-1},z^2)\)，计算交织映射空间及自交织映射空间 \(\operatorname{End}_G(V_\rho)\) 的维数。
 \end{exercise}
 \begin{solution}
-	由完全可约性，把两个表示按所选不可约代表写成
+	由\cref{g1:prop:compact-unitarization-complete-reducibility}，把两个表示按所选不可约代表写成
 	\[
 		V_\rho\cong\bigoplus_{\pi\in\widehat G}V_\pi^{\oplus a_\pi},
 		\qquad
 		V_\sigma\cong\bigoplus_{\pi\in\widehat G}V_\pi^{\oplus b_\pi},
 	\]
-	其中每个直和只有有限个非零项。任意线性映射可按这些因子写成矩阵分块；交织条件逐块成立。Schur 引理使不等价因子之间的块为零，相同代表之间的每块是一个任意复标量，所以
+	其中每个直和只有有限个非零项。任意线性映射可按这些因子写成矩阵分块；交织条件逐块成立。由\cref{g1:lem:complex-schur}，不等价因子之间的块为零，相同代表之间的每块是一个任意复标量，所以
 	\[
 		\operatorname{Hom}_G(V_\rho,V_\sigma)
 		\cong\bigoplus_\pi\operatorname{Mat}_{b_\pi\times a_\pi}(\mathbb C),
 		\qquad \dim\operatorname{Hom}_G(V_\rho,V_\sigma)=\sum_\pi a_\pi b_\pi.
 	\]
-	另一方面，\(\chi_\rho=\sum a_\pi\chi_\pi\)、\(\chi_\sigma=\sum b_\pi\chi_\pi\)，由特征标正交性，题中积分也等于 \(\sum a_\pi b_\pi\)。
+	另一方面，\(\chi_\rho=\sum a_\pi\chi_\pi\)、\(\chi_\sigma=\sum b_\pi\chi_\pi\)，由\cref{g1:cor:character-orthogonality}，题中积分也等于 \(\sum a_\pi b_\pi\)。
 
-	取 \(\sigma=\rho\)，得到 \(\int_G|\chi_\rho|^2\,\mathrm{d}\mu_G=\sum a_\pi^2\)。\(\rho\ne0\) 意味着至少一个 \(a_\pi\) 为正整数，因此右侧等于 \(1\) 当且仅当恰有一个重数为 \(1\)、其余为零，也就是 \(\rho\) 不可约。
+	取 \(\sigma=\rho\)，得到 \(\int_G|\chi_\rho|^2\,\mathrm{d}\mu_G=\sum a_\pi^2\)。\(\dim V_\rho>0\) 意味着至少一个 \(a_\pi\) 为正整数，因此右侧等于 \(1\) 当且仅当恰有一个重数为 \(1\)、其余为零，也就是 \(\rho\) 不可约。
 
 	在所给圆周例中，\(\rho\) 的权 \(1,-1\) 的重数分别为 \(2,1\)，\(\sigma\) 的权 \(1,-1,2\) 的重数分别为 \(1,2,1\)。所以 \(\dim\operatorname{Hom}_G(V_\rho,V_\sigma)=2\cdot1+1\cdot2=4\)，而 \(\dim\operatorname{End}_G(V_\rho)=2^2+1^2=5\)。
 \end{solution}
 
 \begin{exercise}\label{g1:ex:finite-cyclic-fourier}
-	令 \(C_m=\{1,\zeta,\ldots,\zeta^{m-1}\}\)，其中 \(\zeta=e^{2\pi\mathrm{i}/m}\)、\(m\ge1\)。求 \(C_m\) 的全部复不可约表示，并对任意函数 \(f:C_m\to\mathbb C\) 证明展开公式及平方范数恒等式
+	令 \(C_m=\{1,\zeta,\ldots,\zeta^{m-1}\}\)，其中 \(\zeta=e^{2\pi\mathrm{i}/m}\)，\(m\ge1\) 为整数。求 \(C_m\) 的全部复不可约表示，并对任意函数 \(f:C_m\to\mathbb C\) 证明展开公式及平方范数恒等式
 	\[
 		f(\zeta^r)=\sum_{k=0}^{m-1}\widehat f(k)\zeta^{kr},
 		\qquad
@@ -134,7 +134,7 @@
 	其中 \(\widehat f(k)=m^{-1}\sum_{r=0}^{m-1}f(\zeta^r)\zeta^{-kr}\)。说明此处无需使用无限维函数空间的完备性。
 \end{exercise}
 \begin{solution}
-	\(C_m\) 交换。和环面的情形一样，每个表示矩阵都与全体表示矩阵交换，复 Schur 引理使不可约表示中的矩阵全为标量，不可约性再使表示空间一维。一个一维表示由 \(\zeta\) 的像 \(\lambda\) 决定，而 \(\zeta^m=1\) 要求 \(\lambda^m=1\)。因此全部不可约表示为 \(\chi_k(\zeta^r)=\zeta^{kr}\)，\(0\le k<m\)。有限群是零维 Lie 群，这些映射自动光滑。
+	任取不可约表示中的一个非零向量，其轨道至多有 \(m\) 个元素，张成的非零不变子空间必为整个表示空间，故表示有限维。\(C_m\) 交换。和环面的情形一样，每个表示矩阵都与全体表示矩阵交换，复 Schur 引理使不可约表示中的矩阵全为标量，不可约性再使表示空间一维。一个一维表示由 \(\zeta\) 的像 \(\lambda\) 决定，而 \(\zeta^m=1\) 要求 \(\lambda^m=1\)。因此全部不可约表示为 \(\chi_k(\zeta^r)=\zeta^{kr}\)，\(0\le k<m\)。有限群是零维 Lie 群，这些映射自动光滑。
 
 	对 \(k,l\) 取值于上述范围，有限等比数列给出
 	\[
@@ -150,23 +150,23 @@
 		g=\begin{pmatrix}a(g)&b(g)\\-\overline{b(g)}&\overline{a(g)}\end{pmatrix},
 		\qquad |a(g)|^2+|b(g)|^2=1.
 	\]
-	证明其在 \(\mathbb C^2\) 上的定义表示不可约，并用 Schur 正交关系求四个坐标函数 \(a,b,\overline a,\overline b\) 的范数及两两内积。证明 \(E=\operatorname{span}_{\mathbb C}\{a,b\}\) 在右正则作用下不变，却不在左正则作用下不变；给出一个具体的左平移作为例子。
+	证明其在 \(\mathbb C^2\) 上的定义表示不可约，并以归一化 Haar 测度定义 \(L^2\) 内积，用 Schur 正交关系求四个坐标函数 \(a,b,\overline a,\overline b\) 的范数及两两内积。证明 \(E=\operatorname{span}_{\mathbb C}\{a,b\}\) 在右正则作用下不变，却不在左正则作用下不变；给出一个具体的左平移作为例子。
 \end{exercise}
 \begin{solution}
 	若定义表示有非零真不变子空间，它必为复直线。取 \(\operatorname{diag}(e^{\mathrm{i}t},e^{-\mathrm{i}t})\)，其中 \(t\notin\pi\mathbb Z\)，两个特征值不同，该矩阵的不变复直线只能是两条坐标轴。可是 \(J=\begin{psmallmatrix}0&1\\-1&0\end{psmallmatrix}\in\operatorname{SU}(2)\) 交换两条坐标轴，故没有一条对全群不变。表示因此不可约。
 
-	四个矩阵系数依次是 \(a,b,-\overline b,\overline a\)，维数 \(d=2\)。Schur 正交关系说明它们两两正交，且每个平方范数为 \(1/2\)。去掉一个函数前的负号并改变排列不影响此结论，所以 \(a,b,\overline a,\overline b\) 两两正交，范数都为 \(1/\sqrt2\)，特别地这四个函数线性无关。
+	四个矩阵系数依次是 \(a,b,-\overline b,\overline a\)，维数 \(d=2\)。由\eqref{g1:eq:schur-matrix-orthogonality}知它们两两正交，且每个平方范数为 \(1/2\)。去掉一个函数前的负号并改变排列不影响此结论，所以 \(a,b,\overline a,\overline b\) 两两正交，范数都为 \(1/\sqrt2\)，特别地这四个函数线性无关。
 
 	写 \(h=\begin{psmallmatrix}c&d\\-\overline d&\overline c\end{psmallmatrix}\)。右乘直接给出
 	\[
 		R_ha=ca-\overline d\,b,\qquad
 		R_hb=da+\overline c\,b,
 	\]
-	所以 \(E\) 右不变，且在基 \((a,b)\) 中，限制表示的矩阵就是 \(h\)。另一方面，\(J^{-1}=\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}\)，计算 \(J^{-1}g\) 的左上角可得 \(L_Ja=\overline b\)。四个函数的线性无关性说明 \(\overline b\notin E\)，所以 \(E\) 不左不变。左右正则作用互相交换，并不意味着一个任意选定的右不变子空间也必须左不变；在完整的四维系数空间中，两种作用才同时保持该空间。
+	所以 \(E\) 右不变，且在基 \((a,b)\) 中，限制表示的矩阵就是 \(h\)。另一方面，\(J^{-1}=\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}\)，计算 \(J^{-1}g\) 的左上角可得 \(L_Ja=\overline b\)。四个函数的线性无关性说明 \(\overline b\notin E\)，所以左平移 \(L_J\) 不保持 \(E\)。两种平移都保持四维矩阵系数空间，但左平移可以把第一行的系数送到第二行。
 \end{solution}
 
 \begin{exercise}\label{g1:ex:nonnegative-kernel-negative-spectrum}
-	在 \(S^1\) 上取归一化角度积分，令 \(k(e^{\mathrm{i}t})=1-a\cos t\)，其中 \(0<a\le1\)。证明 \(k\) 非负、积分为 \(1\)、取逆不变，但卷积算子 \(T_k\) 有负特征值。求其全部特征值和非零特征空间，并说明“非负核”与“非负自伴算子”的区别。
+	在 \(S^1\) 上取归一化角度积分，令 \(k(e^{\mathrm{i}t})=1-a\cos t\)，其中 \(0<a\le1\)。证明 \(k\) 非负、积分为 \(1\)、取逆不变，但 \(L^2(S^1)\) 上的卷积算子 \(T_k\) 有负特征值。求其全部特征值和各特征空间，并说明“非负核”与“非负自伴算子”的区别。
 \end{exercise}
 \begin{solution}
 	由 \(-1\le\cos t\le1\) 有 \(k\ge1-a\ge0\)，余弦的平均为零，故积分为 \(1\)，且 \(\cos(-t)=\cos t\) 给出取逆不变性。对 \(e_m(e^{\mathrm{i}t})=e^{\mathrm{i}mt}\)，直接代入左卷积，得
@@ -175,30 +175,30 @@
 		=e^{\mathrm{i}mt}\frac1{2\pi}\int_0^{2\pi}
 		(1-a\cos s)e^{-\mathrm{i}ms}\,\mathrm{d}s.
 	\]
-	所以 \(e_0\) 的特征值为 \(1\)，\(e_1,e_{-1}\) 的特征值为 \(-a/2\)，其余 \(e_m\) 的特征值为 \(0\)。\cref{g1:ex:peter-weyl-circle}说明这些指数函数为完备正交系，因此没有其他特征值；非零特征空间分别是 \(\mathbb C e_0\) 与 \(\operatorname{span}\{e_1,e_{-1}\}\)，算子秩为 \(3\)。
+	将 \(\cos s=(e^{\mathrm{i}s}+e^{-\mathrm{i}s})/2\) 代入，利用非零整数频率在一周内的积分为零，得到 \(e_0\) 的特征值为 \(1\)，\(e_1,e_{-1}\) 的特征值为 \(-a/2\)，其余 \(e_m\) 的特征值为 \(0\)。\cref{g1:ex:peter-weyl-circle}说明这些指数函数为完备正交系，因此没有其他特征值；非零特征空间分别是 \(\mathbb C e_0\) 与 \(\operatorname{span}\{e_1,e_{-1}\}\)。零特征空间为 \(\{e_0,e_1,e_{-1}\}^{\perp}\)，算子秩为 \(3\)。
 
-	非负核保证 \(f\ge0\) 时 \(T_kf\ge0\)，这是函数值的次序性质。非负自伴算子则要求 \(\langle T_kf,f\rangle_2\ge0\) 对所有复函数成立。取 \(f=e_1\) 即得 \(\langle T_kf,f\rangle_2=-a/2<0\)，所以后一性质不成立。
+	非负核保证 \(f\ge0\) 时 \(T_kf\ge0\)，这是函数值的次序性质。非负自伴算子则要求 \(\langle T_kf,f\rangle_2\ge0\) 对所有 \(f\in L^2(S^1)\) 成立。取 \(f=e_1\) 即得 \(\langle T_kf,f\rangle_2=-a/2<0\)，所以后一性质不成立。
 \end{solution}
 
 \begin{exercise}\label{g1:ex:approximate-identity-not-operator-norm}
-	设 \(T_n\) 是本节在 \(S^1\) 上构造的平滑对称逼近单位算子。证明对每个 \(n\)，都有 \(\|I-T_n\|_{L^2\to L^2}\ge1\)。因此 \(T_nf\to f\) 对每个 \(f\in L^2\) 成立，并不意味着 \(T_n\to I\) 按算子范数成立。
+	设 \(T_n\) 是由\cref{g1:lem:compact-group-approximate-identity}在 \(S^1\) 上构造的平滑对称逼近单位 \(k_n\) 定义的卷积算子。证明对每个 \(n\)，都有 \(\|I-T_n\|_{L^2\to L^2}\ge1\)。因此 \(T_nf\to f\) 对每个 \(f\in L^2\) 成立，并不意味着 \(T_n\to I\) 按算子范数成立。
 \end{exercise}
 \begin{solution}
-	固定 \(n\)，记 \(T=T_n\)，并取正交单位函数列 \(e_m(t)=e^{\mathrm{i}mt}\)、\(m=1,2,\ldots\)。有限正交投影的勾股等式说明，对每个 \(h\in L^2\)，有 \(\sum_m|\langle e_m,h\rangle_2|^2\le\|h\|_2^2\)，故 \(\langle e_m,h\rangle_2\to0\)。自伴性遂给出 \(\langle Te_m,h\rangle_2=\langle e_m,Th\rangle_2\to0\)。
+	固定 \(n\)，记 \(T=T_n\)。由\cref{g1:lem:continuous-kernel-compact}，因积分核 \(k_n(xz^{-1})\) 连续，\(T\) 是紧算子。又因 \(k_n\) 实值且取逆不变，核满足共轭对称性，故 \(T\) 自伴。取正交单位函数列 \(e_m(t)=e^{\mathrm{i}mt}\)、\(m=1,2,\ldots\)。有限正交投影的勾股等式说明，对每个 \(h\in L^2\)，有 \(\sum_m|\langle e_m,h\rangle_2|^2\le\|h\|_2^2\)，故 \(\langle e_m,h\rangle_2\to0\)。自伴性遂给出 \(\langle Te_m,h\rangle_2=\langle e_m,Th\rangle_2\to0\)。
 
 	紧性使 \((Te_m)\) 的每个子列还有范数收敛子列，而任何这样的极限 \(v\) 均满足 \(\langle v,h\rangle_2=0\) 对所有 \(h\) 成立，所以只能是 \(0\)。若 \(\|Te_m\|_2\) 不趋于零，便存在范数有正下界的子列；取它的收敛子列会与极限为零矛盾。因此 \(\|Te_m\|_2\to0\)。由
 	\[
 		\|(I-T)e_m\|_2\ge1-\|Te_m\|_2
 	\]
-	得到 \(\|I-T\|\ge1\)。这对每个固定 \(n\) 成立，而逼近单位的强收敛已经由正文证明。两者的量词不同：强收敛先固定目标函数；算子范数收敛则要求对整个单位球同时控制误差。
+	得到 \(\|I-T\|\ge1\)。这对每个固定 \(n\) 成立，而逼近单位的强收敛已经由\cref{g1:lem:compact-group-approximate-identity}证明。两者的量词不同：强收敛先固定目标函数；算子范数收敛则要求对整个单位球同时控制误差。
 \end{solution}
 
 \begin{exercise}\label{g1:ex:convolution-fourier-order}
-	设 \(G\) 为有限维实紧 Lie 群，\(k,f\in C(G)\)，取本节约定的左卷积及 Fourier 矩阵。证明
+	设 \(G\) 为有限维实紧 Lie 群，\(k,f\in C(G)\)，以 \(\mu\) 表示归一化 Haar 测度，取\eqref{g1:eq:left-convolution-kernel}约定的左卷积。对任意有限维光滑酉表示 \(\pi\)，记 \(\widehat f(\pi)=\int_G f(x)\pi(x^{-1})\,\mathrm{d}\mu(x)\) 为 \(f\) 的 Fourier 矩阵。证明
 	\[
 		\widehat{k*f}(\pi)=\widehat f(\pi)\widehat k(\pi).
 	\]
-	若 \(k\) 共轭不变，即 \(k(hxh^{-1})=k(x)\)，证明对每个不可约酉表示 \(\pi\)，\(\widehat k(\pi)=c_\pi I\)，求 \(c_\pi\)，并说明 \(T_k\) 在 \(\mathcal H_\pi\) 上的作用。
+	若 \(k\) 共轭不变，即 \(k(hxh^{-1})=k(x)\)，证明对每个有限维不可约光滑酉表示 \(\pi\)，\(\widehat k(\pi)=c_\pi I\)，求 \(c_\pi\)，并说明 \(T_k\) 在矩阵系数空间 \(\mathcal H_\pi\) 上的作用。
 \end{exercise}
 \begin{solution}
 	全部被积函数连续，紧性允许交换积分。将 \(x=yz\) 代入 Fourier 矩阵的定义，有
@@ -219,7 +219,7 @@
 		=\int_Gk(y)\pi(hy^{-1}h^{-1})\,\mathrm{d}\mu(y)
 		=\widehat k(\pi).
 	\]
-	Schur 引理使它为标量矩阵。取迹得
+	由\cref{g1:lem:complex-schur}，\(\widehat k(\pi)\) 是标量矩阵。记 \(d_\pi=\dim V_\pi\)，利用 \(\chi_\pi(y^{-1})=\overline{\chi_\pi(y)}\) 取迹即得
 	\[
 		c_\pi=\frac1{d_\pi}\int_Gk(y)\overline{\chi_\pi(y)}\,\mathrm{d}\mu(y).
 	\]
@@ -232,25 +232,25 @@
 \end{solution}
 
 \begin{exercise}\label{g1:ex:character-convolution-projection}
-	设 \(G\) 为有限维实紧 Lie 群，\(\pi\) 为不可约酉表示。证明从 \(L^2(G)\) 到 \(\mathcal H_\pi\) 的正交投影为
+	设 \(G\) 为有限维实紧 Lie 群，\(\mu\) 为归一化 Haar 测度，\(\pi\) 为 \(d_\pi\) 维不可约光滑酉表示，\(\mathcal H_\pi\) 为其矩阵系数张成的空间。证明从 \(L^2(G)\) 到 \(\mathcal H_\pi\) 的正交投影为
 	\[
 		Q_\pi f(x)=d_\pi\int_G\chi_\pi(y)f(y^{-1}x)\,\mathrm{d}\mu(y).
 	\]
-	据此求 \(\chi_\pi*\chi_\sigma\)，其中 \(\pi,\sigma\) 是已选定的不可约代表，并说明投影的秩为什么是 \(d_\pi^2\) 而不是 \(d_\pi\)。
+	据此求 \(\chi_\pi*\chi_\sigma\)，其中 \(\pi,\sigma\) 是已选定的不可约代表，并求投影的秩。
 \end{exercise}
 \begin{solution}
-	特征标函数共轭不变。由上一题的公式以及\cref{g1:cor:character-orthogonality}，核 \(k=d_\pi\chi_\pi\) 在 \(\mathcal H_\sigma\) 上的卷积特征值为
+	特征标函数共轭不变。由\cref{g1:ex:convolution-fourier-order,g1:cor:character-orthogonality}，核 \(k=d_\pi\chi_\pi\) 在 \(\mathcal H_\sigma\) 上的卷积特征值为
 	\[
 		\frac{d_\pi}{d_\sigma}
 		\int_G\chi_\pi(y)\overline{\chi_\sigma(y)}\,\mathrm{d}\mu(y)
 		=\begin{cases}1,&\pi=\sigma,\\0,&\pi\ne\sigma.\end{cases}
 	\]
-	因此该卷积在 \(\mathcal H_\pi\) 上为恒等，在其他系数空间上为零。它是有界算子，Peter--Weyl 的正交 Hilbert 直和将这个结论延拓到全部 \(L^2\)，恰好得到正交投影。把 \(f=\chi_\sigma\) 代入，得到
+	因此该卷积在 \(\mathcal H_\pi\) 上为恒等，在其他系数空间上为零。由\cref{g1:prop:smoothing-convolution}，它是有界算子，故可按\cref{g1:thm:peter-weyl-hilbert}的正交 Hilbert 直和将这个结论延拓到全部 \(L^2\)，恰好得到正交投影。把 \(f=\chi_\sigma\) 代入，得到
 	\[
 		\chi_\pi*\chi_\sigma
 		=\begin{cases}\chi_\pi/d_\pi,&\pi=\sigma,\\0,&\pi\ne\sigma.\end{cases}
 	\]
-	像空间由 \(d_\pi^2\) 个独立矩阵条目张成，故秩为 \(d_\pi^2\)。\(d_\pi\) 是原表示空间的维数；正则表示中相应系数空间含有 \(d_\pi\) 个该表示的副本，所以两种维数不同。
+	像空间由 \(d_\pi^2\) 个独立矩阵条目张成，故秩为 \(d_\pi^2\)。\(d_\pi\) 是原表示空间的维数；右正则表示中相应系数空间含有 \(d_\pi\) 个该表示的副本。因此仅当 \(d_\pi=1\) 时，投影的秩才等于原表示的维数。
 \end{solution}
 
 \begin{exercise}\label{g1:ex:characters-class-hilbert-basis}
@@ -258,16 +258,20 @@
 	\[
 		L^2(G)^{\mathrm{cl}}=\{f:C_hf=f\;\text{对每个}\;h\in G\}.
 	\]
-	证明全部不可约特征标 \(\chi_\pi\) 构成这个闭子空间的标准正交基，并写出相应的展开和 Parseval 等式。对一般 \(L^2\) 元素，应如何理解题中的不变性？
+	在每个有限维复不可约光滑表示的等价类中各取一个酉代表。证明这些代表的特征标 \(\chi_\pi\) 构成这个闭子空间的标准正交基，并写出相应的展开和 Parseval 等式。对一般 \(L^2\) 元素，应如何理解题中的不变性？
 \end{exercise}
 \begin{solution}
-	\(C_h=L_hR_h\) 为酉算子，所以每个 \(\ker(C_h-I)\) 闭，它们的交 \(L^2(G)^{\mathrm{cl}}\) 也闭。左右正则作用保持每个 \(\mathcal H_\pi\)，因而 \(C_h\) 保持它。它还保持各 \(\mathcal H_\pi\) 的正交补，所以相应正交投影与 \(C_h\) 交换。
+	在连续函数上 \(C_h=L_hR_h\)。左右平移都保持积分内积，且其逆也如此，故 \(C_h\) 唯一延拓为 \(L^2(G)\) 上的酉算子。所以每个 \(\ker(C_h-I)\) 闭，它们的交 \(L^2(G)^{\mathrm{cl}}\) 也闭。左右正则作用保持每个 \(\mathcal H_\pi\)，因而 \(C_h\) 保持它。它还保持各 \(\mathcal H_\pi\) 的正交补，所以相应正交投影与 \(C_h\) 交换。
 
-	每个 \(\mathcal H_\pi\) 中的函数可唯一写为 \(f_A(x)=\operatorname{tr}(A\pi(x))\)。唯一性来自矩阵系数线性无关。计算得
+	由于矩阵系数 \(\pi_{ji}\) 线性无关，\(\mathcal H_\pi\) 中每个函数都可唯一写成
+	\[
+		f_A(x)=\operatorname{tr}(A\pi(x))=\sum_{i,j}A_{ij}\pi_{ji}(x).
+	\]
+	计算得
 	\[
 		C_hf_A(x)=\operatorname{tr}\bigl(\pi(h)A\pi(h)^{-1}\pi(x)\bigr).
 	\]
-	因此 \(f_A\) 被所有 \(C_h\) 固定，当且仅当 \(A\) 与所有 \(\pi(h)\) 交换。Schur 引理使 \(A=cI\)，所以 \(\mathcal H_\pi\) 内的固定子空间恰为 \(\mathbb C\chi_\pi\)。投影与共轭作用交换，Peter--Weyl 分解遂给出
+	因此 \(f_A\) 被所有 \(C_h\) 固定，当且仅当 \(A\) 与所有 \(\pi(h)\) 交换。Schur 引理使 \(A=cI\)，所以 \(\mathcal H_\pi\) 内的固定子空间恰为 \(\mathbb C\chi_\pi\)。投影与共轭作用交换，故共轭不变函数的每个正交分量都共轭不变。反过来，由 \(C_h\) 的连续性，共轭不变分量的 \(L^2\) 收敛和仍共轭不变。由\eqref{g1:eq:peter-weyl-hilbert-sum}得
 	\[
 		L^2(G)^{\mathrm{cl}}
 		=\mathop{\widehat\bigoplus}_{[\pi]\in\widehat G}\mathbb C\chi_\pi.
@@ -277,11 +281,11 @@
 		f=\sum_{[\pi]}\langle f,\chi_\pi\rangle_2\chi_\pi,
 		\qquad\|f\|_2^2=\sum_{[\pi]}|\langle f,\chi_\pi\rangle_2|^2.
 	\]
-	展开按 \(L^2\) 范数成立。不变性是在 Hilbert 空间中对每个固定 \(h\) 的等式；若用平方可积函数模零的模型，它表示相应等式几乎处处成立，不能擅自为未选定的代表断言每一点都共轭不变。
+	展开按 \(L^2\) 范数成立。不变性是在 Hilbert 空间中对每个固定 \(h\) 的等式；若用平方可积函数模零的模型，它表示对每个固定的 \(h\)，等式 \(f(h^{-1}xh)=f(x)\) 对几乎处处的 \(x\) 成立。例外零集可以依赖 \(h\)。
 \end{solution}
 
 \begin{exercise}\label{g1:ex:peter-weyl-convergence-counterexamples}
-	在 \(S^1\) 上令
+	在 \(S^1\) 上取归一化角度积分。对正整数 \(N\)，令
 	\[
 		f_N(e^{\mathrm{i}t})=\frac1N\sum_{m=0}^{N-1}e^{\mathrm{i}mt},
 		\qquad h_N(e^{\mathrm{i}t})=\frac{e^{\mathrm{i}Nt}}N.
@@ -289,7 +293,7 @@
 	证明 \(f_N\to0\) 按 \(L^2\) 范数成立但不一致收敛；证明 \(h_N\to0\) 一致成立但不按 \(C^1\) 收敛。说明即使所有近似函数都是代表函数，仍必须注明所用收敛意义。
 \end{exercise}
 \begin{solution}
-	圆周指数函数标准正交，故 \(\|f_N\|_2^2=N/N^2=1/N\to0\)。另一方面，三角不等式给出 \(|f_N|\le1\)，而 \(f_N(1)=1\)，所以 \(\|f_N\|_\infty=1\)，不可能一致趋于零。
+	圆周指数函数标准正交，故 \(\|f_N\|_2^2=N/N^2=1/N\to0\)。另一方面，三角不等式给出 \(|f_N|\le1\)，而 \(f_N(1)=1\)，所以 \(\|f_N\|_\infty=1\)，不可能一致趋于零。若它一致收敛到某个连续函数，则也按 \(L^2\) 范数收敛到该函数，故该函数只能恒为零。这排除了任何一致极限。
 
 	对第二列，\(\|h_N\|_\infty=1/N\to0\)，但
 	\[
@@ -300,33 +304,33 @@
 \end{solution}
 
 \begin{exercise}\label{g1:ex:extendible-isotropy-trivial-bundle}
-	设 \(G\) 为实 Lie 群，\(H\subseteq G\) 为闭子群，且 \(H\) 的有限维复表示 \(\rho\) 可以延拓为 \(G\) 的表示 \(\pi:G\to\operatorname{GL}(W)\)。构造 \(E_\rho\) 到 \((G/H)\times W\) 的光滑丛同构，并写出这个平凡化中 \(G\) 的作用。将结论应用于 \(\operatorname{SU}(2)\) 的标准二维表示，证明 \(E_1\oplus E_{-1}\) 平凡，并解释这个齐性丛仍没有非零的不变截面。
+	设 \(G\) 为实 Lie 群，\(H\subseteq G\) 为闭子群，且 \(H\) 的有限维复光滑表示 \(\rho\) 可以延拓为 \(G\) 的光滑表示 \(\pi:G\to\operatorname{GL}(W)\)。构造 \(E_\rho=G\times_H W\) 到 \((G/H)\times W\) 的光滑丛同构，并写出这个平凡化中 \(G\) 的作用。将结论应用于 \(\operatorname{SU}(2)\) 的标准二维表示，沿用\cref{g1:prop:su2-hopf-associated-lines}中的记号，证明 \(E_1\oplus E_{-1}\) 平凡，并解释这个齐性丛仍没有非零的不变截面。
 \end{exercise}
 \begin{solution}
 	定义
 	\[
 		[g,w]\longmapsto(gH,\pi(g)w).
 	\]
-	由于 \(\pi(gh)w=\pi(g)\rho(h)w\)，它与关联丛的等价关系相容。在一个余类代表 \(g\) 下，逆映射为 \((gH,v)\mapsto[g,\pi(g)^{-1}v]\)；换用 \(gh\) 会使括号内分量乘以 \(\rho(h)^{-1}\)，所以逆也与代表无关。两式在主丛局部截面中光滑，且逐纤维线性互逆。左乘 \(a\) 后，第二坐标从 \(\pi(g)w\) 变成 \(\pi(ag)w=\pi(a)\pi(g)w\)，故平凡化中的群作用为
+	由于 \(\pi(gh)w=\pi(g)\rho(h)w\)，它与关联丛的等价关系相容。选定一个陪集代表 \(g\) 后，逆映射为 \((gH,v)\mapsto[g,\pi(g)^{-1}v]\)；换用 \(gh\) 会使括号内分量乘以 \(\rho(h)^{-1}\)，所以逆也与代表无关。两式在主丛局部截面中光滑，且逐纤维线性互逆。左乘 \(a\) 后，第二坐标从 \(\pi(g)w\) 变成 \(\pi(ag)w=\pi(a)\pi(g)w\)，故平凡化中的群作用为
 	\[
 		a\cdot(x,v)=(ax,\pi(a)v).
 	\]
 	它同时移动底点与纤维，不能把它理解为只在底点上作用。
 
-	标准二维表示限制到对角环面时分解为 \(\chi_1\oplus\chi_{-1}\)，关联构造与直和相容，所以所得丛正是 \(E_1\oplus E_{-1}\)。上述公式给出其全局平凡化。对于不变截面，Frobenius 互反的平凡表示特例将其识别为 \((\mathbb C^2)^T\)。若 \((v_0,v_1)\) 被全部 \(\operatorname{diag}(e^{\mathrm{i}\theta},e^{-\mathrm{i}\theta})\) 固定，则两个分量都必须为零。因此不变截面空间为零。普通平凡化并不要求所选常值标架为群不变标架。
+	标准二维表示限制到对角环面时分解为 \(\chi_1\oplus\chi_{-1}\)，关联构造与直和相容，所以所得丛正是 \(E_1\oplus E_{-1}\)。上述公式给出其全局平凡化。对于不变截面，在\cref{g1:thm:smooth-frobenius-reciprocity}中取平凡表示，便把它们组成的空间识别为 \((\mathbb C^2)^T\)。若 \((v_0,v_1)\) 被全部 \(\operatorname{diag}(e^{\mathrm{i}\theta},e^{-\mathrm{i}\theta})\) 固定，则两个分量都必须为零。因此不变截面空间为零。普通平凡化并不要求所选常值标架为群不变标架。
 \end{solution}
 
 \begin{exercise}\label{g1:ex:circle-finite-isotropy-sections}
-	取 \(G=S^1\)、\(H=\mu_q=\{\zeta:\zeta^q=1\}\)，其中 \(q\ge2\)。对整数 \(r\) 令 \(\rho_r(\zeta)=\zeta^r\)，并以 \(x=z^q\) 识别 \(G/H\cong S^1\)。证明关联线丛 \(E_{\rho_r}\) 光滑平凡，写出一个处处非零截面。再求特征标 \(\pi_n(a)=a^n\) 在其光滑截面空间中出现的条件及交织映射空间的维数。
+	取 \(G=S^1\)、\(H=\mu_q=\{\zeta:\zeta^q=1\}\)，其中 \(q\ge2\) 为整数。对整数 \(r\) 令 \(\rho_r(\zeta)=\zeta^r\)，并以 \(x=z^q\) 识别 \(G/H\cong S^1\)。证明关联线丛 \(E_{\rho_r}\) 光滑平凡，写出一个处处非零截面。再对任意整数 \(n\) 求特征标 \(\pi_n(a)=a^n\) 在其光滑截面空间中出现的条件及交织映射空间的维数。
 \end{exercise}
 \begin{solution}
 	函数 \(f_r(z)=z^{-r}\) 满足 \(f_r(z\zeta)=\zeta^{-r}f_r(z)\)，所以
 	\[
 		s_r(z^q)=[z,z^{-r}]
 	\]
-	给出光滑截面，并且处处非零。映射 \((x,c)\mapsto c\,s_r(x)\) 因而是全局平凡化。
+	与 \(q\) 次根 \(z\) 的选择无关，并且处处非零。局部可选光滑的 \(q\) 次根，所以这是光滑截面。映射 \((x,c)\mapsto c\,s_r(x)\) 因而是全局平凡化。
 
-	由 Frobenius 互反，所求交织空间同构于 \(\operatorname{Hom}_{\mu_q}(\mathbb C_n,\mathbb C_r)\)。一维空间之间的非零线性映射交织，当且仅当 \(\zeta^n=\zeta^r\) 对全部 \(q\) 次单位根成立，也就是 \(n\equiv r\pmod q\)。条件成立时交织空间维数为一，否则为零。对应的函数可以直接取 \(f_n(z)=z^{-n}\)，因为
+	由\cref{g1:thm:smooth-frobenius-reciprocity}，所求交织空间同构于 \(\operatorname{Hom}_{\mu_q}(\mathbb C_n,\mathbb C_r)\)。一维空间之间的非零线性映射交织，当且仅当 \(\zeta^n=\zeta^r\) 对全部 \(q\) 次单位根成立，也就是 \(n\equiv r\pmod q\)。条件成立时交织空间维数为一，否则为零。条件成立时，\(z^{-n}\) 满足与 \(z^{-r}\) 相同的右等变条件，故可取对应的函数为 \(f_n(z)=z^{-n}\)，因为
 	\[
 		(U_af_n)(z)=f_n(a^{-1}z)=a^n f_n(z).
 	\]
@@ -338,25 +342,25 @@
 \end{solution}
 
 \begin{exercise}\label{g1:ex:projective-tangent-weight}
-	把 \(\mathbb{CP}^1\) 的实切丛用复坐标中的乘 \(\mathrm{i}\) 看成复线丛。求基点 \([1:0]\) 的 \(\operatorname{SU}(2)\) 稳定子在这条复切线上的特征标，并将整个切丛识别为某个 \(E_m\)。用坐标 \(w=1/z\) 的导数独立核对所得局部转换。
+	把 \(\mathbb{CP}^1\) 的实切丛用复坐标中的乘 \(\mathrm{i}\) 看成复线丛。求基点 \([1:0]\) 的 \(\operatorname{SU}(2)\) 稳定子在这条复切线上的特征标，并将整个切丛识别为\cref{g1:prop:su2-hopf-associated-lines}中的某个 \(E_m\)。用坐标 \(w=1/z\) 的导数独立核对所得局部转换。
 \end{exercise}
 \begin{solution}
-	在图 \([1:z]\) 中，\(t_\theta=\operatorname{diag}(e^{\mathrm{i}\theta},e^{-\mathrm{i}\theta})\) 将点送到
+	稳定子必须保持第一条坐标轴，酉性使它也保持第二条坐标轴，再由行列式为一知稳定子恰为对角环面。在图 \([1:z]\) 中，\(t_\theta=\operatorname{diag}(e^{\mathrm{i}\theta},e^{-\mathrm{i}\theta})\) 将点送到
 	\[
 		[e^{\mathrm{i}\theta}:e^{-\mathrm{i}\theta}z]
 		=[1:e^{-2\mathrm{i}\theta}z].
 	\]
-	因此在 \(z=0\) 处的微分为复数乘法 \(v\mapsto e^{-2\mathrm{i}\theta}v\)，稳定子特征标是 \(\chi_{-2}\)。坐标转换 \(w=1/z\) 的导数 \(-z^{-2}\) 是复线性映射，所以两图中的乘 \(\mathrm{i}\) 相容，确实给出复线丛结构。群作用在射影图中为复分式线性映射，其微分也复线性；由齐性丛的稳定子分类，
+	因此在 \(z=0\) 处的微分为复数乘法 \(v\mapsto e^{-2\mathrm{i}\theta}v\)，稳定子特征标是 \(\chi_{-2}\)。坐标转换 \(w=1/z\) 的导数 \(-z^{-2}\) 是复线性映射，所以两图中的乘 \(\mathrm{i}\) 相容，确实给出复线丛结构。群作用在射影图中为复分式线性映射，其微分也复线性；由\cref{g1:prop:homogeneous-associated-bundle,g1:prop:su2-hopf-associated-lines}，
 	\[
 		\mathrm{T}\mathbb{CP}^1\cong E_{-2}\cong\mathcal O(2)
 	\]
 	作为光滑复线丛等变同构。
 
-	独立看转换：若向量在 \(z\) 图中的复速度为 \(v_z\)，则在 \(w\) 图中为 \(v_w=-z^{-2}v_z\)，即 \(v_z=-z^2v_w\)。因此坐标切标架满足 \(e_w=-z^2e_z\)。在第二图将标架换为 \(-e_w\)，得到转换 \((-e_w)=z^2e_z=w^{-2}e_z\)，正是 \(E_{-2}\) 的标架转换。常数负号只改变一张图上的标架，不改变丛。
+	独立看转换：若向量在 \(z\) 图中的复速度为 \(v_z\)，则在 \(w\) 图中为 \(v_w=-z^{-2}v_z\)，即 \(v_z=-z^2v_w\)。因此坐标切标架满足 \(e_w=-z^2e_z\)。在第二图将标架换为 \(-e_w\)，得到转换 \((-e_w)=z^2e_z=w^{-2}e_z\)，正是\eqref{g1:eq:projective-line-associated-transition}中 \(E_{-2}\) 的标架转换。常数负号只改变一张图上的标架，不改变丛。
 \end{solution}
 
 \begin{exercise}\label{g1:ex:tautological-projection-sections}
-	沿用\cref{g1:exm:sphere-sections-smooth-polynomial}的投影截面 \(\sigma_v(\ell)=\operatorname{proj}_\ell v\)。用归一化群积分证明
+	沿用\cref{g1:exm:sphere-sections-smooth-polynomial}的记号，对 \(v,w\in\mathbb C^2\) 考虑重言线丛的投影截面 \(\sigma_v(\ell)=\operatorname{proj}_\ell v\)。用归一化群积分证明
 	\[
 		\langle\sigma_v,\sigma_w\rangle_{L^2}
 		=\tfrac12\langle v,w\rangle_{\mathbb C^2}.
@@ -366,13 +370,13 @@
 \begin{solution}
 	用单位向量 \(u=ge_0\) 表示 \(\ell\)，正交投影矩阵为 \(P_\ell=uu^*\)，故 \(\sigma_v(\ell)=uu^*v\)。\(uu^*\) 不随相位改变，且在射影图中光滑，所以这是光滑截面。函数模型为 \(f_v(g)=u^*v\)，它满足 \(f_v(gt_\theta)=e^{-\mathrm{i}\theta}f_v(g)\)，符合 \(E_1\) 的等变条件。
 
-	令 \(M=\int_G uu^*\,\mathrm{d}\mu_G(g)\)。左不变性给出 \(aMa^{-1}=M\) 对全部 \(a\in\operatorname{SU}(2)\) 成立。与所有对角相位矩阵交换迫使 \(M\) 对角，再与矩阵 \(\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}\) 交换迫使两个对角元相同。又因 \(\operatorname{tr}(uu^*)=1\)，有 \(\operatorname{tr}M=1\)，故 \(M=I/2\)。本章内积对第一变量线性，因而
+	以 \(G=\operatorname{SU}(2)\) 记积分所用的群，令 \(M=\int_G uu^*\,\mathrm{d}\mu_G(g)\)。左不变性给出 \(aMa^{-1}=M\) 对全部 \(a\in\operatorname{SU}(2)\) 成立。与所有对角相位矩阵交换说明 \(M\) 必为对角矩阵，再与矩阵 \(\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}\) 交换又说明两个对角元相同。又因 \(\operatorname{tr}(uu^*)=1\)，有 \(\operatorname{tr}M=1\)，故 \(M=I/2\)。本章内积对第一变量线性，因而
 	\[
 		\int_G(u^*v)\overline{(u^*w)}\,\mathrm{d}\mu_G(g)
 		=w^*Mv=\tfrac12w^*v
 		=\tfrac12\langle v,w\rangle.
 	\]
-	因为 \(\|\sigma_{e_j}(\ell)\|^2=|u^*e_j|^2=|u_j|^2\)，两项之和为 \(1\)。积分公式又说明 \(\sqrt2\sigma_{e_0},\sqrt2\sigma_{e_1}\) 是标准正交基，所以所求正交投影为
+	因为 \(\|\sigma_{e_j}(\ell)\|^2=|u^*e_j|^2=|u_j|^2\)，两项之和为 \(1\)。积分公式又说明 \(\sqrt2\sigma_{e_0},\sqrt2\sigma_{e_1}\) 是这两个截面所张成子空间的一组标准正交基，所以所求正交投影为
 	\[
 		Q\sigma=2\sum_{j=0}^1\langle\sigma,\sigma_{e_j}\rangle_{L^2}\sigma_{e_j}.
 	\]
@@ -380,20 +384,20 @@
 \end{solution}
 
 \begin{exercise}\label{g1:ex:su2-tensor-decomposition}
-	设 \(a,b\) 为非负整数。利用特征标证明
+	设 \(a,b\) 为非负整数。对\cref{g1:thm:su2-polynomial-classification}中的 \(\operatorname{SU}(2)\) 表示 \(V_n\)，利用特征标证明
 	\[
 		V_a\otimes V_b\cong\bigoplus_{j=0}^{\min(a,b)}V_{a+b-2j}.
 	\]
 	据此分解 \(V_2\otimes V_3\)，并求 \((V_a\otimes V_b)^{\operatorname{SU}(2)}\) 的维数。
 \end{exercise}
 \begin{solution}
-	张量积的特征标为两个迹的乘积。设 \(a\ge b\)，并把环面特征标暂写成 Laurent 多项式 \(\chi_n(u)=u^n+u^{n-2}+\cdots+u^{-n}\)。乘积中 \(u^{a+b-2k}\) 的系数是满足 \(i+j=k\)、\(0\le i\le a\)、\(0\le j\le b\) 的整数对数目，等于
+	张量积的特征标为两个迹的乘积。由张量因子的对称性，可设 \(a\ge b\)。由\cref{g1:cor:su2-character-so3-descent}，将 \(\chi_{\pi_n}\) 限制在对角环面上，以 \(u=e^{\mathrm{i}\theta}\) 为变量可写成 Laurent 多项式 \(C_n(u)=u^n+u^{n-2}+\cdots+u^{-n}\)。乘积中 \(u^{a+b-2k}\) 的系数是满足 \(i+j=k\)、\(0\le i\le a\)、\(0\le j\le b\) 的整数对的数目。因 \(\max(0,k-a)\le j\le\min(b,k)\)，所求数目为
 	\[
-		\min(b,k,a+b-k)+1\qquad(0\le k\le a+b).
+		\min(b,k)-\max(0,k-a)+1=\min(b,k,a+b-k)+1,
 	\]
-	另一方面，它在 \(\sum_{j=0}^b\chi_{a+b-2j}(u)\) 中的系数是满足 \(0\le j\le b\)、\(j\le k\le a+b-j\) 的整数 \(j\) 的数目，恰是同一个数。因此两个 Laurent 多项式相同。代入 \(u=e^{\mathrm{i}\theta}\) 得到环面上的特征标恒等式；每个群元素共轭入环面，迹又在共轭下不变，故恒等式在全群成立。
+	这里 \(0\le k\le a+b\)，最后一个等号可按 \(k\le a\) 和 \(k>a\) 分别核对。另一方面，\(u^{a+b-2k}\) 在 \(\sum_{j=0}^bC_{a+b-2j}(u)\) 中的系数是满足 \(0\le j\le b\)、\(j\le k\le a+b-j\) 的整数 \(j\) 的数目，恰是同一个数。因此两个 Laurent 多项式相同。代入 \(u=e^{\mathrm{i}\theta}\) 得到环面上的特征标恒等式；由\cref{g1:prop:unitary-torus-roots}的证明，每个群元素都共轭于环面中的某个元素，迹又在共轭下不变，故恒等式在全群成立。
 
-	有限维表示完全可约，不可约特征标正交，所以用各 \(\chi_n\) 作内积即可唯一恢复每个不可约重数。于是特征标恒等式给出所述直和同构。具体有
+	由\eqref{g1:eq:character-multiplicity-integral}，分别与各 \(\chi_{\pi_n}\) 作内积即可恢复每个不可约重数。于是特征标恒等式给出所述直和同构。具体有
 	\[
 		V_2\otimes V_3\cong V_5\oplus V_3\oplus V_1,
 	\]
@@ -401,10 +405,10 @@
 \end{solution}
 
 \begin{exercise}\label{g1:ex:su2-polynomial-kernel}
-	对 \(n\ge0\)，确定 \(\pi_n:\operatorname{SU}(2)\to\operatorname{GL}(V_n)\) 的核，并判断哪些 \(V_n\) 为忠实表示。对偶数 \(n>0\)，判断下降到 \(\operatorname{SO}(3)\) 的表示是否忠实。
+	对整数 \(n\ge0\)，确定\cref{g1:thm:su2-polynomial-classification}中的表示  \(\pi_n:\operatorname{SU}(2)\to\operatorname{GL}(V_n)\) 的核，并判断哪些 \(V_n\) 为忠实表示。对偶数 \(n>0\)，判断下降到 \(\operatorname{SO}(3)\) 的表示是否忠实。
 \end{exercise}
 \begin{solution}
-	\(n=0\) 是平凡表示，核为全群。以下设 \(n>0\)。取核中的 \(g\)，由极大环面定理把它共轭为 \(t(\theta)\)。核为正规子群，所以 \(t(\theta)\) 仍在核中。这等价于全部权满足
+	\(n=0\) 是平凡表示，核为全群。以下设 \(n>0\)。取核中的 \(g\)，由\cref{g1:prop:unitary-torus-roots}的证明，可把它共轭为 \(t(\theta)=\operatorname{diag}(e^{\mathrm{i}\theta},e^{-\mathrm{i}\theta})\)。核为正规子群，所以 \(t(\theta)\) 仍在核中。这等价于全部权满足
 	\[
 		e^{\mathrm{i}(n-2j)\theta}=1\qquad(0\le j\le n).
 	\]
@@ -416,11 +420,11 @@
 			\{I,-I\},&n>0\;\text{为偶数}.
 		\end{cases}
 	\]
-	忠实者恰为奇数 \(n\) 的表示。正偶数情形下降时恰好除去全部核，所以所得旋转群表示忠实。这里没有只检查 Lie 代数的核；环面上的周期条件同时确定了可能残留的离散核。
+	忠实者恰为奇数 \(n\) 的表示。正偶数情形下降时恰好除去全部核，所以所得旋转群表示忠实。
 \end{solution}
 
 \begin{exercise}\label{g1:ex:polynomial-product-exact-sequence}
-	设 \(a,b\ge1\)。把 \(V_a\otimes V_b\) 识别为两个向量变量 \(z,w\in\mathbb C^2\) 的双齐次多项式，次数分别为 \(a,b\)，群同时作用于两变量。令
+	设 \(a,b\) 为正整数。把 \(V_a\otimes V_b\) 识别为两个向量变量 \(z,w\in\mathbb C^2\) 的双齐次多项式，次数分别为 \(a,b\)，其中 \(\operatorname{SU}(2)\) 的作用为 \((g\cdot P)(z,w)=P(g^{-1}z,g^{-1}w)\)。令
 	\[
 		D(z,w)=z_0w_1-z_1w_0,\qquad
 		M(P)(z)=P(z,z).
@@ -431,14 +435,14 @@
 		\xrightarrow{\;P\mapsto DP\;}V_a\otimes V_b
 		\xrightarrow{\;M\;}V_{a+b}\longrightarrow0.
 	\]
-	解释为什么它存在等变线性分裂，以及这个结论并不要求 \(M\) 保持多项式的全部乘法结构。
+	证明它有等变线性分裂，并说明为什么不能把固定次数的这三个空间直接看成通常多项式乘法下的代数。
 \end{exercise}
 \begin{solution}
-	矩阵的行列式为一，所以 \(D(g^{-1}z,g^{-1}w)=D(z,w)\)。乘以 \(D\) 因而等变，且使两个次数各增加一。多项式环无零因子，\(D\ne0\)，故第一张非零映射单射。对角代入也与群作用交换，所以 \(M\) 等变。它满射：次数 \(a+b\) 的每个单项式都能把其 \(a+b\) 个一次因子分成大小为 \(a\)、\(b\) 的两组，写成一个 \(a\) 次单项式与一个 \(b\) 次单项式之积，因此在 \(M\) 的像中。
+	矩阵的行列式为一，所以 \(D(g^{-1}z,g^{-1}w)=D(z,w)\)。乘以 \(D\) 因而等变，且使两个次数各增加一。多项式环无零因子，\(D\ne0\)，故乘法映射 \(P\mapsto DP\) 是单射。对角代入也与群作用交换，所以 \(M\) 等变。它满射：次数 \(a+b\) 的每个单项式都能把其 \(a+b\) 个一次因子分成大小为 \(a\)、\(b\) 的两组，写成一个 \(a\) 次单项式与一个 \(b\) 次单项式之积，因此在 \(M\) 的像中。
 
 	由于 \(D(z,z)=0\)，第一个映射的像包含于 \(\ker M\)。两者维数相同：前者维数为 \(ab\)，后者维数为
 	\[
 		(a+1)(b+1)-(a+b+1)=ab.
 	\]
-	所以像等于核，证明正合性。平均内积使中间表示酉化，\(\ker M\) 的正交补为群不变子空间，且 \(M\) 在该补空间上的限制是到 \(V_{a+b}\) 的等变线性同构；取逆即得分裂。它所保持的是表示的线性与群作用结构。固定次数的空间本身并非对多项式乘法封闭，因此这里并没有声称一个分次代数的分裂。
+	所以像等于核，证明正合性。由\cref{g1:prop:compact-unitarization-complete-reducibility}，可在中间表示上取不变内积，\(\ker M\) 的正交补为群不变子空间，且 \(M\) 在该补空间上的限制是到 \(V_{a+b}\) 的等变线性同构；取逆即得分裂。两个双次数均为 \((a,b)\) 的非零多项式相乘后，双次数变为 \((2a,2b)\)。因 \(a,b>0\)，中间空间对乘法不封闭，右端的 \(V_{a+b}\) 也一样。尽管对角代入在整个多项式环上保持乘法，这里的分裂只涉及各齐次分量上的线性映射。
 \end{solution}

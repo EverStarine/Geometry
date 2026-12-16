@@ -6,7 +6,7 @@
 % 纲要内容开始
 % 
 % * 内积、对偶与正交投影
-% * 自伴谱分解与正交标准形
+% * 实自伴谱定理
 % * 对称双线性型的合同分类与惯性
 % * Gram 行列式与体积
 % 
@@ -15,28 +15,28 @@
 \section{内积与二次型}
 \label{g1:sec:0102}
 
-仿射结构能说明三个点是否共线、两条直线是否平行，却不能决定一条线段有多长。把平面沿一个方向拉伸，\secref{g1:sec:0101}讨论的仿射关系仍然成立，圆却会变成椭圆。要分辨这样的变化，就需要在方向向量空间上再指定一种结构，用来测量长度和夹角。内积承担这一任务；更一般的对称双线性型则让我们比较正负方向、识别退化，并描述二次方程。
+仿射变换能把圆变成椭圆。例如，把平面上每个点的横坐标乘以 \(2\)，纵坐标保持不变，单位圆便变成了半轴长为 \(2\) 和 \(1\) 的椭圆。\secref{g1:sec:0101}讨论的共线、平行和中点关系在这次变换下都保持不变，水平线段的长度却增加了一倍。要描述长度和夹角怎样变化，先要在仿射空间的方向空间上给出测量它们的办法。
 
 \ProseParagraphBreak
 
-本节始终在实有限维向量空间上讨论。线性映射可以用矩阵表示，但同一个矩阵也可能表示双线性型；二者换基时的公式不同。后面的几何分类将按所研究的对象，分别使用线性映射与双线性型的换基公式。
+本节在有限维实向量空间上引入内积，用它计算长度、夹角和体积。圆和椭圆的方程都含有坐标的平方项，双曲线方程 \(x^2-y^2=1\) 中的两个平方项却带有相反的符号。要把这些方程放在一起研究，就要放宽内积的正定性条件，考察一般的对称双线性型。我们将看到，同一个实对称矩阵可以表示线性算子，也可以表示双线性型，两种解释下的换基公式却有所不同。
 
 \subsection{内积、对偶与正交投影}
 \label{g1:subsec:0102:01}
 
-设 \(V\) 是实向量空间。我们希望长度的平方是一个二次表达式，并且非零向量的长度严格为正。为此，先规定两个向量之间的配对。
+在平面直角坐标中，向量 \(v=(v_1,v_2)\) 的长度平方是 \(v_1^2+v_2^2\)。它也等于点积 \(u_1v_1+u_2v_2\) 在 \(u=v\) 时的值。点积对两个向量分别线性，交换两个向量也不改变它的值。把这些性质连同长度平方的正定性保留下来，就可以在没有指定坐标的向量空间中定义长度。
 
-\begin{definition}[内积与 Euclid 结构]
+\begin{definition}[Euclid 向量空间]
 	\label{g1:def:inner-product}
-	设 \(V\) 是实向量空间，考虑映射
+	设 \(V\) 是实向量空间。如果映射
 	\[
-		\langle\,\cdot\,,\,\cdot\,\rangle\colon V\times V\longrightarrow\mathbb R,
+		\langle\,\cdot\,,\,\cdot\,\rangle\colon V\times V\longrightarrow\mathbb R
 	\]
-	若它对两个变量分别线性，满足 \(\langle u,v\rangle=\langle v,u\rangle\)，并且对每个非零 \(v\in V\) 有 \(\langle v,v\rangle>0\)，则称这个映射为\term[neiji]{内积}[inner product]。最后一个条件称为\term[zhengdingxing]{正定性}[positive definiteness]。记
+	对两个变量分别线性、满足对称性 \(\langle u,v\rangle=\langle v,u\rangle\)，并且对每个非零向量 \(v\in V\) 都有 \(\langle v,v\rangle>0\)，就称它为 \(V\) 上的\term[neiji]{内积}[inner product]。最后一个条件称为\term[zhengdingxing]{正定性}[positive definiteness]。记
 	\[
 		\lVert v\rVert\coloneqq\sqrt{\langle v,v\rangle},
 	\]
-	称为内积给出的\term[fanshu]{范数}[norm]。带有内积的实有限维向量空间称为\term[oushixiangliangkongjian]{Euclid 向量空间}[Euclidean vector space]。若仿射空间 \(A\) 的方向空间 \(V\) 带有内积，则称 \(A\) 带有\term[oushijiegou]{Euclid 结构}[Euclidean structure]，两点的距离定义为
+	称 \(\lVert v\rVert\) 为 \(v\) 的长度，映射 \(v\mapsto\lVert v\rVert\) 称为内积给出的\term[fanshu]{范数}[norm]。带有内积的有限维实向量空间称为\term[oushixiangliangkongjian]{Euclid 向量空间}[Euclidean vector space]。若仿射空间 \(A\) 的方向空间 \(V\) 带有内积，则称 \(A\) 带有\term[oushijiegou]{Euclid 结构}[Euclidean structure]，两点 \(p,q\in A\) 的距离定义为
 	\[
 		d(p,q)\coloneqq\lVert q-p\rVert.
 	\]
@@ -44,25 +44,33 @@
 	\symidx{\(\lVert v\rVert\)：内积范数}
 \end{definition}
 
-这里的正定性有两项直接作用。它保证长度为零的向量只有零向量，也保证长度满足三角不等式。后一项可以从一个简单的非负平方看出。若 \(v\ne0\)，则
+由正定性，\(\lVert v\rVert=0\) 当且仅当 \(v=0\)。由双线性，\(\lVert tv\rVert=|t|\lVert v\rVert\) 对每个实数 \(t\) 成立。要证明三角不等式，先估计展开 \(\lVert u+v\rVert^2\) 时出现的交叉项 \(2\langle u,v\rangle\)。若 \(v\ne0\)，将
+\[
+	\lVert u-tv\rVert^2=\lVert u\rVert^2-2t\langle u,v\rangle+t^2\lVert v\rVert^2
+\]
+看作 \(t\) 的二次式。配方可知它在 \(t=\langle u,v\rangle/\lVert v\rVert^2\) 处取最小值，故
 \[
 	0\leq\left\lVert u-\frac{\langle u,v\rangle}{\lVert v\rVert^2}v\right\rVert^2
 	=\lVert u\rVert^2-\frac{\langle u,v\rangle^2}{\lVert v\rVert^2}.
 \]
-所以 \(\lvert\langle u,v\rangle\rvert\leq\lVert u\rVert\cdot\lVert v\rVert\)，\(v=0\) 时也成立。代入
+移项并开方，便得到 Cauchy--Schwarz 不等式\footnote{柯西（Augustin-Louis Cauchy，1789--1857），法国数学家，在实分析、复分析及置换群理论中作出基础贡献。施瓦茨（Hermann Amandus Schwarz，1843--1921），德国数学家，研究共形映射、极小曲面与变分问题。} \(\lvert\langle u,v\rangle\rvert\leq\lVert u\rVert\cdot\lVert v\rVert\)。若 \(v=0\)，两边同为零。于是
 \[
 	\lVert u+v\rVert^2=\lVert u\rVert^2+2\langle u,v\rangle+\lVert v\rVert^2
-	\leq(\lVert u\rVert+\lVert v\rVert)^2
+	\leq(\lVert u\rVert+\lVert v\rVert)^2,
 \]
-便得到三角不等式。结合\subsecref{g1:subsec:0101:01}的点差相加公式，\(d\) 确实满足距离的三角不等式。对于两个非零向量，上述配对不等式还保证
+开方即得三角不等式 \(\lVert u+v\rVert\leq\lVert u\rVert+\lVert v\rVert\)。结合\subsecref{g1:subsec:0101:01}中的等式 \(r-p=(r-q)+(q-p)\)，还得到 \(d(p,r)\le d(p,q)+d(q,r)\)。又因 \(d(p,q)=d(q,p)\ge0\)，且等号 \(d(p,q)=0\) 恰在 \(p=q\) 时成立，\(d\) 满足距离的全部公理。
+
+\ProseParagraphBreak
+
+Cauchy--Schwarz 不等式还使我们能够定义夹角。对非零向量 \(u,v\)，比值 \(\langle u,v\rangle/(\lVert u\rVert\cdot\lVert v\rVert)\) 落在 \([-1,1]\) 中，因而存在唯一的 \(\theta\in[0,\pi]\) 满足
 \[
-	\cos\theta=\frac{\langle u,v\rangle}{\lVert u\rVert\cdot\lVert v\rVert}
+	\cos\theta=\frac{\langle u,v\rangle}{\lVert u\rVert\cdot\lVert v\rVert},
 \]
-确定唯一的 \(\theta\in[0,\pi]\)，这就是它们的\term[jiajiao]{夹角}[angle]。
+这个 \(\theta\) 就是 \(u\) 与 \(v\) 之间的\term[jiajiao]{夹角}[angle]。
 
 \begin{proposition}
 	\label{g1:prop:polarization}
-	在实内积空间 \(V\) 上，长度确定内积，具体有
+	设 \(V\) 为实内积空间，\(\lVert\cdot\rVert\) 为内积给出的范数。对任意 \(u,v\in V\)，有
 	\begin{equation}
 		\label{g1:eq:inner-polarization}
 		\langle u,v\rangle
@@ -75,21 +83,25 @@
 	由双线性和对称性展开 \(\langle u+v,u+v\rangle\) 与 \(\langle u-v,u-v\rangle\)，交叉项分别是 \(2\langle u,v\rangle\) 与 \(-2\langle u,v\rangle\)。整理即得两式。
 \end{proof}
 
-公式\eqref{g1:eq:inner-polarization}称为内积的\term[jihuahengdengshi]{极化恒等式}[polarization identity]。它说明保持所有长度的线性映射也保持所有内积。这里的“线性”暂时不可省去，因为展开时要知道映射怎样处理 \(u+v\)；下一节将解释，保持所有点间距离的映射为什么会恢复出仿射结构。
+式\eqref{g1:eq:inner-polarization}称为内积的\term[jihuahengdengshi]{极化恒等式}[polarization identity]。它说明长度决定内积。若线性映射 \(T\) 保持每个向量的长度，则 \(\lVert Tu+Tv\rVert=\lVert T(u+v)\rVert=\lVert u+v\rVert\)，代入第一式就得到 \(\langle Tu,Tv\rangle=\langle u,v\rangle\)。若不要求线性，只保持各向量的长度就不够了。例如 \(x\mapsto |x|\) 保持实数的绝对值，却把 \(1\) 和 \(-1\) 映到同一点。对于 \(\mathbb R^n\) 到自身的映射，若要求保持任意两点间的距离，结论就不同了。\cref{g1:thm:isometry-affine}将证明，减去原点的像后，所得映射必为正交线性映射。
 
 \ProseParagraphBreak
 
-内积还使向量和线性函数联系起来。记 \(V^*\) 为 \(V\) 的\term[duioukongjian]{对偶空间}[dual space]，即所有线性映射 \(\alpha\colon V\rightarrow\mathbb R\) 组成的向量空间。\(\alpha(v)\) 是不需要内积就能定义的\term[duioupeidui]{对偶配对}[duality pairing]。给定内积以后，每个向量 \(v\) 又产生一个线性函数
+长度和夹角是从内积算出的。反过来，若已知一个向量与所有其他向量的内积，能否确定这个向量？为此，记 \(V^*\) 为 \(V\) 的\term[duioukongjian]{对偶空间}[dual space]，即所有实值线性函数 \(\alpha\colon V\rightarrow\mathbb R\) 组成的向量空间。对 \(\alpha\in V^*\)、\(v\in V\)，取值 \(\alpha(v)\) 称为二者的\term[duioupeidui]{对偶配对}[duality pairing]。给定内积后，每个 \(v\in V\) 都确定一个线性函数
 \[
 	v^\flat\colon w\longmapsto\langle v,w\rangle.
 \]
-映射 \(\flat\colon V\rightarrow V^*\) 是线性的；若 \(v^\flat=0\)，取 \(w=v\) 得 \(v=0\)，故它单射。给定 \(V\) 的一组基，逐个取坐标的线性函数构成 \(V^*\) 的一组基：任意线性函数由它在原基上的值唯一确定。因此 \(\dim V^*=\dim V\)，上述单射也是满射。于是每个 \(\alpha\in V^*\) 恰有一个向量 \(\alpha^\sharp\) 满足
+内积对第一个变量线性，故映射 \(\flat\colon V\rightarrow V^*,\ v\mapsto v^\flat\) 也是线性的。若 \(v^\flat=0\)，取 \(w=v\) 即得 \(\langle v,v\rangle=0\)，由正定性便有 \(v=0\)。因此 \(\flat\) 是单射，知道 \(v^\flat\) 就能唯一确定 \(v\)。
+
+\ProseParagraphBreak
+
+反过来，每个线性函数都能写成 \(v^\flat\) 吗？取 \(V\) 的一组基 \(b_1,\ldots,b_n\)，记 \(b^i\in V^*\) 为取出第 \(i\) 个坐标的线性函数，即 \(b^i(b_j)=\delta_{ij}\)。任意 \(\alpha\in V^*\) 都由它在各基向量上的取值决定，故 \(\alpha=\sum_{i=1}^n \alpha(b_i)b^i\)。若 \(\sum_{i=1}^n c_ib^i=0\)，则在每个 \(b_j\) 处取值得 \(c_j=0\)。因此 \(b^1,\ldots,b^n\) 构成 \(V^*\) 的一组基，称为原来那组基的对偶基。由 \(\dim V^*=\dim V<\infty\) 可知，单射 \(\flat\) 也是满射。记它的逆映射为 \(\sharp\)，则每个 \(\alpha\in V^*\) 恰有一个对应的向量 \(\alpha^\sharp\)，满足
 \[
 	\alpha(w)=\langle\alpha^\sharp,w\rangle\qquad(w\in V).
 \]
 \symidx{\(V^*\)：对偶空间}
 \symidx{\(v^\flat,\alpha^\sharp\)：由内积给出的向量与对偶向量的对应}
-对偶空间本身不依赖内积；上述同构则随内积的选择而定。
+定义 \(V^*\) 和对偶配对都不需要内积。若改变内积，同一个线性函数所对应的向量却可能改变。
 
 \begin{example}
 	\label{g1:exm:metric-dual}
@@ -98,10 +110,16 @@
 		\langle x,y\rangle=x_1y_1+4x_2y_2,\qquad
 		\alpha(x)=x_1+2x_2.
 	\]
-	由 \(\alpha(x)=\langle(1,1/2),x\rangle\) 得 \(\alpha^\sharp=(1,1/2)\)。若改用通常的点积，则同一个 \(\alpha\) 对应 \((1,2)\)。更一般地，若基 \(b_1,\ldots,b_n\) 下的内积矩阵为 \(G=(\langle b_i,b_j\rangle)\)，向量 \(v\) 的坐标列为 \(c\)，则 \(v^\flat\) 的系数列是 \(Gc\)，因为 \(\langle v,w\rangle=c^{\mathsf T}Gx\)。对给定的 \(v\)，两列相同的条件是 \(Gc=c\)。若要求对所有 \(v\) 都成立，则等价于 \(G=I\)。
+	要找 \(\alpha^\sharp=(a,b)\)，须使 \(ax_1+4bx_2=x_1+2x_2\) 对所有 \(x\) 成立。比较系数得 \(a=1,\ b=1/2\)。若改用通常的点积，则同一个 \(\alpha\) 对应 \((1,2)\)。
+
+	一般地，设 \(V\) 的一组基为 \(b_1,\ldots,b_n\)，内积矩阵为 \(G=(\langle b_i,b_j\rangle)\)。若 \(v,w\) 的坐标列分别为 \(c,x\)，则
+	\[
+		v^\flat(w)=\langle v,w\rangle=c^{\mathsf T}Gx=(Gc)^{\mathsf T}x.
+	\]
+	因此 \(v^\flat\) 在对偶基下的系数列为 \(Gc\)。对给定的 \(v\)，两列坐标相同只要求 \(Gc=c\)。若对所有 \(v\in V\) 都相同，就必须有 \(G=I\)，即 \(\langle b_i,b_j\rangle=\delta_{ij}\)。
 \end{example}
 
-若两个向量的内积为零，就称它们\term[zhengjiao]{正交}[orthogonal]，记 \(u\perp v\)。一组基 \(e_1,\ldots,e_n\) 若满足 \(\langle e_i,e_j\rangle=\delta_{ij}\)，便称为\term[biaozhunzhengjiaoji]{标准正交基}[orthonormal basis]。标准正交基把长度公式化成平方和。下面从任意基出发，逐步减去已有正交方向上的分量，构造这样的基。
+如果 \(\langle u,v\rangle=0\)，就称 \(u,v\) 互相\term[zhengjiao]{正交}[orthogonal]，记作 \(u\perp v\)。一组向量若两两正交且长度都为 \(1\)，就称为标准正交向量组。满足这一条件的基 \(e_1,\ldots,e_n\) 称为\term[biaozhunzhengjiaoji]{标准正交基}[orthonormal basis]。此时内积矩阵为 \(I\)，长度的平方就是坐标的平方和。怎样从一组线性无关向量得到它们所张成的子空间的一组标准正交基？
 
 \begin{proposition}
 	\label{g1:prop:orthonormalization}
@@ -114,7 +132,7 @@
 \end{proposition}
 
 \begin{proof}
-	当 \(k=0\) 时，取空的标准正交向量组，逐步张成的条件自动满足。以下设 \(k\ge1\)。构造的想法是从 \(v_j\) 中减去已经处理的方向，只保留新增加的方向。令
+	当 \(k=0\) 时取空向量组。设 \(k\ge1\)。我们逐个处理 \(v_j\)，从中减去沿已有各正交方向的分量，再把剩下的向量化为单位向量。先令
 	\[
 		w_1=v_1,\qquad e_1=\frac{w_1}{\lVert w_1\rVert}.
 	\]
@@ -124,59 +142,59 @@
 		w_j=v_j-\sum_{i=1}^{j-1}\langle v_j,e_i\rangle e_i,
 		\qquad e_j=\frac{w_j}{\lVert w_j\rVert}.
 	\end{equation}
-	对每个 \(\ell<j\)，标准正交性给出
+	对每个 \(\ell<j\)，利用前 \(j-1\) 个向量的标准正交性计算内积：
 	\[
 		\langle w_j,e_\ell\rangle
 		=\langle v_j,e_\ell\rangle
 		-\sum_{i<j}\langle v_j,e_i\rangle\delta_{i\ell}=0.
 	\]
-	若 \(w_j=0\)，则 \(v_j\) 属于前 \(j-1\) 个 \(e_i\) 的张成空间，也就是前 \(j-1\) 个 \(v_i\) 的张成空间，与线性无关矛盾。因此除以 \(\lVert w_j\rVert\) 合法。式\eqref{g1:eq:orthogonalization}又说明 \(e_j\) 可由前 \(j\) 个 \(v_i\) 表出，而 \(v_j\) 可由前 \(j\) 个 \(e_i\) 表出，所以逐步张成空间相同。归纳完成构造。
+	若 \(w_j=0\)，则由式\eqref{g1:eq:orthogonalization}，\(v_j\) 属于前 \(j-1\) 个 \(e_i\) 的张成空间，也就是前 \(j-1\) 个 \(v_i\) 的张成空间，与线性无关矛盾。因此 \(w_j\ne0\)，除以 \(\lVert w_j\rVert\) 合法。式\eqref{g1:eq:orthogonalization}同时表明 \(e_j\) 可由前 \(j\) 个 \(v_i\) 表出，而 \(v_j\) 也可由前 \(j\) 个 \(e_i\) 表出，所以两者的逐步张成空间始终相同。由归纳法完成构造。
 
-	取 \(k=\dim V\) 便得到标准正交基。若从某个子空间的标准正交基出发，先把它扩充为 \(V\) 的一组普通基，再作上述构造，原有标准正交向量不变，因此得到所需扩充。
+	从 \(V\) 的任意一组基出发，就得到 \(V\) 的一组标准正交基。若已给出某个子空间的标准正交基，先把它扩充为 \(V\) 的一组基，再作上述构造。原有的各向量与排在它前面的向量都正交，本身长度又为 \(1\)，所以它们保持不变。
 \end{proof}
 
-这一递推构造称为\term[GramSchmidtzhengjiaohua]{Gram--Schmidt 正交化}[Gram--Schmidt orthogonalization]\footnote{格拉姆（Jørgen Pedersen Gram，1850--1916），丹麦数学家，研究正交化、概率与数值方法；施密特（Erhard Schmidt，1876--1959），德国数学家，研究积分方程与无穷维内积空间。这里的算法把线性无关向量逐次改成正交向量，联系 Gram 的正交展开与 Schmidt 的内积空间方法。此处 Schmidt 是 Erhard Schmidt，与 Krull--Schmidt 分解中的 Otto Schmidt 不同。}。输入是一组线性无关向量，输出是一组保留逐步张成空间的标准正交向量。它也说明正定性为何不可缺少：若允许非零向量的平方长度为零，构造就可能在归一化时停止。
+这一递推过程称为\term[GramSchmidtzhengjiaohua]{Gram--Schmidt 正交化}[Gram--Schmidt orthogonalization]\footnote{格拉姆（Jørgen Pedersen Gram，1850--1916），丹麦数学家，研究正交化、概率与数值方法；施密特（Erhard Schmidt，1876--1959），德国数学家，研究积分方程与无穷维内积空间。这里的算法把线性无关向量逐次改成正交向量，联系 Gram 的正交展开与 Schmidt 的内积空间方法。此处 Schmidt 是 Erhard Schmidt，与 Krull--Schmidt 分解中的 Otto Schmidt 不同。}，它将任意一组线性无关向量逐步改造成标准正交向量，同时保持每一步的张成空间不变。这一构造也清楚地显示出正定性为何不可或缺：只要允许某个非零向量的平方长度为零，算法就可能在归一化这一步因分母为零而中断。
 
 \ProseParagraphBreak
 
-现在考虑一个几何问题：给定向量 \(x\)，如何在子空间 \(W\) 中找到离它最近的向量？正交化提示我们，应当减去 \(x\) 在 \(W\) 的各个标准正交方向上的分量。记
+现在考虑一个基本的几何问题：给定向量 \(x\)，如何在子空间 \(W\) 中找到离它最近的向量？正交化过程提示我们，应当把 \(x\) 拆成落在 \(W\) 内的分量和与整个 \(W\) 垂直的剩余部分。为此，记
 \[
 	W^\perp\coloneqq\{\,z\in V:\langle z,w\rangle=0\;\text{对所有}\;w\in W\,\},
 \]
 称为 \(W\) 的\term[zhengjiaobu]{正交补}[orthogonal complement]。
 \symidx{\(W^\perp\)：正交补}
 
-\begin{proposition}
+\begin{theoremdefinition}
 	\label{g1:prop:projection}
 	设 \(V\) 是实有限维内积空间，\(W\subseteq V\) 是线性子空间。每个 \(x\in V\) 都唯一地写成
 	\[
 		x=p+r,\qquad p\in W,\quad r\in W^\perp.
 	\]
-	映射 \(P_Wx=p\) 是线性的，满足 \(P_W^2=P_W\)、\(\operatorname{im}P_W=W\)、\(\ker P_W=W^\perp\)。而且对每个 \(w\in W\)，
+	令 \(P_W\colon V\to V\) 把 \(x\) 映到 \(p\)，称 \(P_W\) 为到 \(W\) 的\term[zhengjiaotouying]{正交投影}[orthogonal projection]。则 \(P_W\) 是线性映射，满足 \(P_W^2=P_W\)、\(\operatorname{im}P_W=W\)、\(\ker P_W=W^\perp\)。而且对每个 \(w\in W\)，
 	\begin{equation}
 		\label{g1:eq:projection-distance}
 		\lVert x-w\rVert^2
 		=\lVert x-P_Wx\rVert^2+\lVert P_Wx-w\rVert^2.
 	\end{equation}
 	因此 \(P_Wx\) 是 \(W\) 中离 \(x\) 最近的唯一向量。
-\end{proposition}
+\end{theoremdefinition}
 
 \begin{proof}
-	取 \(W\) 的标准正交基 \(e_1,\ldots,e_k\)，令
+	取 \(W\) 的一组标准正交基 \(e_1,\ldots,e_k\)，令
 	\[
 		p=\sum_{i=1}^k\langle x,e_i\rangle e_i,\qquad r=x-p.
 	\]
-	逐项计算得 \(\langle r,e_j\rangle=0\)，从而 \(r\in W^\perp\)。若另有 \(x=p'+r'\)，其中 \(p'\in W\)、\(r'\in W^\perp\)，则 \(p-p'=r'-r\) 同时属于 \(W\) 和 \(W^\perp\)。这个向量与自己正交，正定性迫使它等于零。这证明唯一性，也说明构造结果不依赖所取标准正交基。
+	逐项计算得 \(\langle r,e_j\rangle=0\)，从而 \(r\in W^\perp\)。若另有分解 \(x=p'+r'\)，其中 \(p'\in W\)、\(r'\in W^\perp\)，则 \(p-p'=r'-r\) 同时属于 \(W\) 和 \(W^\perp\)。这个向量与自身的内积为零，由正定性即得 \(p=p'\)、\(r=r'\)。这不仅证明了分解的唯一性，也说明前面按标准正交基构造出的 \(p\) 与 \(r\) 不依赖基的选取。
 
-	上面的有限求和公式给出线性性。对 \(w\in W\) 有 \(P_Ww=w\)，对 \(r\in W^\perp\) 有 \(P_Wr=0\)，故幂等性、像与核的断言都成立。最后，\(x-w=(x-p)+(p-w)\) 是正交的两项之和，平方范数中的交叉项为零，得到式\eqref{g1:eq:projection-distance}。第二项非负，且恰在 \(w=p\) 时为零，故最小值在 \(p\) 处唯一取得。
+	从上面的有限求和表达式可直接看出 \(P_W\) 是线性的。对于 \(w\in W\) 有 \(P_Ww=w\)，对于 \(r\in W^\perp\) 有 \(P_Wr=0\)，故幂等性 \(P_W^2=P_W\) 以及像与核的断言都成立。最后，把差向量拆成 \(x-w=(x-p)+(p-w)\)，这是正交的两项之和，平方范数展开后的交叉项为零，立即得到式\eqref{g1:eq:projection-distance}。右边第二项非负，且恰在 \(w=p\) 时才为零，故最小值在 \(p=P_Wx\) 处唯一取得。
 \end{proof}
 
-\(P_W\) 称为到 \(W\) 的\term[zhengjiaotouying]{正交投影}[orthogonal projection]。由分解可见
+由正交分解可得
 \[
 	V=W\oplus W^\perp,\qquad \dim W^\perp=\dim V-\dim W,
-	\qquad (W^\perp)^\perp=W.
+	\qquad (W^\perp)^\perp=W,
 \]
-最后一式可由包含 \(W\subseteq(W^\perp)^\perp\) 和相同维数得到。\cref{g1:fig:orthogonal-projection}把距离恒等式画成一个直角三角形：换一个候选点 \(w\)，新增的平方距离正是沿子空间移动所付出的 \(\lVert P_Wx-w\rVert^2\)。
+事实上，\(W\) 中每个向量都与 \(W^\perp\) 正交，故 \(W\subseteq(W^\perp)^\perp\)。两次应用上面的维数公式，得到 \(\dim(W^\perp)^\perp=\dim W\)，所以包含关系成为等式。\cref{g1:fig:orthogonal-projection}画出了式\eqref{g1:eq:projection-distance}中的直角三角形。把候选点从 \(P_Wx\) 移到 \(w\in W\) 后，它到 \(x\) 的距离的平方增加了 \(\lVert P_Wx-w\rVert^2\)。
 \symidx{\(P_W\)：到子空间 \(W\) 的正交投影}
 
 \begin{figure}[htbp]
@@ -186,33 +204,48 @@
 	\label{g1:fig:orthogonal-projection}
 \end{figure}
 
-若 \(F=a+W\) 是 Euclid 仿射空间中的非空仿射子空间，最近点则是
+设 \(F=a+W\) 是 Euclid 仿射空间 \(A\) 的非空仿射子空间。给定 \(x\in A\)，任意 \(a+w\in F\) 到 \(x\) 的距离都是 \(\lVert(x-a)-w\rVert\)。由\cref{g1:prop:projection}，\(F\) 中离 \(x\) 最近的点为
 \[
 	\pi_F(x)=a+P_W(x-a).
 \]
-这是把原点临时移到 \(a\) 后应用\cref{g1:prop:projection}。若改用 \(a'=a+w_0\)，其中 \(w_0\in W\)，由 \(P_Ww_0=w_0\) 可得同一结果，故该公式不依赖基点选择。它刻画的最近点满足 \(x-\pi_F(x)\perp W\)，而非一定与位置向量 \(\pi_F(x)\) 正交。
+若改选 \(a'=a+w_0\)（\(w_0\in W\)）为基点，则由 \(P_Ww_0=w_0\) 可得 \(a'+P_W(x-a')=a+w_0+P_W(x-a)-w_0=a+P_W(x-a)\)，所以这个公式不依赖基点的选择；最近点则由正交条件 \(x-\pi_F(x)\perp W\)（其中 \(W\) 是 \(F\) 的方向空间）唯一刻画。
 
 \begin{example}
 	\label{g1:exm:plane-projection}
-	在带通常点积的 \(\mathbb R^3\) 中，令 \(F=\{\,(x_1,x_2,x_3):x_1+x_2+x_3=1\,\}\)。其方向空间是 \(W=\{\,v:v_1+v_2+v_3=0\,\}\)，法向量 \(n=(1,1,1)\) 与 \(W\) 正交。因此原点的最近点必须形如 \(cn\)，再由 \(cn\in F\) 得 \(3c=1\)。最近点是 \((1/3,1/3,1/3)\)，距离为 \(1/\sqrt3\)。更一般地，若 \(n\ne0\)，到超平面 \(\langle n,y\rangle=b\) 的最近点为
+	在带通常点积的 \(\mathbb R^3\) 中，令 \(F=\{\,(x_1,x_2,x_3):x_1+x_2+x_3=1\,\}\)。它的方向空间是 \(W=\{\,v:v_1+v_2+v_3=0\,\}\)。向量 \(n=(1,1,1)\) 与 \(W\) 正交，而 \(\dim W^\perp=1\)，所以 \(W^\perp=\mathbb Rn\)。从原点到最近点的位移必为 \(cn\)。由 \(cn\in F\) 得 \(3c=1\)，故最近点是 \((1/3,1/3,1/3)\)，距离为 \(1/\sqrt3\)。
+
+	一般地，在带通常点积的 \(\mathbb R^m\) 中，设超平面的方程是 \(\langle n,y\rangle=b\)，其中 \(n\ne0\)。从点 \(x\) 沿法向量作垂线，垂足 \(y=x-tn\) 满足 \(\langle n,x\rangle-t\lVert n\rVert^2=b\)。解出 \(t\)，得到最近点
 	\[
 		x-\frac{\langle n,x\rangle-b}{\lVert n\rVert^2}n,
 	\]
-	因为这个点在超平面上，而它与 \(x\) 的差沿着法向方向。
+	这里即使 \(x\) 已在超平面上，公式也仍然成立，此时 \(t=0\)。
 \end{example}
 
-\subsection{自伴谱分解与正交标准形}
+\subsection{实自伴谱定理}
 \label{g1:subsec:0102:02}
 
-在标准正交坐标下，内积本身是平方和；若另有一个二次表达式，通常还会含有交叉项。例如 \(2x^2+2xy+2y^2\) 的等值线沿原来的坐标轴并不对称。是否可以只旋转或反射坐标轴，就把这些交叉项消去？答案来自自伴算子的特征方向。
+在平面直角坐标中，圆的方程 \(x^2+y^2=1\) 没有交叉项。若把左边换成 \(2x^2+2xy+2y^2\)，能否只改变坐标轴的方向，仍用互相垂直的两条单位向量作基，就消去 \(xy\) 项？把两个坐标写成列向量 \(z=(x,y)^{\mathsf T}\)，就有
+\[
+	2x^2+2xy+2y^2=z^{\mathsf T}
+	\begin{pmatrix}2&1\\1&2\end{pmatrix}z.
+\]
+这里把 \(2xy\) 分成了两个相等的项，分别来自矩阵的两个非对角元。对任意个变量的齐次二次式，都可以这样得到一个对称矩阵 \(A\)。在通常点积下，\(z^{\mathsf T}Az=\langle Az,z\rangle\)。如果能用 \(A\) 的特征向量组成标准正交基，\(A\) 在新基下就成为对角矩阵，交叉项也随之消失。要说明对称性为什么能保证这样的基存在，我们先用内积来表述对称性。
 
 \ProseParagraphBreak
 
-给定实有限维内积空间上的线性算子 \(T\)，固定 \(v\) 后，\(u\mapsto\langle Tu,v\rangle\) 是线性函数。由本节已经证明的向量与对偶向量的对应，存在唯一向量 \(T^*v\)，使
+设 \(T\) 是有限维实内积空间 \(V\) 上的线性算子。固定 \(v\in V\) 后，\(u\mapsto\langle Tu,v\rangle\) 是 \(V\) 上的线性函数。由\subsecref{g1:subsec:0102:01}中内积给出的同构 \(V^*\to V\) 和内积的对称性，存在唯一的向量 \(T^*v\in V\)，使
 \[
-	\langle Tu,v\rangle=\langle u,T^*v\rangle\qquad(u,v\in V).
+	\langle Tu,v\rangle=\langle u,T^*v\rangle\qquad(u\in V).
 \]
-唯一性同时说明 \(v\mapsto T^*v\) 线性。称 \(T^*\) 为 \(T\) 的\term[banshuisuanzi]{伴随算子}[adjoint operator]。在标准正交基下，它的矩阵是 \(T\) 的矩阵的转置；由定义，接连使用两次配对等式还得到 \((AB)^*=B^*A^*\)、\((T^*)^*=T\)。例如 \(\langle ABu,v\rangle=\langle Bu,A^*v\rangle=\langle u,B^*A^*v\rangle\)，这说明乘积伴随为何颠倒次序。
+对任意 \(\lambda,\mu\in\mathbb R\) 与 \(v,w\in V\)，有
+\[
+	\langle Tu,\lambda v+\mu w\rangle=\langle u,\lambda T^*v+\mu T^*w\rangle.
+\]
+由唯一性，\(T^*(\lambda v+\mu w)=\lambda T^*v+\mu T^*w\)。这个线性算子 \(T^*\) 称为 \(T\) 的\term[banshuisuanzi]{伴随算子}[adjoint operator]。在标准正交基 \(e_1,\ldots,e_n\) 下，\(T^*\) 的矩阵的第 \((i,j)\) 元是 \(\langle e_i,T^*e_j\rangle=\langle Te_i,e_j\rangle\)，即 \(T\) 的矩阵的第 \((j,i)\) 元。因此取伴随对应于矩阵转置，特别地，\((T^*)^*=T\)。对 \(V\) 上的两个线性算子 \(A,B\)，由
+\[
+	\langle ABu,v\rangle=\langle Bu,A^*v\rangle=\langle u,B^*A^*v\rangle
+\]
+又得 \((AB)^*=B^*A^*\)。
 \symidx{\(T^*\)：内积伴随算子}
 
 \begin{definition}
@@ -221,18 +254,24 @@
 	\[
 		\langle Tu,v\rangle=\langle u,Tv\rangle\qquad(u,v\in V),
 	\]
-	则称它为\term[zibansuanzi]{自伴算子}[self-adjoint operator]。若存在非零向量 \(v\) 与实数 \(\lambda\) 满足 \(Tv=\lambda v\)，则称 \(\lambda\) 为 \(T\) 的\term[tezhengzhi]{特征值}[eigenvalue]，\(v\) 为相应\term[tezhengxiangliang]{特征向量}[eigenvector]，以 \(I\) 表示 \(V\) 的恒等算子，并记\term[tezhengzikongjian]{特征子空间}[eigenspace]为
+	则称 \(T\) 为\term[zibansuanzi]{自伴算子}[self-adjoint operator]，即 \(T^*=T\)。
+
+	对 \(V\) 上任意线性算子 \(T\)，若 \(Tv=\lambda v\)，其中 \(v\ne0\)、\(\lambda\in\mathbb R\)，则称 \(\lambda\) 为 \(T\) 的\term[tezhengzhi]{特征值}[eigenvalue]，\(v\) 为相应的\term[tezhengxiangliang]{特征向量}[eigenvector]。记 \(I\) 为 \(V\) 的恒等算子，\(\lambda\) 对应的\term[tezhengzikongjian]{特征子空间}[eigenspace]为
 	\[
 		E_\lambda(T)\coloneqq\ker(T-\lambda I).
 	\]
 	\symidx{\(E_\lambda(T)\)：特征子空间}
 \end{definition}
 
-若内积矩阵为 \(G\)，算子矩阵为 \(A\)，自伴条件写成 \(A^{\mathsf T}G=GA\)。在标准正交基下 \(G=I\)，它化为 \(A^{\mathsf T}=A\)。更一般地，只要 \(G=cI\) 且 \(c>0\)，两边的 \(c\) 就可约去，仍得到同一判据。例如把标准正交基的每个向量都乘以 \(2\)，所得基的 Gram 矩阵为 \(4I\)，自伴算子的矩阵仍恰好是对称矩阵。
+设 \(T\) 在基 \(b_1,\ldots,b_n\) 下的矩阵为 \(A\)，内积矩阵为 \(G=(\langle b_i,b_j\rangle)\)。那么 \(T\) 自伴，恰好是说 \((Ax)^{\mathsf T}Gy=x^{\mathsf T}G(Ay)\) 对一切坐标列 \(x,y\) 成立。让 \(x,y\) 分别取各个坐标单位向量，便知这等价于
+\[
+	A^{\mathsf T}G=GA.
+\]
+在标准正交基下，\(G=I\)，条件化为 \(A^{\mathsf T}=A\)。更一般地，只要 \(G=cI\) 且 \(c>0\)，约去 \(c\) 后就得到同一判据。例如把一组标准正交基的每个向量都乘以 \(2\)，新基的内积矩阵为 \(4I\)，自伴性仍等价于矩阵对称。
 
 \ProseParagraphBreak
 
-若要求这两个判据对所有 \(A\) 都等价，则每个对称矩阵都须与 \(G\) 交换。与各坐标轴的投影矩阵交换，迫使 \(G\) 为对角矩阵。与交换任意两个坐标的矩阵交换，又迫使对应的两个对角元相等。因此 \(G\) 必为 \(I\) 的正标量倍数。一般基下可直接用 \(A^{\mathsf T}G=GA\) 判断自伴性。
+还有别的基能使这个判据对所有算子都成立吗？若每个对称矩阵 \(A\) 都表示自伴算子，就有 \(AG=GA\)。先取只有第 \((i,i)\) 元为 \(1\)、其余元素全为零的矩阵 \(E_{ii}\)。左乘 \(E_{ii}\) 只保留 \(G\) 的第 \(i\) 行，右乘只保留第 \(i\) 列，两者相等要求该行、该列的非对角元全为零。让 \(i\) 遍历所有指标，就知道 \(G\) 是对角矩阵。再取互换第 \(i,j\) 个坐标的置换矩阵 \(S\)。它也是对称矩阵，故 \(S^{-1}GS=G\)。左边互换了相应的两个对角元，所以它们必相等。各对角元都是基向量的长度平方，故 \(G=cI\)，其中 \(c>0\)。
 
 \begin{theorem}[实自伴谱定理]
 	\label{g1:thm:spectral}
@@ -240,95 +279,99 @@
 	\[
 		\operatorname{diag}(\lambda_1,\ldots,\lambda_n),\qquad\lambda_i\in\mathbb R.
 	\]
-	不同特征值的特征子空间互相正交，\(V\) 是这些特征子空间的正交直和。特征值连同各自重数所组成的多重集由 \(T\) 唯一确定。
+	不同特征值的特征子空间互相正交，\(V\) 是这些特征子空间的正交直和。对角元 \(\lambda_1,\ldots,\lambda_n\) 构成的多重集由 \(T\) 唯一确定，每个特征值的重数等于相应特征子空间的维数。
 \end{theorem}
 
 \begin{proof}
-	关键是先找到一个实特征方向，再证明它的正交补仍由 \(T\) 保持，这样就能降低维数。若 \(n=0\)，结论由空基成立。设 \(n\geq1\)。由\cref{g1:prop:orthonormalization}，可以先取任意标准正交坐标。在这些坐标下，单位球面 \(\{\,x:\lVert x\rVert=1\,\}\) 是 \(\mathbb R^n\) 中的闭有界集合，因而紧；连续实函数在非空紧集上取得最大值。这里使用的是有限维实分析中的紧性与极值定理，有限维和正定性共同保证这个球面是通常的紧球面。
+	按维数 \(n\) 归纳。若 \(n=0\)，取空基即可。设 \(n\ge1\)。要降低维数，先找一个单位特征向量 \(u\)，再把 \(T\) 限制在与 \(u\) 正交的子空间上。若 \(Tu=\lambda u\)，则 \(\langle Tu,u\rangle=\lambda\)。这提示我们考察函数 \(f(x)=\langle Tx,x\rangle\) 在单位球面上的极值。
 
-	函数 \(f(x)=\langle Tx,x\rangle\) 连续，所以在某个单位向量 \(u\) 处取得球面最大值，记为 \(\lambda=\langle Tu,u\rangle\)。对任意 \(v\perp u\)，曲线
+	由\cref{g1:prop:orthonormalization}选定一组标准正交基。在相应的坐标下，单位球面是 \(\mathbb R^n\) 中的非空闭有界集，\(f\) 是坐标的二次多项式，因而连续。由极值定理，\(f\) 在某个单位向量 \(u\) 处取得最大值，记为 \(\lambda=\langle Tu,u\rangle\)。要证 \(Tu\) 平行于 \(u\)，只需证明它与 \(u^\perp=(\mathbb Ru)^\perp\) 中每个 \(v\) 都正交。沿这样的 \(v\) 移动，再把 \(u+tv\) 化为单位向量。由于 \(\lVert u+tv\rVert^2=1+t^2\lVert v\rVert^2\)，所得曲线为
 	\[
-		\gamma(t)=\frac{u+tv}{\sqrt{1+t^2\lVert v\rVert^2}}
+		\gamma(t)=\frac{u+tv}{\sqrt{1+t^2\lVert v\rVert^2}}.
 	\]
-	始终在单位球面上，并经过 \(u\)。因此 \(f(\gamma(t))\) 在 \(t=0\) 有极大值，其导数为零。利用自伴性直接展开：
+	实函数 \(t\mapsto f(\gamma(t))\) 在 \(t=0\) 处取最大值，所以它在 \(t=0\) 的导数必为零。利用 \(T\) 的自伴性将 \(f(\gamma(t))\) 直接展开：
 	\[
 		f(\gamma(t))
 		=\frac{\lambda+2t\langle Tu,v\rangle+t^2\langle Tv,v\rangle}
 		{1+t^2\lVert v\rVert^2}.
 	\]
-	在 \(t=0\) 求导得 \(2\langle Tu,v\rangle=0\)。所以 \(Tu\) 与所有 \(v\in u^\perp\) 正交。由正交分解，\(Tu\in\mathbb Ru\)；再与 \(u\) 配对得到 \(Tu=\lambda u\)。
+	在 \(t=0\) 处求导即得 \(2\langle Tu,v\rangle=0\)。因此 \(Tu\in(u^\perp)^\perp=\mathbb Ru\)。写成 \(Tu=cu\)，两边与单位向量 \(u\) 作内积，得 \(c=\langle Tu,u\rangle=\lambda\)。这就证明了 \(Tu=\lambda u\)。
 
-	若 \(v\in u^\perp\)，则
+	接着看正交补 \(u^\perp\)：若 \(v\in u^\perp\)，则
 	\[
 		\langle Tv,u\rangle=\langle v,Tu\rangle
-		=\lambda\langle v,u\rangle=0.
+		=\lambda\langle v,u\rangle=0,
 	\]
-	故 \(u^\perp\) 在 \(T\) 下不变，限制 \(T|_{u^\perp}\) 仍满足自伴条件。对维数 \(n-1\) 应用归纳假设，得到 \(u^\perp\) 的标准正交特征基，与 \(u\) 合起来就是所求的基。
+	说明 \(u^\perp\) 在 \(T\) 作用下不变，且限制算子 \(T|_{u^\perp}\) 依然满足自伴条件。对 \(n-1\) 维内积空间 \(u^\perp\) 应用归纳假设，得到由特征向量组成的 \(u^\perp\) 标准正交基，再把 \(u\) 添进去，就得到整个 \(V\) 的标准正交特征基。
 
-	若 \(Tu=\lambda u\)、\(Tv=\mu v\) 且 \(\lambda\ne\mu\)，则
+	再验证不同特征值的特征子空间互相正交：若 \(Tu=\lambda u\)、\(Tv=\mu v\) 且 \(\lambda\ne\mu\)，则
 	\[
 		\lambda\langle u,v\rangle
 		=\langle Tu,v\rangle
 		=\langle u,Tv\rangle
 		=\mu\langle u,v\rangle,
 	\]
-	所以 \(u\perp v\)。已有特征基又说明这些特征子空间张成整个 \(V\)。
+	移项得 \((\lambda-\mu)\langle u,v\rangle=0\)，故 \(u\perp v\)。既然前面已经构造出特征向量基，各特征子空间自然张成整个 \(V\)，所以 \(V\) 是它们的正交直和。
 
-	最后说明唯一性的含义。若换基矩阵为可逆矩阵 \(C\)，同一算子的两个矩阵为 \(A\) 与 \(C^{-1}AC\)，于是
+	最后，在任一组标准正交特征基 \(e_1,\ldots,e_n\) 下，设 \(Te_i=\lambda_i e_i\)。把 \(x=\sum_i x_i e_i\) 代入 \(Tx=\lambda x\)，得到 \((\lambda_i-\lambda)x_i=0\) 对每个 \(i\) 都成立。因此恰好是那些满足 \(\lambda_i=\lambda\) 的 \(e_i\) 构成 \(E_\lambda(T)\) 的一组基。每个特征值在对角线上出现的次数等于 \(\dim E_\lambda(T)\)，与特征基的选择无关。
+
+	从特征多项式也可以看出这种唯一性。设 \(A\) 为 \(T\) 在原基下的矩阵，\(C\) 的各列是新基向量在原基下的坐标。换基后矩阵变为 \(C^{-1}AC\)，而
 	\[
 		\det(tI-C^{-1}AC)=\det\bigl(C^{-1}(tI-A)C\bigr)=\det(tI-A).
 	\]
-	在所得特征基下，这个多项式等于 \(\prod_{i=1}^n(t-\lambda_i)\)。实一次因子的根和重数唯一，因而特征值的多重集不依赖所选特征基。
+	在特征基下，特征多项式为 \(\prod_{i=1}^n(t-\lambda_i)\)。所以每个特征值作为多项式根的重数，也就是它在对角线上出现的次数。
 \end{proof}
 
-这个结果称为实有限维的\term[pudingli]{谱定理}[spectral theorem]。“谱”在这里就是全部特征值。特征基的选择具有以下自由度：每个重特征值的特征子空间内，可以重新选择任意标准正交基；即使特征值互异，单位特征向量仍可改变符号。真正不依赖这些选择的是特征子空间及其正交投影，算子可以写成
+这一结论称为有限维实内积空间的\term[pudingli]{谱定理}[spectral theorem]。这里，自伴算子 \(T\) 的全部特征值构成它的谱。若 \(V\ne\{0\}\)，标准正交特征基的选择并不唯一，在每个特征子空间内都可以另选一组标准正交基，哪怕只改变一个基向量的符号。各个特征子空间和到它们的正交投影却由 \(T\) 确定。把任意 \(x\in V\) 分解为 \(x=\sum_\lambda P_{E_\lambda(T)}x\)，其中 \(\lambda\) 遍历不同的特征值。\(T\) 在每个分量上的作用都是乘以相应的 \(\lambda\)，因而得到谱分解
 \[
 	T=\sum_{\lambda}\lambda P_{E_\lambda(T)}.
 \]
-若 \(x=\sum_i x_i e_i\)，则
+若在标准正交特征基下写 \(x=\sum_i x_i e_i\)，则 \(Tx=\sum_i\lambda_i x_i e_i\)。各基向量两两正交，故
 \[
 	\langle Tx,x\rangle=\sum_i\lambda_i x_i^2.
 \]
-因此 \(\langle Tx,x\rangle>0\) 对所有 \(x\ne0\) 成立，当且仅当全部 \(\lambda_i>0\)；非负性则对应全部 \(\lambda_i\geq0\)。
+令 \(x=e_i\) 就得到 \(\langle Te_i,e_i\rangle=\lambda_i\)。结合上式可知，\(\langle Tx,x\rangle>0\) 对一切非零向量 \(x\) 成立，当且仅当所有 \(\lambda_i>0\)。同理，\(\langle Tx,x\rangle\ge0\) 对所有 \(x\) 成立，当且仅当所有 \(\lambda_i\ge0\)。
 
 \begin{corollary}
 	\label{g1:cor:orthogonal-diagonalization}
-	对每个实对称 \(n\times n\) 矩阵 \(A\)，存在满足 \(Q^{\mathsf T}Q=I\) 的实矩阵 \(Q\)，使
+	设 \(A\) 为 \(n\) 阶实对称矩阵，\(\lambda_1,\ldots,\lambda_n\) 为其计入重数的特征值。则存在 \(n\) 阶实正交矩阵 \(Q\)，即 \(Q^{\mathsf T}Q=I\)，使
 	\[
 		Q^{\mathsf T}AQ=\operatorname{diag}(\lambda_1,\ldots,\lambda_n).
 	\]
-	两个同阶实对称矩阵能由这样的正交换基相互转化，当且仅当它们的特征值多重集相同。
+	两个同阶实对称矩阵能由正交矩阵作换基相互转化，当且仅当它们的特征值多重集相同。
 \end{corollary}
 
 \begin{proof}
-	把 \(A\) 看作通常点积空间 \(\mathbb R^n\) 上的算子，它因 \(A^{\mathsf T}=A\) 而自伴。把\cref{g1:thm:spectral}所得标准正交特征基作为 \(Q\) 的各列，便有 \(Q^{\mathsf T}Q=I\) 及所示公式。正交换基也是相似变换，因此保持特征值多重集。反过来，若两个矩阵具有相同特征值多重集，调整特征基顺序，使两者的对角矩阵相同，复合这两个正交换基便得到所求变换。
+	在带通常点积的 \(\mathbb R^n\) 上，\(A^{\mathsf T}=A\) 表明 \(A\) 表示自伴算子。把\cref{g1:thm:spectral}给出的标准正交特征基排成矩阵 \(Q\) 的各列，便有 \(Q^{\mathsf T}Q=I\)，而新基下的矩阵 \(Q^{-1}AQ=Q^{\mathsf T}AQ\) 正是所求的对角矩阵。
+
+	正交换基保持特征多项式，因而保持特征值及其重数。反过来，若 \(A,B\) 具有相同的特征值多重集，按相同次序排列特征值，就有正交矩阵 \(Q,R\) 使 \(Q^{\mathsf T}AQ=R^{\mathsf T}BR\)。于是 \(S=QR^{\mathsf T}\) 是正交矩阵，且 \(S^{\mathsf T}AS=B\)。
 \end{proof}
 
 \begin{example}
 	\label{g1:exm:ellipse-spectral}
-	对称矩阵
+	回到本小节开头提出的问题。二次型 \(2x^2+2xy+2y^2\) 对应的对称矩阵是
 	\[
-		A=\begin{pmatrix}2&1\\1&2\end{pmatrix}
+		A=\begin{pmatrix}2&1\\1&2\end{pmatrix},
 	\]
-	分别在单位向量 \(e_+=(1,1)/\sqrt2\)、\(e_-=(1,-1)/\sqrt2\) 上取特征值 \(3\)、\(1\)。若 \((x,y)=u e_++v e_-\)，则
+	直接相乘可得 \(A(1,1)^{\mathsf T}=3(1,1)^{\mathsf T}\) 和 \(A(1,-1)^{\mathsf T}=(1,-1)^{\mathsf T}\)。这两个特征向量互相垂直，除以各自的长度 \(\sqrt2\)，得到标准正交基 \(e_+=(1,1)/\sqrt2\)、\(e_-=(1,-1)/\sqrt2\)。令 \((x,y)=u e_++v e_-\)，则
 	\[
 		2x^2+2xy+2y^2=3u^2+v^2.
 	\]
-	所以等值线 \(2x^2+2xy+2y^2=1\) 的两条主轴沿 \(e_+\)、\(e_-\)，对应半轴长分别为 \(1/\sqrt3\)、\(1\)。较大的特征值对应较短的半轴，因为沿该方向走同样的距离，二次表达式增长得更快。这里换成 \((u,v)\) 没有改变长度，只改变了标准正交坐标的方向。
+	因此等值线 \(2x^2+2xy+2y^2=1\) 在新坐标下的方程为 \(3u^2+v^2=1\)。令 \(v=0\) 或 \(u=0\)，得到椭圆沿 \(e_+\) 与 \(e_-\) 的半轴长分别为 \(1/\sqrt3\) 与 \(1\)。沿单位特征向量前进距离 \(s\)，二次型的值为 \(\lambda s^2\)。所以在这个例子中，特征值越大，达到 \(1\) 所需的距离就越短。换基时两条坐标轴仍互相垂直，单位长度也没有改变。
 \end{example}
 
 \subsection{对称双线性型的合同分类与惯性}
 \label{g1:subsec:0102:03}
 
-正定性适合测量距离，但许多二次方程具有正负号，例如 \(x^2-y^2=1\)。这时仍有对称双线性配对，却不能把其对角值的平方根当作长度。我们因此把对称性与正定性分开。
+椭圆方程 \(3u^2+v^2=1\) 的左边可以看成某个内积给出的长度平方。若换成双曲线方程 \(u^2-v^2=1\)，左边在 \((0,1)\) 处等于 \(-1\)，不可能是长度平方。不过，它仍可由两个向量的配对 \(uu'-vv'\) 在 \((u',v')=(u,v)\) 时得到。这个配对保留了内积的双线性和对称性。
 
 \begin{definition}
 	\label{g1:def:symmetric-form}
-	设 \(V\) 是实向量空间。映射 \(B\colon V\times V\rightarrow\mathbb R\) 若对每个变量分别线性，并满足 \(B(u,v)=B(v,u)\)，称为\term[duichengshuangxianxingxing]{对称双线性型}[symmetric bilinear form]。其对应的\term[ercixing]{二次型}[quadratic form]是
+	设 \(V\) 是实向量空间。若映射 \(B\colon V\times V\rightarrow\mathbb R\) 对每个变量分别线性，并对所有 \(u,v\in V\) 满足 \(B(u,v)=B(v,u)\)，则称 \(B\) 为\term[duichengshuangxianxingxing]{对称双线性型}[symmetric bilinear form]。与 \(B\) 对应的\term[ercixing]{二次型}[quadratic form]定义为
 	\[
 		q(v)\coloneqq B(v,v).
 	\]
-	其\term[genji]{根基}[radical]定义为
+	\(B\) 的\term[genji]{根基}[radical]定义为
 	\[
 		\operatorname{rad}B\coloneqq\{\,v\in V:B(v,w)=0\;\text{对所有}\;w\in V\,\}.
 	\]
@@ -336,23 +379,31 @@
 	\symidx{\(\operatorname{rad}B\)：双线性型的根基}
 \end{definition}
 
-实数域上，\(q\) 确定 \(B\)，因为
+在实数域上，二次型 \(q\) 唯一确定对称双线性型 \(B\)，因为
 \[
 	B(u,v)=\frac{q(u+v)-q(u)-q(v)}2.
 \]
-这里与式\eqref{g1:eq:inner-polarization}有相同的展开过程，完全不需要正定性。若取基 \(b_1,\ldots,b_n\)，令 \(A_{ij}=B(b_i,b_j)\)，则 \(A\) 对称，且坐标列为 \(x,y\) 的两个向量满足
+展开 \(B(u+v,u+v)\) 即得此式，与极化恒等式\eqref{g1:eq:inner-polarization}的推导相同。在 \(V\) 中取一组基 \(b_1,\ldots,b_n\)，令 \(A_{ij}=B(b_i,b_j)\)，便得到对称矩阵 \(A\)。若 \(u,v\) 的坐标列分别为 \(x,y\)，由双线性可得
 \[
 	B(u,v)=x^{\mathsf T}Ay,\qquad q(u)=x^{\mathsf T}Ax.
 \]
-这也说明二次多项式中的交叉项系数是相应非对角矩阵元的两倍。
+从中也能直接看出，二次多项式中的交叉项系数正是对应非对角矩阵元的两倍。
 
 \ProseParagraphBreak
 
-若新基的各向量在旧基下组成列矩阵 \(C\)，则同一向量的旧坐标与新坐标满足 \(x=Cx'\)。因此同一个双线性型在新基下的矩阵是
+现在考察换基对矩阵的影响。把新基向量在旧基下的坐标排成过渡矩阵 \(C\) 的各列。若 \(u,v\) 的新坐标列分别为 \(x',y'\)，则 \(x=Cx'\)、\(y=Cy'\)。代入上式得
 \[
-	A'=C^{\mathsf T}AC.
+	B(u,v)=(Cx')^{\mathsf T}A(Cy')=x'^{\mathsf T}(C^{\mathsf T}AC)y'.
 \]
-这称为\term[hetong]{合同}[congruence]变换。同一个线性算子的矩阵则变为 \(C^{-1}AC\)，称为\term[xiangsi]{相似}[similarity]变换。\cref{g1:tab:similarity-congruence}列出区别。若 \(C\) 正交，\(C^{-1}=C^{\mathsf T}\)，两种公式对所有 \(A\) 一致。反过来，若对所有 \(A\) 一致，取 \(A=I\) 即得 \(I=C^{\mathsf T}C\)。对单个矩阵也可能出现相同结果。例如 \(C=\operatorname{diag}(1,2)\)、\(A=\operatorname{diag}(1,0)\) 时，两种公式的结果都是 \(A\)。
+因此同一个双线性型在新基下的矩阵为
+\[
+	A'=C^{\mathsf T}AC,
+\]
+这称为矩阵的\term[hetong]{合同}[congruence]变换。若 \(A\) 表示线性算子，则输入向量的旧坐标为 \(Cx'\)，输出向量的旧坐标为 \(ACx'\)。把输出换回新坐标得到 \(C^{-1}ACx'\)，故新矩阵为 \(C^{-1}AC\)。这种变换称为矩阵的\term[xiangsi]{相似}[similarity]变换。\cref{g1:tab:similarity-congruence}列出了两种变换的区别。
+
+\ProseParagraphBreak
+
+当过渡矩阵 \(C\) 正交时，\(C^{-1}=C^{\mathsf T}\)，合同与相似两种公式对一切 \(A\) 都一致。反过来，若对所有 \(A\) 都有 \(C^{-1}AC=C^{\mathsf T}AC\)，取 \(A=I\) 即得 \(I=C^{\mathsf T}C\)，所以 \(C\) 必为正交矩阵。只对某一个 \(A\) 要求等式成立，则不能推出 \(C\) 正交。例如取 \(C=\operatorname{diag}(1,2)\)、\(A=\operatorname{diag}(1,0)\)，两种变换都保持 \(A\) 不变。
 
 \begin{table}[htbp]
 	\centering
@@ -364,70 +415,76 @@
 		\midrule
 		作用对象 & 一个输入向量与一个输出向量 & 两个输入向量与一个实数值 \\
 		换基公式 & \(C^{-1}AC\) & \(C^{\mathsf T}AC\) \\
-		一般换基所保留 & 特征多项式、特征值 & 正负方向的最大维数、根基维数 \\
+		一般换基所保留 & 特征多项式、特征值 & 正定与负定子空间的最大维数、根基维数 \\
 		\bottomrule
 	\end{tabularx}
 \end{table}
 
-为了运用刚证得的谱定理，可以在 \(V\) 上临时选择一个辅助内积。由向量与对偶空间的对应，对每个 \(u\) 恰有一个 \(Tu\) 使
+对于一般的实对称双线性型 \(B\)，能否也找到一组基，使不同基向量之间的配对全为零？即使 \(V\) 上没有给定内积，我们也可以任选一组基，规定这组基为标准正交基，即用坐标列的点积定义一个辅助内积。固定 \(u\in V\)，则 \(v\mapsto B(u,v)\) 是线性函数。由\subsecref{g1:subsec:0102:01}中向量与线性函数的对应，恰有一个向量 \(Tu\) 满足
 \[
 	B(u,v)=\langle Tu,v\rangle\qquad(v\in V).
 \]
-配对的线性性和表示的唯一性说明 \(T\) 是线性算子，\(B\) 的对称性说明 \(T\) 自伴。谱定理于是把 \(B\) 化成实对角形。辅助内积只是获得某组基的工具；接下来的唯一性证明会把最终分类量刻画成 \(B\) 自己的性质。
+对 \(a,b\in\mathbb R\) 和 \(u,w\in V\)，由 \(B\) 对第一个变量的线性性，表示线性函数 \(B(au+bw,\cdot)\) 的向量是 \(aTu+bTw\)，由唯一性知 \(T\) 是线性的。又因
+\[
+	\langle Tu,v\rangle=B(u,v)=B(v,u)=\langle u,Tv\rangle,
+\]
+所以 \(T\) 自伴，可以应用谱定理。下面先用辅助内积求出一组基，再说明最后得到的三个整数为什么与辅助内积无关。
 
-\begin{theorem}[实对称双线性型的惯性定理]
+\begin{theoremdefinition}[实对称双线性型的惯性定理]
 	\label{g1:thm:inertia}
 	设 \(V\) 是 \(n\) 维实向量空间，\(B\) 是 \(V\) 上的对称双线性型。则存在一组基，使 \(B\) 的矩阵为
 	\[
 		\operatorname{diag}(I_p,-I_q,0_r),\qquad p+q+r=n.
 	\]
-	三元组 \((p,q,r)\) 唯一。其中 \(p\) 是使 \(B|_{U\times U}\) 正定的子空间 \(U\) 的最大维数，\(q\) 是使 \(-B|_{U\times U}\) 正定的子空间 \(U\) 的最大维数，\(r=\dim\operatorname{rad}B\)。两个同维实对称双线性型合同，当且仅当这三个整数相同。
-\end{theorem}
+	三元组 \((p,q,r)\) 唯一，称为 \(B\) 的\term[guanxing]{惯性}[inertia]。其中 \(p\) 为\term[zhengguanxingzhishu]{正惯性指数}[positive index of inertia]，等于使 \(B|_{U\times U}\) 正定的子空间 \(U\) 的最大维数。\(q\) 为\term[fuguanxingzhishu]{负惯性指数}[negative index of inertia]，等于使 \(-B|_{U\times U}\) 正定的子空间 \(U\) 的最大维数。\(r=\dim\operatorname{rad}B\)。两个同维实向量空间上的对称双线性型合同，当且仅当它们的惯性相同。
+\end{theoremdefinition}
 
 \begin{proof}
-	先证明标准形存在。任取辅助内积，将 \(B\) 写成 \(\langle Tu,v\rangle\)。由\cref{g1:thm:spectral}，存在标准正交特征基 \(e_1,\ldots,e_n\)，其中
+	在 \(V\) 上任选一个辅助内积 \(\langle\cdot,\cdot\rangle\)，如上构造自伴算子 \(T\)，使 \(B(u,v)=\langle Tu,v\rangle\)。由\cref{g1:thm:spectral}，存在 \(T\) 的标准正交特征基 \(e_1,\ldots,e_n\)。记相应的特征值为 \(\lambda_1,\ldots,\lambda_n\)，则
 	\[
-		B(e_i,e_j)=\lambda_i\delta_{ij}.
+		B(e_i,e_j)=\langle Te_i,e_j\rangle=\lambda_i\delta_{ij}.
 	\]
-	对每个非零 \(\lambda_i\)，把 \(e_i\) 改为 \(e_i/\sqrt{\lvert\lambda_i\rvert}\)，对应的对角元就变成 \(1\) 或 \(-1\)；零特征值对应的向量保持不变。把正、负、零三组重新排序便得到所示标准形。这次缩放通常不是正交换基，所以它可以改变特征值的绝对大小。
+	若 \(\lambda_i\ne0\)，把 \(e_i\) 换成 \(e_i/\sqrt{\lvert\lambda_i\rvert}\)，对应的对角元变为 \(\lambda_i/|\lambda_i|\)，即 \(1\) 或 \(-1\)。零特征值对应的基向量保持不变。把三组基向量按正、负、零的次序排列，便得到所示的标准形。这一步缩放一般会改变基向量的长度，因而允许我们把非零对角元的绝对值都化成 \(1\)。
 
-	再证明计数与基无关。设所得三组向量张成的空间分别为 \(V_+\)、\(V_-\)、\(V_0\)。显然 \(B\) 在 \(V_+\) 上正定，故正定子空间的最大维数至少为 \(p\)。若 \(U\) 是任意正定子空间，则
+	再证 \((p,q,r)\) 与基及辅助内积的选择无关。设三组基向量张成的子空间分别为 \(V_+\)、\(V_-\) 和 \(V_0\)，则 \(V=V_+\oplus V_-\oplus V_0\)。在 \(V_+\) 上，\(B(v,v)\) 是前 \(p\) 个坐标的平方和，故 \(B\) 在 \(V_+\) 上正定。另一方面，任取使 \(B\) 正定的子空间 \(U\)，必有
 	\[
 		U\cap(V_-\oplus V_0)=\{0\},
 	\]
-	因为右边空间中的每个向量都满足 \(B(v,v)\leq0\)，而 \(U\) 中每个非零向量满足 \(B(v,v)>0\)。将 \(U\) 沿 \(V_-\oplus V_0\) 投影到 \(V_+\)，上述交集条件说明该线性映射单射，故 \(\dim U\leq\dim V_+=p\)。因此 \(p\) 恰等于所有正定子空间的最大维数。对 \(-B\) 应用同一论证得负定方向的最大维数为 \(q\)。
+	因为 \(V_-\oplus V_0\) 中每个向量 \(v\) 都满足 \(B(v,v)\leq0\)，而 \(U\) 中每个非零向量都满足 \(B(v,v)>0\)。沿 \(V_-\oplus V_0\) 投向 \(V_+\) 的线性投影限制在 \(U\) 上时，核正是这个交集。因此限制映射是单射，故 \(\dim U\leq\dim V_+=p\)。于是 \(p\) 恰等于正定子空间的最大维数。对 \(-B\) 作同样的论证，即得负定子空间的最大维数为 \(q\)。
 
-	在标准形坐标中，\(B(v,w)=0\) 对所有 \(w\) 成立，当且仅当 \(v\) 的前 \(p+q\) 个坐标都为零。因此 \(\operatorname{rad}B=V_0\)，其维数是 \(r\)。这些描述只涉及 \(B\)，没有涉及所选基或辅助内积，故三元组唯一。合同变换是同一配对的换基，必保持这三个数；反过来，三元组相同的两个型都能化为同一个标准矩阵，复合相应换基就得到二者的合同关系。
+	在所得标准形坐标中，\(B(v,w)=0\) 对一切 \(w\in V\) 成立，当且仅当 \(v\) 的前 \(p+q\) 个坐标全为零。因此 \(\operatorname{rad}B=V_0\)，其维数为 \(r\)。这三项刻画都只涉及双线性型 \(B\) 本身，既不依赖辅助内积也不依赖基底的选择，因此三元组 \((p,q,r)\) 唯一确定。最后，合同变换相当于对同一双线性型作线性换基，自然保持这三个整数；反之，只要两个同维实对称双线性型拥有相同的三元组 \((p,q,r)\)，它们就可以分别通过换基化为同一个标准矩阵 \(\operatorname{diag}(I_p,-I_q,0_r)\)，将两次换基复合起来，便建立起两者的合同关系。
 \end{proof}
 
-三元组 \((p,q,r)\) 称为 \(B\) 的\term[guanxing]{惯性}[inertia]；\(p\)、\(q\) 分别称\term[zhengguanxingzhishu]{正惯性指数}[positive index of inertia]与\term[fuguanxingzhishu]{负惯性指数}[negative index of inertia]。\(p+q\) 是 \(B\) 的秩，\(r\) 是零化度。
+从标准形还可读出，\(B\) 的矩阵的秩是 \(p+q\)，零化度是 \(r\)。
 
 \begin{example}
 	\label{g1:exm:isotropic-radical}
-	在 \(\mathbb R^3\) 上考虑
+	在 \(\mathbb R^3\) 上考虑二次型
 	\[
 		q(x,y,z)=x^2+4xy+y^2=(x+2y)^2-3y^2.
 	\]
-	取新坐标 \(u=x+2y\)、\(v=\sqrt3\,y\)、\(w=z\)，得到 \(q=u^2-v^2\)，惯性为 \((1,1,1)\)，根基为 \(z\) 轴。另一方面，在 \((u,v,w)\) 坐标中，向量 \((1,1,0)\) 满足 \(q=0\)，却不在根基中，因为它与 \((1,0,0)\) 的配对为 \(1\)。非零而满足 \(q(v)=0\) 的向量称为\term[mixiangxiangliang]{迷向向量}[isotropic vector]。迷向性只检查向量与自己的配对，根基则要求它与所有向量的配对都为零。这一差别也说明，不定二次型不能直接给出距离。
+	令 \(u=x+2y\)、\(v=\sqrt3\,y\)、\(w=z\)。这是可逆的线性坐标变换，二次型在新坐标下写成 \(u^2-v^2\)，故惯性为 \((1,1,1)\)，根基是 \(w\) 轴，也就是原来的 \(z\) 轴。取新坐标为 \((1,1,0)\) 的向量 \(a\)，则 \(q(a)=0\)。它却不在根基中，因为与新坐标为 \((1,0,0)\) 的向量配对所得的值为 \(1\)。
+
+	一般地，满足 \(q(v)=0\) 的非零向量称为\term[mixiangxiangliang]{迷向向量}[isotropic vector]。根基中的每个非零向量都是迷向向量，反过来却未必成立。区别在于，迷向条件只要求 \(v\) 与自身的配对为零，属于根基则要求 \(v\) 与每个向量的配对都为零。
 \end{example}
 
 \begin{example}
 	\label{g1:exm:congruence-vs-orthogonal}
-	矩阵 \(I_2\) 与 \(\operatorname{diag}(1,4)\) 都有惯性 \((2,0,0)\)，并且
+	矩阵 \(I_2\) 与 \(\operatorname{diag}(1,4)\) 的惯性都是 \((2,0,0)\)，且满足合同等式
 	\[
 		\begin{pmatrix}1&0\\0&1/2\end{pmatrix}^{\!\mathsf T}
 		\begin{pmatrix}1&0\\0&4\end{pmatrix}
 		\begin{pmatrix}1&0\\0&1/2\end{pmatrix}=I_2.
 	\]
-	它们因而合同，却不能由正交换基相互转化，因为特征值多重集分别为 \(\{1,1\}\) 和 \(\{1,4\}\)。几何上，一个坐标方向的缩放可以把椭圆变成圆，保持长度的坐标变换却不能做到。允许的变换越多，分类留下的信息就可能越少。
+	因此它们在一般线性换基下合同，却无法通过正交矩阵换基相互转化，因为两者的特征值多重集分别为 \(\{1,1\}\) 与 \(\{1,4\}\)。几何上看，只要允许沿坐标轴伸缩，椭圆就能变成圆；但若只允许保持长度的变换，长短半轴就成为无法消去的不变量。
 \end{example}
 
 \subsection{Gram 行列式与体积}
 \label{g1:subsec:0102:04}
 
-测量一条边只需要它的长度；测量一个由多条边张成的平行四边形或平行多面体，还需要知道这些边之间是否接近平行。把所有两两内积放进一个矩阵，正好同时保存长度与夹角的信息。
+两条边的长度不变时，夹角越接近 \(0\) 或 \(\pi\)，它们张成的平行四边形面积就越小。要从边向量计算面积，既需要长度，也需要夹角。把各边向量的两两内积排成矩阵，便能同时记录这些信息，还能用同一办法计算更高维的体积。
 
-\begin{definition}[Gram 矩阵]
+\begin{definition}
 	\label{g1:def:gram-matrix}
 	设 \(v_1,\ldots,v_k\) 是实内积空间中的向量，它们的\term[Gramjuzhen]{Gram 矩阵}[Gram matrix]为
 	\[
@@ -438,26 +495,30 @@
 	\symidx{\(\Gamma(v_1,\ldots,v_k)\)：Gram 矩阵}
 \end{definition}
 
-对任意列向量 \(c=(c_1,\ldots,c_k)^{\mathsf T}\)，双线性给出
+简记 \(\Gamma=\Gamma(v_1,\ldots,v_k)\)。对任意实列向量 \(c=(c_1,\ldots,c_k)^{\mathsf T}\)，由双线性得
 \begin{equation}
 	\label{g1:eq:gram-quadratic}
 	c^{\mathsf T}\Gamma c
 	=\left\lVert\sum_{i=1}^k c_i v_i\right\rVert^2.
 \end{equation}
-因此 \(\Gamma\) 总是\term[banzhengding]{半正定的}[positive semidefinite]，即对应二次型处处非负；只有当这些向量线性无关时，它才正定。这个等式已经预示：Gram 行列式为零应当对应边向量的线性相关，而它的正平方根应当测量所张成的体积。
+因此 \(\Gamma\) 总是\term[banzhengding]{半正定的}[positive semidefinite]，即对应的二次型处处非负。若 \(v_1,\ldots,v_k\) 线性无关，右边对每个 \(c\ne0\) 都为正。若它们线性相关，就有某个 \(c\ne0\) 使右边为零。所以 \(\Gamma\) 正定当且仅当这些向量线性无关。
 
 \ProseParagraphBreak
 
-先明确体积的含义。对线性无关的 \(v_1,\ldots,v_k\)，记 \(W=\operatorname{span}(v_1,\ldots,v_k)\)。取 \(W\) 的标准正交基，把这些向量写成一个 \(k\times k\) 坐标矩阵 \(C\) 的各列。它们张成的平行多面体为
+为什么 Gram 矩阵的行列式与体积有关？先看向量 \(v_1,\ldots,v_k\) 线性无关的情形。记 \(W=\operatorname{span}(v_1,\ldots,v_k)\)，在 \(W\) 中固定一组有序标准正交基，把 \(v_1,\ldots,v_k\) 在这组基下的坐标依次排成 \(k\times k\) 矩阵 \(C\) 的各列。这些向量张成的平行多面体为
 \[
 	\mathcal P(v_1,\ldots,v_k)
 	=\left\{\,\sum_{i=1}^k t_iv_i:0\leq t_i\leq1\,\right\},
 \]
-其 \(k\) 维 Euclid 体积定义为 \(\lvert\det C\rvert\)。这个定义采用了单位正交立方体体积为 \(1\) 的归一化：有向体积对各边线性、交换两边变号，且在所选的标准正交基上的值为 \(1\)，按各列的坐标展开就得到行列式公式。取绝对值后不再记录定向。
+其 \(k\) 维 Euclid 体积定义为 \(\lvert\det C\rvert\)。这个定义可以从有向体积的性质理解。要求有向体积对每个边向量线性，交换任意两条边时变号，并规定所选的那组有序标准正交基的有向体积为 \(1\)。把各边向量按这组基展开，含有重复基向量的项都为零，其余各项的正负号由基向量的排列决定，所得的和正是 \(\det C\)。取绝对值便不再区分定向。
 
 \ProseParagraphBreak
 
-若换一个标准正交基，坐标矩阵变为 \(Q^{\mathsf T}C\)，其中 \(Q^{\mathsf T}Q=I\)。取行列式可得 \((\det Q)^2=1\)，所以绝对行列式不变。体积因此不依赖所选标准正交坐标。若 \(v_1,\ldots,v_k\) 线性相关，我们把它们的 \(k\) 维体积定义为零：此时多面体实际上落在低于 \(k\) 维的空间内。它在自身张成空间中的较低维体积仍可非零。\(k=0\) 时零维平行多面体 \(\{0\}\) 的体积约定为 \(1\)。
+若改选一组标准正交基，以 \(Q\) 的各列表示新基向量在原基下的坐标，则 \(Q^{\mathsf T}Q=I\)，新坐标矩阵为 \(Q^{-1}C=Q^{\mathsf T}C\)。由 \((\det Q)^2=1\) 得 \(\lvert\det(Q^{\mathsf T}C)\rvert=\lvert\det C\rvert\)，故体积不依赖所选的标准正交基。
+
+\ProseParagraphBreak
+
+若 \(v_1,\ldots,v_k\) 线性相关，平行多面体落在维数小于 \(k\) 的子空间中，规定其 \(k\) 维体积为 \(0\)。这并不排除它在较低维数上仍有正的体积。例如两个同向的非零向量张成一条线段，面积为零，长度却为正。当 \(k=0\) 时，零维平行多面体 \(\{0\}\) 的体积约定为 \(1\)。
 
 \begin{proposition}
 	\label{g1:prop:gram-volume}
@@ -470,68 +531,72 @@
 \end{proposition}
 
 \begin{proof}
-	令 \(L\colon\mathbb R^k\rightarrow V\) 为 \(L(c)=\sum_i c_iv_i\)。若 \(L(c)=0\)，则 \(\Gamma c\) 的第 \(j\) 个分量 \(\langle v_j,L(c)\rangle\) 为零，故 \(\ker L\subseteq\ker\Gamma\)。反之，若 \(\Gamma c=0\)，式\eqref{g1:eq:gram-quadratic}给出 \(\lVert L(c)\rVert^2=0\)，由正定性知 \(L(c)=0\)。因此两者的核相同。对同一个定义域应用秩与零化度公式，得到
+	先求 \(\Gamma=\Gamma(v_1,\ldots,v_k)\) 的秩。令 \(L\colon\mathbb R^k\rightarrow V\) 为线性映射 \(L(c)=\sum_{i=1}^k c_iv_i\)。若 \(L(c)=0\)，则 \(\Gamma c\) 的第 \(j\) 个分量为 \(\langle v_j,L(c)\rangle=0\)，故 \(\ker L\subseteq\ker\Gamma\)。反之，若 \(\Gamma c=0\)，由式\eqref{g1:eq:gram-quadratic}得 \(\lVert L(c)\rVert^2=0\)，由正定性知 \(L(c)=0\)。因此 \(\ker\Gamma=\ker L\)。由于 \(\Gamma\) 与 \(L\) 的定义域都是 \(\mathbb R^k\)，由秩与零化度公式得
 	\[
 		\operatorname{rank}\Gamma=\operatorname{rank}L
 		=\dim\operatorname{span}(v_1,\ldots,v_k).
 	\]
-	若各向量线性相关，\(\Gamma\) 不可逆，行列式和所定义的 \(k\) 维体积都为零。
+	当 \(v_1,\ldots,v_k\) 线性相关时，\(\operatorname{rank}\Gamma<k\)，故 \(\Gamma\) 不可逆，行列式和所定义的 \(k\) 维体积同为零。
 
-	若各向量线性无关，在它们张成的 \(k\) 维空间中取标准正交基，记坐标矩阵为 \(C\)。逐项计算有 \(\Gamma=C^{\mathsf T}C\)，所以
+	当 \(v_1,\ldots,v_k\) 线性无关时，在它们张成的 \(k\) 维空间 \(W\) 中取一组标准正交基，并把各向量在此基下的坐标列记为矩阵 \(C\)。在标准正交基下内积化为坐标列的标准点积，因而 \(C^{\mathsf T}C\) 的第 \((i,j)\) 元正是 \(\langle v_i,v_j\rangle\)，即 \(\Gamma=C^{\mathsf T}C\)。两边取行列式得
 	\[
 		\det\Gamma=\det(C^{\mathsf T})\det C=(\det C)^2
 		=\operatorname{Vol}_k(\mathcal P)^2>0.
 	\]
-	线性无关时行列式为正，与线性相关时的零值一起给出了退化判据。\(k=0\) 时空矩阵的行列式约定为 \(1\)，与体积约定相容。
+	因此 \(k\ge1\) 时，行列式为正恰好对应线性无关，为零恰好对应线性相关。若 \(k>n\)，任意 \(k\) 个向量必线性相关，行列式为零。当 \(k=0\) 时空矩阵行列式按惯例取为 \(1\)，与零维体积的约定一致。
 \end{proof}
 
-体积公式还可以从“底乘高”理解。对线性无关的边向量作式\eqref{g1:eq:orthogonalization}的正交化。记
+这一体积公式也可以从熟悉的“底乘高”来直观理解。对线性无关的边向量 \(v_1,\ldots,v_k\) 依次作式\eqref{g1:eq:orthogonalization}的 Gram--Schmidt 正交化，并记
 \[
 	h_j=\lVert w_j\rVert
 	=d\bigl(v_j,\operatorname{span}(v_1,\ldots,v_{j-1})\bigr),
 \]
-其中第一步的张成空间是 \(\{0\}\)。由\cref{g1:prop:projection}，\(w_j\) 正是减去正交投影后的剩余向量。在所得标准正交基中，第 \(j\) 列只在前 \(j\) 行有非零坐标，对角元为 \(h_j\)。因此坐标矩阵上三角，得到
+其中 \(d(v_j,W)\) 表示 \(v_j\) 到子空间 \(W\) 的最小距离。若 \(j=1\)，空向量组张成 \(\{0\}\)，故 \(h_1=\lVert v_1\rVert\)。由\cref{g1:prop:projection}，\(w_j\) 是 \(v_j\) 减去它到前 \(j-1\) 个向量所张成子空间的正交投影后的差。于是
+\[
+	v_j=\sum_{i<j}\langle v_j,e_i\rangle e_i+h_je_j.
+\]
+在所得的标准正交基下，\(v_j\) 的第 \(j\) 个坐标是 \(h_j\)，其后的坐标全为零。因此坐标矩阵 \(C\) 是对角元为 \(h_1,\ldots,h_k\) 的上三角矩阵，从而
 \[
 	\operatorname{Vol}_k(\mathcal P)=h_1h_2\cdots h_k.
 \]
-每增加一条边，体积乘上它离已有边所张成空间的高度。任一高度为零都意味着并未增加一个新维度。
+也就是说，每添一条边，新体积等于原来的体积乘以这条边相对于原来子空间的高。若允许边向量线性相关，第一次出现 \(h_j=0\) 时，\(v_j\) 已在前面各边张成的空间中。此时正交化不能继续，但整个向量组已线性相关，故 \(k\) 维体积为零。
 
 \begin{example}
 	\label{g1:exm:gram-volume}
-	在通常的 \(\mathbb R^3\) 中取
+	在带有通常点积的 \(\mathbb R^3\) 中取
 	\[
 		v_1=(1,1,0),\qquad v_2=(1,0,1),\qquad v_3=(0,1,1).
 	\]
-	前两条边的 Gram 矩阵为
+	前两条边构成的 Gram 矩阵为
 	\[
 		\begin{pmatrix}2&1\\1&2\end{pmatrix},
 	\]
-	故平行四边形面积为 \(\sqrt3\)。同一数也可由底乘高得到：底长是 \(\sqrt2\)，而
+	行列式为 \(3\)，故它们张成的平行四边形面积为 \(\sqrt3\)。如果改用“底乘高”来算，底边长度为 \(\lVert v_1\rVert=\sqrt2\)，而 \(v_2\) 到 \(\mathbb Rv_1\) 的垂直距离平方为
 	\[
 		\left\lVert v_2-\frac{\langle v_2,v_1\rangle}{\lVert v_1\rVert^2}v_1\right\rVert^2
-		=2-\frac12=\frac32.
+		=2-\frac12=\frac32,
 	\]
-	三条边的 Gram 矩阵为
+	所以高为 \(\sqrt{3/2}\)，面积为 \(\sqrt2\cdot\sqrt{3/2}=\sqrt3\)。三条边构成的 Gram 矩阵为
 	\[
 		\begin{pmatrix}2&1&1\\1&2&1\\1&1&2\end{pmatrix},
 	\]
-	其行列式为 \(4\)，所以平行六面体体积为 \(2\)。各边长都是 \(\sqrt2\)，但体积不是 \((\sqrt2)^3\)，因为三条边并不两两正交。
+	按第一行展开，行列式为 \(2\cdot3-1+(-1)=4\)，故平行六面体体积为 \(2\)。三条边的长度都是 \(\sqrt2\)，两两夹角的余弦都是 \(1/2\)，即夹角均为 \(\pi/3\)。所得体积小于同样边长的正方体的体积 \((\sqrt2)^3\)。
 \end{example}
 
 \begin{example}
 	\label{g1:exm:gram-degeneration}
-	在 \(\mathbb R^2\) 中令 \(v_1=(1,0)\)、\(v_2(t)=(1,t)\)。它们的长度在 \(t\rightarrow0\) 时都趋于 \(1\)，但
+	在带通常点积的 \(\mathbb R^2\) 中令 \(v_1=(1,0)\)、\(v_2(t)=(1,t)\)，其中 \(t\in\mathbb R\)。当 \(t\rightarrow0\) 时两条边的长度都趋于 \(1\)，但它们的 Gram 矩阵为
 	\[
 		\Gamma(t)=\begin{pmatrix}1&1\\1&1+t^2\end{pmatrix},
 		\qquad \det\Gamma(t)=t^2,
 	\]
-	所以面积为 \(\lvert t\rvert\)，趋于零。这里的退化源于两个方向逐渐重合，而不是某条边变短。对任意两个非零向量，Gram 公式也写成
+	因此平行四边形的面积为 \(\lvert t\rvert\)。当 \(t\to0\) 时，两条边的方向趋于重合，面积便趋于零。一般地，若非零向量 \(v_1,v_2\) 的夹角为 \(\theta\)，则它们张成的平行四边形的面积满足
 	\[
 		\operatorname{Area}^2
 		=\lVert v_1\rVert^2\lVert v_2\rVert^2-\langle v_1,v_2\rangle^2
 		=\lVert v_1\rVert^2\lVert v_2\rVert^2\sin^2\theta,
 	\]
-	这正是熟悉的“边长乘边长再乘夹角正弦”。
+	这正是平面几何中熟悉的“两邻边之长与夹角正弦之积”的平方。
 \end{example}
 
-正定性使 Gram 行列式能够检测线性依赖。若把 Gram 矩阵中的内积换成任意对称双线性型，行列式为零便未必表示线性相关。例如 \(B((x,y),(x',y'))=xx'-yy'\) 非退化，而非零向量 \(v=(1,1)\) 所组成的一元向量组线性无关，其配对矩阵却是 \((0)\)。\cref{g1:prop:gram-volume}证明中从平方长度为零推出向量为零的一步，此时已经失效。
+若把内积换成不定的对称双线性型，配对矩阵的行列式为零就未必意味着向量组线性相关。例如在 \(\mathbb R^2\) 上取 \(B((x,y),(x',y'))=xx'-yy'\)。它的矩阵 \(\operatorname{diag}(1,-1)\) 可逆，所以 \(B\) 非退化。然而 \(v=(1,1)\) 是非零向量，单独构成线性无关组，配对矩阵却是 \((0)\)。在\cref{g1:prop:gram-volume}的证明中，正定性让我们从长度平方为零推出 \(L(c)=0\)。这里即使 \(B(L(c),L(c))=0\)，\(L(c)\) 仍可能是非零的迷向向量。
