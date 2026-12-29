@@ -15,136 +15,197 @@
 \section{完美复形与导出运算}
 \label{g5:sec:3102}
 
-考虑射影直线上的一族向量丛，沿投影推到底空间后，怎样计算各纤维的上同调？\cref{g5:prop:p1-extension-family-cohomology}给出了一个随参数变化的扩张族，其上同调由一个乘参数的矩阵决定。参数取特殊值时，矩阵的核和余核可能跳跃，两端的自由模却可以照常换底。哪些导出对象也允许这样计算？要在每个点附近找到一个复形，使它只有有限项，而且每一项都能选取有限组基。
+在上一节见识了上方有界投射模型如何漂亮地计算导出交，读者或许要问：在研究参数族时，为什么还非要进一步要求这些复形拥有更加苛刻的“局部有限模型”不可？想象一下正把射影直线 \(\mathbb P^1\) 上一族随着参数变化而跳转的向量丛或凝聚层，沿投影推到底空间 \(S\) 之上（这正是\cref{g5:prop:p1-extension-family-cohomology}观察到的情形：在一般参数点与特殊跳跃点处，导出直像矩阵的核与余核维数陡然跳变，然而代表整条直像复形的两端\emph{有限秩自由模本身却可以稳稳沿着参数连续延拓与换底}！）。更要紧的是，一旦复形向负无穷方向无休止拖出一条长尾巴，对它取“导出对偶”就会把负无穷次项翻转送到正无穷次，立刻冲出上方有界导出范畴的边界；甚至像有限维对偶公式 \(V^*\otimes W\simeq\operatorname{Hom}(V,W)\) 在无穷秩自由模上也彻底失效！反之，只要限定一类在几何每一点的局部开邻域上都仅仅等同于\emph{有限长度且逐项有限秩}的自由复形——即\emph{完美复形}——以上所有的推前、对偶、拉回与换底运算便全都重新变得安全而且可计算。本节先厘清局部有限自由模型与 Tor 幅度截断判据（\subsecref{g5:subsec:3102:01}），接着在完美模型上算清导出张量、导出内 Hom 与导出对偶（\subsecref{g5:subsec:3102:02}），再将这一有限优势转化为导出投影公式与 Tor 独立基变换定理（\subsecref{g5:subsec:3102:03}），最后通过直线上厚子概形换底的精细算例反衬出“普通函子究竟丢失了哪一层同调”（\subsecref{g5:subsec:3102:04}）。
 
 \subsection{局部有限自由模型}
 \label{g5:subsec:3102:01}
 \begin{definition}\label{g5:def:perfect-complex-local-model}
-	设 \(X\) 为概形。若 \(X\) 的每一点都有一个开邻域 \(U\)，使 \(\mathcal O_X\) 模层的复形 \(E\) 在 \(U\) 上的限制在导出范畴中同构于一个有限秩局部自由层复形，该复形只有有限多个次数上的项非零，就称 \(E\) 为\term[wanmeifuxing]{完美复形}[perfect complex]。
+	设 \(X\) 为概形。对于 \(X\) 上的一个 \(\mathcal O_X\)-模层复形 \(E\)，如果 \(X\) 的每一个点都存在一个开邻域 \(U\)，使得限制 \(E|_U\) 在 \(U\) 的导出范畴中同构于一条只在有限多个整数次数非零、并且每一非零项全都是有限秩局部自由 \(\mathcal O_U\)-模的复形，就称 \(E\) 为 \(X\) 上的\term[wanmeifuxing]{完美复形}[perfect complex]。
 \end{definition}
-因为非零项只有有限个，进一步缩小邻域就能同时给各项选基。邻域和基允许随点改变。例如有效 Cartier 除子 \(D\subset X\) 的结构层（视为 \(X\) 上的层）由 \([\,\mathcal O_X(-D)\to\mathcal O_X\,]\) 表示，右项位于零次。即使 \(\mathcal O_D\) 在 \(X\) 上不平坦，它也有这个两项的完美模型。
 
-对环 \(A\) 上的复形 \(E\)，若对每个放在零次的 \(A\) 模 \(N\)，\(E\otimes_A^{\mathbf L}N\) 在 \([a,b]\) 之外的上同调均为零，就称 \(E\) 的\term[Torfudu]{Tor 幅度}[Tor-amplitude]包含在 \([a,b]\) 内。一个集中在这些次数的平坦复形自动满足这个条件，因为与 \(N\) 逐项张量即可。反过来，假如已有各项有限自由的有界上方模型，Tor 幅度告诉我们应当从哪一项截断。
+由于该模型仅仅在有限多个次数上非零，若嫌局部自由层还不够具体，只要把开邻域 \(U\) 再往内略缩一小块，立刻就能让全部这有限多项\emph{同时}自由选定显式基底（不过要记住，开邻域与自由基底的选取可以随着所在点改变而不同）。最经典的例子来自几何里的有效 Cartier 除子 \(D\subset X\)：将其结构层按闭浸入推前视为 \(X\) 上的层 \(\mathcal O_D\)，理想短正合列直接在全局就给出长度仅为二的两项完美模型
+\[
+	\bigl[\,\mathcal O_X(-D) \longrightarrow \mathcal O_X\,\bigr]
+\]
+（其中左、右两项分处上链次数 \(-1,0\)）。令人印象深刻的是：尽管 \(\mathcal O_D\) 作为 \(\mathcal O_X\)-模自身一点都不平坦，它却毫不费力地在全局享有这一干净完美的两项局部自由模型！
+
+\ProseParagraphBreak
+
+实际验证一个复形是否完美时，手头上最初拿到的往往是由 Noether 环递推构造出的“虽然上方有界、但负次数看似一直向左侧无限延伸”的有限自由模消解 \(F^\bullet\)——就像无穷长的一串合冲分解链。怎么一眼看出这条看似无限向左跑的尾巴，其实可以在某个有限阈值 \(a\) 处“干净一刀剪掉”，从而真正同构于一条有限完美复形？一个极其精妙的试金石是与零次单模作测试：给定交换环 \(A\) 上一条上方有界复形 \(E\)，如果对\emph{任意}放置在零次的 \(A\)-模 \(N\)，导出张量积 \(E\otimes_A^{\mathbf L} N\) 的上同调全都严格集中在区间 \([a,b]\) 之内（即在一切 \(i<a\) 或 \(i>b\) 处 \(H^i(E\otimes_A^{\mathbf L} N)=0\)），就称复形 \(E\) 的\term[Torfudu]{Tor 幅度}[Tor-amplitude]包含在 \([a,b]\) 内。若 \(E\) 本身就是一条仅仅在 \([a,b]\) 区间非零的平坦模复形，它显然自动满足这一振幅要求（与 \(N\) 逐项张量后的复形自身在 \([a,b]\) 以外本来就全是零！）。更令人惊喜的是，反过来只须验清振幅界限，就能把无限左尾的最后一个剩余余核变成有限投射模，一举断尾：
 
 \begin{proposition}\label{g5:prop:perfect-tor-truncation}
-	设 \(A\) 为交换环，\(F^\bullet\) 是有限秩自由 \(A\) 模的复形，且 \(F^i=0\) 对所有 \(i>b\) 成立。给定 \(a\le b\)，它的 Tor 幅度包含在 \([a,b]\) 内，当且仅当它拟同构于一个只在 \([a,b]\) 中非零的有限生成投射模复形。
+	设 \(A\) 为交换环，\(F^\bullet\) 是各项皆为有限秩自由 \(A\)-模的复形，且当 \(i>b\) 时均有 \(F^i=0\)。给定整数界 \(a\le b\)，复形 \(F^\bullet\) 的 Tor 幅度包含在 \([a,b]\) 内，当且仅当它在导出范畴中拟同构于一个仅仅在 \([a,b]\) 区间非零的有限生成投射 \(A\)-模复形。
 \end{proposition}
 \begin{proof}
-	设幅度条件成立。取 \(N=A\)，可知原复形在次数 \(a\) 以下正合。令 \(Q=\operatorname{coker}(F^{a-1}\to F^a)\)，则由 \(F^a\) 向左的各项给出 \(Q\) 的自由消解。对任意 \(N\)，在该消解中计算得到
+	先证正向（给定 Tor 幅度位于 \([a,b]\)）：先拿 \(N=A\) 测试，得知原复形 \(F^\bullet\) 本身在一切严格小于 \(a\) 的次数 \(i<a\) 处皆正合无上同调。现在于切断处 \(a\) 构造“良好截断”所剩的余核模：
 	\[
-		\operatorname{Tor}_1^A(Q,N)
-		=H^{a-1}(F^\bullet\otimes_A N)=0 .
+		Q \coloneqq \operatorname{coker}\bigl(F^{a-1} \longrightarrow F^a\bigr) .
 	\]
-	这里有界上方的自由复形可以用来计算导出张量，等式只涉及 \(F^{a-2},F^{a-1},F^a\)。于是 \(Q\) 平坦，又因它是两个有限自由模间映射的余核而有限呈示。\cref{g5:thm:finite-presented-flat}给出 \(Q\) 是有限生成投射模。用 \(Q\) 替代 \(F^a\) 并舍去更低各项，原微分诱导 \(Q\to F^{a+1}\)。商映射在次数 \(a\) 处恰好除掉余边界，所以它和其余次数一样诱导上同调同构。反向则由投射模平坦得到。
+	正因为 \(F^\bullet\) 在 \(a\) 以下完全正合，从 \(F^{a-1}, F^{a-2}, \dots\) 向左截取整条尾段（在 \(a\) 处向 \(Q\) 投射结束），恰好构成单模 \(Q\) 的一条标准\emph{自由消解}：
+	\[
+		\cdots \longrightarrow F^{a-2} \longrightarrow F^{a-1} \longrightarrow Q \longrightarrow 0 .
+	\]
+	拿任意 \(A\)-模 \(N\) 去测它的第 \(1\) 阶 Tor 模：由于计算 \(\operatorname{Tor}_1^A(Q,N)\) 只须拿上述尾段与 \(N\) 张量后求前两个箭头的核除以像，直接对照张量复形在 \(a-1\) 次处的那三项 \(F^{a-2}\otimes N \to F^{a-1}\otimes N \to F^a\otimes N\)，发现其商与核不差丝毫恰好等同！于是由假设即刻读出对一切 \(A\)-模 \(N\)：
+	\[
+		\operatorname{Tor}_1^A(Q, N) \;=\; H^{a-1}\bigl(F^\bullet \otimes_A N\bigr) \;=\; 0
+	\]
+	（这里能直接用普通逐项张量算导出张量，全仗着 \(F^\bullet\) 逐项皆自由且上方有界！）。所有一阶 Tor 皆为零说明 \(Q\) 是平坦 \(A\)-模；另一方面按照定义 \(Q\) 是两个有限秩自由模之间态射 \(F^{a-1}\to F^a\) 的余核，从而本身还是\emph{有限呈示}模！综合平坦性与有限呈示性，立即引用\cref{g5:thm:finite-presented-flat}断定 \(Q\) 必然是一个\emph{有限生成投射 \(A\)-模}！
+
+	于是顺理成章在次数 \(a\) 处改用投射模 \(Q\) 取代原 \(F^a\)，并狠心删掉所有 \(i<a\) 的无穷左尾（因 \(\mathrm d^a \circ \mathrm d^{a-1}=0\)，原微分 \(\mathrm d^a:F^a\to F^{a+1}\) 唯一分解为从商模 \(Q\) 出发的微分 \(Q\to F^{a+1}\)）。检查这个商投射 \([F^{\le b}] \twoheadrightarrow [0\to Q\to F^{a+1}\to\cdots\to F^b]\) 在同调上的效果：在 \(a+1\) 次及以上显然同构；而在 \(a\) 次处，因原本 \(F^\bullet\) 在 \(<a\) 正合，\(F^a\twoheadrightarrow Q\) 的核正好就是从 \(F^{a-1}\) 来的全部边界 \(\operatorname{im}\mathrm d^{a-1}\)，从而商过之后余下的闭元核与原有第 \(a\) 次上同调一丝不差严格同构，而在 \(<a\) 次两边同调皆零——是一条货真价实的拟同构！反向（给定有限生成投射模型）则因投射模天然平坦，逐项与 \(N\) 张量后复形在 \([a,b]\) 之外本来就全是零，立即成立。
 \end{proof}
-有限生成投射模在各点附近自由，因而命题给出的截断确实产生完美模型。\chapref{g5:ch:20}在证明\cref{g5:lem:flat-complex-finite-truncation}时遇到的零次余核就是这里的 \(a=0\) 情形。仅从 \(H^i(E)\) 是否有界还看不出能否截断。例如取 \(R=k[x,y]/(xy)\)，其中 \(k\) 是域，令 \(M=R/(x)\) 表示结点曲线的一个分支。由 \(\operatorname{ann}(x)=(y)\)、\(\operatorname{ann}(y)=(x)\)，有自由消解
+
+依据局部环上有限生成投射模必自由的性质，本命题提供的断尾模型在每一点邻域上都给出了所需的局部有限自由模型（完美复形）。事实上，前文\chapref{g5:ch:20}在证明\cref{g5:lem:flat-complex-finite-truncation}时用来斩断无穷右/左尾的“零次余核”，恰恰就是当前定理特取下界 \(a=0\) 的情况！必须格外警惕的是：仅仅看单个复形自身的上同调 \(H^i(E)\) 是否有界，\emph{绝对不足以判断它是否完美}。对比之前光滑曲面上的光滑 Cartier 除子（仅有两项完美模型），若把底空间换成一个\emph{带结点的曲线奇点}，哪怕只是凝聚地取它的其中一条光滑分支，就会立刻暴露非完美性的本质：取平面结点曲线局部环 \(R=k[x,y]/(xy)\)，考虑其中横轴分支 \(M\coloneqq R/(x)\)。由于在商环 \(R\) 中 \(x\) 的零化子恰好是 \((y)\)，而 \(y\) 的零化子又恰好是 \((x)\)，为单模 \(M\)（自身集中在 \(0\) 次，一切负次上同调明明全部为零！）构造自由消解时，竟只能拼出如下无穷交替延伸的两周期无限链：
 \[
-	\cdots\xrightarrow{x}R\xrightarrow{y}R\xrightarrow{x}R\longrightarrow M\longrightarrow0 .
+	\cdots \xrightarrow{\ \cdot x\ } R \xrightarrow{\ \cdot y\ } R \xrightarrow{\ \cdot x\ } R \longrightarrow M \longrightarrow 0 .
 \]
-与结点的剩余域 \(k=R/(x,y)\) 张量后微分全为零，故 \(\operatorname{Tor}_i^R(M,k)=k\) 对每个 \(i\ge0\) 成立。把用来计算 Tor 的自由消解局部化到结点 \(\mathfrak m=(x,y)\)。局部化保持正合，与同一剩余域 \(k\) 张量后的微分仍为零，故 \(\operatorname{Tor}_i^{R_{\mathfrak m}}(M_{\mathfrak m},k)\) 也在每次非零。结点邻域上的有界自由模型在茎上会使这些群最终消失，因此集中在零次的凝聚模 \(M\) 在结点处不完美。
+拿这条无限消解与结点原点处的剩余域 \(k=R/(x,y)\) 张量，微分里所有坐标 \(x,y\) 一齐变成零，立刻算出 \(\operatorname{Tor}_i^R(M, k) \simeq k\) 对一切整数 \(i\ge 0\) 全部非零！哪怕将这一整套代数环与模局部分别局部化进结点处极大理想 \(\mathfrak m=(x,y)\) 中，因为局部化是正合函子且仍与同一个剩余域 \(k\) 张量，依旧对所有正整数 \(i\ge 0\) 成立 \(\operatorname{Tor}_i^{R_{\mathfrak m}}(M_{\mathfrak m}, k)\simeq k\ne 0\)！倘若在结点某邻域内存在任何有界长度的自由模型，它在茎上的有限高度早就会让充分高次的 Tor 尽数熄灭——因此这个极其朴素的分支凝聚层 \(M\) 在结点处绝非完美复形（换言之，奇点导致单支线不再能用局部单方程有效 Cartier 除子切出）。
 
 \subsection{导出张量与导出 Hom}
 \label{g5:subsec:3102:02}
-设 \(P\) 为概形 \(X\) 上的完美复形，\(F\) 为有界的 \(\mathcal O_X\) 模层复形。要计算 \(P\otimes^{\mathbf L}F\)，在开集上给 \(P\) 取有界有限自由模型 \(P^\bullet\)，给 \(F\) 取代表 \(F^\bullet\)。对各项张量并取总复形即可。对次数 \(i\) 的元素 \(p\) 和任一齐次元素 \(z\)，其微分为
+一旦手中握有完美复形 \(P\) 这一法宝，几乎所有同调双线性计算都不再需要无休止地追着长尾巴跑。固定概形 \(X\) 上的完美复形 \(P\) 与任一有界（或者至少上方有界）\(\mathcal O_X\)-模层复形 \(F\)，要计算导出张量积 \(P\otimes_{\mathcal O_X}^{\mathbf L} F\)，只需缩回充分小的开集（使 \(P\) 在其上等同于一个真正有界的有限秩局部自由模型 \(P^\bullet\)，且取代表复形 \(F^\bullet\)），直接对逐项张量双复形作总化即可：对第 \(i\) 次齐次元 \(p\in P^i\) 与第 \(j\) 次齐次元 \(z\in F^j\)，总次数定位为 \(i+j\)，总微分仍采用标准的 Koszul 符号约定
 \[
-	\mathrm d(p\otimes z)=\mathrm d_Pp\otimes z+(-1)^i p\otimes\mathrm d_Fz .
+	\mathrm d(p\otimes z) = \mathrm d_P p \otimes z + (-1)^i\, p \otimes \mathrm d_F z .
 \]
-设 \(F^\bullet\to G^\bullet\) 为拟同构，其映射锥无上同调。将比较映射与 \(P^\bullet\) 作总张量后，所得映射的锥是 \(P^\bullet\) 与原锥的总张量复形。因此只须证明这个张量后的锥也无上同调。按 \(P^\bullet\) 的次数作有限滤过，各相邻商都是平坦项与锥的张量再作平移，确实正合。沿滤过用长正合列就得到整个总复形的正合性。
+为什么用有限自由模型 \(P^\bullet\) 直接张量任意两份彼此拟同构的代表 \(F^\bullet\xrightarrow{u} G^\bullet\) 必定仍然给出拟同构？把 \(P^\bullet\) 跟映射 \(u\) 作总张量形成链映射 \(\mathrm{id}_{P^\bullet}\otimes u: P^\bullet\otimes F^\bullet \to P^\bullet\otimes G^\bullet\)；只需仔细校验一条极其干净的代数组合恒等式：\emph{总张量链映射的映射锥 \(\operatorname{Cone}(\mathrm{id}_{P^\bullet}\otimes u)\)，严密同构于 \(P^\bullet\) 与原锥 \(\operatorname{Cone}(u)\) 所作的总张量复形 \(P^\bullet\otimes\operatorname{Cone}(u)\)}！检验方式再直接不过：在第 \(n\) 总次数上，两边分别放着 \(\bigoplus_{i+j=n}(P^i\otimes G^j) \oplus \bigoplus_{i+j=n}(P^i\otimes F^{j+1})\)；从 \(P^\bullet\otimes\operatorname{Cone}(u)\) 映向 \(\operatorname{Cone}(\mathrm{id}_{P^\bullet}\otimes u)\) 时，仅需在每个分量 \(P^i\otimes G^j\) 上取恒等，而在另一个分量 \(P^i\otimes F^{j+1}\) 上乘上符号 \((-1)^i\)——正是刚才微分第二项里的系数 \((-1)^i\) 恰好让这一置换把两侧的锥微分一毫不差地互换匹配！接着把整个复形按照仅有有限多项的 \(P^\bullet\) 指标 \(i\) 取有限递减滤过：每一个相邻分次商恰好就是“平坦局部自由层 \(P^i\) 乘上无环复形 \(\operatorname{Cone}(u)[-i]\)”，因为 \(P^i\) 局部自由（正合平坦）故每一分次商统统无上同调；沿这短短有限步滤过重复使用短正合列长正合列，立知总映射锥 \(\operatorname{Cone}(\mathrm{id}_{P^\bullet}\otimes u)\) 必无环，从而原张量映射正是拟同构！
 
 \ProseParagraphBreak
 
-同一模型还能计算导出内 Hom，记为 \(\mathbf R\mathcal H\!om_X(P,F)\)\symidx{\(\mathbf R\mathcal H\mkern-3mu om_X(P,F)\)：导出内 Hom}。其次数 \(r\) 的项由从 \(P^i\) 到 \(F^{i+r}\) 的局部同态组成。若 \(\phi\) 是这样一族同态，则微分为
+完全同一个有限局部自由模型 \(P^\bullet\)，也能一步到位算出\emph{导出内 Hom}复形 \(\mathbf R\mathcal H\!om_X(P, F)\)\symidx{\(\mathbf R\mathcal H\mkern-3mu om_X(P,F)\)：导出内 Hom}！在开集局部模型上构造内 Hom 复形，将其上链第 \(r\) 项设置为将每张局部自由层送到偏移 \(r\) 步处的层同态直和（因 \(P^\bullet\) 仅有有限非零项，这里是一个\emph{有限直和}而非无穷乘积！）：
 \[
-	\mathcal H\!om^\bullet(P^\bullet,F^\bullet)^r
-	=\bigoplus_i\mathcal H\!om_{\mathcal O_X}(P^i,F^{i+r}),\qquad
-	\mathrm d\phi=\mathrm d_F\circ\phi-(-1)^r\phi\circ\mathrm d_P .
+	\mathcal H\!om^\bullet(P^\bullet, F^\bullet)^r
+	\;\coloneqq\; \bigoplus_i \mathcal H\!om_{\mathcal O_X}(P^i, F^{i+r}),
+	\qquad
+	\mathrm d\phi \;\coloneqq\; \mathrm d_F\circ\phi - (-1)^r\,\phi\circ\mathrm d_P .
 \]
-和式只有有限项。每个 \(\mathcal H\!om_{\mathcal O_X}(P^i,-)\) 都是正合函子，故前面的滤过论证对内 Hom 也成立。取 \(F=\mathcal O_X\) 得\term[daochuduiou]{导出对偶}[derived dual] \(P^\vee=\mathbf R\mathcal H\!om_X(P,\mathcal O_X)\)。有限自由模 \(V\) 满足 \(V^*\otimes W\simeq\operatorname{Hom}(V,W)\)。逐项作此识别并取总复形，得到自然同构\symidx{\(P^\vee\)：完美复形的导出对偶}
+请留意为何这里必须要求 \(P^\bullet\) 有限自由：每一项 \(\mathcal H\!om_{\mathcal O_X}(P^i, -)\) 皆为正合函子，且仅有有限多直和指标 \(i\)，故前述相同的有限滤过论证原样证实“将 \(F\) 换用任何拟同构模型都不改此总 Hom 复形的同调”！现在把第二变元专门置为结构层 \(F=\mathcal O_X\)，立刻定义出完美复形最重要的搭档——\term[daochuduiou]{导出对偶}[derived dual]\symidx{\(P^\vee\)：完美复形的导出对偶}
 \[
-	P^\vee\otimes^{\mathbf L}F\simeq\mathbf R\mathcal H\!om_X(P,F),
-	\qquad P\simeq(P^\vee)^\vee .
+	P^\vee \;\coloneqq\; \mathbf R\mathcal H\!om_X\bigl(P,\, \mathcal O_X\bigr) .
 \]
-上述局部同构由自然求值映射的限制给出，故该映射在 \(X\) 上也是同构。两个完美复形的导出张量仍完美，因为总复形各项是有限个有限秩局部自由层的张量积之和。对任意态射 \(h:Y\to X\)，导出拉回由 \(\mathbf Lh^*P=\mathcal O_Y\otimes^{\mathbf L}_{h^{-1}\mathcal O_X}h^{-1}P\) 给出。逆像 \(h^{-1}\) 正合，有界局部自由模型经逆像后仍是平坦模型，所以可对 \(P^\bullet\) 逐项作通常的拉回，各项仍局部自由。于是 \(P\) 的拉回和对偶也都完美。
+回忆普通线性代数中，仅仅当向量空间 \(V\) \emph{有限维}时才有标准求值同构 \(V^*\otimes W\xrightarrow{\sim}\operatorname{Hom}(V,W)\) 以及双对偶同构 \(V\xrightarrow{\sim} V^{**}\)；对有限自由模复形 \(P^\bullet\) 逐项如法炮制时，只需小心依照 Koszul 符号原则记下“把元素越过同态或互换位置时乘以两者次数之积的负一幂”：
+\begin{itemize}
+	\item 定义比较态射 \(P^\vee\otimes_{\mathcal O_X}^{\mathbf L} F \to \mathbf R\mathcal H\!om_X(P, F)\)：把处于 \(P^{\vee,-i}\otimes F^j\)（即 \(\phi\in\mathcal H\!om(P^i,\mathcal O_X)\) 配以 \(z\in F^j\)）的元素 \(\phi\otimes z\) 送往第 \(j-i\) 次同态映射 \(p\mapsto (-1)^{ij}\,\phi(p)\,z\)（这里只需检验对 \(p\in P^i\) 代入双方微分的符号恰抵消相合）；
+	\item 定义双对偶比较态射 \(P \to (P^\vee)^\vee\)：把 \(p\in P^i\) 送往在 \(\phi\in (P^\vee)^r\) 处求值为 \(\phi\mapsto (-1)^{i r}\,\phi(p)\) 的泛函！
+\end{itemize}
+由于每个分量 \(P^i\) 是有限秩局部自由 \(\mathcal O_X\)-模且只有有限项，上述两条自然映射不仅与微分交换、更是在开覆盖每张图上逐项都严格为同构；而且它们源自全空间 \(X\) 上整体存在的典范自然态射（经由导出范畴局部限制下来恰好与上述局部公式吻合），从而毫不依赖局部模型挑法地在整座概形 \(X\) 上给出全局导出同构：
+\[
+	P^\vee\otimes^{\mathbf L} F \;\simeq\; \mathbf R\mathcal H\!om_X(P, F),
+	\qquad
+	P \;\simeq\; (P^\vee)^\vee .
+\]
+顺带一提，完美复形本身对几何操作有着极其优美的封闭性：两个完美复形的导出张量依然完美（总复形各项只是有限个有限秩局部自由层的张量积直和）；任意态射 \(h:Y\to X\) 下的导出拉回 \(\mathbf Lh^* P = \mathcal O_Y\otimes^{\mathbf L}_{h^{-1}\mathcal O_X} h^{-1}P\)（因为逆像 \(h^{-1}\) 严格正合，有限局部自由模型被 \(h^{-1}\) 送往平庸平坦层后直接逐项作通常拉回即可，各项依然有限秩局部自由！）和导出对偶 \(P^\vee\) 也通通保持完美！
 
 \ProseParagraphBreak
 
-导出内 Hom 的值仍是 \(X\) 上的复形。与\cref{g5:def:sheaf-global-ext}中模层的情形一样，要求整体扩张群，还须取导出整体截面，即
+务必注意一处初学者易混淆的层级差：导出内 \(\mathbf R\mathcal H\!om_X(P, F)\) 的结果依旧是概形 \(X\) 上的一个\emph{复形层}，它只能测出局部开集里的扩张情形；就像\cref{g5:def:sheaf-global-ext}处理普通模层一样，要想真正算得整体概形上的全域 \(\operatorname{Ext}\) 扩张群，必须在导出内 Hom 上再向外施行一次导出整体截面 \(\mathbf R\Gamma(X,-)\)：
 \[
-	\operatorname{Ext}^r_X(P,F)
-	=H^r\!\left(\mathbf R\Gamma\bigl(X,\mathbf R\mathcal H\!om_X(P,F)\bigr)\right).
+	\operatorname{Ext}^r_X(P, F)
+	\;\coloneqq\; H^r\!\left(\mathbf R\Gamma\bigl(X,\,\mathbf R\mathcal H\!om_X(P, F)\bigr)\right) .
 \]
-例如在 \(X=\mathbb P^1_k\) 上，\(\mathcal H\!om_X(\mathcal O(2),\mathcal O)=\mathcal O(-2)\)。由于第一变元是线丛，导出内 Hom 只有零次上同调层。然而由\cref{g5:prop:p1-twists-cech}，\(H^1(X,\mathcal O(-2))\) 由两张标准仿射图的交上的 Laurent 单项式 \(t^{-1}\) 生成，所以整体 \(\operatorname{Ext}^1_X(\mathcal O(2),\mathcal O)\simeq k\)。这个类在每张仿射图上都消失，粘合局部分裂时才出现。
+拿射影直线 \(X=\mathbb P^1_k\) 上一条线丛算一遍就知道为何这两步缺一不可：取 \(P=\mathcal O(2)\) 与 \(F=\mathcal O\)，此时导出内 Hom 完全集中于零次单层 \(\mathcal H\!om_X(\mathcal O(2),\mathcal O)=\mathcal O(-2)\)，所有局部高次层 \(\mathcal E\!xt^1\) 全部为零（也就是说，把每个局部邻域单独挑出来看，一切局部分裂全都能办到！）。然而一经外套上全局截面函子 \(\mathbf R\Gamma(\mathbb P^1,-)\)，凭借\cref{g5:prop:p1-twists-cech}算出 \(H^1(\mathbb P^1,\mathcal O(-2))\simeq k\)（恰好由两张标准仿射开图交叠上的 Laurent 单项式 \(t^{-1}\) 生成！），立刻得出整体上 \(\operatorname{Ext}^1_X(\mathcal O(2),\mathcal O)\simeq k\ne 0\)！这个非零扩张类完全藏在“各片局部都能分裂，拼回整条射影直线却黏不起来”的整体粘合障碍之中（而这正是在后一章计算平滑概形整体形变与障碍时即将反复面对的一幕！）。
 
 \subsection{投影公式及基变换条件}
 \label{g5:subsec:3102:03}
-对态射 \(f:X\to S\)，以 \(\mathbf Rf_*\) 表示导出直像。对只在零次放置一个层 \(\mathcal F\) 的复形，先取 \(\mathcal F\) 的内射消解再逐项推前，所得复形的 \(q\) 次上同调层就是\cref{g5:def:higher-direct-image}中的 \(R^qf_*\mathcal F\)，其中 \(q=0\) 时为 \(f_*\mathcal F\)。对有界复形用有界下方的内射复形替换后同样计算。若在底上给定向量丛，投影公式允许将其从推前号内移到外面；对完美复形可以逐项推广这件事。\symidx{\(\mathbf R f_*\)：复形的导出直像}\termidx[daochuzhixiang]{导出直像}\foreignidx{derived direct image}
+既然单纤维上的完美复形性质如此优良，现在把视线抬高一维，考察随着底空间 \(S\) 变动的整体态射 \(f:X\to S\)，记导出直像函子为 \(\mathbf Rf_*\)\symidx{\(\mathbf R f_*\)：复形的导出直像}\termidx[daochuzhixiang]{导出直像}\foreignidx{derived direct image}：当对仅仅放置在零次的单层 \(\mathcal F\) 施行它时，先取 \(\mathcal F\) 的内射消解再逐项沿着 \(f_*\) 推到底上，所得复形的第 \(q\) 次上同调层精确恢复了熟悉的高次直像 \(R^q f_*\mathcal F\)（\cref{g5:def:higher-direct-image}，\(q=0\) 时即通常直像 \(f_*\mathcal F\)）；对一般有界（或下方有界）层复形只需改为挑选一条下方有界的内射复形替代后逐项推前计算即可。
+
+\ProseParagraphBreak
+
+对于古典的向量丛（单个局部自由层），把底上的向量丛从推前里拿出来便是众所周知的投影公式；借助前面建立好的“有界有限自由模型按次数从高到低拆成逐层三角”的绝妙手艺，整条投影公式原原本本推广到了所有完美复形之上：
 
 \begin{proposition}[完美复形的投影公式]\label{g5:prop:perfect-derived-projection}
-	设 \(f:X\to S\) 为拟紧分离的概形态射，\(E\) 为 \(X\) 上有界的拟凝聚层复形，\(P\) 为 \(S\) 上的完美复形。则自然映射
+	设 \(f:X\to S\) 为拟紧、分离的概形态射，\(E\) 为 \(X\) 上有界的拟凝聚层复形，\(P\) 为底概形 \(S\) 上的完美复形。则自然比较映射
 	\[
-		(\mathbf Rf_*E)\otimes^{\mathbf L}P
-		\longrightarrow \mathbf Rf_*\bigl(E\otimes^{\mathbf L}\mathbf Lf^*P\bigr)
+		(\mathbf Rf_*E)\otimes^{\mathbf L}_{\mathcal O_S} P
+		\;\longrightarrow\;
+		\mathbf Rf_*\bigl(E\otimes^{\mathbf L}_{\mathcal O_X} \mathbf Lf^*P\bigr)
 	\]
-	是同构。左、右两次张量分别在 \(\mathcal O_S,\mathcal O_X\) 上进行。
+	在导出范畴中是严格的同构。
 \end{proposition}
 \begin{proof}
-	底上任一仿射开集的逆像都有有限仿射覆盖，分离性保证其各有限交仍仿射。由\cref{g5:cor:affine-cover-cech}，覆盖的 Čech 复形计算 \(E\) 各项的上同调。取总复形时两个次数都只在有限区间内变化，因此 \(\mathbf Rf_*E\) 在该开集上有界。公式中的自然映射由拉回与推前的伴随给出。把左边拉回后，在第一因子使用 \(\mathbf Lf^*\mathbf Rf_*E\to E\)，在第二因子上取恒等，就得到指向 \(E\otimes^{\mathbf L}\mathbf Lf^*P\) 的映射。
+	第一步先确定左右双方在 \(S\) 上都有良好局部有界性（不会炸到无穷远）：取底上任一仿射开集 \(V\subset S\)，因为 \(f\) 拟紧，原像 \(f^{-1}(V)\) 可被有限多张仿射开图覆盖；又因为 \(f\) 分离，任意有限张这种开图之交仍保持仿射。按照\cref{g5:cor:affine-cover-cech}，这组有限仿射开覆盖的 Čech 复形正计算 \(E\) 每一项在 \(f^{-1}(V)\) 上的高次上同调；因为 Čech 长度与 \(E\) 本身的非零次数两者各自仅仅局限在一个有限区间之内，作总复形后的 \(\mathbf Rf_*E\) 在 \(V\) 上必然仍是\emph{有界复形}（于是左右两边在导出张量和推前时均可放心处理！）。至于题目中的比较态射，完全只需由伴随 \(\mathbf Lf^*\dashv\mathbf Rf_*\) 定义：先将左端 \(\mathbf Rf_*E \otimes^{\mathbf L} P\) 沿 \(\mathbf Lf^*\) 拉回 \(X\)（利用导出拉回与导出张量积天然交换化成 \(\mathbf Lf^*\mathbf Rf_*E \otimes^{\mathbf L} \mathbf Lf^*P\)），在第一因子上接入伴随余单位 \(\mathbf Lf^*\mathbf Rf_*E\to E\)，第二因子保留恒等，即得指向 \(E\otimes^{\mathbf L}\mathbf Lf^*P\) 的态射，最后再沿伴随转置回来即成。
 
-	为检验其伴随是同构，可在 \(S\) 上缩小开集，使 \(P\) 有一个有界有限自由模型。若模型只有一项 \(\mathcal O_S\)，映射就是恒等。有限直和及平移均与两边相容，故结论适用于任一单项的有限自由模型。一般模型按次数从高到低加入各项。上链微分升高次数，所以原有的高次项仍构成子复形；新加入一项的微分落在旧复形内，在商中为零。故商就是该单项复形的平移。两边均将所得三角送到三角，而映射与三角相容。因此每加入一项，只要旧复形和商的比较都是同构，长正合列便给出新复形的比较也是同构。
+	为检验这一全局自然态射确为同构，问题在本质上只须在底 \(S\) 的一族充分小开邻域上逐片验证即可：将开集缩到使底完美复形 \(P\) 具备一个严格有界的有限秩自由模型 \(P^\bullet\)（比如说非零项位于 \([a, b]\) 之间）。
+	\begin{itemize}
+		\item 当模型只有零次一项（即单项自由模 \(\mathcal O_S[0]\)）时，两边比较映射恰好就是恒等态射！由两边皆保持有限直和与复形平移（\(-[r]\)）的线性性，比较映射对一切仅含\emph{单一项有限自由模}的复形自动成立同构。
+		\item 对一般横跨多阶的模型 \(P^\bullet\)（非零于 \(a\le i\le b\)），巧妙顺着\emph{上链次数从高到低}逐步归并（按非零项个数归纳）：把最高次那一项或最低次怎么分开？因为上链微分 \(\mathrm d_P\) 严格\emph{升高次数}（从 \(i\) 射进 \(i+1\)），高次数部分 \(P^{\ge a+1}\) 在原微分作用下依然是闭合不变的子复形！至于新增入的最低次单项 \(P^a\)，它本身的内部微分为零且被原复形发出的唯一箭头只能射向已有的 \(P^{\ge a+1}\)，所以在做商 \(P^\bullet / P^{\ge a+1}\) 后它孤立成纯粹处于次数 \(a\) 的单个平移自由模 \(P^a[-a]\)！这就给出一条复形短正合列（从而诱导出导出范畴里的正合三角）：
+		\[
+			P^{\ge a+1} \longrightarrow P^\bullet \longrightarrow P^a[-a] \longrightarrow P^{\ge a+1}[1] .
+		\]
+		注意到左右两边的导出函子 \((\mathbf Rf_* E)\otimes^{\mathbf L} -\) 与 \(\mathbf Rf_*(E\otimes^{\mathbf L}\mathbf Lf^*(-))\) 均将正合三角送为正合三角，并且比较自然映射忠实与正合三角兼容；依据诱导同调上的五引理（一旦子复形 \(P^{\ge a+1}\) 与单项商 \(P^a[-a]\) 各自处的比较映射皆已证成同构，中间那一项 \(P^\bullet\) 处的比较映射也必定自动成为同构！），归纳即完成整条定理的证明。
+	\end{itemize}
 \end{proof}
 
-换底时还需要检查基底与总空间的关系。给定态射 \(g:S'\to S\)，取普通纤维积方块
+有了投影公式，在几何中紧接而至的另一个关键需求便是\emph{更换底空间}（Base Change）：当底上有态射 \(g:S'\to S\) 时，能否先把整体族推前再拉回新底（\(\mathbf Lg^*\mathbf Rf_* E\)），并断言它等于先将对象拉回新空间再推前（\(\mathbf Rf'_*\mathbf L(g')^* E\)）？写出通常概形的纤维积方块
 \[
 	\begin{tikzcd}
 		X'=X\times_S S' \arrow[r,"g'"] \arrow[d,"f'"'] & X \arrow[d,"f"]\\
-		S' \arrow[r,"g"'] & S
+		S' \arrow[r,"g"'] & S .
 	\end{tikzcd}
 \]
-在相容的仿射开集 \(\operatorname{Spec}A\subset S\)、\(\operatorname{Spec}B\subset X\)、\(\operatorname{Spec}C\subset S'\) 上，后两者都映入 \(\operatorname{Spec}A\)。若对所有这类仿射图都有 \(\operatorname{Tor}_i^A(B,C)=0\)（\(i>0\)），称 \(X,S'\) 在 \(S\) 上 Tor 独立\termidx[gaixingdeTorduli]{概形的 Tor 独立}\foreignidx{Tor-independence of schemes}。这个条件可在仿射覆盖上检验，因为 Tor 与局部化相容。\(f,g\) 中任一个平坦就足以保证它成立。
+回忆一下刚才\subsecref{g5:subsec:3101:02}引入的局部环 Tor 独立性：从覆盖中任取一组相容的仿射开片 \(\operatorname{Spec}A\subset S\)、\(\operatorname{Spec}B\subset X\) 与 \(\operatorname{Spec}C\subset S'\)（要求后两者均经投影落入 \(\operatorname{Spec}A\) 内）。如果对每一组这样的仿射图都毫无例外满足高次消失条件 \(\operatorname{Tor}_i^A(B,C)=0\ (\forall i>0)\)，就称态射 \(X\) 与 \(S'\) 满足\termidx[gaixingdeTorduli]{概形的 Tor 独立}\foreignidx{Tor-independence of schemes}。正因为 Tor 在环局部化下依然完好保留，只须在某组选定的仿射覆盖上校验这一消失条件便足以代表全体，而且一旦结构态射 \(f\) 或换底态射 \(g\) 中有任何一方是\emph{平坦}的，这个条件就当场无条件自动成立！
 
 \begin{proposition}\label{g5:prop:perfect-tor-independent-base-change}
-	给定概形态射 \(f:X\to S\)、\(g:S^\prime\to S\)，令 \(X^\prime=X\times_S S^\prime\)，\(f^\prime:X^\prime\to S^\prime\)、\(g^\prime:X^\prime\to X\) 为投影。若 \(f:X\to S\) 拟紧且分离，\(X,S'\) 在 \(S\) 上 Tor 独立，\(E\) 为 \(X\) 上的完美复形，则有自然同构
+	给定概形态射 \(f:X\to S\) 与 \(g:S^\prime\to S\)，记纤维积为 \(X^\prime=X\times_S S^\prime\) 及其投影为 \(f^\prime:X^\prime\to S^\prime\)、\(g^\prime:X^\prime\to X\)。若 \(f:X\to S\) 拟紧、分离，\(X\) 与 \(S'\) 在 \(S\) 上 Tor 独立，且 \(E\) 是 \(X\) 上的完美复形，则有自然的导出同构
 	\[
 		\mathbf Lg^*\mathbf Rf_*E
 		\xrightarrow{\ \sim\ }\mathbf Rf'_*\mathbf L(g')^*E .
 	\]
 \end{proposition}
+
+对于这份证明，读者可以先捉住它清晰的“由小拼大”三步策略：首先借助局部问题只关心底上充分小仿射开片；接着利用完美复形将每张局部仿射开图 \(U\subset f^{-1}(\operatorname{Spec}A)\) 上的推前归结为纯环模张量（在这里，正是 \emph{Tor 独立性} 保证用普通张量代替导出张量毫不丢失同调！）；最后再用两张开集的 Mayer--Vietoris 映射锥三角顺着有限仿射开覆盖个数一步步归纳并合出全空间！
+
 \begin{proof}
-	比较映射是下列复合在 \(\mathbf L(f')^*\dashv\mathbf Rf'_*\) 下的伴随：
+	第一步先明确给出比较映射的来历（仍从伴随自然而出）：取 \(\mathbf L(f')^*\dashv\mathbf Rf'_*\) 下的伴随转置，源端复合如下两条已知箭头：
 	\[
 		\mathbf L(f')^*\mathbf Lg^*\mathbf Rf_*E
-		\simeq \mathbf L(g')^*\mathbf Lf^*\mathbf Rf_*E
-		\longrightarrow \mathbf L(g')^*E.
+		\;\simeq\; \mathbf L(g')^*\mathbf Lf^*\mathbf Rf_*E
+		\;\longrightarrow\; \mathbf L(g')^*E ,
 	\]
-	第一步用方块的交换性，第二步沿 \(g'\) 拉回伴随的余单位 \(\mathbf Lf^*\mathbf Rf_*E\to E\)。可在 \(S,S'\) 上取前述仿射开集检查比较映射是否为同构。
+	其中第一环利用原纤维积方块的函子交换律 \(f\circ g' = g\circ f'\)，第二环沿 \(\mathbf L(g')^*\) 拉回原族的伴随余单位 \(\mathbf Lf^*\mathbf Rf_*E\to E\)。为了确认该整体映射在导出范畴中是同构，只须分别将底上的开集缩小到上述互相对齐的仿射图 \(V=\operatorname{Spec}A\subset S\) 与 \(V'=\operatorname{Spec}C\subset S'\) 处检验；由于换底后的原像在 \(\operatorname{Spec}A\) 上完全决定，不妨缩回检验局部映射 \(\mathbf L g^*\mathbf R\Gamma(f^{-1}(V), E) \to \mathbf R\Gamma((f')^{-1}(V'), \mathbf L(g')^*E)\)（为记号简洁仍沿用原母方块记号）。
 
-	先看 \(X\) 中一张仿射图 \(U=\operatorname{Spec}B\)，在其上 \(E\) 有一个有限自由模型 \(P^\bullet\)。仿射上的拟凝聚层无高阶上同调，故导出整体截面由 \(P^\bullet\) 本身计算。右边在换底图 \(U\times_S S'\) 上由 \(P^\bullet\otimes_B(B\otimes_A C)\) 计算。左边则是 \(P^\bullet\otimes_A^{\mathbf L}C\)。取 \(C\) 的有界上方自由 \(A\) 模消解 \(Q^\bullet\)。Tor 独立恰好说明 \(B\otimes_A Q^\bullet\to B\otimes_A C\) 是拟同构。因 \(P^\bullet\) 为有界自由 \(B\) 模复形，张量保持这项拟同构，而
+	\emph{情形 1（\(X\) 中单张足够小的仿射开片）：} 设 \(U=\operatorname{Spec}B\subset f^{-1}(V)\) 足够小，使得完美复形 \(E|_U\) 得以表成一条有界有限秩\emph{自由} \(B\)-模复形 \(P^\bullet\)。回忆仿射概形上任意拟凝聚层都没有正次数整体上同调（从而 \(\mathbf R\Gamma(U, E)\) 直接就等于整条模复形 \(P^\bullet\) 本身！）。同样在换底后的仿射交片 \(U'\coloneqq U\times_S S'=\operatorname{Spec}(B\otimes_A C)\) 处，将自由复形拉回再求整体截面也直接化作有限自由复形 \(P^\bullet\otimes_B(B\otimes_A C)\)；而左端导出拉回再推回则恰好是导出张量 \(P^\bullet\otimes_A^{\mathbf L} C\)。现在把 \(C\) 替换成它在 \(A\) 上的上方有界自由消解 \(Q^\bullet\to C[0]\)：此时条件“\(X\) 与 \(S'\) 在 \(S\) 上 Tor 独立”精确等价于“\(B\otimes_A Q^\bullet \to B\otimes_A C\) 是一条\emph{拟同构}”！正因为 \(P^\bullet\) 是\emph{有界}的有限自由 \(B\)-模复形，逐项与它张量毫无疑问保住这条拟同构，再联立最基本的张量结合律
 	\[
-		P^\bullet\otimes_A Q^\bullet
-		=P^\bullet\otimes_B(B\otimes_A Q^\bullet).
+		P^\bullet\otimes_A Q^\bullet \;=\; P^\bullet\otimes_B (B\otimes_A Q^\bullet)
+		\;\xrightarrow{\ \sim\ }\; P^\bullet\otimes_B(B\otimes_A C),
 	\]
-	所得映射正是上述比较映射在仿射图上的表示。
+	不偏不倚正好还原刚才定义出的比较映射在这片仿射图上的限制！这就在单张小仿射片上证毕。
 
-	拟紧性使我们可以用有限张这样的仿射图覆盖 \(f^{-1}(\operatorname{Spec}A)\)。分离性保证两两以及更高重的交仍仿射，且某一张图上的自由模型可以限制到交上。现在将两张开集 \(U,V\) 并合。先从 \(U,V\) 上的导出截面复形的直和映到交集上的导出截面复形，映射为 \((a,b)\mapsto a|_{U\cap V}-b|_{U\cap V}\)。这个映射的锥平移 \([-1]\)，便得到 \(U\cup V\) 上的导出截面复形。这是\cref{g5:cor:two-open-mayer-vietoris}的复形形式：取松弛消解后，每一项上限制差满射，核恰是并集上的截面，逐项短正合列给出此锥。与 \(C\) 导出张量保持有限直和、映射锥和平移，在换底后的覆盖上也有同一限制差。因此并合前的两开集及其交上比较映射若是同构，并集上也是同构。对覆盖个数归纳，并将已取并集与最后一张图的交用较少的仿射交集覆盖，结论即推广到整个逆像。
+	\emph{情形 2（用 Mayer--Vietoris 正合三角拼起所有开片）：} 由于结构态射 \(f:X\to S\) 拟紧，整个逆像 \(f^{-1}(V)\) 仅需有限张上述充分小的仿射开图即可覆盖；同时由于 \(f\) 分离，任意两两乃至多重交集照旧全保持仿射（并且把前面挑出的局部自由模型 \(P^\bullet\) 直接限制下去，依然保持局部自由从而同样适应情形 1！）。现在考察怎样把任意两片分离的开子概形 \(W_1, W_2\subset f^{-1}(V)\) 并合成 \(W_1\cup W_2\)：在开集 \(W_1\cup W_2\) 上，考虑如下从两个子集截面直和向交集限制之差的复形态射
+	\[
+		\mathbf R\Gamma(W_1, E) \oplus \mathbf R\Gamma(W_2, E) \longrightarrow \mathbf R\Gamma(W_1\cap W_2, E),
+		\qquad (a, b) \longmapsto a|_{W_1\cap W_2} - b|_{W_1\cap W_2} .
+	\]
+	将层复形 \(E\) 替入松弛（或内射）消解后（参见\cref{g5:cor:two-open-mayer-vietoris}的复形升级版），在每一步分次上，两片向交集限制之差必然满射、而其核精确就等同于并集 \(W_1\cup W_2\) 上的整体截面复形！换言之，\(\mathbf R\Gamma(W_1\cup W_2, E)\) 在导出范畴中精确同构于上述限制差态射的映射锥向后平移一格（\(\operatorname{Cone}[-1]\)），构成一个完整正合三角。而且与 \(C\) 作导出张量自动保持有限直和、映射锥与平移，同时在换底后的开集 \(W'_1\cup W'_2\)（交集恰为 \((W_1\cap W_2)'\)）上也成立同一条限制差正合三角！
+
+	凭借这架三角桥梁，只要比较映射在开片 \(W_1\)、\(W_2\) 以及交片 \(W_1\cap W_2\) 这三处均已成为同构，五引理立即保证并集 \(W_1\cup W_2\) 上的比较映射也是同构！最后顺着仿射覆盖的开集数量做数学归纳：当把已经并出的 \(W_1=U_1\cup\cdots\cup U_{m-1}\) 并向新的一张小仿射片 \(W_2=U_m\) 时，两者之交 \((U_1\cap U_m)\cup\cdots\cup (U_{m-1}\cap U_m)\) 由更少数量（至多 \(m-1\) 张）的仿射开片覆盖，且因分离性这些仿射交片（及其多重交集）自动依然落进情形 1 适用范围之内，由归纳假设知交集上早已同构，继而一步步完成对整个拟紧空间的基变换证明！
 \end{proof}
-取 \(g\) 平坦时，两次拉回都是正合的，取上同调层便可将换底移到各个次数上。若 \(E\) 是集中在零次的完美层，则两边的第 \(q\) 次上同调给出 \(g^*R^qf_*E\simeq R^qf'_*(g')^*E\)，即\cref{g5:thm:flat-cohomology-base-change}的这一特例。若仅有 Tor 独立，结论识别的是两个复形。左边仍须先对整个 \(\mathbf Rf_*E\) 作导出拉回，再取上同调层。
+
+看清楚该定理中不同平滑条件带来的层次差别至关重要：如果特意挑出的换底态射 \(g:S'\to S\) 本身是\emph{平坦}的，则两边对应的拉回 \(\mathbf L g^*\) 与 \(\mathbf L(g')^*\) 全都是普通正合函子，直接在两端取上同调层便可把同构一行一行抄进各个单次高次直像——此时再将 \(E\) 特化为单个位于零次的平坦/局部自由层，第 \(q\) 次上同调恰好还原经典的平坦上同调换底定理 \(g^* R^q f_* E \simeq R^q f'_* (g')^* E\)（\cref{g5:thm:flat-cohomology-base-change}）。反之，若底映射 \(g\) \emph{并不平坦}（而只满足两个空间彼此之间的 Tor 独立），结论等号依然严格守住，只不过左边\emph{绝不能偷懒}写成先取各次上同调再作普通拉回 \(g^* R^q f_* E\)——必须先把整条复形 \(\mathbf Rf_* E\) 拿去做导出拉回 \(\mathbf Lg^*\mathbf Rf_* E\)，之后才准许取各次上同调层！（此时哪怕只放进一条位于零次的凝聚层，它的导出直像各次上同调在非平坦换底下照样会发生剧烈混合跳跃，彼此交织进同一个光谱谱序列之中。）
 
 \subsection{普通函子和导出函子的差别}
 \label{g5:subsec:3102:04}
-在一条直线上，把原点加厚两次可以看到哪些信息会随普通换底而消失。令 \(A=k[t]\)，\(B=A/(t^2)\)、\(C=A/(t^3)\)，以两个商映射定义上述仿射方块。取 \(E=\mathcal O_{\operatorname{Spec}B}\)，它是 \(\operatorname{Spec}B\) 上的秩一向量丛。两闭浸入的推前均正合，所以问题只剩张量。用 \(B\) 的自由消解 \([A\xrightarrow{t^2}A]\) 计算，得到
-\[
-	B\otimes_A^{\mathbf L}C
-	\simeq[\,C\xrightarrow{t^2}C\,],\qquad
-	H^{-1}=(t)/(t^3),\qquad H^0=C/(t^2).
-\]
-普通纤维积的坐标环只有 \(B\otimes_A C=C/(t^2)\)。在换底方块的右边，\(\mathcal O_{\operatorname{Spec}B}\) 拉回成这个纤维积的结构层，仍集中在零次。比较映射在零次是同构，在次数 \(-1\) 则杀掉了整个 \((t)/(t^3)\)。这说明即使推前来自闭浸入且系数是线丛，方块中结构环的 Tor 条件仍会影响结论。
+到目前为止一直在抽象框图里比较“普通纤维积与导出纤维积”、“普通 Hom 与导出 Hom”；最后拿一条最简单的直线算例，亲手把那层“被普通函子硬生生抹掉的负一次与一次上同调”指给读者看清。
 
 \ProseParagraphBreak
 
-对同一对模计算导出 Hom，则同一个乘 \(t^2\) 的映射出现在次数零和一（允许将一项的基变号）。于是
+固定基域 \(k\) 上的仿射直线 \(\mathbb A^1_k=\operatorname{Spec}k[t]\)（即坐标环 \(A=k[t]\)），在原点 \(t=0\) 处嵌套取两个长度分别为 \(2\) 与 \(3\) 的一维厚点闭子概形：\(B\coloneqq A/(t^2)\) 以及 \(C\coloneqq A/(t^3)\)。利用两个自然商投射拼成前面方框里的仿射基变换方块，并把处于零次的结构层 \(E\coloneqq\mathcal O_{\operatorname{Spec}B}\) 当成研究对象（显然 \(E\) 是 \(\operatorname{Spec}B\) 上极其规矩的秩一线丛，而且闭浸入的推前永远严格正合无高阶直像！）。这么简单的背景下，普通张量积跟导出张量积到底隔了多远？使用 \(B=A/(t^2)\) 在 \(A=k[t]\) 上明显的两项自由消解 \([A\xrightarrow{\cdot t^2} A]\) 算出导出张量积：
 \[
-	\operatorname{Hom}_A(B,C)=(t)/(t^3),\qquad
-	\operatorname{Ext}^1_A(B,C)=C/(t^2).
+	\begin{aligned}
+		B\otimes_A^{\mathbf L} C \;&\simeq\; \bigl[\, C \xrightarrow{\ \cdot t^2\ } C \,\bigr], \\
+		H^{-1}\bigl(B\otimes_A^{\mathbf L} C\bigr) &= (t)/(t^3) \simeq k^2,
+		\qquad
+		H^0\bigl(B\otimes_A^{\mathbf L} C\bigr) = C/(t^2) \simeq k[t]/(t^2).
+	\end{aligned}
 \]
-第一个等式也可直接看出：同态由 \(1\in B\) 的像决定，这个像必须被 \(t^2\) 消去。第二个等式则有具体的扩张含义。在扩张 \(0\to C\to M\to B\to0\) 中，选取 \(1\in B\) 的一个提升 \(e\in M\)，则 \(t^2e\) 落在 \(C\) 中。更换提升会给 \(t^2e\) 加上 \(t^2 C\) 中的元素。反过来，给定 \(c\in C\)，可在 \(C\oplus Ae\) 中添入关系 \(t^2e=c\) 得到扩张。这里 \(t^2\) 在 \(A\) 中是非零因子，故这条关系生成的子模与 \(C\) 的交为零。所得扩张只依赖于 \(c\bmod t^2C\)，且每个扩张都由这种方法给出。这样，从普通 Hom 到导出 Hom 多出的一个次数正好记下了关系在提升后可能取得的值。
+对照普通的概形论纤维积：右边只是单纯算了一笔普通张量环 \(B\otimes_A C=C/(t^2)\)，随后把 \(E\) 拉回来照样只能留在 \(0\) 次得到单层 \(C/(t^2)\)。比较箭头在零次上虽然一模一样是同构，可普通换底却当场把足足两维的非零负一次同调群 \((t)/(t^3)\) 丢得一干二净！（归根结底，这里正是 \(B\) 与 \(C\) 两份在原点叠合的厚点在 \(A\) 上根本\emph{不是 Tor 独立}的必然代价——哪怕所有涉及的推前都来自闭浸入、系数丛都只是极规矩的一维结构线丛！）
+
+\ProseParagraphBreak
+
+换个角度对同一对模 \(B,C\) 改算一遍导出内 \(\operatorname{Hom}\)（只需将同一份乘 \(t^2\) 的箭头拿去做 \(\operatorname{Hom}_A(-, C)\) 并放入次数 \(0,1\)）：
+\[
+	\begin{aligned}
+		\operatorname{Hom}_A(B, C) &= \ker\bigl(\cdot t^2 : C\to C\bigr) = (t)/(t^3), \\
+		\operatorname{Ext}^1_A(B, C) &= \operatorname{coker}\bigl(\cdot t^2 : C\to C\bigr) = C/(t^2) .
+	\end{aligned}
+\]
+请立刻对照一下这左右两项无比真实的代数含意：零次通常 \(\operatorname{Hom}_A(B, C)\) 记录“怎么把关系被 \(t^2\) 截断的 \(B\) 塞进更厚的 \(C\) 里”（完全看生成元 \(1\in B\) 被送去一个须被 \(t^2\) 零化的元素，恰是理想 \((t)/(t^3)\)）；而多出来的一阶 \(\operatorname{Ext}^1_A(B, C)\) 更是带着鲜明几何身姿——在任意一条代数模扩张 \(0\to C\to M\to B\to 0\) 中，先为 \(1\in B\) 在 \(M\) 里任挑一个提升元 \(e\in M\)，既然 \(t^2\cdot 1 = 0\in B\)，乘积 \(t^2 e\) 就必定掉进核子模 \(C\) 之中！假如改挑另一个提升 \(e+c'\ (c'\in C)\)，落点就会移动一个倍数 \(t^2 c'\in t^2 C\)，故剩余类 \(c\coloneqq t^2 e\bmod t^2 C\in C/(t^2)\) 完全不依赖提升挑法；反过来任给类 \(c\in C/(t^2)\)，只需强行在直和模 \(C\oplus Ae\) 上添进关系 \(t^2 e = c\)（正因为 \(t^2\) 在整环 \(A=k[t]\) 中不是零因子，生成的子模与 \(C\) 的交为零，商后严密回落成满足原条件的扩张！），恰与这组余核类严丝合缝一一对应！你看，正从这里起，导出世界悄悄埋下了整本书至关重要的一粒种子：\emph{同调与上同调多出的高一阶项，恰好就忠实记下了“原本成立的方程在提升之后到底留出了多少模误差”}——只是为了把这种误差真正用到像 \(k[x,y]/(f)\) 这样的多元乘法环微扰上去，还不能仅仅消解线性的“模”，而必须升级成\emph{保留多项式乘法的代数消解}。这正是紧接下来的余切复形。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

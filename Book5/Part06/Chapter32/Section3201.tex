@@ -15,54 +15,102 @@
 \section{形变函子}
 \label{g5:sec:3201}
 
-给定一个 \(k\)-概形 \(X\)，怎样描述它沿参数方向的微小变化？若只观察族中各个域值点，双数环 \(k[\varepsilon]/(\varepsilon^2)\) 与 \(k\) 都只有一个底空间点，却会给出不同的答案。我们让参数取值于剩余域为 \(k\) 的局部 Artin 环，例如用 \(k[[t_1,\ldots,t_r]]/(t_1,\ldots,t_r)^{m+1}\) 保留总次数至多 \(m\) 的参数项，并把每个族的特殊纤维与同一个 \(X\) 识别。
+给定一个定义在基域 \(k\) 上的分离有限型概形 \(X\)（比如一条直线、一条曲线，或嵌在另一空间中的闭子概形），要怎样从数学上精确描述“将 \(X\) 朝各个方向作无穷小扰动”？如果只拿普通的域扩张 \(K/k\) 当测试底（就像考察有理点集合），一切无穷小偏移量全都无法存活：例如对于最简单的双数环 \(D=k[\varepsilon]/(\varepsilon^2)\)，从 \(D\) 射向任何域 \(K\) 的 \(k\)-代数同态都必定把幂零元 \(\varepsilon\) 送进 \(0\)（因为域里面除了 \(0\) 没有任何平方为零的元素！），于是完全经过 \(k\) 分解而看不见任何切向量！反过来，形变理论恰好故意让参数基底取值于带有各种高阶幂零元的\emph{局部 Artin \(k\)-代数}——例如 \(k[[t_1,\ldots,t_r]]/(t_1,\ldots,t_r)^{m+1}\)，通过逐次允许出现更高次幂零项来保留多至 \(m\) 阶的泰勒参数展开，同时把每一条参数族压在原点处（模去极大理想之后）的纤维一律锁定回原本的 \(X\)。本节先把这套微扰测试框架打磨妥当：定义 \(\mathsf{Art}_k\) 与把复杂推进劈成单步阶梯的“小扩张”（\subsecref{g5:subsec:3201:01}），确立保持平坦性与特殊纤维标记的平坦形变概念（\subsecref{g5:subsec:3201:02}），厘清不同等价标记对记录自同构及提升梯度的决定性影响（\subsecref{g5:subsec:3201:03}），最后在无需事先代表环的前提下凭双参数纤维积为形变函子的切空间建起天然的向量空间结构（\subsecref{g5:subsec:3201:04}）。
 
 \subsection{局部 Artin 环和小扩张}
 \label{g5:subsec:3201:01}
-固定域 \(k\)。记 \(\mathsf{Art}_k\) 为局部 Artin \(k\)-代数所成的范畴，要求结构映射 \(k\to A\) 与剩余域投影的复合 \(k\to A/\mathfrak m_A\) 为给定的同构；态射取局部 \(k\)-代数同态。由\cref{g5:thm:artinian-zero-dimension}，这样的 \(A\) 有限长，作为 \(A\) 模的组成列各简单商都是 \(k\)，故 \(\dim_k A<\infty\)。极大理想也是幂零的：幂的降链最终稳定，若 \(\mathfrak m_A^r=\mathfrak m_A^{r+1}\)，用 Nakayama 引理即得 \(\mathfrak m_A^r=0\)。因此检查有限阶的参数关系可以在有限步内完成。\symidx{\(\mathsf{Art}_k\)：带给定剩余域的局部 Artin \(k\) 代数范畴}
-
-\begin{definition}\label{g5:def:artin-small-extension}
-	设 \(k\) 为域，\(A^\prime,A\) 为剩余域已识别为 \(k\) 的局部 Artin \(k\) 代数，\(\mathfrak m_{A^\prime}\) 为 \(A^\prime\) 的极大理想。若满射局部 \(k\) 代数同态 \(A'\twoheadrightarrow A\) 的核 \(J\) 是一维 \(k\)-空间，且 \(\mathfrak m_{A'}J=0\)，就称它为\term[xiaokuozhang]{小扩张}[small extension]。特别地 \(J\subset\mathfrak m_{A'}\)，故 \(J^2=0\)。
-\end{definition}
-这是\cite[定义1.2，第209页]{Schlessinger1968ArtinRings}取基环为 \(k\) 的约定。例如 \(A_n=k[t]/(t^{n+1})\) 满足 \(A_0=k\)，\(A_{n+1}\twoheadrightarrow A_n\) 的核由 \(t^{n+1}\) 生成。多参数时，一次去掉某一阶的全部项，核未必一维。任意具有非零核的满射 \(A'\twoheadrightarrow A\) 都可分解成有限次小扩张。事实上，在其非零核 \(K\) 中取最后一个非零的 \(\mathfrak m_{A'}^rK\)，其中每条 \(k\)-直线都是被 \(\mathfrak m_{A'}\) 消去的理想。先除以这条直线，再对剩余核的长度归纳即可。若某项构造只用到 \(\mathfrak m_{A'}J=0\)，同一计算就可一次处理整个有限维核 \(J\)。
-
-\subsection{带标记的形变}
-\label{g5:subsec:3201:02}
-设 \(X\) 是分离有限型 \(k\)-概形。对 \(A\in\mathsf{Art}_k\)，常值族 \(X\times_k\operatorname{Spec}A\) 给出最简单的例子。若让方程的系数随 \(A\) 改变，还须控制新方程产生的关系。例如，某个函数可能只在乘上幂零元后才被新方程杀掉。
-\begin{definition}\label{g5:def:marked-flat-deformation}
-	设 \(k\) 为域，\(X\) 为分离有限型 \(k\) 概形，\(A\) 为剩余域已识别为 \(k\) 的局部 Artin \(k\) 代数。若 \(\mathcal X\to\operatorname{Spec}A\) 是分离、有限型的平坦态射，且给定 \(k\)-同构 \(\iota:\mathcal X\times_A k\xrightarrow{\sim}X\)，则称 \((\mathcal X,\iota)\) 为 \(X\) 在 \(A\) 上的一个\term[pingtanxingbian]{平坦形变}[flat deformation]，称 \(\iota\) 为特殊纤维的标记。
-\end{definition}
-若 \(A'\twoheadrightarrow A\) 的核 \(J\) 被 \(\mathfrak m_{A'}\) 消去，平坦族 \(\mathcal X'\) 的结构层与 \(0\to J\to A'\to A\to0\) 张量仍正合。利用 \(J\) 上的 \(A'\) 作用经过 \(k\)，得到
-\[
-	0\longrightarrow \mathcal O_X\otimes_k J
-	\longrightarrow \mathcal O_{\mathcal X'}
-	\longrightarrow \mathcal O_{\mathcal X'\times_{A'} A}
-	\longrightarrow0 .
-\]
-特殊纤维 \(X\)、换底后的 \(\mathcal X'\times_{A'} A\) 与 \(\mathcal X'\) 之间的闭浸入都是幂零的，故其底层拓扑空间同胚。上面的三个层通过这些同胚视为同一空间上的层。左箭头把 \(b\otimes j\) 送到 \(j\tilde b\)，其中 \(\tilde b\) 为特殊纤维上函数 \(b\) 的局部提升。两种选择的差落在 \(\mathfrak m_{A'}\mathcal O_{\mathcal X'}\)，乘 \(j\) 后为零。因而每次添入的新函数由原纤维与核 \(J\) 决定。
-
-例如令 \(D=k[\varepsilon]/(\varepsilon^2)\)。对任意 \(D\)-模 \(M\)，平坦性等价于 \(\ker(\varepsilon:M\to M)=\varepsilon M\)。若 \(M\) 平坦，把 \((\varepsilon)\hookrightarrow D\) 与 \(M\) 张量，所得单射正是 \(M/\varepsilon M\to M,\ \bar m\mapsto\varepsilon m\)。反之，提升 \(M/\varepsilon M\) 的一组 \(k\)-基到 \(M\)。这些元生成 \(M\)，因为对任意元先在商中展开，再在 \(\varepsilon M\) 中展开一次即可。若提升之间有关系，模 \(\varepsilon\) 先消去所有常数系数，再用上述单射消去所有 \(\varepsilon\) 系数，故它们构成自由基。取 \(M=D[x]/(\varepsilon x)\)，其特殊纤维虽是 \(k[x]\)，但 \(x\) 被 \(\varepsilon\) 消去又不属于 \(\varepsilon M\)。这个族在一阶就违反了平坦性。
-
-\subsection{带标记形变的同构}
-\label{g5:subsec:3201:03}
-两个标记形变 \((\mathcal X,\iota)\)、\((\mathcal Y,\eta)\) 之间的同构是 \(A\)-同构 \(u:\mathcal X\to\mathcal Y\)，要求 \(\eta\circ u_k=\iota\)。把这样的同构类组成的集合记为 \(\operatorname{Def}_X(A)\)。对环同态 \(A\to B\) 作纤维积 \(\mathcal X\times_A B\)，平坦性由换底保持，标记通过共同的剩余域传下去。这样得到从 \(\mathsf{Art}_k\) 到集合的协变函子，且 \(\operatorname{Def}_X(k)\) 为单点。若保留族之间的每个同构，得到的则是一个群胚，即所有态射均可逆的范畴。\symidx{\(\operatorname{Def}_X(A)\)：形变函子在 Artin 环上的值}
-
-不同的几何数据要求不同的同构。若 \(Z\hookrightarrow Y\) 嵌在固定环境中，形变是 \(Y_A=Y\times_k\operatorname{Spec}A\) 内的平坦闭子概形，特殊纤维是原嵌入；同构须与到 \(Y_A\) 的映射交换，等价于两个理想层相同。若固定 \(X\) 而移动向量丛 \(E\)，则在 \(X\times_k\operatorname{Spec}A\) 上取向量丛，并将它在 \(X\) 上的限制标记为 \(E\)。例如 \(E\) 的常值一阶族可以有自同构 \(1+\varepsilon h\)，其中 \(h\) 为 \(E\) 的整体自同态。它在特殊纤维上是恒等，逆为 \(1-\varepsilon h\)。取同构类时，所有这些箭头都被折成同一个集合元素。
+固定基域 \(k\)。收集满足下列规范的全部交换有幺局部 Artin 环：记 \(\mathsf{Art}_k\)\symidx{\(\mathsf{Art}_k\)：带给定剩余域的局部 Artin \(k\) 代数范畴} 为满足“结构映射 \(k\to A\) 与商去唯一极大理想 \(\mathfrak m_A\) 的投射的复合 \(k\to A/\mathfrak m_A\) 为给定同构（从而把剩余域严格等同于 \(k\)）”的局部 Artin \(k\)-代数构成的范畴；其中范畴态射一律取与上述剩余域等同交换的局部 \(k\)-代数同态（特别地，对任意态射 \(\varphi:A\to B\) 必有 \(\varphi(\mathfrak m_A)\subseteq\mathfrak m_B\)）。
 
 \ProseParagraphBreak
 
-考虑 \(A'\twoheadrightarrow A\) 上的提升时，还要说清在哪一级固定了同构。给定一个具体的 \(A\)-族 \(\mathcal X\)，它的一个带标记提升包括 \(\mathcal X'\) 和同构 \(\alpha:\mathcal X'\times_{A'} A\xrightarrow{\sim}\mathcal X\)。比较两个提升时，要求同构在 \(A\) 上与两个 \(\alpha\) 相容。若只问集合映射 \(\operatorname{Def}_X(A')\to\operatorname{Def}_X(A)\) 的纤维，则只要求这种识别存在。改变 \(\alpha\) 的 \(A\)-自同构可能识别原先不同的提升。后面将以第一种带标记的意义计算提升之间的差。
+为什么这一类局部 Artin 测试环特别好操作？根据\cref{g5:thm:artinian-zero-dimension}，任意这样的 \(A\in\mathsf{Art}_k\) 都具有有限长度：将其视为自身模时存在有限条子模组成列，使得每一个相邻简单商模皆为单模 \(A/\mathfrak m_A\simeq k\)，这就保证底向量空间维数必定有限（\(\dim_k A < \infty\)）。更重要的是极大理想 \(\mathfrak m_A\) 必然幂零：因为理想幂次降链 \(\mathfrak m_A\supseteq\mathfrak m_A^2\supseteq\mathfrak m_A^3\supseteq\cdots\) 在 Artin 环降链条件下必定在有限步 \(\mathfrak m_A^r=\mathfrak m_A^{r+1}\) 处停住，作为有限生成 \(A\)-模向它套用 Nakayama 引理立即得出 \(\mathfrak m_A^r=0\)！正因为极大理想在有限步后彻底归零，在 \(\mathsf{Art}_k\) 里面校验任意多项式幂级数截断永远只需要检验有限阶关系！而要想对这种有限阶环使用数学归纳法，最顺手的阶梯单位便是核仅仅为一维直线、且能把无穷小乘积一笔斩断的“小扩张”：
+
+\begin{definition}\label{g5:def:artin-small-extension}
+	设 \(k\) 为域，\(A^\prime,A\in\mathsf{Art}_k\) 为剩余域均已等同于 \(k\) 的局部 Artin \(k\)-代数，\(\mathfrak m_{A^\prime}\) 为 \(A^\prime\) 的极大理想。如果一个满射局部 \(k\)-代数同态 \(A'\twoheadrightarrow A\) 的核 \(J\coloneqq\ker(A'\to A)\) 作为 \(k\)-向量空间维数为 \(1\)（从而天然落在 \(\mathfrak m_{A'}\) 中），并且满足条件
+	\[
+		\mathfrak m_{A'}\cdot J = 0,
+	\]
+	就称它为一个\term[xiaokuozhang]{小扩张}[small extension]。因为 \(J\subseteq\mathfrak m_{A'}\)，自动成立平方零理想关系 \(J^2=0\)。
+\end{definition}
+
+上述精确定义遵循 Schlessinger 的规范（详见\cite[定义1.2，第209页]{Schlessinger1968ArtinRings}，这里将一般完备 Noether 局部底特化为基域 \(k\)）。最典型的单参数例子是幂零多项式阶梯 \(A_n=k[t]/(t^{n+1})\)（从底域 \(A_0=k\) 起步）：自然投射 \(A_{n+1}\twoheadrightarrow A_n\) 的核是由单生成元 \(t^{n+1}\) 张成的一维空间，且 \(t\cdot t^{n+1}\equiv 0\pmod{t^{n+2}}\) 确被极大理想零化。当同时出现多个形变参数时（例如从 \(k[[t_1,t_2]]/(t_1,t_2)^{n+2}\) 投回 \(k[[t_1,t_2]]/(t_1,t_2)^{n+1}\)），一次性消掉一整层高次单项式所剩下的核 \(K\) 虽然依旧满足被极大理想零化（\(\mathfrak m_{A'} K = 0\)），但它作为向量空间的维数高于一维（\(n+2\) 维）；然而极其方便的是：任何具有非零核 \(K\ne 0\) 的一般满局部同态 \(A'\twoheadrightarrow A\) 在 \(\mathsf{Art}_k\) 中都能被拆成有限多步标准的一维小扩张来逐阶完成！验证非常直观：因为 \(\mathfrak m_{A'}\) 幂零，考察理想降链 \(K \supseteq \mathfrak m_{A'}K \supseteq \mathfrak m_{A'}^2 K \supseteq \cdots\) 中最后那个仍非零的片段 \(\mathfrak m_{A'}^r K\)，则必有 \(\mathfrak m_{A'}(\mathfrak m_{A'}^r K)=0\)（换言之，\(\mathfrak m_{A'}^r K\) 是被极大理想完全零化的纯 \(k\)-线性空间，因此里面抽出的任何一条一维 \(k\)-直线都是真正在 \(A'\) 里的合法理想！）。先将 \(A'\) 除以其中某条直线 \(J\subset\mathfrak m_{A'}^r K\) 得一维小扩张 \(A'\twoheadrightarrow A'/J\)，然后对严格减小的剩余核长度 \(\dim_k(K/J)<\dim_k K\) 施以数学归纳即可！另一方面在实际推导里，凡是“只用到了假设 \(\mathfrak m_{A'} J=0\)”的运算公式，一次性就可以同时接管多参数同次核 \(K\) 而无需非拆不可。
+
+\subsection{带标记的形变}
+\label{g5:subsec:3201:02}
+现在来看把给定静态几何对象 \(X\) 沿着局部 Artin 测试底 \(A\in\mathsf{Art}_k\) 移动起来的精确定义。如果只随意在 \(A\) 上造出一个模 \(\mathfrak m_A\) 后同构于 \(X\) 的总空间 \(\mathcal X\to\operatorname{Spec}A\) 而不做约束，可能会发生“某个原本只在 \(X\) 上取零以外非平凡关系的函数，突然在增厚之后只在乘上某个幂零元 \(\varepsilon\) 后才无端被多余方程消去”的伪分裂突变（关于平坦族如何防止在厚基底里冒出寄生分量，\chapref{g5:ch:33}讨论 Hilbert 概形时还会再次运用这一机制）；唯有要求结构态射对底环 \(A\) \emph{平坦}，才能够按纤维长正合列无缝接续上下台阶。同时为后续能够准确对比不同族之间的坐标移动，在原点处必须贴牢一个与固定参考对象 \(X\) 相认同构作为“锚点标记”：
+
+\begin{definition}\label{g5:def:marked-flat-deformation}
+	设 \(k\) 为域，\(X\) 为分离、有限型 \(k\)-概形，\(A\in\mathsf{Art}_k\) 为剩余域等同于 \(k\) 的局部 Artin \(k\)-代数。\(X\) 在 \(A\) 上的一个带标记\term[pingtanxingbian]{平坦形变}[flat deformation]是一个偶对 \((\mathcal X,\iota)\)，其中 \(\mathcal X\to\operatorname{Spec}A\) 是分离、有限型的平坦态射，并且配备一个明确的 \(k\)-概形同构（称为特殊纤维标记）：
+	\[
+		\iota:\; \mathcal X\times_{\operatorname{Spec}A}\operatorname{Spec}k \xrightarrow{\ \sim\ } X .
+	\]
+\end{definition}
+
+最简单的参考例子当然是直接乘起来的常值族 \(X\times_k\operatorname{Spec}A\)（自带恒等标记）。一旦进入沿着小扩张 \(A'\twoheadrightarrow A\)（核为 \(J\) 且 \(\mathfrak m_{A'} J=0\)）作提升的情景，平坦性便立刻展现出一个极清爽的层正合结构：把任意一条 \(A'\)-平坦形变族 \(\mathcal X'\) 的结构层与环扩张短正合列 \(0\to J\to A'\to A\to 0\) 作张量，由于 \(\mathcal O_{\mathcal X'}\) 对 \(A'\) 平坦，张量序列依然严格保持左右正合！并且因为极大理想 \(\mathfrak m_{A'}\) 零化核 \(J\)，\(A'\) 通过投射 \(A'\twoheadrightarrow k\) 作用在 \(J\) 之上，致使张量项 \(\mathcal O_{\mathcal X'}\otimes_{A'} J\) 仅仅取决于特殊纤维 \(X\) 的函数环本身：
+\[
+	0 \longrightarrow \mathcal O_X\otimes_k J
+	\longrightarrow \mathcal O_{\mathcal X'}
+	\longrightarrow \mathcal O_{\mathcal X'\times_{\operatorname{Spec}A'}\operatorname{Spec}A}
+	\longrightarrow 0 .
+\]
+请留意这里的底层拓扑空间：从特殊纤维 \(X\) 进到中阶 \(\mathcal X'\times_{A'}A\) 再进到顶阶 \(\mathcal X'\) 的连续闭浸入全部只沿着幂零理想定义，因而它们底层的 Zariski 拓扑空间天然严密同胚！上列把三个层的环元素视为同一个拓扑空间 \(|X|\) 上的层。其中左箭头 \(b\otimes j\mapsto j\,\tilde b\)（取局部函数 \(b\in\mathcal O_X\) 在 \(\mathcal O_{\mathcal X'}\) 中的任意提升 \(\tilde b\)）完全独立于所挑的具体提升：因为同一函数的两个局部提升差落入 \(\mathfrak m_{A'}\mathcal O_{\mathcal X'}\)，而乘上 \(j\in J\) 因 \(\mathfrak m_{A'}J=0\) 立归零！这就直观透彻地表明：跨过一个小扩张步，顶阶空间上新添入的函数差额彻底只由原特殊纤维 \(\mathcal O_X\) 搭配线空间 \(J\) 决定。
+
+\begin{example}[双数环 {\(D=k[\varepsilon]/(\varepsilon^2)\)} 平坦性的一行判据与反例]\label{g5:exm:dual-numbers-flatness-test}
+	取最基础的一阶加厚环 \(D=k[\varepsilon]/(\varepsilon^2)\)。检验一个任意 \(D\)-模 \(M\) 是否对 \(D\) 平坦，其实有一条初等得令人惊喜的充要条件：
+	\[
+		M\text{ 是平坦 }D\text{-模} \iff \ker(\varepsilon: M\to M) = \varepsilon M .
+	\]
+	正向再直接不过：既然已知 \(\varepsilon^2=0\) 且 \((\varepsilon)\simeq D/(\varepsilon)=k\)，将环短正合列中的嵌入 \((\varepsilon)\hookrightarrow D\)（或同构列 \(0\to k\xrightarrow{\times\varepsilon} D\to k\to 0\)）拿去跟平坦模 \(M\) 张量，右侧正合与左端维持单射合起来正是“由 \(\bar m\mapsto\varepsilon m\) 诱导的同构 \(M/\varepsilon M\xrightarrow{\sim}\varepsilon M\)”——也就是说，任何被 \(\varepsilon\) 零化的元素 \(m\in M\)（\(\varepsilon m=0\)）其实早就必须落在像 \(\varepsilon M\) 里（不存在“在特殊纤维里非零却被 \(\varepsilon\) 意外抹消的幽灵函数”！）。反之，若满足 \(\ker(\varepsilon)=\varepsilon M\)，从商空间 \(M/\varepsilon M\) 任挑一组 \(k\)-线性基提升到 \(M\) 上得元素族 \(\{e_\alpha\}\)：这批元素必生成全模（对任何 \(m\in M\)，先拿 \(\{e_\alpha\}\) 在 \(M/\varepsilon M\) 配平常数项，剩下的误差掉进 \(\varepsilon M\) 里再去由 \(\{\varepsilon e_\alpha\}\) 补足）；且之间绝对没有多余 \(D\)-线性关系（假如有 \(\sum (a_\alpha+\varepsilon b_\alpha)e_\alpha=0\)，模掉 \(\varepsilon\) 后常数项因是 \(M/\varepsilon M\) 基而全为零即 \(a_\alpha=0\)，剩下 \(\varepsilon\sum b_\alpha e_\alpha=0\) 即 \(\sum b_\alpha e_\alpha\in\ker\varepsilon=\varepsilon M\)，说明其模 \(\varepsilon\) 也为零故 \(b_\alpha=0\)！），故 \(M\) 甚至是“自由”的（当然平坦！）\(D\)-模！反例立刻手到擒来：考察方程 \(\varepsilon x=0\) 定义在仿射直线上的 \(D\)-代数 \(M=D[x]/(\varepsilon x)\)。虽然令 \(\varepsilon=0\) 之后其特殊纤维是一条完好光滑的直线 \(k[x]\)，但在 \(M\) 里，在特殊纤维明显非零的基元 \(x\notin\varepsilon M\) 竟然无端被 \(\varepsilon\) 乘成了零！这一阶就撕裂了平坦性，被排除在合法形变之外。
+\end{example}
+
+\subsection{带标记形变的同构}
+\label{g5:subsec:3201:03}
+拿到一类形变之后，必须严格按照开篇定下的等价哲学说清两个形变什么时候算“同构的”。对一般抽象分离有限型概形 \(X\)，两个在 \(A\in\mathsf{Art}_k\) 上的带标记平坦形变 \((\mathcal X,\iota)\) 与 \((\mathcal Y,\eta)\) 之间的\term[daibiaojixingbiantonggou]{带标记同构}[isomorphism of marked deformations]，是指一条 \(A\)-概形同构 \(u:\mathcal X\xrightarrow{\sim}\mathcal Y\)，要求它在特殊纤维处与两个已给定的标记严密组成交换三角形：
+\[
+	\eta\circ (u\times_A k) = \iota .
+\]
+把所有这样保持特殊纤维标记的同构类收成一个集合，记为抽象形变函子 \(\operatorname{Def}_X(A)\)\symidx{\(\operatorname{Def}_X(A)\)：形变函子在 Artin 环上的值}。对 \(\mathsf{Art}_k\) 中的任意同态 \(A\to B\)，只需取纤维积 \(\mathcal X\times_{\operatorname{Spec}A}\operatorname{Spec}B\)（平坦性、有限型、分离性均在换底下自动保住，且共享相同的剩余域 \(k\) 传递特殊纤维标记），这就确立了一个从 \(\mathsf{Art}_k\) 到集合范畴 \(\mathsf{Sets}\) 的协变函子，并且显然 \(\operatorname{Def}_X(k)\) 只有唯一一个孤零零的默认点 \([(X,\mathrm{id}_X)]\)！（当然，如果像将来在\chapref{g5:ch:34}要构造模叠那样连带追踪族与族之间\emph{所有}具体的自同构箭头，得到的则是一个群胚范畴而非仅仅是同构类集合。）
+
+\ProseParagraphBreak
+
+务必时刻留神不同分类背景所要求的等价箭头截然不同，绝不可互相混淆：
+\begin{itemize}
+	\item \emph{固定外围环境里的闭嵌入形变}：如果 \(Z\hookrightarrow Y\) 嵌进固定环境 \(Y\) 里，则其在 \(A\) 上的嵌入形变规定为乘积空间 \(Y_A\coloneqq Y\times_k\operatorname{Spec}A\) 里的平坦闭子概形（特殊纤维正是原嵌入 \(Z\hookrightarrow Y\)），两个形变被要求由交换到 \(Y_A\) 投影与包含的同构认同——等价地说就是两个定义理想层在 \(\mathcal O_{Y_A}\) 中完全相等！这种情境下形变没有任何非平凡自同构。
+	\item \emph{固定底概形 \(X\) 上的向量丛形变}：如果底概形保持常值 \(X_A=X\times_k\operatorname{Spec}A\) 不变而令局部自由向量丛 \(E\) 形变，则在 \(X_A\) 上拿局部自由模 \(\mathcal E\) 并配置其在特殊纤维 \(X\) 上与 \(E\) 等同的标记 \(\mathcal E|_X\simeq E\)。请看一类极易被忽略的现象：即使只是最平庸的常值一阶向量丛 \(E_D\)（\(D=k[\varepsilon]/(\varepsilon^2)\)），上面照样携带大量保持特殊纤维为恒等映射的非平凡自同构！事实上，取 \(E\) 的任意一个整体线性自同态 \(h\in H^0(X,\mathcal E\!nd(E))\)，算子 \(1+\varepsilon h\) 是常值丛在 \(X_D\) 上的自同构（逆恰好为 \(1-\varepsilon h\)），并且令 \(\varepsilon=0\) 后它确实回到特殊纤维的恒等映射 \(\mathrm{id}_E\)；只要 \(h\ne 0\)，这个自同构就绝不是常值丛上的恒等态射！如果像 \(\operatorname{Def}\) 那样粗暴把同构类压缩成一个集合元素，这些隐藏在表面之下的非平凡自同构立刻就会在下一步“向上拼合提升”时悄悄改写过渡粘合（正是\subsecref{g5:subsec:3205:03}破坏形式可表性的核心机制！）。
+\end{itemize}
+
+同样重要的一条阶梯精细度边界在于：沿着小扩张 \(A'\twoheadrightarrow A\) 求解一个既有 \(A\)-族 \(\mathcal X\) 的提升时，究竟要求“到哪一级保持固定标记”？在后续\secref{g5:sec:3203}精密算出具体上同调障碍与扭子结构时，本节通常指明把形变提升到\emph{带特定 \(A\)-级约化标记}的数据：即给出 \(A'\)-族 \(\mathcal X'\) 连同\emph{指定}的同构 \(\alpha:\mathcal X'\times_{A'} A\xrightarrow{\sim}\mathcal X\)（而两份提升之间同构须严格与各自附带的 \(\alpha\) 交换）。这与单纯追问抽象集合投射 \(\operatorname{Def}_X(A')\to\operatorname{Def}_X(A)\) 的一般原像纤维有着重大分别——如果允许悄悄调用底面 \(\mathcal X\) 自身某个保持特殊纤维恒等却在 \(A\) 阶非平凡的自同构去替换 \(\alpha\)，原本两份在带 \(A\)-级标记意义下截然相异的提升（比如向量丛或节点代数的两种二阶提升）瞬间就能粘进同一个同构类里（\cref{g5:ex:marking-second-order-lift}已将这一现象用具体二阶代数显式算出）！
 
 \subsection{形变函子的切空间}
 \label{g5:subsec:3201:04}
-设 \(F\) 是集合值函子，且 \(F(k)\) 为单点。记 \(t_F=F(D)\)。何时能把它的元素相加？让两个参数彼此独立且一切二次项为零，就在 \(\mathsf{Art}_k\) 中取两个剩余域映射 \(D\to k\) 的环纤维积 \(D\times_kD\)。其底层向量空间为 \(k\oplus k\varepsilon_1\oplus k\varepsilon_2\)，两个无穷小方向的乘积均为零。若两个投影识别 \(F(D\times_kD)\) 与 \(F(D)\times F(D)\)，就可先将一对一阶形变合成同一个双参数形变，再把两参数都送到 \(\varepsilon\)。这样产生了加法。
-\begin{proposition}\label{g5:prop:deformation-tangent-vector-structure}
-	设 \(k\) 为域，\(\mathsf{Art}_k\) 为剩余域已识别为 \(k\) 的局部 Artin \(k\) 代数及局部 \(k\) 代数同态组成的范畴，\(F:\mathsf{Art}_k\to\mathsf{Sets}\) 为协变函子，\(F(k)\) 为单点。对有限维 \(k\)-空间 \(V\)，记 \(k[V]=k\oplus V\)，其中 \(V^2=0\)。若对所有 \(V,W\)，两个投影给出双射 \(F(k[V\oplus W])\to F(k[V])\times F(k[W])\)，则 \(t_F\) 自然是 \(k\)-向量空间，且 \(t_F\otimes_k V\simeq F(k[V])\)，自然于 \(V\)。
-\end{proposition}
-\begin{proof}
-	零元由 \(k\to D\) 确定，数乘 \(a\in k\) 由 \(\varepsilon\mapsto a\varepsilon\) 确定，加法用刚才的两个投影和求和映射。三参数纤维积中的元素由三个投影唯一决定，而把三个参数都送到 \(\varepsilon\) 的复合与先合并哪两项无关，故加法结合。交换两因子证明交换律，\(\varepsilon\mapsto-\varepsilon\) 给出加法逆。线性映射 \(k^2\to k,\ (u,v)\mapsto au+bv\) 既可分解为按坐标数乘再求和，也可与对角映射复合；这给出两条分配律。数乘结合律和单位律则来自一维线性映射的复合。取 \(V\) 的一组基，反复用题设双射识别 \(F(k[V])\) 与若干份 \(t_F\) 的积。任意基变换的每个坐标是若干数乘之和，按刚验证的运算起作用，故所得识别正是所述自然同构。
-\end{proof}
-这个构造见\cite[引理2.10及说明2.13，第212--213页]{Schlessinger1968ArtinRings}。
+固定一个从局部 Artin \(k\)-代数范畴出发、取值于集合且单点满足 \(F(k)=\{\ast\}\)（唯一背景对象）的任意协变函子 \(F:\mathsf{Art}_k\to\mathsf{Sets}\)。回顾最基本的一阶探针，把集合 \(t_F\coloneqq F(D)\)（\(D=k[\varepsilon]/(\varepsilon^2)\)）称为函子 \(F\) 的\emph{切空间}。可是单从一个“集合 \(F(D)\)”出发，凭什么能赋予它几何直觉所要求的“向量空间加法与数乘”呢？（如果函子尚未证实由某个局部环或概形代表，可没有任何现成的极大理想商对偶让你用！）
 
-例如，设 \(R\) 是剩余域为 \(k\) 的局部 \(k\)-代数，令 \(F(A)\) 为从 \(R\) 到 \(A\) 的局部 \(k\)-代数同态的集合。到 \(k[V]\) 的局部同态在 \(\mathfrak m_R^2\) 上为零，因而等于给定一个线性映射 \(\mathfrak m_R/\mathfrak m_R^2\to V\)：令常数按原样映入，再对极大理想照此取值即可。于是 \(t_F=(\mathfrak m_R/\mathfrak m_R^2)^*\)。对几何形变，一阶加法将在下一节成为方程改变量相加，或向量丛过渡矩阵的一阶项相加。
+\ProseParagraphBreak
+
+这里的构造巧夺天工，完美展现了函子纤维积的代数魔力：要想把两个独立的一阶切方向 \(\xi_1,\xi_2\in F(D)\) 加在一起，只需要在环范畴 \(\mathsf{Art}_k\) 中让两个切参数 \(\varepsilon_1,\varepsilon_2\) 互不碰撞（即要求它们乘积为零且互不影响），构作沿着剩余域投射 \(D\to k\) 的环纤维积 \(D\times_k D\)！容易看到，这个纤维积就是向量空间 \(k\oplus k\varepsilon_1\oplus k\varepsilon_2\) 配上极简乘法规则 \(\varepsilon_i\varepsilon_j=0\)（一切一阶乘积全零！）。倘若函子 \(F\) 足够美好，使得从 \(F(D\times_k D)\) 沿着左右两路投影得到的映射
+\[
+	F(D\times_k D) \longrightarrow F(D)\times F(D)
+\]
+恰好是一个严格双射，那么任何一对一阶切向量 \((\xi_1,\xi_2)\in F(D)\times F(D)\) 都能先唯一地被合并打包成同一个双参数小扩张族 \(\tilde\xi\in F(D\times_k D)\)，随后立刻沿着“把两个独立无穷小参数合二为一的环同态” \(\sigma: D\times_k D\to D,\; c+a\varepsilon_1+b\varepsilon_2\mapsto c+(a+b)\varepsilon\) 向前推出——得到的像 \(\sigma_*(\tilde\xi)\in F(D)\) 自然而然就是两个切方向之和 \(\xi_1+\xi_2\)！推向一般的有限维 \(k\)-向量空间 \(V\)（记平方零环为 \(k[V]\coloneqq k\oplus V,\; V^2=0\)），就立即收获了如下完整且极其自然的线性结构命题（参见\cite[引理2.10及说明2.13，第212--213页]{Schlessinger1968ArtinRings}）：
+
+\begin{proposition}[形变切空间的向量空间结构]\label{g5:prop:deformation-tangent-vector-structure}
+	设 \(k\) 为域，\(\mathsf{Art}_k\) 为剩余域均等同于 \(k\) 的局部 Artin \(k\)-代数范畴，\(F:\mathsf{Art}_k\to\mathsf{Sets}\) 为协变函子且满足 \(F(k)\) 仅含唯一元素。对任意有限维 \(k\)-向量空间 \(V\)，记平方零增厚环 \(k[V]\coloneqq k\oplus V\)（其中 \(V^2=0\)）。若对一切有限维 \(V,W\)，两路标准投影总是诱导严格双射
+	\[
+		F\bigl(k[V\oplus W]\bigr) \xrightarrow{\ \sim\ } F\bigl(k[V]\bigr)\times F\bigl(k[W]\bigr),
+	\]
+	则切空间 \(t_F=F(D)\) 自然构成一个 \(k\)-向量空间，并且对一切有限维 \(k\)-空间 \(V\) 均存在关于 \(V\) 的线性映射自然同构：
+	\[
+		t_F\otimes_k V \;\xrightarrow{\ \sim\ }\; F\bigl(k[V]\bigr).
+	\]
+\end{proposition}
+
+\begin{proof}
+	先在切集 \(t_F=F(D)\) 上把向量空间公理逐一查实：零元就是唯一定值点经过唯一结构包含 \(k\hookrightarrow D\) 推出的平庸像 \(0_F\)；对任意常数 \(a\in k\)，利用环自同态 \(m_a:D\to D,\; c+u\varepsilon\mapsto c+au\varepsilon\) 的诱导前推定义数乘 \(a\cdot\xi\coloneqq (m_a)_*(\xi)\)；加法 \(\xi_1+\xi_2\) 正由上述同构双射 \(F(D\times_k D)\simeq F(D)\times F(D)\) 逆回再复合并环求和 \(\sigma:D\times_k D\to D\)（将 \(\varepsilon_1,\varepsilon_2\) 均送为 \(\varepsilon\)）定出。
+
+	检验运算法则毫无悬念：三元直积情形（重复套用两次条件即知 \(F(k[\varepsilon_1\oplus\varepsilon_2\oplus\varepsilon_3])\xrightarrow{\sim} t_F^3\)）表明任何三个切向量的总合并 \(\sigma_3(\varepsilon_i)=\varepsilon\) 无关先合并前两个还是后两个，立证加法结合律；交换 \(\varepsilon_1\leftrightarrow\varepsilon_2\) 证明加法交换律；取 \(a=-1\)（即 \(\varepsilon\mapsto-\varepsilon\)）由 \(\sigma(\varepsilon_1-\varepsilon_1)=0\) 通过 \(k\hookrightarrow D\) 分解确立加法逆元 \(-\xi\)。至于分配律与数乘结合律，全部一举归结为比较两路平方零环同态链的复合相等——例如任意映射 \(k^2\to k,\; (u,v)\mapsto au+bv\) 既可以先对各分量缩放再相加，也可以由对角复合先合再按线性规则变换，从而天然给出 \(a\cdot(\xi_1+\xi_2)=a\cdot\xi_1+a\cdot\xi_2\) 以及 \((a+b)\cdot\xi=a\cdot\xi+b\cdot\xi\)；而 \(a\cdot(b\cdot\xi)=(ab)\cdot\xi\) 则直接来自 \(m_a\circ m_b = m_{ab}\)。
+
+	最后验证线性自然同构 \(t_F\otimes_k V\simeq F(k[V])\)：为有限维空间 \(V\) 挑定一组基 \(v_1,\dots,v_r\)，于是 \(k[V]\simeq k[\varepsilon_1\oplus\dots\oplus\varepsilon_r]\)。连续多次套用题设双射立刻诱导群双射 \(\Phi:\bigoplus_{i=1}^r t_F\cdot v_i = t_F\otimes_k V \xrightarrow{\sim} F(k[V])\)。特别地，如果将单个基本张量元素 \(\xi\otimes v\in t_F\otimes_k V\)（\(v\in V\)）送入 \(F(k[V])\)，它正等于将 \(\xi\in F(D)\) 沿着 \(D\to k[V]\ (\varepsilon\mapsto v)\) 向前推动所得之像——验证对任意两个向量 \(v,w\) 上述两路之和在 \(k[V\oplus V]\to k[V]\) 复合里恰与加法一致，又验证任意 \(k\)-线性变换 \(T:V\to W\) 对这个自然对应诱导出完全匹配的诱导同态 \(\mathrm{id}_{t_F}\otimes T\)，从而不仅摆脱了最初的基选取，而且整体严格自然于 \(V\)！
+\end{proof}
+
+拿最熟悉的可表函子来校对这个结论就能安心落意：设 \((R,\mathfrak m_R)\) 是一个剩余域为 \(k\) 的完备或普通局部 \(k\)-代数，令形变函子 \(F(A)\coloneqq\operatorname{Hom}_{\text{loc-}k}(R,A)\)。由于在任意平方零增厚环 \(k[V]\) 中都有 \(V^2=0\)，任何一个把 \(\mathfrak m_R\) 送进 \(V\) 的局部 \(k\)-代数同态必定把整个 \(\mathfrak m_R^2\) 全盘压进零里——换言之，这样一个局部环同态完全由一个线性映射 \(\mathfrak m_R/\mathfrak m_R^2\to V\)（常数照旧映、极大理想商按此线性映射取值，乘法由 \(\mathfrak m_R^2\mapsto 0\) 自动相容！）唯一确定！这立即解释了为什么在 \(t_F = \operatorname{Hom}_k(\mathfrak m_R/\mathfrak m_R^2, k) = (\mathfrak m_R/\mathfrak m_R^2)^*\) 里恰好成立自然同构 \(F(k[V]) \simeq \operatorname{Hom}_k(\mathfrak m_R/\mathfrak m_R^2, V) \simeq t_F\otimes_k V\)，完美吻合古典 Zariski 余切空间对偶定义。紧接而来的下一节，将在“不必先知代表环 \(R\) 存在”的情况下，直接动手算出闭子概形嵌入与向量丛的一阶切空间。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

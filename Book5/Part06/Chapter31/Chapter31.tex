@@ -13,23 +13,31 @@
 \BookChapterNumber{g5:ch:31}
 
 \begin{chapterabstract}
-概形的纤维积把两组方程合在一起，给出共同零点的概形。导出张量积还记录这些方程在另一因子上产生的关系。本章从坐标轴的相交出发，用上方有界消解与完美复形计算导出运算，再借单纯多项式消解构造余切复形。对局部完全交，余切复形由方程及其微分组成的两项复形表示；在一般情形，更低次数会影响平方零提升的障碍。
+普通纤维积只把两组方程合并求公共零点，从而抹去了“方程之间原本共有的约束”与“相交后新产生的冗余关系”；在形变与族的变化下，这些被普通函子丢弃的高阶关系恰恰决定了平坦性、Euler 示性数与提升障碍。本章专为后续形变与模空间理论前置一套可计算的复形与导出工具：先以非横截相交为例，用上方有界局部自由消解与映射锥建立导出张量积和导出范畴 \(D^-(R)\)，再借局部有限自由模型刻画完美复形，证明其导出对偶、投影公式与 Tor 独立基变换；随后转向研究“如何扰动代数方程本身”，用保持乘法的单纯多项式消解构造一般交换环与概形的余切复形 \(L_{B/A}\)，在局部完全交情形收拢为两项局部自由模型，最后将平方零扩张的自同构、分类与提升障碍悉数译成 \(\operatorname{Ext}^0\)、\(\operatorname{Ext}^1\) 与 \(\operatorname{Ext}^2\)，并展示在非局部完全交奇点上高阶截断项如何决定真实阻塞。
 \end{chapterabstract}
 
 \begin{learninggoals}
 \begin{itemize}
-	\item 用消解求两个闭子概形的 Tor 层，并从映射锥写出长正合列。
-	\item 用有限局部自由模型计算导出张量和导出对偶，判断给定方块是否满足基变换条件。
-	\item 从多项式呈示写出余切复形的低阶截断，说明何时它已给出完整模型。
-	\item 在给定平方零扩张中找出自同构、扩张类与提升障碍，并说明各自的系数模。
+	\item 理解非横截交与冗余公共方程为何会在高次 Tor 上同调留下印记，掌握上方有界消解、映射锥正合三角及 \(D^-(R)\) 中的计算规则。
+	\item 掌握完美复形与 Tor 幅度的截断判据，能运用有限局部自由模型计算导出张量、导出对偶、投影公式及 Tor 独立基变换。
+	\item 理解余切复形为何需要保留乘法结构的单纯多项式消解，掌握其两项局部完全交模型、一般单纯构造、传递三角与基变换公式。
+	\item 能将平方零代数扩张的自同构、等价类与提升障碍精确对应到余切复形的 \(\operatorname{Ext}^0\)、\(\operatorname{Ext}^1\) 与 \(\operatorname{Ext}^2\)，并分辨两项截断模型的适用边界。
 \end{itemize}
 \end{learninggoals}
 
-在平面内令 \(Y\) 和 \(Z\) 分别为两条坐标轴。把平面放进三维空间 \(z=0\)，两条轴的交仍是同一个约化点，其坐标环仍为 \(k\)。可是两次计算所用的方程已有区别。在平面中，\(Y\) 的方程限制到 \(Z\) 上，恰好切出原点；在空间中，\(Y\) 还有一个方程 \(z=0\)，它在整条 \(Z\) 上都成立。怎样在交的计算中保留方程 \(z=0\) 在整条 \(Z\) 上恒成立这一信息？在取商之前先写出方程给出的自由消解，再限制到 \(Z\) 上，就能从微分的核中找回它。
+迈入第六编“模问题与比较定理”，即将面临的核心课题是：让几何对象（闭子概形、曲线、向量丛或代数）在一个参数底空间上“连成族地动起来”。然而一旦开始连续变动或合并对象，古典几何里那些只看“零点集合”甚至“结构层商环”的做法立刻显得力不从心。妨碍直觉的根本原因往往来自两个看似不起眼、实则贯穿全局的现象——
 
 \ProseParagraphBreak
 
-另一个问题来自方程的变动。设 \(B=k[x_1,\ldots,x_n]/I\)，其中 \(I\) 是多项式环中的关系理想。给定坐标在 \(B\) 中的剩余类，若 \(B\) 是某个环按平方为零的理想取商所得的，就在该环中选择坐标的提升，并计算原关系在这些提升上的值。平方零理想中的改变量相乘为零，代入方程后只留下线性项，因此关系 \(f\) 对应于它的微分 \(\mathrm df\)。如果几条关系之间还有关系，这个线性计算该从哪里开始，又该在哪里停下？本章将用代数的自由消解处理这个问题。先要分清两种消解的任务：模的自由消解保留加法和标量乘法，多项式代数的消解还要求各比较映射保持乘法。
+\emph{第一个困惑发生在“把两件几何对象求交”的时刻。} 设 \(k\) 为域，\(Y\) 和 \(Z\) 分别是仿射平面 \(\mathbb A^2_k=\operatorname{Spec}k[x,y]\) 上的 \(x\) 轴（\(y=0\)）和 \(y\) 轴（\(x=0\)）。先在平面内求交，得到原点 \(\operatorname{Spec}k\)；接着把整张平面 \(z=0\) 放进三维空间 \(\mathbb A^3_k=\operatorname{Spec}k[x,y,z]\)，再让同一对坐标轴 \(Y,Z\) 在三维空间里相交：集论上、乃至按普通概形纤维积的坐标环 \(k[Y]\otimes k[Z]=k\) 来看，两次交的结果依然都是孤零零一个简化原点！可是，二维平面里把 \(Y\) 的方程 \(y=0\) 限制到 \(Z\) 上恰好一笔切出原点；而在三维空间里，\(Y\) 带有的方程是 \((y=0,\; z=0)\)，当把第二个方程 \(z=0\) 限制到同样躺在水平面里的 \(Z\) 上时，它根本没有削减任何东西，而是整条线恒等地变成了 \(0=0\)——两条轴原来早就暗自共用着“水平面 \(z=0\)”这一条公共约束！一旦未来在参数族里稍微拨动两条轴让它们脱离开平面 \(z=0\)，交点数目立刻会从 \(1\) 跌回 \(0\)！只记录普通张量积的 \(H^0\)，完全看不出这层潜在的公共方程与不稳定性；要想在求交时把“有多少多余关系在限制下坍缩成 \(0=0\)”一并记入账本，就必须在取商之前把整条关系链（自由消解）一起带进张量积里计算（这正是“导出交”与各阶 \(\operatorname{Tor}\) 层的由来）。更进一步，当需要在底空间上一边移动参数一边推前或拉回整簇复形时，无限延长的消解会让人难以取对偶与换底，从而自然引出在每一点附近只需有限项有限自由模即可算清一切导出运算的“完美复形”。
+
+\ProseParagraphBreak
+
+\emph{第二个困惑发生在“把一个代数的定义方程微微拨动”的时刻。} 换一个视角：不再把 \(B=k[x_1,\dots,x_n]/I\) 的方程限制到别人身上，而是问怎样把商环 \(B\) 沿着一个平方零扩张（例如双数环上的无穷小一阶加厚 \(B'\twoheadrightarrow B\)，核 \(J\) 满足 \(J^2=0\)）向上抬升一层。直观上，可以为每个生成变量 \(x_i\) 挑选一份提升 \(\tilde x_i\in B'\)，再代进原方程组 \(f\in I\) 检验它们是否仍归零：由于模去核 \(J\) 后还原到 \(B\) 必为零，代出的误差值全部稳稳落进核 \(J\) 之中；倘若再拿核里的小增量 \(x_i\mapsto \tilde x_i + v_i\)（\(v_i\in J\)）调整一次提升，利用 \(J^2=0\) 吞掉所有二次乘积项，方程改变的量恰好就是环境微分模的线性导数 \(\sum_i (\partial_{x_i}f)v_i\)！可千万别忽略一个关键机制：原理想 \(I\) 里的方程之间往往存在着多项式恒等关系（合冲），而在变动坐标与参数底时，这些合冲本身也会在平方零层留下相容条件甚至阻塞！如果只用普通的“\(P\)-模自由消解”（就像研究交点数时那样），自由模之间只有线性加减、彻底丢失了多项式本身的乘法结构，根本无法把 \(\tilde x_i\) 代进任意多项式里求微分 \(\mathrm df\)！正因此，研究代数与概形的形变，必须在自由消解塔的每一层都原封不动地保留\emph{自由多项式代数的乘法结构}——利用“单纯多项式消解”逐层取相对 Kähler 微分再正规化，这正是“余切复形 \(L_{B/A}\)”的真实来历！
+
+\ProseParagraphBreak
+
+顺着这两条问题线索，本章四节层层递进：首先在\secref{g5:sec:3101}以自由消解、映射锥与上方有界导出范畴 \(D^-(R)\) 解开三维坐标轴多余关系的账本；继而在\secref{g5:sec:3102}将这一算术工具装进有限局部自由模型（完美复形），建立后续计算上同调族所必需的导出对偶、投影公式与 Tor 独立基变换；接着在\secref{g5:sec:3103}转向代数乘法结构本身，建立一般余切复形、局部完全交两项模型、传递三角与换底法则；最终在\secref{g5:sec:3104}把平方零扩张的自同构、分类与提升阻塞完整翻译成 \(\operatorname{Ext}^0\)、\(\operatorname{Ext}^1\) 与 \(\operatorname{Ext}^2\)，并借奇点反例指明为何“只在完全交处两项截断才够用，一般奇点必须动用更高负次项”，从而直接为\chapref{g5:ch:32}展开系统的几何形变理论铺平道路。
 
 \input{Part06/Chapter31/Section3101}
 \input{Part06/Chapter31/Section3102}
@@ -37,11 +45,12 @@
 \input{Part06/Chapter31/Section3104}
 
 \begin{chaptersummary}
-计算两个闭子概形的交时，先写出一边的自由消解，再把微分限制到另一边。零次上同调恢复普通交，负次数给出 Tor 层。上方有界的投射消解使这样的计算与模型选择无关；若在每点附近有仅在有限个次数非零的有限秩局部自由模型，这就是完美复形。在逐项有限自由的上方有界模型中，有限 Tor 幅度保证这样的截断可行。对偶、导出张量及其在换底中的行为都能在这些有限模型上检验。
-
-\ProseParagraphBreak
-
-对环同态 \(A\to B\)，余切复形的零次上同调是 \(\Omega_{B/A}\)。给出多项式呈示后，从关系模 \(I/I^2\) 到微分模的箭头计算它的低阶截断；若关系由正则序列生成，这一箭头就已给出完整复形。对具有指定核的平方零扩张，\(\operatorname{Ext}^0\) 记录固定扩张的自同构，\(\operatorname{Ext}^1\) 分类扩张；再给定底环的加厚和核上的映射，传递三角的连接映射才给出这一次提升的 \(\operatorname{Ext}^2\) 障碍。
+回到章首留下的两道直觉考验，本章围绕“导出张量、有限模型与余切复形”三条彼此紧扣的工具链彻底给出了代数答案：
+\begin{itemize}
+	\item 对于两条坐标轴的交，虽然无论放在 \(\mathbb A^2\) 还是 \(\mathbb A^3\) 中普通纤维积的 \(H^0\) 同样都只留下原点坐标环 \(k\)，但在 \(\mathbb A^2\) 中限制过去的微分仍为单射使 \(H^{-1}=0\)，而在 \(\mathbb A^3\) 中多余公共方程 \(z=0\) 在张量后退化为零映射，正好在负一次生出一维的 \(\operatorname{Tor}_1^{k[x,y,z]}(k[Y],k[Z])\simeq k\)！一般而言，用上方有界自由或投射消解取代原始模作张量与直像，并用映射锥和拟同构在导出范畴 \(D^-(R)\) 中工作，就能完整追踪并比较所有隐蔽方程约束带来的高阶信息。
+	\item 为了让复形运算能够胜任后续族上的对偶、拉回与换底，\secref{g5:sec:3102}提炼出具有局部有限自由模型的完美复形：对于逐项有限自由的上方有界复形，有限 Tor 幅度正好标出从哪一项起可以把左侧无限拖尾稳妥截断成有限生成投射模；在这类完美模型上，导出对偶、\(P^\vee\otimes^{\mathbf L}F\simeq\mathbf R\mathcal H\!om_X(P,F)\)、完美复形投影公式与 Tor 独立基变换均能干净成立，而在局部非完美对象（如平面结点处的单支曲线）上无穷周期 Tor 层则会显露出奇点本质。
+	\item 转向方程微扰与环扩张，单纯多项式消解保留了乘法结构，令逐层取相对微分并正规化后的上链复形形成与呈示无关的余切复形 \(L_{B/A}\)。它在零次精确复原 \(\Omega_{B/A}\)，一阶以上截断 \(\tau_{\ge-1}L_{B/A}\) 精确等同于关系模到环境微分模的映射 \([I/I^2\to \Omega_{P/A}\otimes_P B]\)；若商理想由正则序列切出（局部完全交），这两项本身已给出完整余切复形（Tor 幅度 \([-1,0]\)）。依托余切复形的传递三角与导出 Hom，给定平方零扩张分类便逐项归结为计算 \(\operatorname{Ext}^0\)（保持商与核标记的自同构导子群）、\(\operatorname{Ext}^1\)（所有扩张同构类）与 \(\operatorname{Ext}^2\)（沿指定核映射提升至底扩张的阻塞类）。特别地，当环浸入不再局部完全交时，\(-2\) 次及更低次数会真实贡献 \(\operatorname{Ext}^2\) 阻塞——这一机制紧接着将在\chapref{g5:ch:32}化作奇异概形形变的核心工具。
+\end{itemize}
 \end{chaptersummary}
 
 \BookExercises
@@ -49,56 +58,183 @@
 	设 \(i:C\hookrightarrow X=\mathbb P^2_{\mathbb C}\) 是光滑二次曲线。求 \(\mathbf L i^*i_*\mathcal O_C\) 的全部上同调层，并把它们写成 \(\mathbb P^1\) 上的线丛。再算 \(\mathcal E\!xt_X^1(i_*\mathcal O_C,i_*\mathcal O_C)\)，说明为何两个计算中的扭转方向相反。
 \end{exercise}
 \begin{solution}
-	设 \(q=0\) 为 \(C\) 的齐次方程。以 \([\mathcal O_X(-2)\xrightarrow{q}\mathcal O_X]\) 消解 \(i_*\mathcal O_C\)，再拉回到 \(C\)，箭头便为零。因此零次上同调是 \(\mathcal O_C\)，负一次是 \(\mathcal O_C(-2)\)，其余均为零。光滑平面二次曲线是 \(\mathbb P^1\) 的二次 Veronese 嵌入，故这里的负一次项在 \(\mathbb P^1\) 上是 \(\mathcal O_{\mathbb P^1}(-4)\)。
+	因为二次曲线 \(C=V_+(q)\subset\mathbb P^2_{\mathbb C}\) 是射影平面上一条二次齐次式 \(q=0\) 切出的有效 Cartier 除子（正则闭浸入），乘以齐次函数 \(q\) 给出在全空间 \(\mathbb P^2_{\mathbb C}\) 上严格的局部自由两项消解（左、右分别位于上链次数 \(-1,0\)）：
+	\[
+		0 \longrightarrow \mathcal O_X(-2) \xrightarrow{\ \cdot q\ } \mathcal O_X \longrightarrow i_*\mathcal O_C \longrightarrow 0 .
+	\]
+	要求导出拉回 \(\mathbf L i^*(i_*\mathcal O_C)\)，直接将这一长度为二、由局部自由层（线丛）构成的完美模型沿 \(i^*\) 逐项拉回到 \(C\)（换言之与 \(i_*\mathcal O_C\) 作局部张量后限制于 \(C\)）：
+	\[
+		\bigl[\,\mathcal O_C(-2) \xrightarrow{\ \cdot q|_C\ } \mathcal O_C\,\bigr] .
+	\]
+	由于方程 \(q\) 在曲线 \(C\) 本身上处处等于零，拉回后的连接箭头 \(q|_C\equiv 0\) 彻彻底底变成零映射！因此无须额外做任何截断即可直接读出该复形在各个次数上的上同调层：零次为 \(\mathcal H^0(\mathbf L i^*i_*\mathcal O_C) \simeq \mathcal O_C\)，负一次为 \(\mathcal H^{-1}(\mathbf L i^*i_*\mathcal O_C) \simeq \mathcal O_C(-2)\)，其余一切次数均严格为零。再回忆光滑平面二次曲线 \(C\subset\mathbb P^2_{\mathbb C}\) 在二次 Veronese 嵌入 \([u:v]\mapsto [u^2:uv:v^2]\) 之下同构于射影直线 \(\mathbb P^1_{\mathbb C}\)，而且平面超平面丛 \(\mathcal O_{\mathbb P^2}(1)\) 拉回到 \(\mathbb P^1\) 后对应二次线丛 \(\mathcal O_{\mathbb P^1}(2)\)。于是曲线自身的扭转 \(\mathcal O_C(-2)\) 翻译回 \(\mathbb P^1\) 坐标正好等于 \(\mathcal O_{\mathbb P^1}(-4)\)（即负一次上同调层在 \(\mathbb P^1\) 上为 \(\mathcal O_{\mathbb P^1}(-4)\)，零次为 \(\mathcal O_{\mathbb P^1}\)）。
 
-	对同一消解作内 Hom 到 \(i_*\mathcal O_C\)，得到从 \(i_*\mathcal O_C\) 到 \(i_*\mathcal O_C(2)\) 的零箭头，次数改为 \(0,1\)。所以一次 Ext 层为 \(i_*\mathcal O_C(2)\)，在 \(C\simeq\mathbb P^1\) 上对应 \(\mathcal O_{\mathbb P^1}(4)\)。张量保留了方程给出的余法线丛，Hom 对消解的第一项取对偶，给出法线丛。
+	相反，计算局部 Ext 层 \(\mathcal E\!xt_X^1(i_*\mathcal O_C,\,i_*\mathcal O_C)\) 时，须对同一套局部自由模型 \([\mathcal O_X(-2)\xrightarrow{\cdot q}\mathcal O_X]\) 在反变第一变元里应用函子 \(\mathcal H\!om_X(-, i_*\mathcal O_C)\)。反变取对偶把原本位于 \(-1\) 次的自由项与系数正负一齐翻转：原本置于次数 \(-1,0\) 的两项现在反转位置，变成从次数 \(0\) 射向次数 \(1\) 的上链复形
+	\[
+		0 \longrightarrow \mathcal H\!om_X(\mathcal O_X,\,i_*\mathcal O_C) \xrightarrow{\ q^*\ } \mathcal H\!om_X(\mathcal O_X(-2),\,i_*\mathcal O_C) \longrightarrow 0 ,
+	\]
+	亦即 \([i_*\mathcal O_C \xrightarrow{\cdot q} i_*\mathcal O_C(2)]\)（左、右分别处于次数 \(0,1\)）。同样因为在目标 \(i_*\mathcal O_C\) 上 \(q=0\)，微分再次为零，于是直接读出一次局部 Ext 层为 \(\mathcal E\!xt^1_X(i_*\mathcal O_C,i_*\mathcal O_C)\simeq i_*\mathcal O_C(2)\)，对应于 \(\mathbb P^1_{\mathbb C}\) 上的 \(\mathcal O_{\mathbb P^1}(4)\)（而零次层为 \(i_*\mathcal O_C\)）。
+
+	为什么两次计算的次数扭转恰好差一个负号？这有着清晰的几何对照：导出拉回保留了“余法层” \(i^*(\mathcal I/\mathcal I^2)\simeq \mathcal O_C(-2)\) 自身的直接张量（与 \(\mathcal O_X(-D)\) 保持同向）；而求解 \(\mathcal E\!xt^1\) 时是在给模型的第一项做 \(\mathcal H\!om_{\mathcal O_X}(-, \mathcal O_C)\)，对消解中的余法线丛取了一次对偶，得到的恰是曲线 \(C\subset X\) 的“法线丛” \(\mathcal N_{C/X}\simeq\mathcal O_C(2)\)（自交数 \(+4\)）！
 \end{solution}
 
 \begin{exercise}\label{g5:ex:perfect-complex-nonsplit}
 	在双数环 \(A=k[e]/(e^2)\) 上，取 \(-1,0\) 次的复形 \(P=[A\xrightarrow{e}A]\)。求它的上同调，并判断 \(P\) 在 \(D^-(A)\) 内是否同构于把各上同调模放回相应次数后所得的直和。
 \end{exercise}
 \begin{solution}
-	乘 \(e\) 的核为 \(eA\simeq k\)，余核为 \(A/eA=k\)。若 \(P\simeq k[1]\oplus k[0]\)，与 \(k\) 作导出张量仍应同构。由于 \(P\) 已是有限自由复形，左边得 \([k\xrightarrow{0}k]\)，只有 \(-1,0\) 次上同调。另一方面，\(k\) 的自由消解在每个非正次数都有一个 \(A\)，相邻项间均乘 \(e\)。张量 \(k\) 后各箭头为零，\(k\otimes_A^{\mathbf L}k\) 在每个非正次数都有非零上同调。直和中两项的上同调各自为直和因子，故右边在 \(-2\) 次也非零，矛盾。这两个导出对象的各次上同调模相同，但与 \(k\) 作导出张量后可以区分。
+	先求该两项复形 \(P^\bullet=[A\xrightarrow{\cdot e} A]\)（分置于上链次数 \(-1,0\)）的各次上同调模：因为 \(e^2=0\)，乘以 \(e\) 的核恰好由全部含有因子 \(e\) 的元素构成（若 \((a+be)e=ae=0\)，则 \(a=0\)，故 \(\ker(\cdot e)=eA\simeq k\)）；其像也是 \(eA\)，于是余核为 \(A/eA\simeq k\)。因此
+	\[
+		H^{-1}(P)\simeq k,\qquad H^0(P)\simeq k,\qquad H^i(P)=0\quad (i\ne -1,0).
+	\]
+	直觉上读者容易以为“上同调集中在 \(-1,0\) 次且各为 \(k\)”或许等价于直和复形 \(k[1]\oplus k[0]\)；实际上\emph{绝不同构}！判定办法再干净不过：假如 \(P\simeq k[1]\oplus k[0]\) 真的在导出范畴 \(D^-(A)\) 内成立，将左右两边同时跟剩余域模 \(k\) 作导出张量积 \(-\otimes_A^{\mathbf L} k\)，所得结果的上同调维数在每一个次数都必须完全相同！
+	\begin{itemize}
+		\item 左端由于 \(P^\bullet\) 自身已经是一个仅有两项的\emph{自由} \(A\)-模复形，直接逐项普通张量 \(k=A/(e)\) 即可算出 \(P\otimes_A^{\mathbf L} k\)：在 \(k\) 上乘以 \(e\) 变成零映射，故复形化作 \([k\xrightarrow{0} k]\)（位于次数 \(-1,0\)），在次数 \(i\le -2\) 上同调\emph{全部严格为零}！
+		\item 反看右端，先计算 \(k\otimes_A^{\mathbf L} k\)：如同正文\subsecref{g5:subsec:3101:01}已经验算过的，\(k=A/(e)\) 在双数环 \(A\) 上拥有无穷向左侧延伸的周期自由消解
+		\[
+			\cdots \xrightarrow{\ \cdot e\ } A \xrightarrow{\ \cdot e\ } A \xrightarrow{\ \cdot e\ } A \longrightarrow 0
+		\]
+		（因为任意步骤处 \(\ker(\cdot e)=eA=\operatorname{im}(\cdot e)\)！）。拿这条自由消解去张量 \(k\)，每一条微分乘 \(e\) 全都死成零，得到在一切非正整数 \(j\le 0\) 处皆有 \(H^j(k\otimes_A^{\mathbf L} k)\simeq k\ne 0\)！因此右端直和张量 \(k\) 后在次数 \(-2\) 处的上同调含有非零直和因子 \(H^{-2}(k[0]\otimes_A^{\mathbf L} k)\simeq k\ne 0\)（事实上对所有负次数均有两份或一份 \(k\)，全部无穷不消失！）。
+	\end{itemize}
+	两端仅在 \(-2\) 次上同调就已经一个为零、一个同构于 \(k\)，产生根本矛盾。由此证实：两个导出对象即使每个单独次数的上同调模都恰好同构，它们的非平凡粘合方式（此例里微分 \(A\xrightarrow{e} A\) 对应 Ext 扩张 \(0\to k\to A\to k\to 0\)）仍然决定了它们在导出范畴内截然不同构。
 \end{solution}
 
 \begin{exercise}\label{g5:ex:tor-independent-ramified-section}
 	取特征零域 \(k\)，设 \(R=k[u,v]\)、\(A=R/(u)\)、\(R'=R/(u-v^d)\)，其中 \(d\ge2\)。证明 \(R'\) 在 \(R\) 上不平坦而 \(A,R'\) 在 \(R\) 上 Tor 独立。记 \(B=A\otimes_R R'\)，分别计算 \(L_{B/R'}\) 和 \(L_{B/k}\) 的上同调，并将前一个复形与 \(L_{A/R}\) 的换底比较。
 \end{exercise}
 \begin{solution}
-	在 \(R\) 上乘 \(u-v^d\) 是单射，与 \(R'\) 张量后变成非零模上的零映射，故 \(R'\) 不平坦。但对 \(A\) 的消解 \([R\xrightarrow{u}R]\) 张量 \(R'\simeq k[v]\)，所得箭头为乘 \(v^d\)，它仍是单射。所以正次数 Tor 全部消失，而 \(B=k[v]/(v^d)\)。两个闭浸入分别由非零因子 \(u\) 与 \(v^d\) 定义，故 \(L_{A/R}=A[1]\)、\(L_{B/R'}=B[1]\)。前一个余法模生成元 \(u\bmod u^2\) 换底后对应 \(v^d\bmod v^{2d}\)，显式给出导出基变换同构。
+	按以下步骤逐项验证并计算：
+	\begin{enumerate}
+		\item \emph{\(R'\) 对 \(R\) 不平坦但 \(A\) 与 \(R'\) 在 \(R\) 上 Tor 独立}：在整环 \(R=k[u,v]\) 中，乘以多项式 \(u-v^d\) 是单射（若要平坦，与 \(R'=R/(u-v^d)\) 张量后也必须维持单射）；可是张量 \(R'\) 之后该箭头变成非零环 \(R'\) 上的零映射，失去单射性，因此 \(\operatorname{Tor}_1^R(R',R')\simeq R'\ne 0\)，\(R'\) 在 \(R\) 上绝不平坦。然而检验 \(A\) 与 \(R'\) 之间的高次 Tor 时，先挑出 \(A=R/(u)\) 的两项自由消解 \([R\xrightarrow{\cdot u} R]\)（次数 \(-1,0\)），将其与 \(R'=k[u,v]/(u-v^d)\simeq k[v]\)（经替换 \(u\mapsto v^d\)）作张量，立刻化作
+		\[
+			k[v] \xrightarrow{\ \cdot v^d\ } k[v] .
+		\]
+		在整环 \(k[v]\) 里乘以非零元素 \(v^d\) 依然是单射！因此负一次及一切更低次数的上同调（亦即所有 \(\operatorname{Tor}_i^R(A,R')\)，\(i\ge 1\)）全部严格为零！换言之，尽管结构映射并不平坦，抛物线截面 \(u=v^d\) 与纵轴 \(u=0\) 依然在 \(R\) 上横截式保持 Tor 独立，且普通纤维积精确为切点处长度 \(d\) 的厚点环 \(B=A\otimes_R R'\simeq k[v]/(v^d)\)。
 
-	计算 \(L_{B/k}\) 时，环境 \(k[v]\) 对 \(k\) 的微分也要保留。令 \(c\in k\) 为整数 \(d\) 的像，则 \(v^d\) 的微分为 \(cv^{d-1}\,\mathrm dv\)。因此复形为 \([B\xrightarrow{\cdot cv^{d-1}}B\,\mathrm dv]\)，其中箭头将 \(1\) 送到 \(cv^{d-1}\,\mathrm dv\)。其核为理想 \((v)\subset B\)，余核为 \((B/(v^{d-1}))\,\mathrm dv\)，其余次数为零。
+		\item \emph{余切复形 \(L_{A/R}\)、\(L_{B/R'}\) 及其基变换比较}：注意到 \(A=R/(u)\) 在零个新变量的多项式 \(R\)-代数 \(R\) 内由单非零因子 \(u\) 定义（局部完全交），由\cref{g5:thm:lci-cotangent-model}（注意微分 \(\Omega_{R/R}=0\)！）得两项自由模型直接退化成集中在 \(-1\) 次的一元自由模：
+		\[
+			L_{A/R} \simeq \bigl[\, A \longrightarrow 0 \,\bigr] \simeq A[1],
+		\]
+		其中在次数 \(-1\) 处由剩余类生成元 \(\bar u = u\bmod u^2\in (u)/(u^2)\) 自由张成。完全同理，将 \(B=R'/(u)\simeq k[v]/(v^d)\) 看作零个新变量的多项式 \(R'\)-代数 \(R'\) 模去非零因子 \(v^d\) 的商，也有
+		\[
+			L_{B/R'} \simeq B[1],
+		\]
+		其次数 \(-1\) 的生成元由 \(u\bmod u^2\) 在 \(R'\) 中的像 \(v^d\bmod v^{2d}\in (v^d)/(v^{2d})\) 给出。沿 \(A\to B\) 对 \(L_{A/R}\) 作导出基变换（因 \(L_{A/R}\) 是自由模平移故就是普通张量）得 \(L_{A/R}\otimes_A^{\mathbf L} B \simeq B[1]\)，并将基元 \(\bar u\otimes 1\) 精确送到 \(v^d\bmod v^{2d}\)，显式验证了 Tor 独立基变换同构（\cref{g5:prop:cotangent-tor-independent-base-change}）：两者的唯一非零上同调都在次数 \(-1\) 且同构于 \(B\)。
+
+		\item \emph{绝对余切复形 \(L_{B/k}\) 的上同调}：计算相对于基域 \(k\) 的余切复形时，环境多项式环 \(P=k[v]\) 相对于 \(k\) 的一维微分模 \(\Omega_{k[v]/k}\simeq k[v]\,\mathrm dv\) 必须完整保留。依然用两项正则序列模型\cref{g5:thm:lci-cotangent-model}（置生成元 \(\bar f = v^d\bmod v^{2d}\) 处于次数 \(-1\)，\(B\,\mathrm dv\) 处于次数 \(0\)），求偏导得 \(v^d\) 的微分为 \(c v^{d-1}\,\mathrm dv\)（这里 \(c\in k^\times\) 是整数 \(d\ge 2\) 在特征零基域 \(k\) 中的非零像！）：
+		\[
+			L_{B/k} \;\simeq\; \bigl[\, B \xrightarrow{\ \cdot c v^{d-1}\ } B\,\mathrm dv \,\bigr] .
+		\]
+		在环 \(B=k[v]/(v^d)\) 里直接读出该箭头（将 \(1\in B\) 映向 \(c v^{d-1}\,\mathrm dv\)）的核与余核：由于 \(c\ne 0\)，元素 \(g(v)\in k[v]/(v^d)\) 满足 \(g(v)v^{d-1}\equiv 0\pmod{v^d}\) 当且仅当 \(g\) 没有常数项，即落在极大理想 \((v)\subset B\) 中；而箭头之像恰好是一维子空间 \(k\cdot v^{d-1}\,\mathrm dv\)。于是 \(L_{B/k}\) 仅有的两个非零上同调分别是：
+		\[
+			H^{-1}(L_{B/k}) = \ker(\cdot v^{d-1}) = (v)\subset B,
+			\qquad
+			H^0(L_{B/k}) = \Omega_{B/k} \simeq \bigl(B/(v^{d-1})\bigr)\,\mathrm dv ,
+		\]
+		其余一切次数均严格为零。
+	\end{enumerate}
 \end{solution}
 
 \begin{exercise}\label{g5:ex:cotangent-frobenius-transitivity}
 	设 \(k\) 为特征 \(p>0\) 的域，取 \(A=k[s]\to B=k[u]\to C=k\)，其中 \(s\mapsto u^p\)，\(u\mapsto0\)。写出传递三角的前三项，计算 \(H^{-1}(L_{C/A})\to H^{-1}(L_{C/B})\)，并确定从 \(H^{-1}(L_{C/B})\) 出发的连接同态是否为同构。
 \end{exercise}
 \begin{solution}
-	将 \(B\) 表成 \(A[U]/(U^p-s)\)。方程是非零因子，而它相对于 \(A\) 的微分为零。故 \(L_{B/A}\) 的自由两项模型是 \([B\xrightarrow{0}B\,\mathrm dU]\)。传递三角前三项依次为 \([k\xrightarrow{0}k\,\mathrm dU]\)、\(k[1]\)、\(k[1]\)；后两项的负一次生成元分别由 \(s\) 和 \(u\) 给出。在余法模上，\(s\bmod s^2\) 被送到 \(u^p\bmod u^2=0\)，所以所问的第一个映射为零。长正合列接下来是
+	先将链条 \(A\to B\to C\) 里三个环节各自对应的余切复形算清：
+	\begin{itemize}
+		\item 从 \(A=k[s]\) 到 \(B=k[u]\)（\(s\mapsto u^p\)）可写成单变量多项式环模去单个非零因子关系式的商 \(B \simeq A[U]/(U^p - s)\)。按照两项模型（\cref{g5:thm:lci-cotangent-model}），\(L_{B/A}\) 在 \(-1,0\) 次分别是 \(B\)（由关系类 \(\overline{U^p-s}\) 生成）和 \(B\,\mathrm dU\)，箭头是取相对于 \(A\) 的偏导数：由于在特征 \(p>0\) 下 \(\frac{\partial}{\partial U}(U^p-s)=p U^{p-1}=0\)，连接箭头完全为零！故与 \(C=k\)（把 \(U\) 送进 \(0\)）作导出张量后（因两项皆自由 \(B\)-模只须直接张量 \(C\)）得第一项为
+		\[
+			L_{B/A}\otimes_B^{\mathbf L} C \;\simeq\; \bigl[\, k \xrightarrow{\ 0\ } k\,\mathrm dU \,\bigr] \;\simeq\; k[1]\oplus (k\,\mathrm dU)[0] .
+		\]
+		\item 从 \(A=k[s]\) 到 \(C=k\)（将 \(s\mapsto u^p\mapsto 0\)）相当于直接商掉单非零因子 \(s\)（即 \(C=A/(s)\)），同样取零个新变量的正则呈示得到 \(L_{C/A}\simeq C[1]=k[1]\)，其 \(-1\) 次由余法元 \(\bar s\in (s)/(s^2)\) 张成。
+		\item 同样从 \(B=k[u]\) 到 \(C=k\)（\(u\mapsto 0\)）是商掉单非零因子 \(u\)（即 \(C=B/(u)\)），得 \(L_{C/B}\simeq C[1]=k[1]\)，其 \(-1\) 次由余法元 \(\bar u\in (u)/(u^2)\) 张成。
+	\end{itemize}
+	因此\cref{g5:thm:cotangent-transitivity}给出的传递三角前三项依次正是
 	\[
-		k\xrightarrow{0}k\xrightarrow{\partial} k\,\mathrm dU\longrightarrow0 .
+		\bigl[\, k \xrightarrow{\ 0\ } k\,\mathrm dU \,\bigr]
+		\longrightarrow k[1]
+		\longrightarrow k[1]
+		\longrightarrow \bigl(k[1]\oplus k\,\mathrm dU\bigr)[1] .
 	\]
-	故 \(\partial\) 为同构。这个非零连接同态来自 \(s\mapsto u^p\) 在余法模上的映射为零。
+	取该正合三角的上同调长正合列，重点观察从次数 \(-1\) 走到次数 \(0\) 的区间：
+	\[
+		\begin{aligned}
+			\cdots \longrightarrow H^{-1}\bigl(L_{B/A}\otimes^{\mathbf L}_B C\bigr)
+			&\longrightarrow H^{-1}(L_{C/A})
+			\longrightarrow H^{-1}(L_{C/B}) \\
+			&\xrightarrow{\ \partial\ } H^0\bigl(L_{B/A}\otimes^{\mathbf L}_B C\bigr)
+			\longrightarrow H^0(L_{C/A})=0 .
+		\end{aligned}
+	\]
+	其中函子性映射 \(H^{-1}(L_{C/A})\to H^{-1}(L_{C/B})\) 由 \(A\to B\) 诱导到各自的余法模上，正把生成元 \(\bar s=s\bmod s^2\) 映向 \(u^p\bmod u^2\in (u)/(u^2)\)；然而因为 \(p\ge 2\)，单项式 \(u^p\) 早落进平方理想 \((u^2)\) 里，所以其在余法模中的像彻底为零！也就是说，映射 \(H^{-1}(L_{C/A})\to H^{-1}(L_{C/B})\) 精确等于\emph{零映射}。
+
+	代回长正合列（留意左端同为 \(k\)，右端 \(H^0(L_{C/A})=0\)），可得一段极其干净的短正合列：
+	\[
+		k \xrightarrow{\ 0\ } k \xrightarrow{\ \partial\ } k\,\mathrm dU \longrightarrow 0 .
+	\]
+	因为前一箭头是零映射且右边以零收尾，由正合性立得 \(\ker\partial=0\) 且 \(\operatorname{im}\partial=k\,\mathrm dU\)——从 \(H^{-1}(L_{C/B})\) 出发的连接同态 \(\partial: k\xrightarrow{\sim} k\,\mathrm dU\) 确实是一个\emph{严格同构}！（从几何与微分观之，这正对应 Frobenius 同态 \(s\mapsto u^p\) 使微分 \(\mathrm ds\) 在特征 \(p\) 下“盲区式消失”后，余法模上的关系元 \(\bar u\) 刚好通过连接箭头补上了 \(k\,\mathrm dU\) 的空白）。
 \end{solution}
 
 \begin{exercise}\label{g5:ex:artin-complete-intersection-tangent}
 	设 \(k\) 的特征不为二，令 \(B=k[x,y]/(x^2,y^2)\)。计算 \(\operatorname{Ext}^i_B(L_{B/k},B)\)（\(i=0,1,2\)）。若把两条方程分别改成 \(x^2+\varepsilon g\)、\(y^2+\varepsilon h\)，其中 \(\varepsilon^2=0\)，把 \(g,h\) 看作关系模到 \(B\) 的取值，说明哪些一阶改变量能由无穷小坐标替换消去。
 \end{exercise}
 \begin{solution}
-	先除以 \(x^2\)，所得环在 \(k[y]\) 上以 \(1,x\) 为基，乘 \(y^2\) 仍为单射。所以两条方程构成正则序列。其余切复形取对偶后是 \(0,1\) 次的 \([B^2\to B^2]\)，映射为 \((a,b)\mapsto(2xa,2yb)\)。以 \(1,x,y,xy\) 为基，逐项相乘可见 \(\operatorname{Ann}(x)=(x)\)、\(\operatorname{Ann}(y)=(y)\)。因此
+	记多项式环境环为 \(P=k[x,y]\)，理想为 \(I=(x^2,y^2)\)。首先检验 \((x^2,y^2)\) 在 \(P\) 中确为正则序列：\(x^2\) 在整环 \(k[x,y]\) 中显然非零因子；商环 \(P/(x^2)\simeq k[y]\oplus k[y]x\) 作为 \(k[y]\)-模以 \(1,x\) 为自由基，于是在其上乘以纯 \(y\)-多项式 \(y^2\) 依然维持单射。因此闭点代数 \(B=P/I\) 是标准局部完全交（高 \(2\) 维的“加厚交点”），由\cref{g5:thm:lci-cotangent-model}，它的完整余切复形由两项自由 \(B\)-模复形（位于上链次数 \(-1,0\)）精确计算：
 	\[
-		\begin{aligned}
-			\operatorname{Ext}^0_B(L_{B/k},B)&=(x)\oplus(y),\\
-			\operatorname{Ext}^1_B(L_{B/k},B)&=B/(x)\oplus B/(y),\\
-			\operatorname{Ext}^2_B(L_{B/k},B)&=0 .
-		\end{aligned}
+		B^{\oplus 2} \xrightarrow{\ \delta\ } B\,\mathrm dx\oplus B\,\mathrm dy,
+		\qquad
+		\delta(e_1) = 2x\,\mathrm dx,\quad \delta(e_2) = 2y\,\mathrm dy .
 	\]
-	替换 \(x\mapsto x+\varepsilon a,\ y\mapsto y+\varepsilon b\) 使两条方程的一阶项分别增加 \(2xa,2yb\)。这里比较的是 \(g,h\) 在 \(B\) 中的类。给多项式代表加上原理想的元素，相当于在双数环 \(k[\varepsilon]/(\varepsilon^2)\) 上，用一个模 \(\varepsilon\) 后为单位矩阵的可逆矩阵更换方程生成元。故正好能同时消去的改变量为 \((x)\oplus(y)\) 中的元素。余下的等价类可唯一写为 \((c_0+c_1y,d_0+d_1x)\)，有四个独立参数。
+	对此完美模型取导出内同态与整体截面（只涉及投射模型故无需更远消解），即对其应用函子 \(\operatorname{Hom}_B(-, B)\) 得到放置在\emph{上链次数 \(0, 1\)} 处的余切对偶复形（无次数 \(\ge 2\) 的非零项！）：
+	\[
+		B^2 \xrightarrow{\ \delta^\vee\ } B^2,
+		\qquad
+		(a,\, b) \longmapsto (2x a,\; 2y b) .
+	\]
+	直接写出 \(B\) 的标准化向量空间基 \(\{1, x, y, xy\}\)（\(x^2=y^2=0\)），因为 \(\operatorname{char}k\ne 2\)，乘以 \(2x\) 把 \(1\mapsto 2x,\; y\mapsto 2xy\) 而将 \(x,xy\) 均送进零——所以 \(\ker(\cdot 2x)=(x)\)（两维）且像也是 \((x)\)，余核为 \(B/(x)\simeq k\oplus ky\)（两维）。对称地，乘以 \(2y\) 的核与像皆为 \((y)\)，余核为 \(B/(y)\simeq k\oplus kx\)。于是各阶 Ext 群一目了然：
+	\begin{align*}
+		\operatorname{Ext}^0_B(L_{B/k},B) &= \ker\delta^\vee \simeq (x)\oplus (y) \qquad(\text{4 维自同构导子}),\\
+		\operatorname{Ext}^1_B(L_{B/k},B) &= \operatorname{coker}\delta^\vee \simeq B/(x)\oplus B/(y) \qquad(\text{4 维本质一阶形变}),\\
+		\operatorname{Ext}^2_B(L_{B/k},B) &= 0 \qquad(\text{作为局部完全交，所有提升绝无更高次障碍}).
+	\end{align*}
+
+	最后看一阶微扰的坐标消解与几何意义：改写方程为 \(x^2+\varepsilon g=0,\; y^2+\varepsilon h=0\)（\(\varepsilon^2=0\)）后，若在双数环上作一条模 \(\varepsilon\) 还原为恒等的无穷小坐标代换 \(x\mapsto x+\varepsilon a,\; y\mapsto y+\varepsilon b\)（其中 \(a,b\in B\)），利用 \(\varepsilon^2=0\) 把原方程在新坐标下展开，得
+	\[
+		(x+\varepsilon a)^2 = x^2 + \varepsilon(2xa),\qquad
+		(y+\varepsilon b)^2 = y^2 + \varepsilon(2yb) .
+	\]
+	同时注意比较的是多项式余类 \((g,h)\) 投射到商环 \(B\) 中的等价类：由于为 \(g,h\) 加上原本就落在原理想 \(I=(x^2,y^2)\) 里的组合等价于在 \(k[\varepsilon]/(\varepsilon^2)\) 系数上用模 \(\varepsilon\) 等于单位阵的可逆 \(2\times 2\) 矩阵重选理想生成元而不改变同一子概形，能经坐标变换与平凡形变同构的改变量对 \((g,h)\in B^2\)，恰好就是前述对偶微分的像集 \(\operatorname{im}(\delta^\vee) = (x)\oplus(y)\subset B^2\)（直观说，能调动 \(x^2\) 的平移项必须含因子 \(x\)，即消去了 \(x\) 与 \(xy\)；唯一留存的独立形变类则可唯一取代表 \((c_0 + c_1 y,\; d_0 + d_1 x)\)，精确张成这 \(4\) 维本质参数空间 \(\operatorname{Ext}^1_B\)！）。
 \end{solution}
 
 \begin{exercise}\label{g5:ex:fixed-map-cusp-lifting}
-	设 \(k\) 为特征零域，\(B=k[x,y]/(y^2-x^3)\)。在 \(C_0=k[t]/(t^2)\) 中取 \(x\mapsto0,\ y\mapsto t\)，得到同态 \(\phi:B\to C_0\)。尝试把它提升到 \(C'=k[t]/(t^3)\)，求方程产生的误差，并在 \(\operatorname{Ext}^1_B(L_{B/k},J)\) 中识别它，其中 \(J=(t^2)/(t^3)\) 通过 \(\phi\) 成为 \(B\)-模。
+	设 \(k\) 为特征零域，\(B=k[x,y]/(y^2-x^3)\)。在 \(C_0=k[t]/(t^2)\) 中取 \(x\mapsto0,\ y\mapsto t\)，得到同态 \(\phi:B\to C_0\)。尝试把它提升到 \(C'=k[t]/(t^3)\)，求方程产生的误差，并求出该误差在 \(\operatorname{Ext}^1_B(L_{B/k},J)\) 中所对应的类，其中 \(J=(t^2)/(t^3)\) 通过 \(\phi\) 成为 \(B\)-模。
 \end{exercise}
 \begin{solution}
-	两坐标的任意提升是 \(a t^2\) 和 \(t+b t^2\)。代入 \(y^2-x^3\) 得 \(t^2\in J\)，与 \(a,b\) 无关，故没有所求环同态。对非零因子 \(y^2-x^3\) 的两项余切模型作 \(\operatorname{Hom}_B(-,J)\)，得到 \(J\oplus J\to J\)，其映射为 \((v,w)\mapsto-3x^2v+2yw\)。这里 \(x,y\) 都消去 \(J\)，所以映射为零，余核为 \(J\)，所算误差给出其中的非零类。也可以直接把 \(C'\to C_0\) 沿 \(\phi\) 拉回，得到平方零代数扩张 \(B\times_{C_0}C'\to B\)。原同态的提升恰为此扩张的一个分裂；这说明在固定同态的提升问题里，为何上面计算的扩张类已经决定可解性。
+	考察沿着平方零小扩张 \(C'=k[t]/(t^3)\twoheadrightarrow C_0=k[t]/(t^2)\)（核理想 \(J=(t^2)/(t^3)\simeq k\cdot t^2\)，满足 \(J^2=0\) 且 \(tJ=0\)）把既定 \(k\)-代数同态 \(\phi:B\to C_0\)（\(\phi(x)=0,\; \phi(y)=t\)）向上抬升的问题。
+	\begin{enumerate}
+		\item \emph{显式检验坐标提升并计算方程误差}：若存在提升的环同态 \(\widetilde\phi:B\to C'\)，由于模 \(t^2\) 必须还原回 \(x\mapsto 0,\; y\mapsto t\)，两坐标变量的像必然写作如下一般形式（其中 \(a,b\in k\) 为待定参数）：
+		\[
+			\widetilde\phi(x) = a\,t^2,\qquad \widetilde\phi(y) = t + b\,t^2 \quad\in C' .
+		\]
+		将其代回曲线定义方程 \(f(x,y)=y^2-x^3\)，利用环 \(C'\) 中 \(t^3=0\) 立即消去一切三次及以上项：
+		\[
+			\widetilde\phi(y)^2 - \widetilde\phi(x)^3
+			= (t + b t^2)^2 - (a t^2)^3
+			= t^2 + 2bt^3 + b^2 t^4 - a^3 t^6
+			= t^2 \in J !
+		\]
+		令人惊讶却无比明确的是：方程余值恒等于非零基元 \(t^2\in J\)，跟任意选取的校正参数 \(a,b\in k\) \emph{丝毫无关}——无论怎样调节二阶修正系数都绝不能令 \(y^2-x^3\) 归零，故所求提升环同态根本不存在！
+
+		\item \emph{在 \(\operatorname{Ext}^1_B(L_{B/k}, J)\) 中定位该误差类的本质意义}：由于 \(B=k[x,y]/(y^2-x^3)\) 是二维多项式环模去单个非零因子形成的局部完全交（\cref{g5:thm:lci-cotangent-model}），余切复形 \(L_{B/k}\) 有完整的两项自由模型 \([B\xrightarrow{(-3x^2,\, 2y)} B\,\mathrm dx\oplus B\,\mathrm dy]\)（次数 \(-1,0\)）。拿它向 \(B\)-模 \(J\) 作 \(\operatorname{Hom}_B(-,J)\) 给出次数 \(0,1\) 的上链复形
+		\[
+			J\oplus J \longrightarrow J,\qquad
+			(v, w) \longmapsto -3x^2 v + 2y w .
+		\]
+		注意 \(J=(t^2)/(t^3)\) 通过 \(\phi\) 成为 \(B\)-模时，\(x\cdot t^2 = 0\cdot t^2 = 0\) 并且 \(y\cdot t^2 = t\cdot t^2 = 0\in C'\)（坐标在余维极小理想下全零化 \(J\)！）。于是连接箭头干脆整体退化成零映射，直接读出：
+		\[
+			\operatorname{Ext}^1_B(L_{B/k}, J) \;\simeq\; \operatorname{Hom}_B\bigl((y^2-x^3)/(y^2-x^3)^2,\; J\bigr) \;\simeq\; J \;\simeq\; k\cdot t^2 .
+		\]
+		刚才代方程算出来的非零常值偏差 \(f(\tilde x,\tilde y)=t^2\)，正好就是关系元 \(y^2-x^3\) 映射到 \(t^2\) 而在 \(\operatorname{Ext}^1_B(L_{B/k},J)\simeq J\) 里定义的非零上同调类！为什么这里控制“给定同态 \(\phi\) 能否提升”的不是 \(\operatorname{Ext}^2\) 而是 \(\operatorname{Ext}^1\)？只需把底层的平方零环扩张 \(0\to J\to C'\to C_0\to 0\) 沿着已知环同态 \(\phi:B\to C_0\) 拉回成 \(B\)-代数的纤维积平方零扩张
+		\[
+			0 \longrightarrow J \longrightarrow B\times_{C_0} C' \longrightarrow B \longrightarrow 0 :
+		\]
+		由纤维积泛性质，把 \(\phi:B\to C_0\) 提升到 \(\widetilde\phi:B\to C'\) 完全等价于为这条以 \(J\) 为核的平方零 \(B\)-代数扩张寻找一个环截面分裂！而在\cref{g5:thm:square-zero-extensions-cotangent}（令源端与目标环同取 \(B\)）的分类里，这个纤维积扩张所对应的类正是 \(\operatorname{Ext}^1_B(L_{B/k}, J)\) 里那个送关系元 \(y^2-x^3\mapsto t^2\) 的元素——当且仅当该 \(\operatorname{Ext}^1\) 类为零（分裂同构于平凡扩张 \(B\oplus J\)）时提升同态方能存在！
+	\end{enumerate}
 \end{solution}

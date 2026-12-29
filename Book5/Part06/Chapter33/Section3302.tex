@@ -16,83 +16,174 @@
 \section{Hilbert 概形的 Grassmann 构造}
 \label{g5:sec:3302}
 
-设一条射影曲线由一组齐次方程切出。若让方程的系数自由变动，同一条曲线会因更换生成元而被数很多次，某些系数还会使纤维的维数改变。改为记录给定次数下\emph{全部}消失的多项式，就得到齐次多项式空间的一个子空间。下面要确定应选哪几个次数，以及怎样检验这些子空间确实来自同一个平坦族。
+要在代数几何里给射影空间 \(\mathbb P^n_k\) 中的所有闭子概形建造一座参数概形，初学的读者几乎都会自然想到：“把切出一条曲线的一组齐次方程的系数写下来，不就得到参数了吗？”可是稍作尝试就会发现两处根本阻碍：其一，生成同一条曲线的齐次方程组极不唯一（乘以任意协调的齐次多项式、增添高次线性组合，都可以改换生成组），参数空间会被同一几何对象占领无数次；其二，即使好不容易强行选定几个生成元，它们之间复杂的合冲关系（syzygy）会随着系数的轻微扰动忽然崩溃，导致纤维的维数甚至拓扑维度骤然跳跃！
+
+\ProseParagraphBreak
+
+Grothendieck 绕开“挑生成元”的绝妙主意，是退一步改为记录“在这条曲线上取零的全体齐次多项式子空间”——即在\emph{某一个}充分高的固定次数 \(d\) 下，考察全局满射 \(S_d\twoheadrightarrow H^0(Z,\mathcal O_Z(d))\) 的核子空间 \(I_d\subset S_d\)！既然子空间（或者固定余维数的商空间）由 Grassmann 簇忠实参数化，这就一下子把无限复杂的生成元冗余彻底清零了。但新困惑紧跟着冒出来：一个齐次理想 \(I=\bigoplus_{d\ge 0}I_d\) 有无穷多个次数分量，难道要把无穷多个次数全部记录下来才算确定这条曲线？本节就是要讲述整套“从无穷理想压缩到两次有限方程”的精密工艺：首先靠固定 Hilbert 多项式锁住每条纤维在极高次数上的生长规律（\subsecref{g5:subsec:3302:01}）；接着显式标明深层代数输入——Gotzmann 正则性与持久性定理，它把“检查无穷多个高次分量”压缩成只需同时盯紧相邻的\emph{两个}次数 \(r\) 与 \(r+1\)（\subsecref{g5:subsec:3302:02}）；继而把这两度的商空间装进两个 Grassmann 概形的乘积 \(G_r\times_k G_{r+1}\)（\subsecref{g5:subsec:3302:03}），写出“用一次齐次式乘上 \(r\) 次核必须落入 \(r+1\) 次核”这一显式的多项式闭条件（\subsecref{g5:subsec:3302:04}）；最后在\subsecref{g5:subsec:3302:05}构造出射影闭子概形 \(H\subset G_r\times_k G_{r+1}\) 上的通用族并完成任意测试环（包括含幂零元基底）上的双射证明。
 
 \subsection{固定 Hilbert 多项式}
 \label{g5:subsec:3302:01}
-固定域 \(k\)，写 \(S=k[x_0,\ldots,x_n]\)，记 \(S_d\) 为 \(d\) 次齐次式的空间。对 \(k\)-概形 \(T\)，记 \(\mathbb P^n_T=\mathbb P^n_k\times_k T\)。给定数值多项式 \(P\in\mathbb Q[t]\)，即在充分大的整数上取整数值的多项式，Hilbert 函子 \(\operatorname{Hilb}^P_{\mathbb P^n/k}\) 在 \(T\) 上的元素是闭子概形 \(Z\subset\mathbb P^n_T\)，要求 \(Z\to T\) 平坦、有限呈示，并且每个几何纤维关于给定的 \(\mathcal O(1)\) 都有 Hilbert 多项式 \(P\)。在固定环境中比较这些子概形，意味着比较它们的理想层。换底就是把整个嵌入拉回到新的基底。\termidx[Hilberthanzi]{Hilbert 函子}\foreignidx{Hilbert functor}\symidx{\(\operatorname{Hilb}^P_{\mathbb P^n/k}\)：Hilbert 函子}
+固定域 \(k\)，记多项式环 \(S=k[x_0,\ldots,x_n]\)，\(S_d\) 为其中次数等于 \(d\) 的齐次多项式构成的有限维 \(k\)-向量空间（维数为 \(s_d=\binom{n+d}{n}\)）。对任意 \(k\)-概形 \(T\)，写乘积射影空间 \(\mathbb P^n_T\coloneqq\mathbb P^n_k\times_k T\)，连同来自 \(\mathbb P^n_k\) 的充足可逆层 \(\mathcal O(1)\)。单从“所有闭子概形放在一起”来说，一条直线与一张二次曲面绝不可能落在同一个平坦连通族里（平坦族里纤维的欧拉示性数和度数必须协调一致！），因此必须先通过拓扑--数值不变量把整个大分类问题切成互不相通的分块。给定一个数值多项式 \(P\in\mathbb Q[t]\)（即对一切充分大的整数取整数值的有理系数多项式），定义 \termidx[Hilberthanzi]{Hilbert 函子}\foreignidx{Hilbert functor}\symidx{\(\operatorname{Hilb}^P_{\mathbb P^n/k}\)：Hilbert 函子} \(\operatorname{Hilb}^P_{\mathbb P^n/k}\) 在测试概形 \(T\) 上的取值集合 \(\operatorname{Hilb}^P_{\mathbb P^n/k}(T)\)，为满足下述全部条件的闭子概形 \(Z\subset\mathbb P^n_T\)：
+\begin{enumerate}
+	\item 结构态射 \(Z\to T\) 平坦且有限呈示；
+	\item 对每个基点 \(t\in T\) 上的几何纤维（或等价地，剩余域 \(\kappa(t)\) 上的纤维）\(Z_t\subset\mathbb P^n_{\kappa(t)}\)，关于 \(\mathcal O_{\mathbb P^n}(1)|_{Z_t}\) 的 Hilbert 多项式恰好等于事先指定的 \(P\)。
+\end{enumerate}
+回顾\secref{g5:sec:3301}的分析，闭子概形之间的等价严格固定了在 \(\mathbb P^n_T\) 中的嵌入位置（即对应的饱和理想层完全相等），因此 \(\operatorname{Hilb}^P_{\mathbb P^n/k}(T)\) 直接就是闭子概形的\emph{集合}，底上态射 \(T'\to T\) 的拉回操作恰是将 \(Z\) 沿纤维积 \(Z\times_T T'\hookrightarrow\mathbb P^n_{T'}\) 拉回（平坦性与有限呈示性在换底下保持，每个几何纤维亦在域扩张下维持同一多项式 \(P\)）。
 
-由\cref{g5:thm:euler-hilbert-polynomial}，域上纤维的多项式可以用 \(\chi(Z,\mathcal O_Z(d))\) 计算。当 \(d\) 充分大时，这也是该纤维齐次坐标环在次数 \(d\) 的维数。固定 \(P\) 仍允许点相碰。例如在 \(\mathbb P^1_{k[u]}\) 中取方程 \(x_1(x_1-u x_0)=0\)。整个族都在 \(x_0\ne0\) 的图中，令 \(z=x_1/x_0\)，其坐标环以 \(1,z\) 为 \(k[u]\)-基。非零参数处是两个不同的点，零参数处是一个二重点，各纤维长度都为二，因而 \(P(d)=2\)。这两个点相碰时，按长度计数保留了平坦族经过的特殊纤维。
+\ProseParagraphBreak
+
+依据\cref{g5:thm:euler-hilbert-polynomial}，域上纤维 \(Z_t\) 的 Hilbert 多项式定义为所有整数 \(d\) 上可逆层扭转的 Euler 示性数 \(P(d)=\chi(Z_t,\mathcal O_{Z_t}(d))\)。只要 \(d\) 取到足够大，依据 Serre 消失定理，更高次上同调 \(H^i(Z_t,\mathcal O_{Z_t}(d))\ (i>0)\) 全部归零，此时 Euler 示性数直截了当退化为截面空间维数——或者等义地说，在次数 \(d\) 处纤维齐次坐标环 \(S_{\kappa(t)}/I_{Z_t}\) 的向量空间维数 \(\dim_{\kappa(t)}(S_{\kappa(t)}/I_{Z_t})_d\) 严密等于 \(P(d)\)。正因为如此，即使多个孤立点在参数移动下撞进同一处而发生重合，只要整体保持平坦，重合极限必须以幂零加厚维持同一个多项式 \(P(d)\)。例如在 \(\mathbb P^1_{k[u]}\) 中取单个齐次方程 \(x_1(x_1-u x_0)=0\)。整条曲线族完全避开了 \(x_0=0\)（因为在 \(x_0=0\) 上只能推出 \(x_1^2=0\)，故在射影坐标中该处为空），彻底落入标准仿射开图 \(x_0\ne 0\)；令 \(z=x_1/x_0\)，则整族坐标环是 \(k[u][z]/(z^2-uz)\)，显然以 \(1,z\) 为自由 \(k[u]\)-基！于是当 \(u\ne 0\) 时纤维由两个相异有理点 \(z=0,u\) 组成，而当 \(u=0\) 时极限收缩为长度依然等于 \(2\) 的重根闭子概形 \(\operatorname{Spec}k[z]/(z^2)\)，全部纤维一致享有常值多项式 \(P(d)=2\)。相反，若贸然考虑平庸却不平坦的方程 \(u x_1 = 0\)，在 \(u\ne 0\) 时切出一个点（\(P=1\)），在 \(u=0\) 时方程退化为零而突然爆出整条射影直线（\(P(d)=d+1\)），这样维数跳跃的非平坦族被 Hilbert 函子的定义直接排除在外。
 
 \subsection{Gotzmann 正则性与持久性}
 \label{g5:subsec:3302:02}
-对一个纤维的理想层 \(\mathcal I\)，若对所有 \(i>0\) 都有 \(H^i(\mathbb P^n,\mathcal I(r-i))=0\)，就称它是 \(r\)-正则的。Serre 消失定理允许对每个固定的理想层取足够大的 \(r\)。要把所有族放进同一个参数空间，却要在看到具体理想以前，仅由 \(n,P\) 选出这个整数；还要知道在含幂零元的基底上怎样检验后续次数。
+要想把所有共享同一多项式 \(P\) 的闭子概形 \(Z\subset\mathbb P^n_T\) 都放进一个统一的有限维 Grassmann 概形里，光知道“对每一条给定的曲线，次数充分大时高次上同调会消失”还远远不够！关键症结在于一致界与跨次控制：
+\begin{itemize}
+	\item \emph{一致性问题}：如果在看遍所有成员之前不知该如何挑一个共同有效的整数 \(r\)，就可能出现“曲线 A 需要取 \(r=5\)，更细扭曲的曲线 B 却需要取 \(r=500\)，曲线 C 甚至需要 \(r=50000\)”——果真如此，根本不存在单张有限维的草图能把所有对象一网打尽！
+	\item \emph{无穷降链到有限方程的问题}：退一步讲，哪怕手里终于选定了统一的临界次数 \(r\)，写下一个余维数为 \(P(r)\) 的商空间 \(S_r\twoheadrightarrow Q_r\) 之后，如果把它的核 \(\mathcal K_r\) 当成理想生成元拿去乘以任意多项式，凭什么能担保生成出来的 \(d\) 次商（对于无穷多个 \(d=r+1,r+2,r+3,\dots\) 甚至经过含幂零元测试基底！）全部恰巧仍然维持自由秩 \(P(d)\)、而不半路骤跌或裂出多余寄生分量？
+\end{itemize}
 
-设 \(B\) 是 \(k\)-代数，写 \(S_B=B[x_0,\ldots,x_n]\)。齐次理想 \(J\subset S_B\) 的饱和由一切满足 \((x_0,\ldots,x_n)^a f\subset J\)（某个 \(a\ge0\)）的齐次式 \(f\) 生成。饱和不改变 \(\operatorname{Proj}(S_B/J)\)：在 \(x_i\ne0\) 的图上可约去 \(x_i\) 的幂。反过来，若齐次式在每张图上都属于给定理想的局部化，对各 \(i\) 可取 \(a_i>0\) 使 \(x_i^{a_i}f\in J\)。次数足够大的每个单项式都含有这些幂中的一个，故 \(f\) 属于饱和。这样，一个闭子概形便确定了唯一的饱和齐次理想。
+\ProseParagraphBreak
+
+这正是 Castelnuovo--Mumford 正则性与 Gotzmann 定理出手解决的两大核心关卡。对射影空间 \(\mathbb P^n_K\)（\(K\) 为域）上的一个凝聚理想层 \(\mathcal I\)，若满足对所有严格正索引 \(i>0\) 一致成立上同调消失条件
+\[
+	H^i\bigl(\mathbb P^n_K,\, \mathcal I(r-i)\bigr) = 0,
+\]
+便称理想层 \(\mathcal I\) 具有 Castelnuovo--Mumford \(r\)-正则性（简称\term[CastelnuovoMumfordzhengzexing]{Castelnuovo--Mumford 正则性}[Castelnuovo--Mumford regularity]；按照标准移位规律，\(r\)-正则立即蕴涵它对一切更大整数 \(d\ge r\) 也自然 \((d)\)-正则；尤其当取 \(i=1,2,\dots\) 沿着超平面截面归纳时，\(r\)-正则一举推出两件决定性几何事实：\((a)\) 对一切 \(d\ge r\)，高次上同调 \(H^i(\mathbb P^n_K,\mathcal I(d))=0\ (i>0)\) 全清零，因此 \(S_{K,d}/I_d\) 的维数丝毫不差就等于 Hilbert 多项式值 \(P(d)\)；\((b)\) 扭转层 \(\mathcal I(r)\) 由整体截面生成，且对一切 \(d\ge r\) 的分次理想满足乘法满射 \(S_{K,1}\otimes_K I_d\twoheadrightarrow I_{d+1}\)）。
+
+\ProseParagraphBreak
+
+同时回想“饱和”与“理想截断”的精确关系（以此说明如何安全略去低次分量 \(d<r\)）。设 \(B\) 是任意 \(k\)-代数，写齐次多项式环 \(S_B=B[x_0,\ldots,x_n]\)。齐次理想 \(J\subset S_B\) 的饱和理想 \(J^{\mathrm{sat}}\) 由一切满足“存在某个幂次 \(a\ge 0\) 使得 \((x_0,\ldots,x_n)^a f\subset J\)”的齐次元素 \(f\) 共同构成。先验证一件基础事实：将任意齐次理想替换为它的饱和（或者反过来拿某个 \(r\) 把 \(J\) 低于 \(r\) 次的部分全砍掉只留截断理想 \(J_{\ge r}\)），都绝对不会改变由它定义出的闭子概形 \(\operatorname{Proj}_B(S_B/J)\subset\mathbb P^n_B\)！原因在标准开集上看得一清二楚：在开图 \(D_+(x_i)\) 中，分数化把 \(x_i\) 变成单位元，\(f/x_i^d\) 与 \(x_i^a f / x_i^{d+a}\) 代表完全相同的函数，故任何在全体 \(n+1\) 张开图 \(D_+(x_0),\dots,D_+(x_n)\) 上各自消没于 \(J[x_i^{-1}]_0\) 的元素，对应到每个坐标都会出现正整数 \(a_i\) 使 \(x_i^{a_i}f\in J\)；只要再取总指数大到每个单项式至少含有某个 \(x_i^{a_i}\)（如 \(a=\sum a_i\)），就确保 \((x_0,\ldots,x_n)^a f\subset J\)。由此可知，每个闭子概形 \(Z\subset\mathbb P^n_B\) 反向确定了唯一一条饱和齐次理想（在各仿射图上全体局部理想的零次化原像交），并且高次截断理想完全足够在后续构造里重建同一个闭子概形！
+
+\ProseParagraphBreak
+
+下面把作为本章两大深层外部输入之一的 Gotzmann 正则性与持久性定理以“一般底环族”的严格形式正面摆出：
 
 \begin{theorem}[Gotzmann 正则性与持久性定理的族形式]\label{g5:thm:hilbert-two-degree-persistence}
-	设 \(k\) 为域，\(n\ge0\) 为整数，\(P\) 是 \(\mathbb P^n_k\) 中子概形可取的 Hilbert 多项式。对任意 \(k\) 代数 \(B\)，记 \(S_B=B[x_0,\ldots,x_n]\)，\((S_B)_d\) 为其 \(d\) 次齐次部分。可以只依 \(n,P\) 选取一个整数 \(r\ge1\)，使下列结论成立。
+	设 \(k\) 为域，\(n\ge0\) 为整数，\(P\in\mathbb Q[t]\) 是 \(\mathbb P^n_k\) 中闭子概形可取的 Hilbert 多项式。对任意 \(k\)-代数 \(B\)，记 \(S_B=B[x_0,\ldots,x_n]\)，\((S_B)_d\) 为其 \(d\) 次齐次部分。则可以仅仅依靠环境维数 \(n\) 与多项式 \(P\)（完全独立于具体测试环 \(B\) 与子概形族 \(Z\)），统一选取一个正整数界 \(r\ge 1\)，使得下述三条结构性结论一并成立：
 	\begin{enumerate}
-		\item 对任一 \(k\) 代数 \(B\) 及平坦有限呈示族 \(Z\subset\mathbb P^n_B\)，若每个几何纤维的 Hilbert 多项式均为 \(P\)，记其饱和齐次理想为 \(I\)。各剩余域纤维的理想层均 \(r\)-正则。对每个 \(d\ge r\)，模 \((S_B)_d/I_d\) 局部自由、秩为 \(P(d)\)，其形成与任意换底相容，且 \(I_{d+1}=(S_B)_1 I_d\)。
-		\item 在任意域扩张 \(K/k\) 上，若 \(U\subset(S_K)_r\) 余维为 \(P(r)\)，则 \((S_K)_{r+1}/(S_K)_1U\) 的维数至多为 \(P(r+1)\)。
-		\item 对任意 \(k\)-代数 \(B\)，设 \(U\subset(S_B)_r\) 为局部直和因子，商局部自由、秩为 \(P(r)\)。以 \(U\) 生成齐次理想 \(J\)。若 \((S_B)_{r+1}/J_{r+1}\) 局部自由、秩为 \(P(r+1)\)，则对一切 \(d\ge r\)，\((S_B)_d/J_d\) 局部自由、秩为 \(P(d)\)，且 \(J_d\) 等于其饱和理想的 \(d\) 次部分。
+		\item 统一正则界与高次自由秩：对任意 \(k\)-代数 \(B\) 以及任一平坦有限呈示闭族 \(Z\subset\mathbb P^n_B\)（各几何纤维 Hilbert 多项式皆为 \(P\)），记其对应饱和齐次理想为 \(I\subset S_B\)。则每条纤维点处的理想层全部 Castelnuovo--Mumford \(r\)-正则；进一步，对一切高次 \(d\ge r\)，商模 \((S_B)_d/I_d\) 都是秩恰等于 \(P(d)\) 的局部自由 \(B\)-模，其形成过程严格与任意换底相容，且更高次理想分量完全由乘法逐步生成：\(I_{d+1}=(S_B)_1 I_d\)。
+		\item 单步极小增长下界（Macaulay--Gotzmann 界）：在任意域扩张 \(K/k\) 上，若 \(K\)-线性子空间 \(U\subset (S_K)_r\) 在 \((S_K)_r\) 中的余维恰好等于 \(P(r)\)，则经过一次式乘拓之后所得商空间 \((S_K)_{r+1}/(S_K)_1 U\) 的维数至多为 \(P(r+1)\)（换言之，核至少膨胀到把商维数压到 \(P(r+1)\) 以下）。
+		\item 相邻两次数的持久传递性：对任意 \(k\)-代数 \(B\)，设 \(U\subset (S_B)_r\) 是 \(B\)-模局部直和因子，使商 \((S_B)_r/U\) 为秩等于 \(P(r)\) 的局部自由 \(B\)-模；令 \(J\subset S_B\) 为子模 \(U\) 所生成的齐次理想。假如仅仅在紧邻的下一个次数 \(r+1\) 上，商模 \((S_B)_{r+1}/J_{r+1}\) 也是秩等于 \(P(r+1)\) 的局部自由 \(B\)-模，那么对所有更高次数 \(d\ge r\)，商模 \((S_B)_d/J_d\) 自动全盘保持局部自由且秩精准等于 \(P(d)\)，同时 \(J_d\) 已经毫无遗漏地等于其自身饱和理想的 \(d\) 次部分（\((J^{\mathrm{sat}})_d=J_d\)）。
 	\end{enumerate}
 \end{theorem}
-这里采用 Gotzmann 正则性与持久性定理的族版本\footnote{格尔德·戈茨曼（Gerd Gotzmann）在 Münster 研究了分次多项式理想的正则性界，后来又研究空间曲线的 Hilbert 概形。}。截断与饱和的对应、单个次数的增长界及相邻两次的持久性见\cite[定理3.6，第744页；引理4.1、命题4.2及式(20)，第750--751页]{HaimanSturmfels2004Multigraded}。第二项控制乘法的秩，第三项把两个次数上\emph{模的局部自由性}传给以后每个次数。以下用这三条建立参数空间和通用族。
+
+这里所援引的 Gotzmann 组合正则界与族形式的持久性定理是按纲要明确登记的深层代数输入\footnote{格尔德·戈茨曼（Gerd Gotzmann）在 Münster 研究了分次多项式理想的正则性界，后来又研究空间曲线的 Hilbert 概形。}（包含对饱和截断对应的精确刻画、单次乘法下界的 Macaulay--Gotzmann 型构造以及在任意基环上从次数 \(r,r+1\) 传递到全体更高次数的持久性证明，详细参见\cite[定理3.6，第744页；引理4.1、命题4.2及式(20)，第750--751页]{HaimanSturmfels2004Multigraded}）。从结构职责上看：第 (1) 项承诺所有满足条件的对象都同时装进同一个统一阈值 \(r\) 之后，无需漏掉任何高次突兀生成元；第 (2) 项为将在下一步施加“单向包含相容条件”时用维数不等式卡紧逼成同构准备武器；第 (3) 项则是那台真正的魔法引擎——只要在 \(r\) 和 \(r+1\) 两处相邻维度分别把商的秩锁定并守住局部自由，一切无穷多个更高次的局部自由性、平坦性与饱和性就会骨牌般自动坍塌落实，令构造再也不用多管第 \(r+2\) 次以上的一根毫毛！
 
 \subsection{Grassmann 参数空间}
 \label{g5:subsec:3302:03}
-写 \(s_d=\dim_k S_d=\binom{n+d}{n}\)，令 \(G_d\) 为参数化 \(S_d\) 的秩 \(P(d)\) 局部自由商的 Grassmann 概形。与\cref{g5:def:grassmannian}的子空间约定相联系，这个商由其秩 \(s_d-P(d)\) 的核确定。在 \(G_d\) 上有正合列
+既然所有待分类的闭子概形在固定阈值 \(r\) 之后，仅仅取决于“次数 \(r\) 处和次数 \(r+1\) 处的商模及其兼容性”，构造大舞台的骨架已经清晰显现。设 \(P\) 是上述定理所允许的 Hilbert 多项式，并固定由 \(n,P\) 算出的统一正则整数 \(r\)。对每个整数 \(d\ge r\)，记 \(s_d\coloneqq\dim_k S_d=\binom{n+d}{n}\)。按照\cref{g5:def:grassmannian}规定的子空间/局部自由商对应约定（把 \(S_d\) 中的余维 \(P(d)\) 子空间等同于 \(S_d\) 的秩 \(P(d)\) 局部自由商），令
+\[
+	G_d \coloneqq \operatorname{Gr}\bigl(s_d-P(d),\, S_d\bigr)
+\]
+为参数化自由向量空间 \(S_d\) 的全体秩 \(P(d)\) 局部自由商模（即核秩为 \(s_d-P(d)\) 的局部直和因子）的射影 Grassmann 概形。在参数空间 \(G_d\) 上天然挂着由通用核与通用商拼成的短正合列：
 \[
 	0\longrightarrow \mathcal K_d
 	\longrightarrow S_d\otimes_k\mathcal O_{G_d}
-	\xrightarrow{q_d}\mathcal Q_d\longrightarrow0 .
+	\xrightarrow{\ q_d\ }\mathcal Q_d\longrightarrow 0 .
 \]
-可以直接用商的基写出它的仿射图。从次数 \(d\) 的单项式中选出 \(P(d)\) 个，记作 \(B_d\)，要求它们在商中成基。其他每个单项式 \(w\) 的像便有唯一的展开 \(\sum_{b\in B_d}a_{bw}q_d(b)\)。这些 \(a_{bw}\) 可任取，因而给出一张仿射图。在图上，\(\mathcal K_d\) 以所有 \(w-\sum_{b\in B_d}a_{bw}b\) 为基。改选单项式时，在相应子式可逆的开集上用换基矩阵转换坐标。对于任一基底上的局部自由商，可在每个点附近作出上述选择，相同的商在交上给出同一换基关系。这既构造了 \(G_d\) 的通用商，也验证了它在非域基底上的参数意义。
 
-取 \(G=G_r\times_k G_{r+1}\)，将两组通用核与商拉回到 \(G\)，仍用相同记号。一个平坦族在这两个次数的商秩均已确定，故给出到 \(G\) 的态射。一个一般的态射 \(T\to G\) 分别给出次数 \(r\) 与 \(r+1\) 的局部自由商。若两个商来自同一个齐次理想，一次式乘上次数 \(r\) 的方程必然落在次数 \(r+1\) 的核中。
+\ProseParagraphBreak
+
+为什么任意测试概形（哪怕包含幂零元的厚基环 \(B\)）上的一组局部自由商就能精准对应一个到 \(G_d\) 的态射？把 Grassmann 概形的标准仿射开图写透，这一点就会具体得像算初等线性代数：从 \(S_d\) 的全体次数 \(d\) 单项式中任挑出一个包含 \(P(d)\) 个单项式的基底候选子集 \(B_d\)，考虑要求“这 \(P(d)\) 个单项式经商映射 \(q_d\) 送出后的像恰好组成靶模 \(\mathcal Q_d\) 一组局部自由基”的开子函子 \(U_{B_d}\subset G_d\)。只要其余每一个未入选的 \(d\) 次单项式 \(w\notin B_d\) 经过 \(q_d\) 投进去，用这组指定商基展开必定存在\emph{唯一}的一组基环系数 \(a_{bw}\)：
+\[
+	q_d(w) = \sum_{b\in B_d} a_{bw}\, q_d(b),
+\]
+换言之，核子模 \(\mathcal K_d|_{U_{B_d}}\) 恰恰以形如 \(w - \sum_{b\in B_d}a_{bw}b\)（\(w\notin B_d\)）的 \(s_d-P(d)\) 个显式线性元构成一组局部自由基！反过来，只要在这组待定系数 \((a_{bw})\) 中任填任意一个测试环 \(A\) 的元素（毫无任何额外方程约束），把这批元素生成的自由子模模掉，靶模依然以 \(B_d\) 为自由基，故每张图 \(U_{B_d}\) 都毫厘不爽地同构于一个维数为 \(P(d)(s_d-P(d))\) 的标准仿射空间。对于任意基底 \(T\) 上的任意局部自由秩 \(P(d)\) 商，在每一点邻域上由 Nakayama 引理总能挑出一组落入某张候选单项式集 \(B_d\) 的基底（从而局部落进 \(U_{B_d}\)）；当改挑另一套标准子集 \(B'_d\) 时，两个商基之间的过渡矩阵及其可逆行列式恰好严密粘合出不同仿射图之间的标准射影转换法则。这就既用初等显式坐标从头建成了通用商 \(q_d\)，也在任意幂零基底上提供了可随手验算的坐标矩阵。
+
+\ProseParagraphBreak
+
+现在把两相邻次数的数据摆到同一张桌面上：取乘积射影概形
+\[
+	G \coloneqq G_r \times_k G_{r+1},
+\]
+把第一因子的通用列 \(\mathcal K_r\to S_r\otimes\mathcal O\to \mathcal Q_r\) 与第二因子的通用列 \(\mathcal K_{r+1}\to S_{r+1}\otimes\mathcal O\to \mathcal Q_{r+1}\) 分别沿投影拉回到同一个乘积底空间 \(G\) 上（下文不另添拉回符号）。由\cref{g5:thm:hilbert-two-degree-persistence}的第 (1) 项可知，任何属于 Hilbert 函子 \(\operatorname{Hilb}^P_{\mathbb P^n/k}(T)\) 的平坦族 \(Z\)，在 \(r\) 和 \(r+1\) 两个次数上给出来的分次坐标商 \((S_T)_r/I_r\) 与 \((S_T)_{r+1}/I_{r+1}\) 皆局部自由且秩分别严格等于 \(P(r)\) 和 \(P(r+1)\)，因此唯一地诱导出一对分别落入 \(G_r\) 和 \(G_{r+1}\) 的态射——也就是唯一诱导出一个测试点 \(T\to G\)！反之，给定一个任意胡乱挑出的测试映射 \(T\to G\)，它无非在 \(T\) 上摆出彼此完全独立、互不相干的“\(r\) 次局部商”与“\(r+1\) 次局部商”——绝大部分点上，\(r\) 次核里的方程乘上一次坐标 \(x_i\) 根本没落在 \(r+1\) 次核里，两者压根儿不是从同一个齐次理想截出来的！下一小节就把这条必过的筛子写进显式多项式方程。
 
 \subsection{乘法相容给出的闭条件}
 \label{g5:subsec:3302:04}
-在 \(G\) 上把多项式乘法接到第二个商，得到向量丛同态
+怎样把“\(r\) 次核里的每一个方程乘以任意一次式后，必须掉入 \(r+1\) 次核内（从而在 \(r+1\) 次商里等于零）”准确地表述为 \(G=G_r\times_k G_{r+1}\) 上的概形级闭条件（在幂零基底上依然严格追踪一阶与高阶差错）？直接用通用核与通用商拼接出一条全局向量丛态射（等价于在局部自由模上指定一族全局截面）：
 \[
-	S_1\otimes_k\mathcal K_r
-	\xrightarrow{\ \mu\ } S_{r+1}\otimes_k\mathcal O_G
-	\xrightarrow{\ q_{r+1}\ }\mathcal Q_{r+1}.
+	\Phi:\; S_1\otimes_k\mathcal K_r \xrightarrow{\ \mu\ } S_{r+1}\otimes_k\mathcal O_G \xrightarrow{\ q_{r+1}\ } \mathcal Q_{r+1} .
 \]
-以复合的所有矩阵元生成理想层，得到闭子概形 \(H\subseteq G\)。换掉局部标架只是在矩阵两边乘可逆矩阵，故这些理想在交上相同。在上一小节的仿射图上，方程就是对每个 \(i\) 和每个基底外的 \(w\) 展开
+此处第一支映射 \(\mu(x_i\otimes f)=x_i f\) 只是多项式环里的天然乘法，第二支则是第二因子 Grassmann 概形的通用商映射。由于态射的源 \(S_1\otimes_k\mathcal K_r\) 与靶 \(\mathcal Q_{r+1}\) 都是 \(G\) 上有限秩的局部自由向量丛，在每个局部平凡化开片上，向量丛映射 \(\Phi\) 就是一块明确的多项式矩阵；把所有局部坐标片上这块矩阵的全部矩阵元收集起来生成理想层 \(\mathcal I_H\subset\mathcal O_G\)，即切出一个闭子概形 \(H\subseteq G\)！（为什么这样贴出的理想不随局部标架改变？因为换掉源或靶上的局部自由基，仅仅等价于在该矩阵两侧乘以可逆矩阵，而左右乘可逆矩阵绝对不改变矩阵全部元素所生成的理想！）
+
+\ProseParagraphBreak
+
+拿上一小节写出的标准单项式仿射图 \(U_{B_r}\times_k U_{B_{r+1}}\subset G\) 算上一遍，整套闭条件立即彻底落地为初等齐次多项式方程组：记图 \(U_{B_r}\) 里每个非基单项式 \(w\notin B_r\) 的核基生成元是 \(w-\sum_{b\in B_r}a_{bw}b\)，而图 \(U_{B_{r+1}}\) 里同样把每个非基 \(r+1\) 次单项式按 \(B_{r+1}\) 写成带有仿射坐标 \(c_{\tilde b,\tilde w}\) 的展开式。用第 \(i\) 个坐标变量 \(x_i\)（\(0\le i\le n\)）去乘核基元，投向商丛 \(\mathcal Q_{r+1}\)，矩阵元归零的方程便是：对每个 \(i\in\{0,\dots,n\}\) 及每个 \(w\notin B_r\)，
 \[
-	q_{r+1}(x_iw)-\sum_{b\in B_r}a_{bw}\,q_{r+1}(x_i b)=0 .
+	q_{r+1}(x_i w) - \sum_{b\in B_r} a_{bw}\, q_{r+1}(x_i b) = 0 \quad \text{在 } \mathcal Q_{r+1}|_{U_{B_{r+1}}} \text{ 中成立} .
 \]
-左边各项都用次数 \(r+1\) 的商基表示，逐坐标相等便是参数空间上的多项式方程。一个测试态射 \(T\to G\) 经过 \(H\)，当且仅当这些矩阵元在 \(\mathcal O_T\) 中为零。
+把式子左边的每一项通通用 \(B_{r+1}\) 中的基元与坐标 \(c_{\tilde b,\tilde w}\) 展开，再令 \(B_{r+1}\) 里各个基元之前的系数逐一等于零，得到的就是一组关于两张 Grassmann 图参数 \(a,c\) 的纯双线性二次多项式方程！一个任意测试态射 \(T\to G\) 能够通过闭子概形 \(H\) 分解，当且仅当将 \(a,c\) 映进 \(\mathcal O_T\) 后这一整组方程在环 \(\mathcal O_T\)（而不仅是其约化部分或剩余域！）内逐一严格为零。
 
-为什么只要求乘法像\emph{包含在}第二个核中就够了？在 \(H\) 上已有 \(\mu:S_1\otimes_k\mathcal K_r\to\mathcal K_{r+1}\)。在每个剩余域上，\(\mathcal K_{r+1}\) 在 \(S_{r+1}\otimes_k\mathcal O_H\) 中的纤维余维等于 \(\mathcal Q_{r+1}\) 的秩 \(P(r+1)\)。乘法的像包含在这个核中，故其余维至少为 \(P(r+1)\)。上一定理第二项给出相反的上界，因而余维恰为 \(P(r+1)\)。故在每个剩余域上该映射满射。其余核有限生成，逐茎用 Nakayama 引理便得 \(\mu\) 在 \(H\) 上满射。特别地，次数 \(r\) 的核生成的理想在下一次恰好给出 \(\mathcal K_{r+1}\)，商正是已经局部自由的 \(\mathcal Q_{r+1}\)。
+\ProseParagraphBreak
 
-\begin{example}\label{g5:exm:hilbert-incidence-one-point}
-	取 \(n=1,\ P=1\)，一个点的理想由一个一次式生成，此时可用 \(r=1\)。在 \(q_1(x_0)\)、\(q_2(x_0^2)\) 分别给出两个商的基的图上，记 \(q_1(x_1)\) 的系数为 \(a\)，记 \(q_2(x_0x_1),q_2(x_1^2)\) 的系数为 \(b,c\)。用 \(x_0,x_1\) 分别乘 \(x_1-a x_0\)，得到方程 \(b=a,\ c=ab\)。所以这张图上的相容商由一个参数 \(a\) 决定，它给出的点有坐标 \(x_1/x_0=a\)。在双数环上，\(a=b=0,\ c=\varepsilon\) 的剩余域点满足两个方程，但第二式在环内的误差是 \(\varepsilon\)。把方程作为理想施加在整个图上，就排除了这对不相容的商。
+这里藏着初学者极易纳闷的一步逻辑检验：上面的闭条件明明只要求乘法之像\emph{包含在}核 \(\mathcal K_{r+1}\) 里（即 \(\mu(S_1\otimes_k\mathcal K_r)\subseteq\mathcal K_{r+1}\)），凭什么敢断言一旦落进 \(H\) 之后，这批像竟然不多不少\emph{恰好满射}等于整座 \(\mathcal K_{r+1}\) 呢？答案巧妙无比，正是由 Gotzmann 定理第 (2) 项与 Nakayama 引理联手夹紧锁定的：
+\begin{enumerate}
+	\item 把态射限制到 \(H\) 的每一个剩余域点 \(h\in H\) 的纤维 \(\kappa(h)\) 上。在 \(H\) 上，乘法映射落入核里，所以已限制成为 \(\mu_h:\kappa(h)\otimes_k S_1\otimes_k(\mathcal K_r)_h \longrightarrow (\mathcal K_{r+1})_h\subset (S_{\kappa(h)})_{r+1}\)。
+	\item 已知靶空间 \((\mathcal K_{r+1})_h\) 在整个 \((S_{\kappa(h)})_{r+1}\) 中的余维精确等于 \(\operatorname{rk}\mathcal Q_{r+1}=P(r+1)\)。因为 \(\operatorname{im}(\mu_h)\) 包含于 \((\mathcal K_{r+1})_h\) 之内，它在 \((S_{\kappa(h)})_{r+1}\) 里的余维只能\emph{更大或相等}，即至少是 \(P(r+1)\)。
+	\item 然而此时此刻端出\cref{g5:thm:hilbert-two-degree-persistence}的第 (2) 项：因为 \((\mathcal K_r)_h\subset (S_{\kappa(h)})_r\) 恰恰是一个余维等于 \(P(r)\) 的线性子空间，该定理直接保证用一次式乘完后所得商空间 \((S_{\kappa(h)})_{r+1}/\operatorname{im}(\mu_h)\) 的维数\emph{至多}为 \(P(r+1)\)！
+\end{enumerate}
+两面不等式上下一夹，立即证明两个子空间余维相等，从而在每个点处的纤维映射 \(\mu_h\) 必为满射！再由局部自由模余核有限生成，对余核逐茎施用 Nakayama 引理，立刻推出在整个闭子概形 \(H\) 上，\(S_1\otimes_k\mathcal K_r\twoheadrightarrow\mathcal K_{r+1}\) 处处\emph{满射}！由此保证“拿次数 \(r\) 核生成齐次理想，它在次数 \(r+1\) 的分量精准等于现成的局部自由核 \(\mathcal K_{r+1}\)”，毫无任何错位或缝隙！
+
+\begin{example}[单点在射影直线上的兼容方程检验]\label{g5:exm:hilbert-incidence-one-point}
+	以最简单却极具揭示性的一维射影直线点参数为例，检验这组闭条件如何连幂零测试环一并滤净。取环境 \(n=1\)（\(S=k[x_0,x_1]\)）以及常数 Hilbert 多项式 \(P(d)=1\)（即 \(\mathbb P^1_k\) 里的单个有理点，理想由一个线性齐次式生成）。这里可取最小正阈值 \(r=1\)（\(P(1)=1,\ P(2)=1\)，\(s_1=2,\ s_2=3\)）。
+
+	在 \(G_1=\operatorname{Gr}(1,2)\) 与 \(G_2=\operatorname{Gr}(2,3)\) 上挑选最标准的一组仿射开片：设 \(q_1(x_0)\) 在 \(\mathcal Q_1\) 中成基（即 \(B_1=\{x_0\}\)），设 \(q_2(x_0^2)\) 在 \(\mathcal Q_2\) 中成基（即 \(B_2=\{x_0^2\}\)）。于是图上的局部坐标分别记录为：
+	\[
+		q_1(x_1) = a\,q_1(x_0),\qquad
+		q_2(x_0x_1) = b\,q_2(x_0^2),\qquad
+		q_2(x_1^2) = c\,q_2(x_0^2) .
+	\]
+	因而 \(\mathcal K_1\) 由 \(x_1 - a x_0\) 唯一生成。将两个一次生成元 \(x_0,x_1\) 分别乘上 \(x_1 - ax_0\) 再经 \(q_2\) 投往 \(\mathcal Q_2\)，令系数归零：
+	\begin{align*}
+		0 &= q_2\bigl(x_0(x_1-ax_0)\bigr) = (b-a)\,q_2(x_0^2),\\
+		0 &= q_2\bigl(x_1(x_1-ax_0)\bigr) = (c-ab)\,q_2(x_0^2).
+	\end{align*}
+	于是乘法相容闭条件写出来仅仅是两道显式代数方程：\(b=a\) 与 \(c=ab=a^2\)！它一笔切出那条由自由坐标 \(a\) 唯一决定的一维仿射直线，对应 \(\mathbb P^1_k\) 上以齐次比例 \([x_0:x_1]=[1:a]\) 移动的单点！如果拿双数环 \(D=k[\varepsilon]/(\varepsilon^2)\) 来做试探，令 \(a=b=0,\ c=\varepsilon\)，那么回到域层（模掉 \(\varepsilon\)）处所有三坐标全零、看起来好像满足兼容关系，可是在 \(D\)-环内部算第二式却产生非零误差 \(c-ab=\varepsilon\ne 0\)！把这组方程放进定义理想层 \(\mathcal I_H\)，就极其敏锐地封杀了一切沿伪一阶方向乱扭的不相容商。
 \end{example}
 
 \subsection{通用族的平坦性}
 \label{g5:subsec:3302:05}
-在 \(H\) 上以 \(\mathcal K_r\) 生成 \(\mathcal O_H[x_0,\ldots,x_n]\) 中的齐次理想 \(\mathcal J\)，记商为 \(\mathcal C\)。取相对 \(\operatorname{Proj}\) 得到闭子概形
-\[
-	\mathcal Z=\operatorname{Proj}_H\mathcal C\ \hookrightarrow\ \mathbb P^n_H .
-\]
-它在每个底仿射图上由有限多个 \(r\) 次式定义，故对 \(H\) 有限呈示。
+一切核心部件都已拼装完毕。现在正式亮出本节的主定理，随后列出验证思路并完成涵盖一般含幂零元测试基底的严格证明：
 
 \begin{theoremdefinition}\label{g5:thm:hilbert-projective-space-construction}
-	设 \(k\) 为域，\(n\ge0\)，\(P\) 为 \(\mathbb P^n_k\) 中子概形可取的 Hilbert 多项式，\(S=k[x_0,\ldots,x_n]\)。选取满足正则性界与持久性定理的整数 \(r\)，令 \(G_d\) 参数化 \(S_d\) 的秩 \(P(d)\) 局部自由商，\(\mathcal K_d,\mathcal Q_d\) 为其通用核与商。以乘法复合 \(S_1\otimes\mathcal K_r\to S_{r+1}\otimes\mathcal O\to\mathcal Q_{r+1}\) 为零的闭条件定义 \(H\subset G_r\times_kG_{r+1}\)；令 \(\mathcal J\) 为 \(\mathcal K_r\) 生成的齐次理想，\(\mathcal Z=\operatorname{Proj}_H(\mathcal O_H[x_0,\ldots,x_n]/\mathcal J)\)。则 \(H\) 在 \(k\) 上射影。\(\mathcal Z\to H\) 是平坦族，且对任意 \(k\)-概形 \(T\)，沿态射 \(T\to H\) 拉回 \(\mathcal Z\) 给出与 \(\operatorname{Hilb}^P_{\mathbb P^n/k}(T)\) 的自然双射。
-\end{theoremdefinition}
-\begin{proof}
-	两个 Grassmann 概形都由 Plücker 嵌入成为射影概形，乘积经 Segre 嵌入仍射影，闭子概形 \(H\) 因而射影。先在 \(H\) 的仿射开集 \(\operatorname{Spec}B\) 上检查通用族。记相应的分次商为 \(C\)。前两次商已经局部自由，由\cref{g5:thm:hilbert-two-degree-persistence}，每个 \(d\ge r\) 的 \(C_d\) 都是秩 \(P(d)\) 的局部自由 \(B\)-模。在 \(x_i\ne0\) 的图上，族的坐标环是
+	设 \(k\) 为域，\(n\ge0\) 为整数，\(P\in\mathbb Q[t]\) 为 \(\mathbb P^n_k\) 中闭子概形可取的 Hilbert 多项式，\(S=k[x_0,\ldots,x_n]\)。选取满足 Gotzmann 正则界与持久性定理（\cref{g5:thm:hilbert-two-degree-persistence}）的统一整数 \(r\ge 1\)，令 \(G_d\) 参数化 \(S_d\) 的秩 \(P(d)\) 局部自由商，\(\mathcal K_d,\mathcal Q_d\) 为其通用核与商。在乘积概形 \(G_r\times_k G_{r+1}\) 上以乘法复合态射 \(S_1\otimes_k\mathcal K_r\to S_{r+1}\otimes_k\mathcal O\to\mathcal Q_{r+1}\) 为零的矩阵元理想定义闭子概形 \(H\subset G_r\times_k G_{r+1}\)；在 \(H\) 的分次多项式层 \(\mathcal O_H[x_0,\ldots,x_n]\) 中取由 \(\mathcal K_r|_H\) 生成的齐次理想 \(\mathcal J\)，作相对射影谱
 	\[
-		(C[x_i^{-1}])_0
-		=\varinjlim\bigl(C_r\xrightarrow{x_i}C_{r+1}
-		\xrightarrow{x_i}C_{r+2}\longrightarrow\cdots\bigr).
+		\mathcal Z \coloneqq \operatorname{Proj}_H\bigl(\mathcal O_H[x_0,\ldots,x_n]/\mathcal J\bigr)
+		\hookrightarrow \mathbb P^n_H .
 	\]
-	这里 \(f\in C_d\) 代表分式 \(f/x_i^d\)，次数小于 \(r\) 的代表也可将分子分母同时乘以 \(x_i\) 的幂。滤过直极限保持张量积和模列的正合性，因此右边是平坦 \(B\)-模。各图给出 \(\mathcal Z\to H\) 的平坦性。逐次取剩余域时局部自由商的秩给出维数，故各几何纤维的 Hilbert 多项式均为 \(P\)。
+	则：
+	\begin{enumerate}
+		\item \(H\) 是基域 \(k\) 上的射影概形，\(\mathcal Z\to H\) 平坦、有限呈示，且各几何纤维的 Hilbert 多项式恰好等于 \(P\)；
+		\item 对于任意 \(k\)-概形 \(T\)，把参数态射 \(a:T\to H\) 映为其沿通用嵌入拉回所得的闭子概形 \(a^*\mathcal Z\subset\mathbb P^n_T\)，构成严格的自然双射
+		\[
+			\operatorname{Hom}_k(T,H)\xrightarrow{\ \sim\ }\operatorname{Hilb}^P_{\mathbb P^n/k}(T).
+		\]
+	\end{enumerate}
+\end{theoremdefinition}
 
-	现在给定 \(T\) 上的族。在 \(T\) 的每个仿射开集上，取其饱和理想的 \(r,r+1\) 次部分。它们在限制下相容，给出两个 Grassmann 商，乘法条件使相应态射唯一地经过 \(H\)。拉回通用族，在各仿射图上得到这份饱和理想高次截断的 \(\operatorname{Proj}\)：正则性界保证截断由 \(r\) 次部分生成。截去低次不改变各标准开集的坐标环，故恢复了原来的嵌入。反过来，从 \(T\to H\) 出发，所得分次商在高次局部自由，持久性保证饱和后 \(r,r+1\) 次的核不变。因此从拉回族取这两次的商，恰好恢复原来的态射。两边的构造都与换底相容，相对 \(\operatorname{Proj}\) 的换底由\cref{g5:thm:relative-proj-base-change}给出。
+动手校验两条主要难关的证明蓝图极为透彻：\emph{第一关（通用族平坦且纤维多项式等于 \(P\)）}，利用上一小节刚证得的乘法满射“\(r\) 次核正好生成 \(r+1\) 次核”，把问题扔进 Gotzmann 持久性定理（\cref{g5:thm:hilbert-two-degree-persistence}第 (3) 项），立即得知商理想在所有高次 \(d\ge r\) 全都局部自由、秩为 \(P(d)\)，再拿在局部图 \(D_+(x_i)\) 处坐标环化为自由模直极限 \((C[x_i^{-1}])_0=\varinjlim_d C_d\) 这一巧招推出平坦性；\emph{第二关（与抽象族双射且互逆）}，从 \(T\) 上的平坦族出发，依第 (1) 项截取出 \(r,r+1\) 次商诱导 \(T\to H\)，靠“高次截断不改写 \(\operatorname{Proj}\)”恢复原嵌入；反之从 \(T\to H\) 拉回 \(\mathcal Z\)，靠局部裂开与第 (3) 项保证所生理想依然与自身饱和一致，从而在 \(r,r+1\) 次读出的核分毫不差复原原先的分类态射！
+
+\begin{proof}
+	先检查环境概形的射影性：两个 Grassmann 概形 \(G_r,G_{r+1}\) 各自借助 Plücker 嵌入成为 \(k\) 上的射影概形，乘积概形经过 Segre 嵌入仍然射影，作为闭子概形的 \(H\subset G_r\times_k G_{r+1}\) 自然也对基域 \(k\) 射影。接着注意 \(\mathcal J\) 在 \(H\) 的每个仿射开片上只由局部自由有限秩核 \(\mathcal K_r\)（局部有 \(s_r-P(r)\) 个生成元）给出有限多个 \(r\) 次齐次生成元，故 \(\mathcal Z\to H\) 天然有限呈示。
+
+	下面在 \(H\) 的任意仿射开集 \(\operatorname{Spec}B\subset H\) 上局部检验平坦性与纤维多项式。记拉回至 \(B\) 的分次商代数为 \(C\coloneqq S_B/J\)（其中 \(J=\mathcal J(B)\) 由自由直和因子 \(U\coloneqq\mathcal K_r(B)\subset (S_B)_r\) 生成）。根据定义，\(C_r=(S_B)_r/U\) 就是通用商 \(\mathcal Q_r|_B\)，因而是局部自由秩 \(P(r)\) 的 \(B\)-模；再由\subsecref{g5:subsec:3302:04}刚刚确立的满射性，乘法映射把 \(S_1\otimes_k U\) 满射到次一步通用核 \(\mathcal K_{r+1}(B)\)，故 \(J_{r+1}=\mathcal K_{r+1}(B)\) 从而商 \(C_{r+1}=(S_B)_{r+1}/J_{r+1}\simeq\mathcal Q_{r+1}(B)\) 也是局部自由秩 \(P(r+1)\) 的 \(B\)-模！全部条件严密满足\cref{g5:thm:hilbert-two-degree-persistence}的第 (3) 项，于是立刻得出：对一切整数 \(d\ge r\)，\(C_d\) 全都是秩为 \(P(d)\) 的局部自由 \(B\)-模，且 \(J_d=(J^{\mathrm{sat}})_d\)。
+
+	怎样从全体高次分次模 \(C_d\ (d\ge r)\) 的局部自由性直接推出整张闭子概形 \(\mathcal Z|_{\operatorname{Spec}B}=\operatorname{Proj}_B(C)\) 对 \(B\) 平坦？盯紧第 \(i\) 个标准射影仿射开图 \(D_+(x_i)\subset\operatorname{Proj}_B(C)\) 的坐标环 \((C[x_i^{-1}])_0\)。在商代数 \(C\) 中把每个分数 \(f/x_i^d\)（\(f\in C_d\)）的分子分母同时反复乘以 \(x_i\)，所有度数低于 \(r\) 的代表都能升至度数不小于 \(r\) 的等价分数；并且两份分数相等当且仅当分子差在高次幂下乘以 \(x_i^m\) 归零，故有自然的模（也是 \(B\)-模过滤体系的）直极限等同：
+	\[
+		\bigl(C[x_i^{-1}]\bigr)_0
+		= \varinjlim\Bigl(C_r \xrightarrow{\ \cdot x_i\ } C_{r+1}
+		\xrightarrow{\ \cdot x_i\ } C_{r+2} \longrightarrow \cdots \Bigr).
+	\]
+	既然链上的每一个部件 \(C_d\ (d\ge r)\) 都是局部自由（因而是平坦的）\(B\)-模，而有向滤过直极限在代数范畴里严格保持任意有限正合列和张量积正合性，右端的直极限便自动是平坦 \(B\)-模！所有开图 \(D_+(x_i)\) 覆盖了整族 \(\mathcal Z|_{\operatorname{Spec}B}\)，故 \(\mathcal Z\to H\) 彻底平坦。至于每个几何纤维点 \(\bar h:\operatorname{Spec}K\to H\) 的 Hilbert 多项式：由相对 \(\operatorname{Proj}\) 与基变换的相容性（\cref{g5:thm:relative-proj-base-change}），纤维由 \(C\otimes_B K\) 的 \(\operatorname{Proj}\) 给出；而在所有高次 \(d\ge r\) 上，\((C\otimes_B K)_d \simeq C_d\otimes_B K\) 的维数正是局部自由秩 \(P(d)\)，因而该多项式与给定 \(P\) 在一切充分大整数上一致，作为多项式必全同等于 \(P\)！
+
+	最后构造并验证任意测试 \(k\)-概形 \(T\) 上的严格双射（两边各自在 Zariski 局部即可校核再粘合，不妨假定 \(T=\operatorname{Spec}A\) 仿射且一般态射再依唯一性拼回）：
+	\begin{itemize}
+		\item \emph{自家族 \(Z\subset\mathbb P^n_T\) 取回参数态射 \(T\to H\)}：设 \(Z\in\operatorname{Hilb}^P_{\mathbb P^n/k}(T)\)。在其对应齐次饱和理想 \(I\subset S_A\) 上应用 Gotzmann 定理第 (1) 项，知商 \((S_A)_r/I_r\) 与 \((S_A)_{r+1}/I_{r+1}\) 分别为秩 \(P(r),P(r+1)\) 的局部自由 \(A\)-模（且随仿射开集局限兼容），因而共同给出唯一的 Grassmann 参数态射 \(T\to G_r\times_k G_{r+1}\)。因 \(I\) 本身是齐次理想，一次式乘以 \(I_r\) 必然落入 \(I_{r+1}\) 中，故此态射矩阵元自动全零而唯一分解过闭子概形 \(H\)。拿它把通用嵌入 \(\mathcal Z\subset\mathbb P^n_H\) 拉回（再调用\cref{g5:thm:relative-proj-base-change}保证拉回与相对 \(\operatorname{Proj}\) 交换）：在 \(\mathbb P^n_T\) 上，由拉回核 \(I_r\) 所生成的齐次理想恰是截断部分 \(I_{\ge r}\)（依据第 (1) 项乘法生成性 \(I_{d+1}=(S_A)_1 I_d\)）；在开头已经确认过只保留高次截断完全不改变每个开图 \(D_+(x_i)\) 上的分式局部理想，所以拉回 \(\mathcal Z\times_H T\) 作为 \(\mathbb P^n_T\) 中的闭子概形与原来的 \(Z\) 一模一样！
+		\item \emph{自参数态射 \(a:T\to H\) 往回验证互逆}：取定测试态射 \(a:T\to H\)，造出拉回平坦族 \(Z'\coloneqq a^*\mathcal Z\subset\mathbb P^n_T\)（其中由\cref{g5:thm:relative-proj-base-change}，在 \(T=\operatorname{Spec}A\) 上定义 \(Z'\) 的商代数是 \((S_A)/(J'\text{ 由 }a^*\mathcal K_r\text{ 生成})\)）。注意到通用正合列 \(0\to\mathcal K_r\to S_r\otimes\mathcal O_H\to\mathcal Q_r\to 0\) 与 \(r+1\) 次正合列在 \(H\) 上各自的靶都是局部自由向量丛，因而短正合列本身 Zariski 局部分裂；沿着任意基变换 \(a:T\to H\) 拉回后正合性毫发不损（并且因拉回交换乘法满射，\(a^*\mathcal K_r\) 生成的一步高次分量依然正等于 \(a^*\mathcal K_{r+1}\)），于是对拉回理想 \(J'\subset S_A\) 在 \(r,r+1\) 处读出的商正是局部自由的 \(a^*\mathcal Q_r,a^*\mathcal Q_{r+1}\)。套用\cref{g5:thm:hilbert-two-degree-persistence}的第 (3) 项，立即立断 \(J'\) 在全部次数 \(d\ge r\) 上全与它的自身饱和理想相等！这意味着由 \(Z'\) 提取出的饱和理想 \((J')^{\mathrm{sat}}\) 在关键次数 \(r\) 与 \(r+1\) 处精准退回拉回核 \(a^*\mathcal K_r\) 与 \(a^*\mathcal K_{r+1}\)，从而从 \(Z'\) 读回参数态射必一模一样还原本来的 \(a:T\to H\)！
+	\end{itemize}
+	上述互逆构造在全局 \(T\) 的仿射覆盖上无缝粘合且天然顺从任意底变换 \(T'\to T\)，彻底完成一般测试基底上的代表性证明。
 \end{proof}
-若固定的环境是一个射影闭子概形 \(X\subset\mathbb P^n_k\)，还可在 \(H\) 上直接加入 \(Z\subseteq X_T\) 的条件。取 \(X\) 的齐次理想生成元 \(f_j\)，记其次数为 \(e_j\)，选 \(a\ge r\) 且 \(a\ge e_j\) 对所有 \(j\) 成立。要求每个 \(f_j\) 乘上每个 \(a-e_j\) 次单项式后，在通用向量丛 \(\mathcal C_a\) 中的像为零。这是有限多个截面的共同零概形。若这些方程成立，在 \(x_i\ne0\) 的图上由 \(x_i^{a-e_j}f_j=0\) 得到 \(f_j=0\)，故整族包含在 \(X_T\) 中。反之，包含在 \(X_T\) 中时，每个上述乘积属于拉回理想的饱和；饱和理想与拉回理想的次数 \(a\) 分量相同，因而这些截面全部为零。这样得到的闭子概形便表示 \(\operatorname{Hilb}^P_{X/k}\)。
+
+若把固定外围空间从射影空间 \(\mathbb P^n_k\) 换成任意给定的射影闭子概形 \(X\subset\mathbb P^n_k\)，代表函子 \(\operatorname{Hilb}^P_{X/k}\) 甚至无需推倒重来，可以直接在上述刚造出的射影空间 \(H\) 内按显式方程“再切一刀闭子概形”得到：记切出 \(X\subset\mathbb P^n_k\) 的齐次理想为有限个齐次生成元 \((f_1,\ldots,f_m)\)，各自次数记为 \(e_j=\deg f_j\)；挑出一个共同的高次数 \(a\) 同时满足 \(a\ge r\) 且对所有 \(j\) 成立 \(a\ge e_j\)。此时对于通用闭子概形 \(\mathcal Z\subset\mathbb P^n_H\) 的饱和/截断商层 \(\mathcal C_a\)（它是 \(H\) 上已经造好的有限秩局部自由向量丛！），要求“每一族纤维都全盘落在 \(X_T\) 内部”恰恰等价于对每个 \(j\) 以及任意 \(a-e_j\) 次齐次单项式 \(g\)，乘积截面 \(g f_j\) 投进 \(\mathcal C_a\) 的像都恒等于零！这一步不过是对有限个向量丛全局截面的共同零概形切出一个闭子概形 \(H_X\subseteq H\)：正向看，如果在每个图 \(D_+(x_i)\) 上由 \(x_i^{a-e_j} f_j=0\in\mathcal C_a\) 在分数化后约去 \(x_i^{a-e_j}\) 立即得 \(f_j=0\)，故拉回族必包含在 \(X_T\) 之内；逆向看，只要整族落入 \(X_T\) 之内，所有 \(g f_j\) 必然属于拉回理想在次数 \(a\ge r\) 处的饱和理想，而该次数理想恰等于自身饱和，故全体截面在 \(\mathcal C_a\) 中必归零。这就把任意射影概形 \(X/k\) 上的全部固定 Hilbert 多项式闭子概形一律装进了一个具体构造出来的射影闭子概形 \(\operatorname{Hilb}^P_{X/k}\)。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

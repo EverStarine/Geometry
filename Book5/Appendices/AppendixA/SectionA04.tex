@@ -4,20 +4,34 @@
 \section{有限域上的点数与 Weil 定理}
 \label{g5:sec:A04}
 
-把一条曲线约化到 \(\mathbb F_q\) 上，对每个 \(x\in\mathbb F_q\) 试解方程，可以数出它在这个域上的点。但约化曲线同时给出一整列数：在每个有限扩域上，都有一些原先看不见的点成为有理点。把这些数编入一个幂级数后，有限维线性代数就能控制整个序列。先从一个闭点在扩域后分裂成几个点说起。
+回到\cref{g5:exm:A01:elliptic-good-bad}中的椭圆曲线 \(E:y^2=x^3-x\)。把方程模 \(5\) 约化后，试遍五个横坐标，加上无穷远点，共有八个 \(\mathbb F_5\)-点。现在允许坐标取遍 \(\mathbb F_{25}\)，会多出多少个点？与篇首从模 \(5\) 提升到模 \(25\) 不同，这里仍有 \(5=0\)，却可以用到 \(\mathbb F_5\) 中没有的数，例如 \(2\) 的平方根。
 
-\subsection{局部 zeta 函数}
+\ProseParagraphBreak
+
+若每换一次域就从头试起，到了 \(\mathbb F_{5^r}\) 已有 \(5^r\) 个横坐标要试。能否从底域上的八个点推算出所有扩域上的点数？对这条椭圆曲线，答案是肯定的。关键在于各次扩域上的点，恰好是同一个变换的各次幂的不动点。先看一个点在什么条件下才会计入总数。
+
+\subsection{\texorpdfstring{局部 \(\zeta\) 函数}{局部 \GeometryPdfZeta{} 函数}}
 \label{g5:subsec:A04:01}
 
-设 \(q=p^f\)，其中 \(p\) 是素数，\(f\ge1\)。取 \(\mathbb F_q\) 上的分离有限型概形 \(X\)，记 \(N_r=\#X(\mathbb F_{q^r})\)。每个 \(N_r\) 都有限，因为 \(X\) 有有限仿射覆盖，而在每张仿射图上，有限多个代数生成元在有限域里只有有限多种取值。\(X\) 的\term[jubuzetahanshu]{局部 zeta 函数}[local zeta function]定义为形式幂级数
+设 \(q=p^f\)，其中 \(p\) 为素数，\(f\ge1\)。设 \(X\) 是 \(\mathbb F_q\) 上的分离有限型概形，对每个正整数 \(r\) 记 \(N_r=\#X(\mathbb F_{q^r})\)。每个 \(N_r\) 都有限，因为 \(X\) 可用有限张仿射开集覆盖，在每张图上只须给坐标环的有限多个生成元指定有限域中的值。
+
+\ProseParagraphBreak
+
+先看\secref{g5:sec:A01}中遇到的二次闭点。取 \(X=\operatorname{Spec}\mathbb F_{q^2}\)。一个 \(\mathbb F_{q^r}\)-点就是一个 \(\mathbb F_q\)-嵌入 \(\mathbb F_{q^2}\hookrightarrow\mathbb F_{q^r}\)。若 \(r\) 为奇数，这样的嵌入不存在。若 \(r\) 为偶数，则有两个嵌入，相差一次 \(q\) 次幂自同构。把这些点数排成级数，得到
+\[
+	2T^2+2T^4+2T^6+\cdots
+	=\frac{2T^2}{1-T^2}
+	=T\frac{\mathrm d}{\mathrm dT}\log\frac{1}{1-T^2}.
+\]
+这样，一个二次闭点的全部贡献就可以用因子 \((1-T^2)^{-1}\) 表示。若要使各个闭点的因子相乘，只须让乘积的对数导数乘以 \(T\) 后等于 \(\sum_{r\ge1}N_rT^r\)。由于 \(T\frac{\mathrm d}{\mathrm dT}\) 把 \(T^r\) 变为 \(rT^r\)，取对数时 \(T^r\) 的系数应是 \(N_r/r\)。于是定义 \(X\) 的\term[jubuzetahanshu]{局部 \(\zeta\) 函数}[local zeta function]为\symidx{\(Z(X,T)\)：有限域上概形的局部 \(\zeta\) 函数}
 \[
 	Z(X,T)=\exp\!\left(\sum_{r\ge1}N_r\,\frac{T^r}{r}\right)
 	\in 1+T\mathbb Q[[T]] .
 \]
-\symidx{\(Z(X,T)\)：有限域上概形的局部 zeta 函数}在整数环上的模型中固定素点并取它的有限域纤维，就得到该有限域纤维的 zeta 函数 \(Z(X_p,T)\)。下一个命题把点数按闭点的剩余域次数分组，由此解释指数中的 \(1/r\)。
+这里的指数和对数都是形式幂级数。若 \(X\) 是一个整模型在素数 \(p\) 处的纤维，\(Z(X,T)\) 就是这个模型在 \(p\) 处的局部因子。
 
 \begin{proposition}\label{g5:prop:zeta-closed-points}
-	记 \(|X|_{\mathrm{cl}}\) 为闭点集，\(d_x=[\kappa(x):\mathbb F_q]\)。则
+	设 \(X\) 是有限域 \(\mathbb F_q\) 上的分离有限型概形，记 \(N_r=\#X(\mathbb F_{q^r})\)。以 \(|X|_{\mathrm{cl}}\) 表示闭点集合，以 \(d_x=[\kappa(x):\mathbb F_q]\) 表示闭点 \(x\) 的次数。则对每个 \(r\ge1\) 有以下计数公式，且局部 \(\zeta\) 函数有相应的 Euler 乘积
 	\[
 		N_r=\sum_{\substack{x\in|X|_{\mathrm{cl}}\\ d_x\mid r}}d_x,
 		\qquad
@@ -25,81 +39,153 @@
 	\]
 \end{proposition}
 \begin{proof}
-	每个闭点的剩余域都是有限扩域。反过来，\(\mathbb F_{q^r}\)-值点的像的剩余域嵌入 \(\mathbb F_{q^r}\)，因而是有限扩域，这个像点在有限型 \(\mathbb F_q\)-概形中是闭点。给定闭点 \(x\)，剩余域 \(\mathbb F_{q^{d_x}}\) 正好在 \(d_x\mid r\) 时能嵌入 \(\mathbb F_{q^r}\)，并且有 \(d_x\) 个嵌入。这证明计数式，也说明每个给定次数的闭点只有有限多个。
+	在含闭点 \(x\) 的一张仿射图上，剩余域 \(\kappa(x)\) 是坐标环模一个极大理想的商。因此它作为 \(\mathbb F_q\)-代数有限生成，由\cref{g5:lem:zariski}知它是 \(\mathbb F_q\) 的有限扩张。反过来，任一 \(\mathbb F_{q^r}\)-点的像点 \(x\) 的剩余域能嵌入 \(\mathbb F_{q^r}\)。在每张含 \(x\) 的仿射图上，坐标环模相应素理想的商因而是有限整环，故为域。所以 \(x\) 在每张这样的图上都是闭点，在 \(X\) 中也是闭点。
 
-	对一个闭点的因子取形式对数，得到 \(\sum_{m\ge1} T^{m d_x}/m\)。把所有闭点的贡献相加，\(T^r\) 的系数就是 \(\sum_{d_x\mid r}d_x/r=N_r/r\)。每个系数都是有限和，常数项又已指定，取形式指数即得乘积式。
+	像为 \(x\) 的 \(\mathbb F_{q^r}\)-点与 \(\mathbb F_q\)-嵌入 \(\kappa(x)\hookrightarrow\mathbb F_{q^r}\) 一一对应。由有限域的子域结构，只有 \(d_x\mid r\) 时才有这样的嵌入。此时选定一个嵌入，再与 \(\kappa(x)\) 的 \(d_x\) 个 \(\mathbb F_q\)-自同构复合，就得到全部嵌入。对所有闭点求和便得第一个等式。
+
+	取 \(r=d\)，可见次数为 \(d\) 的闭点至多有 \(N_d/d\) 个。因而乘积中只有有限多个因子影响任一给定次数的系数。单个因子的对数为
+	\[
+		-\log(1-T^{d_x})=\sum_{m\ge1}\frac{T^{md_x}}{m}.
+	\]
+	写 \(r=md_x\)，这一项的系数就是 \(d_x/r\)。对所有闭点相加，\(T^r\) 的系数为 \(N_r/r\)。取形式指数便得第二个等式。
 \end{proof}
-例如对单个 \(d\) 次闭点 \(X=\operatorname{Spec}\mathbb F_{q^d}\)，\(Z(X,T)=(1-T^d)^{-1}\)。无论 \(d\) 多大，底拓扑空间始终只有一个点。区别来自它在代数闭包里有几种取值，以及这些取值在每次扩域后怎样排列。
+
+例如，若记次数为二的闭点数为 \(b\)，则 \(N_2=N_1+2b\)。在开头的椭圆曲线上，要求 \(\mathbb F_{25}\) 比 \(\mathbb F_5\) 多出多少个点，也就是要找出这些两两共轭的点共有多少对。
 
 \subsection{算术 Frobenius 与几何 Frobenius}
 \label{g5:subsec:A04:02}
 
-固定代数闭包 \(\bar k=\overline{\mathbb F}_q\)，记 \(\bar X=X\times_{\mathbb F_q}\bar k\)。算术 Frobenius 是 \(\sigma_q:a\mapsto a^q\)，几何 Frobenius 是 Galois 元素 \(F=\sigma_q^{-1}\)。在点集 \(X(\bar k)\) 上，\(\sigma_q\) 把一组坐标逐一取 \(q\) 次幂，每个 \(d\) 次闭点给出长度为 \(d\) 的循环。于是 \(\sigma_q^r\) 的不动点恰为 \(X(\mathbb F_{q^r})\)。取逆只把每个循环倒转，不改变不动点的数目。
+令 \(\bar k=\overline{\mathbb F}_q\)，\(\bar X=X\times_{\mathbb F_q}\bar k\)。域自同构 \(\sigma_q:a\mapsto a^q\) 称为算术 Frobenius。它在 \(X(\bar k)\) 上把点的坐标逐个取 \(q\) 次幂。因为 \(\bar k\) 中满足 \(a^{q^r}=a\) 的元素恰好组成 \(\mathbb F_{q^r}\)，所以
+\[
+	X(\mathbb F_{q^r})=\{P\in X(\bar k)\mid \sigma_q^r P=P\}.
+\]
+次数为 \(d\) 的闭点给出 \(d\) 个嵌入，它们在 \(\sigma_q\) 下恰好排成一个长为 \(d\) 的循环。这也解释了为什么只有在 \(d\mid r\) 时它们才计入 \(N_r\)。
 
 \ProseParagraphBreak
 
-还有一个作用在几何纤维上的态射。把 \(X\) 上的 \(q\) 次幂态射换底到 \(\bar k\)，得 \(\pi_q:\bar X\to\bar X\)。在仿射坐标环上，它把 \(h\otimes a\) 送到 \(h^q\otimes a\)，其中 \(h\) 来自 \(\mathbb F_q\) 上的坐标环，\(a\in\bar k\)。它固定底域标量，在几何点上仍给出逐坐标的 \(q\) 次幂。取常值系数后，\(\pi_q^*\) 在平展上同调上等于 Galois 元素 \(F\) 的作用，两种描述的识别见\cite[《Rapport sur la formule des traces》第1.1、1.8节，第77、80--81页]{Deligne1977SGA4Half}。因而迹公式里出现的是几何 Frobenius。仅从不动点集合看不出这个取逆，在上同调里则可以直接检查。对 \(\ell\ne p\)，\(\sigma_q\) 在单位根上按 \(q\) 次幂作用，故 \(F\) 在 \(\mathbb Q_\ell(1)\) 上乘以 \(q^{-1}\)，在 \(\mathbb Q_\ell(-1)\) 上乘以 \(q\)。这与\cref{g5:prop:p1-geometric-adic-cohomology}中射影直线的二次群相符。
+几何 Frobenius 是 Galois 群中的逆元 \(F=\sigma_q^{-1}\)。把每个循环反向，\(r\) 次幂的不动点不变。可是一个线性算子与它的逆未必有相同的迹。若用上同调上的迹数点，究竟该用哪一个方向？
+
+\ProseParagraphBreak
+
+先把 \(X\) 上的 \(q\) 次幂态射换底到 \(\bar k\)，得到 \(\bar k\)-态射 \(\pi_q:\bar X\to\bar X\)。它在几何点上也把坐标取 \(q\) 次幂。另记 \(s_q\) 为从底域自同构 \(\sigma_q\) 得到的概形自同构 \(\mathrm{id}_X\times\operatorname{Spec}(\sigma_q)\)。在 \(X\) 的仿射开集 \(\operatorname{Spec}A\) 上比较两者对函数的拉回，得
+\[
+	\pi_q^*(h\otimes a)=h^q\otimes a,\qquad
+	s_q^*(h\otimes a)=h\otimes a^q
+	\qquad(h\in A,\ a\in\bar k).
+\]
+两者复合时，\(h\otimes a\) 变为 \(h^q\otimes a^q=(h\otimes a)^q\)。这就是 \(\bar X\) 上的绝对 Frobenius 迭代 \(f\) 次的结果。
+
+\ProseParagraphBreak
+
+取素数 \(\ell\ne p\)。在常系数 \(\mathbb Q_\ell\) 的平展上同调上，绝对 Frobenius 的拉回为恒等，而 \(s_q^*\) 给出算术 Frobenius 的 Galois 作用。因此
+\[
+	\pi_q^*s_q^*=\mathrm{id},\qquad
+	\pi_q^*=(s_q^*)^{-1}=F .
+\]
+这一比较也适用于下面的紧支撑上同调，见\cite[《Rapport sur la formule des traces》第1.1、1.8节，第77、80--81页]{Deligne1977SGA4Half}。可见，对点的坐标取 \(q\) 次幂的几何态射，拉回上同调类时给出的恰是几何 Frobenius。
+
+\ProseParagraphBreak
+
+可用\cref{g5:prop:p1-geometric-adic-cohomology}检验方向。算术 Frobenius 把每个 \(\ell^m\) 次单位根 \(\zeta\) 送到 \(\zeta^q\)，故在 Tate 扭转 \(\mathbb Q_\ell(1)\) 上乘以 \(q\)。几何 Frobenius 在这个空间上乘以 \(q^{-1}\)，在对偶空间 \(\mathbb Q_\ell(-1)\) 上就乘以 \(q\)。后者恰是射影直线的二次上同调，因而 \(F^r\) 在这一维空间上的迹是 \(q^r\)。
 
 \subsection{Grothendieck–Lefschetz 迹公式}
 \label{g5:subsec:A04:03}
 
-当 \(X\) 非固有时，比较点数要用\term[jinzhichengpingzhanshangtongdiao]{紧支撑平展上同调}[compactly supported étale cohomology]。取几何纤维 \(\bar X\) 到固有概形 \(Y\) 的开浸入 \(j:\bar X\hookrightarrow Y\) 作为紧化，可在 \(Y\) 上对沿 \(j\) 延零的系数层取上同调。对 \(\mathbb Z/\ell^m\mathbb Z\) 各层作此构造，再按\subsecref{g5:subsec:3504:07}的系数约定取相容极限并有理化，记为 \(H_c^i(\bar X,\mathbb Q_\ell)\)\symidx{\(H_c^i(\bar X,\mathbb Q_\ell)\)：带紧支撑的有理 \(\ell\) 进平展上同调}。紧支撑理论保证此群与紧化的选择无关。若 \(X\) 固有，可取恒等嵌入，便得到普通上同调。
+射影直线在 \(\mathbb F_{q^r}\) 上有 \(q^r+1\) 个点。去掉无穷远点后，点数应当减一。若要上同调上的交错迹也能随之减一，可以把开集上的常值层延零到射影直线。这样在无穷远点的茎为零，而原来常值层在该点的茎恰好有一维。
+
+\ProseParagraphBreak
+
+一般地，设 \(X\) 是 \(\mathbb F_q\) 上的分离有限型概形。由 Nagata 紧化定理，可在 \(\mathbb F_q\) 上把 \(X\) 开嵌入一个固有概形 \(Y\)。换底到 \(\bar k\) 后记开嵌入为 \(j:\bar X\hookrightarrow\bar Y\)。对 \(\Lambda_m=\mathbb Z/\ell^m\mathbb Z\)，先求延零层 \(j_!\underline{\Lambda_m}\) 的上同调，再按\subsecref{g5:subsec:3504:07}的约定取极限，得到\term[jinzhichengpingzhanshangtongdiao]{紧支撑平展上同调}[compactly supported étale cohomology]
+\[
+	H_c^i(\bar X,\mathbb Q_\ell)=
+	\left(\varprojlim_m H^i_{\mathrm{\acute et}}(\bar Y,j_!\underline{\Lambda_m})\right)
+	\otimes_{\mathbb Z_\ell}\mathbb Q_\ell .
+\]\symidx{\(H_c^i(\bar X,\mathbb Q_\ell)\)：带紧支撑的有理 \(\ell\) 进平展上同调}
+所得的群与紧化的选取无关。若 \(X\) 固有，可取 \(Y=X\)，便得到普通的平展上同调。
 
 \begin{theorem}[Grothendieck 迹公式]\label{g5:thm:finite-field-trace}
-	设 \(X\) 是 \(\mathbb F_q\) 上的非空分离有限型概形，\(d=\dim X\)，\(\ell\ne p\) 为素数。各 \(H_c^i(\bar X,\mathbb Q_\ell)\) 有限维，在 \(i>2d\) 时为零。对每个 \(r\ge1\)，
+	设 \(q\) 是素数 \(p\) 的正整数次幂，\(X\) 是 \(\mathbb F_q\) 上的非空分离有限型概形，\(d=\dim X\)。取素数 \(\ell\ne p\)，记 \(\bar X=X\times_{\mathbb F_q}\overline{\mathbb F}_q\)，\(F\) 为几何 Frobenius。则 \(H_c^i(\bar X,\mathbb Q_\ell)\) 是有限维 \(\mathbb Q_\ell\)-向量空间，在 \(i>2d\) 时为零。对每个整数 \(r\ge1\)，有
 	\[
 		\#X(\mathbb F_{q^r})
 		=\sum_{i=0}^{2d}(-1)^i
 		\operatorname{Tr}\!\left(F^r\mid H_c^i(\bar X,\mathbb Q_\ell)\right).
 	\]
 \end{theorem}
-这里采用紧支撑有限性定理与 Frobenius 迹公式。有限维性及维数界见\cite[第1.3节，第274页]{Deligne1974WeilI}，迹公式见\cite[《Rapport sur la formule des traces》第2.10节、定理3.1与3.2，第84--86页]{Deligne1977SGA4Half}。将该定理用于 \(\mathbb F_{q^r}\) 时，相应的 Frobenius 正好是 \(F^r\)，所以同一组线性变换便给出了全部扩域上的点数。
+
+有限维性与消失范围见\cite[第1.3节，第274页]{Deligne1974WeilI}，迹公式及证明见\cite[《Rapport sur la formule des traces》第2.10节、定理3.1与3.2，第84--86页]{Deligne1977SGA4Half}。从 \(\mathbb F_q\) 换到 \(\mathbb F_{q^r}\) 后，代数闭包仍可取 \(\bar k\)，而几何 Frobenius 换成了 \(F^r\)。所以求所有的 \(N_r\)，只须知道有限多个线性算子的各次幂的迹。
 
 \ProseParagraphBreak
 
-令 \(P_{i,c}(T)=\det(1-TF\mid H_c^i(\bar X,\mathbb Q_\ell))\)。要由迹恢复行列式，可在系数域的代数闭包上将矩阵上三角化。一个对角元 \(\alpha\) 在第 \(r\) 次幂的迹中贡献 \(\alpha^r\)，在行列式中贡献 \(1-\alpha T\)。把这些式子代入 \(-\log(1-\alpha T)=\sum_{r\ge1}\alpha^rT^r/r\)，即得
+先检验去掉无穷远点的例子。在 \(\mathbb P^1_{\bar k}\) 上，记 \(j\) 为仿射直线的开嵌入，\(i\) 为无穷远点的闭嵌入。逐个几何茎考察限制映射，得到短正合列
+\[
+	0\longrightarrow j_!\underline{\Lambda_m}\longrightarrow
+	\underline{\Lambda_m}\longrightarrow i_*\underline{\Lambda_m}
+	\longrightarrow0 .
+\]
+在零次上同调上，常值截面限制到无穷远点给出同构 \(\Lambda_m\to\Lambda_m\)。单点没有正次上同调，而射影直线的一次群为零，见\cref{g5:prop:p1-geometric-adic-cohomology}的证明。于是长正合列给出 \(H_c^0=H_c^1=0\)，从二次起，仿射直线的紧支撑上同调与射影直线的普通上同调同构。取极限并张量 \(\mathbb Q_\ell\)，只剩 \(H_c^2\simeq\mathbb Q_\ell(-1)\)。因此交错迹恰为 \(q^r\)，少掉的 \(1\) 正是射影直线零次群的贡献。
+
+\ProseParagraphBreak
+
+怎样从这些迹求出 \(Z(X,T)\)？记 \(P_{i,c}(T)=\det(1-TF\mid H_c^i(\bar X,\mathbb Q_\ell))\)。在 \(\overline{\mathbb Q}_\ell\) 上将算子化成上三角阵，每个对角元 \(\alpha\) 对 \(\operatorname{Tr}(F^r)\) 贡献 \(\alpha^r\)，在行列式中给出因子 \(1-\alpha T\)。由 \(-\log(1-\alpha T)=\sum_{r\ge1}\alpha^r T^r/r\)，可得
+\[
+	\log Z(X,T)=\sum_{i=0}^{2d}(-1)^i\bigl(-\log P_{i,c}(T)\bigr).
+\]
+对两边取形式指数，得到
 \begin{equation}\label{g5:eq:zeta-determinants}
 	Z(X,T)=\prod_{i=0}^{2d}P_{i,c}(T)^{\,(-1)^{i+1}} .
 \end{equation}
-右边首先是在 \(\mathbb Q_\ell(T)\) 中的有理函数。它也属于 \(\mathbb Q(T)\)。事实上，由闭点乘积，\(Z\) 的幂级数展开具有整数系数。若有一个常数项为 \(1\) 的 \(\ell\)-进系数分母，使它与 \(Z\) 的乘积在某一次数以后系数全为零，那么固定分母的次数和这个截断次数，对未知分母系数所列的就是一组有理线性方程。这些方程的增广行向量属于有限维有理向量空间，可取有限多行作基。该有限方程组在 \(\mathbb Q_\ell\) 中有解，故系数矩阵与增广矩阵在该域上的秩相等。矩阵的秩在扩域下保持，于是在 \(\mathbb Q\) 中行化简也得到解，乘得的分子便有有理系数。
+因此偶数次给出分母，奇数次给出分子。一个特征值 \(\alpha\) 所对应的因子在 \(T=\alpha^{-1}\) 处为零。若分子与分母有公因子，约分后这个根也可能消失。
 
 \ProseParagraphBreak
 
-紧支撑在仿射直线上已有可见的效果。在 \(\mathbb P^1\) 中取开集 \(\mathbb A^1\) 和补点 \(\infty\)。记开嵌入为 \(j\)，补点的闭嵌入为 \(i\)。对每个 \(\Lambda_m=\mathbb Z/\ell^m\mathbb Z\)，从射影直线上的常值层限制到补点的直像层，核是开集上常值层的延零 \(j_!\underline{\Lambda_m}\)。所得长正合列在零次有同构 \(\Lambda_m\to\Lambda_m\)，而补点的正次数群全为零。由\cref{g5:prop:p1-geometric-adic-cohomology}的有限层计算，\(\mathbb A^1_{\bar k}\) 的有限系数紧支撑群只在二次非零。取逆极限并有理化，得到该次群为 \(\mathbb Q_\ell(-1)\)。故迹公式给出 \(q^r\)，恰好等于一个仿射坐标的取值数。被删去的无穷远点正好使零次那一项消失。
+式\eqref{g5:eq:zeta-determinants}先给出 \(Z(X,T)\in\mathbb Q_\ell(T)\)。能否把系数换成有理数？由闭点乘积公式，写 \(Z(X,T)=\sum_{n\ge0}a_nT^n\)，则每个 \(a_n\) 都是整数。若一个常数项为一的分母 \(1+c_1T+\cdots+c_sT^s\) 能使乘积的次数至多为 \(m\)，其中可取 \(m\ge s\)，则
+\[
+	c_1a_{n-1}+\cdots+c_sa_{n-s}=-a_n\qquad(n>m).
+\]
+反之，这些等式也足以保证乘积为多项式。由式\eqref{g5:eq:zeta-determinants}，可选定 \(s,m\) 使方程组在 \(\mathbb Q_\ell\) 中有解。把右端也计入每一行，所得增广行向量都在 \(\mathbb Q^{s+1}\) 中，故只须保留其中张成同一空间的有限多行。对此有限方程组作有理数上的消元。若出现矛盾，在 \(\mathbb Q_\ell\) 中也会矛盾，故存在有理解。由此得到有理系数的分母和分子，证明了 \(Z(X,T)\in\mathbb Q(T)\)。
 
 \subsection{Weil 定理}
 \label{g5:subsec:A04:04}
 
-对一般 \(X\)，交错乘积可能约去分子、分母中的共同因子。光滑固有时，各次上同调的 Frobenius 特征值可以按复绝对值分开。若一个非零代数数 \(\alpha\) 的每个复共轭的绝对值均为 \(q^{w/2}\)，就称它相对于 \(q\) \term[quanzhongchun]{纯为权 \(w\)}[pure of weight \(w\)]。这里检验的是特征值作为代数数的所有复共轭，而 \(\ell\) 只用来构造承载它的上同调群。
-
-\begin{theorem}\label{g5:thm:weil-smooth-proper-weights}
-	设 \(X/\mathbb F_q\) 光滑、固有且几何连通，维数为 \(d\)。对每个 \(i\)，多项式
-	\[
-		P_i(T)=\det(1-TF\mid H^i_{\mathrm{\acute et}}(\bar X,\mathbb Q_\ell))
-	\]
-	属于 \(\mathbb Z[T]\)，且与 \(\ell\ne p\) 的选择无关。若写 \(P_i(T)=\prod_j(1-\alpha_{ij}T)\)，则各 \(\alpha_{ij}\) 是代数整数，纯为权 \(i\)。
-\end{theorem}
-这一外部定理的射影版本见\cite[定理1.6，第276页]{Deligne1974WeilI}，光滑固有版本见\cite[推论3.3.9，第207页]{Deligne1980WeilII}。相邻次数的绝对值相差因子 \(\sqrt q\)，所以在\eqref{g5:eq:zeta-determinants}中，偶数次给出的极点与奇数次给出的零点不会抵消。线性因子的根是 \(\alpha_{ij}^{-1}\)，它的复绝对值是 \(q^{-i/2}\)。
+由扩域点数可以求出 \(Z(X,T)\)。反过来，能从中分别读出各次上同调的维数吗？要做到这一点，须能判断每个因子 \(1-\alpha T\) 来自哪一次，还须保证约分时没有丢失因子。光滑固有情形下，这两个问题都能用 \(\alpha\) 的复绝对值回答。
 
 \ProseParagraphBreak
 
-在同一光滑固有情形，平展 Poincaré 对偶给出 \(F\)-等变完美配对
+设 \(\alpha\) 是非零代数数，\(w\) 是整数。如果对每个嵌入 \(\iota:\mathbb Q(\alpha)\hookrightarrow\mathbb C\) 都有 \(\lvert\iota(\alpha)\rvert=q^{w/2}\)，就称 \(\alpha\) 相对于 \(q\) \term[quanzhongchun]{纯为权 \(w\)}[pure of weight \(w\)]。
+
+\begin{theorem}\label{g5:thm:weil-smooth-proper-weights}
+	设 \(X\) 是有限域 \(\mathbb F_q\) 上光滑、固有、几何连通的 \(d\) 维概形，\(\bar X=X\times_{\mathbb F_q}\overline{\mathbb F}_q\)，\(F\) 为几何 Frobenius。取不整除 \(q\) 的素数 \(\ell\)。对每个 \(0\le i\le 2d\)，多项式
+	\[
+		P_i(T)=\det\bigl(1-TF\mid H^i_{\mathrm{\acute et}}(\bar X,\mathbb Q_\ell)\bigr)
+	\]
+	属于 \(\mathbb Z[T]\)，且与 \(\ell\) 的选择无关。写 \(P_i(T)=\prod_j(1-\alpha_{ij}T)\)，则各特征值 \(\alpha_{ij}\) 都是代数整数，且纯为权 \(i\)。
+\end{theorem}
+
+射影情形见\cite[定理1.6，第276页]{Deligne1974WeilI}，光滑固有情形见\cite[推论3.3.9，第207页]{Deligne1980WeilII}。原文采用特征多项式 \(Q_i(t)=\det(tI-F\mid H^i)\)，其中 \(H^i=H^i_{\mathrm{\acute et}}(\bar X,\mathbb Q_\ell)\)。记 \(b_i=\dim H^i\)，则 \(P_i(T)=T^{b_i}Q_i(1/T)\)。因 \(F\) 可逆，\(\deg P_i=b_i\)。在复数域上，\(P_i\) 的根全在半径 \(q^{-i/2}\) 的圆周上。不同次数对应不同的半径，故各次因子不会相消。把 \(Z(X,T)\) 的零点与极点按绝对值分组，计入重数，就能读出每个 Betti 数 \(b_i\)。
+
+\ProseParagraphBreak
+
+纯性分开了不同次数，对偶则把互补的两个次数联系起来。在上述假设下，平展 Poincaré 对偶给出与几何 Frobenius 作用相容的完美杯积配对
 \[
 	H^i_{\mathrm{\acute et}}(\bar X,\mathbb Q_\ell)
 	\times H^{2d-i}_{\mathrm{\acute et}}(\bar X,\mathbb Q_\ell)
 	\longrightarrow H^{2d}_{\mathrm{\acute et}}(\bar X,\mathbb Q_\ell)
 	\simeq\mathbb Q_\ell(-d).
 \]
-这用到的迹映射与杯积对偶取自\cite[第VI章定理11.1及推论11.2，第276页]{Milne1980Etale}，将相容的可逆有限系数配对取极限并张量 \(\mathbb Q_\ell\) 即为这里的形式。几何连通性给出 \(P_0(T)=1-T\)，迹映射给出 \(P_{2d}(T)=1-q^dT\)。若 \(d>0\)，这两项已经说明最高阶点数项与常数项从何而来。
+有限系数下的迹映射与对偶见\cite[第VI章定理11.1及推论11.2，第276页]{Milne1980Etale}，取逆极限后再张量 \(\mathbb Q_\ell\) 得到这里的配对。由几何连通性，\(H^0=\mathbb Q_\ell\)，其上的 \(F\) 为恒等。又因 \(F\) 在 \(\mathbb Q_\ell(-d)\) 上乘以 \(q^d\)，有 \(P_0(T)=1-T,\ P_{2d}(T)=1-q^dT\)。
 
 \ProseParagraphBreak
 
-记 \(b_i=\deg P_i\)，\(\chi=\sum_i(-1)^i b_i\)。对偶配对把第 \(2d-i\) 次的表示识别为第 \(i\) 次的对偶再扭转 \((-d)\)。因此第 \(i\) 次的每个 \(\alpha\) 与第 \(2d-i\) 次的 \(q^d/\alpha\) 配对，重数相同。把 \(T\) 换成 \(1/(q^dT)\) 时，
+一般地，配对给出 \(H^{2d-i}\simeq (H^i)^\vee\otimes\mathbb Q_\ell(-d)\)，故 \(H^i\) 上的特征值 \(\alpha\) 在 \(H^{2d-i}\) 上对应 \(q^d/\alpha\)，重数相同。怎样在 \(Z(X,T)\) 中看出这层对称？希望把 \(1-\alpha T\) 换成 \(1-(q^d/\alpha)T\)，这就提示我们用 \(1/(q^dT)\) 代替 \(T\)。事实上，
 \[
 	1-\frac{\alpha}{q^dT}
 	=-\frac{\alpha}{q^dT}\left(1-\frac{q^d}{\alpha}T\right).
 \]
-各次将括号里的因子重排回原来的交错乘积，余下的 \(T\) 的幂为 \(T^\chi\)。于是存在非零有理常数 \(c\)，使 \(Z(X,1/(q^dT))=cT^\chi Z(X,T)\)。连续作两次变量替换，得到 \(c^2=q^{d\chi}\)，这就给出函数方程
+由于 \(i\) 与 \(2d-i\) 同奇偶，括号中的因子按式\eqref{g5:eq:zeta-determinants}相乘，仍得 \(Z(X,T)\)。括号外的因子各含一个 \(T^{-1}\)，合起来 \(T\) 的指数为
+\[
+	-\sum_{i=0}^{2d}(-1)^{i+1}b_i=\sum_{i=0}^{2d}(-1)^ib_i=\chi,
+\]
+其中 \(\chi\) 是 Euler 示性数。因此存在非零常数 \(c\)，使得 \(Z(X,1/(q^dT))=cT^\chi Z(X,T)\)。再作一次同样的代换，得到 \(Z(X,T)=c^2q^{-d\chi}Z(X,T)\)。故 \(c^2=q^{d\chi}\)，得到函数方程
 \[
 	Z\!\left(X,\frac{1}{q^dT}\right)
 	=\pm q^{d\chi/2}T^\chi Z(X,T).
@@ -108,28 +194,93 @@
 \subsection{射影直线与椭圆曲线的点数}
 \label{g5:subsec:A04:05}
 
-射影直线在 \(\mathbb F_{q^r}\) 上有 \(q^r\) 个仿射点和一个无穷远点，所以 \(N_r=1+q^r\)。代入定义得到 \(Z(\mathbb P^1,T)=1/((1-T)(1-qT))\)。从上同调一侧出发，\cref{g5:prop:p1-geometric-adic-cohomology}给出零次和二次的特征值 \(1,q\)，一次群为零。这再次得到同一有理函数。若换成光滑固有几何连通曲线 \(C\)，零次与二次的贡献仍是 \(1+q^r\)，一次群则给出一项误差。设一次群的维数为 \(b_1\)。由纯性，其 \(b_1\) 个特征值在任一复嵌入下都有绝对值 \(\sqrt q\)。于是对所有 \(r\ge1\)，
+在射影直线 \(\mathbb P^1_{\mathbb F_q}\) 上，逐点计数得 \(N_r=q^r+1\)。代入定义，分别对 \(q^r\) 与 \(1\) 求和，得到
 \[
-	\bigl|\#C(\mathbb F_{q^r})-(1+q^r)\bigr|\le b_1q^{r/2}.
+	Z(\mathbb P^1,T)=\frac{1}{(1-T)(1-qT)}.
 \]
-在下面的椭圆曲线上，\(b_1=2\)。除了这个估计，还能从一次点数和杯积恢复整个分子。
+由\cref{g5:prop:p1-geometric-adic-cohomology}，射影直线的零次与二次上同调各有一维，\(F\) 的特征值分别为 \(1,q\)，一次上同调为零。这恰好解释了分母的两个因子。
+
+\ProseParagraphBreak
+
+同一个计算还可以用来找不变向量。在二次上同调上，几何 Frobenius 乘以 \(q\)，在 \(\mathbb Q_\ell(1)\) 上乘以 \(q^{-1}\)。所以在
+\[
+	H^2_{\mathrm{\acute et}}(\mathbb P^1_{\overline{\mathbb F}_q},\mathbb Q_\ell(1))
+\]
+上，它乘以 \(q\cdot q^{-1}=1\)。对有限域上的光滑射影簇，在 \(2p\) 次上同调上作 \(p\) 次 Tate 扭转后，几何 Frobenius 固定的类是否都能写成底域上余维 \(p\) 的代数圈类的 \(\mathbb Q_\ell\) 线性组合？这是 Tate 猜想所问的问题。《数论》第三卷第 22 章第 4 节讨论这个问题。
+
+\ProseParagraphBreak
+
+设 \(C\) 为 \(\mathbb F_q\) 上光滑、固有、几何连通的曲线。由对偶，零次与二次上同调的贡献仍为 \(1+q^r\)。所以只须计算一次上同调。记 \(F\) 在这个空间上的特征值为 \(\alpha_1,\ldots,\alpha_{b_1}\)，则
+\[
+	\#C(\mathbb F_{q^r})=1+q^r-\sum_{j=1}^{b_1}\alpha_j^r .
+\]
+在复数域中，每个 \(\alpha_j\) 的绝对值都是 \(\sqrt q\)，故由三角不等式得到 Hasse--Weil 界
+\[
+	\bigl|\#C(\mathbb F_{q^r})-(1+q^r)\bigr|\le b_1 q^{r/2}.
+\]
+
+\ProseParagraphBreak
+
+现在专看椭圆曲线 \(E/\mathbb F_q\)。底域点数 \(N_1\) 直接给出了 \(F\) 在 \(H^1\) 上的迹。如果这个空间只有二维，再知道行列式，就能求出两个特征值，进而求出所有 \(N_r\)。为什么维数恰好为二？行列式又怎样求？
+
+\ProseParagraphBreak
+
+取 \(n=\ell^m\)，其中 \(\ell\ne p\)。在 \(\bar E\) 上，整体单位是非零常数，在代数闭域 \(\bar k\) 中都有 \(n\) 次根。又因 \(n\)-挠线丛的次数为零，故由\cref{g5:prop:kummer-h1-pairs}及\subsecref{g5:subsec:2403:03}的群同构有
+\[
+	H^1_{\mathrm{\acute et}}(\bar E,\mu_n)
+	\simeq\operatorname{Pic}^0(\bar E)[n]\simeq E(\bar k)[n].
+\]
+由\cref{g5:prop:elliptic-multiplication-degree}，最右边的群有 \(\ell^{2m}\) 个元素，其中被 \(\ell\) 消去的恰有 \(\ell^2\) 个。按有限交换群结构定理，每个非平凡循环因子贡献 \(\ell\) 个被 \(\ell\) 消去的元素，所以恰有两个循环因子。每个的阶至多为 \(\ell^m\)，乘积为 \(\ell^{2m}\)，故两个的阶都为 \(\ell^m\)。
+
+\ProseParagraphBreak
+
+从第 \(m+1\) 层过渡到第 \(m\) 层时，单位根取 \(\ell\) 次幂，相应的线丛取 \(\ell\) 次张量幂，故挠点间的映射是乘以 \(\ell\)。由上面的群结构，乘以 \(\ell\) 的核由被 \(\ell\) 消去的点组成，也就是第 \(m+1\) 层群的 \(\ell^m\) 倍。像的阶因而为 \(\ell^{2m}\)，恰好等于第 \(m\) 层群的阶，故过渡映射满射。于是下层的一组基可提升为上层的一组基，因为提升后的两个向量模 \(\ell\) 仍线性无关，所以它们的坐标矩阵的行列式是单位。选定相容的本原 \(\ell^m\) 次单位根，在 \(\bar k\) 上把 \(\mu_{\ell^m}\) 与常值层 \(\mathbb Z/\ell^m\mathbb Z\) 等同，取逆极限并张量 \(\mathbb Q_\ell\)，得到 \(b_1=2\)。这里的等同只用于计算维数，一般不保持 Galois 作用。
+
+\ProseParagraphBreak
+
+在 \(H^1_{\mathrm{\acute et}}(\bar E,\mathbb Q_\ell)\) 中取基 \(u,v\)，记 \(F\) 的矩阵为 \(A\)。由分次交换律和 Poincaré 对偶，杯积是非退化的交替配对，故 \(u\smile v\) 生成 \(H^2\simeq\mathbb Q_\ell(-1)\)。由双线性和交替性，
+\[
+	(\det A)(u\smile v)=Fu\smile Fv=F(u\smile v)=q(u\smile v).
+\]
+因此 \(\det A=q\)。结合 \(\operatorname{Tr}A=1+q-N_1\)，就有
+\[
+	Z(E,T)=\frac{1-(1+q-N_1)T+qT^2}{(1-T)(1-qT)} .
+\]
 
 \begin{example}\label{g5:exm:elliptic-f5-zeta}
-	把\cref{g5:exm:A01:elliptic-good-bad}的整模型约化到 \(\mathbb F_5\)，已知所得曲线 \(E:y^2=x^3-x\) 光滑，且有唯一的无穷远点 \([0:1:0]\)。在 \(x=0,1,2,3,4\) 处，右边依次是 \(0,0,1,4,0\)，对应的 \(y\) 有 \(1,1,2,2,1\) 种。加上无穷远点，得到 \(N_1=8\)。
-
-	为确定一次群的维数，取 \(n=\ell^m\)，\(\ell\ne5\)。几何曲线的整体单位均可开 \(n\) 次根，由\cref{g5:prop:kummer-h1-pairs}，\(H^1(\bar E,\mu_n)\) 等于 \(\operatorname{Pic}(\bar E)[n]\)。挠线丛次数为零，由\cref{g5:thm:elliptic-chord-group}及其后的 \(\operatorname{Pic}^0\) 计算，这个群就是 \(\bar E[n](\bar k)\)。\cref{g5:prop:elliptic-multiplication-degree}给出它有 \(\ell^{2m}\) 个元素，其中被 \(\ell\) 消去的子群有 \(\ell^2\) 个元素。由有限交换群结构定理，它有两个循环因子，各因子的阶至多为 \(\ell^m\)，故都恰为 \(\ell^m\)。逐层转移是乘 \(\ell\)，由 \([\ell]\) 满射可相容地提升一组基。选择相容单位根消去系数扭转并有理化，便知普通一次群的维数为二。
-
-	取一次群的一组基 \(u,v\)。交替的完美杯积配对使 \(u\smile v\) 生成二次群。若 \(F\) 在这组基中的矩阵为 \(A\)，双线性与交替性给出 \(Fu\smile Fv=(\det A)(u\smile v)\)，而 \(F\) 在二次群上乘 \(5\)，故 \(\det A=5\)。迹公式给出 \(\operatorname{Tr} A=1+5-8=-2\)。于是
+	取 \(\mathbb F_5\) 上的椭圆曲线 \(E:y^2=x^3-x\)，无穷远点为 \([0:1:0]\)。把 \(x=0,1,2,3,4\) 依次代入右端，得到 \(0,0,1,4,0\)。因此仿射点数为 \(1+1+2+2+1=7\)，加上无穷远点得 \(N_1=8\)。由上面的计算，\(\operatorname{Tr}A=1+5-8=-2\)，故
 	\[
 		P_1(T)=1+2T+5T^2,\qquad
-		Z(E,T)=\frac{1+2T+5T^2}{(1-T)(1-5T)}.
+		Z(E,T)=\frac{1+2T+5T^2}{(1-T)(1-5T)} .
 	\]
-	两特征值为 \(-1+2\mathrm i\)、\(-1-2\mathrm i\)，绝对值均为 \(\sqrt5\)。记 \(s_r=\operatorname{Tr}(A^r)\)。由特征方程有 \(s_0=2,\ s_1=-2\) 及 \(s_r=-2s_{r-1}-5s_{r-2}\)（\(r\ge2\)），故 \(s_2=-6\)，公式预言 \(N_2=1+25-(-6)=32\)。
-
-	还可直接在 \(\mathbb F_{25}=\mathbb F_5[u]/(u^2-2)\) 上检验这个数。对 \(x=a+bu\)，令 \(h=x^3-x=x(x-1)(x+1)\)，则其范数为
+	矩阵 \(A\) 的特征多项式是 \(t^2+2t+5\)，两根为 \(-1\pm2\mathrm i\)，复绝对值都是 \(\sqrt5\)。要计算幂次迹 \(s_r=\operatorname{Tr}(A^r)\)，可直接把 \(A^2=-2A-5I\) 乘以 \(A^{r-2}\) 再取迹，得到
 	\[
-		\operatorname N(h)=
-		(a^2-2b^2)\bigl((a-1)^2-2b^2\bigr)\bigl((a+1)^2-2b^2\bigr).
+		s_0=2,\qquad s_1=-2,\qquad
+		s_r=-2s_{r-1}-5s_{r-2}\quad(r\ge2).
 	\]
-	这是因为五次幂共轭把 \(u\) 送到 \(-u\)。非零 \(h\) 是平方当且仅当 \(h^{12}=1\)，而 \(h^{12}=(\operatorname N(h))^2\)，故只需检验范数在 \(\mathbb F_5\) 中是否为非零平方。按 \(a=0,1,2,3,4\) 的次序，\(b=0\) 时五个范数为 \(0,0,1,1,0\)，五个横坐标上合计有七个仿射点。\(b=\pm1\) 时每行的范数为 \(3,4,1,1,4\)，各有八个解。\(b=\pm2\) 时为 \(3,1,3,3,1\)，各有四个解。连同无穷远点共有 \(7+2\cdot8+2\cdot4+1=32\) 个点，与从上同调推出的扩域点数相符。
+	特别地，\(s_2=4-10=-6\)，故 \(N_2=1+25-(-6)=32\)。
+
+	再直接数一次。因 \(2\) 在 \(\mathbb F_5\) 中不是平方，可写 \(\mathbb F_{25}=\mathbb F_5[u]/(u^2-2)\)。对每个 \(x=a+bu\)，要判断 \(h=x^3-x\) 是否为平方。怎样把判断化成 \(\mathbb F_5\) 中的计算？非零元 \(h\) 所在的乘法群是阶为 \(24\) 的循环群，所以 \(h\) 是平方当且仅当 \(h^{12}=1\)。又因 \(h^{12}=(h\cdot h^5)^2\)，只须计算范数 \(\operatorname N(h)=h\cdot h^5\in\mathbb F_5\)。
+
+	由 \(u^5=4u=-u\)，得 \(\operatorname N(a+bu)=a^2-2b^2\)。把 \(h\) 分解成 \(x(x-1)(x+1)\)，利用范数的乘法性，得到
+	\[
+		\operatorname N(h)=(a^2-2b^2)
+		\bigl((a-1)^2-2b^2\bigr)\bigl((a+1)^2-2b^2\bigr).
+	\]
+	范数为零时 \(h=0\)，方程 \(y^2=h\) 只有一解。范数为 \(1\) 或 \(4\) 时有两解，其余情形无解。因为 \(b\) 与 \(-b\) 给出相同的范数，只须计算下表的三行。末列按每个固定的 \(b\) 计数。
+	\[
+		\begin{array}{c|ccccc|c}
+			& a=0 & a=1 & a=2 & a=3 & a=4 & \text{仿射点数}\\ \hline
+			b=0    & 0 & 0 & 1 & 1 & 0 & 7\\
+			b=\pm1 & 3 & 4 & 1 & 1 & 4 & 8\\
+			b=\pm2 & 3 & 1 & 3 & 3 & 1 & 4
+		\end{array}
+	\]
+	加上无穷远点，共有 \(7+2\cdot8+2\cdot4+1=32\) 个点，与递推结果相同。比 \(\mathbb F_5\) 上多出的 \(24\) 个点组成 \(12\) 对共轭点，恰好对应 \(12\) 个二次闭点。
 \end{example}
+
+篇首固定 \(x=2\) 时，模 \(5\) 的根 \(y=1\) 可以提升成模 \(25\) 的根 \(y=16\)。换到 \(\mathbb F_{25}\) 时，\(x=2\) 对应的两个根仍是 \(1,-1\)。在表中，新点都出现在 \(b\ne0\) 的行里。沿着同一个素数加厚与扩大剩余域，回答的是两个不同的问题。
+
+\ProseParagraphBreak
+
+这里用到了一个点在 Frobenius 作用下的整条轨道。若把轨道中的点都认作同一个对象，还需要保留哪些变换？\appref{g5:app:B}从二维空间中直线的换基问题谈起。

@@ -8,95 +8,169 @@
 % * 局部自由消解和拟同构
 % * 非横截交的 Tor 层
 % * 映射锥的长正合列
-% * 有界上方导出范畴
+% * 上方有界导出范畴
 % 
 % 纲要内容结束
 
 \section{导出交}
 \label{g5:sec:3101}
 
-在仿射空间中给出两个闭子概形，只须把两组方程合在一起，就能写出它们的交。但若某个方程在另一子概形上恒为零，它仍记载了原来的嵌入。为追踪这个方程，把“以一个理想取商”拆成一个复形，再把整个复形限制到另一子概形上。
-
-\subsection{局部自由消解和拟同构}
-\label{g5:subsec:3101:01}
-本章采用上链次数，微分 \(\mathrm d^j:K^j\to K^{j+1}\) 升一次，且 \(\mathrm d^{j+1}\mathrm d^j=0\)。记 \(H^j(K)=\ker\mathrm d^j/\operatorname{im}\mathrm d^{j-1}\)，对层的复形相应地取上同调层 \(\mathcal H^j\)。一个模 \(M\) 单独置于 \(0\) 次，记作 \(M[0]\)。\secref{g5:sec:0801}的自由消解 \(P_\bullet\to M\) 改写为 \(P^{-i}=P_i\)，其中增广 \(P^0\to M\) 给出复形态射 \(P^\bullet\to M[0]\)。这样负次数就对应消解中记录关系的位置。
-\begin{definition}\label{g5:def:derived-quasiisomorphism}
-	设 \(u:K^\bullet\to L^\bullet\) 是模复形或模层复形之间与微分交换的态射。若它在每个次数诱导的上同调映射都是同构，称 \(u\) 为\term[nitonggou]{拟同构}[quasi-isomorphism]。一个复形的所有上同调为零时，称它为无环复形。
-\end{definition}
-自由消解的增广是拟同构。这样的态射往往没有逐项的逆。例如 \(R=k[t]\) 上的复形 \([R\xrightarrow{t}R]\) 在 \(-1,0\) 次，增广到 \(k[0]\) 是拟同构。从 \(k[0]\) 向它的任何复形态射在零次都为零，因为 \(R\) 中没有非零元素被 \(t\) 杀掉。我们仍然希望可以用这个两项模型代替 \(k[0]\) 做运算，因为它的两项都自由，张量前保留下来的箭头可以告诉我们张量后在哪里失去单射性。
+回到章首两条坐标轴的困境：为什么普通交（\(k[Y]\otimes_R k[Z]\)）连“三维空间里两条轴共享同一个公共方程 \(z=0\)”这么显著的事实都辨别不出来？原因在于普通求交把 \(Y\) 的定义理想限制到 \(Z\) 上以后，立刻就用这些限制后剩下的方程去取商——凡是限制过来已经变成 \(0=0\) 的那条方程，在生成理想时对零模毫无贡献，从而被悄悄抹掉了所有存在过的痕迹！
 
 \ProseParagraphBreak
 
-对局部 Noether 概形 \(X\) 上的凝聚层 \(\mathcal F\)，取仿射开集 \(U=\operatorname{Spec}R\)，对应模 \(M\) 有限生成。从有限自由模满射到 \(M\)，再从有限自由模满射到核，如此继续，各核因 \(R\) 为 Noether 环仍有限生成。将模消解在 \(U\) 上层化，就得 \(\mathcal F|_U\) 的局部自由消解。它在正次数全为零，所谓上方有界是指对较大的上链次数为零。负次数可以无限延伸。对 \(\mathcal F=\mathcal O_{Z}\)（视为 \(X\) 上的层），若闭子概形 \(Z\subset X\) 的定义理想由长度为 \(c\) 的正则序列生成，\cref{g5:thm:regular-koszul-acyclic}给出的 Koszul 消解在 \(-c\) 次就停下。反过来，在 \(R=k[t]/(t^2)\) 上，\(k\) 的自由消解可以在每一步都用乘 \(t\) 作微分。其正合性来自 \(\ker(t)=tR\)。与 \(k\) 张量后所有微分为零，得到 \(\operatorname{Tor}_i^R(k,k)\cong k\) 对每个 \(i\ge1\) 成立。长度为 \(N\) 的平坦消解会使 \(\operatorname{Tor}_i^R(k,k)=0\) 对 \(i>N\) 成立，因此这里没有有限长度的平坦消解。
+要想留住这笔“到底有多少关系在限制下失效归零”的账目，直觉上只有一条出路：在把方程拿去作张量与限制\emph{之前}，先为定义 \(Y\) 的每一条方程安排一个正式的“自由生成元位置”（并在更左一阶的位置把原本这些方程之间就已经存在的冗余关系也一并记下来），这便是模的自由消解。随后把这整个自由消解（而不仅仅是最后商出来的坐标环！）限制并张量到 \(Z\) 上：一旦某条方程限制过来恒等于零，它对应的自由生成元立刻落进核中无法消去；再扣除原先本来就已存在的关系之像，净余下来的上同调类不偏不倚正好标出这条多余约束！本节便按“搭建消解替换规则（拟同构）—在交集上读出 \(\operatorname{Tor}\) 层—用映射锥接起长正合列—正式定义独立于模型选取的上方有界导出范畴 \(D^-(R)\)”这一清晰路线，将这套想法锻造成严格的代数语言。
+
+\subsection{局部自由消解和拟同构}
+\label{g5:subsec:3101:01}
+整个导出语言有一个必须在一开始就习惯的记号约定：全章一律采用\emph{上链次数}（cohomological grading），即微分总是将次数加一：\(\mathrm d^j:K^j\to K^{j+1}\)，且 \(\mathrm d^{j+1}\mathrm d^j=0\)；并记上同调模为 \(H^j(K)=\ker\mathrm d^j/\operatorname{im}\mathrm d^{j-1}\)（对层复形则取上同调层 \(\mathcal H^j\)）。一个单独的模 \(M\) 放置于 \(0\) 次而其余次数皆零时，记作 \(M[0]\)。为了把在\secref{g5:sec:0801}熟悉过的降次自由消解 \(P_\bullet\to M\) 无缝放进这种升次记号里，只需取反变号：令 \(P^{-i}\coloneqq P_i\)（\(i\ge 0\)），并由增广映射 \(P^0\to M\) 组成复形态射 \(P^\bullet\to M[0]\)。这么一来，一切正整数位置全是零，所有记录“生成元（\(0\) 次）、方程（\(-1\) 次）、方程之间的关系（\(-2\) 次）……”的消解数据统统整齐排在非正负次数一侧。
+
+\ProseParagraphBreak
+
+“用一条无穷自由消解 \(P^\bullet\) 来代替孤零零的模 \(M[0]\)”，两者虽然由不同的对象构成，为什么算作在同调代数里“携带完全同等的信息”？关键在于增广态射诱导的各次上同调全部是同构：
+
+\begin{definition}\label{g5:def:derived-quasiisomorphism}
+	设 \(u:K^\bullet\to L^\bullet\) 是模复形或模层复形之间与微分交换的态射。若它在每一个整数次数 \(j\) 上诱导的上同调映射 \(H^j(u):H^j(K^\bullet)\to H^j(L^\bullet)\)（或上同调层映射）全部都是同构，就称 \(u\) 为\term[nitonggou]{拟同构}[quasi-isomorphism]。若一个复形的所有次数上同调皆为零，则称它为无环复形。
+\end{definition}
+
+之所以不能简单把增广 \(u:P^\bullet\to M[0]\) 称为“同构”，正是因为这样的拟同构通常根本\emph{没有逐项意义下的反向复形态射}！拿最朴素的一维例子检验就一目了然：在多项式环 \(R=k[t]\) 上取余域模 \(k=R/(t)\)，其 Koszul 自由消解是置于 \(-1,0\) 次的两项复形 \(P^\bullet = [R\xrightarrow{\cdot t} R]\)，天然投影 \(R\twoheadrightarrow k\) 给出拟同构 \(P^\bullet\to k[0]\)。可是反过来，存在任何非零的复形态射 \(k[0]\to P^\bullet\) 吗？根本没有！因为 \(k\) 中的单位元 \(1\) 被 \(t\) 乘为零，而在自由模 \(R=P^0\) 中没有任何非零元素会被 \(t\) 乘成零！正因如此，在普通复形范畴里 \(P^\bullet\) 与 \(k[0]\) 并不同构；反而正因为自由消解把“被 \(t\) 零化之前的关系箭头 \(R\xrightarrow{\cdot t}R\)”保留了下来，一旦把它送去张量其他模或限制到别的子概形上，那个保留着箭头的模型才会如实揭露“何时失去了单射性”。后面\subsecref{g5:subsec:3101:04}的做法正是刻意把这些拟同构形式地视作可逆同构，从而使自由消解与原始模进入同一个等价世界。
+
+\ProseParagraphBreak
+
+多高的概形或模都能配备这样的消解吗？对于局部 Noether 概形 \(X\) 上的任意凝聚层 \(\mathcal F\)，只需退到仿射开集 \(U=\operatorname{Spec}R\) 上看对应的有限生成 \(R\)-模 \(M\)：先拿一个有限秩自由模满射覆盖 \(M\)，其核在 Noether 环下依旧有限生成；再挑一个有限秩自由模满射覆盖该核，如此步步往左延伸，并在 \(U\) 上层化，便自然得到一条在一切正次数均为零的局部自由消解——这种“在某个整数上界以上全为零”的复形，称为\emph{上方有界复形}（bounded above）。值得格外比较两种截然不同的向左延拓结局：
+\begin{itemize}
+	\item 如果定义方程足够规整——例如闭子概形 \(Z\subset X\) 的理想在局部由长度为 \(c\) 的正则序列切出——那么\cref{g5:thm:regular-koszul-acyclic}给出的 Koszul 消解到了 \(-c\) 次便戛然而止，形成仅有有限非零项的有界模型；
+	\item 反过来一旦涉及奇点或挠环，负次数往往不得不无穷无尽向左延伸：例如取双数环 \(R=k[t]/(t^2)\) 及其剩余域模 \(k=R/(t)\)，每次用乘 \(t\) 构造自由消解 \(\cdots\xrightarrow{\cdot t} R\xrightarrow{\cdot t} R\xrightarrow{\cdot t} R\to 0\)，正合性全靠 \(\ker(\cdot t)=tR\)（正好又是下一拍乘 \(t\) 的像！）严格成立。一旦将这串无限链拿去跟 \(k\) 张量，所有的微分 \(t\) 全数变成零，算得 \(\operatorname{Tor}_i^R(k,k)\simeq k\) 对\emph{一切}正整数 \(i\ge 1\) 永不归零！倘若存在哪怕一条有限长度 \(N\) 的平坦或自由消解，那么算出的更高次 \(\operatorname{Tor}_i^R(k,k)\ (i>N)\) 早就该全零了——这当场证实单点模 \(k\) 在环 \(k[t]/(t^2)\) 上绝不可能有任何有限长度的平坦模型！
+\end{itemize}
 
 \subsection{非横截交的 Tor 层}
 \label{g5:subsec:3101:02}
-设 \(Y,Z\) 是概形 \(X\) 的闭子概形，把它们的结构层沿闭浸入直像看作 \(\mathcal O_X\)-模。在仿射开集 \(\operatorname{Spec}R\) 上写 \(Y,Z\) 的坐标环为 \(M=R/I,\ N=R/J\)。纤维积 \(Y\times_XZ\) 在这张图上的坐标环是 \(M\otimes_R N=R/(I+J)\)。取上面那样的自由消解 \(P^\bullet\to M[0]\)，保留复形 \(P^\bullet\otimes_R N\)，称它所代表的对象为\term[daochuzhangliangji]{导出张量积}[derived tensor product]，记为 \(M\otimes_R^{\mathbf L}N\)。于是
+现在正式把上面这套自由消解账本用于计算两个闭子概形的导出相交。设 \(Y,Z\) 是底概形 \(X\) 的两个闭子概形，沿各自闭浸入推前将 \(\mathcal O_Y,\mathcal O_Z\) 视为 \(\mathcal O_X\)-模。在 \(X\) 的一块仿射开集 \(\operatorname{Spec}R\) 上，把两者的坐标环写成商环 \(M=R/I\) 与 \(N=R/J\)。通常意义的概形论纤维积 \(Y\times_X Z\) 在这块仿射图上只记录商环张量积 \(M\otimes_R N=R/(I+J)\)。作为对照，先为第一个因子选取一条任意自由消解 \(P^\bullet\to M[0]\)（在一般交换环上并不要求每一项有限生成），不要匆忙对 \(P^\bullet\otimes_R N\) 取零次同调，而是\emph{把整条张量复形 \(P^\bullet\otimes_R N\) 原封不动保留下来}——这个在导出范畴意义下代表它的整体对象便定义为导出张量积（\secref{g5:sec:2001}曾以几何拉回语言首次使用此名称），记作 \(M\otimes_R^{\mathbf L} N\)。此时各次上同调恰好逐层恢复所有同调 Tor 群：
 \[
-	H^0(M\otimes_R^{\mathbf L}N)=R/(I+J),\qquad
-	H^{-i}(M\otimes_R^{\mathbf L}N)=\operatorname{Tor}_i^R(M,N).
+	H^0\bigl(M\otimes_R^{\mathbf L} N\bigr) = M\otimes_R N = R/(I+J),
+	\qquad
+	H^{-i}\bigl(M\otimes_R^{\mathbf L} N\bigr) = \operatorname{Tor}_i^R(M, N) \quad (i\ge 1).
 \]
-\cref{g5:thm:resolution-comparison}说明两份消解之间的比较在同伦意义下互逆，张量 \(N\) 保留这些同伦。也可以消解第二个模，因为分别消解两边所得的双复形先按任一方向取同调，都只留下该方向的零次，再取另一方向的同调便得到同一个总同调，见\cref{g5:prop:tor-balanced}。在上述仿射图中，\(I\) 和 \(J\) 都零化 \(\operatorname{Tor}_i^R(R/I,R/J)\)。例如用第一因子的自由消解时，\(J\) 在第二因子 \(R/J\) 上乘法为零，在张量复形及其同调上也如此。改用第二因子的自由消解，同样得到 \(I\) 在这些模上乘法为零。因此每个 Tor 模自然是 \(R/(I+J)\) 模。计算与局部化相容，各图上的模便粘成普通交 \(Y\times_X Z\) 上的层 \(\mathcal T\!or^{\mathcal O_X}_i(\mathcal O_Y,\mathcal O_Z)\)。所有正次数的 Tor 层都消失时，称这次交为 Tor 独立的交。
 
-这些 Tor 层是 \(\mathcal O_Y\otimes_{\mathcal O_X}^{\mathbf L}\mathcal O_Z\) 的上同调层。若还要保留函数的乘法，就在仿射图上用自由多项式代数的单纯消解替换 \(R/I\)，再逐层与 \(R/J\) 张量。这给出\term[daochujiao]{导出交}[derived intersection]的局部函数代数。遗忘乘法后，该复形仍计算 \(\mathcal O_Y\otimes_{\mathcal O_X}^{\mathbf L}\mathcal O_Z\)，零次上同调给回普通交的函数环；\secref{g5:sec:3103}会具体构造这种保持乘法的消解。
+为什么这组数与当初选了哪份自由消解、又选了先消解 \(M\) 还是先消解 \(N\) 毫无关系？借助\cref{g5:thm:resolution-comparison}，同一模的任意两份投射/自由消解之间都存在链同伦意味下互逆的比较同态，而普通张量函子 \(-\otimes_R N\) 自动把所有链同伦原样送进链同伦；再参照双复形的 Tor 平衡性（\cref{g5:prop:tor-balanced}），即使改为消解第二因子 \(N\) 或同时消解两边形成双复形，所得各阶 Tor 群依然典范同构。此外还可见，上述仿射图上的所有 Tor 模皆自动被 \(I\) 与 \(J\) 同时零化：当消解第一因子 \(M\) 时，\(J\) 直接在右边 \(N=R/J\) 上乘法归零，自然零化全复形及其同调；当改用第二因子的消解时，对称地由左边 \(M=R/I\) 看出 \(I\) 同样将全同调乘法归零。从而各个高次 \(\operatorname{Tor}_i^R(R/I,R/J)\) 天然是普通交坐标环 \(R/(I+J)\)-模！又因自由模与张量积在局部化 \(R\to R_s\) 下完美交换，仿射片上的模在重叠区域自然粘合成\emph{普通交 \(Y\times_X Z\) 上的层} \(\mathcal T\!or^{\mathcal O_X}_i(\mathcal O_Y,\mathcal O_Z)\)。特别地，当所有正次数 \(i\ge 1\) 处的 Tor 层一律消失为零时，就称这两个子概形（或两个局部环）在 \(X\) 上是\emph{Tor 独立的}（Tor-independent）。
+
+\ProseParagraphBreak
+
+应当注意：各个 \(\operatorname{Tor}_i\) 层只是导出张量复形 \(\mathcal O_Y\otimes_{\mathcal O_X}^{\mathbf L}\mathcal O_Z\) 的“上同调系数”，如果像在后面构造余切复形那样还要在复形内部保留\emph{环乘法结构}，只在仿射图上用自由 \(R\)-模消解是不够的——还必须在每一层采用保留乘法的多项式代数构成“单纯消解”（\secref{g5:sec:3103}将系统构作此种代数模型），再逐层与 \(R/J\) 张量以得\term[daochujiao]{导出交}[derived intersection]的局部函数代数；将其遗忘成线性复形并把链次数 \(i\) 改记为上链次数 \(-i\) 后，所得正规化链复形同样计算同一个导出张量积，且零次上同调正是通常纤维积的函数环。下面回到章首那个坐标轴算例，亲眼看看高次 Tor 层怎样毫不费力地抓出三维空间里的那一条“共享方程”：
 
 \begin{example}\label{g5:exm:derived-intersection-two-axes}
-	取域 \(k\)。在平面 \(z=0\) 内让 \(Y\) 为 \(x\) 轴，\(Z\) 为 \(y\) 轴。在这个平面中，\(Y\) 的方程 \(y\) 限制到 \(Z\) 上仍为非零因子，所以交的导出张量积只有零次的 \(k\)。现在把两条轴都嵌入三维仿射空间，以 \(y,z\) 定义 \(Y\)，以 \(x,z\) 定义 \(Z\)。定义 \(Y\) 的两个方程 \(y,z\) 在 \(k[x,y,z]\) 中组成正则序列。将它们的 Koszul 消解张量 \(B=k[Z]=k[y]\)，得到
+	设 \(k\) 为域，\(Y\) 为 \(x\) 轴，\(Z\) 为 \(y\) 轴，记 \(Z\) 的坐标环为 \(B\coloneqq k[Z]=k[y]\)。先看平面内的情形（\(X=\mathbb A^2_k=\operatorname{Spec}k[x,y]\)）：此时 \(Y\) 由单个非零因子方程 \(y=0\) 定义，对应的自由消解仅仅是 \([k[x,y]\xrightarrow{\cdot y}k[x,y]]\)。将这串消解限制（张量）到 \(Z\)（令 \(x=0\)）上，马上化为
 	\[
-		B\xrightarrow{\binom{0}{y}} B^2
-		\xrightarrow{(\,y\ \ 0\,)}B .
+		B \xrightarrow{\ \cdot y\ } B .
 	\]
-	左箭头单射，右箭头的核为 \(0\oplus B\)，模去左箭头的像 \(0\oplus yB\)，得到 \(H^{-1}=k\)。零次仍是 \(B/yB=k\)。\cref{g5:fig:derived-axes}中的两条轴合起来张成 \(z=0\) 的平面；增添环境坐标 \(z\) 后，两组理想各多出了同一个方程，负一次类由对应方程 \(z\) 的生成元 \((0,1)\) 给出，其系数模掉 \(yB\) 后取值在原点的剩余域 \(B/yB\)。
+	在多项式环 \(B=k[y]\) 里乘以坐标 \(y\) 严格单射，因此核为零、\(H^{-1}=0\)，只剩下普通交 \(H^0=B/yB=k\)。
+
+	现在把整张平面 \(z=0\) 嵌进三维空间 \(X=\mathbb A^3_k=\operatorname{Spec}k[x,y,z]\) 再算一遍（见\cref{g5:fig:derived-axes}）。此时 \(x\) 轴 \(Y\) 由两条坐标方程 \(y,z\) 在 \(k[x,y,z]\) 中切出，因 \((y,z)\) 是正则序列，它的完整自由消解由两条生成元 \(e_y,e_z\)（分别映向 \(y,z\)）及它们在 \(-2\) 次的唯一 Koszul 关系 \(-z e_y + y e_z\) 组成。把这三项消解一并限制到 \(y\) 轴 \(Z\)（即代入 \(x=0,\; z=0\)）上，箭头 \(-z e_y + y e_z\) 中的 \(-z e_y\) 项当场归零，只留下
+	\[
+		B \xrightarrow{\binom{0}{y}} B^2
+		\xrightarrow{\ (\,y\ \ 0\,)\ } B .
+	\]
+	最右端箭头的像依旧是 \(yB\)，所以普通交的 \(H^0=B/yB=k\) 与平面情形毫无区别；然而请看中间项 \(B^2\) 上的核！既然第二条坐标方程 \(z=0\) 本就在 \(Z\) 上处处取零，生成元 \(e_z=(0,1)\) 沿着右箭头 \((y,0)\) 自动映成 \(0\)，全部落进了核中！左边来的像却只有 \(yB e_z\)（它在原点处恰以 \(y=0\) 灭掉自身），作商立即算得
+	\[
+		H^{-1} = \operatorname{Tor}_1^{k[x,y,z]}(k[Y],\,k[Z]) \;\simeq\; \frac{B e_z}{y B e_z} \;\simeq\; k ,
+	\]
+	而且左端箭头依然是单射，故更低次数全为零！看得多么清澈：这个多出来的 \(1\) 维负一次同调类精确就是被公共水平面方程 \(z=0\) 造出来的——同时因为它在 \(Z\) 上被系数 \(y\) 乘为零，几何上也确实只集中支撑在两轴交点的原点之上！
 \end{example}
+
 \begin{figure}[htbp]
 	\centering
 	\input{Figures/Chapter31Axes}
 	\caption{两条坐标轴在平面内相交，以及它们在三维空间中共有的方程 \(z=0\)}
 	\label{g5:fig:derived-axes}
 \end{figure}
-高次 Tor 反映方程限制后的正合性。平面曲线 \(y=0\) 和 \(y=x^r\)（\(r\ge2\)）相切，但限制后的微分是 \(k[x]\) 上乘 \(x^r\)，依然单射。因此高次 Tor 为零，而切触重数已体现在普通交 \(k[x]/(x^r)\) 的长度中，参见\cref{g5:exm:tangent-curves-tor}。
+
+千万不要据此误解成“只要平面里两条曲线相交不够横截（比如彼此相切），就也会像上例一样生出非零的高次 Tor”！关键不在于切触角度是否垂直，而在于把其中一边的自由消解限制到另一边之后，原来的微分是否还在负次数保持单射。例如在平面 \(\mathbb A^2_k\) 上考察相切的两条曲线 \(Y: y=0\) 与 \(Z: y=x^r\ (r\ge 2)\)：将定义 \(Y\) 的单生成元 Koszul 消解 \([k[x,y]\xrightarrow{\cdot y}k[x,y]]\) 限制到 \(Z\simeq \operatorname{Spec}k[x]\) 上，映射变成 \(k[x]\xrightarrow{\cdot x^r} k[x]\)，在多项式整环上依然严格单射！因此所有的正次数 Tor 全为零（两者依然 Tor 独立），它们相切的切触重数 \(r\) 早已被完完整整记在零次普通交 \(H^0=k[x]/(x^r)\) 的向量空间维数（长度）中了（关于交数与高阶 Tor 的系统算例可互看\cref{g5:exm:tangent-curves-tor}）。真正引出非零高次 Tor 的，是“多余共有的定义方程”，而非仅仅几何切线的夹角。
 
 \subsection{映射锥的长正合列}
 \label{g5:subsec:3101:03}
-如何同时记录复形态射 \(u:K^\bullet\to L^\bullet\) 的核与余核？先约定平移 \(K[1]^j=K^{j+1}\)，其微分是 \(-\mathrm d_K\)；一般 \(K[r]^j=K^{j+r}\)，微分乘 \((-1)^r\)。在相邻的两个次数放入 \(u\) 的源和靶，并定义\term[yingshezhui]{映射锥}[mapping cone]
+有了复形工具后，接下来必然会反复面对“怎样把一条复形态射 \(u:K^\bullet\to L^\bullet\) 的误差测量并接进长正合列”的问题。先定好平移符号的规范：将 \(K^\bullet\) 向左移动一格得到的\emph{平移复形} \(K[1]^\bullet\) 定义为各次项 \(K[1]^j\coloneqq K^{j+1}\)，同时把内部微分乘上负号 \(\mathrm d_{K[1]}\coloneqq -\mathrm d_K\)（一般向右移或向左移 \(r\) 步时，令 \(K[r]^j\coloneqq K^{j+r}\)，微分定为 \((-1)^r\mathrm d_K\)）。
+
+\ProseParagraphBreak
+
+为什么偏偏要把微分取个负号？这完全源自把链映射 \(u:K^\bullet\to L^\bullet\) 合并进同一条新复形时的自然需要：假若想用一个单独复形把 \(u\) 丢失的“核”与多余的“余核”同时留住，最直接的设计就是在第 \(j\) 个位置放上靶项 \(L^j\) 并错开一位搭上源项 \(K^{j+1}\)，定义映射锥（\secref{g5:sec:0802}已在链情形构造过它）的第 \(j\) 项与微分如下：
 \[
-	\operatorname{Cone}(u)^j=L^j\oplus K^{j+1},\qquad
-	\mathrm d(l,k)=(\mathrm d_Ll+u(k),-\mathrm d_Kk).
+	\operatorname{Cone}(u)^j \coloneqq L^j\oplus K^{j+1},
+	\qquad
+	\mathrm d_{\operatorname{Cone}}(l,\, k) \coloneqq \bigl(\mathrm d_L l + u(k),\; -\mathrm d_K k\bigr) .
 \]
-第二个分量上的负号使 \(\mathrm d^2=0\)，因为 \(u\mathrm d_K=\mathrm d_Lu\)。例如对集中在零次的模同态 \(u:M\to N\)，锥就是 \([M\xrightarrow{u}N]\)，其 \(-1,0\) 次上同调分别为核与余核。在只有一个非零次数的情形，平移的方向由这个例子即可读出。
+请立刻自己验算一遍两次求微分：
+\[
+	\begin{aligned}
+		\mathrm d_{\operatorname{Cone}}^2(l, k)
+		&= \mathrm d_{\operatorname{Cone}}\bigl(\mathrm d_L l + u(k),\; -\mathrm d_K k\bigr) \\
+		&= \bigl(\mathrm d_L^2 l + \mathrm d_L u(k) - u(\mathrm d_K k),\; (-\mathrm d_K)(-\mathrm d_K k)\bigr)
+		= (0,\, 0),
+	\end{aligned}
+\]
+正好依靠第二个分量里的那一个负号，令 \(\mathrm d_L u(k)\) 与 \(-u(\mathrm d_K k)\) 凭借链映射交换条件 \(\mathrm d_L u = u\mathrm d_K\) 严丝合缝彻底对消！用最简单的一步验证平移方向与意义：如果把普通模同态 \(u:M\to N\) 视为均集中在 \(0\) 次的复形态射 \(M[0]\to N[0]\)，则其映射锥仅仅在 \(-1\) 次放着 \(M\)、在 \(0\) 次放着 \(N\)（正是两项复形 \([M\xrightarrow{u} N]\)！），于是一眼看出 \(H^{-1}(\operatorname{Cone}(u)) = \ker u\) 并且 \(H^0(\operatorname{Cone}(u)) = \operatorname{coker}u\)！从这极简原型一眼便能记住所有平移次数与正负号的来历，同时立即推知映射锥给出度量拟同构的标准长正合列：
 
 \begin{proposition}\label{g5:prop:cone-cohomology-sequence}
-	模或模层的复形态射 \(u:K^\bullet\to L^\bullet\) 给出正合列
+	模或模层的复形态射 \(u:K^\bullet\to L^\bullet\) 自动诱导出一段上同调长正合列：
 	\[
 		\cdots\longrightarrow H^j(K)\xrightarrow{H^j(u)}H^j(L)
-		\longrightarrow H^j(\operatorname{Cone}(u))
-		\longrightarrow H^{j+1}(K)\longrightarrow\cdots .
+		\longrightarrow H^j\bigl(\operatorname{Cone}(u)\bigr)
+		\longrightarrow H^{j+1}(K)\xrightarrow{H^{j+1}(u)} H^{j+1}(L)\longrightarrow\cdots
 	\]
-	其中对模层取上同调层。特别地，\(u\) 为拟同构当且仅当其锥无环。
+	（对模层复形则相应改为各次上同调层）。特别地，态射 \(u\) 为拟同构，当且仅当它的映射锥 \(\operatorname{Cone}(u)\) 是一个无环复形。
 \end{proposition}
 \begin{proof}
-	取逐项分裂的复形短正合列 \(0\to L\to\operatorname{Cone}(u)\to K[1]\to0\)，其中前一映射为包含，后一映射为投影。对 \(K[1]^j\) 中的闭元 \(k\)，先把它提升到 \((0,k)\)，再取微分得 \((u(k),0)\)。所以连接同态 \(H^{j+1}(K)\to H^{j+1}(L)\) 正是 \(H^{j+1}(u)\)。用短正合列的上同调长正合列便得公式；末句由相邻三项的正合性推出。对层可逐茎作同一计算。
+	按定义公式检查逐项分量，可见自然包含 \(l\mapsto (l,0)\) 与投影 \((l,k)\mapsto k\) 恰好构成复形上的逐项直和分裂短正合列：
+	\[
+		0 \longrightarrow L^\bullet \longrightarrow \operatorname{Cone}(u)^\bullet \longrightarrow K[1]^\bullet \longrightarrow 0
+	\]
+	（这里 \(K[1]\) 上的负微分 \(-\mathrm d_K\) 正保证投影态射与两边微分交换！）。依据短正合列诱导出上同调长正合列的“蛇引理”构造来查连接同态：对 \(H^j(K[1])=H^{j+1}(K)\) 里的一个代表闭元 \(k\in\ker \mathrm d_K^{j+1}\)，先沿投影将它原样提升回中间项里取代表元 \((0, k)\)，接着对它施行锥微分得 \(\mathrm d_{\operatorname{Cone}}(0,k) = (u(k),\, -\mathrm d_K k) = (u(k), 0)\)，最后拉回子复形 \(L\) 中的代表元恰好就是 \(u(k)\in L^{j+1}\)！这就证实连接同态 \(H^{j+1}(K)\to H^{j+1}(L)\) 精确就是 \(H^{j+1}(u)\) 自身！将 \(H^j(K[1])=H^{j+1}(K)\) 代入长正合列即获全式；最后由每隔三项的正合性，\(H^j(\operatorname{Cone}(u))=0\) 对一切 \(j\) 成立精确等价于每个 \(H^j(u)\) 既是单射又是满射，即 \(u\) 为拟同构。对一般拓扑空间上的层复形逐茎运行完全同一算式即得上同调层长正合列。
 \end{proof}
-称 \(K\to L\to\operatorname{Cone}(u)\to K[1]\) 及在导出范畴中与这种图同构的三角为\term[zhenghesanjiao]{正合三角}[distinguished triangle]。若 \(0\to K\xrightarrow{u} L\to Q\to0\) 为任意逐项短正合列，将 \((l,k)\) 映到 \(l\) 在 \(Q\) 中的像，给出 \(\operatorname{Cone}(u)\to Q\)。其核识别为 \(\operatorname{Cone}(1_K)\)，由上面的命题无环。故此映射是拟同构，可以用 \(Q\) 取代锥，这也解释了短正合列怎样给出三角。
 
-\subsection{有界上方导出范畴}
+凡是由任何一条复形态射拼出的四元序列 \(K\xrightarrow{u} L\to \operatorname{Cone}(u)\to K[1]\)（以及在导出范畴内与任何这种标准锥序列同构的三角图），皆称为一个\term[zhenghesanjiao]{正合三角}[distinguished triangle]。实际几何推导里更常见到由一条普通模复形短正合列 \(0\to K\xrightarrow{u} L\xrightarrow{p} Q\to 0\) 起步的情形：为什么这样的短正合列也能直接当作正合三角用？答案就藏在显式映射 \(\operatorname{Cone}(u)\to Q\)（定义为 \((l,k)\mapsto p(l)\)）之中——检验其与微分的交换性即由 \(p\circ u = 0\) 保证 \(\mathrm d_Q(p(l)) = p(\mathrm d_L l + u(k))\)，而且这条投影满射的核精确就是只保留子复形 \(K\) 部分拼出的可缩锥 \(\operatorname{Cone}(\mathrm{id}_K)\)！依\cref{g5:prop:cone-cohomology-sequence}，\(\operatorname{Cone}(\mathrm{id}_K)\) 的全部上同调皆为零（无环），故映射 \(\operatorname{Cone}(u)\to Q\) 本身是一条货真价实的拟同构！所以在导出世界里把映射锥无损替换成商复形 \(Q\)，一切短正合列也就自然化成了正合三角。
+
+\subsection{上方有界导出范畴}
 \label{g5:subsec:3101:04}
-设 \(R\) 为交换环。上方有界指在某个 \(b\) 以上各项都为零。在这类 \(R\)-模复形之间，把相差上链同伦的态射视为相同，得到同伦范畴 \(K^-(R)\)。若存在 \(h^j:P^j\to K^{j-1}\) 使 \(u-v=\mathrm d_Kh+h\mathrm d_P\)，就称 \(u,v:P\to K\) 同伦。再把拟同构形式地变成同构，所得范畴记为 \(D^-(R)\)\symidx{\(D^-(R)\)：\(R\) 模的上方有界导出范畴}，称为\term[shangfangyoujiedaochufanchou]{上方有界导出范畴}[bounded above derived category]。从 \(K^-(R)\) 出发、把每个拟同构送为同构的函子，唯一地通过局部化函子 \(K^-(R)\to D^-(R)\) 分解。即使某个复形的项向上无限延伸，只要 \(H^j(K)=0\) 对 \(j>b\) 成立，就可在 \(b\) 次用 \(\ker\mathrm d_K^b\) 代替 \(K^b\)，并删掉更高各项。所得复形到原复形的包含是拟同构。
+经过前两小节的实战，现在已可以直面最根本的范畴基础问题：前面为了算清交集上的 \(\operatorname{Tor}\)，不得不先将模 \(M\) 换成一个自由消解 \(P^\bullet\)——可同一模有着无穷多种长短不一的自由消解，而且正如\subsecref{g5:subsec:3101:01}的 \(k[t]\) 例子所示，拟同构 \(P^\bullet\to M[0]\) 本身并不存在实际的复形反态射，那究竟怎样才算严谨构造出一个“只要两个复形相差一个拟同构就算完全等同、且计算结果彻彻底底独立于模型挑法”的范畴？
+
+\ProseParagraphBreak
+
+设 \(R\) 为交换有幺环。固定“上方有界”范围（即只考虑对足够大的次数 \(j>b\) 各项皆等于零的 \(R\)-模复形）。建造目标范畴分成两步走，各自解决一个直觉痛点：
+\begin{enumerate}
+	\item \emph{第一步（先同伦、去多余选择自由度）}：在所有上方有界复形之间，假如两个链映射 \(u,v:P^\bullet\to K^\bullet\) 只相差一条链同伦（即存在一族降次斜向映射 \(h^j:P^j\to K^{j-1}\) 使得 \(u-v=\mathrm d_K h + h\mathrm d_P\)），它们在同调水平和一切导出张量运算里全都完全等价；把同伦相等的复形态射合并成同一个同伦类，便得到\emph{上方有界同伦范畴} \(K^-(R)\)。
+	\item \emph{第二步（正式令一切拟同构变为可逆同构）}：随后在 \(K^-(R)\) 里将全部拟同构一律形式地补入逆箭头（范畴局部化），便建出称为\emph{上方有界导出范畴}（\term[shangfangyoujiedaochufanchou]{上方有界导出范畴}[bounded above derived category]）的新范畴 \(D^-(R)\)\symidx{\(D^-(R)\)：\(R\) 模的上方有界导出范畴}。依照局部化的泛性质，任何从 \(K^-(R)\) 出发、只要把每个拟同构送成同构的函子，都唯一地穿过标准局部化函子 \(K^-(R)\to D^-(R)\) 分解。（注意只要一个复形本身仅仅是上同调有界 \(H^j(K)=0\ (j>b)\)，纵使正次数还挂着冗长尾巴，只需在分界 \(b\) 处换入闭元核 \(\ker\mathrm d_K^b\) 并将 \(j>b\) 尽数砍掉，所得\emph{良好截断} \(\tau_{\le b}K\) 向原复形的自然嵌入恰为拟同构——因此在导出范畴 \(D^-(R)\) 中一切上同调上方有界的复形天然等同于严格上方有界复形！）
+\end{enumerate}
+
+读者最担心的问题现在到了紧要关头：既然 \(D^-(R)\) 里的态射是通过“任意长的正向箭头与反向拟同构之字形屋顶链”形式拼接出来的，如果每次算 \(\operatorname{Hom}_{D^-(R)}(X, Y)\) 都得遍历无穷多条屋顶链，这个理论还算得动吗？下面的中心结构定理彻底消除了所有顾虑——只要为左端复形找到一份上方有界\emph{投射（乃至自由）模型}，导出范畴里那整套看似深奥的屋顶局部化态射当场坍缩回最朴素的\emph{通常复形同伦类}！
 
 \begin{theorem}\label{g5:thm:bounded-above-projective-model}
-	对上方有界的 \(R\)-模复形 \(K\)，存在上方有界的自由模复形 \(P\) 和拟同构 \(P\to K\)。若 \(P\) 是上方有界的投射模复形，\(L\) 是上方有界的模复形，则 \(D^-(R)\) 中从 \(P\) 到 \(L\) 的态射由复形态射 \(P\to L\) 的同伦类唯一给出。
+	设 \(R\) 为交换环。对任意上方有界的 \(R\)-模复形 \(K^\bullet\)，总存在一个上方有界的自由 \(R\)-模复形 \(P^\bullet\) 连同拟同构 \(a:P^\bullet\to K^\bullet\)。进一步，若 \(P^\bullet\) 是任意上方有界的投射 \(R\)-模复形，而 \(L^\bullet\) 是任意上方有界的 \(R\)-模复形，则在上方有界导出范畴 \(D^-(R)\) 中从 \(P\) 到 \(L\) 的态射集，与通常复形态射 \(P^\bullet\to L^\bullet\) 在同伦范畴 \(K^-(R)\) 中的同伦类集合自然一一对应。
 \end{theorem}
+
+直接扎进逐次归纳的符号前，先看清楚这座证明的整体三步蓝图：第一步是自上而下（从最高非零次数 \(b\) 逐次向左下台阶）把每一步要对齐的闭元与未闭合境界一并封入新自由模 \(P^j\) 里，构造自由替代模型 \(a:P^\bullet\to K^\bullet\)；第二步是确认从这个上方有界投射模型 \(P^\bullet\) 出发映向任何无环复形 \(T^\bullet\) 的映射统统自动零同伦（于是沿着一个反向拟同构 \(s:L\xrightarrow{\sim} L'\) 的映射锥正好毫无障碍地反解）；第三步才水到渠成把任意长度的局部化之字形“正向/反向箭头链”一口气收拢成单独一条从 \(P\) 出发的同伦类！
+
 \begin{proof}
-	先构造 \(a:P\to K\)。从最高次向下进行。设 \(j\) 以上的项与微分已定，取自由模 \(P^j\) 满射到
+	\emph{第一步：构造上方有界自由替代 \(a:P^\bullet\to K^\bullet\)。} 不妨设对所有 \(i>b\) 均有 \(K^i=0\)，于是在 \(i>b\) 处直接取 \(P^i=0\) 并令 \(a^i=0\)，按次数 \(j=b, b-1, b-2, \dots\) 严格向下作归纳。假设 \(j\) 以上各项 \(P^{i}\) 及其微分与拟同构分量 \(a^{i}\ (i>j)\) 已定好且保持直至 \(j+1\) 次的期望条件，考虑纤维积模：
 	\[
-		\bigl\{(x,y)\in K^j\oplus P^{j+1}\mid
-		\mathrm d_Kx=a^{j+1}(y),\ \mathrm d_Py=0\bigr\}.
+		Z_j \coloneqq \bigl\{\,(x,y)\in K^j\oplus P^{j+1} \;\big|\; \mathrm d_K x = a^{j+1}(y),\;\; \mathrm d_P y = 0\,\bigr\} .
 	\]
-	两个投影给出 \(a^j\) 与 \(\mathrm d_P^j\)。在最高次，第二个分量就是零。若 \(x\) 是闭元，提升 \((x,0)\) 得到映向它的闭元。若 \(y\in P^{j+1}\) 为闭元且 \(a(y)=\mathrm d_Kx\)，提升 \((x,y)\) 得 \(y\) 的原像，说明 \(y\) 是边界。这就在每一次证明了上同调上的满射和单射。
+	挑出一个充足大的自由 \(R\)-模 \(P^j\) 配上满射 \(P^j\twoheadrightarrow Z_j\)，接着把合成的第一分量投影取为映射 \(a^j:P^j\to K^j\)、第二分量投影取为微分 \(\mathrm d_P^j:P^j\to P^{j+1}\)。请立刻检查两点性质：其一，在起步处 \(j=b\) 因为 \(P^{b+1}=0\)，条件自动退化为 \(\mathrm d_K x=0\)（即所有闭元 \(K^b\)）；其二，由 \(\mathrm d_P^{j+1}\circ\mathrm d_P^j=0\) 与 \(a^{j+1}\circ\mathrm d_P^j=\mathrm d_K^j\circ a^j\)，它严密组成一条合法的链映射！为什么它必是拟同构？任意给定第 \(j\) 次上同调类（即闭元 \(x\in\ker\mathrm d_K^j\)），偶对 \((x, 0)\) 当然落在 \(Z_j\) 中，因而满射存在原像 \(p\in P^j\) 满足 \(\mathrm d_P p=0\) 且 \(a^j(p)=x\)（诱导上同调满射！）；反之若某个 \(P^{j+1}\) 里的闭元 \(y\)（\(\mathrm d_P y=0\)）满足其像 \(a^{j+1}(y)=\mathrm d_K x\) 已在 \(K^{j+1}\) 中变成边界，则偶对 \((x, y)\) 恰好满足定义式落进 \(Z_j\)，于是在 \(P^j\) 里的原像立即使 \(y\) 自身成为 \(P^{j+1}\) 里的边界（逐次验证 \(H^{j+1}(a)\) 亦为单射！）。如此逐阶向左走去，便造出了上方有界自由拟同构模型。
 
-	再设 \(T\) 无环，\(v:P\to T\) 为复形态射。从最高次开始构造零同伦。若 \(h^{j+1},h^{j+2},\ldots\) 已定，则 \(v^j-h^{j+1}\mathrm d_P^j\) 的像落在 \(\ker\mathrm d_T^j\) 中。因为 \(T\) 无环，\(\operatorname{im}\mathrm d_T^{j-1}=\ker\mathrm d_T^j\)，所以 \(\mathrm d_T^{j-1}\) 给出到该核的满射。由 \(P^j\) 的投射性，可将 \(v^j-h^{j+1}\mathrm d_P^j\) 沿此满射提升为 \(h^j\)。对 \(T\) 的每个平移也有同样结论。为同时看清各次比较，取 \(\operatorname{Hom}^r(P,T)=\prod_j\operatorname{Hom}_R(P^j,T^{j+r})\)，微分为 \(f\mapsto\mathrm d_Tf-(-1)^rf\mathrm d_P\)。这个 Hom 复形无环，因为它的 \(r\) 次闭元正是到 \(T[r]\) 的复形态射（按平移的符号约定），边界对应零同伦。对拟同构 \(s:L\to L'\)，将 \(\operatorname{Hom}^\bullet(P,-)\) 作用到它的锥，就是 \(\operatorname{Hom}^\bullet(P,s)\) 的锥。前一结论和\cref{g5:prop:cone-cohomology-sequence}说明 \(s\) 在从 \(P\) 出发的同伦类上诱导双射。
+	\emph{第二步：确认向任何无环复形或经反向拟同构射出的同伦唯一性。} 设 \(P^\bullet\) 是任意上方有界（\(P^i=0\ \forall i>b\)）的投射模复形，先设 \(T^\bullet\) 为任意无环 \(R\)-模复形，任取复形态射 \(v:P^\bullet\to T^\bullet\)，断言 \(v\) 必链同伦于零。同样自上而下构造斜向零同伦 \(h^j:P^j\to T^{j-1}\)：对于 \(j>b\) 令 \(h^j=0\)；假设 \(h^{j+1}, h^{j+2},\dots\) 已经满足 \(v^{i} = \mathrm d_T h^{i} + h^{i+1}\mathrm d_P\ (\forall i>j)\)，只需查看差值 \(v^j - h^{j+1}\mathrm d_P^j: P^j\to T^j\)。对它后面接上一次微分算一遍：
+	\[
+		\mathrm d_T^j(v^j - h^{j+1}\mathrm d_P^j)
+		= v^{j+1}\mathrm d_P^j - (\mathrm d_T^j h^{j+1})\mathrm d_P^j
+		= (v^{j+1} - \mathrm d_T^j h^{j+1})\mathrm d_P^j
+		= (h^{j+2}\mathrm d_P^{j+1})\mathrm d_P^j = 0 !
+	\]
+	这意味着 \(v^j - h^{j+1}\mathrm d_P^j\) 的像严严实实落进 \(\ker\mathrm d_T^j\) 里！因为 \(T^\bullet\) 无环，\(\ker\mathrm d_T^j = \operatorname{im}\mathrm d_T^{j-1}\)，故 \(\mathrm d_T^{j-1}:T^{j-1}\twoheadrightarrow \ker\mathrm d_T^j\) 是满射！现在发挥每一项 \(P^j\) 的\emph{投射性}，必能沿着这步满射将箭头 \(v^j - h^{j+1}\mathrm d_P^j\) 向上抬升为同态 \(h^j:P^j\to T^{j-1}\)，使 \(\mathrm d_T^{j-1} h^j = v^j - h^{j+1}\mathrm d_P^j\) 完美闭合，归纳到底！
 
-	最后，在同伦范畴中沿一串箭头从 \(P\) 出发，遇到正向箭头就复合，遇到反向拟同构就用刚证的双射取唯一原像。于是每串代表导出态射的箭头都给出一个从 \(P\) 出发的同伦类。这个计算保持态射合成和拟同构的逆关系，故经过局部化仍良定义；对普通态射又返回它自身的类。这就给出所断言的双射。
+	把“存在零同伦”用更顺手的双复形同态语言重写出来（也顺便覆盖一切复形平移）：定义上链 Hom 复形 \(\operatorname{Hom}^\bullet(P, T)\)，令第 \(r\) 次项为 \(\prod_j \operatorname{Hom}_R(P^j, T^{j+r})\)、微分为 \(f\mapsto \mathrm d_T\circ f - (-1)^r f\circ \mathrm d_P\)。不难验证，这个 Hom 复形的 \(r\) 次闭元恰好是从 \(P^\bullet\) 映入 \(T[r]^\bullet\) 的链映射（符号 \((-1)^r\) 正吻合平移微分约定），而 \(r\) 次边界正是在两者的链映射间构造零同伦！由于对任何无环 \(T\)，平移 \(T[r]\) 仍旧无环，刚才自上而下的抬升证明立即断言全复形 \(\operatorname{Hom}^\bullet(P, T)\) \emph{也是彻底无环的}！紧接着，任给上方有界复形之间的一条拟同构 \(s:L\to L'\)，按照定义逐项检查便见 \(\operatorname{Hom}^\bullet(P,\, \operatorname{Cone}(s))\) 与映射 \(\operatorname{Hom}^\bullet(P, s)\) 之映射锥严密同构。依据\cref{g5:prop:cone-cohomology-sequence}，\(\operatorname{Cone}(s)\) 无环 \(\implies \operatorname{Hom}^\bullet(P,\operatorname{Cone}(s))\) 无环 \(\implies \operatorname{Hom}^\bullet(P,s)\) 为拟同构；特别取其零次上同调 \(H^0\bigl(\operatorname{Hom}^\bullet(P,s)\bigr)\) 便证实：沿着任何拟同构 \(s:L\to L'\) 后复合，均在同伦类集合上诱导双射
+	\[
+		s\circ - :\; \operatorname{Hom}_{K^-(R)}(P, L) \xrightarrow{\ \sim\ } \operatorname{Hom}_{K^-(R)}(P, L') .
+	\]
+
+	\emph{第三步：将导出局部化态射化回同伦类集合。} 在局部化范畴 \(D^-(R)\) 中，一条从 \(P\) 出发到达任意 \(L\) 的态射可表成一长串在 \(K^-(R)\) 里正反向箭头交替的链，其中每支反向箭头都是拟同构。借助刚才证得的双射，沿着每一步正向箭头只需直接做同伦类复合，每碰上一支反向拟同构 \(s^{-1}:L'\to L\) 就把已有到达 \(L'\) 的同伦类沿双射 \(s\circ -\) 拉回在 \(L\) 上唯一匹配的同伦类！因为这一拉回保持态射复合与拟同构逆元关系（若先用 \(s\) 再取逆 \(s^{-1}\) 正好还原原类），这个映射从“屋顶链集合”顺利下降并严格定义在局部化态射集 \(\operatorname{Hom}_{D^-(R)}(P,L) \to \operatorname{Hom}_{K^-(R)}(P,L)\) 之上，而且在普通同伦类自然映射上诱导恒等。反过来检验单射性：假如经一串反向步 \(s^{-1}\) 把某个同伦类 \(v:P\to L'\) 换成了满足 \(s\circ w = v\in\operatorname{Hom}_{K^-(R)}(P, L')\) 的 \(w:P\to L\)，则在已经把 \(s\) 变成可逆的 \(D^-(R)\) 中等式 \(w = s^{-1}\circ v\) 当然成立！一步步沿着屋顶链传递这个等式，立知由上述法则恢复出的那一条普通同伦类恰巧就在 \(D^-(R)\) 中等同回原初出发的导出态射！于是两端构成严格双射，证毕。
 \end{proof}
-特别地，两份这样的投射模型在同伦范畴中同构。定义两个上方有界复形的导出张量积时，可对两者各取一份投射模型，再将张量双复形总化。总次数 \(j\) 的项取所有 \(p+q=j\) 的 \(P^p\otimes_R Q^q\) 的直和，微分为 \(\mathrm d_P\otimes1+(-1)^p1\otimes\mathrm d_Q\)。两边都上方有界，所以每一条这样的对角线上只有有限多项。改变模型时，张量保留两份比较映射之间的同伦。同样可以只替换一边：若 \(T\) 无环且上方有界，双复形 \(P^p\otimes_R T^q\) 的各列由平坦性而正合，各总次数的有限滤过便给出总复形无环。把 \(T\) 取成另一边的拟同构的锥即得结论。在概形上，可在仿射开集内用自由消解作上述计算；导出范畴中层的整体态射还要兼顾开集间的粘合。
+
+有了这条强力替换定理作底气，前面一切与导出张量积相关的模糊地带瞬间尘埃落定：若要计算两个上方有界复形 \(X, Y\in D^-(R)\) 的导出张量积 \(X\otimes_R^{\mathbf L} Y\)，只消各自用自由/投射替代模型 \(P^\bullet\to X\) 与 \(Q^\bullet\to Y\) 取代原复形，再构造张量双复形的总复形（总次数 \(j\) 放置直和 \(\bigoplus_{p+q=j} P^p\otimes_R Q^q\)，微分取标准 Koszul 规则 \(\mathrm d_P\otimes 1 + (-1)^p 1\otimes\mathrm d_Q\)——两边都在正次数有界，保证每个总次数只含\emph{有限多项直和}！）。倘若改挑了另一对投射模型，\cref{g5:thm:bounded-above-projective-model}立即给出两份模型之间在同伦范畴 \(K^-(R)\) 里互逆的链同伦等价，总张量自然忠实地保留同伦；不仅如此，其实只需对\emph{单侧}取投射模型（比如只替换成 \(P^\bullet\otimes_R Y\)）便已足够——为什么把 \(Y\) 换成另一份拟同构对象仍不改总复形同调？只需把那条拟同构换作其无环映射锥 \(T\)：由于 \(P^p\) 皆平坦，双复形 \(P^p\otimes_R T^q\) 每一列都精确正合；又因为两头上方有界，固定任一总次数后按指标 \(p\) 过滤仅有有限步，逐层利用长正合列立得总复形 \(P^\bullet\otimes_R T^\bullet\) 照样无环！至于一般局部 Noether 概形上的层复形，同样可以在一张张仿射开图内部用自由/平坦消解算尽各次局部导出张量，而在整体上处理导出范畴态射与直像时，则需留神开集覆层之间的全局粘合——这恰好引导下一节把“每点局部有限模型”推上舞台。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

@@ -13,27 +13,45 @@
 \BookChapterNumber{g5:ch:27}
 
 \begin{chapterabstract}
-两条曲线没有公共分支时，可以在每个交点处取局部环的长度。交集若含有一整条曲线，仍可问原来的相交给这条曲线留下了什么类。本章从代数圈及有理等价构造 Chow 群，用正规锥定义精细相交，再用陈类与方程分别计算三维复射影空间中四条一般位置直线的公共截线。最后用陈特征与 Todd 类计算向量丛的 Euler 数，并说明这些公式怎样随固有态射推前。
+光滑曲面上互无公共分支的两条曲线相交时，把交概形各孤立点的局部环长度加起来就能稳妥算出交数；然而一旦两张子簇斜交相切、甚至在参数滑移时撞出一整条公共曲线等“维数过大”的重叠交集，朴素的逐点长度计数立刻失灵。本章以自由代数圈与有理等价搭建 Chow 群及推前、平坦拉回、投影公式等基本函子性，借射影丛构造向量丛陈类，再借助“变形到正规锥”把高余维乃至超额相交落进法丛之零截面上定义精细 Gysin 拉回；随后在 Grassmann 流形上通过 Schubert 演算与 Plücker 方程两路相互印证地算出三维空间“四条一般直线的公共截线数”，并在末尾引入 Grothendieck 群、陈特征与 Todd 类，精确建立光滑 Hirzebruch--Riemann--Roch 与相对 Grothendieck--Riemann--Roch 公式、检验导出直像跳跃现象，同时厘清复数域下与解析椭圆指标的严格对照范围。
 \end{chapterabstract}
 
 \begin{learninggoals}
 \begin{itemize}
-	\item 用泛点处的长度与函数域次数计算圈的拉回和推前，并用局部化序列求 Chow 群。
-	\item 运用射影丛公式计算陈类，从正规锥判断非横截相交的重数或超额项。
-	\item 在 \(\operatorname{Gr}(2,4)\) 上用 Schubert 乘法和 Plücker 方程分别求出四条直线的公共截线数，并检验退化时的重数。
-	\item 从 Riemann--Roch 公式展开低维特征数，解释相对 Riemann--Roch 公式为何使用各阶直像类 \([R^if_*\mathcal F]\) 的交错和，以及在复数域上怎样与指标比较。
+	\item 掌握泛点局部环长度定出基本圈重数与高阶主除子构造 Chow 群的机制，熟练运用固有推前、平坦拉回、局部化序列及同伦不变性计算仿射与射影空间 Chow 群。
+	\item 理解为何借助射影丛 \(\mathbb P_X(E)\) 能把向量丛的标架相依零点抽取为与标架无关的陈类算子，并掌握分裂原理、Whitney 公式及零截面自交公式。
+	\item 领会变形到正规锥的几何退化本质，能够动手算出正则切交重数及“交集维数超出预期”时的超额相交丛修正项。
+	\item 在四维复簇 \(\operatorname{Gr}(2,4)\) 上分别借助 Pieri 乘积规则与 Plücker 二次超曲面显式联立算出四线问题交数 \(2\)，并辨析切触重数、一维解族与实数域解数变化。
+	\item 会用陈特征和 Todd 类展开曲线、曲面及射影空间上的欧拉示性数公式，理解完美复形 \(\mathbf R f_*E\) 在直像层跃变时的必要性，并辨明复解析指标解释所仰赖的 GAGA 与 Dolbeault 边界。
 \end{itemize}
 \end{learninggoals}
 
-在 \(\mathbb P^1_{\mathbb C}\times\mathbb P^1_{\mathbb C}\) 上固定对角线 \(\Delta\)，再画出自同构 \([u:v]\mapsto[\lambda u:v]\) 的图 \(\Gamma_\lambda\)，其中 \(\lambda\ne0\)。将图的方程限制到对角线 \(\Delta\simeq\mathbb P^1\)，在坐标 \([u:v]\) 中得到 \((\lambda-1)uv=0\)。若 \(\lambda\ne1\)，它在 \([1:0]\) 和 \([0:1]\) 各有一个单零点；若 \(\lambda=1\)，方程恒为零。这时局部交点长度已经不能相加，然而\chapref{g5:ch:25}建立的除子交数仍然给出二。事实上，对角线的方程是两组齐次坐标的二阶行列式，它的线丛为 \(\mathcal O(1,1)\)。限制到 \(\Delta\simeq\mathbb P^1\)，得到 \(\mathcal O(2)\)。原来的二在这里成为一条线丛的次数。
+初学二维曲线或曲面相交时（回忆\chapref{g5:ch:25}），一切似乎再惬意不过：在光滑平面上取两条互无公共分支的曲线，在每一个孤立交点处算出截商局部环的有限长度并逐点求和，交数就在眼前。可是一旦真正动手做起一般高维几何，哪怕把背景换成再干净不过的直积二次曲面 \(\mathbb P^1_{\mathbb C}\times\mathbb P^1_{\mathbb C}\)，一记轻巧的连续移动也会当场令朴素“数点法”瘫痪！
 
 \ProseParagraphBreak
 
-要对更高余维的交也做这样的计算，首先须知道在哪个群里记录结果。我们将同一维数的子簇组成圈，用有理函数的零极点给出关系。再把相交处的方程按消失阶数分层，形成正规锥。这个锥保留了切向接触和公共分支的信息。对于上面的对角线，运算落在 \(\Delta\) 的零维 Chow 群中；对于三维空间中直线的相交条件，运算落在参数空间 \(\operatorname{Gr}(2,4)\) 上。圈群和交积取整数系数，可以直接保留枚举的重数。Riemann--Roch 中的陈特征和 Todd 类使用含分母的幂级数，所以相应等式在有理系数 Chow 群中成立。
+请亲自目睹这则令初学者瞬间警醒的反常实验：在 \(\mathbb P^1_{\mathbb C}\times\mathbb P^1_{\mathbb C}\) 上先固定对角线 \(\Delta\)，再取自同构映射 \([u:v]\mapsto[\lambda u : v]\ (\lambda\in\mathbb C^\times)\) 的图像曲线 \(\Gamma_\lambda\)，研究两者交概形。将 \(\Gamma_\lambda\) 的比例定义式代回对角线参数坐标 \([u:v]\)，所得交方程简短到只有一行：
+\[
+	(\lambda - 1)\, u v \;=\; 0 .
+\]
+只要参数 \(\lambda\ne 1\)，该方程立刻切出 \([1:0]\) 与 \([0:1]\) 两个清爽的单点，重数之和精确等于 \(2\)；可是把参数轻轻推向 \(\lambda = 1\) 使两曲线彻底叠合成同一条对角线时，左端瞬间变成恒等零方程 \(0 = 0\)——原先孤立的两个点猛然膨化为整整一维的整条曲线 \(\Delta\)！若只盯着“点集长度”看，连求谁的长度都彻底没了着落；然而先前\chapref{g5:ch:25}建立的除子等价却斩钉截铁地宣称自交数依然必须等于 \(2\)！秘密就在于：\emph{当两条直线撞在一起变成一维曲线时，它们“原本应当切出零维点的那份相交信息”并没有凭空湮灭，而是换了一种形态留在了对角线 \(\Delta\simeq\mathbb P^1\) 上（由两坐标系行列式切出的线丛 \(\mathcal O(1,1)|_\Delta\simeq\mathcal O_{\mathbb P^1}(2)\) 之第一陈类），在 \(\Delta\) 上算出的次数恰好依然是 \(2\)！}
 
 \ProseParagraphBreak
 
-\secref{g5:sec:2703}计算陈类时使用\chapref{g5:ch:14}的射影丛及\chapref{g5:ch:17}的线丛与除子；\secref{g5:sec:2704}构造精细拉回时使用正规丛和吹起。Riemann--Roch 的 Euler 数利用\chapref{g5:ch:19}至\chapref{g5:ch:22}的层上同调及有限性，并用\chapref{g5:ch:23}、\chapref{g5:ch:25}的公式核对低维情形。一般圈与相交取域上的分离有限型概形；四直线的基础计数与解析指标比较取复数域，实直线的计数会另行注明。相交构造及 Riemann--Roch 的证明可分别查阅\cite[第1--6、14--15、18章]{Fulton1998Intersection}。
+再把目光抬高一步到经典空间枚举几何的王冠问题：\emph{在三维复射影空间 \(\mathbb P^3_{\mathbb C}\) 里，任意挑选四条处于一般位置的直线，全空间里到底有多少条直线能“同时穿过这四条直线”？} 每一条空间直线本身对应着四维光滑射影簇 \(G=\operatorname{Gr}(2,4)\) 上的唯一一点；每要求它和一条给定直线相交，就在四维簇里多切出一座余维为 \(1\) 的“相交除子”（偏偏这座除子还在自身位置带有一处奇点！）。怎样既能严密算清四个高维带奇点相交条件到底交出几个点、又能保证当四条直线巧合摆出“只有唯一重切线”甚至“整族无穷多条二次直纹截线”时依然保有精确的不变交数？
+
+\ProseParagraphBreak
+
+面对这两类贯穿整座现代代数几何的根本需求（处理一般高余维与非横截相交、通过高维特征类算通空间计数与上同调欧拉数），Fulton 与 MacPherson 发展出的现代\emph{代数圈相交理论}给出了一套几乎无懈可击的整装机械工程。全章分为三大支柱共七节步步筑成：
+\begin{itemize}
+	\item \emph{第一支柱：代数圈与函子性语言（\secref{g5:sec:2701}--\secref{g5:sec:2702}）。} 先按几何支集维数搭建自由群 \(Z_i(X)\) 并用泛型点局部环长度赋予幂零厚层基本圈重数，商去任意高一维整子簇上有理函数之主除子圈即得核心舞台——\emph{Chow 群} \(\mathrm{CH}_i(X)\)；顺着局部化正合列和仿射柱体同伦不变性一口气算出 \(\mathrm{CH}_i(\mathbb P^n_k)\)。随后筑起连接不同空间的双箭头：按函数域扩张次数加权的\emph{固有推前}（下推降维归零）与按 Artin 纤维长度加权的\emph{平坦拉回}（升维无碍），并在光滑换底方块中证明投影公式与第一陈类运算相容。
+	\item \emph{第二支柱：陈类、正规锥精细拉回与 Schubert 演算（\secref{g5:sec:2703}--\secref{g5:sec:2705}）。} 首先借射影丛 \(\mathbb P_X(E)\) 里的通用商线丛破除标架相依壁垒，利用射影丛公式提取全套\emph{陈类运算}、确立分裂原理与 Whitney 乘法定理；接着建造核心工具\emph{变形到正规锥}——连续把底簇退化缩扁到嵌入的法空间中而纹丝不动保住类，借此定义面向任意维数坍缩甚至超额相交的\emph{精细 Gysin 拉回}，一举拿下包含非横截“超额相交丛”在内的自交公式；随即于\secref{g5:sec:2705}实战演练四线枚举：在 \(\operatorname{Gr}(2,4)\) 里用 Pieri 乘法路径算出 \(\int_G\sigma_1^4=2\)，并立刻写全 Plücker 二次超曲面方程组的显式解，亲眼看着一般双解如何在退化下并成二重数点 \(\mathbb C[z]/(z^2)\)、扩张成整条光滑二次解曲线乃至随基域切到实数域时化为零条实线。
+	\item \emph{第三支柱：Riemann--Roch 与相对导出推送（\secref{g5:sec:2706}--\secref{g5:sec:2707}）。} 为把矢量丛对短正合列可加的整数欧拉数也翻译进有理 Chow 环，引入 Grothendieck 群 \(K_0/G_0\)、把丛张量变乘法的\emph{陈特征}，以及靠逆推光滑除子理想修复推前偏差的\emph{Todd 类}，陈述光滑射影簇上经典的\emph{Hirzebruch--Riemann--Roch 公式}（严格保证前几章低维曲线与曲面版本绝无反向逻辑循环）并用形式留数算出射影扭转数。收尾转向参数族上的\emph{Grothendieck--Riemann--Roch 定理}：既在一般高阶直像局部自由环境下算清 \(\mathbb P^1\times Y\) 例题，又借助 \(k[t]\) 上纤维跳跃构造展示唯有导出完美复形 \(\mathbf Rf_*E\) 才能保住真实 K 类不变性，最终以奇异版变换与复数域下 GAGA/Dolbeault/Atiyah--Singer 指标定理对照稳妥画下句点。
+\end{itemize}
+
+\ProseParagraphBreak
+
+关于整章范围边界与参考文献：基础射影丛及陈类推导承接\chapref{g5:ch:14}与\chapref{g5:ch:17}，欧拉数与低维对照依托\chapref{g5:ch:19}至\chapref{g5:ch:25}。除枚举模块（\secref{g5:sec:2705}）与解析指标比较（\subsecref{g5:subsec:2707:05}--\subsecref{g5:subsec:2707:06}）按纲要专取复数域 \(\mathbb C\)（另加实数截线对照说明）外，一般圈理论、精细拉回及代数 Riemann--Roch 公式均在任意基域 \(k\) 上建立，高维通用 GRR 与奇异变换按照目标规范准确外引自权威交理论专著\cite[第1--6、14--15、18--19章]{Fulton1998Intersection}。
 
 \input{Part05/Chapter27/Section2701}
 \input{Part05/Chapter27/Section2702}
@@ -44,70 +62,158 @@
 \input{Part05/Chapter27/Section2707}
 
 \begin{chaptersummary}
-代数圈把几何支集和泛点重数合在一起，有理等价则容许沿有理函数的零极点替换代表。固有推前记录函数域次数，平坦拉回记录概形逆像各分支的泛点长度，这两种系数在平坦换底方块中相符。正规锥把相交处的方程变成分次方程，因而即便交集的实际维数过大，也能在交集上得到预期维数的类。对光滑嵌入的自交，额外的贡献由法丛的顶陈类给出。
-
-\ProseParagraphBreak
-
-四条一般位置的复射影直线有两条公共截线。这个二既是四个“与指定直线相遇”的 Schubert 除子交积的次数，也是 Plücker 二次方程在一条参数直线上零点的总长度。Riemann--Roch 计算的是另一类整数：把陈特征与切丛的 Todd 类相乘，取最高余维项的次数，就得到上同调维数的交错和。推广到一族时，与之对应的是高阶直像类的交错和；复数域上的解析指标解释还使用了射影 GAGA 和椭圆算子的指标定理。
+从开篇对角线随参数退化时引发“点集崩成曲线却交数不改”的难题出发，全章顺次搭建了一整套兼具高度抽象严密性与手算枚举威力的相交理论基础设施：
+\begin{itemize}
+	\item \emph{带重数的圈类与基本函子性。} 以维数指标组织自由代数圈，借泛点 Artin 长度记录非约化厚重，并以高一维整子簇之有理函数主除子作为有理等价核，令移动支集成为合法等价变换（\(\mathrm{CH}_i(X)\)）。固有推前记录函数域扩张次数、平坦拉回记录纤维泛点长度，二者在平坦换底方块里精确交换且服从第一陈类投影公式；局部化正合列与仿射柱体同伦不变性则直接算清射影空间 Chow 环。
+	\item \emph{陈类算子与超额相交精细拉回。} 利用射影丛 \(\mathbb P_X(E)\) 将高秩向量丛零点抽出转化成通用线丛一阶算子，建立分裂原理与 Whitney 乘积律。面对非横截或超额相交情形，变形到正规锥将目标簇连续退化入局部法丛环境再藉零截面拉回逆同构定义为精细 Gysin 拉回 \(i_g^!\)，使结果严谨保留在真实交集 \(W\) 内且具预期降维（并靠超额相交丛顶陈类补足缺口维度、以法丛顶陈类算出自交公式）；这一机器在 \(\operatorname{Gr}(2,4)\) 上用 Schubert 类与 Plücker 方程彼此独立印证四条一般直线恰有两条公共截线，并彻底算清了二重切触和一维解曲线的几何行为。
+	\item \emph{特征类与族的导出推送。} 通过环同态陈特征和除子修补因子 Todd 类，Hirzebruch--Riemann--Roch 在有理 Chow 环上把向量丛欧拉示性数化为纯粹相交数计算；推到一般固有平滑参数族时，Grothendieck--Riemann--Roch 以高阶直像交错和（及直像跃变下的完美导出复形 \(\mathbf R f_*E\)）接管基变换类推前，在复数域上更凭借射影 GAGA、Dolbeault 复形与 Atiyah--Singer 指标定理和纯分析椭圆指标合拢为同一个整数拓扑不变量。
+\end{itemize}
+这套囊括陈类、正规锥、超额修正以及相对特征类推送的通用相交武器，不仅马上将在随后的\chapref{g5:ch:28}化作格多面体混合体积交数验证的坚实参照，还将为第五编末尾的奇点消解伴随计算与第六编模空间相交演算提供核心技术引擎。
 \end{chaptersummary}
 
 \BookExercises
 \begin{exercise}\label{g5:ex:chow-punctured-real-line}
-	从 \(\mathbb P^1_{\mathbb R}\) 中删去仿射方程 \(t^2+1=0\) 给出的闭点 \(P\)，所得开曲线记为 \(U\)。求 \(\mathrm{CH}_0(U)\) 和 \(\mathrm{CH}_0(U_{\mathbb C})\)，并说明一个实有理点的类在扩域后怎样变化。
+	从实射影直线 \(\mathbb P^1_{\mathbb R}\) 中挖掉仿射不可约方程 \(t^2 + 1 = 0\) 所切出的闭点 \(P\)，所得开曲线记作 \(U\)。请计算零维 Chow 群 \(\mathrm{CH}_0(U)\) 与复扩域后的 \(\mathrm{CH}_0(U_{\mathbb C})\)，并具体说明原点等实有理点的零维类在基底扩张前后是如何改变的。
 \end{exercise}
 \begin{solution}
-	\(P\) 的剩余域为 \(\mathbb C\)。它自己的零维 Chow 群是 \(\mathbb Z\)，闭嵌入把正生成元推为 \(\mathbb P^1_{\mathbb R}\) 上次数二的类。在局部化序列中前一个映射遂为乘二，所以 \(\mathrm{CH}_0(U)=\mathbb Z/2\mathbb Z\)，任一实有理点都代表非零类。换到 \(\mathbb C\) 后，删去的是 \(i,-i\) 两个不同的一次点，映射 \(\mathbb Z^2\to\mathbb Z\) 取两项之和，已经满射。故 \(\mathrm{CH}_0(U_{\mathbb C})=0\)。原有理点拉回后仍是一份点圈，但它在这个开集上已与零有理等价。
+	\begin{enumerate}
+		\item \emph{实射影直线上被挖点的剩余域次数与 \(\mathrm{CH}_0(U)\)：} 闭点 \(P = \operatorname{Spec}\mathbb R[t]/(t^2+1)\) 的剩余域 \(\kappa(P)\simeq\mathbb C\)，作为实数域 \(\mathbb R\) 上的域扩张次数为 \([\kappa(P):\mathbb R] = 2\)。闭嵌入 \(i:\{P\}\hookrightarrow \mathbb P^1_{\mathbb R}\) 诱导前推映射 \(i_*:\mathrm{CH}_0(P)\to\mathrm{CH}_0(\mathbb P^1_{\mathbb R})\)；而在 \(\mathrm{CH}_0(P) \simeq \mathbb Z\cdot[P]\) 上，根据固有推前对闭点按剩余域次数取系数的法则，结合 \(\mathrm{CH}_0(\mathbb P^1_{\mathbb R}) \simeq \mathbb Z\cdot[\infty]\)（由单有理点的次数同构确定），该闭点推前在次数上恰好等于 \(2\)（实有理点 \(0\) 与 \(\infty\) 之间由分式函数给出等价，而二次方程 \(t^2+1\) 的零点除子把 \([P]\) 与 \(2[\infty]\) 联系起来！）。调用局部化正合序列（\cref{g5:prop:chow-localization}）：
+		\[
+			\mathrm{CH}_0(P) \xrightarrow{\;\cdot 2\;} \mathrm{CH}_0(\mathbb P^1_{\mathbb R})
+			\xrightarrow{\ j^*\ } \mathrm{CH}_0(U) \longrightarrow 0 ,
+		\]
+		其中首箭头即为整数乘法 \(\mathbb Z\xrightarrow{\cdot 2}\mathbb Z\)，故余核直接算出为二阶循环群 \(\mathrm{CH}_0(U) \simeq \mathbb Z/2\mathbb Z\)！在这个实开曲线中，任意一个 \(\mathbb R\)-有理点 \(Q\in U(\mathbb R)\) 在 \(\mathrm{CH}_0(\mathbb P^1_{\mathbb R})\) 中代表基本生成元 \(1\)，限制到 \(U\) 上之后恰好对应着非零剩余类 \(\bar 1\in\mathbb Z/2\mathbb Z\)——绝不与零有理等价！
+
+		\item \emph{扩张到复数域 \(\mathbb C\) 后的变化：} 将全套几何对象作基变换至 \(\mathbb C\)：方程 \(t^2+1 = (t-\mathrm{i})(t+\mathrm{i})\) 彻底分裂成两个各自剩余域次数皆为 \(1\) 的互异复有理闭点 \(P_+, P_-\in\mathbb P^1_{\mathbb C}\)。此时局部化序列的前端变成来自两个分离闭点直和的推送 \(\mathbb Z\oplus\mathbb Z \xrightarrow{(1,1)} \mathbb Z\)（把两个点类各自映至基点类 \([\infty]\)）。既然求和映射 \((a,b)\mapsto a+b\) 显然是满射，余核瞬间坍缩为零：\(\mathrm{CH}_0(U_{\mathbb C}) = 0\)！在实曲线里本来顽强非零的那份实有理点类 \([Q]\)，经过平坦扩域拉回成 \(U_{\mathbb C}\) 上的一份点圈，却刚好借由连接 \(Q\) 与复共轭极点的有理函数（譬如 \(f(t) = (t-q)/(t-\mathrm{i})\) 在 \(U_{\mathbb C}\) 上恰好消去无穷远零极点、仅在 \(U_{\mathbb C}\) 内留下单个简单零点 \(Q\)，从而让 \([Q] = \operatorname{div}_{U_{\mathbb C}}(f) \equiv 0\)）而彻底化为零类！
+	\end{enumerate}
 \end{solution}
 
 \begin{exercise}\label{g5:ex:chow-inseparable-cartesian}
-	设 \(k=\mathbb F_p(s)\)，\(L=k(u)\) 且 \(u^p=s\)。将有限态射 \(f:\operatorname{Spec}L\to\operatorname{Spec}k\) 沿自身换底。写出换底后纤维积的基本圈，并分别沿笛卡儿方块的两个方向计算 \([\operatorname{Spec}L]\) 的推前与拉回。
+	设基域为特征 \(p\) 的有理函数域 \(k = \mathbb F_p(s)\)，取有限纯不可分扩域 \(L = k(u)\)，其中 \(u^p = s\)。将对应有限态射 \(f:\operatorname{Spec}L\to\operatorname{Spec}k\) 沿着自身作基变换构成笛卡儿纤维积方块。请写出纤维积概形 \(X' \coloneqq \operatorname{Spec}L\times_{\operatorname{Spec}k}\operatorname{Spec}L\) 的基本圈，并分别沿着方块的两条不同复合路径算清 \([\operatorname{Spec}L]\) 的推前与拉回结果。
 \end{exercise}
 \begin{solution}
-	因 \(s\) 在 \(k\) 中不是 \(p\) 次幂，\([L:k]=p\)。先推前得到 \(p[\operatorname{Spec}k]\)，再拉回得到 \(p[\operatorname{Spec}L]\)。沿另一个方向，\(L\otimes_k L\simeq L[T]/(T^p-s)=L[T]/((T-u)^p)\)。这个环有唯一素理想，长度为 \(p\)，故基本圈是约化点的 \(p\) 倍。再投影到第二个 \(\operatorname{Spec}L\)，约化点的剩余域次数为一，得到相同答案。两条路径分别在域扩张与幂零加厚中记录了同一个因子 \(p\)。
+	\begin{enumerate}
+		\item \emph{纤维积结构与基本圈：} 由于 \(s\) 在基域 \(k=\mathbb F_p(s)\) 内并非 \(p\) 次幂，多项式 \(T^p - s\) 在 \(k[T]\) 中不可约，故扩域次数精确为 \([L:k] = p\)，\(L\simeq k[T]/(T^p-s)\)。将该有限态射沿自身 \(f\) 作换底，纤维积的坐标环算出为：
+		\[
+			L\otimes_k L \;\simeq\; L[T]/(T^p - s) \;=\; L[T]/(T^p - u^p) \;=\; L[T]/\bigl((T - u)^p\bigr) .
+		\]
+		此 Artin 局部环仅含唯一个极大理想 \((T-u)\)，其幂零展开具有由 \(1,\, T-u,\, \dots,\, (T-u)^{p-1}\) 组成的秩为 \(p\) 的 \(L\)-基，故其在唯一泛型点处的长度正好等于 \(p\)！记纤维积之约化基点为 \(P_{\mathrm{red}} \simeq \operatorname{Spec}L\)，依基本圈定义精确写出 \([X'] = p\,[P_{\mathrm{red}}]\)（重数 \(p\) 体现了纯不可分拉回造出的 \(p\) 重幂零加厚层！）。
+
+		\item \emph{比较笛卡儿方块两侧路径的交换验证（\cref{g5:prop:chow-flat-proper-base-change}）：} 显然零维有限态射 \(f\) 既固有又平坦（\(L\) 是域 \(k\) 上的 \(p\) 维向量空间），设换底方块的两根新投影分别为 \(p_1, p_2: X'\to \operatorname{Spec}L\)。
+		\begin{itemize}
+			\item 先沿左垂直向下固有推前，再沿底部横向平坦拉回（\(f^* f_*[\operatorname{Spec}L]\)）：固有推前按函数域次数记分，给出 \(f_*[\operatorname{Spec}L] = [L:k][\operatorname{Spec}k] = p\,[\operatorname{Spec}k]\)；随后平坦拉回将每个生成元翻倍拉出整座环的向量空间维数，或直接作用在唯一生成点即得 \(f^*(p\,[\operatorname{Spec}k]) = p\,[\operatorname{Spec}L]\)（若视作由底拉上顶边 \(X'\) 则是 \(p\,[X']\)？小心指清方块：把左竖看作 \(f:\operatorname{Spec}L\to\operatorname{Spec}k\)，底横也是 \(f\)，则 \(f^*(f_*[\operatorname{Spec}L])\) 先落进底端终点再拉回顶右点：即 \(f^*(p[\operatorname{Spec}k]) = p[\operatorname{Spec}L]\)！）。
+			\item 先沿上方横向平坦拉回，再沿右垂直固有推前（\(p_{2*} p_1^*[\operatorname{Spec}L]\)）：先把顶左端的 \([\operatorname{Spec}L]\) 经平坦第一投影 \(p_1^*\) 拉到纤维积 \(X'\) 上，依刚才算出的基本圈精确给出 \(p_1^*[\operatorname{Spec}L] = [X'] = p\,[P_{\mathrm{red}}]\)；紧接着沿着右投影 \(p_2\) 固有推前至右侧的 \(\operatorname{Spec}L\)：注意到约化支集点 \(P_{\mathrm{red}} \xrightarrow{\sim}\operatorname{Spec}L\) 的剩余域同构（函数域扩张次数仅为 \(1\)！），于是 \(p_{2*}(p\,[P_{\mathrm{red}}]) = p\cdot 1\,[\operatorname{Spec}L] = p\,[\operatorname{Spec}L]\)！
+		\end{itemize}
+		两条路径结果分毫不差皆等于 \(p\,[\operatorname{Spec}L]\)：第一路通过纯不可分函数域次数直接乘出 \(p\)；第二路先把拉回点变成长度为 \(p\) 的厚幂零点再靠 \(1\) 次同构推下，完美体现了纯不可分扩张在换底中“度数化作重数”的经典转化机制。
+	\end{enumerate}
 \end{solution}
 
 \begin{exercise}\label{g5:ex:chow-shared-line-residual}
-	在 \(\mathbb P^2_k\) 上，齐次式 \(xz,yz\) 组成向量丛 \(E=\mathcal O(2)\oplus\mathcal O(2)\) 的截面。其公共零概形由直线 \(D:z=0\) 和点 \(P=[0:0:1]\) 不交地组成。计算与零截面精细相交后，分别有多少次数落在 \(D\) 和 \(P\) 上。
+	在射影平面 \(\mathbb P^2_k\) 上，把两个二次齐次多项式 \(x z,\; y z\) 合在一起视为秩二向量丛 \(E \coloneqq \mathcal O_{\mathbb P^2}(2)\oplus\mathcal O_{\mathbb P^2}(2)\) 的一个整体截面 \(s\)。明显地，该截面的公共零概形 \(Z\) 分裂成一条一维直线 \(D:(z=0)\) 与一个与之互不相交的孤立点 \(P = [0:0:1]\)。请计算当把截面图像与零截面作精细 Gysin 相交后，所得零维类在 \(D\) 和 \(P\) 上各自占有多少次数？并与总顶陈类 \(c_2(E)\cap[\mathbb P^2_k]\) 核对。
 \end{exercise}
 \begin{solution}
-	在 \(P\) 所在的仿射图 \(z=1\) 上，两式成为正则参数 \(x,y\)，因此 \(P\) 贡献一。在 \(D\) 附近，\(x,y\) 至少有一个可逆（取相应仿射标架），两方程生成 \(D\) 的理想。沿 \(D\) 的法丛为 \(\mathcal O_D(1)\)。取截面在法方向的一阶项，便得到子丛嵌入
-	\[
-		\mathcal O_D(1)\xrightarrow{(x,y)}
-		\mathcal O_D(2)\oplus\mathcal O_D(2).
-	\]
-	两系数在 \(D\) 上没有公共零点，故商是线丛，取行列式得 \(\mathcal O_D(3)\)。由超额相交公式，\(D\) 上的零维类为 \(c_1(\mathcal O_D(3))\cap[D]\)，次数为三。两部分相加为四，恰等于 \(c_2(E)\cap[\mathbb P^2_k]\) 的次数。
+	\begin{enumerate}
+		\item \emph{总体预期与孤立点贡献：} 令 \(h \coloneqq c_1(\mathcal O_{\mathbb P^2}(1))\)。由 Whitney 公式，总陈类 \(c(E) = (1+2h)^2 = 1 + 4h + 4h^2\)，从而总顶陈类在 \(\mathbb P^2_k\) 上算出的预期总次数为 \(\deg(c_2(E)\cap[\mathbb P^2_k]) = 4\deg(h^2) = 4\)。在互不相交的零集两支上分别计算精细相交贡献：先看孤立点 \(P = [0:0:1]\)，切进包含 \(P\) 的标准仿射开图 \(z=1\)，截面 \(s\) 的局部坐标恰是一对普通线性参数 \((x, y)\)，在 \((0,0)\) 处构成正则序列、零环为 \(k\)，故孤立点 \(P\) 处的精细拉回贡献精确为 \(1\cdot[P]\)（次数贡献 \(1\)）。
+
+		\item \emph{剩余直线 \(D:(z=0)\) 上的超额相交计算：} 为什么直线 \(D\) 上明明有一整维点，最终算出来的贡献却只有残余次数 \(3\)？因为沿包含 \(D\) 的某邻域开集 \(U \coloneqq \mathbb P^2\setminus\{P\}\) 观察，两个变量 \(x, y\) 在 \(D\) 上绝不同时为零，这就说明在开邻域 \(U\) 之内，截面方程 \((xz, yz)\) 生成的理想层局部精确等于主理想 \((z) = \mathcal I_D\)！也就是说，在剔除了孤立点 \(P\) 后的开区中，零概形整段就是余维为 \(1\) 的光滑直线 \(D\)（正则嵌入，法线丛为 \(N_{D/\mathbb P^2} \simeq \mathcal O_D(1)\)！）。
+
+		现在把原问题套进\cref{g5:thm:chow-excess-intersection}（针对 \(D\hookrightarrow U\xrightarrow{s} E|_U\) 的超额相交方块，这里原零截面嵌入余维 \(d=2\)，换底嵌入 \(D\hookrightarrow U\) 余维仅 \(e=1\)）：沿着直线 \(D\) 写出余法丛映射 \(E^\vee|_D \to \mathcal I_D/\mathcal I_D^2 \simeq \mathcal O_D(-1)\)，对应两个分量截面恰好把局部标架分别乘上 \(x\) 与 \(y\)；因为 \(x, y\) 在直线 \(D\) 上毫无公共零点，这个同态处处满射，取对偶便得到严格向量子丛嵌入（即法丛嵌入）：
+		\[
+			0 \longrightarrow N_{D/\mathbb P^2} \simeq \mathcal O_D(1)
+			\xrightarrow{\ (x,\, y)\ }
+			\mathcal O_D(2)\oplus\mathcal O_D(2)
+			\longrightarrow F \longrightarrow 0 .
+		\]
+		计算秩为 \(d - e = 2 - 1 = 1\) 的超额相交商丛 \(F\)：对短正合列取行列式（第一陈类相加），得 \(c_1(F) = (2+2)h|_D - 1h|_D = 3 h|_D\)，即 \(F \simeq \mathcal O_D(3)\)！依\cref{g5:thm:chow-excess-intersection}，限制在 \(D\) 上的精细相交类分毫不差就是：
+		\[
+			c_1(F)\cap [D] \;=\; c_1\bigl(\mathcal O_D(3)\bigr)\cap[D],
+		\]
+		它推进 \(\mathbb P^2_k\) 后占有的总次数精确等于 \(\deg_D(\mathcal O_D(3)) = 3\)！把直线贡献 \(3\) 与孤立点贡献 \(1\) 相加，总计正好等于 \(3+1=4\)，毫无偏差地契合总体顶陈类 \(c_2(E)\)！
+	\end{enumerate}
 \end{solution}
 
 \begin{exercise}\label{g5:ex:schubert-entire-conic}
-	在四维复向量空间 \(A\oplus A\) 中，\(\dim A=2\)。把 \(A\oplus0,\ 0\oplus A\) 及恒等映射、两倍恒等映射的图所对应的四条射影直线作为输入。求全部公共截线，并说明第四个条件在前三个条件的解曲线上给出的精细零维类有多大次数。
+	在四维复向量空间 \(V = A\oplus A\) 中（其中 \(\dim_{\mathbb C} A = 2\)），选取以下四条两两对应于二维子空间的射影直线作为输入：\(L_1 = \mathbb P(A\oplus 0)\)、\(L_2 = \mathbb P(0\oplus A)\)、\(L_3 = \mathbb P(\{(a,a)\mid a\in A\})\)（恒等映射图像）以及 \(L_4 = \mathbb P(\{(a, 2a)\mid a\in A\})\)（两倍恒等映射图像）。求空间中全部与这四条直线均相交的公共截线，并算清第四个相交条件在前三条线的公共解曲线上切出的精细零维类究竟有多大次数。
 \end{exercise}
 \begin{solution}
-	一条同时遇到前两条直线的直线由两个交点 \([a],[b]\in\mathbb P(A)\) 决定，对应平面 \(\langle(a,0),(0,b)\rangle\)。它遇到恒等映射的图当且仅当 \(a,b\) 成比例，此时它也遇到两倍恒等映射的图。故全部解是一族，由 \([a]\in\mathbb P^1\) 参数化。前三个条件先切出 \(\mathbb P^1\times\mathbb P^1\)，再切出其约化对角线：在两条输入线的直和分解下，遇到前两线的 Plücker 方程是两个纯块坐标为零，剩余混合坐标组成非零的秩一矩阵；对角线的方程是 \(a_1b_2-a_2b_1=0\)。
+	\begin{enumerate}
+		\item \emph{显式解族：光滑二次解曲线 \(C\)：} 任一射影直线若同时相交于彼此歪斜的前两条直线 \(L_1, L_2\)，它必定是由 \(L_1\) 上某点 \([(a,0)]\) 与 \(L_2\) 上某点 \([(0,b)]\) 唯一张成的连线（对应二维子空间 \(W = \operatorname{span}\{(a,0),\; (0,b)\}\)，由两个非零向量 \([a],[b]\in\mathbb P(A^\vee)\simeq\mathbb P^1\) 参数化）。再检查它什么时候碰到第三条直线 \(L_3\)（恒等图）：要求非零 \((c,c)\in W\)，等价于 \(a,b\) 线性相关成比例（即 \([a] = [b]\)！），由此前三条直线的公共解空间直接缩成 \(\mathbb P^1\times\mathbb P^1\) 的对角线 \(C \simeq \{([a],[a])\mid [a]\in\mathbb P^1\}\)。偏偏一旦取成 \([a]=[b]\)，直线 \(W = \operatorname{span}\{(a,0),(0,a)\}\) 也自然包含向量 \((a, 2a) = (a,0) + 2(0,a)\)，从而\emph{自动全盘满足第四个相交条件}！
+		
+		把这套结果翻成 Plücker 方程验算亦一清二楚：按前后两个直和基排好坐标，与 \(L_1, L_2\) 相交（\eqref{g5:eq:schubert-incidence-hyperplane}）直接消去两个纯块坐标 \(p_{12}=p_{34}=0\)；在剩余交叉坐标张成的 \(\mathbb P^3\) 中 Plücker 二次式缩为 Segre 曲面 \(p_{13}p_{24} = p_{14}p_{23}\)（即 \(\mathbb P^1\times\mathbb P^1\)）。加上第三线方程 \(p_{14}=p_{23}\) 刚好在对角线切出光洁光滑的二次曲线 \(C\)（\(p_{14}^2 = p_{13}p_{24}\)）：取其分量坐标 \((a_1,a_2,0,0)\wedge(0,0,a_1,a_2)\) 算外积得非零基向坐标 \((a_1^2,\; a_1a_2,\; a_1a_2,\; a_2^2)\)，这正是一次 Veronese 二次曲线，\(C\subset\mathbb P^5_{\mathbb C}\) 的射影嵌入次数正好是 \(2\)！（在此这四条直线两两均互不相交，却依然长出了整整一维无穷多条公共截线！）
 
-	记这条解曲线为 \(C\)。Plücker 坐标为 \((a,0)\wedge(0,a)\) 的分量，是 \(a_1^2,a_1a_2,a_2^2\) 的线性组合，并且这三个单项式都出现，所以 \(C\) 在 Plücker 嵌入下为光滑二次曲线。第四个条件是包含整个 \(C\) 的超平面。其精细相交类由限制线丛 \(c_1(\mathcal O_{\mathrm{Gr}}(1)|_C)\cap[C]\) 给出，次数为二。此例的四条输入线两两不交，却有无穷多条公共截线；二在此只计算精细相交类的次数。
+		\item \emph{第四条超平面在解曲线 \(C\) 上的精细相交次数：} 如方才推演，前三个相交条件已经在 \(G=\operatorname{Gr}(2,4)\) 中共同规范切出了光滑曲线 \(C\)（且第四个相交条件由式 \(p_{14}+p_{23}\)? 更精确见原系数为 \(2\) 的条件：取基 \((1,0,2,0),(0,1,0,2)\) 使 \(q_{13}=2, q_{24}=2, q_{12}=1, q_{34}=4, q_{14}=q_{23}=0\)，切出超平面方程恰好为 \(4p_{12} + p_{34} - 2p_{14} + 2p_{23} = 0\)——把 \(p_{12}=p_{34}=0,\; p_{14}=p_{23}\) 代进去恒等于 \(0\)！）。这表明第四条 Schubert 除子整张包含着整条一维解曲线 \(C\)，构成典型的超额相交！因为该除子正好由环境超平面线丛 \(\mathcal O_{\mathbb P^5}(1)|_G\) 切出，限制到解曲线 \(C\) 上套用自交/除子第一陈类精细拉回公式，精细零维相交类正是
+		\[
+			c_1\bigl(\mathcal O_{\mathrm{Gr}}(1)|_C\bigr)\cap[C] .
+		\]
+		由刚刚算出的参数式 \([a_1^2 : a_1 a_2 : a_1 a_2 : a_2^2]\) 见限制线丛 \(\mathcal O_{\mathrm{Gr}}(1)|_C \simeq \mathcal O_{\mathbb P^1}(2)\)，因此所求精细零维类的总次数精确等于 \(2\)！（注意在存在一维无穷多条真公共截线的前提下，这里的 \(2\) 纯粹指精细拉回给出的零维等价类总次数，切忌把它错读为孤立直线的条数！）
+	\end{enumerate}
 \end{solution}
 
 \begin{exercise}\label{g5:ex:chow-hrr-hypersurface}
-	设 \(X\subset\mathbb P^3_k\) 是光滑的 \(d\) 次超曲面，\(H=c_1(\mathcal O_X(1))\)。先用切丛和法丛计算 \(\chi(X,\mathcal O_X(m))\)，再用射影空间中 \(X\) 的理想层正合列独立核对，\(m\) 可为任意整数。
+	设 \(X\subset\mathbb P^3_k\) 是域 \(k\) 上的光滑 \(d\) 次射影曲面超曲面（\(d\ge 1\)），置限制超平面类 \(H \coloneqq c_1(\mathcal O_X(1))\)。先使用切丛与法丛直接利用 Hirzebruch--Riemann--Roch 公式算出欧拉示性数 \(\chi(X, \mathcal O_X(m))\ (m\in\mathbb Z)\)；再利用射影空间中关于 \(X\) 的理想层短正合列从零独立核对这一多项式对一切整数 \(m\) 均成立，并说明含分母公式为何自动产整。
 \end{exercise}
 \begin{solution}
-	Euler 序列给出 \(c(T_{\mathbb P^3}|_X)=(1+H)^4\)。法丛为 \(\mathcal O_X(d)\)，故 \(c(T_X)=(1+H)^4/(1+dH)\)，于是 \(c_1=(4-d)H,\ c_2=(6-4d+d^2)H^2\)。曲面的 Todd 类为 \(1+c_1/2+(c_1^2+c_2)/12\)，另有 \(\operatorname{ch}(\mathcal O_X(m))=1+mH+m^2H^2/2\)。取乘积的二次部分并用 \(\deg(H^2\cap[X])=d\)，得到
-	\[
-		\chi(X,\mathcal O_X(m))
-		=\frac{d}{2}m^2+\frac{d(4-d)}{2}m+\frac{d(d^2-6d+11)}6 .
-	\]
-	另一方面，\(\mathcal O_{\mathbb P^3}(m-d)\hookrightarrow\mathcal O_{\mathbb P^3}(m)\) 的余核就是 \(\mathcal O_X(m)\) 的闭嵌入推前。射影空间的 Euler 数公式给出 \(\binom{m+3}{3}-\binom{m-d+3}{3}\)。把两个广义二项式都按三次多项式展开，相减即为上式。这也解释了对所有整数 \(m\)，带分母的表达式为何总给出整数。
+	\begin{enumerate}
+		\item \emph{通过切丛陈类与 HRR 计算：} 由射影空间的 Euler 正合列限制到光滑超曲面 \(X\) 上得 \(c(\mathrm T_{\mathbb P^3}|_X) = (1+H)^4\)；因 \(X\) 为 \(d\) 次超曲面，其法线丛为 \(N_{X/\mathbb P^3} \simeq \mathcal O_X(d)\)，故伴随短正合列 \(0\to\mathrm T_X\to\mathrm T_{\mathbb P^3}|_X\to N_{X/\mathbb P^3}\to 0\) 经 Whitney 公式反推得切丛总陈类：
+		\[
+			c(\mathrm T_X) \;=\; \frac{(1+H)^4}{1 + d H}
+			\;=\; (1 + 4H + 6H^2)(1 - dH + d^2 H^2) \pmod{H^3} .
+		\]
+		读出各阶陈类为 \(c_1(\mathrm T_X) = (4-d)H\) 与 \(c_2(\mathrm T_X) = (6 - 4d + d^2)H^2\)。随后计算 \(\mathrm T_X\) 之 Todd 类直到二维余维截断：
+		\[
+		\begin{aligned}
+			\operatorname{td}(\mathrm T_X)
+			&\;=\; 1 + \frac{4-d}{2} H + \frac{(4-d)^2 + (6 - 4d + d^2)}{12} H^2 \\
+			&\;=\; 1 + \frac{4-d}{2} H + \frac{d^2 - 6d + 11}{6} H^2
+		\end{aligned}
+		\]
+		（核对分子：\((16-8d+d^2) + (6-4d+d^2) = 2d^2 - 12d + 22 = 2(d^2-6d+11)\)，除以 \(12\) 正好化简为除以 \(6\)！）。另一方面，线丛 \(\mathcal O_X(m)\) 的陈特征为 \(\operatorname{ch}(\mathcal O_X(m)) = 1 + mH + \frac{m^2}{2} H^2\)。套用\cref{g5:thm:chow-hrr}提取二次余维项并与度数 \(\deg(H^2\cap[X]) = d\) 相乘：
+		\[
+		\begin{aligned}
+			\chi\bigl(X,\, \mathcal O_X(m)\bigr)
+			&\;=\; d\cdot\left(\frac{m^2}{2} + \frac{m(4-d)}{2} + \frac{d^2 - 6d + 11}{6}\right) \\
+			&\;=\; \frac{d}{2}\,m^2 + \frac{d(4-d)}{2}\,m + \frac{d(d^2 - 6d + 11)}{6} .
+		\end{aligned}
+		\]
+
+		\item \emph{利用理想层短正合列独立核对：} 在环境 \(\mathbb P^3_k\) 中，\(d\) 次超曲面 \(X\) 拥有理想层短正合列
+		\[
+			0 \longrightarrow \mathcal O_{\mathbb P^3}(m-d)
+			\longrightarrow \mathcal O_{\mathbb P^3}(m)
+			\longrightarrow i_*\mathcal O_X(m) \longrightarrow 0 .
+		\]
+		由于高阶推前在闭嵌入下归零（\(\chi(X,\mathcal O_X(m))=\chi(\mathbb P^3, i_*\mathcal O_X(m))\)），欧拉示性数严格可加！代入\subsecref{g5:subsec:2706:05}算完（亦可纯由标准 Čech 上同调算得）的任意整数适用广义二项式公式 \(\chi(\mathbb P^3, \mathcal O(N)) = \binom{N+3}{3} = \frac{1}{6}(N+1)(N+2)(N+3)\)，两式一相减即：
+		\[
+			\chi(X, \mathcal O_X(m)) \;=\; \binom{m+3}{3} - \binom{m - d + 3}{3} .
+		\]
+		直接将两个三次式展开：\(\binom{m+3}{3} = \frac{1}{6}(m^3 + 6m^2 + 11m + 6)\)，把 \(m\) 换为 \(m-d\) 后各项对消掉 \(m^3\) 次项，整理出 \(m^2\) 系数为 \(\frac{1}{6}(3d)=\frac{d}{2}\)、\(m\) 系数为 \(\frac{1}{6}(12d - 3d^2)=\frac{d(4-d)}{2}\)、常数项为 \(\frac{1}{6}(d^3 - 6d^2 + 11d)\)——与 HRR 给出的带分母公式毫无二致彻底重合！这也让人直观地看到：\(6\mid d(d^2-6d+11) = d(d-1)(d-2) + \text{整数倍}\) 且 \(2\mid d m(m+4-d)\) 的整除规律，正好源自在一切整数 \(m\) 处广义组合数必定取整的纯粹算术性质！
+	\end{enumerate}
 \end{solution}
 
 \begin{exercise}\label{g5:ex:relative-rr-ruled-projective-bundle}
-	设 \(B\) 为光滑射影整曲线，\(V\) 是其上的秩二向量丛。按一维商约定取 \(p:X=\mathbb P_B(V)\to B\)。对 \(m\ge0\)，用相对 Riemann--Roch 公式求 \(p_*\mathcal O_X(m)\) 的秩及第一陈类，再用 \(\operatorname{Sym}^m V\) 核对。
+	设 \(B\) 为域 \(k\) 上的光滑射影整曲线，\(V\) 是其上的秩二向量丛。沿用一维商约定构造直纹曲面 \(p:X = \mathbb P_B(V)\to B\)。对任意非负整数 \(m\ge 0\)，先套用相对 Grothendieck--Riemann--Roch 公式算出推前 \(p_*\mathcal O_X(m)\) 的秩以及第一陈类；再用对称幂 \(\operatorname{Sym}^m V\) 的直接粘合与分裂滤过独立核对，说明该第一陈类公式如何在整数 Chow 群中也成立。
 \end{exercise}
 \begin{solution}
-	记 \(\xi=c_1(\mathcal O_X(1))\)，\(e=c_1(V)\)，并将 \(p^*e\) 简写为 \(e\)。射影丛公式给出 \(\xi^2=e\xi,\ e^2=0\)，且 \(p_*\xi=1\)。通用商核为线丛 \(K\)，\(c_1(K)=e-\xi\)。相对切丛为 \(\mathcal{H}om(K,\mathcal O_X(1))\)，故 \(t=c_1(T_{X/B})=2\xi-e\)，并有 \(t^2=0\)。由于 \(m\ge0\)，在 \(V\) 的平凡化上计算射影直线的上同调，得高阶直像都为零。相对公式右侧遂为
-	\[
-		p_*\left(\left(1+m\xi+\frac{m^2}{2}\xi^2\right)
-		\left(1+\xi-\frac{e}{2}\right)\right)
-		=(m+1)+\frac{m(m+1)}2\,c_1(V).
-	\]
-	等式常数项就是秩 \(m+1\)。在一维商约定下，局部的 \(m\) 次齐次式按 \(\operatorname{Sym}^m V\) 的过渡矩阵粘合，故普通直像同构于这个对称幂。若 \(V\) 的形式陈根为 \(x,y\)，它的对称幂在分裂后有权 \((m-j)x+jy\)，其中 \(0\le j\le m\)。相加得到 \(\frac{m(m+1)}2(x+y)\)。分裂拉回在整数 Chow 群上单射，所以这一第一陈类等式在整数系数下也成立。
+	\begin{enumerate}
+		\item \emph{相对 GRR 计算推前秩与第一陈类：} 记 \(\xi\coloneqq c_1(\mathcal O_X(1))\)，令 \(e \coloneqq c_1(V)\) 并略记其拉回 \(p^*e\) 仍作 \(e\)（注意由于底曲线一维，必有 \(e^2 = 0\)）。对秩二射影丛套用射影丛关系式与推前规律，得 \(\xi^2 = e\,\xi\) 且 \(p_*(1) = 0,\;\; p_*(\xi) = 1\)（进一步迭代推出 \(p_*(\xi^2) = p_*(e\xi) = e\cdot p_*\xi = e\)！）。写出相对 Euler 正合列 \(0\to K\to p^*V\to\mathcal O_X(1)\to 0\)：因 \(V\) 秩为二，通用商核 \(K\) 是线丛且满足 \(c_1(K) = e - \xi\)；而相对切丛同构于 \(\mathrm T_{X/B} \simeq \mathcal{H}\!om(K, \mathcal O_X(1)) \simeq K^\vee\otimes\mathcal O_X(1)\)，算得相对第一陈类 \(t \coloneqq c_1(\mathrm T_{X/B}) = \xi - (e-\xi) = 2\xi - e\)（其高维余维平方自动按维度消没或算为 \(t^2 = 4\xi^2 - 4e\xi + e^2 = 4e\xi - 4e\xi = 0\)！）。由此相对 Todd 类两步截断极其简练：
+		\[
+			\operatorname{td}(\mathrm T_{X/B}) \;=\; 1 + \frac{t}{2} + \frac{t^2}{12} \;=\; 1 + \xi - \frac{e}{2} .
+		\]
+		另一方面，对非负整数 \(m\ge 0\)，沿着 \(\mathbb P^1\) 纤维逐个平凡化检查知全部高阶直像一律归零（\(R^q p_*\mathcal O_X(m) = 0\ (\forall\, q\ge 1)\)），且普通直像 \(p_*\mathcal O_X(m)\) 是秩为 \(m+1\) 的光滑曲线局部自由层（向量丛），完美适用\cref{g5:thm:chow-relative-grr}！乘开有理 Chow 类并借助 \(p_*(1)=0,\; p_*(\xi)=1,\; p_*(\xi^2)=e\) 逐项推前：
+		\[
+		\begin{aligned}
+			\operatorname{ch}\bigl(p_*\mathcal O_X(m)\bigr)
+			&\;=\; p_*\!\left(\left(1 + m\xi + \frac{m^2}{2}\xi^2\right)\left(1 + \xi - \frac{e}{2}\right)\right) \\
+			&\;=\; p_*\!\left(\cdots + (m+1)\xi + \left(\frac{m^2}{2} + m - \frac{m}{2}\right)\xi^2\right) \\
+			&\;=\; (m + 1) + \frac{m(m+1)}{2}\, c_1(V)
+		\end{aligned}
+		\]
+		（核对中间二阶项：\(\xi^2\) 来自 \(\frac{m^2}{2}\xi^2\cdot 1 + m\xi\cdot\xi\) 得 \((\frac{m^2}{2}+m)e\xi\)，另加 \(m\xi\cdot(-\frac{e}{2}) = -\frac{m}{2}e\xi\)，两项相加合并恰好为 \(\frac{m(m+1)}{2}e\xi\)，推下便得 \(\frac{m(m+1)}{2} c_1(V)\)！）。比较两侧次数即得秩为 \(m+1\)，第一陈类为 \(\frac{m(m+1)}{2} c_1(V)\)。
+
+		\item \emph{用 \(\operatorname{Sym}^m V\) 的对称滤过在整数 Chow 群独立核对：} 在一维商约定 \(X=\mathbb P_B(V)\) 下，纤维齐次线丛 \(\mathcal O_X(m)\) 的局部整体截面恰好就是底向量丛对偶线方向之 \(m\) 次齐次多项式——换言之，伴随粘合过渡矩阵正好让普通推前向量丛严密同构于 \(m\) 阶对称幂 \(p_*\mathcal O_X(m) \simeq \operatorname{Sym}^m V\)。为在纯整数层面直接算出 \(c_1(\operatorname{Sym}^m V)\)，利用分裂原理把底向量丛拉回到它的全旗丛上，在那里获得两步线丛滤过 \(0\to L_1\to V\to L_2\to 0\)（置陈根 \(x\coloneqq c_1(L_1),\; y\coloneqq c_1(L_2)\)，故拉回的 \(c_1(V)=x+y\)）。这个二元滤过自然诱导对称幂 \(\operatorname{Sym}^m V\) 的一条长为 \(m+1\) 的子丛滤过，其相继相邻一维线丛商因子依次同构于 \(L_1^{\otimes(m-j)}\otimes L_2^{\otimes j}\ (0\le j\le m)\)，各自第一陈类为 \((m-j)x + j y\)！借助 Whitney 公式的加法性将全部 \(m+1\) 个线丛第一陈类累加：
+		\[
+			c_1(\operatorname{Sym}^m V) \;=\; \sum_{j=0}^m \bigl((m-j)x + j y\bigr) \;=\; \frac{m(m+1)}{2}(x + y) \;=\; \frac{m(m+1)}{2}\, c_1(V) .
+		\]
+		最后因为沿旗丛（即本例的射影丛本身）的平坦拉回在\emph{整系数} Chow 群中早已证明是单射（\cref{g5:thm:chow-projective-bundle}），上述整数等式无须借助有理分母就自动稳稳下降回到原本底曲线 \(B\) 的整 Chow 群 \(\mathrm{CH}^1(B)\) 里！
+	\end{enumerate}
 \end{solution}

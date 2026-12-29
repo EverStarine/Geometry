@@ -22,91 +22,121 @@
 \section{Hirzebruch–Riemann–Roch 公式}
 \label{g5:sec:2706}
 
-曲线上一个线丛的 Euler 示性数只涉及次数和亏格。到了曲面，线丛的自交、它与典范类的交数以及结构层的 Euler 数都会出现。若换成秩二向量丛，第一陈类相同的两个丛还可能有不同的第二陈类。我们要把这些量放进一个能对短正合列作加法的公式。以下在域 \(k\) 上的光滑纯维射影概形 \(X\) 上计算，写 \(\mathrm{CH}^*(X)_{\mathbb Q}=\mathrm{CH}^*(X)\otimes_{\mathbb Z}\mathbb Q\)。分母属于圈类的系数，因此同样可以在正特征底域上使用。
+从上一节起读者已经练熟如何在高维空间算出各种“几何相交次数”；现在却要换一个问题来问了：在现代代数几何里，最令研究者心心念念的数字往往不是“几条曲线交几个点”，而是向量丛整体截面以及高阶层上同调维数的交错总和——\emph{欧拉示性数} \(\chi(X, E) \coloneqq \sum_{q\ge 0}(-1)^q\dim_k H^q(X, E)\)！在一维曲线上，欧拉数靠 Riemann--Roch 只盯紧“次数与亏格”；迈向二维光滑曲面时，自交 \(D^2\)、典范配对 \(D\cdot K\) 以及结构层自身常数项 \(\chi(\mathcal O_S)\) 蜂拥挤上台面；若干脆再换成高秩 \(r\ge 2\) 向量丛，哪怕第一陈类相同，第二陈类 \(c_2(E)\) 的变化照旧直接拉动欧拉示性数！难道没有一个统一干净的高维万能机器，把任何维度光滑射影簇上一切向量丛（乃至凝聚层）的欧拉示性数一口气全写成陈类与切丛交数的多项式组合吗？
+
+\ProseParagraphBreak
+
+这个震撼二十世纪中叶几何界的万能公式正是 \emph{Hirzebruch--Riemann--Roch 公式}！但凡想把基于短正合列的欧拉数跟基于乘法陈类对接起来，立刻面临一道棘手的代数瓶颈：Whitney 乘法公式 \(c(E)=c(E')c(E'')\) 偏偏是“乘积”而非相加——如何把短正合列之\emph{和}变作特征类的\emph{和}、又把张量积变作乘法，还能精准补偿沿闭嵌入推前引起的余维落差？本节以下在域 \(k\) 上纯维光滑射影概形 \(X\) 与有限秩向量丛范围内（并在\emph{有理数系数} Chow 环 \(\mathrm{CH}^*(X)_{\mathbb Q}\coloneqq \mathrm{CH}^*(X)\otimes_{\mathbb Z}\mathbb Q\) 内作业，从而完美兼容一切特征乃至正特征底域！）按四步组装这架大机器：先打造吸纳一切短正合列关系的 \(K_0(X)/G_0(X)\)（\subsecref{g5:subsec:2706:01}）；再用陈根指数和拼出把张量翻成乘积的\emph{陈特征}（\subsecref{g5:subsec:2706:02}）；再靠反推光滑有效除子推前差额直接导出唯一的\emph{Todd 类修正幂级数}（\subsecref{g5:subsec:2706:03}）；随即正式外引并剖析核心的 Hirzebruch--Riemann--Roch 定理（\subsecref{g5:subsec:2706:04}，说明何以带分母表达式必吐出整数，并亲手跑通曲线、曲面与高维射影空间之形式留数算例并严格核对先前低维版绝无循环依赖，\subsecref{g5:subsec:2706:05}--\subsecref{g5:subsec:2706:06}）。
 
 \subsection{Grothendieck 群}
 \label{g5:subsec:2706:01}
-若 \(0\to E'\to E\to E''\to0\) 是向量丛的短正合列，上同调长正合列给出 \(\chi(X,E)=\chi(X,E')+\chi(X,E'')\)。即使丛序列整体不分裂，这条等式仍然成立。为同时处理所有这样的关系，以有限秩向量丛的同构类为生成元，在自由交换群中除去全部关系 \([E]-[E']-[E'']=0\)，得到向量丛的\term[Grothendieckqun]{Grothendieck 群}[Grothendieck group] \(K_0(X)\)。因此，向量丛上任何取值于交换群且对短正合列可加的同构不变量，都唯一通过 \(K_0(X)\) 的群同态给出。张量一个向量丛保持正合，因此张量积在这个群上给出乘法，单位是 \([\mathcal O_X]\)。特别地，两个类的差是合法的元素，它无需由单个丛表示。
+任何有限秩向量丛的短正合列 \(0\to E'\to E\to E''\to 0\)，在投进层上同调长正合列后只要做一记正负号错位相消，立刻产出严格的交错维度可加律 \(\chi(X, E) = \chi(X, E') + \chi(X, E'')\)——哪怕序列压根绝不直和分裂照样分毫不差！为了把所有服从这种“短正合列相加律”的群同态收拢进唯一的万能靶子，取 \(X\) 上全体有限秩局部自由层之同构类为生成元作自由交换群，再商掉全部关系式 \([E] - [E'] - [E''] = 0\)（遍取一切短正合列），得到向量丛的\term[Grothendieckqun]{Grothendieck 群}[Grothendieck group] \(K_0(X)\)。依据这一万有商构造，任何取值于交换群、且只在向量丛同构与短正合列加减下保持不变的几何量（如欧拉数 \(\chi\)），一律唯一通过一条群同态 \(K_0(X)\to\mathbb Z\) 给出。由于向量丛自己处处局部自由从而张量任一向量丛必依然严格保持正合，张量积直接赋予 \(K_0(X)\) 一套交换带单位（\([\mathcal O_X]\)）的结合环结构！留意“虚丛”（formal difference）在这里合法无碍：例如差元素 \(-[\mathcal O_X]\)（以及后面的 \([\mathcal O_X]-[\mathcal O_X(-D)]\)）尽管本身在某分支上看去就像秩为负一，却完全合法地住在这个交换群里面。
 
 \ProseParagraphBreak
 
-对凝聚层的短正合列施加同样的加法关系，所得群记为 \(G_0(X)\)。向量丛给出自然同态 \(K_0(X)\to G_0(X)\)。在光滑射影概形上它是同构。这里射影性提供充足线丛：对凝聚层作充分高扭转、取整体生成截面、再扭回来，可得向量丛到原层的满射。对核重复此法，光滑性保证各点局部环正则，其整体维数至多为 \(\dim X\)。对各茎逐次作维数移动，取到这个步数后，核与任意模的一次 Ext 均为零，故核的各茎投射。它们在局部环上有限自由，凝聚性于是给出局部自由的核层。于是有有限局部自由消解 \(0\to E_m\to\cdots\to E_0\to\mathcal F\to0\)。消解定理保证逆映射由 \([\mathcal F]\mapsto\sum_i(-1)^i[E_i]\) 给出，与消解选择无关，见\cite[第15章第1节，第281--282页及附录B.8.3]{Fulton1998Intersection}。在 \(G_0(X)\) 中，上述等式可直接按各次微分的像拆成短正合列后相加得到。
+对称地，把生成元拓宽到整张簇上的全体\emph{凝聚层}（同样模掉凝聚层一切短正合列关系 \([\mathcal F]-[\mathcal F']-[\mathcal F'']=0\)），得到凝聚层 Grothendieck 群 \(G_0(X)\)。天然的包含箭头 \(K_0(X)\to G_0(X)\) 一般不一定同构（奇异点处往往装不下有限自由消解）；可是\emph{一旦底座 \(X\) 是光滑拟射影（尤其是光滑射影！）概形，这一自然同态竟然必定严格成为群同构}！快速摸透背后这步极为美妙的交换代数机制（详细严密核查见\cite[第15章第1节第281--282页及附录B.8.3]{Fulton1998Intersection}）：首先仗着拟射影（配有充足线丛），对任一凝聚层 \(\mathcal F\) 扭以高正倍数并取有限整体生成截面再扭回，立即写出某个向量丛到 \(\mathcal F\) 的满射；核层仍凝聚，不断向左侧接力延长自由消解，直到第 \(d=\dim X\) 步为止；凭借 \(X\) \emph{处处光滑}（即每点局部环均为整体维数至多 \(d\) 的正则局部环！），在各局部茎上沿着这条长达 \(d\) 步的序列施以维数转移，第 \(d\) 个核跟任意模的一次 Ext 均瞬间归零，从而令这最后一个核层在每点局部环上都是有限投射（即自由！）模，借凝聚性自动成为全局局部自由层——从而整条有限向量丛消解
+\[
+	0 \longrightarrow E_m \longrightarrow \cdots \longrightarrow E_0 \longrightarrow \mathcal F \longrightarrow 0
+\]
+稳妥截断成有限长度！取交替和映射 \([\mathcal F]\mapsto \sum_{i=0}^m (-1)^i [E_i]\in K_0(X)\) 即完美构出自然映射之逆同态（在 \(G_0(X)\) 里将长正合列拆成短序列相加即知恰映回自身，且严格无关消解挑法）。
 
 \subsection{陈特征}
 \label{g5:subsec:2706:02}
-对线丛 \(L\)，希望用一个有理 Chow 类同时记录 \(x=c_1(L)\) 的各次幂。由于 \(c_1(L\otimes M)=c_1(L)+c_1(M)\)，取指数 \(e^x\) 就把张量积化为乘法。对秩 \(r\) 的向量丛 \(E\)，在其完全旗丛上拉回，用\secref{g5:sec:2703}的陈根 \(x_1,\ldots,x_r\)，也就是旗丛上各线商的第一陈类。由\cref{g5:thm:chow-projective-bundle}，沿射影丛塔的拉回单射。对称多项式可用 \(x_i\) 的基本对称式，也就是拉回的 \(c_i(E)\) 表出。因此下式逐次确定底上唯一的类，称为\term[chentezheng]{陈特征}[Chern character]：
+有了一套吃下加减法的 \(K_0(X)\)，下面就要着手把原本满足“乘积”定律的 Whitney 总陈类改造为真正从 \(K_0(X)\) 映入有理 Chow 环 \(\mathrm{CH}^*(X)_{\mathbb Q}\) 的\emph{环同态}（即既保正合列之和又把丛张量积映为乘积）！秘密极其朴素：在一般实数域上将乘法化作加法的是对数、把加法化回乘法的正是自然指数函数 \(e^x\)！面对一条线丛 \(L\) 带着第一陈类 \(x\coloneqq c_1(L)\)，因张量积满足 \(c_1(L\otimes M) = x + y\)，而指数幂级数恒有 \(e^{x+y} = e^x e^y\)，恰恰正符合将加法变回乘法的全部要求！扩展到任意秩 \(r\) 向量丛 \(E\)，依托分裂原理（\subsecref{g5:subsec:2703:03}）将其拉回至全旗丛并挑出那组一维商线丛之陈根 \(x_1,\dots,x_r\)：鉴于全部对称形式幂级数系数均可唯一由陈根基本对称多项式（即拉回的 \(c_i(E)\)）表达，且旗丛平拉回是整数乃至有理 Chow 环上的严格单射（\cref{g5:thm:chow-projective-bundle}），下面这组定义唯一确定了底空间有理 Chow 环里的\term[chentezheng]{陈特征}[Chern character]（注意全篇一切幂级数皆在余维超过 \(\dim X\) 时自动截断有限和）：
 \[
-	\operatorname{ch}(E)=\sum_{i=1}^r e^{x_i}
-	=r+c_1(E)+\tfrac12\bigl(c_1(E)^2-2c_2(E)\bigr)+\cdots .
+	\operatorname{ch}(E) \;\coloneqq\; \sum_{i=1}^r e^{x_i}
+	\;=\; r + c_1(E) + \frac{1}{2}\bigl(c_1(E)^2 - 2c_2(E)\bigr) + \cdots
+	\;\in\; \mathrm{CH}^*(X)_{\mathbb Q}
 \]
-这里及下文的幂级数都在余维超过 \(\dim X\) 时截断，常数项的秩按连通分支理解。若 \(0\to E'\to E\to E''\to0\)，可在 \(E'\)、\(E''\) 的旗丛依次拉回，拼接子丛的过滤和商丛过滤的逆像。所得线商恰好来自两边，故 \(\operatorname{ch}(E)=\operatorname{ch}(E')+\operatorname{ch}(E'')\)。若 \(E,F\) 的陈根分别为 \(x_i,y_j\)，在共同旗丛上对两个过滤依次张量，线商就成为两组线商的张量积，陈根为 \(x_i+y_j\)。由 \(e^{x_i+y_j}=e^{x_i}e^{y_j}\) 及拉回单射性，得 \(\operatorname{ch}(E\otimes F)=\operatorname{ch}(E)\operatorname{ch}(F)\)。这些等式给出环同态 \(K_0(X)\to\mathrm{CH}^*(X)_{\mathbb Q}\)。
+（当基概形含有多连通分支时，首项常数“秩 \(r\)”按各连通分支各自之秩理解）。立刻借陈根对称检验其双项环同态美德：
+\begin{itemize}
+	\item \emph{加法守恒：} 对于任意向量丛短正合列 \(0\to E'\to E\to E''\to 0\)，在左右两丛依次叠加的共同全旗丛上把滤过拼接成 \(E\) 的一条满员线商滤过，其中相邻线商全集恰好就是左右各自陈根并起来，因而和式瞬间给出 \(\operatorname{ch}(E) = \operatorname{ch}(E') + \operatorname{ch}(E'')\)；
+	\item \emph{乘法守恒：} 对于任意两个丛 \(E, F\)（陈根依次为 \(x_i\) 与 \(y_j\)），在两者公共旗丛上沿着按字典序排好的子滤过之张量积取滤过，相邻商线丛正好走遍全部成对张量 \(L_i\otimes M_j\)，对应新陈根恰为一切双和 \(x_i + y_j\)——展开指数乘积 \(e^{x_i+y_j} = e^{x_i} e^{y_j}\) 并加总求和，立刻得 \(\operatorname{ch}(E\otimes F) = \operatorname{ch}(E)\operatorname{ch}(F)\)！
+\end{itemize}
+这两条铁律一举把陈特征立为连接 \(K\)-理论与有理相交环的标准环同态：\(\operatorname{ch}: K_0(X) \to \mathrm{CH}^*(X)_{\mathbb Q}\)。
 
 \subsection{Todd 类}
 \label{g5:subsec:2706:03}
-陈特征保留丛的加法和乘法。要让陈特征与闭嵌入的圈推前联系起来，先问怎样将 \(\operatorname{ch}(i_*\mathcal O_D)\) 修正为推前的除子类。例如令 \(i:D\hookrightarrow X\) 为有效 Cartier 除子，且除子概形 \(D\) 在 \(k\) 上光滑，\(x=c_1(\mathcal O_X(D))\)。由除子正合列，在 \(K_0(X)=G_0(X)\) 中有 \([i_*\mathcal O_D]=[\mathcal O_X]-[\mathcal O_X(-D)]\)。其陈特征为 \(1-e^{-x}\)，而圈的推前给 \(i_*[D]=x\cap[X]\)。要求前者乘上修正项后在形式幂级数环中恒等于 \(x\)，修正项便唯一确定为
+既然陈特征已经将向量丛运算完美送进有理相交环，那么要想一举写出欧拉示性数 \(\chi(X, E) = \deg_k(p_! E)\)，还缺最后一把至关重要的钥匙：\emph{陈特征在把结构层往前推送（甚至仅仅沿一个光滑闭嵌入往前推！）时，到底出了多大的偏差？又怎么用一块只依赖切丛的修正因子把它一劳永逸补回来？}
+
+\ProseParagraphBreak
+
+哪怕不靠猜想，只用光滑超曲面除子这唯一一记测试实验，就能当场把那个大名鼎鼎的修正幂级数唯一地“反解出来”！考察光滑有效 Cartier 除子 \(i: D\hookrightarrow X\)（令 \(D\) 在 \(k\) 上光滑），设 \(x\coloneqq c_1(\mathcal O_X(D))\)。先算代数 \(K\)-群推送一边：在光滑簇上凭借 \(K_0(X)=G_0(X)\)，理想层短正合列 \(0\to\mathcal O_X(-D)\to\mathcal O_X\to i_*\mathcal O_D\to 0\) 令闭嵌入推前类等于差元 \([i_*\mathcal O_D] = [\mathcal O_X] - [\mathcal O_X(-D)]\)，取陈特征瞬间算得 \(\operatorname{ch}(i_*\mathcal O_D) = 1 - e^{-x}\)；再看同在圈水平直接推送的基本类：\(i_*[D] = x\cap [X]\)！显而易见，\(1 - e^{-x} = x - \frac{x^2}{2} + \cdots\) 并不直接等于纯正的一次项 \(x\)——要想令一个只依托法丛特征类（此处法丛 \(N_{D/X}\simeq\mathcal O_D(D)\)，第一陈类正好是 \(i^* x\)！）之乘积因子 \(Q(x)\) 恰好将前式修正成精确的圈类 \(x\)（即要求在有理形式幂级数环里满足恒等式 \((1 - e^{-x})\cdot Q(x) = x\)！），这只神秘修正幂级数便被唯一解成下面这记由 Bernoulli 数串起来的幂级数：
 \[
-	Q(x)=\frac{x}{1-e^{-x}}
-	=1+\frac{x}{2}+\frac{x^2}{12}-\frac{x^4}{720}+\cdots .
+	Q(x) \;\coloneqq\; \frac{x}{1 - e^{-x}}
+	\;=\; 1 + \frac{x}{2} + \frac{x^2}{12} - \frac{x^4}{720} + \cdots
+	\;\in\; \mathbb Q[[x]]
 \]
-这里先在 \(\mathbb Q[[x]]\) 中把 \((1-e^{-x})/x\) 求逆，再代入陈类，因而连 \(x=0\) 时也有定义。对陈根为 \(x_i\) 的向量丛 \(V\)，其\term[Toddlei]{Todd 类}[Todd class]\footnote{托德（John Arthur Todd，1908--1994），英国数学家，研究代数簇的典范系统及算术亏格，相关的亏格多项式构成 Todd 类的历史来源。}定义为 \(\operatorname{td}(V)=\prod_i Q(x_i)\)。与陈特征一样，逐次对称性和分裂原理使它成为底上的类。对短正合列，它将中项的类写成两端之积，且平凡丛的 Todd 类等于一。二次项来自单个 \(x_i^2/12\) 以及不同根的一次项乘积 \(x_ix_j/4\)，所以
+（具体运算时先将有理整幂级数 \(\frac{1-e^{-x}}{x} = 1 - \frac{x}{2} + \frac{x^2}{6} - \cdots\) 依常数为 \(1\) 求逆得到 \(Q(x)\)，再代入幂零元陈类，故连 \(x=0\) 处皆有清晰多项式意义）。依分裂原理将任意秩 \(r\) 向量丛 \(V\) 的全部陈根 \(x_1,\dots,x_r\) 依次代入逐因子相乘，即定义出唯一落回底空间 \(\mathrm{CH}^*(X)_{\mathbb Q}\) 中的\term[Toddlei]{Todd 类}[Todd class]\footnote{托德（John Arthur Todd，1908--1994），英国代数几何学家，在研究高维簇算术亏格与典范系统不变量时构造了著名的 Todd 多项式，后来由 Hirzebruch 系统化作复流形与代数簇示性类乘法序列。}：
 \[
-	\operatorname{td}(V)=1+\tfrac12c_1(V)
-	+\tfrac1{12}\bigl(c_1(V)^2+c_2(V)\bigr)
-	+\cdots .
+	\operatorname{td}(V) \;\coloneqq\; \prod_{i=1}^r Q(x_i)
+	\;=\; 1 + \frac{1}{2} c_1(V) + \frac{1}{12}\bigl(c_1(V)^2 + c_2(V)\bigr) + \cdots
 \]
-省略号表示从余维三开始的项；只需保留 \(X\) 的维数所允许的次数。
+（检验二次项系数极简：单根二次项 \(\sum \frac{x_i^2}{12} = \frac{1}{12}(c_1^2 - 2c_2)\) 加上互异两根一次项交乘 \(\sum_{i<j}\frac{x_i x_j}{4} = \frac{3c_2}{12}\) 恰合并为 \(\frac{1}{12}(c_1^2 + c_2)\)！后面更高余维项照实际簇维数 \(d\) 截断即可）。而且由于 \(Q(0)=1\) 且全式以乘积给出，Todd 类把短正合列 \(0\to V'\to V\to V''\to 0\) 直接翻译成乘法律 \(\operatorname{td}(V) = \operatorname{td}(V')\operatorname{td}(V'')\)，并将平凡丛送回乘法单位元 \(1\)！
 
 \subsection{光滑射影概形上的 Hirzebruch–Riemann–Roch 公式}
 \label{g5:subsec:2706:04}
-\begin{theorem}[Hirzebruch--Riemann--Roch 公式]\label{g5:thm:chow-hrr}
-	设 \(X\) 是域 \(k\) 上光滑、射影、纯 \(d\) 维的概形，\(E\) 是 \(X\) 上的向量丛，\(T_{X/k}=(\Omega^1_{X/k})^\vee\)。则
+将这个刚逆向解出的通用修正工具装到相对切丛（对于映射到单点 \(\operatorname{Spec}k\) 的绝对光滑簇而言就是它的绝对切丛 \(\mathrm{T}_{X/k} \coloneqq (\Omega^1_{X/k})^\vee\)！）身上，当场便得到令代数上同调理论与相交计算正式合拢的伟大定理（此处严格外引代数版本自\cite[第15章定理15.2及推论15.2.1，第286--288页]{Fulton1998Intersection}）：
+
+\begin{theorem}[代数 Hirzebruch--Riemann--Roch 公式]\label{g5:thm:chow-hrr}
+	设 \(X\) 是任意基域 \(k\) 上光滑、射影、纯 \(d\) 维的概形，\(E\) 是 \(X\) 上的有限秩向量丛，记切丛 \(\mathrm{T}_{X/k} = (\Omega^1_{X/k})^\vee\)。则在整数意义下恒成立等式：
 	\[
-		\chi(X,E)=\sum_{q=0}^d(-1)^q\dim_k H^q(X,E)
-		=\deg_k\!\left(\bigl[\operatorname{ch}(E)\operatorname{td}(T_{X/k})\bigr]_d\cap[X]\right).
+		\chi(X, E) \;=\; \sum_{q=0}^d (-1)^q \dim_k H^q(X, E)
+		\;=\; \deg_k\!\left(\bigl[\operatorname{ch}(E)\operatorname{td}(\mathrm{T}_{X/k})\bigr]_d \cap [X]\right) ,
 	\]
-	方括号下标 \(d\) 表示取余维 \(d\) 的分量；所得零圈按闭点的剩余域次数取度。
+	其中下标 \(d\) 表示截取有理 Chow 环里精确处于余维 \(d\) 的齐次分量，所得零维圈按照各个闭点的剩余域扩张次数取值求和。
 \end{theorem}
-这里使用\cite[第15章定理15.2与推论15.2.1，第286--288页]{Fulton1998Intersection}的代数定理。取结构态射 \(X\to\operatorname{Spec}k\)，切丛修正项便是 \(T_{X/k}\)，所有高阶直像都是有限维 \(k\) 空间。特别地，取 \(E=\mathcal O_X\)，只有切丛的最高次 Todd 分量参与，得到 \(\chi(X,\mathcal O_X)=\deg_k(\operatorname{td}_d(T_{X/k})\cap[X])\)。等号左端是整数，右端各项本可含分母；例如在曲面上，则 Todd 二次分量为 \((c_1^2+c_2)/12\)，故 \(c_1^2\) 与 \(c_2\) 的次数之和能被十二整除。
+
+请细细品味这个公式左右两端藏着的一道极深刻数论现象：等号左边是实实在在的\emph{整数}上同调交错维数之和（哪怕把非平凡基域闭点算进去依然是纯整数！）；偏偏等号右边一连串阶乘与 Bernoulli 分母 \(1/2,\; 1/12,\; 1/24,\; 1/720\) 满纸飘飞！举个极其震撼的例子：把最简单的结构层 \(E = \mathcal O_X\)（从而 \(\operatorname{ch}(\mathcal O_X) = 1\)）代进去，立刻得出算术欧拉示性数仅由切丛的最高阶 Todd 分量主导：\(\chi(X, \mathcal O_X) = \deg_k\bigl(\operatorname{td}_d(\mathrm{T}_{X/k})\cap[X]\bigr)\)！具体在纯二维光滑射影曲面身上，由于只有二次 Todd 分量 \(\frac{1}{12}(c_1^2 + c_2)\) 现身，这竟然反手约束任意光滑复（乃至任意特征！）射影曲面切丛的两个整数陈数之和 \(c_1^2 + c_2\) 永远必定无条件被 \(12\) 整除（即著名的 Noether 整除律）！反过来也须注意，右端各项单独未必是整数（一般非整数的中间有理类只有在全部乘开合并、且经过底环交数算完以后才会奇迹般凑回整倍数）。
 
 \subsection{Riemann–Roch 公式的算例}
 \label{g5:subsec:2706:05}
-设 \(C\) 是光滑射影几何整曲线，\(g=\dim_k H^1(C,\mathcal O_C)\)，\(E\) 的秩为 \(r\)。因 \(c_1(T_C)=-c_1(\omega_C)\)，且 \(\deg\omega_C=2g-2\)，一阶乘积即给出
-\[
-	\chi(C,E)=\deg c_1(E)+\tfrac r2\deg c_1(T_C)
-	=\deg(\det E)+r(1-g).
-\]
-此处只给出了交错和。例如当 \(E\) 是线丛时，\(H^1\) 可由曲线对偶化为对偶线丛的截面；仅凭 Euler 数还不能分别求出两个上同调群的维数。
+现在亲手把刚刚外引的高维公式放到三个最核心的基本几何类族上一口气算透：
+\begin{enumerate}
+	\item \emph{光滑射影几何整曲线 \(C\)（恢复高秩向量丛一般定理）：} 设曲线亏格 \(g \coloneqq \dim_k H^1(C, \mathcal O_C)\)，向量丛 \(E\) 秩等于 \(r\)。因为 \(\mathrm{T}_C \simeq \omega_C^\vee\) 且已知一维总次数 \(\deg \omega_C = 2g-2\)，取一阶余维截断即算出 \(\operatorname{ch}(E) = r + c_1(E)\) 及 \(\operatorname{td}(\mathrm{T}_C) = 1 + \frac{1}{2} c_1(\mathrm{T}_C)\)。提取一次交项取次数，立即得出：
+	\[
+		\chi(C, E) \;=\; \deg c_1(E) + \frac{r}{2}\deg c_1(\mathrm{T}_C) \;=\; \deg(\det E) + r(1 - g) .
+	\]
+	（当然务必保持清醒：此处只一并算出交错和 \(\chi\)，真正需要像线丛那样把 \(h^0\) 与 \(h^1\) 单独分开时，照旧必须出动一维 Serre 对偶 \(H^1(C,E)^\vee\simeq H^0(C, \omega_C\otimes E^\vee)\)。）
 
-\ProseParagraphBreak
+	\item \emph{光滑射影几何整曲面 \(S\)（揭示高秩与 Noether 项分工）：} 设向量丛 \(E\) 秩为 \(r\)，置 \(K \coloneqq c_1(\omega_S)\)、\(a \coloneqq c_1(E)\)、\(b \coloneqq c_2(E)\)（从而 \(c_1(\mathrm{T}_S) = -K\)），按维数二截取展开式 \(\bigl(r + a + \frac{1}{2}(a^2-2b)\bigr)\bigl(1 - \frac{1}{2}K + \frac{1}{12}(K^2+c_2(\mathrm{T}_S))\bigr)\) 中的全部二次项并取次数：
+	\[
+		\chi(S, E) \;=\; \frac{r}{12}\bigl(K^2 + \deg c_2(\mathrm{T}_S)\bigr) - \frac{1}{2} a\cdot K + \frac{1}{2}\bigl(a^2 - 2\deg b\bigr) .
+	\]
+	先置平凡线丛 \(E=\mathcal O_S\ (r=1,a=b=0)\) 即立得前文刚提到的 Noether 公式 \(12\,\chi(S,\mathcal O_S) = K^2 + \deg c_2(\mathrm{T}_S)\)；把这一恒等式代回上式整理，瞬间化成极其简洁好记的高维通用形式：
+	\[
+		\chi(S, E) \;=\; r\,\chi(S, \mathcal O_S) + \frac{1}{2} a\cdot(a - K) - \deg b
+	\]
+	（特别在取线丛 \(E=\mathcal O_S(D)\) 时，\(r=1,\; a=D,\; b=0\)，立刻退回经典曲面公式）。
 
-设 \(S\) 是光滑射影几何整曲面，令 \(K=c_1(\omega_S)\)、\(a=c_1(E)\)、\(b=c_2(E)\)。记 \(a^2\)、\(aK\) 等顶次乘积的次数为相应的交数，\(\deg b\) 表示第二陈数。由 \(c_1(T_S)=-K\)，二阶乘积的三项逐一给出
-\[
-	\chi(S,E)=
-	\frac r{12}\bigl(K^2+\deg c_2(T_S)\bigr)
-	-\tfrac12 aK+\tfrac12\bigl(a^2-2\deg b\bigr).
-\]
-取 \(E=\mathcal O_S\)，即得 \(12\chi(S,\mathcal O_S)=K^2+\deg c_2(T_S)\)。代回上式，得到 \(\chi(S,E)=r\chi(S,\mathcal O_S)+\tfrac12a(a-K)-\deg b\)。特别地，当 \(E=\mathcal O_S(D)\) 时 \(a=D,\ b=0\)。
+	\item \emph{任意维射影空间 \(\mathbb P^n_k\) 上任意整数扭转 \(\mathcal O(m)\)（形式留数神技）：} 置超平面类 \(H \coloneqq c_1(\mathcal O_{\mathbb P^n}(1))\)。由射影空间来自删去径向标量倍方向的经典 Euler 正合列
+	\[
+		0 \longrightarrow \mathcal O_{\mathbb P^n}
+		\longrightarrow \mathcal O_{\mathbb P^n}(1)^{\oplus(n+1)}
+		\longrightarrow \mathrm{T}_{\mathbb P^n} \longrightarrow 0 ,
+	\]
+	凭借 Todd 类的乘法性立即写出切丛总 Todd 类为 \(\operatorname{td}(\mathrm{T}_{\mathbb P^n}) = Q(H)^{n+1} = \bigl(\frac{H}{1-e^{-H}}\bigr)^{n+1}\)！由于顶交次数 \(\deg(H^n) = 1\)，所求欧拉示性数 \(\chi(\mathbb P^n_k, \mathcal O(m))\) 竟然纯粹等于级数 \(e^{mH}\bigl(\frac{H}{1-e^{-H}}\bigr)^{n+1}\) 里头 \(H^n\) 项的系数！
 
-\ProseParagraphBreak
-
-在 \(\mathbb P^n_k\) 上，记 \(H=c_1(\mathcal O(1))\)。光滑射影空间的 Euler 序列
-\[
-	0\longrightarrow\mathcal O\longrightarrow\mathcal O(1)^{\oplus(n+1)}
-	\longrightarrow T_{\mathbb P^n}\longrightarrow0
-\]
-来自齐次坐标中的径向方向：在各点的切映射中除去同时缩放全部坐标的一个方向，就得到射影切空间。于是切丛的 Todd 类为 \(Q(H)^{n+1}\)。因 \(\deg H^n=1\)，对任意整数 \(m\)，\(\chi(\mathcal O(m))\) 是 \(e^{mH}Q(H)^{n+1}\) 中 \(H^n\) 的系数。把 \(e^{mH}Q(H)^{n+1}\) 乘以 \(H^{-n-1}\mathrm dH\)，原来的 \(H^n\) 项恰成为 \(H^{-1}\mathrm dH\) 项，其系数就是形式留数。令 \(z=e^H-1\)，则
-\[
-	\frac{e^{mH}\,\mathrm dH}{(1-e^{-H})^{n+1}}
-	=\frac{(1+z)^{m+n}}{z^{n+1}}\,\mathrm dz .
-\]
-这个换元保持留数：对 \(z^j\,\mathrm dz\)，当 \(j\ne-1\) 时它在有理系数下是全微分，换元前后的留数都为零；当 \(j=-1\) 时，由 \(z=H u(H)\)、\(u(0)=1\)，有 \(\mathrm dz/z=\mathrm dH/H+\mathrm du/u\)，第二项正则。故所求留数是 \((1+z)^{m+n}\) 中 \(z^n\) 的系数，即
-\[
-	\chi(\mathbb P^n_k,\mathcal O(m))
-	=\binom{m+n}{n}=\frac{(m+1)(m+2)\cdots(m+n)}{n!}.
-\]
-当 \(n=0\) 时取空积一。负扭转也使用这个广义二项式。例如 \(\mathbb P^2\) 上 \(m=-1,-2\) 时 Euler 数为零，\(m=-3\) 时为一；后一个一来自二次上同调。
+	怎么优雅地一下子把这一堆指数乘幂里的第 \(n\) 次项精准抓出来？暂把符号 \(H\) 当作纯形式变量放到有理系数形式 Laurent 级数环中：把整条待提取表达式乘上形式微元 \(H^{-n-1}\,\mathrm dH\) 以后，原本藏在中间的 \(H^n\) 项恰好挪到了 \(H^{-1}\,\mathrm dH\) 的位置——其系数恰是代数形式留数 \(\operatorname{Res}_{H=0}\)！施行一个绝妙的保留数换元 \(z \coloneqq e^H - 1\)（即 \(e^H = 1+z,\; \mathrm dz = e^H\,\mathrm dH\) 且 \(1 - e^{-H} = \frac{z}{1+z}\)），整个待求形式微分瞬间化简成干干净净的二项式有理分式：
+	\[
+		\frac{e^{mH}\,\mathrm dH}{(1 - e^{-H})^{n+1}}
+		\;=\; \frac{(1+z)^m \cdot e^{-H}\,\mathrm dz}{\bigl(z/(1+z)\bigr)^{n+1}}
+		\;=\; \frac{(1+z)^{m+n}}{z^{n+1}}\,\mathrm dz !
+	\]
+	（顺手核验形式变量换元为什么绝不改变留数：任何非 \(-1\) 次幂 \(z^j\,\mathrm dz\) 在有理系数环内皆自带原函数微分从而留数归零；唯独 \(j=-1\) 项，由展开 \(z = H u(H)\ (u(0)=1)\) 得 \(\frac{\mathrm dz}{z} = \frac{\mathrm dH}{H} + \frac{\mathrm du}{u}\)，第二项全正则毫无极点故留数同为 \(1\)！）于是整个欧拉示性数不过是直接读取 \((1+z)^{m+n}\) 里 \(z^n\) 的系数——对一切整数 \(m\in\mathbb Z\)（含负数与高正数！）整齐统一为广义组合数：
+	\[
+		\chi\bigl(\mathbb P^n_k,\, \mathcal O(m)\bigr)
+		\;=\; \binom{m + n}{n}
+		\;=\; \frac{(m+1)(m+2)\cdots(m+n)}{n!}
+	\]
+	（\(n=0\) 取空积 \(1\)；不妨在 \(\mathbb P^2\) 上核查负整数：\(m=-1,-2\) 时上式分子含因子 \(0\) 算得 \(0\)（完全吻合零、一、二次上同调皆零）；到了 \(m=-3\) 时算得 \(\frac{(-2)(-1)}{2} = +1\)，恰恰精准抓出了来自二维 Serre 对偶的非零 \(H^2\) 维度！）。
+\end{enumerate}
 
 \subsection{代数 Riemann–Roch 公式的比较}
 \label{g5:subsec:2706:06}
-我们可以不经过陈特征核对线丛的结果。在曲线上，加一个闭点 \(P\) 时，短正合列的商支撑于 \(P\)，其 \(k\) 维数为 \([\kappa(P):k]\)。所以 Euler 数恰增加这个数。从 \(\chi(\mathcal O_C)=1-g\) 起对除子各点加减，得到 \(\chi(\mathcal O_C(D))=1-g+\deg D\)；再用 Serre 对偶就是\cref{g5:thm:curve-riemann-roch}。曲面上，\cref{g5:thm:surface-riemann-roch}用交数的 Euler 数表示式和 \(D\) 与 \(K-D\) 的对偶直接求得 \(\chi(\mathcal O_S(D))-\chi(\mathcal O_S)=D(D-K)/2\)。这与上面的秩一计算完全一致，而结构层的常数项还可由 \(c_2(T_S)\) 算出。最后，\cref{g5:cor:projective-twist-euler}以标准仿射覆盖计算 \(\mathbb P^n\) 的线丛上同调，也对每个整数 \(m\) 给出相同的二项式。
+按本卷纲要特别提出的“禁止反向逻辑循环”原则，最后必须回头核对一下：本节通过高层 Hirzebruch--Riemann--Roch 公式重新推导出来的上述曲线、曲面与射影空间三大公式，跟前几章早就独立建立好的纯低维代数定理是否严丝合缝一致、且绝不存在逻辑逆依？
+\begin{itemize}
+	\item \emph{曲线上的直接构造对照：} 从光滑曲线结构层基础值 \(\chi(\mathcal O_C)=1-g\) 起步，每增减一个闭点 \(P\)，理想短正合列商层恰好支撑在点 \(P\) 且向量空间维数为剩余域扩张次数 \([\kappa(P):k]\)，于是每步严谨加减该整数即立得 \(\chi(\mathcal O_C(D)) = 1 - g + \deg D\)；再配上一维 Serre 对偶直接证出\cref{g5:thm:curve-riemann-roch}（全程绝不依赖一般 HRR！）。
+	\item \emph{曲面与射影扭转的独立对照：} 光滑曲面上的\cref{g5:thm:surface-riemann-roch}纯靠二维除子交数与对称对偶 \(D\leftrightarrow K-D\) 从零建立差公式 \(\chi(\mathcal O_S(D)) - \chi(\mathcal O_S) = \frac{1}{2}D\cdot(D-K)\)，同上面秩一 HRR 式子一丝不差（而高阶正则常数项则进一步被 Noether 公式锁定进 \(K^2 + c_2(\mathrm{T}_S)\) 内）；至于任意整数 \(m\) 下的 \(\mathbb P^n\) 线丛欧拉示性数，\cref{g5:cor:projective-twist-euler}早已仅用最基础的标准仿射覆盖 Čech 复形与组合交错求和彻底验证出同一记广义二项式！两头路线各自独立筑底却在终局完全汇合，正是代数几何内在一致性的绝佳见证。
+\end{itemize}
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

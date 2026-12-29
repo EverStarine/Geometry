@@ -15,80 +15,113 @@
 \section{陈类}
 \label{g5:sec:2703}
 
-一个线丛的截面由一个局部方程给出，相应的除子作用于 Chow 群，使圈的维数降低一。秩为 \(r\) 的向量丛截面有 \(r\) 个局部分量，它们同时为零的地方通常应有余维 \(r\)。怎样把这些随标架改变的方程合成一个与标架无关的运算？先把丛拉到参数化其一维商的空间。那里有一个通用线丛，其第一陈类的各次幂足以区分从底上拉回的每个系数。
+一根线丛的一记局部方程只能切出余维为一的除子，靠上一节的“第一陈类” \(c_1(L)\cap -\) 便已牢牢刻画；然而面对一个秩为 \(r\ge 2\) 的高秩向量丛 \(E\)，事情立刻变得棘手起来：在每一张局部平凡化开集上，它的截面表现成 \(r\) 个齐齐归零的多项式方程，看上去该切出余维为 \(r\) 的子簇——可是一旦换了一张重叠开图，向量转移矩阵会把那 \(r\) 个分量方程胡乱线性混合打散，再也无法像线丛那样仅凭单根有理截面直接定义除子！究竟如何摆脱局部标架的混乱耦合，为任意高秩向量丛构造一套完全与标架选择无关、在 Chow 群内精确降维 \(1,2,\dots,r\) 格的通用示性运算？
+
+\ProseParagraphBreak
+
+Grothendieck 想出了一招堪称神来之笔的“升维化线法”：\emph{既然在底空间 \(X\) 上秩 \(r\) 向量丛太复杂，就干脆走到参数化 \(E\) 全体一维商的射影丛 \(\mathbb P_X(E)\) 上面去看！} 在那个高了一截的新总空间里，向量丛 \(E\) 的核心正身就化作一根干净利落的通用商\emph{线丛} \(\mathcal O(1)\)——它早已配有现成的第一陈类 \(\xi = c_1(\mathcal O(1))\)！更惊奇的是，这整座高维射影丛的 Chow 群竟然完完全全被这一阶类 \(\xi\) 的前 \(r-1\) 次幂按直和拆干净了；因此当硬把最高次幂 \(\xi^r\) 按同一套基展开时，系数里吐出来的那 \(r\) 个在底空间上的算子，不偏不倚正是整座向量丛最核心的代数指纹——\emph{陈类}！本节紧扣这条优雅路径依次建立射影丛分解定理（\subsecref{g5:subsec:2703:01}）、总空间平推及零截面顶陈类公式（\subsecref{g5:subsec:2703:02}）、令短正合列变为乘法、彻底解锁手算大威力器的分裂原理与 Whitney 公式（\subsecref{g5:subsec:2703:03}），并在末尾把这套工具对接到具体高维正则零点计数模型上（\subsecref{g5:subsec:2703:04}）。
 
 \subsection{射影丛公式}
 \label{g5:subsec:2703:01}
-设 \(X\) 为域 \(k\) 上的有限型分离概形，\(E\) 为 \(X\) 上秩 \(r\geq1\) 的向量丛。沿用\cref{g5:thm:projective-bundle-quotients}的一维商约定，记 \(p:\mathbb P_X(E)\rightarrow X\)，通用商为 \(p^*E\twoheadrightarrow\mathcal O(1)\)，\(\xi=c_1(\mathcal O(1))\)。以下写 \(\xi^j\beta\) 表示把线丛的第一陈类运算对 \(\beta\) 连用 \(j\) 次。在每个射影纤维上，\(\xi\) 对应于截一个超平面。
+设 \(X\) 为基域 \(k\) 上的有限型分离概形，\(E\) 为其上的秩 \(r\ge 1\) 局部自由层（向量丛）。沿用本卷\cref{g5:thm:projective-bundle-quotients}通行的一维商射影化约定，令投影态射 \(p:\mathbb P_X(E)\to X\)，带有满通用商线丛 \(p^* E \twoheadrightarrow \mathcal O_{\mathbb P_X(E)}(1)\)，简记其第一陈类运算为 \(\xi \coloneqq c_1(\mathcal O_{\mathbb P_X(E)}(1))\)，并用记号 \(\xi^j\beta\) 简写把线性运算 \(\xi\cap -\) 接连作用在类 \(\beta\) 上 \(j\) 遍。几何直观上看，作用一次 \(\xi\) 无非就是在每个射影空间纤维 \(\mathbb P^{r-1}\) 内部切一刀超平面截面！下面的核心结构定理断言全射影丛的圈类竟然丝毫不多也不少地由这些超平面幂次直和铺满：
 
-\begin{theorem}[射影丛公式]\label{g5:thm:chow-projective-bundle}
-	设 \(k\) 为域，\(X\) 为有限型分离 \(k\) 概形，\(E\) 为 \(X\) 上秩 \(r\ge1\) 的向量丛。令 \(p:\mathbb P_X(E)\to X\) 为参数化一维商的射影丛投影，\(\xi=c_1(\mathcal O_{\mathbb P_X(E)}(1))\) 为第一陈运算。对每个整数 \(a\)，下列同态是同构：
+\begin{theorem}[射影丛 Chow 群直和分解公式]\label{g5:thm:chow-projective-bundle}
+	设 \(k\) 为域，\(X\) 为有限型分离 \(k\)-概形，\(E\) 为 \(X\) 上秩 \(r\ge 1\) 的向量丛。令 \(p:\mathbb P_X(E)\to X\) 为一维商射影丛投影，\(\xi = c_1(\mathcal O_{\mathbb P_X(E)}(1))\)。则对一切整数 \(a\)，映射
 	\[
-		\bigoplus_{j=0}^{r-1}\mathrm{CH}_{a-r+1+j}(X)
-		\longrightarrow \mathrm{CH}_a(\mathbb P_X(E)),\qquad
-		(\alpha_j)_j\longmapsto \sum_{j=0}^{r-1}\xi^j p^*\alpha_j .
+		\bigoplus_{j=0}^{r-1} \mathrm{CH}_{a-r+1+j}(X)
+		\;\longrightarrow\; \mathrm{CH}_a\bigl(\mathbb P_X(E)\bigr),
+		\qquad
+		(\alpha_0,\dots,\alpha_{r-1}) \;\longmapsto\; \sum_{j=0}^{r-1} \xi^j p^*\alpha_j
 	\]
+	必然构成群同构。
 \end{theorem}
 \begin{proof}
-	秩 \(r=1\) 时 \(p\) 是同构，公式只有 \(p^*\) 一项。先证 \(r\ge2\) 时的满射性。对平凡丛取纤维超平面 \(X\times\mathbb P^{r-2}\) 及其补集 \(X\times\mathbb A^{r-1}\)。由\cref{g5:prop:chow-affine-line-invariance}的迭代，补集上的任意类都来自底的拉回，所以可以先用 \(p^*\alpha_0\) 配出其在补集的限制。由\cref{g5:prop:chow-localization}，差来自超平面上的一个类。超平面的推前将其上的 \(\xi^j p^*\alpha\) 变成整个空间上的 \(\xi^{j+1}p^*\alpha\)，因为在每个拉回的整圈上，多出的一个因子正是截纤维超平面。由 \(r=1\) 起归纳，平凡丛的断言成立。
+	当秩 \(r=1\) 时，射影化投影是同构，和式仅余下恒等项 \(p^*\)，明显成立。对于 \(r\ge 2\) 分三步走通全证：
+	\begin{enumerate}
+		\item \emph{平凡丛上的满射性：} 当 \(E\simeq\mathcal O_X^{\oplus r}\) 为全局平凡丛时，在乘积 \(\mathbb P_X(E) = X\times\mathbb P^{r-1}_k\) 内切出一片固定的纤维超平面 \(H = X\times\mathbb P^{r-2}_k\)，其开补集正是仿射矢量积 \(X\times\mathbb A^{r-1}_k\)。接连调用 \(r-1\) 次仿射直线同伦满射定理（\cref{g5:prop:chow-affine-line-invariance}），开补集上任意圈类皆来自底拉回 \(p^*\alpha_0\)；把待证类先减去 \(p^*\alpha_0\)，于是在开补集内化为零！借助局部化正合序列（\cref{g5:prop:chow-localization}），该差值必推前自超平面 \(H = X\times\mathbb P^{r-2}_k\) 上的某类 \(\gamma\)。又鉴于超平面 \(H\) 自身正对应 \(\mathcal O(1)\) 的某个有效坐标截面，对于里面拉回一切整子簇 \(W\subset\mathbb P(E')\) 推前过来在全局恰切出多一次超平面截面——从而将低一秩超平面上的 \(\xi^{j-1} p'^*\alpha\) 精准推进全局变成 \(\xi^j p^*\alpha\)！顺着秩从 \(1\) 到 \(r\) 做归纳，全局平凡丛的满射性立刻确立！
 
-	对一般丛，在每个不可约分支上取稠密开集，使这些开集两两不交，且丛在其上平凡。先在它们的并上用刚证的分解，再用局部化将各系数延拓到底上。余下的类来自闭补集上的射影丛。对这个维数较小的闭补集作归纳，并用平坦换底公式将闭嵌入的推前移过 \(p^*\)。由于 \(\xi\) 与固有推前相容，得到所需的全局表示。
+		\item \emph{依托 Noether 归纳延拓至一般向量丛：} 在任意底概形 \(X\) 的每个不可约分支泛点处挑出使向量丛 \(E\) 局部平凡化的非空开集并各自删去其余不可约分支之交，即拼出一块互不相交的稠密开片并 \(U\subset X\)，令 \(E|_U\) 处处平凡而闭余集 \(Z\coloneqq X\setminus U\) 严格降维！把目标类限制到已平凡化的开集 \(\mathbb P(E|_U)\) 上按上一步分解出各底类，再用 \(X\) 上的局部化满射依次把系数提升回整座 \(X\) 得到 \(\alpha_0,\dots,\alpha_{r-1}\)；用目标类减掉构造好的 \(\sum \xi^j p^*\alpha_j\)，在开片 \(\mathbb P(E|_U)\) 上差类归零，从而落进闭底上的 \(\mathbb P(E|_Z)\) 内。凭借维度严格缩小做 Noether 归纳，再连同平坦换底交换律（\cref{g5:prop:chow-flat-proper-base-change}，保证闭嵌入推前自由跨过平坦 \(p^*\)）以及投影公式将 \(\xi\) 移出闭推前，瞬间合并出全域生成分解！
 
-	对于底上的任一类 \(\alpha\)，\(j<r-1\) 时 \(p_*(\xi^jp^*\alpha)=0\)，而 \(p_*(\xi^{r-1}p^*\alpha)=\alpha\)。只需对底上的整子簇 \(V\) 验证。相应的圈支撑在 \(\mathbb P(E|_V)\) 上，前一种情形维数大于 \(\dim V\)，故推前为零。后一情形只须在 \(V\) 的泛点计算系数，射影纤维被 \(r-1\) 个独立超平面截于一个有理点，次数为一。现在若定理中的和为零，直接推前得 \(\alpha_{r-1}=0\)；去掉这项，乘一次 \(\xi\) 再推前得 \(\alpha_{r-2}=0\)。依次求出各系数均为零。
+		\item \emph{借助“逐次截超平面下推”证明唯一单射性：} 计算如下关键下推表：对底上任一圈 \(\alpha\)，只要 \(0\le j < r-1\) 则 \(p_*(\xi^j p^*\alpha) = 0\)，唯独最高阶 \(j=r-1\) 精确吐回原主 \(p_*(\xi^{r-1} p^*\alpha) = \alpha\)！验证只需落在单整分支 \(\alpha = [V]\) 上：当 \(j < r-1\) 时，经过 \(j\) 次切超平面所得的圆圈支撑在 \(\mathbb P(E|_V)\) 内部，绝对维数为 \(\dim V + (r-1-j) > \dim V\)，偏偏它在 \(p\) 下的像包在 \(V\) 里面而维数更低，依固有推前规则必直接压零！而到了 \(j=r-1\) 时维数恰拉平 \(\dim V\)，只须落在 \(V\) 泛点上方那根标准射影纤维 \(\mathbb P^{r-1}_{k(V)}\) 上算扩展次数：\(r-1\) 张各自线性无关的超平面在射影空间内干净交出唯一个剩余域同构的 \(k(V)\)-有理点，从而扩张次数精确等于 \(1\)！现在反证线性独立性：假如 \(\sum_{j=0}^{r-1}\xi^j p^*\alpha_j = 0\)，直接整个一起施加 \(p_*\) 下推，前 \(r-1\) 项悉数归零而仅剩最后一项吐出 \(\alpha_{r-1} = 0\)；划掉这一项，先把等式整体乘上 \(\xi\) 再施加 \(p_*\) 下推，立刻推出 \(\alpha_{r-2} = 0\)；由高往低如剥竹笋般层层推下去，所有系数全数清零！
+	\end{enumerate}
 \end{proof}
-把 \(\xi^rp^*\alpha\) 按此分解展开。对 \(1\le i\le r\)，\(\xi^{r-i}\) 项的底上系数乘以 \((-1)^{i-1}\)，定义第 \(i\) 个\term[chenlei yunsuan]{陈类运算}[Chern class operation] \(c_i(E)\cap-:\mathrm{CH}_a(X)\rightarrow\mathrm{CH}_{a-i}(X)\)。符号约定为 \(c_0(E)=1\)，并使
+
+有了这把把每个类唯一劈成 \(\xi^0,\dots,\xi^{r-1}\) 多项式的万能尺，只需把比它高出一次的运算 \(\xi^r p^*\alpha\) 往上述直和分解中强行按唯一系数一展开，整部陈类系统瞬间瓜熟蒂落：固定 \(\alpha\in\mathrm{CH}_a(X)\) 与 \(1\le i\le r\)，把唯一拆解出来的 \(\xi^{r-i} p^*(\cdots)\) 中所带系数乘以矫正符号 \((-1)^{i-1}\)，定义为第 \(i\) 个\term[chenlei yunsuan]{陈类运算}[Chern class operation] \(c_i(E)\cap - :\mathrm{CH}_a(X)\to\mathrm{CH}_{a-i}(X)\)（同时按惯例置 \(c_0(E)\coloneqq 1\) 且对于超出丛秩者 \(i>r\) 规定 \(c_i(E)\coloneqq 0\)）。一移项立刻写成最优雅的多项式生成恒等式：
 \[
-	\sum_{i=0}^r(-1)^i\,\xi^{r-i}p^*\bigl(c_i(E)\cap\alpha\bigr)=0 .
+	\sum_{i=0}^{r} (-1)^i\,\xi^{r-i}\, p^*\bigl(c_i(E)\cap\alpha\bigr) \;=\; 0 .
 \]
-当 \(r=1\) 时，\(p\) 是恒等映射，\(\mathcal O(1)=E\)，故这里的 \(c_1\) 正是已有的线丛运算。以上恒等式随底作平坦拉回仍成立，推前相容性则由射影丛的平坦换底及 \(\xi\) 的投影公式得到。在两种情形中，展开的唯一性保证系数逐项相容。射影丛公式及陈类的基本性质可对照\cite[第3章，定理3.2、3.3]{Fulton1998Intersection}；该书以直线子空间射影化，本节的一维商对应于对偶丛中的直线。
+检查边界自洽性：当丛秩降到 \(r=1\) 时投影为恒等且 \(\mathcal O(1)=E\)，上式变成 \(\xi\alpha - p^*(c_1(E)\cap\alpha)=0\)，证明新建的高维 \(c_1\) 跟前一小节的线丛 \(c_1\) 丝毫不差同出一源！不仅如此，依托平坦拉回与 \(\xi\) 的换底相容、加上射影丛公式展开系数的绝对唯一性，瞬间一并确保了一切高阶陈类运算统统自动跟底空间之间的平坦拉回与固有推前投影公式完美相容（标准构造对照\cite[第3章定理3.2、3.3]{Fulton1998Intersection}；请顺带留意 Fulton 原著在射影化时采用“一维直线子空间”约定，因而他的 \(\mathcal O(1)\) 正对应于此处一维商约定下对偶丛中的直线）。
 
 \subsection{顶陈类}
 \label{g5:subsec:2703:02}
-记 \(q:E\rightarrow X\) 为总空间的投影。可把它紧化为 \(\overline E=\mathbb P_X(E^\vee\oplus\mathcal O_X)\)。在最后一个坐标非零处，向量 \((v,1)\) 所张成的直线给出 \(v\in E\)；无穷远超平面是 \(\mathbb P_X(E^\vee)\)。该超平面由 \(\mathcal O(1)\) 的一个截面切出。对超平面及紧化空间用射影丛公式，设 \(\bar p:\overline E\to X\) 为投影，\(i_\infty\) 为超平面的包含，并记 \(p_\infty=\bar p\circ i_\infty\)、\(\xi=c_1(\mathcal O_{\overline E}(1))\)、\(\xi_\infty=i_\infty^*\xi\)。超平面的类为 \(\xi\)，故其第 \(j\) 项 \(\xi_\infty^j p_\infty^*\alpha\) 推为 \(\xi^{j+1}\bar p^*\alpha\)。当 \(j=0,\ldots,r-1\) 时，正好占据射影丛公式中由 \(\xi,\ldots,\xi^r\) 标记的直和项。局部化取此像的商，只留下 \(\bar p^*\alpha\) 的常数项。因此对秩 \(r\) 的任一向量丛，平坦拉回给出同构
-\[
-	q^*:\mathrm{CH}_a(X)\xrightarrow{\;\sim\;}\mathrm{CH}_{a+r}(E) .
-\]
-其逆记为 \(0_E^!\)，称为零截面的 Gysin 拉回\footnote{吉赞（Werner Gysin，1915--1998），瑞士数学家。他研究流形映射和纤维化的同调；这里的名称沿用拓扑中与定向法丛相联系的映射。本章借助零截面与正规锥，将这类沿法方向的运算写成 Chow 群上的拉回。}。若 \(z:X\hookrightarrow E\) 为零截面，先把底上的圈沿 \(z\) 推进总空间，再用这个逆同构返回，所得运算使维数降低 \(r\)。
+刚刚定义的最高阶第 \(r\) 个陈类 \(c_r(E)\)（称作\emph{顶陈类}），在向量丛自己的总空间里还藏着一个极其直观的几何化身：设 \(q: E\to X\) 为向量丛总空间投影（此时整座总空间纤维维数即 \(r\)）。就像仿射直线加一个无穷远点扩进射影直线一样，便可以顺理成章把整座向量丛紧化成比它大出一维的射影丛：\(\overline E \coloneqq \mathbb P_X(E^\vee\oplus\mathcal O_X)\)。在最后那根平凡坐标分量非零的开片内，商投影将向量 \((v, 1)\) 精准送上 \(v\in E\)；而令最后坐标归零切出来的无穷远边界超平面恰好正是射影化超平面 \(H_\infty \coloneqq \mathbb P_X(E^\vee)\)（它由紧化空间上 \(\mathcal O_{\overline E}(1)\) 的一个全局正则截面定义！）。
 
-\begin{proposition}\label{g5:prop:chow-zero-section}
-	设 \(E\) 是域上有限型分离概形 \(X\) 上的秩 \(r\ge1\) 向量丛。对 \(\alpha\in\mathrm{CH}_*(X)\)，有 \(0_E^!z_*\alpha=c_r(E)\cap\alpha\)。
+\ProseParagraphBreak
+
+将刚刚证明完的射影丛分解大定理同时施展在总空间紧化 \(\overline E\)（秩 \(r+1\)）以及它的无穷远超平面 \(H_\infty\)（秩 \(r\)）身上：对任一类 \(\alpha\in\mathrm{CH}_*(H_\infty)\)，前推入 \(\overline E\) 无非是将每个超平面截面幂次 \(\xi_\infty^j\) 往上挪高一格变成 \(\xi^{j+1}\)！于是超平面中自 \(j=0\) 至 \(r-1\) 的整串直和成分，推进去正好一丝不留全部占满了紧化空间分解式里除零次项之外的一切高阶幂次项 \(\xi, \xi^2,\dots,\xi^r\)！借由局部化正合列（\cref{g5:prop:chow-localization}）从整座 \(\overline E\) 切掉超平面 \(H_\infty\) 剩下的补集刚好就是原本的开总空间 \(E\)——在直和分解里商掉那整段高幂项后，竟然不偏不倚只剩下零次平拉回这唯一一项！由此得出对于任何秩 \(r\) 向量丛永远成立的高维广义同伦同构定理：
+\[
+	q^* :\; \mathrm{CH}_a(X) \;\xrightarrow{\;\sim\;}\; \mathrm{CH}_{a+r}(E) !
+\]
+将这条全局同构的逆同态记作 \(0_E^!\coloneqq (q^*)^{-1}\)，称为向量丛\emph{零截面的 Gysin 拉回}\footnote{吉赞（Werner Gysin，1915--1998），瑞士拓扑学家。他最早研究了球面纤维丛与向量丛定向法空间上的升降阶同调同态；此处借用其名，代表将圈类从总空间按向量丛法方向压缩拉回零截面。}！如果把底空间里的圈类 \(\alpha\) 沿着零截面闭嵌入 \(z: X\hookrightarrow E\) 先塞进总空间 \(E\)，再用这个逆同构强行往底里拉回来，每步恰好把圈的维数精准削掉向量丛的秩 \(r\)——这算出来的难道不是什么神秘新物，而正好就是前面千呼万唤才登场的最高阶顶陈类 \(c_r(E)\)！
+
+\begin{proposition}[零截面自交给出顶陈类]\label{g5:prop:chow-zero-section}
+	设 \(E\) 是基域上有限型分离概形 \(X\) 上的秩 \(r\ge 1\) 向量丛，\(z:X\hookrightarrow E\) 为其零截面闭嵌入，\(0_E^!=(q^*)^{-1}\) 为零截面 Gysin 拉回。则对任意 \(\alpha\in\mathrm{CH}_*(X)\) 恒成立：
+	\[
+		0_E^!\, z_* \alpha \;=\; c_r(E)\cap \alpha .
+	\]
 \end{proposition}
-先看线丛。总空间上有一个截面，在向量 \(v\) 处取值恰为 \(v\)，它是 \(q^*E\) 的截面，零除子就是零截面。在任一整子簇的拉回上截这个除子，可知 \(z_*\alpha=c_1(q^*E)\cap q^*\alpha\)。这给出秩一的结论。高秩时，将同一计算沿一个线丛滤过重复即可。下面构造这种滤过，同时证明命题。
+
+先看秩 \(r=1\) 的情形为何一目了然：在任意一个线丛 \(E\) 的总空间上，天然飘着一条“对角重言恒等截面”——在每根纤维的向量 \(v\in E\) 处恰好把自己取值定为 \(v\)，构成了拉回线丛 \(q^* E\) 的一个全局正则截面，且它的精确零除子不偏不倚就是零截面 \(z(X)\) 本身！于是在任意拉回全像 \(q^*\alpha\) 上截这一有效 Cartier 除子即直接读出 \(z_*\alpha = c_1(q^* E)\cap q^*\alpha = q^*(c_1(E)\cap\alpha)\)，左右同时套上 \((q^*)^{-1}\) 立刻给出 \(r=1\) 结论！而要想一举证明所有高秩 \(r\ge 2\) 情形——包括即将把整套高维陈类展开变成小学生对称多项式计算的无敌法宝——先请出全节最有爆发力的技术手段：\emph{分裂原理与 Whitney 公式}。
 
 \subsection{Whitney 公式}
 \label{g5:subsec:2703:03}
-从 \(p:\mathbb P_X(E)\rightarrow X\) 的通用商出发，再对其核取一维商，逐次重复，得到完全旗丛 \(b:B\rightarrow X\)。在 \(B\) 上，\(b^*E\) 带有子丛滤过，逐次商均为线丛 \(L_1,\ldots,L_r\)。每一步射影丛的平坦拉回在射影丛公式下对应 \(\xi^0\) 的直和项，因而有左逆。复合这些单射，得到 \(b^*\) 单射。这样就能在有滤过的空间上检验陈类运算的恒等式，再由单射回到底上。这称为\term[fenlieyuanli]{分裂原理}[splitting principle]；所用的是线丛滤过，原短正合列是否分裂并不影响这个检验。
-
-\begin{proposition}[Whitney 公式]\label{g5:prop:chow-whitney}
-	在域上有限型分离概形 \(X\) 上，若 \(0\rightarrow E'\rightarrow E\rightarrow E''\rightarrow0\) 为向量丛的短正合列，则总陈类运算满足 \(c(E)=c(E')c(E'')\)，其中 \(c(E)=\sum_{i=0}^{\operatorname{rk}E}c_i(E)\)。各次乘积表示运算的复合。
-\end{proposition}
-这一乘法关系在拓扑中也称为 Whitney 公式\footnote{惠特尼（Hassler Whitney，1907--1989），美国数学家，研究向量丛的示性类与光滑流形嵌入。示性类对丛的直和满足的乘法关系以其姓氏命名。}。其证明要弄清线丛滤过怎样决定射影丛关系中的系数。
-\begin{proof}
-	先设 \(E\) 已有子丛滤过，首项 \(L_1\) 为线丛，记 \(x_i=c_1(L_i)\)。在 \(\mathbb P(E)\) 上，对通用商限制 \(p^*L_1\rightarrow\mathcal O(1)\)，它的零概形是 \(\mathbb P(E/L_1)\)。在局部适合于子丛的标架中，这由一个纤维齐次坐标切出。因此对任何底上整子簇的拉回，截这个相对超平面给出第一陈类 \(\xi-c_1(p^*L_1)\) 的作用。在所得射影丛上继续用下一逐次商截超平面，直到秩一时通用商成为同构，最后一个截面的零概形为空。这证明了对任何 \(\alpha\) 都有
-	\[
-		\prod_{i=1}^{r}\bigl(\xi-c_1(p^*L_i)\bigr)p^*\alpha=0 .
-	\]
-	线丛的第一陈类运算可交换。比较射影丛公式中的唯一系数，\(c_i(E)\) 正是 \(x_1,\ldots,x_r\) 的第 \(i\) 个基本对称式。特别地，\(c(E)=\prod_i(1+x_i)\)。这些线丛的第一陈类称为陈根。为证明命题，对 \(E'\) 与 \(E''\) 依次取旗丛。拉回到该空间后，用 \(E''\) 的滤过在 \(E\) 中的逆像接在 \(E'\) 的滤过之后，即得 \(E\) 的线丛滤过。刚才的乘积包含这两个丛的全部因子。由旗丛拉回的单射性，等式在 \(X\) 上成立。
-\end{proof}
-现在完成\cref{g5:prop:chow-zero-section}的证明。零截面的推前与平坦换底相容，且 \(q^*\) 的逆也与这样的换底交换，所以可以先到旗丛上。设滤过的最后一层写成 \(0\rightarrow F\rightarrow E\rightarrow L\rightarrow0\)。在 \(E\) 中，子丛 \(F\) 由 \(q^*L\) 的截面 \(v\mapsto v\bmod F\) 切出，故对 \(X\) 上的圈 \(\beta\)，把它在 \(F\) 中的平坦拉回推进 \(E\)，就得到 \(q^*(c_1(L)\cap\beta)\)。零截面通过 \(F\) 分解。由秩一情形起归纳，再作用 \(0_E^!\)，所得正是全部 \(x_i\) 的乘积。上面的系数计算认出此积为 \(c_r(E)\)。
+假使某个高秩向量丛 \(E\) 压根不拆成几个小线丛的直和——甚至哪怕连一段线丛短正合列都不分裂——又怎能妄想它的陈类会遵从一维线丛对称乘法的规则呢？办法极其干脆利落：\emph{哪怕底空间 \(X\) 上根本裂不开，只管把它一步步不断拉升到射影丛塔上面去——直到整座向量丛在某个高阶旗丛上乖乖拉出一排清清楚楚的一维商滤过，更绝的是这步拉回映射在 Chow 群里竟然还是严格单射！}
 
 \ProseParagraphBreak
 
-例如令 \(X=\mathbb P^1_k\)、\(E=\mathcal O\oplus\mathcal O(n)\)，记 \(h=c_1(\mathcal O_{\mathbb P^1}(1))\)。则 \(c_1(E)=nh,\ c_2(E)=0\)。在 \(\mathbb P(E)\) 上有 \(\xi^2=np^*h\,\xi\)；此处先将等式理解为对基本类的作用。推到一点取次数，由 \(p_*(\xi p^*h\cap[\mathbb P(E)])=h\cap[\mathbb P^1]\) 得 \(\deg(\xi^2\cap[\mathbb P(E)])=n\)。这给出与\secref{g5:sec:2604}中截面平方 \(-n\) 相容的符号：取向 \(\mathcal O\) 投影的截面，正是使 \(p^*\mathcal O(n)\rightarrow\mathcal O(1)\) 为零的除子，其类为 \(\xi-np^*h\)，平方的次数为 \(-n\)。
+具体操作流程只需两步：从 \(p_1:\mathbb P_X(E)\to X\) 取它的通用商核 \(K_1\)（秩少 \(1\)），再对 \(K_1\) 继续造射影丛取出通用商核……如此一路嵌套迭代 \(r-1\) 步便筑成所谓\emph{完全旗丛} \(b: B\to X\)。在塔顶 \(B\) 上，回拉丛 \(b^* E\) 已经拥有了一条严丝合缝的子丛滤过，全部相邻商层悉数为干净的一维线丛 \(L_1,\dots,L_r\)；最奇妙的是每踏上一步射影丛塔，依据\cref{g5:thm:chow-projective-bundle}，平坦拉回不过把类送进直和分解中的 \(\xi^0\) 零次项分量里，自带现成的左投影逆因而必定绝对单射——一串单射复合起来照样死守着 \(b^*:\mathrm{CH}_*(X)\hookrightarrow\mathrm{CH}_{*}(B)\) 单射不失！于是证明任何关于陈类的普适多项式恒等式，都只需放心地跳进这个带有全套一维“陈根”（Chern roots）的旗丛里用乘除算术检验一番，随后仗着拉回单射直接降回原空间完胜！这正是代数几何举足轻重的\term[fenlieyuanli]{分裂原理}[splitting principle]（谨记它依靠的是存在线丛滤过，全不苛求原序列直和分裂）。依靠它，著名的\emph{Whitney 公式}\footnote{惠特尼（Hassler Whitney，1907--1989），美国拓扑学家与几何学家，在纤维丛示性类领域奠定了多项式乘法法则的基石。}瞬间变成短短半页算术推导：
+
+\begin{proposition}[总陈类的 Whitney 乘法公式]\label{g5:prop:chow-whitney}
+	设 \(X\) 是域上有限型分离概形，\(0\to E'\to E\to E''\to 0\) 为向量丛短正合列。记总陈类算子为 \(c(E)\coloneqq \sum_{i=0}^{\operatorname{rk}E} c_i(E)\)，则作为 Chow 群上的运算复合成立：
+	\[
+		c(E) \;=\; c(E')\,c(E'') .
+	\]
+\end{proposition}
+\begin{proof}
+	首先针对任一只已经带有一维线丛滤过 \(0 = E_0 \subset E_1 \subset \cdots \subset E_r = E\)（记相邻商线丛为 \(L_i = E_i/E_{i-1}\)，第一陈类陈根简记作 \(x_i\coloneqq c_1(L_i)\)）的丛算透它的全部陈类如何写成陈根的对称多式：在射影丛 \(\mathbb P_X(E)\) 之上，拿第一步子线丛 \(L_1 = E_1\hookrightarrow E\) 复合通用满射给出层映射 \(p^* L_1 \to \mathcal O(1)\)，可视作线丛 \(\mathcal O(1)\otimes p^*L_1^\vee\) 的全局正则截面——它在每纤维上的消没点刚好精准是允许商映射继续降落进 \(E/L_1\) 之区域的射影子丛 \(\mathbb P_X(E/L_1)\)！在局部适配此子线丛的坐标系中，它正是由单一纤维齐次坐标切出的有效 Cartier 除子（无论对任意底圈之拉回柱体皆如此），因而往 \(\mathbb P_X(E)\) 推进该截出超平面类严格等同于作用第一陈算子 \(\xi - c_1(p^*L_1)\)！随即把这套动作顺次嵌套往残余较小射影丛 \(\mathbb P(E/E_1), \dots, \mathbb P(E/E_{r-1})\) 一路递推打穿——当最后降到秩为 \(1\) 时通用商成为局部同构、最后一个截面的零集彻彻底底为空集，从而一举确立整串乘积湮灭关系：
+	\[
+		\prod_{i=1}^r \bigl(\xi - c_1(p^* L_i)\bigr)\, p^*\alpha \;=\; 0 \qquad (\forall\,\alpha\in\mathrm{CH}_*(X)) !
+	\]
+	凭着不同线丛的第一陈类互相交换（\secref{g5:sec:2702}），展开乘积并对照\subsecref{g5:subsec:2703:01}射影丛多式分解的系数唯一性，当场证实 \(c_i(E)\) 分毫不差就是全部陈根 \(x_1,\dots,x_r\) 的第 \(i\) 阶初等对称多项式，等价写成总乘积 \(c(E) = \prod_{i=1}^r (1 + x_i)\)！
+
+	现在验证短正合列的乘法律：依次挑取 \(E'\) 的全旗丛再往上叠取 \(E''\) 的全旗丛。拉回到整座高塔之上后，直接将 \(E''\) 的滤过在 \(E\) 里的全原像严丝合缝拼接在 \(E'\) 原有滤过的尾巴后面，当场为中间项 \(E\) 铺出一整条恰好同时吸纳了左端与右端全部一维商线丛的新全滤过！两方各自的陈根多式一相乘，正好一滴不漏盖满大丛的总乘积式 \(\prod (1+x') \prod (1+x'')\)；最后利用陈类与平坦拉回相容性及旗丛总拉回的单射性，乘法关系当场毫无失真地还原到底概形 \(X\) 自身！
+\end{proof}
+
+趁着“陈根对称乘积”工具刚刚出炉，一并补齐上一小节留着待证的\cref{g5:prop:chow-zero-section}（高秩零截面自交公式 \(0_E^! z_* = c_r(E)\)）：基于零截面推前和 Gysin 拉回均天然跟底空间的平坦换底相容，直接仗着分裂原理上升到完全旗丛上检验即可。把 \(E\) 末端提取一条最后层商正合列 \(0\to F\to E\to L\to 0\)。在总空间 \(E\) 内部，子向量丛 \(F\subset E\) 正是由拉回线丛 \(q^*L\) 上的截面 \(v\mapsto v\bmod F\)（局部单个纤维线性方程！）切出的有效除子，所以把底上任意圈 \(\beta\) 经由 \(F\) 平坦拉回再推进总空间 \(E\)，无非就是切出一道 \(q^*(c_1(L)\cap \beta)\)！既然整个 \(E\) 的零截面穿经子丛 \(F\) 分解，沿 \(F\) 的零截面（按对 \(r-1\) 秩的归纳假设）先把 \(\alpha\) 推成 \(q_F^*(c_{r-1}(F)\cap\alpha)\)，随后接上对这最后一层 \(L\) 的第一陈类拉回，作用 \(0_E^!\) 刚好凑出 \(c_1(L)\cdot c_{r-1}(F)\cap\alpha\)——而上面 Whitney 公式已经证明全部陈根连乘就是最高阶顶陈类 \(c_r(E)\)！圆满证毕！
+
+\ProseParagraphBreak
+
+不妨拿一根熟悉的二维向量丛马上动手验算下符号与直觉：令 \(X=\mathbb P^1_k,\; h\coloneqq c_1(\mathcal O_{\mathbb P^1}(1))\) 且取直和丛 \(E\coloneqq \mathcal O\oplus\mathcal O(n)\)。由 Whitney 公式得 \(c_1(E)=n h\) 及 \(c_2(E)=0\)。代回一维商投影定义方程得 \(\xi^2 = n (p^* h)\,\xi\)（作用在基本类上），利用推前特性算得 \(\deg(\xi^2\cap[\mathbb P(E)]) = n\)。此刻回望先前\secref{g5:sec:2604}构造 Hirzebruch 曲面时的负截面平方值 \(-n\)，两者是否刚好对接无误？查验该负截面的方程：由商丛投回第一直和项 \(\mathcal O\) 所得的一维商，正对应着令 \(p^*\mathcal O(n)\to\mathcal O(1)\) 归零切出的除子！因此那条截面的类正是 \(\xi - n\,p^* h\)——算它的自交次数得 \((\xi - n p^* h)^2 = \xi^2 - 2n (p^*h)\xi = n - 2n = -n\)，正负分毫不差严丝合缝！
 
 \subsection{零点计数和枚举模型}
 \label{g5:subsec:2703:04}
-设 \(X\) 是域上纯 \(d\) 维光滑概形，\(s\) 是秩 \(r\) 向量丛 \(E\) 的截面。若在零概形 \(Z\) 的每一点，\(s\) 的 \(r\) 个局部分量组成正则序列，就称这个截面在其零点处正则。记 \(j:Z\hookrightarrow X\)。此时有
+终于回到开头抛出的高维计数梦：对纯 \(d\) 维光滑分离概形 \(X\) 上秩为 \(r\) 的向量丛 \(E\)，假定给定整体截面 \(s\in\Gamma(X, E)\)，若在公共零闭子概形 \(Z\subset X\) 的每一点附近，\(s\) 的 \(r\) 个局部坐标分量方程恰巧构成局部环里的正则序列（保证每处恰交出所期待的纯净余维 \(r\)），就称 \(s\) 在零点处\emph{正则}。记闭嵌入 \(j:Z\hookrightarrow X\)，那么这个实际几何零概形在全局留下的基本圈类，不偏不倚正是顶陈类：
 \[
-	j_*[Z]=c_r(E)\cap[X]\quad\text{于}\;\mathrm{CH}_{d-r}(X).
+	j_*[Z] \;=\; c_r(E)\cap [X] \;\in\; \mathrm{CH}_{d-r}(X)
 \]
-\subsecref{g5:subsec:2704:03}将把截面的图与零截面的交变形到正规丛，并给出这个等式的证明。特别地，若 \(d=r\) 且 \(X\) 固有，顶陈类的次数等于各个零点局部长度乘以剩余域次数的总和。
+（具体如何从“移动截面的图像去跟零截面相交再变形回法空间”严格证出这一基本圈等式，紧接下一节的精细 Gysin 拉回即将一行打通！特别当向量丛秩追平空间维数 \(r=d\) 且 \(X\) 固有时，两边取次数当场导出：顶陈类的整次数 \(\deg_k(c_d(E)\cap[X])\) 精确等于全体孤立零点之局部长度乘各自剩余域次数之和！）。
 
 \ProseParagraphBreak
 
-取 \(V=k^3\)。按本卷的秩一商约定，\(\mathbb P^2_k=\mathbb P(V^\vee)\) 上有通用商 \(V^\vee\otimes\mathcal O\twoheadrightarrow\mathcal O(1)\)。对偶便给出通用子线丛以及秩二商丛 \(0\rightarrow\mathcal O(-1)\rightarrow V\otimes\mathcal O\rightarrow Q\rightarrow0\)。给定非零向量 \(v\in k^3\)，它在各个商空间中的像给出 \(Q\) 的截面。这个截面只在直线 \(kv\) 所对应的一点消失。取 \(v=(1,0,0)\)，在 \([1:u:w]\) 图上，在以第二、第三个标准基向量的商类为标架时，\(v\) 的商类的坐标为 \((-u,-w)\)，所以这个零点的长度是一。另一方面，Whitney 公式给出
+用最经典的一道三维空间几何例试一把刀锋：置 \(V=k^3\)，依一维商约定 \(\mathbb P^2_k = \mathbb P(V^\vee)\) 享有满商丛 \(V^\vee\otimes\mathcal O \twoheadrightarrow\mathcal O(1)\)，取对偶便在平面上造出秩二万有商正合列
 \[
-	c(Q)=(1-h)^{-1}=1+h+h^2,\qquad h=c_1(\mathcal O_{\mathbb P^2}(1)).
+	0 \longrightarrow \mathcal O_{\mathbb P^2}(-1)
+	\longrightarrow V\otimes\mathcal O_{\mathbb P^2}
+	\longrightarrow Q \longrightarrow 0 .
 \]
-两个一般超平面截于一个有理点，故 \(c_2(Q)\) 的次数也为一。在 Grassmann 簇上，把这里的直线换成二维子空间，固定向量在通用商丛中仍给一个截面。它是否消失，检验的正是这个向量是否属于所选子空间。
+从三维空间挑任意一个固定非零向量 \(v\in k^3\)，把它放进常数丛然后投射进商丛 \(Q\) 便诱导出一条全局截面 \(s_v\in\Gamma(\mathbb P^2_k, Q)\)：它在平面上哪一点处彻底化为零？恰恰是对应直线刚好吞并掉这根固定向量 \(v\) 的那唯一一点 \([v]\in\mathbb P^2_k\)！挑定具体向量 \(v=(1,0,0)\) 落进仿射图 \([1:u:w]\) 检视：以第二、三标准基向量在商空间的余类作局部标架时，\(v = e_1 \equiv -u e_2 - w e_3 \pmod{\langle e_1 + u e_2 + w e_3\rangle}\) 的局部坐标分毫不差就是正交参数 \((-u, -w)\)，单零点长度精确等于 \(1\)！反过来完全不找具体坐标、单凭 Whitney 公式顺推：记 \(h = c_1(\mathcal O_{\mathbb P^2}(1))\)，正合列直接算出总陈类逆：
+\[
+	c(Q) \;=\; \frac{1}{1 - h} \;=\; 1 + h + h^2 \quad\Longrightarrow\quad \deg\bigl(c_2(Q)\cap[\mathbb P^2_k]\bigr) \;=\; \deg(h^2) \;=\; 1 !
+\]
+如果将此模型中一维直线升级成三维空间的二维平面（即后续的 Grassmann 流形 \(\operatorname{Gr}(2,4)\)！），固定向量放进对应商丛里切出来的零点轨迹恰恰就是“所有包含该定点的平面 / 直线”——一座崭新的 Schubert 枚举世界的大门已经徐徐拉开！
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。

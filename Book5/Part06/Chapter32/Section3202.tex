@@ -16,78 +16,151 @@
 \section{嵌入和丛的一阶形变}
 \label{g5:sec:3202}
 
-设 \(Z\subset Y\) 由方程 \(f_1,\ldots,f_r\) 定义。把方程换成 \(f_i-\varepsilon g_i\)，看似可以任意选 \(g_i\)。但若原来的方程满足一条关系，新的方程也必须满足相应的一阶相容条件，才能保持平坦。对向量丛，同样的条件出现在过渡矩阵的乘法中。以下分别计算这两类一阶变化，并比较固定环境与允许改变坐标时的答案。
+假设子概形 \(Z\subset Y\) 在一张仿射开集上由若干方程 \(f_1,\ldots,f_r\) 切出。要想在双数环 \(D=k[\varepsilon]/(\varepsilon^2)\) 里把 \(Z\) 微微挪动一点点，直觉上会把每道方程各自添上一阶微小改变量：\(f_i - \varepsilon g_i = 0\)。可千万不要以为可以随心所欲乱填这些修正多项式 \(g_i\)！只要原方程之间原本就存在某个非平凡线性关系 \(\sum a_i f_i = 0\)，在平坦族里这组关系绝不允许突然凭空崩裂——把 \(f_i-\varepsilon g_i\) 代回同一组线性组合，立刻发现 \(\varepsilon\sum a_i g_i\) 必须被 \(I_D\) 彻底吸收，这就给出明确约束 \(\sum a_i g_i\equiv 0\pmod I\)！反观固定的底空间上的向量丛，同样的一阶相容条件就落在双交叠的过渡矩阵乘法里。
+
+\ProseParagraphBreak
+
+本节正要把这些看似琐碎的一阶改变量彻底整理成最清爽的几何不变量：首先证明任意闭子概形（乃至任意奇异、非正则嵌入）的固定环境一阶形变严密一一对应于法层全局同态 \(\operatorname{Hom}_{\mathcal O_Y}(\mathcal I,i_*\mathcal O_Z)\)（\subsecref{g5:subsec:3202:01}），并在局部完全交情形直接归结为标准法丛截面空间 \(H^0(Z,\mathcal N_{Z/Y})\)（\subsecref{g5:subsec:3202:02}）；接着切换至固定底上移动向量丛的舞台，分别从 \(\mathcal O_X\)-模扩张与显式一阶过渡矩阵双重视角算清切空间 \(H^1(X,\mathcal E\!nd(E))\) 及其自同构群（\subsecref{g5:subsec:3202:03}）；再仔细对比“固定外围环境”与“允许改换坐标”在光滑和嵌入情形下产生的本质分歧（\subsecref{g5:subsec:3202:04}）；最后在最经典的平面结点 \(xy=0\) 上亲手算透一阶平滑参数及其二阶换底隐身陷阱（\subsecref{g5:subsec:3202:05}）。
 
 \subsection{嵌入形变的切空间}
 \label{g5:subsec:3202:01}
-设 \(k\) 是域，\(D=k[\varepsilon]/(\varepsilon^2)\)，\(i:Z\hookrightarrow Y\) 是有限型 \(k\)-概形的闭浸入，理想层为 \(\mathcal I\)。记 \(Y_D=Y\times_k\operatorname{Spec}D\)。给一阶嵌入形变指定特殊纤维为 \(Z\)，意味着形变 \(Z_D\) 的理想层在特殊纤维上生成的理想为 \(\mathcal I_{Z_D}\mathcal O_Y=\mathcal I\)。平坦性还要求确定形变理想和 \(\varepsilon\mathcal O_{Y_D}\) 的交。
-\begin{theorem}\label{g5:thm:first-order-embedded-ideal}
-	固定环境 \(Y_D\) 后，特殊纤维为 \(Z\) 的平坦闭子概形与 \(\operatorname{Hom}_{\mathcal O_Y}(\mathcal I,i_*\mathcal O_Z)\) 自然一一对应。常值子概形对应于零映射。
-\end{theorem}
-\begin{proof}
-	先取仿射图 \(Y=\operatorname{Spec}R\)，令 \(I\subset R\) 定义 \(Z\)，\(B=R/I\)。设 \(K\subset R_D=R\oplus\varepsilon R\) 为形变的理想，\(Q=R_D/K\)。因为 \(Q\) 是平坦 \(D\)-模，乘 \(\varepsilon\) 诱导单射 \(B=Q/\varepsilon Q\hookrightarrow Q\)。因此 \(\varepsilon r\in K\) 当且仅当 \(r\in I\)，即 \(K\cap\varepsilon R=\varepsilon I\)。对 \(f\in I\)，取提升 \(f-\varepsilon g\in K\)。换一个提升，只会让 \(g\) 相差 \(I\) 中的元素，故可置 \(\phi(f)=g\bmod I\)。对提升作加法并乘 \(R\) 中元素可知，\(\phi:I\to B\) 是 \(R\)-线性的。
+设 \(k\) 为基域，\(D=k[\varepsilon]/(\varepsilon^2)\)，\(i:Z\hookrightarrow Y\) 为有限型 \(k\)-概形之间的闭浸入，记定义 \(Z\) 的理想层为 \(\mathcal I\subset\mathcal O_Y\)，记增厚外围空间为 \(Y_D\coloneqq Y\times_k\operatorname{Spec}D\)。一个在固定外围空间中的一阶平坦形变是指满足“模去 \(\varepsilon\) 后恰好还原原闭子概形 \(Z\)（即理想层 \(\mathcal I_{Z_D}\mathcal O_Y=\mathcal I\)）”且对底环 \(D\) 平坦的闭子概形 \(Z_D\subset Y_D\)。
 
-	反过来，给定 \(\phi:I\to B\)，令
-	\[
-		K_\phi=\{f-\varepsilon g\mid f\in I,\ g\in R,\quad
-		g\bmod I=\phi(f)\}.
-	\]
-	它对加法封闭。用 \(a+\varepsilon b\) 乘其中一项，所得一阶改变量为 \(ag-bf\)，模 \(I\) 后等于 \(a\phi(f)=\phi(af)\)，故这确为理想。它模 \(\varepsilon\) 的像是 \(I\)，且 \(K_\phi\cap\varepsilon R=\varepsilon I\)。若商中某元素被 \(\varepsilon\) 消去，则其常数项属于 \(I\)，减掉该常数项的一个理想提升，就把此元素表示成 \(\varepsilon\) 的倍数。因此商中 \(\ker\varepsilon=\varepsilon Q\)，由\subsecref{g5:subsec:3201:02}中双数环模的平坦性判据得到平坦性。两种构造互逆，并与限制到主开集交换，所以在任意仿射覆盖上粘合。取 \(\phi=0\) 时，所得理想为 \(I R_D\)。
+\ProseParagraphBreak
+
+哪怕 \(Z\) 甚至 \(Y\) 本身极其奇异，为什么一阶平坦嵌入形变竟然不差一丝恰好一一对应从理想层映向商结构层的全球模同态 \(\operatorname{Hom}_{\mathcal O_Y}(\mathcal I,\, i_*\mathcal O_Z)\)？按照\cref{g5:exm:dual-numbers-flatness-test}的双数环平坦性一行判据，\(Q=\mathcal O_{Y_D}/\mathcal I_{Z_D}\) 对 \(D\) 平坦的充要条件正等于“\(\varepsilon\cdot r\in\mathcal I_{Z_D} \iff r\in\mathcal I\)”（即理想必须精确卡在交界处 \(\mathcal I_{Z_D}\cap\varepsilon\mathcal O_{Y_D}=\varepsilon\mathcal I\)！）。因此从理想里任挑原方程 \(f\)，只要写出其在提升理想里对应的微扰形式 \(f-\varepsilon g\)，\(g\bmod\mathcal I\) 的值便彻底独立于该提升的具体代表挑选！这正是下面这则核心基础定理的内容（在后续\secref{g5:sec:3303}中，它立刻就被用来直接给出 Hilbert 概形的切空间！）：
+
+\begin{theorem}\label{g5:thm:first-order-embedded-ideal}
+	设 \(i:Z\hookrightarrow Y\) 为有限型 \(k\)-概形之间的闭浸入，理想层为 \(\mathcal I\)，令 \(D=k[\varepsilon]/(\varepsilon^2)\)。固定外围增厚环境 \(Y_D=Y\times_k\operatorname{Spec}D\) 后，其中特殊纤维为 \(Z\) 且对 \(D\) 平坦的全体闭子概形 \(Z_D\subset Y_D\) 与模同态集合 \(\operatorname{Hom}_{\mathcal O_Y}(\mathcal I,i_*\mathcal O_Z)\) 之间存在天然的一一对应（并自然兼容于任意平方零环 \(k\oplus V\) 上的张量乘法，使得\cref{g5:prop:deformation-tangent-vector-structure}中的线性空间加法恰好对应法同态相加）。其中常值平凡子概形 \(Z\times_k\operatorname{Spec}D\) 精确对应于零同态 \(0\)。
+\end{theorem}
+
+\begin{proof}
+	由层的局部粘合性，只在 \(Y\) 的任意仿射开集 \(\operatorname{Spec}R\subset Y\) 上检验互逆构造并核对其与局部化限制相容即可。记 \(I\subset R\) 为 \(Z\) 在此片上的理想，记 \(B\coloneqq R/I\)，且记 \(R_D\coloneqq R\otimes_k D = R\oplus\varepsilon R\)。
+	\begin{itemize}
+		\item \emph{从平坦一阶提升理想 \(K\subset R_D\) 读出 \(R\)-同态 \(\phi:I\to B\)}：设 \(Q\coloneqq R_D/K\) 对 \(D\) 平坦且 \(K+\varepsilon R_D\) 投射回 \(I\)（即任意 \(f\in I\) 必在 \(K\) 内有模 \(\varepsilon\) 原像 \(f-\varepsilon g\)，\(g\in R\)）。如前所述，根据\cref{g5:exm:dual-numbers-flatness-test}中 \(D\)-平坦性的等价刻画 \(\ker(\varepsilon:Q\to Q)=\varepsilon Q\)，乘以 \(\varepsilon\) 给出 \(B=Q/\varepsilon Q \hookrightarrow Q\) 必为单射——翻成理想的语言即 \(\varepsilon r\in K \iff r\in I\)（亦即 \(K\cap\varepsilon R=\varepsilon I\)）。倘若对同一个 \(f\in I\) 在 \(K\) 内挑了另一个提升 \(f-\varepsilon g'\)，两式作差立即得 \(\varepsilon(g'-g)\in K\cap\varepsilon R=\varepsilon I\)，故 \(g'-g\in I\)！这意味着余类
+		\[
+			\phi(f) \coloneqq g\bmod I \in R/I = B
+		\]
+		丝毫不受所选提升代表的影响而严格良定。检验 \(\phi\) 的 \(R\)-模线性：对 \(f_1,f_2\in I\) 与任意 \(a\in R\)，相减相加提升 \((f_1-\varepsilon g_1)+(f_2-\varepsilon g_2)\) 立刻见 \(\phi(f_1+f_2)=\phi(f_1)+\phi(f_2)\)；用纯系数 \(a\in R\subset R_D\) 乘以提升元 \((a)(f-\varepsilon g)=af - \varepsilon(ag)\) 又得 \(\phi(af)=a\cdot\phi(f)\)。
+		\item \emph{从任意同态 \(\phi:I\to B\) 逆向重筑平坦理想 \(K_\phi\subset R_D\)}：反过来给定任意 \(R\)-同态 \(\phi:I\to B\)，收集全体满足对应关系的微扰元素构成子集
+		\[
+			K_\phi \coloneqq \bigl\{\, f-\varepsilon g \;\big|\; f\in I,\ g\in R,\quad g\bmod I=\phi(f) \,\bigr\} \subset R_D .
+		\]
+		检验它确为 \(R_D\)-理想：加法封闭性明显来自 \(\phi\) 的可加性；任取环元素 \(a+\varepsilon b\in R_D\) 乘向 \(f-\varepsilon g\in K_\phi\)，借助 \(\varepsilon^2=0\) 算得
+		\[
+			(a+\varepsilon b)(f-\varepsilon g) = af - \varepsilon(ag - bf) .
+		\]
+		注意到因为 \(f\in I\)，在商环 \(B=R/I\) 中项 \(bf\equiv 0\pmod I\) 自动归零，于是 \((ag-bf)\bmod I = a(g\bmod I) = a\phi(f) = \phi(af)\)，证实整串积依然稳稳落入 \(K_\phi\) 之内！再验证 \(K_\phi\) 的特殊纤维恰为 \(I\)（显见对每个 \(f\in I\) 可选某个 \(g\in R\) 代表 \(\phi(f)\) 而使 \(f-\varepsilon g\in K_\phi\)）及商 \(Q_\phi=R_D/K_\phi\) 对 \(D\) 平坦：如果某个商类代表 \(r_0+\varepsilon r_1\) 在 \(Q_\phi\) 里满足 \(\varepsilon(r_0+\varepsilon r_1)=\varepsilon r_0\in K_\phi\)，按 \(K_\phi\) 定义式常数项 \(0\in I\)，从而 \(-\varepsilon r_0\) 的一阶部分须满足 \(-r_0\bmod I=\phi(0)=0\)，也就是 \(r_0\in I\)！随后把对应于 \(r_0\in I\) 的某元素 \(r_0-\varepsilon g_0\in K_\phi\) 从 \(r_0+\varepsilon r_1\) 减掉，在商环里剩余元素等价于 \(\varepsilon(r_1+g_0)\in\varepsilon Q_\phi\)——严丝合缝地确认了 \(\ker(\varepsilon:Q_\phi\to Q_\phi)=\varepsilon Q_\phi\)，由\cref{g5:exm:dual-numbers-flatness-test}直接判出 \(Q_\phi\) 对 \(D\) 平坦！
+	\end{itemize}
+	显而易见从任意满足平坦交界条件的理想 \(K\) 读出 \(\phi\) 后重筑的 \(K_\phi\) 精确包含在 \(K\) 内且模掉 \(\varepsilon I\) 同等而严格等于 \(K\)，反之亦然（双方互逆）；此外若取 \(\phi=0\)，则所有满足 \(g\in I\) 的 \(f-\varepsilon g\) 恰等于直积常值理想 \(I R_D\)。整套对应在环局部化 \(R\to R_s\) 下完美交换（模同态天然随局部化延拓），跨全部仿射开集粘合给出全域一一对应！
 \end{proof}
-因为 \(I\) 消去 \(B\)，每个 \(\phi\) 都消去 \(I^2\)。换言之，一阶改变量只须在 \(I/I^2\) 上取值，但仍须保持这个模中的全部关系。若参数理想为任一有限维平方零空间 \(V\)，同一证明将取值模换成 \(B\otimes_k V\)；沿 \(V\to k\) 换底就是将取值按此线性映射推出。于是\cref{g5:prop:deformation-tangent-vector-structure}所定义的一阶加法，在这里正是法截面的加法。
+
+由于在靶模 \(B=R/I\) 上原理想 \(I\) 自身已经全部归零，任何一个模同态 \(\phi:I\to B\) 自动零化平方理想 \(I^2\)（因 \(\phi(f_1f_2)=f_1\phi(f_2)=0\)），故而同态空间等价于在 \(Z\) 上取值的截面对偶 \(\operatorname{Hom}_{\mathcal O_Z}(\mathcal I/\mathcal I^2,\,\mathcal O_Z)\)！不过要格外小心：这一步等价仅仅是同态集合的等同，并没有把“只要给生成元乱指派象就能凑出同态”放开——余法模 \(\mathcal I/\mathcal I^2\) 在一般奇异子概形上往往并不自由，你挑出的赋值必须老老实实满足 \(\mathcal I\) 里原有生成元之间的所有合冲约束（就像\cref{g5:ex:plane-fat-point-embedded-tangent}对原点厚点显式算出的一样）！至于推广到任意有限维平方零增厚环 \(k\oplus V\)（\(V^2=0\)），完全同一个交界推导（\(K\cap (R\otimes_k V) = I\otimes_k V\)，即要求从 \(B\otimes_k V\to Q\) 注入从而借选 \(B\) 的 \(k\)-基直接粘起 \(Q\) 的 \(k\oplus V\)-自由基）原封不动给出自然等同 \(\operatorname{Hom}_{\mathcal O_Y}(\mathcal I,i_*\mathcal O_Z)\otimes_k V\)，使得沿同态 \(V\to k\varepsilon\) 换底恰对应将系数按线性映射投射，证实\cref{g5:prop:deformation-tangent-vector-structure}之抽象加法精确等于把两个法同态逐点相加！
 
 \subsection{局部完全交与法层}
 \label{g5:subsec:3202:02}
-沿用\cref{g5:def:conormal-normal-sheaves}，余法层是 \(\mathcal I/\mathcal I^2\) 在 \(Z\) 上对应的模层，其对偶为法层 \(\mathcal N_{Z/Y}\)。因此上一小节的群也就是 \(H^0(Z,\mathcal N_{Z/Y})\)。对正则闭浸入，由\cref{g5:prop:regular-conormal-sheaf}，若局部由正则序列 \(f_1,\ldots,f_c\) 定义，则它们的类构成余法层的一组基。这时局部任选 \(c\) 个 \(g_i\bmod I\) 就给出一阶平坦形变。相应理想由 \(f_i-\varepsilon g_i\) 生成：将 \(f\in I\) 写成这些 \(f_i\) 的线性组合，再用 \(\varepsilon f_i=\varepsilon(f_i-\varepsilon g_i)\) 补上一阶部分即可。在重叠开集上，若重叠处的生成元满足 \(f_i'=\sum_j a_{ij}f_j\)，则同一个余法层同态 \(I/I^2\to\mathcal O_Z\) 给出 \(g_i'\bmod I=\sum_j(a_{ij}\bmod I)(g_j\bmod I)\)。这正是法层截面的粘合法则。
+按照\cref{g5:def:conormal-normal-sheaves}的记号，在闭子概形 \(Z\) 上取余法层 \(\mathcal I/\mathcal I^2\)，对它取对偶便得到广义法层 \(\mathcal N_{Z/Y}\coloneqq\mathcal H\!om_{\mathcal O_Z}(\mathcal I/\mathcal I^2,\mathcal O_Z)\)。由局部与整体 \(\operatorname{Hom}\) 的关系，上一小节算出的一阶切空间直接读成：
+\[
+	\operatorname{Hom}_{\mathcal O_Y}(\mathcal I,\, i_*\mathcal O_Z)
+	\;\simeq\; H^0\bigl(Z,\,\mathcal N_{Z/Y}\bigr) .
+\]
+当闭浸入 \(Z\hookrightarrow Y\) 专门好到一个完美几何界——即它是\emph{正则闭浸入}（局部完全交，参见\cref{g5:prop:regular-conormal-sheaf}）时，事情立刻变得无比轻松：假如在一张仿射开图上 \(I=(f_1,\ldots,f_c)\) 由一段正则序列生成，则它们的剩余类在 \(\mathcal O_Z\) 上构成自由基 \(\mathcal I/\mathcal I^2 \simeq \mathcal O_Z^{\oplus c}\)，于是它们之间再也\emph{没有任何多余的合冲约束}！只需在 \(Z\) 上随便挑选任意 \(c\) 个独立目标函数 \(\bar g_1,\ldots,\bar g_c\in B=R/I\) 并任意提回外围函数 \(g_1,\ldots,g_c\in R\)，由微扰公式 \(f_a - \varepsilon g_a\ (a=1,\dots,c)\) 直接生成的理想就已经是合法的一阶平坦提升理想！（快速验证该生成理想确实包纳了整个 \(K_\phi\)：把任何属于 \(K_\phi\) 的表达式写为 \(\sum a_i f_i - \varepsilon g\) 之后，先减去已知组合 \(\sum a_i(f_i-\varepsilon g_i)\)，残余下来 \(\varepsilon(\sum a_i g_i - g)\)；由于要求 \(\sum a_i\bar g_i = \phi(\sum a_i f_i) = g\bmod I\)，括号里恰好属于 \(I=(f_1,\dots,f_c)\)，从而完全可再用各 \(\varepsilon f_i=\varepsilon(f_i-\varepsilon g_i)\) 的线性组合填满补平！）并且在不同仿射开片交叠处，若两组局部正则生成元满足线性换基 \(f'_i=\sum_j a_{ij}f_j\)，则同一个法层截面对各方程改变量的粘合律恰为 \(g'_i\bmod I = \sum_j (a_{ij}\bmod I)(g_j\bmod I)\)——不差丝毫正是一条正规向量丛截面之局部转移规则！
 
-\begin{example}\label{g5:exm:plane-curve-embedded-tangent}
-	设 \(Z=V(F)\subset\mathbb P^2_k\)，其中 \(F\) 为非零的 \(d\) 次齐次式，\(d\ge1\)。它是有效 Cartier 除子，余法层为 \(\mathcal O_Z(-d)\)。以 \(F-\varepsilon G\) 改变方程所得的法截面为 \(G|_Z\in H^0(Z,\mathcal O_Z(d))\)。限制列的核为 \(\mathcal O_{\mathbb P^2}\)，而 \(H^1(\mathbb P^2,\mathcal O)=0\)，所以所有截面都可从 \(d\) 次式取得，且 \(G\) 只按 \(kF\) 取商。故嵌入一阶形变空间的维数为 \(\binom{d+2}{2}-1\)。把 \(G\) 换成 \(G+cF\) 相当于将方程乘以单位 \(1-c\varepsilon\)，不会移动闭子概形。
+\begin{example}[平面曲线嵌入法截面与系数的精准对应]\label{g5:exm:plane-curve-embedded-tangent}
+	令 \(Z=V_+(F)\subset\mathbb P^2_k\) 为一条次数为 \(d\ge 1\) 的平面齐次曲线（未必光滑，甚至允许含重因子！只要是非零 \(d\) 次齐次式 \(F\)，它都在平滑平面上切出一条相对有效 Cartier 除子）。作为余维一正则闭浸入，其余法层同构于 \(\mathcal O_Z(-d)\)，故法丛为 \(\mathcal N_{Z/\mathbb P^2}\simeq\mathcal O_Z(d)\)。对每张齐次坐标开图做 \(F-\varepsilon G\)（其中 \(G\) 是任意另一个 \(d\) 次齐次多项式）的扰动，所对应的正就是法丛截面 \(G|_Z\in H^0(Z,\mathcal O_Z(d))\)。
+
+	能有多少个彼此不同的嵌入切方向？写下曲线结构的标准限制短正合列：
+	\[
+		0\longrightarrow\mathcal O_{\mathbb P^2}\xrightarrow{\ \cdot F\ }
+		\mathcal O_{\mathbb P^2}(d)\longrightarrow\mathcal O_Z(d)\longrightarrow 0 .
+	\]
+	由射影平面的上同调 vanishing \(H^1(\mathbb P^2,\mathcal O_{\mathbb P^2})=0\)，推得限制映射 \(H^0(\mathbb P^2,\mathcal O(d))\twoheadrightarrow H^0(Z,\mathcal O_Z(d))\) 必是满射，且其核仅仅由常数乘 \(F\) 张成的 \(1\) 维线 \(kF\) 构成！从而整座切空间的维数为 \(\binom{d+2}{2}-1\)。从直观方程来看更加一目了然：当把多项式系数改写成 \(F-\varepsilon(G+cF)\)（\(c\in k\)），只需乘上平面全局可逆单位 \((1+c\varepsilon)\)，就会瞬间把多余的 \(-\varepsilon cF\) 消融回原来的理想 \(F-\varepsilon G\)，因此整体只损失那 \(1\) 维缩放方向！
 \end{example}
 
 \subsection{向量丛的一阶形变}
 \label{g5:subsec:3202:03}
-现在固定 \(k\)-概形 \(X\) 与其上有限秩向量丛 \(E\)（写作截面层）。这里底空间的族已选为 \(X_D=X\times_k\operatorname{Spec}D\)，允许变动的是 \(E\) 的粘合。
-\begin{proposition}\label{g5:prop:bundle-marked-first-order}
-	\(E\) 在 \(X_D\) 上的带标记向量丛形变的同构类自然构成
-	\[
-		\operatorname{Ext}^1_X(E,E)\simeq H^1(X,\mathcal E\!nd(E)).
-	\]
-	任一形变在特殊纤维上为恒等的自同构群自然是 \(H^0(X,\mathcal E\!nd(E))\) 的加法群。
-\end{proposition}
-\begin{proof}
-	对一个提升 \(\mathcal E\)，将其沿 \(X_D\to X\) 视作 \(\mathcal O_X\)-模。乘 \(\varepsilon\) 通过标记把商 \(E\) 同构到 \(\varepsilon\mathcal E\)，故给出两端已识别的扩张 \(0\to E\xrightarrow{j}\mathcal E\xrightarrow{q}E\to0\)。反过来，给定这样一个 \(\mathcal O_X\)-模扩张，规定 \(\varepsilon\) 的作用为 \(j q\)。因 \(qj=0\)，此作用的平方为零。在 \(E\) 有基的足够小开集上，可提升各基截面使正合列分裂；这些提升连同它们的 \(\varepsilon\) 倍构成中间层的 \(\mathcal O_X\)-基，故提升本身构成 \(\mathcal O_{X_D}\)-基。两构造互逆，且在两端为恒等的扩张同构正是带标记的丛同构。
+现在把注意力从“固定外围空间移动子概形”转向另一类截然不同的形变——固定基 \(k\)-概形 \(X\) 与底空间乘积 \(X_D=X\times_k\operatorname{Spec}D\)，而在其上摆动一根给定有限秩局部自由向量丛 \(E\)（按其局部自由截面层记之）。此处由于底概形 \(X\) 未动，向量丛的一阶变化完全体现在不同局部平凡化开片之间粘合过渡矩阵的一阶修改，与外围环境方程毫无干系！
 
-	取局部分裂之差，在交上得到 \(E\to E\) 的同态；三重交上的差相加为零，改换分裂则改变一个余边界。反之用这些同态作上三角分块矩阵中的非对角项可粘合出扩张。这给出上述一次上同调描述。用整体 Ext 表述同一结论时，因第一变元局部自由，所有正次数的局部 Ext 层均为零，\cref{g5:thm:local-global-ext}给出该同构。最后，每个固定两端的自同构恰为 \(1+j h q\)，其中 \(h:E\to E\)，两次复合对应 \(h\) 相加。
+\begin{proposition}\label{g5:prop:bundle-marked-first-order}
+	设 \(X\) 为 \(k\)-概形，\(E\) 为 \(X\) 上的有限秩局部自由向量丛。则在 \(X_D=X\times_k\operatorname{Spec}D\)（\(D=k[\varepsilon]/(\varepsilon^2)\)）上，以 \(E\) 为特殊纤维带标记的向量丛平坦（即局部自由！）一阶形变之同构类集合，自然构成如下相互同构的 \(k\)-向量空间：
+	\[
+		\operatorname{Ext}^1_{\mathcal O_X}(E,\, E) \;\simeq\; H^1\bigl(X,\,\mathcal E\!nd(E)\bigr).
+	\]
+	并且任意一阶形变中，在特殊纤维处诱导恒等映射的全体自同构群，都自然等同于全局自同态空间的加法群 \(H^0(X,\mathcal E\!nd(E))\)。
+\end{proposition}
+
+证明通过两幅等价图像把几何直觉与代数结构无缝衔接起来：一方面把 \(X_D\) 上的局部自由丛下推看作 \(X\) 自身的一个以两端皆为 \(E\) 的正合扩张，一举认出全局 \(\operatorname{Ext}^1_{\mathcal O_X}(E,E)\)；另一方面沿着开覆盖的局部分裂把双交差值写成过渡矩阵的一阶系数 \(G_{ij}=(I+\varepsilon a_{ij})g_{ij}\)，从群乘法的一阶展开当场算出一阶 Čech 上循环法则 \(a_{ik}=a_{ij}+g_{ij}a_{jk}g_{ij}^{-1}\)！
+
+\begin{proof}
+	先建立“带标记的一阶丛形变”与“\(X\) 上两端同为 \(E\) 的 \(\mathcal O_X\)-模扩张”之间的绝对等价。设 \(\mathcal E\) 为 \(X_D\) 上的任意局部自由秩 \(r\) 模，并给定标记同构 \(\iota:\mathcal E/\varepsilon\mathcal E\xrightarrow{\sim} E\)。沿投影 \(X_D\to X\) 下推，直接把 \(\mathcal E\) 视作 \(X\) 上的拟凝聚 \(\mathcal O_X\)-模。因为 \(\mathcal E\) 局部自由（故对 \(D\) 平坦！），按\cref{g5:exm:dual-numbers-flatness-test}，乘以 \(\varepsilon\) 给出严格嵌入同构 \(E\simeq\mathcal E/\varepsilon\mathcal E\xrightarrow{\sim}\varepsilon\mathcal E\hookrightarrow\mathcal E\)——于是把这步子模包含与商投影排在一起，恰恰构成一条两端均为 \(E\) 的 \(\mathcal O_X\)-模短正合列：
+	\[
+		0 \longrightarrow E \xrightarrow{\ j\ } \mathcal E \xrightarrow{\ q\ } E \longrightarrow 0
+	\]
+	（其中 \(j\) 与 \(q\) 分别记录了特殊纤维限制同构的逆与投射，满足 \(\varepsilon\cdot x = j(q(x))\)）。反过来，给定任意一个两端均为 \(E\) 的 \(\mathcal O_X\)-模扩张 \(0\to E\xrightarrow{j}\mathcal E\xrightarrow{q}E\to 0\)，就在 \(\mathcal E\) 上硬规定“乘以 \(\varepsilon\) 的算子为 \(j\circ q\)”；因为 \(q\circ j=0\)，立即验明 \(\varepsilon^2=(jq)(jq)=0\)，这赋予了 \(\mathcal E\) 合法的 \(\mathcal O_{X_D}\)-模结构！并且在这支丛 \(E\) 局部自由（有局部基 \(e_1,\dots,e_r\)）的任意小开集上，选开集足够小乃至仿射（或者甚至在每一点茎邻域上由靶端 \(E\) 自由即可！）总能挑选提升截面 \(\tilde e_1,\dots,\tilde e_r\in\mathcal E\) 使 \(q(\tilde e_a)=e_a\) 给出该短正合列的局部分裂——于是这些提升元 \(\tilde e_a\) 连同它们的 \(\varepsilon\tilde e_a=j(e_a)\) 一起，刚好组成中间层 \(\mathcal E\) 作为 \(\mathcal O_X\)-模的一组完整局部基（从而按双数环基准则，\(\{\tilde e_1,\dots,\tilde e_r\}\) 正好是 \(\mathcal E\) 作为局部自由 \(\mathcal O_{X_D}\)-模的一组秩 \(r\) 局部自由基！）。不仅如此，一个在两张扩张之间于左端 \(E\) 与右端 \(E\) 都严格诱导恒等映射的 \(\mathcal O_X\)-扩张同构，恰好分毫不差就是与乘法算子 \(jq\) 相容且保留特殊纤维标记的 \(\mathcal O_{X_D}\)-向量丛同构！
+
+	接着把这个扩张同构类与两种标准上同调工具对应起来：
+	\begin{enumerate}
+		\item 从局部 \(\to\) 整体谱序列来看：正因为第一变元 \(E\) 是局部自由模层，在任一点局部上无射影消解长度，因而全体正次数局部 Ext 层全部归零（\(\mathcal E\!xt^p_X(E,E)=0\ (p>0)\)）；套用\cref{g5:thm:local-global-ext}立得同构 \(\operatorname{Ext}^1_{\mathcal O_X}(E,E)\simeq H^1(X,\mathcal H\!om_X(E,E))=H^1(X,\mathcal E\!nd(E))\)。
+		\item 从直观显式 Čech 粘合来看：挑一组令 \(E\) 局部分裂（平凡化）的仿射开覆盖 \(\{U_i\}\)，并在每一片上任挑好一条局部截面（即分裂箭头）\(s_i:E|_{U_i}\to\mathcal E|_{U_i}\)。在每处交叠 \(U_{ij}=U_i\cap U_j\) 上，由于两路截面投影到右端均等于 \(\mathrm{id}_E\)，差值 \(s_i - s_j\) 必落入核 \(j(E|_{U_{ij}})\) 之内，即定出唯一同态 \(a_{ij}\in\Gamma(U_{ij},\mathcal E\!nd(E))\) 使 \(s_i-s_j = j\circ a_{ij}\)；显然在三重交上三差相加自动归零 \(a_{ij}+a_{jk}-a_{ik}=0\)，而如果换一组局部分裂选择 \(s'_i = s_i + j\circ b_i\)（\(b_i\in\Gamma(U_i,\mathcal E\!nd(E))\)），上链恰好改写为一个 Čech \(0\)-余边界 \(a'_{ij}=a_{ij}+b_i-b_j\)！反之给定任一 \(1\)-上循环 \((a_{ij})\)，利用上三角块 \(\left(\begin{smallmatrix}I & a_{ij}\\ 0 & I\end{smallmatrix}\right)\) 粘合局部直和 \(E\oplus E\) 即直接建回扩张 \(\mathcal E\)。
+	\end{enumerate}
+	至于任何形变保持特殊纤维（即保持 \(j\) 和 \(q\)）不变的任意自同构 \(\varphi:\mathcal E\to\mathcal E\)，必满足 \(\varphi-\mathrm{id}\) 映掉右端投射、且零化左端像，因而只能独一无二地写成 \(\varphi = \mathrm{id} + j\circ h\circ q\)，其中 \(h\in H^0(X,\mathcal E\!nd(E))\) 为全局自同态！两个此类算子复合算得 \((\mathrm{id}+jh_1q)(\mathrm{id}+jh_2q) = \mathrm{id}+j(h_1+h_2)q\)（再一次利用 \(q\circ j=0\)！），故恰好构成全局截面群 \(H^0(X,\mathcal E\!nd(E))\) 下的加法交换群。
 \end{proof}
-具体地，设 \(g_{ij}\) 将第 \(j\) 张图的坐标变到第 \(i\) 张图，在提升的局部标架中可写
+
+把上面基于扩张分裂的论证用具体的\emph{矩阵局部坐标}再写一遍，就能在算例里随手直接上手计算了：假设原向量丛 \(E\) 在覆盖 \(\{U_i\}\) 下的经典过渡矩阵为 \(g_{ij}\)（从第 \(j\) 张图的局部基映进第 \(i\) 张图局部基，满足 \(g_{ij}g_{jk}=g_{ik}\)）。取任何在特殊纤维上退回成原局部基的增厚提升标架，新过渡矩阵必与原 \(g_{ij}\) 相差一个在 \(g_{ij}\) 左侧复合的一阶微扰：
 \[
-	G_{ij}=(1+\varepsilon a_{ij})g_{ij},\qquad
-	a_{ik}=a_{ij}+g_{ij}a_{jk}g_{ij}^{-1}.
+	G_{ij} = (I + \varepsilon a_{ij})\, g_{ij},
+	\qquad
+	\text{其中 } a_{ij}\in\Gamma\bigl(U_{ij},\,\mathcal E\!nd(E)\bigr) \text{ 是在第 } i \text{ 图标架下写出的矩阵}.
 \]
-这是 \(G_{ij}G_{jk}=G_{ik}\) 的一次项，右边的共轭只是在第 \(i\) 张图中表示第二个自同态。若以 \(1+\varepsilon b_i\) 改换第 \(i\) 张图的坐标，则 \(a_{ij}\) 改变 \(b_i-g_{ij}b_jg_{ij}^{-1}\)。因此一次余圈相差余边界时给出带标记同构的丛。
+把它代回三重交粘合关系 \(G_{ij} G_{jk} = G_{ik}\) 中，借助 \(\varepsilon^2=0\) 精确展开乘积：
+\[
+	(I+\varepsilon a_{ij})g_{ij}(I+\varepsilon a_{jk})g_{jk}
+	= g_{ij}g_{jk} + \varepsilon\bigl(a_{ij} + g_{ij} a_{jk} g_{ij}^{-1}\bigr)g_{ij}g_{jk}
+	\stackrel{!}{=} (I+\varepsilon a_{ik})g_{ik} .
+\]
+消去 \(g_{ij}g_{jk}=g_{ik}\) 并看 \(\varepsilon\) 的系数，立即得到（以 \(i\) 图坐标衡量的）一阶相容条件：
+\[
+	a_{ik} = a_{ij} + g_{ij}\, a_{jk}\, g_{ij}^{-1} .
+\]
+右侧出现矩阵共轭 \(g_{ij}a_{jk}g_{ij}^{-1}\)，绝不是什么神秘因子，无非正是把原本写在“第 \(j\) 张图”里的内自同态 \(a_{jk}\) 经过渡阵搬运回“第 \(i\) 张图”坐标系内再做同一层 \(\mathcal E\!nd(E)\) 上的截面相加！同理，如果将各张图上所挑的一阶标架各自乘上任意换基矩 \(I+\varepsilon b_i\)（满足 \(G'_{ij}=(I+\varepsilon b_i)G_{ij}(I+\varepsilon b_j)^{-1}\)），立刻算出它精确把一阶余圈改变为 \(a'_{ij} = a_{ij} + b_i - g_{ij}b_jg_{ij}^{-1}\)——也就是说，两个一阶局部过渡改变量定义同构的一阶丛形变，当且仅当它们只相差一道 \(\mathcal E\!nd(E)\) 中的 Čech \(0\)-余边界！
 
 \subsection{平凡形变和坐标变换}
 \label{g5:subsec:3202:04}
-对 \(X=\operatorname{Spec}B\)，常值一阶族的函数环为 \(B[\varepsilon]/(\varepsilon^2)\)。固定特殊纤维的 \(D\)-代数自同构具有形式 \(b\mapsto b+\varepsilon v(b)\)；乘法条件正是 \(v\) 的 Leibniz 公式，逆同构对应 \(-v\)。因此相同的抽象族可以由不同方程写出。在光滑仿射簇上还有更强的结论。设 \(B\) 在 \(k\) 上光滑且有限型，\(B_\varepsilon\) 为其一个平坦一阶提升。形式光滑性将恒等映射 \(B\to B\) 提升为 \(k\)-代数同态 \(B\to B_\varepsilon\)，它是约化映射 \(B_\varepsilon\to B\) 的截面。于是诱导同态 \(B\otimes_kD\to B_\varepsilon\)，它在商 \(B\) 及核 \(\varepsilon B_\varepsilon\simeq B\) 上都是同构，故本身也是同构。局部平凡化的选择可以相差任一导子；在非仿射的光滑簇上，这些局部选择还须在交上相容。
+现在把目光放回到光滑概形本身的“抽象（脱离具体嵌入的）一阶形变”，立刻可以体会到开篇直线平移之所以从二维变成零维的原因！先考察一个局部仿射的光滑 \(k\)-概形 \(X=\operatorname{Spec}B\)：它的常值一阶族坐标环为 \(B_D=B[\varepsilon]/(\varepsilon^2)\)。有哪些保持特殊纤维 \(X\) 不动（即模去 \(\varepsilon\) 后就是恒等映射 \(\mathrm{id}_B\)）的 \(D\)-代数自同构呢？任意这样一个映射必可唯一写作 \(b\mapsto b+\varepsilon v(b)\)。检查它何时保持环乘法：
+\[
+	\bigl(a+\varepsilon v(a)\bigr)\bigl(b+\varepsilon v(b)\bigr)
+	= ab + \varepsilon\bigl(a v(b) + b v(a)\bigr)
+	\stackrel{!}{=} ab + \varepsilon v(ab) .
+\]
+乘积条件丝毫不差就是微积分里的 Leibniz 导数律！并且两个对应于导子 \(v_1,v_2\) 的此类无穷小自同构复合即得导子之和 \(v_1+v_2\)（逆同构恰好就是 \(-v\)）。这意味着即便对最平庸的常值一阶族，依然有成千上万由局部导子（切向量场）推动的无穷小自同构在内部悄悄移动坐标；因而同一个抽象概形族如果用移位后的坐标去写，对应的方程面貌可以完全不同！
 
-对于仿射嵌入 \(B=R/I\)，环境的无穷小坐标替换 \(1+\varepsilon v\) 把 \(f-\varepsilon g\) 变成 \(f-\varepsilon(g-v(f))\)。因而允许移动环境坐标时，会把相差 \(f\mapsto v(f)\bmod I\) 的法截面识别。若环境固定，这两个理想仍可能不同。最小的例子是直线上的原点 \(x=0\)。在固定直线中，各个 \(x-\varepsilon a=0\) 是两两不同的截面；忘掉嵌入，它们全都同构于 \(\operatorname{Spec}D\)。
+\ProseParagraphBreak
+
+更有甚者，在仿射光滑簇上，所有的抽象一阶平坦形变甚至全都必是平凡常值族！设有限型 \(k\)-代数 \(B\) 在基域 \(k\) 上光滑，\(B_\varepsilon\) 是它上面任意一个平坦一阶提升（即 \(D\)-平坦且 \(B_\varepsilon/\varepsilon B_\varepsilon\simeq B\)）。正因为 \(B\) 对 \(k\) \emph{形式光滑}，面对平方零核满同态 \(B_\varepsilon\twoheadrightarrow B\)（核 \(\varepsilon B_\varepsilon\) 平方为零！），恒等映射 \(\mathrm{id}_B:B\to B\) 必然至少能抬升出一条 \(k\)-代数环同态截面 \(s:B\to B_\varepsilon\)！拿这个环截面按 \(D\)-线性延拓成 \(D\)-代数同态 \(\widetilde s: B\otimes_k D\to B_\varepsilon\)：检验这个同态的模 \(\varepsilon\) 商恰好是 \(B\to B\) 恒等映射，而在乘 \(\varepsilon\) 处核同样因平坦等价于 \(B\xrightarrow{\sim}\varepsilon B_\varepsilon\) 同构，由五引理立刻断言 \(B\otimes_k D\xrightarrow{\sim}B_\varepsilon\) 全同构！换句话说，对于任意光滑概形的一阶形变，每张局部仿射图里面根本藏不住任何新鲜信息（各自局部统统就是常值族！），整套全部的抽象形变信息只能躲进\emph{不同仿射图交叠处用无穷小坐标变换（切向量导子）粘合的方式}里——也就是下节即将重点计算的切丛一次上同调 \(H^1(X,\mathrm T_{X/k})\)！
+
+\ProseParagraphBreak
+
+回头再对照仿射空间里已经固定的闭嵌入 \(B=R/I\)（设 \(Z=\operatorname{Spec}B\hookrightarrow Y=\operatorname{Spec}R\)）：外围环境环 \(R\) 上如果存在一个全局 \(k\)-导子 \(v:R\to R\)，由它制造的外围环境无穷小坐标自同构 \(r\mapsto r+\varepsilon v(r)\) 会把原本的一阶理想提升元 \(f-\varepsilon g\) 变成
+\[
+	\bigl(f+\varepsilon v(f)\bigr) - \varepsilon g = f - \varepsilon\bigl(g - v(f)\bigr) .
+\]
+因此，一旦你从“固定环境里的理想比较”改为“忘掉外围环境坐标（允许用环境导子随便拉动坐标）”，所有相差像 \(f\mapsto v(f)\bmod I\) 那样一阶微调的法层截面全部都被等价揉到了一块儿！拿极小的一维点做例子再清楚不过：在固定仿射直线 \(\mathbb A^1_k=\operatorname{Spec}k[x]\) 中的原点 \(x=0\)，方程 \(x-\varepsilon a=0\) 随着不同的 \(a\in k\) 分别切出各不相同的一维嵌入截面（构成一维切空间 \(k\)）；可只要一允许移动直线的坐标 \(x\mapsto x-\varepsilon a\)（对应常值向量场 \(a\partial_x\)），全部无穷多个点形变立刻同归为唯一的孤零零常值族 \(\operatorname{Spec}D\)！
 
 \subsection{结点的平滑化}
 \label{g5:subsec:3202:05}
-在 \(Y=\mathbb A_k^2\) 中取 \(X=V(xy)\)。作为嵌入形变，\(xy-\varepsilon g=0\) 可由任一 \(g\in B=k[x,y]/(xy)\) 决定。若比较抽象形变，两个坐标的一阶变动使 \(g\) 改变 \(ay+bx\)，其中 \(a,b\in B\) 可任取。\secref{g5:sec:3104}的超曲面余切模型给出全部抽象形变类，因而
+上面那句“局部仿射光滑代数永远没有非平凡一阶抽象形变”，倘若拿掉\emph{光滑}假设，立刻就不灵了！哪怕最温和的孤立平面结点曲线，在一张单独仿射开片上就已经实打实地拥有无法被坐标变换磨平的一维内在形变方向——也就是把两支横截相交曲线的结点“拉开平滑成光滑双曲线”的那条基本形变！
+
+\ProseParagraphBreak
+
+取平面仿射曲线 \(X=V(xy)\subset Y=\mathbb A^2_k\)（坐标环 \(B=k[x,y]/(xy)\)）。按\subsecref{g5:subsec:3202:01}的定理，任意 \(g\in B\)（挑其在 \(k[x,y]\) 里的任意提升 \(\tilde g\)）都通过单个主理想生成元 \(xy - \varepsilon \tilde g = 0\) 切出一个只依赖余类 \(g\in B\) 的一阶平坦嵌入形变。现在模仿上一小节的做法，问究竟哪些一阶扰动是可以靠改换平面局部坐标（\(x\mapsto x+\varepsilon a,\; y\mapsto y+\varepsilon b\)）“吸收消去”的（等价于它只是由平凡形变改换了一套坐标写成）？把平面上的无穷小平移微调直接代回主方程 \(xy\) 算一遍即知：
 \[
-	\operatorname{Ext}^1_B(L_{B/k},B)=B/(x,y)=k .
+	(x + \varepsilon a)(y + \varepsilon b) = xy + \varepsilon(a y + b x) .
 \]
-留下的是 \(g(0,0)\)。取代表 \(g=1\)，得到结点的一阶平滑方向。它确可沿同一参数一直提升，因为有实际的代数族
+所以任何由坐标自同构衍生出来的干扰项无非就是 \(B\) 中理想 \((x,y)\) 里的任意元素 \(ay+bx\)！对照\secref{g5:sec:3104}建立的超曲面余切复形局部计算（那里的抽象形变群正是模掉导子像之后的商空间），全部抽象一阶形变类算得恰是一维：
 \[
-	\mathcal C=\operatorname{Spec}k[t,x,y]/(xy-t)
-	\longrightarrow\mathbb A^1_k .
+	\operatorname{Ext}^1_B\bigl(L_{B/k},\, B\bigr) \;\simeq\; B/(x,y) \;\simeq\; k ,
 \]
-反复用 \(xy=t\) 约去混合项，便得到一组 \(k[t]\)-模生成元
-\[
-	1,\quad x^i\ (i\ge1),\quad y^j\ (j\ge1).
-\]
-为证线性无关，把 \(y=t/x\) 代入 \(k[t,x,x^{-1}]\)，Laurent 多项式环以 \(x\) 的各整数幂为 \(k[t]\) 模基，故关系式在每个幂次的系数均为零；对 \(x^{-j}\) 的系数再约去非零因子 \(t^j\)，即得线性无关。故这族在基底上自由。任意非零参数纤维由可逆的 \(x\) 参数化，光滑且同构于乘法群；零纤维的两支在原点相交，见\cref{g5:fig:node-flat-smoothing}。把 \(t\) 映到 \(A_n=k[s]/(s^{n+1})\) 中的 \(s\)，便同时给出每一阶的相容提升。
+留下来唯一消不掉的数字恰好就是常数项值 \(g(0,0)\in k\)！（从几何上看，为什么换坐标也消不掉非零常数项 \(g(0,0)=1\)？因为 \(xy-\varepsilon=0\) 改变的正是奇点原点 \((0,0)\) 本身的横截结构，用任何无穷小微分坐标同胚都无法把一条光滑曲线跟两支交叉曲线互相映射！）
 
 \begin{figure}[htbp]
 	\centering
@@ -96,5 +169,17 @@
 	\label{g5:fig:node-flat-smoothing}
 \end{figure}
 
-同一族沿 \(t=s^2\) 换底仍平坦。换底到双数环 \(k[s]/(s^2)\) 后，它与常值族相同；到 \(k[s]/(s^3)\) 上，方程才出现常数修正 \(-s^2\)。这说明一阶方向可能看不见指定参数族的第一次非零变化。
+选取生成元 \(g=1\) 所对应的非平凡一阶结点平滑方向 \(xy-\varepsilon=0\)，顺手把 \(\varepsilon\) 推广成整条仿射直线自由变量 \(t\)，就得到一条实打实定义在整条 \(t\)-轴上的全局代数平坦平滑族：
+\[
+	\mathcal C \coloneqq \operatorname{Spec}k[t,x,y]/(xy-t) \longrightarrow \mathbb A^1_k .
+\]
+检验这条族对基底 \(k[t]\) 严密平坦的方法（这在后续\chapref{g5:ch:34}\subsecref{g5:subsec:3406:06}检验稳定曲线通用族结点平坦性时还会原封不动重演一遍！）：利用方程 \(xy=t\) 反复消去一切同时含有 \(x,y\) 的混合单项式，可知整个坐标代数作为 \(k[t]\)-模被集合 \(\{\,1\,\}\cup\{\,x^i\mid i\ge 1\,\}\cup\{\,y^j\mid j\ge 1\,\}\) 张成；通过代换 \(y\mapsto t/x\) 将商环映入 Laurent 多项式环 \(k[t,x,x^{-1}]\) 中去校验独立性，设存在有限线性关系 \(c_0(t)+\sum_{i\ge 1}a_i(t)x^i+\sum_{j\ge 1}b_j(t)y^j=0\)，在 \(k[t,x,x^{-1}]\) 中就化为 \(c_0(t)+\sum a_i(t)x^i+\sum b_j(t)t^j x^{-j}=0\)，由于 \(x\) 的各整幂次绝对独立且在整环 \(k[t]\) 中 \(t^j\) 非零因子，立得所有系数全零——于是这批生成元构成 \(k[t]\)-自由基（当然平坦！）。在任何非零参数纤维 \(t\ne 0\) 处，方程可解成 \(y=t/x\)，整条纤维就是以 \(x\ne 0\) 参数化的光滑乘法群双曲线；一旦跌到 \(t=0\)，它精确坍裂回两条坐标轴在原点正交构成的结点曲线（见\cref{g5:fig:node-flat-smoothing}）。把 \(t\) 送进 \(A_n=k[s]/(s^{n+1})\) 中的 \(s\)，一次性送出直达任意 \(n\) 阶的相容提升塔！
+
+\ProseParagraphBreak
+
+本节结尾给读者留下一记非常警醒的算例提醒：同一条绝对平滑平坦的族 \(\mathcal C\to\mathbb A^1_t\)，假如沿着二次映射 \(t = s^2\) 作一次基变换拉回，拉回后的新族 \(\operatorname{Spec}k[s,x,y]/(xy-s^2)\to\mathbb A^1_s\) 依然完美平坦；可是现在用一阶小环 \(k[s]/(s^2)\) 去测量它——因为 \(s^2\equiv 0\pmod{s^2}\)，它的一阶限制居然变成毫无生气的常值平凡族 \(xy=0\)！一直等到爬上二阶环 \(k[s]/(s^3)\)，修正项 \(-s^2\) 才幽灵般现身成 \(xy-s^2=0\)！这个在二阶才露头的形变确实是非平凡的吗？当然是！假如它竟与常值族 \(B[s]/(s^3)\) 带特殊纤维恒等标记同构，那么就在常值族的环里必须存在一对模 \(s\) 分别还原为 \(x\) 与 \(y\) 的元 \(X'=x+sa+s^2b\) 和 \(Y'=y+sc+s^2d\)（\(a,b,c,d\in B\)）使得 \(X'Y'\equiv s^2\pmod{s^3}\)。利用在 \(B\) 中 \(xy=0\) 逐阶展开乘积：
+\[
+	X' Y' = (x+sa+s^2b)(y+sc+s^2d) = s(ay+cx) + s^2(by+ac+dx) \stackrel{!}{=} s^2 .
+\]
+一次项归零要求 \(ay+cx=0\in B\)；将方程分别限制在 \(x\)-轴（令 \(y=0\)）与 \(y\)-轴（令 \(x=0\)）立即看出常数项 \(a(0,0)=c(0,0)=0\)（因 \(x\) 与 \(y\) 分别无常数倍！）——从而 \(a,c\) 都落在极大理想 \((x,y)\) 之内，于是二次项系数 \(by+ac+dx\) 限制在原点 \((0,0)\) 处必然全部取零（既无常数项 \(ac|_{0}=0\) 又含坐标因子），绝对不可能等于常数 \(1\)！这清晰地说明：某个真正非平凡的全局代数族，完全可能由于局部沿高次折叠而使得一阶微扰信息彻底隐藏（此时切向量看着是零，真实的第一次非零形变要直等到二阶甚至任意高阶才出现！）。
 % 纲要条目排为编号小节标题，并进入目录与书签；说明段仍保留于纲要注释中。
